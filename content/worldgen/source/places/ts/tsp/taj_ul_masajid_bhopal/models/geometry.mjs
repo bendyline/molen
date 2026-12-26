@@ -7,7 +7,6 @@ export const surfaces={
  ashlar:{graph:'stone_ashlar',slot:'foundation',roughness:.92},
  white:{graph:'stone_marble',slot:'roof',roughness:.79},
  ornament:{graph:'stone_limestone',slot:'trim',roughness:.84},
- deck:{graph:'stone_limestone',slot:'foundation',roughness:.89},
  trim:{graph:'stone_sandstone',slot:'trim',roughness:.89},
  glass:{localRef:'palette:#4a322b',name:'shaded masonry openings',slot:'window',roughness:.89,baseColorFactor:[.39,.27,.24,1]},
  water:{localRef:'palette:#40706f',name:'reflective ablution basin',slot:'trim',roughness:.38,metallic:.12,baseColorFactor:[.30,.43,.40,1]},
@@ -204,8 +203,7 @@ function court(out,detail){
   face(out,'ornament',[at(top[i],y+.30),at(top[j],y+.30),at(inner[j],y+.30),at(inner[i],y+.30)],c.white,true);
  }
  face(out,'water',inner.map(p=>at(p,y)),c.pool,true);
- if(detail===0)return;
- const src=plan.pavement,step=1;
+ const src=plan.pavement,step=detail===0?2:1;
  const cells=[2,5,8,11];
  const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
  for(let j=0;j<src.length-1;j+=step)for(let i=0;i<src[j].length-1;i+=step){
@@ -213,8 +211,8 @@ function court(out,detail){
   const mid=midpoint(a,d);
   if(Math.abs(mid[0]-x)<7.4&&Math.abs(mid[2]-z)<7.2)continue;
   const tint=(i+j)%6===0?c.paving.map(v=>v*.965):c.paving;
-  face(out,'deck',[a,b,d],tint,true);
-  face(out,'deck',[a,d,e],tint,true);
+  face(out,'ornament',[a,b,d],tint,true);
+  face(out,'ornament',[a,d,e],tint,true);
  }
 }
 function galleryLevel(x,z){
@@ -318,7 +316,7 @@ function steps(out,fit,count){
    const A=mix([x,threshold,back],[x,y,z],a),B=mix([u,threshold,back],[u,w,v],a);
    const E=mix([x,threshold,back],[x,y,z],b),D=mix([u,threshold,back],[u,w,v],b);
    const topE=[E[0],A[1],E[2]],topD=[D[0],B[1],D[2]];
-   face(out,'deck',[A,B,topD,topE],c.paving,true);
+   face(out,'ornament',[A,B,topD,topE],c.paving,true);
    face(out,'ashlar',[E,D,topD,topE],c.foundation);
    const support=Math.min(y,w)-.65;
    if(i===1)face(out,'ashlar',[[x,support,A[2]],[x,support,E[2]],topE,A],c.foundation);
@@ -330,8 +328,8 @@ function eastLanding(out){
  const rows=plan.eastLanding;
  for(let j=1;j<rows.length;j++)for(let i=1;i<rows[j].length;i++){
   const a=rows[j-1][i-1], b=rows[j-1][i], d=rows[j][i], e=rows[j][i-1];
-  face(out,'deck',[a,b,d],c.paving,true);
-  face(out,'deck',[a,d,e],c.paving,true);
+  face(out,'ornament',[a,b,d],c.paving,true);
+  face(out,'ornament',[a,d,e],c.paving,true);
   const bottom=([x,y,z])=>[x,y-.66,z];
   if(i===1)face(out,'ashlar',[bottom(a),bottom(e),e,a],c.foundation);
   if(i===rows[j].length-1)face(out,'ashlar',[bottom(d),bottom(b),b,d],c.foundation);
@@ -350,7 +348,29 @@ function mosque(out,detail){
   steps(out,plan.eastStep,[0,2,5,6][detail]);
  }
 }
-export const buildSkyline=outward(out=>mosque(out,0), { grade: -16, maxTriangles: 1000 });
+function skyline(out){
+ // Keep the whole paved court and the three gate openings in the distant silhouette.
+ prism(out,plan.upperHall,'wall',plan.base,17.12,c.wall);
+ box(out,'trim',[-5.53,2.1,-45.27],[12.93,21.49,-40.63],c.sunlight);
+ panel(out,frame(3.7,-40.607),-5.9,5.9,2.2,15.4,'glass',c.glass,.09);
+ for(const {center:[x,z],radius} of plan.domes){
+  const h=x===plan.domes[1].center[0]?15.64:12.27;
+  const r=radius+.25;
+  radial(out,x,z,[[r,16.96],[r*.9,20.25]],8,'ornament',c.cream);
+  onion(out,x,z,20.18,r,h,0);
+ }
+ for(const [x,z] of [[-43.15,-57.28],[46.81,-57.29]]){
+  radial(out,x,z,[[4.65,plan.base],[4.65,2.4],[2.72,18.0],[2.03,59.8],[1.75,66.25]],6,'wall',c.sunlight);
+  onion(out,x,z,65.96,1.58,2.46,0,true);
+ }
+ openGallery(out,0);
+ court(out,0);
+ steps(out,plan.stair,1);
+ gate(out,3.0,65.30,plan.eastStep.threshold,6.53,7.26,13.87,0);
+ gate(out,-53.09,-2.54,-11.34,4.22,5.45,7.8,0,-1,0);
+ gate(out,56.99,.01,-9.3,4.10,5.15,7.5,0,1,0);
+}
+export const buildSkyline=outward(skyline, { grade: -16, maxTriangles: 1000 });
 export const buildDistrict=outward(out=>mosque(out,1), { grade: -16, maxTriangles: 4000 });
 export const buildStreet=outward(out=>mosque(out,2), { grade: -16 });
 export const buildCloseup=outward(out=>mosque(out,3), { grade: -16 });

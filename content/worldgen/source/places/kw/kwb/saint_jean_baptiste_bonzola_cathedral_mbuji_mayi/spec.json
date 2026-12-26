@@ -6,39 +6,39 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 23.60168,
-    "latitude": -6.13569
+    "longitude": 23.6016977,
+    "latitude": -6.1356618
   },
-  "visualBrief": "Red-brown brick hall, long steep roof, a lower side aisle, a deep arched entrance and an attached narrow bell tower on the left. Follow the realized 2015 photo and provincial monograph while using the archival proposal drawing as context only.",
+  "visualBrief": "A dark brown brick church with yellow copings. A tall square tower with banded bell openings stands left of the front, beside a deep arched portal with a yellow vault. The gable carries a large brick cross between tall slim windows. On the right a low porch block with small square openings carries a stepped turret, and stepped buttresses with yellow caps follow along the nave. Curved steps lead up to the door.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z is the nave's gabled public frontage. The named OSM church footprint supplies the anchor. Native review must align the tall west-side visual marker and the actual road approach."
+    "front": "Local +Z is the entrance front, which faces north-northeast.",
+    "origin": "On the axis of the nave, 24 m behind the front, at the level of the ground beside the steps"
   },
   "sourceFacts": {
-    "architect": "Guillaume Serneels",
-    "historicIdentity": "Église mission de Bozala",
-    "observedExterior": "Red-brown brick, steep broad gable and offset tall belfry",
-    "missionFoundationYear": 1947
+    "mappedOutlineAreaSquareMeters": 917,
+    "mappedOverallLengthMeters": 55,
+    "estimatedTowerRoofEdgeMeters": 23.9,
+    "estimatedTowerHeightWithCrossMeters": 30.4,
+    "estimatedRidgeHeightMeters": 13.1
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from two openly licensed photographs of the front and the OpenStreetMap outline.",
   "referencePages": [
-    "https://clararevue.ulb.be/CLARA/article/download/114/185/1954#page=8",
-    "https://mapcarta.com/fr/W206325947",
-    "https://congokin.blog/wp-content/uploads/2018/08/kasai-oriental1.pdf.pdf#page=79"
+    "https://commons.wikimedia.org/wiki/File:La_grande_Cath%C3%A9drale_de_Bonzola.jpg",
+    "https://commons.wikimedia.org/wiki/File:CATH%C3%89DRALE_DE_BONZOLA_VUE_AU_CR%C3%89PUSCULE.jpg",
+    "https://www.openstreetmap.org/way/206325947"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      23.60168,
-      -6.13569
+      23.6016977,
+      -6.1356618
     ],
-    "heading": 0.64,
+    "heading": 2.8379,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/fr/W206325947",
+    "source": "https://www.openstreetmap.org/way/206325947",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z is the nave's gabled public frontage. The named OSM church footprint supplies the anchor. Native review must align the tall west-side visual marker and the actual road approach. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 206325947 (Cathédrale Saint-Jean-Baptiste de Bonzola) fixes the place, the axis and the plan: a long nave, a transept near the south end and a short choir. Local +Z is the entrance front with the tower on its left. The front stands on the north-northeast edge of the outline, 17.4 degrees east of north: this end has the long nave arm and faces the mapped forecourt loop and the roundabout Rond-Point de la Cathedral, and the shadows in the photograph fit no other end on its stated date in July 2025."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,42 +46,46 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "brick": {
-        "graph": "brick_longformat",
-        "slot": "wall",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "roof": {
-        "graph": "metal_corrugated",
-        "slot": "roof",
-        "roughness": 0.84,
-        "metallic": 0.07
-      },
-      "concrete": {
-        "graph": "concrete_plain",
+      "base": {
         "slot": "foundation",
-        "roughness": 0.88,
-        "metallic": 0
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
       },
       "trim": {
-        "graph": "stone_sandstone",
         "slot": "trim",
-        "roughness": 0.89,
-        "metallic": 0
+        "graph": "brick",
+        "roughness": 0.92
       },
-      "door": {
-        "graph": "wood_plain",
+      "coping": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.8
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.8,
+        "metallic": 0.08
+      },
+      "dark": {
         "slot": "door",
-        "roughness": 0.83,
-        "metallic": 0
-      },
-      "glass": {
         "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      },
+      "window": {
         "slot": "window",
-        "roughness": 0.54,
-        "metallic": 0.08,
-        "name": "Dark blue-green chapel glazing"
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
       }
     },
     "authoredLevels": {
@@ -89,117 +93,136 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "brick": {
-            "graph": "brick_longformat",
-            "slot": "wall",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "metal_corrugated",
-            "slot": "roof",
-            "roughness": 0.84,
-            "metallic": 0.07
-          },
-          "concrete": {
-            "graph": "concrete_plain",
+          "base": {
             "slot": "foundation",
-            "roughness": 0.88,
-            "metallic": 0
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
           },
           "trim": {
-            "graph": "stone_sandstone",
             "slot": "trim",
-            "roughness": 0.89,
-            "metallic": 0
+            "graph": "brick",
+            "roughness": 0.92
           },
-          "door": {
-            "graph": "wood_plain",
+          "coping": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8,
+            "metallic": 0.08
+          },
+          "dark": {
             "slot": "door",
-            "roughness": 0.83,
-            "metallic": 0
-          },
-          "glass": {
             "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "window": {
             "slot": "window",
-            "roughness": 0.54,
-            "metallic": 0.08,
-            "name": "Dark blue-green chapel glazing"
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The open photographs show the front, two sides of the tower and the start of the right-hand side. The left side repeats the right one.",
+    "Transept, choir, rear and all roofs are plain volumes on the mapped outline, because no open photograph shows them.",
+    "Sizes come from one fitted photograph, scaled by the people in it and the mapped outline; they may be wrong by about eight percent."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front-corner-from-the-forecourt",
       "position": [
-        64,
-        36,
-        81
+        30,
+        3,
+        62
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -1,
+        11,
+        18
       ],
-      "fov": 45
+      "fov": 48
     },
     {
-      "name": "reverse-overview",
+      "name": "portal-and-porch-block",
       "position": [
-        -61,
-        36,
-        -73
-      ],
-      "lookAt": [
-        0,
-        13,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        14,
-        10,
+        15,
+        2.2,
         42
+      ],
+      "lookAt": [
+        -0.5,
+        6.5,
+        22
+      ],
+      "fov": 55
+    },
+    {
+      "name": "tower-and-left-side",
+      "position": [
+        -46,
+        12,
+        56
       ],
       "lookAt": [
         -2,
         10,
-        19
+        6
       ],
-      "fov": 45
+      "fov": 42
+    },
+    {
+      "name": "transept-and-choir",
+      "position": [
+        46,
+        24,
+        -62
+      ],
+      "lookAt": [
+        0,
+        6,
+        -6
+      ],
+      "fov": 42
     }
   ],
   "size": [
-    38.70000076293945,
-    31.1299991607666,
-    55.10000038146973
+    25.34000015258789,
+    34.39999961853027,
+    62
   ],
   "actualBounds": {
     "min": [
-      -19.350000381469727,
-      0,
-      -29
+      -12.670000076293945,
+      -4,
+      -31.649999618530273
     ],
     "max": [
-      19.350000381469727,
-      31.1299991607666,
-      26.100000381469727
+      12.670000076293945,
+      30.399999618530273,
+      30.350000381469727
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -209,26 +232,31 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "door",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 921,
-    "vertices": 1707,
-    "materials": 6,
-    "bytes": 76224,
-    "sha256": "sha256:5e250724b31c51bea1f59933b53ba3d25af05cf2d21ce50b3bc5b28e92b82ca3"
+    "triangles": 5901,
+    "vertices": 12795,
+    "materials": 8,
+    "bytes": 535964,
+    "sha256": "sha256:f901398299f3c4701a4699ca1ac5bcd45aa5a9eb151ac020a02860a849b0eb97"
   }
 }

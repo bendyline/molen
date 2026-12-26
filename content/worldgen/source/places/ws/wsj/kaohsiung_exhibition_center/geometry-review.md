@@ -1,16 +1,7 @@
 # Kaohsiung Exhibition Center exterior review
 
-Kaohsiung Exhibition Center follows the retained R6464911 plan. The two exhibition volumes and their triangular wave roof shelter an open public street. The harbor ramp joins the mapped footway, and the city ramp meets the existing verge without crossing the service road or light railway. The public passage stays open and the own-building cutout preserves the harbor edge, adjacent buildings and regional routes. All 23 recorded foundation points reached the retained ground, and six sampled approach toes are within 4 cm above its visible surface.
+The roof edge follows OpenStreetMap relation 6464911. The cross section with a low south vault, a valley and a high north vault comes from cameras solved on two open photographs and from satellite laser heights; see [open sources and estimates](reference-rights/open-review.md). Both ends are open steel edges with the glass set back below them. The model stands on one level, as the hall does on its quay.
 
-The medium-fi cladding pattern and exterior approaches are representative. The retained waterfront terrain falls sharply below the real building platform, so the approaches include simplified raised paving and retaining edges. The placement keeps native paths and paving where they meet these modeled surfaces. Low native ground cover remains near the city toe. The quay, park, rail equipment and interiors are outside the model scope.
+The older [placement review](native-placement-review.json) was written for the former single-dome model with its ramps. Its terrain readings come from harbor soundings and no longer support a ground height.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 599 |
-| district | 3947 |
-| street | 13227 |
-| closeup | 17931 |
-
-Source sha256:19bcd9ddb22a582212f0ec74282ef8e6807bbe5f7015f1d8eb2c86baf352de67. Runtime sha256:e0d85df3315c73063aa6b449d961dd74231c03ba701875a4ddb8e79b86ff00c4.
-
-[Native geographic placement review](native-placement-review.json)
+The closeup and street levels share the panel grid. District and skyline carry the mean color of the panels they stand for.

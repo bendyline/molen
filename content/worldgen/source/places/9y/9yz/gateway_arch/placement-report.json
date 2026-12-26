@@ -2,7 +2,10 @@
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.gateway_arch",
   "inputHash": "sha256:7069e62bfcdcda60dcdaaf4e85bbddaeca61e0ecaf7fa16f208b6480372d32e6",
-  "placementHash": "sha256:5ea046f925452493cb255dc602b74c6df3b8ed7875221c3f2a54790b4404fa05",
+  "placementHash": "sha256:3fd8aa0247de93d2530fcd82c0a04c39e781af21ea71b003f643c38cb7bdb843",
+  "sourceHash": "sha256:f2e47a0db5fb4403c14993ae5cb0c0c92c7c3d846340b6be3f14f1cd6e9d6b7d",
+  "runtimeHash": "sha256:2f64c730ea83c3709ea2bcb4f973b1f264896f2ee98d7fb26f7a6dde4dcacf09",
+  "modelStamp": "3e9fd68d17b08314",
   "entry": {
     "id": "gateway.arch",
     "title": "Gateway Arch",
@@ -44,11 +47,11 @@
     },
     "terrainReference": {
       "anchor": [
-        -90.1849746,
-        38.624611275
+        -90.1846901623473,
+        38.625310116527295
       ],
-      "modelHeight": 0,
-      "basis": "The host ground at the anchor, the midpoint between the feet, is the steel-foot upper plaza datum (model Y 0), as the preview already stood the arch; added with the building cutout, which needs an explicit vertical reference."
+      "modelHeight": 0.025,
+      "basis": "The shared plane of the closed steel foot caps uses the inside corner of the north foot. This is the low terrain contact visible on both one-meter USGS 3DEP surveys. The comparable south corner corroborates the choice. A 25 mm seating allowance keeps the steel closed against the interpolated host surface without altering the map or plaza terrain."
     },
     "bounds": [
       -90.18544357504773,
@@ -56,10 +59,1367 @@
       -90.18450562495228,
       38.625503543157386
     ],
-    "minLevel": 11,
+    "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/951594314",
-    "note": "Fresh attributed OSM API map retrieved2026-10-10 contains exactQ2027162 node4004558403 and named Gateway Arch relation12813920/outerway951594314. Four ground outer-foot corners 8808017978,8808017979,8808017966,8808017965 were rigidly fit to the NPS equation without scaling: anchor[-90.1849746,38.624611275],heading1.262928261877rad,maximum residual1.015m. Native+X points17.640°east of north; native+Z points east-southeast. The former due-north assumption is corrected. Relation park-QID discrepancy is explicit, not treated as exact identity. Current NPS exterior photograph and retained primary HSR pages34/70/90/91 were actually inspected. Ground0 is the steel-foot upper plaza datum; lower exit courts are separate site structures. Approximate3m/2° registration, not a survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The OSM four-corner rigid registration is unchanged. The host reference now comes from a sampled steel-foot contact. The two lower exit courts and the separate museum remain site context."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-22",
+  "review": "Passed geographic placement of the steel arch and its two land contacts in the current native Earth preview.",
+  "previousPlacementProposal": {
+    "format": "molen/structure-placement-report@1",
+    "assetId": "molen.worldgen.structure.gateway_arch",
+    "inputHash": "sha256:7069e62bfcdcda60dcdaaf4e85bbddaeca61e0ecaf7fa16f208b6480372d32e6",
+    "placementHash": "sha256:5ea046f925452493cb255dc602b74c6df3b8ed7875221c3f2a54790b4404fa05",
+    "entry": {
+      "id": "gateway.arch",
+      "title": "Gateway Arch",
+      "asset": "molen.worldgen.structure.gateway_arch",
+      "anchor": [
+        -90.1849746,
+        38.624611275
+      ],
+      "heading": 1.262928261877,
+      "datum": "terrain",
+      "elevation": 0,
+      "orientation": "fixed",
+      "mapIdentity": {
+        "wikidata": "Q2027162",
+        "maxDistance": 80
+      },
+      "replaceFootprint": false,
+      "buildingCutout": {
+        "outline": [
+          [
+            -100,
+            -11
+          ],
+          [
+            100,
+            -11
+          ],
+          [
+            100,
+            11
+          ],
+          [
+            -100,
+            11
+          ]
+        ],
+        "minimumCoverage": 0.9,
+        "basis": "OSM relation 12813920 maps the arch itself as a 192 m building (building=yes, height=192, building:shape=arch, roof:shape=round) on outer way 951594314, the arch's ground plan from foot to foot (native X -95.4 to 95.5 m, Z -8.1 to 8.5 m). The host extruded that strip into a solid wall around the model (Qualla World Render, 2026-12-17). Only a building covering 90% of this strip is replaced; the plaza, the museum and every other mapped building stay."
+      },
+      "terrainReference": {
+        "anchor": [
+          -90.1849746,
+          38.624611275
+        ],
+        "modelHeight": 0,
+        "basis": "The host ground at the anchor, the midpoint between the feet, is the steel-foot upper plaza datum (model Y 0), as the preview already stood the arch; added with the building cutout, which needs an explicit vertical reference."
+      },
+      "bounds": [
+        -90.18544357504773,
+        38.62371900684261,
+        -90.18450562495228,
+        38.625503543157386
+      ],
+      "minLevel": 11,
+      "status": "preview",
+      "source": "https://www.openstreetmap.org/way/951594314",
+      "note": "Fresh attributed OSM API map retrieved2026-10-10 contains exactQ2027162 node4004558403 and named Gateway Arch relation12813920/outerway951594314. Four ground outer-foot corners 8808017978,8808017979,8808017966,8808017965 were rigidly fit to the NPS equation without scaling: anchor[-90.1849746,38.624611275],heading1.262928261877rad,maximum residual1.015m. Native+X points17.640°east of north; native+Z points east-southeast. The former due-north assumption is corrected. Relation park-QID discrepancy is explicit, not treated as exact identity. Current NPS exterior photograph and retained primary HSR pages34/70/90/91 were actually inspected. Ground0 is the steel-foot upper plaza datum; lower exit courts are separate site structures. Approximate3m/2° registration, not a survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    },
+    "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  },
+  "previousPlacementHash": "sha256:5ea046f925452493cb255dc602b74c6df3b8ed7875221c3f2a54790b4404fa05",
+  "referenceRights": [
+    {
+      "url": "https://www.openstreetmap.org/relation/12813920/history/12",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "retrieved": "2026-12-22",
+      "dataUrl": "https://api.openstreetmap.org/api/0.6/relation/12813920/full.json",
+      "localEvidenceHash": "sha256:b7a9d91be48114319bad0de28961527e02b6fd2d0d8a0b921fc5b3faa0449ab0",
+      "facts": "Exact four exterior foot-corner nodes and closed outer way 951594314 v9. The named relation uses the park Wikidata tag Q45234. The separate v4 node 4004558403 carries exact Arch Q2027162."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1265941523/history/2",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "retrieved": "2026-12-22",
+      "localEvidenceHash": "sha256:97de73b186ede92b13d936ba54f0ac2d3bc729e39fedda8727be81395dd1bc1b",
+      "facts": "Both separate paved areas 1265941523 and 1265941524 v2 and nearby steps, paths, and retaining walls establish the two public approaches. Museum location is a separate node 1246378434 v9."
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/IL_HicksDome_FluorsparDistrict_2019_D19/TIFF/USGS_1M_15_x74y428_IL_HicksDome_FluorsparDistrict_2019_D19.tif",
+      "license": "US public domain",
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "attribution": "U.S. Geological Survey 3D Elevation Program",
+      "retrieved": "2026-12-22",
+      "lastUpdated": "2022-04-06T23:01:59.991-06:00",
+      "title": "USGS 1 Meter 15 x74y428 IL_HicksDome_FluorsparDistrict_2019_D19",
+      "metadataUrl": "https://www.fisheries.noaa.gov/inport/item/70658",
+      "localEvidenceHash": "sha256:919066fac7a3c91d7d00aa05fd8047992d88caa6896ad1d60335a57066728656",
+      "facts": "Independent one-meter bare-earth samples cover both steel feet and central terrace. Compare relative contact heights only. Raster samples immediately adjacent to steel include interpolated values and nearby ground slope."
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MO_SaintLouis_2017/TIFF/USGS_one_meter_x74y428_MO_SaintLouis_2017.tif",
+      "license": "US public domain",
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "attribution": "U.S. Geological Survey 3D Elevation Program",
+      "retrieved": "2026-12-22",
+      "lastUpdated": "2020-11-17T14:23:37.879-07:00",
+      "title": "USGS one meter x74y428 MO SaintLouis 2017",
+      "metadataUrl": "https://lidar.msdis.missouri.edu/arcgis/rest/services/MO_StLouis_2017_B17_DEM_UTM/ImageServer",
+      "localEvidenceHash": "sha256:55dfc6c63281ff3f490d72d51db3f44e03e817095fe202f457a26b8e5b226e88",
+      "facts": "Independent one-meter bare-earth samples cover both steel feet and central terrace. Compare relative contact heights only. Raster samples immediately adjacent to steel include interpolated values and nearby ground slope."
+    },
+    {
+      "url": "https://npgallery.nps.gov/AssetDetail/cd130dd9-9af9-4399-96ab-3df596b45596",
+      "license": "US public domain, NPS Full Granting Rights",
+      "licenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "attribution": "U.S. National Park Service / Sue Ford",
+      "retrieved": "2026-12-22",
+      "localEvidenceHash": "sha256:fb830ad8f2379f59c965d9d7d5d2cd3304f5a9e5b8181dfbe1537b7d929eefcd",
+      "facts": "Full steel silhouette above planted and sloping public park context."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gateway_Arch_St_Louis_MO.jpg",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Daniel Haim / Wikimedia Commons",
+      "photographed": "2018-09-05",
+      "retrieved": "2026-12-22",
+      "localEvidenceHash": "sha256:d7a5c138236bcff9eaead4f3bfc065b59f23c92142c71e7bb0927875917208fb",
+      "facts": "Published daylight image shows the curved steel faces, south reflecting pond, planted slope, low paved pond edge and terrestrial context."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St._Louis_gateway_arch_underside_view_southern_leg.jpg",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Vetrenarisisum / Wikimedia Commons",
+      "photographed": "2026-04-10",
+      "retrieved": "2026-12-22",
+      "localEvidenceHash": "sha256:64cd83af6d3c5afd765bfc1023e5dca5db3a8a093fb485cf9640bc683c1e2a83",
+      "facts": "Separate inclined steel faces, tapered profile and brushed finish from underneath the south leg in daylight."
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "attribution": "Mapzen; terrain data courtesy of the U.S. Geological Survey; NOAA ETOPO1; Global ETOPO1 terrain data, U.S. National Oceanic and Atmospheric Administration; Natural Resources Canada CDEM; Canada terrain data contains information licensed under the Open Government Licence – Canada",
+      "license": "Mapzen Terrain Tiles source attribution",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "retrieved": "2026-12-22",
+      "localEvidenceHash": "sha256:d978b76c1abd27d552d0681272a700134efe0533645b726a88e2789be114274e",
+      "facts": "Actual preview elevation source for independently reproducible local sampling by package level. The numerical host surface stays distinct from independent one-meter USGS observations."
+    },
+    {
+      "url": "https://build.protomaps.com/20261217.pmtiles",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL-1.0 and companion open basemap sources",
+      "licenseUrl": "https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md",
+      "components": [
+        {
+          "source": "OpenStreetMap",
+          "license": "ODbL-1.0",
+          "attribution": "© OpenStreetMap contributors",
+          "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "appliesTo": "roads, buildings, water, landuse, earth, boundaries, places, pois"
+        },
+        {
+          "source": "Daylight Landcover, derived from ESA WorldCover",
+          "license": "CC-BY-4.0",
+          "attribution": "© ESA WorldCover project; contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "appliesTo": "landcover layer, zoom 0-7"
+        },
+        {
+          "source": "Natural Earth",
+          "license": "public domain",
+          "attribution": "Natural Earth",
+          "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "appliesTo": "low-zoom context attributes in boundaries/places and the places minzoom configuration"
+        }
+      ],
+      "retrieved": "2026-12-22",
+      "localEvidenceHash": "sha256:091e99a7b2adb290869707b34aff99c89278b59f8659ecb7a83f44622dd68400",
+      "facts": "Native mapped context and exact generic building cutout audit under the Dec 17 Protomaps archive."
+    }
+  ],
+  "mapControl": {
+    "arch": {
+      "id": 12813920,
+      "version": 12,
+      "wikidata": "Q45234"
+    },
+    "outer": {
+      "id": 951594314,
+      "version": 9,
+      "points": [
+        [
+          -96.03033652500827,
+          7.22790282749046
+        ],
+        [
+          -96.0038580378021,
+          -7.236018413582418
+        ],
+        [
+          -91.68367117423527,
+          -5.662063370805889
+        ],
+        [
+          -86.45075594196781,
+          -4.597358996251145
+        ],
+        [
+          -84.7706226861967,
+          -4.419781160073555
+        ],
+        [
+          -82.89703557796113,
+          -4.2215839384358596
+        ],
+        [
+          -78.124345933329,
+          -3.685857917531422
+        ],
+        [
+          -77.3240435930676,
+          -3.593550759485776
+        ],
+        [
+          -76.1208207852795,
+          -3.5198522376186006
+        ],
+        [
+          -72.30708923677764,
+          -3.2815108111356324
+        ],
+        [
+          -67.20796686800587,
+          -2.9682206738117394
+        ],
+        [
+          -66.15312745293875,
+          -2.920347020667027
+        ],
+        [
+          -61.30563510700485,
+          -2.7004369811430706
+        ],
+        [
+          -55.86710260377753,
+          -2.458568143706925
+        ],
+        [
+          -54.799018067079984,
+          -2.4057802081908637
+        ],
+        [
+          -53.64870097555392,
+          -2.388266395124637
+        ],
+        [
+          -51.34806637047739,
+          -2.353238903186833
+        ],
+        [
+          -46.603681281703416,
+          -2.2739359919196183
+        ],
+        [
+          -41.835441401413576,
+          -2.1930924413464226
+        ],
+        [
+          -39.54541237660778,
+          -2.1546926057751676
+        ],
+        [
+          -37.06186136597022,
+          -2.1321988409662573
+        ],
+        [
+          -32.823640138834506,
+          -2.101843554509717
+        ],
+        [
+          -27.225695716986444,
+          -2.056679437031864
+        ],
+        [
+          -24.121911573365225,
+          -2.0306355653099413
+        ],
+        [
+          -22.261154865665784,
+          -2.0565072548891132
+        ],
+        [
+          -17.063223822987478,
+          -2.1305481155046007
+        ],
+        [
+          -11.923603254223561,
+          -2.2042993973363956
+        ],
+        [
+          -7.504958402705363,
+          -2.2678187190115775
+        ],
+        [
+          -0.8993879298502285,
+          -2.433546558762821
+        ],
+        [
+          4.547822730470935,
+          -2.5686010595899256
+        ],
+        [
+          6.899013169536082,
+          -2.6317827641177853
+        ],
+        [
+          10.077269733674724,
+          -2.738930890318128
+        ],
+        [
+          15.8347037676291,
+          -2.9269999889322507
+        ],
+        [
+          21.708768762657645,
+          -3.115651421291421
+        ],
+        [
+          23.25681641468156,
+          -3.1698516524357543
+        ],
+        [
+          27.0210519651801,
+          -3.3811949154156506
+        ],
+        [
+          32.33604074779842,
+          -3.674976570778213
+        ],
+        [
+          36.92734813556661,
+          -3.9302880717856645
+        ],
+        [
+          38.133489104597906,
+          -3.9944066821972797
+        ],
+        [
+          41.32770311720548,
+          -4.124880830628577
+        ],
+        [
+          45.9613154600952,
+          -4.32063680767191
+        ],
+        [
+          50.87325535340273,
+          -4.522761408936027
+        ],
+        [
+          52.325897567684095,
+          -4.583128564568547
+        ],
+        [
+          53.537378447916545,
+          -4.667197045647054
+        ],
+        [
+          55.65282492266516,
+          -4.810558374552013
+        ],
+        [
+          60.941409799042724,
+          -5.1506998460892905
+        ],
+        [
+          66.7177936342511,
+          -5.53643948082706
+        ],
+        [
+          71.92698803246222,
+          -5.942595973747382
+        ],
+        [
+          77.84399392709608,
+          -6.400428229097582
+        ],
+        [
+          78.55707316942794,
+          -6.435527124884153
+        ],
+        [
+          80.66982315961354,
+          -6.550653187665716
+        ],
+        [
+          81.56581797991787,
+          -6.598285550357719
+        ],
+        [
+          84.63287785596043,
+          -6.7613350117249915
+        ],
+        [
+          85.16304220880815,
+          -6.783900663439663
+        ],
+        [
+          89.87424435037805,
+          -7.36024049414311
+        ],
+        [
+          90.81807974407478,
+          -7.4778408158268626
+        ],
+        [
+          95.91403381130601,
+          -8.27690888408527
+        ],
+        [
+          96.12216107564322,
+          8.284388417122148
+        ],
+        [
+          91.27823086640981,
+          7.524914758214123
+        ],
+        [
+          89.21101912959037,
+          7.379160045596137
+        ],
+        [
+          85.15079043796135,
+          7.100562064756016
+        ],
+        [
+          84.63927534453073,
+          7.071567913247694
+        ],
+        [
+          81.0110321685707,
+          6.829000874788971
+        ],
+        [
+          80.00921973339219,
+          6.764265789642071
+        ],
+        [
+          78.62312924488559,
+          6.666581709195995
+        ],
+        [
+          77.50205370764893,
+          6.594139972765966
+        ],
+        [
+          72.1854110968197,
+          6.33176468077076
+        ],
+        [
+          67.15500317904726,
+          6.087884311010264
+        ],
+        [
+          66.91647674348388,
+          6.072471088880096
+        ],
+        [
+          61.0885273945196,
+          5.671524017088494
+        ],
+        [
+          55.80919171279613,
+          5.306026447294334
+        ],
+        [
+          53.51670548947259,
+          5.149770621010704
+        ],
+        [
+          52.273734462376346,
+          5.061333332615632
+        ],
+        [
+          51.08367252850451,
+          5.029079677265814
+        ],
+        [
+          46.10077977104366,
+          4.897853784147138
+        ],
+        [
+          41.53135671601369,
+          4.781168618131922
+        ],
+        [
+          38.0671943383004,
+          4.687198286177759
+        ],
+        [
+          37.06268397469571,
+          4.650698925294304
+        ],
+        [
+          32.432450289291545,
+          4.4529648012629135
+        ],
+        [
+          27.09718407709087,
+          4.242141149876949
+        ],
+        [
+          23.214356974026757,
+          4.080526307575613
+        ],
+        [
+          21.685092506546493,
+          4.0101165666556025
+        ],
+        [
+          15.806562268347061,
+          3.7438904515941642
+        ],
+        [
+          10.084394616873563,
+          3.4918260418310028
+        ],
+        [
+          7.015261612150612,
+          3.354378429179057
+        ],
+        [
+          4.563524883482376,
+          3.321768409465098
+        ],
+        [
+          -0.7667227692229429,
+          3.2736160316162266
+        ],
+        [
+          -7.660755048637463,
+          3.1934084225051085
+        ],
+        [
+          -11.880472343848059,
+          3.1845471283502693
+        ],
+        [
+          -17.05968978542599,
+          3.170503933239435
+        ],
+        [
+          -22.215051900343376,
+          3.158001210201959
+        ],
+        [
+          -23.980331668522847,
+          3.153513293056055
+        ],
+        [
+          -27.227363648783655,
+          3.191271035331485
+        ],
+        [
+          -32.8122639980022,
+          3.260596510155475
+        ],
+        [
+          -37.09305231258829,
+          3.316784222172867
+        ],
+        [
+          -39.571399004230294,
+          3.3473912846562914
+        ],
+        [
+          -41.81919442666534,
+          3.405073451988766
+        ],
+        [
+          -46.60634960854843,
+          3.5218894664145495
+        ],
+        [
+          -51.34843296254783,
+          3.6334995625389244
+        ],
+        [
+          -53.68899944288531,
+          3.693303075571647
+        ],
+        [
+          -54.860600148212185,
+          3.7190607864681144
+        ],
+        [
+          -55.89705978601595,
+          3.7657281876695645
+        ],
+        [
+          -61.357744751406265,
+          4.0419564466411835
+        ],
+        [
+          -66.26968952633665,
+          4.280586391438392
+        ],
+        [
+          -66.82106176818012,
+          4.309895695025437
+        ],
+        [
+          -72.44863920638213,
+          4.538806729978418
+        ],
+        [
+          -76.15175021733536,
+          4.685083969504678
+        ],
+        [
+          -78.25385438989602,
+          4.796824889156355
+        ],
+        [
+          -78.52954014537387,
+          4.811479424746608
+        ],
+        [
+          -84.8866575336258,
+          5.391005740394895
+        ],
+        [
+          -85.22862907928663,
+          5.417611779292905
+        ],
+        [
+          -86.17237843510455,
+          5.498680947596938
+        ],
+        [
+          -91.71871467729655,
+          6.240189968835939
+        ]
+      ]
+    },
+    "identity": {
+      "id": 4004558403,
+      "version": 4,
+      "wikidata": "Q2027162"
+    },
+    "mapCorners": [
+      {
+        "id": 8808017978,
+        "version": 2,
+        "coordinate": [
+          -90.1847311,
+          38.6254549
+        ],
+        "modelCorner": [
+          96.01235787489844,
+          -8.24278271679639
+        ],
+        "mappedPoint": [
+          95.91403381130601,
+          -8.27690888408527
+        ],
+        "residualM": 0.10407793606310921
+      },
+      {
+        "id": 8808017979,
+        "version": 2,
+        "coordinate": [
+          -90.1845489,
+          38.6254116
+        ],
+        "modelCorner": [
+          96.01235787489844,
+          8.24278271679639
+        ],
+        "mappedPoint": [
+          96.12216107564322,
+          8.284388417122148
+        ],
+        "residualM": 0.11742136600037902
+      },
+      {
+        "id": 8808017966,
+        "version": 2,
+        "coordinate": [
+          -90.1853884,
+          38.6238091
+        ],
+        "modelCorner": [
+          -96.01235787489844,
+          -8.24278271679639
+        ],
+        "mappedPoint": [
+          -96.0038580378021,
+          -7.236018413582418
+        ],
+        "residualM": 1.0068001834806042
+      },
+      {
+        "id": 8808017965,
+        "version": 2,
+        "coordinate": [
+          -90.18523,
+          38.6237695
+        ],
+        "modelCorner": [
+          -96.01235787489844,
+          8.24278271679639
+        ],
+        "mappedPoint": [
+          -96.03033652500827,
+          7.22790282749046
+        ],
+        "residualM": 1.0150391231757454
+      }
+    ],
+    "maximumVertexResidualM": 1.0150391231757454
+  },
+  "cutoutTiles": [
+    {
+      "tile": {
+        "level": 10,
+        "x": 255,
+        "y": 392
+      },
+      "generalized": false,
+      "removedArchComponents": 0,
+      "retainedUnrelatedComponentsInModifiedGroups": [],
+      "priorFeatures": 0,
+      "afterFeatures": 0
+    },
+    {
+      "tile": {
+        "level": 11,
+        "x": 510,
+        "y": 785
+      },
+      "generalized": true,
+      "removedArchComponents": 0,
+      "retainedUnrelatedComponentsInModifiedGroups": [],
+      "priorFeatures": 3,
+      "afterFeatures": 3
+    },
+    {
+      "tile": {
+        "level": 12,
+        "x": 1021,
+        "y": 1570
+      },
+      "generalized": true,
+      "removedArchComponents": 0,
+      "retainedUnrelatedComponentsInModifiedGroups": [],
+      "priorFeatures": 7,
+      "afterFeatures": 7
+    },
+    {
+      "tile": {
+        "level": 13,
+        "x": 2043,
+        "y": 3141
+      },
+      "generalized": true,
+      "removedArchComponents": 1,
+      "retainedUnrelatedComponentsInModifiedGroups": [],
+      "priorFeatures": 22,
+      "afterFeatures": 21
+    },
+    {
+      "tile": {
+        "level": 14,
+        "x": 4087,
+        "y": 6283
+      },
+      "generalized": true,
+      "removedArchComponents": 3,
+      "retainedUnrelatedComponentsInModifiedGroups": [
+        {
+          "id": 35184853205770,
+          "index": 0
+        },
+        {
+          "id": 35184853205770,
+          "index": 1
+        }
+      ],
+      "priorFeatures": 61,
+      "afterFeatures": 59
+    },
+    {
+      "tile": {
+        "level": 15,
+        "x": 8175,
+        "y": 12566
+      },
+      "generalized": false,
+      "removedArchComponents": 4,
+      "retainedUnrelatedComponentsInModifiedGroups": [],
+      "priorFeatures": 77,
+      "afterFeatures": 73
+    },
+    {
+      "tile": {
+        "level": 15,
+        "x": 8175,
+        "y": 12567
+      },
+      "generalized": false,
+      "removedArchComponents": 33,
+      "retainedUnrelatedComponentsInModifiedGroups": [],
+      "priorFeatures": 59,
+      "afterFeatures": 26
+    }
+  ],
+  "captureReportHash": "sha256:771fc14296147f12fd36027eb06d3d38b56ff564d2f5eb0d78870ed4dead8fdf",
+  "frames": [
+    {
+      "name": "north-steel-foot-and-plaza",
+      "level": 15,
+      "camera": {
+        "x": -7843164.148669932,
+        "y": 138.45,
+        "z": -3646996.9584380006,
+        "yaw": 2.7798217728356636,
+        "pitch": -0.043
+      },
+      "imageHash": "sha256:1200842303d63ed6f26df85173f514429b217c026330b218de5ca3d1c53456a5",
+      "observation": "The triangular north steel foot meets the paving continuously where the old preview showed a visible gap. Adjacent paths, lawn and furnishings remain readable.",
+      "active": true,
+      "elevation": 134.66269548471047,
+      "triangles": [
+        9,
+        50319
+      ],
+      "samples": {
+        "south steel contact": [
+          -0.969,
+          -0.086
+        ],
+        "north steel contact": [
+          -1.003,
+          -0.025
+        ]
+      }
+    },
+    {
+      "name": "south-steel-foot-and-plaza",
+      "level": 15,
+      "camera": {
+        "x": -7843229.514486218,
+        "y": 138.45,
+        "z": -3646784.791579842,
+        "yaw": -2.1543107832619484,
+        "pitch": -0.043
+      },
+      "imageHash": "sha256:93fd230411ecc5992f7199f5abd4094e742476dfc1a6601f2ce122fe1a3792a3",
+      "observation": "The south steel face and triangular corner meet the paving. The separate path, benches and planting mark the approach.",
+      "active": true,
+      "elevation": 134.66269548471047,
+      "triangles": [
+        50319,
+        9
+      ],
+      "samples": {
+        "south steel contact": [
+          -0.969,
+          -0.086
+        ],
+        "north steel contact": [
+          -1.003,
+          -0.025
+        ]
+      }
+    },
+    {
+      "name": "two-feet-museum-and-river",
+      "level": 15,
+      "camera": {
+        "x": -7843529.552108933,
+        "y": 256,
+        "z": -3647006.1169463857,
+        "yaw": 0.33232801751227387,
+        "pitch": -0.13070962172550235
+      },
+      "imageHash": "sha256:3fc6b81866ccbbf89ee443b6e1bb2286c76f4b49b4a397ff1233c0a423dd22f6",
+      "observation": "The intact catenary rises from both sides of the open terrace. The curved museum forecourt stays a separate feature on the west, with the Mississippi River beyond the park.",
+      "active": true,
+      "elevation": 134.66269548471047,
+      "triangles": [
+        4,
+        798
+      ],
+      "samples": {
+        "south steel contact": [
+          -0.969,
+          -0.086
+        ],
+        "north steel contact": [
+          -1.003,
+          -0.025
+        ]
+      }
+    },
+    {
+      "name": "arch-silhouette-from-river",
+      "level": 15,
+      "camera": {
+        "x": -7842769.757834422,
+        "y": 217,
+        "z": -3646699.4601641363,
+        "yaw": -2.723963424606166,
+        "pitch": 0.014198792717278934
+      },
+      "imageHash": "sha256:0b4ed7682523c4f29f48c4d0967c7885531852f7e5f767700d089df54b73bb4b",
+      "observation": "The pale steel silhouette remains complete above the paved St. Louis embankment, landscaped strip and downtown blocks. The open center and both independent legs sit over the park.",
+      "active": true,
+      "elevation": 134.66269548471047,
+      "triangles": [
+        798,
+        4
+      ],
+      "samples": {
+        "south steel contact": [
+          -0.969,
+          -0.086
+        ],
+        "north steel contact": [
+          -1.003,
+          -0.025
+        ]
+      }
+    },
+    {
+      "name": "arch-on-terminal-z12",
+      "level": 12,
+      "camera": {
+        "x": -7842787.438196963,
+        "y": 221,
+        "z": -3646742.858101556,
+        "yaw": -2.7946141076163804,
+        "pitch": 0.002172247197690175
+      },
+      "imageHash": "sha256:b22efbfba9738c75a9c09099b5772403dd888009336e325f6c646a46b0323601",
+      "observation": "The arch is still active at the coarsest retained package level. The complete steel profile and two feet are visible in the simplified park with separate river and city context.",
+      "active": true,
+      "elevation": 136.19099406344915,
+      "triangles": [
+        794
+      ],
+      "samples": {
+        "south steel contact": [
+          -0.104,
+          0.054
+        ],
+        "north steel contact": [
+          -0.069,
+          0.13
+        ]
+      }
+    },
+    {
+      "name": "arch-on-terminal-z11",
+      "level": 11,
+      "camera": {
+        "x": -7842748.97220816,
+        "y": 221,
+        "z": -3646728.52808281,
+        "yaw": -2.793825614581062,
+        "pitch": 0.0019944167997529285
+      },
+      "imageHash": "sha256:f2f2cc37d80f6501ee325840a525eeff2fe6e9cde70ebfa3e800bf6cfb709749",
+      "observation": "The coarser package omits the arch itself and still shows the simplified landscaped riverfront, ponds and city blocks. Near-foot diagnostic views at this level showed a floating north corner and the terrain covering part of the south approach.",
+      "active": false,
+      "elevation": null,
+      "triangles": [],
+      "samples": {}
+    },
+    {
+      "name": "arch-on-terminal-z10",
+      "level": 10,
+      "camera": {
+        "x": -7842618.629642066,
+        "y": 228,
+        "z": -3646679.736634149,
+        "yaw": -2.791562090208098,
+        "pitch": -0.007805398464139186
+      },
+      "imageHash": "sha256:85a3f546e37197cdbe62ca269c031fb7d100545a301485ac48bb6b9652f7ccc4",
+      "observation": "The broad package retains the Mississippi River and generic green riverfront. The custom arch is absent at this level, where the terrain grid distorts the grade between the feet by about 11 m.",
+      "active": false,
+      "elevation": null,
+      "triangles": [],
+      "samples": {}
+    }
+  ],
+  "elevation": {
+    "priorFrame": {
+      "imageHash": "sha256:3bb425ced55cff6832f731c678a3375c84dc3841a0b56b32e65b09452b6d052f",
+      "active": true,
+      "elevation": 136.3539246039606,
+      "triangles": [
+        50319,
+        9
+      ],
+      "samples": {
+        "south steel contact": [
+          0.722,
+          1.605
+        ],
+        "north steel contact": [
+          0.688,
+          1.666
+        ]
+      }
+    },
+    "olderTierEvidence": [
+      {
+        "name": "arch-on-terminal-z11",
+        "imageHash": "sha256:d6857c3e831748e20b92b4392b47fa1b96646d5cf52342faf3b3ba348f76bac5",
+        "active": true,
+        "elevation": 133.48631628241796,
+        "triangles": [
+          794
+        ],
+        "samples": {
+          "south steel contact": [
+            -1.279,
+            1.83
+          ],
+          "north steel contact": [
+            -1.286,
+            1.461
+          ]
+        }
+      },
+      {
+        "name": "arch-on-terminal-z10",
+        "imageHash": "sha256:56360180dc03cab9e2969047418147f57eafe9bea907ffbf1853ce77e375f7ca",
+        "active": true,
+        "elevation": 122.89203601748481,
+        "triangles": [
+          794
+        ],
+        "samples": {
+          "south steel contact": [
+            -9.374,
+            -6.728
+          ],
+          "north steel contact": [
+            -0.025,
+            1.673
+          ]
+        }
+      },
+      {
+        "name": "south-contact-terminal-z11",
+        "imageHash": "sha256:fd8bc7092703c1291d6767c8e17127dd425f1f455cbda9ce2e969d38424b2590",
+        "active": true,
+        "elevation": 133.48631628241796,
+        "triangles": [
+          50314
+        ],
+        "samples": {
+          "south steel contact": [
+            -1.279,
+            1.83
+          ],
+          "north steel contact": [
+            -1.286,
+            1.461
+          ]
+        }
+      },
+      {
+        "name": "north-contact-terminal-z11",
+        "imageHash": "sha256:b62a2b5d12f0c26256e7a323c9a9c4bcad09fa2613e4d9ee9be007b52a363bd3",
+        "active": true,
+        "elevation": 133.48631628241796,
+        "triangles": [
+          50314
+        ],
+        "samples": {
+          "south steel contact": [
+            -1.279,
+            1.83
+          ],
+          "north steel contact": [
+            -1.286,
+            1.461
+          ]
+        }
+      }
+    ],
+    "terrainByLevel": [
+      {
+        "level": 10,
+        "prior": 129.074,
+        "current": 122.892,
+        "priorClearanceM": [
+          -3.192,
+          7.855
+        ],
+        "currentClearanceM": [
+          -9.374,
+          1.673
+        ]
+      },
+      {
+        "level": 11,
+        "prior": 131.932,
+        "current": 133.486,
+        "priorClearanceM": [
+          -2.84,
+          0.275
+        ],
+        "currentClearanceM": [
+          -1.286,
+          1.83
+        ]
+      },
+      {
+        "level": 12,
+        "prior": 136.549,
+        "current": 136.191,
+        "priorClearanceM": [
+          0.254,
+          0.488
+        ],
+        "currentClearanceM": [
+          -0.104,
+          0.13
+        ]
+      },
+      {
+        "level": 13,
+        "prior": 136.259,
+        "current": 134.976,
+        "priorClearanceM": [
+          0.71,
+          1.258
+        ],
+        "currentClearanceM": [
+          -0.574,
+          -0.025
+        ]
+      },
+      {
+        "level": 14,
+        "prior": 136.348,
+        "current": 134.595,
+        "priorClearanceM": [
+          0.531,
+          1.728
+        ],
+        "currentClearanceM": [
+          -1.222,
+          -0.025
+        ]
+      },
+      {
+        "level": 15,
+        "prior": 136.354,
+        "current": 134.663,
+        "priorClearanceM": [
+          0.688,
+          1.666
+        ],
+        "currentClearanceM": [
+          -1.003,
+          -0.025
+        ]
+      }
+    ],
+    "independentTerrain": [
+      {
+        "key": "illinois",
+        "title": "USGS 1 Meter 15 x74y428 IL_HicksDome_FluorsparDistrict_2019_D19",
+        "surveyReference": 136.4538,
+        "groups": {
+          "south steel contact": {
+            "count": 16,
+            "bareEarth": {
+              "min": 134.3445,
+              "median": 135.0668,
+              "max": 135.4005
+            },
+            "relativeToAnchor": {
+              "min": -2.1093,
+              "median": -1.387,
+              "max": -1.0533
+            }
+          },
+          "south plaza land next to steel": {
+            "count": 45,
+            "bareEarth": {
+              "min": 134.041,
+              "median": 135.1587,
+              "max": 135.575
+            },
+            "relativeToAnchor": {
+              "min": -2.4128,
+              "median": -1.2951,
+              "max": -0.8788
+            }
+          },
+          "north steel contact": {
+            "count": 16,
+            "bareEarth": {
+              "min": 134.3726,
+              "median": 135.133,
+              "max": 135.5031
+            },
+            "relativeToAnchor": {
+              "min": -2.0812,
+              "median": -1.3208,
+              "max": -0.9507
+            }
+          },
+          "north plaza land next to steel": {
+            "count": 45,
+            "bareEarth": {
+              "min": 134.1143,
+              "median": 135.1974,
+              "max": 135.6856
+            },
+            "relativeToAnchor": {
+              "min": -2.3395,
+              "median": -1.2564,
+              "max": -0.7682
+            }
+          },
+          "terrain reference": {
+            "count": 1,
+            "bareEarth": {
+              "min": 136.4538,
+              "median": 136.4538,
+              "max": 136.4538
+            },
+            "relativeToAnchor": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "central upper terrace": {
+            "count": 20,
+            "bareEarth": {
+              "min": 135.3806,
+              "median": 136.0474,
+              "max": 136.6619
+            },
+            "relativeToAnchor": {
+              "min": -1.0732,
+              "median": -0.4064,
+              "max": 0.2081
+            }
+          }
+        }
+      },
+      {
+        "key": "missouri",
+        "title": "USGS one meter x74y428 MO SaintLouis 2017",
+        "surveyReference": 136.4035,
+        "groups": {
+          "south steel contact": {
+            "count": 16,
+            "bareEarth": {
+              "min": 134.4982,
+              "median": 134.9617,
+              "max": 135.3206
+            },
+            "relativeToAnchor": {
+              "min": -1.9053,
+              "median": -1.4419,
+              "max": -1.0829
+            }
+          },
+          "south plaza land next to steel": {
+            "count": 45,
+            "bareEarth": {
+              "min": 134.3055,
+              "median": 135.0596,
+              "max": 135.4648
+            },
+            "relativeToAnchor": {
+              "min": -2.098,
+              "median": -1.3439,
+              "max": -0.9387
+            }
+          },
+          "north steel contact": {
+            "count": 16,
+            "bareEarth": {
+              "min": 134.3745,
+              "median": 135.075,
+              "max": 135.4334
+            },
+            "relativeToAnchor": {
+              "min": -2.029,
+              "median": -1.3285,
+              "max": -0.9701
+            }
+          },
+          "north plaza land next to steel": {
+            "count": 45,
+            "bareEarth": {
+              "min": 134.0906,
+              "median": 135.187,
+              "max": 135.6474
+            },
+            "relativeToAnchor": {
+              "min": -2.3129,
+              "median": -1.2165,
+              "max": -0.7561
+            }
+          },
+          "terrain reference": {
+            "count": 1,
+            "bareEarth": {
+              "min": 136.4035,
+              "median": 136.4035,
+              "max": 136.4035
+            },
+            "relativeToAnchor": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "central upper terrace": {
+            "count": 20,
+            "bareEarth": {
+              "min": 133.773,
+              "median": 135.9734,
+              "max": 136.6134
+            },
+            "relativeToAnchor": {
+              "min": -2.6305,
+              "median": -0.4301,
+              "max": 0.2099
+            }
+          }
+        }
+      }
+    ],
+    "note": "Both metal feet stay coplanar. The surveyed inner tip of the north foot defines terrain contact, and the two open surveys independently corroborate both sites. The surrounding pavement and terrain can rise across part of the closed base. Preview terrain samples and independent USGS heights use different grids."
+  },
+  "limitations": [
+    "Subsurface exit courts, the museum interior and finer park design are separate places and lie outside the steel-arch review scope.",
+    "Independent data corroborate the approximate native terrain control. The exact steel bearing survey elevation remains unverified. The native detailed surface overlaps up to 1.003 m of the closed base at the highest sampled corner and meets the visible paving continuously.",
+    "A terminal z10 or z11 package omits the detailed Arch. The archived Protomaps building layer carries surrounding context but no generic Arch mass at these levels. At terminal z12 the arch returns above approximately level terrain, with less detailed park surroundings.",
+    "Photographs show the brushed steel ranging from silver to grey across differently lit faces. The approved far steel approximation is brighter from the river and warmer when viewed from the west under the chosen daylight direction."
+  ]
 }

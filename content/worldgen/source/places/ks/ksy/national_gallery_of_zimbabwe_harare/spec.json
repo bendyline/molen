@@ -9,7 +9,7 @@
     "longitude": 31.0489592,
     "latitude": -17.82490053
   },
-  "visualBrief": "A two-storey modernist gallery with long concrete fascias, a glazed and recessed street entrance, slender pilotis, and a coloured ceramic panel.",
+  "visualBrief": "A long, low white gallery of 1957: the upper floor, banded in pale marble, carries tall street windows and a colourful mosaic, and overhangs a set-back glazed entrance on round columns that stand in a long pool at the west end.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z follows the photographed façade toward Julius Nyerere Way. The irregular rear faces Harare Gardens.",
@@ -24,14 +24,11 @@
     "opened": "1957-07-16",
     "storeys": 2
   },
-  "geometrySource": "Original deterministic exterior following the exact retained building outline and the visual character of museum references.",
+  "geometrySource": "Original deterministic exterior on the OpenStreetMap outline, with the street front proportioned from two openly licensed photographs.",
   "referencePages": [
     "https://www.openstreetmap.org/way/297170048",
-    "https://nationalgallery.co.zw/about-mission-and-history/",
-    "https://nationalgallery.co.zw/venues/national-gallery-of-zimbabwe",
-    "https://cimam.org/cimam-annual-conference/annual-conference-2026-harare/museums-beyond-limits/",
     "https://commons.wikimedia.org/wiki/File:Entrance_to_the_National_Gallery_of_Zimbabwe.jpg",
-    "https://madzimbabwe.fortunecity.ws/Buildings/Historic/NatGallery/NatGallery.html"
+    "https://commons.wikimedia.org/wiki/File:Zimbabwe_Art_Gallery_Harare.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -108,55 +105,69 @@
     {
       "name": "front-quarter",
       "position": [
-        64,
-        32,
-        102
+        -80,
+        16,
+        66
       ],
       "lookAt": [
-        -12,
-        4,
-        4
+        -16,
+        3,
+        2
       ],
       "fov": 46
     },
     {
       "name": "roof-plan",
       "position": [
-        11,
-        73,
-        33
+        8,
+        66,
+        44
       ],
       "lookAt": [
-        -12,
-        4,
-        0
+        -13,
+        2,
+        -1
       ],
       "fov": 48
     },
     {
       "name": "entry-detail",
       "position": [
-        2,
-        7,
-        45
+        -52,
+        1.5,
+        26
       ],
       "lookAt": [
-        -7,
-        4,
-        13
+        -33,
+        3.4,
+        16
       ],
-      "fov": 46
+      "fov": 55
+    },
+    {
+      "name": "mosaic-front",
+      "position": [
+        -42,
+        1.2,
+        37
+      ],
+      "lookAt": [
+        -39,
+        3.7,
+        17
+      ],
+      "fov": 50
     },
     {
       "name": "park-rear",
       "position": [
-        -62,
-        31,
-        -73
+        -58,
+        22,
+        -58
       ],
       "lookAt": [
         -13,
-        4,
+        2,
         0
       ],
       "fov": 46
@@ -166,23 +177,24 @@
     "optimize": false
   },
   "limitations": [
-    "The exterior dimensions and thresholds use visual interpretation at medium-fi scale. The colour panel uses original simplified tile geometry."
+    "The open photographs show the western half of the street front only. The rest of the front continues the same rhythm; the side and rear windows and the roof lights are generic estimates.",
+    "The mosaic is a newly drawn abstract pattern in the colours of the original, not a copy."
   ],
   "size": [
-    72.47966575622559,
-    14.56056022644043,
-    45.67593002319336
+    72.88082695007324,
+    14.25,
+    42.47571563720703
   ],
   "actualBounds": {
     "min": [
-      -50.01420593261719,
-      -4.2505598068237305,
-      -22.687129974365234
+      -50.215579986572266,
+      -5.300000190734863,
+      -22.88691520690918
     ],
     "max": [
-      22.4654598236084,
-      10.3100004196167,
-      22.988800048828125
+      22.665246963500977,
+      8.949999809265137,
+      19.58880043029785
     ]
   },
   "sharedSurfaces": [
@@ -218,10 +230,13 @@
     }
   ],
   "mesh": {
-    "triangles": 1350,
-    "vertices": 2850,
+    "triangles": 2143,
+    "vertices": 3959,
     "materials": 7,
-    "bytes": 122988,
-    "sha256": "sha256:14142ce84c6dfbc48c3728e746df1d059b4b9bd88c2b40cdc2575596d012870c"
+    "bytes": 172432,
+    "sha256": "sha256:f81607f69f5c9c147c59bc6e7439d5e8633b9a327c5a7b4ca0f3443a979c0cec"
+  },
+  "mediumFiContext": {
+    "groundY": -0.7
   }
 }

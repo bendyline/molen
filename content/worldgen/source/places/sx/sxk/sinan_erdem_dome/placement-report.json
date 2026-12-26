@@ -1,0 +1,123 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sinan_erdem_dome",
+  "inputHash": "sha256:8df770057134bb70adfe6f5032edc62691c6d5e31e7ec6ec847cec472d78a623",
+  "sourceHash": "sha256:3af78019a5cfe91c3ed5b15034e04d6a31a52a6edceb5445346765927b484543",
+  "runtimeHash": "sha256:e753056543012066b3c993392dc6de0aae25c181f9e883e523b2e635fafa4692",
+  "placementHash": "sha256:fe4500503b1169a9e34b0362323862b754610770b479df54df2ea7ec89d18ac3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "istanbul.sinan.erdem.dome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "istanbul.sinan.erdem.dome",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 93.7,
+    "baseElevation": 10.55,
+    "groundAtAnchor": 11.09,
+    "siteGrades": [],
+    "planM2": 16953,
+    "footprint": {
+      "mappedIdentity": "way/325726729",
+      "overlapIoU": 0.967,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/325726729",
+          "id": 35184697815561,
+          "areaM2": 16423,
+          "covered": 1
+        },
+        {
+          "osm": "way/325726727",
+          "id": 35184697815559,
+          "areaM2": 10842,
+          "covered": 1
+        },
+        {
+          "osm": "way/325730125",
+          "id": 35184697818957,
+          "areaM2": 2128,
+          "covered": 1
+        },
+        {
+          "osm": "way/325730126",
+          "id": 35184697818958,
+          "areaM2": 2037,
+          "covered": 1
+        },
+        {
+          "osm": "way/325726732",
+          "id": 35184697815564,
+          "areaM2": 136,
+          "covered": 1
+        },
+        {
+          "osm": "way/325727413",
+          "id": 35184697816245,
+          "areaM2": 130,
+          "covered": 1
+        },
+        {
+          "osm": "way/325727414",
+          "id": 35184697816246,
+          "areaM2": 130,
+          "covered": 1
+        },
+        {
+          "osm": "way/325726916",
+          "id": 35184697815748,
+          "areaM2": 127,
+          "covered": 1
+        },
+        {
+          "osm": "way/325726915",
+          "id": 35184697815747,
+          "areaM2": 107,
+          "covered": 1
+        },
+        {
+          "osm": "way/325727417",
+          "id": 35184697816249,
+          "areaM2": 100,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.02,
+      "gapP95": -1.52,
+      "gapMax": -0.71,
+      "zeroMin": -1.44,
+      "zeroP50": 1.16,
+      "zeroMax": 2.04,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.55,
+      "groundAtAnchor": 11.08,
+      "gapP50": -3.1,
+      "gapMax": -0.43,
+      "zeroMin": -1.46,
+      "zeroP50": 1.03,
+      "zeroMax": 2.18,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan overlaps the mapped arena with IoU 0.967 and 0.1 m between the centers. The foundation is below the open terrain along the whole rim, and each flight of stairs ends on the terrain. The nose points north and the west front faces the avenue as on the map; no road crosses the model and the mapped arena with its parts is replaced. The open terrain falls about two meters along the west front, where the photograph shows a nearly level plaza."
+}

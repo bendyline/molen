@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:30f4003182a341d2dd5b2ebe9c827fc6edc82d3c94e7251f212a7f7c7e5019a6",
   "geographicReview": {
+    "inputHash": "sha256:ad1fda66b426649b6ad11cb68b09fafb70098178e0178793231b41d3e92644e3",
+    "sourceHash": "sha256:18c93aed9c027a17f0f89c96b7709c5cec30f3beba300b45e5d67e080c01f1d7",
+    "runtimeHash": "sha256:4db048c80e64c600c4799c0e7e7899742fd4b3a7af75023e62c147edfd11cc30",
+    "placementHash": "sha256:355dfe2de00e4de6bc3cf12ac42f9be5d6e69d9f06aaf64715946eb978d7d24e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:41f2fa831eea4a4243c803163ea031cb21e7787f9de5332c305bd4d39fecfda6",
-    "mapGeometryHash": "sha256:358ae998add89a90edbafa3a8ef5fef1f71b62cecd124efed9706b9991398a2e",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:b6e27125c51eb4c7cc71d13640e23ebf78b4fee0c584e4879e2e4e5d1205373b",
-      "descriptorHash": "sha256:e389c4d8392a8f48fef5a7d525403b2fc7fa56dbc4d9d36f82bf969abd654fdf",
-      "heightfieldHash": "sha256:f8235303a3afa3546b061a788d539ab817f2444fe4637699d3b2c2d60e6e22f9",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 1574.1196,
-      "absoluteHeightRangeMeters": [
-        1564.6723,
-        1581.2984
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.0001378520964863128,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original field leaves the whole stepped body, roof and entries visible. Foundation exposure and exact grade contact are approximate. No field, frame, floor, primary section or map controls were refitted, flattened or masked."
-    },
-    "groundContactVerified": false,
+    "placementId": "coppersmiths-bazaar-isfahan",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Original named marketplace/building way 244276167 Coppersmiths Bazar: all 14 outer corners retained. No containing multipolygon or explicit courtyard hole in saved original numerical context; possible unmapped internal courts are an explicit uncertainty. Anchor [51.6757224,32.65886685], heading -1.3686822143334405 fixed before independent 256m 129x129 field, 16641 heights, two original tiles, datum 1574.1196m. Floor .2, base -.5..+.2, roof 6.2, parapet 6.45 and vault rise 1.8 fixed after field and before geometry. Original unmasked field personally inspected. Whole body remains visible; exact vertical tie and grade contact approximate. No field/frame/floor/section refit or masking.[51.6757224,32.65886685] beforeindependent256m129x129field/16641heights/2tiles/datum12.1098m. Floor.25/lowerroof10.25/mainroof25.25 fixed afterfield beforegeometry. Originalunmaskedfield personallyinspected. Original field leaves the whole stepped body, roof and entries visible. Foundation exposure and exact grade contact are approximate. No field, frame, floor, primary section or map controls were refitted, flattened or masked."
+    "report": "placement-report.json",
+    "reportHash": "sha256:cc07b18eff9b8fced795efb0909bec710347add0c292c2d3d50161abae28ba84",
+    "notes": "All fourteen mapped corners of way 244276167 match on the plan (overlap 98 %), beside the west arcade of the square. The raw terrain left up to 0.13 m of air under one edge and buried others by 2.6 m. The site grade of the square gives level ground at 1572.6 m in both elevation sets; the building is fixed at exactly this height instead of 0.14 m under the raw terrain, so the floor is 0.2 m above the street and the foundation 0.5 m below it on every side."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -211,5 +195,80 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ad1fda66b426649b6ad11cb68b09fafb70098178e0178793231b41d3e92644e3",
+    "sourceHash": "sha256:18c93aed9c027a17f0f89c96b7709c5cec30f3beba300b45e5d67e080c01f1d7",
+    "runtimeHash": "sha256:4db048c80e64c600c4799c0e7e7899742fd4b3a7af75023e62c147edfd11cc30",
+    "modelCheck": "5547d00f08dc38f2",
+    "firstModelCheck": "55146e333b3b45b8",
+    "scope": "Removed the one unsupported schematic entry panel and its ornamental trim from the uphill exterior wall. The continuous wall, masonry relief, other panels and all roof geometry retain the reviewed shape.",
+    "checkedNativeTiers": [
+      {
+        "level": 14,
+        "nativeCaptureReportHash": "sha256:c6099f93217fe78ba881a628780684bb233f21973221894b65a1edc791035d53",
+        "frames": [
+          {
+            "name": "coppersmiths-front.png",
+            "hash": "sha256:9e15727172846f017a26af204d4dd988452d7cf65e4f63450ce63664bc78c15b",
+            "previousHash": "sha256:89c86f8e73a580751b670129f0465f1732f5071604404e3585fd73f7f08d0de3",
+            "seatOnlyHash": "sha256:9e15727172846f017a26af204d4dd988452d7cf65e4f63450ce63664bc78c15b"
+          },
+          {
+            "name": "coppersmiths-foundation.png",
+            "hash": "sha256:987e439d25a4ca9bd1699313e2fd3582eb347e4952bd47f0d1d9a07fc808f519",
+            "previousHash": "sha256:559834427107bff577862caa1c96fb35e716ddb4f60441a1d3929ad9405c0c91",
+            "seatOnlyHash": "sha256:987e439d25a4ca9bd1699313e2fd3582eb347e4952bd47f0d1d9a07fc808f519"
+          },
+          {
+            "name": "coppersmiths-upslope.png",
+            "hash": "sha256:c11d3c1cce72ec612f32111e2705a21d23590c28d4e2dc1a060f9755dc8b4d7c",
+            "previousHash": "sha256:aaf30d1b070458c6f4a8cfda869b3562584604a9c76a84f8cd9c1e59d250bf8a",
+            "seatOnlyHash": "sha256:77f57ee5d35248e178097087434b84af5fdfaec597bee25bd226d8dbfe6953db"
+          },
+          {
+            "name": "coppersmiths-roof-context.png",
+            "hash": "sha256:c98c14355730faf048ec186c09e0eee363c8f0fa68b3850601a5b43b691624cb",
+            "previousHash": "sha256:55d4aaf1624157968050ce608e09bb1a1b7381e2cac9361484023a72aeb1dc14",
+            "seatOnlyHash": "sha256:c98c14355730faf048ec186c09e0eee363c8f0fa68b3850601a5b43b691624cb"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "nativeCaptureReportHash": "sha256:a6c039796a5b1b78e6084503aa02f038e240eec74294149f63127148ef767e8c",
+        "frames": [
+          {
+            "name": "coppersmiths-front.png",
+            "hash": "sha256:d9e0b3c73c2137368cb0de7c8001448c878f50ca172f383cd691461121532ba9",
+            "previousHash": "sha256:2812ca640902cb8028c972d373c804902680f93626def14f381bf5d0f53d90dc",
+            "seatOnlyHash": "sha256:d9e0b3c73c2137368cb0de7c8001448c878f50ca172f383cd691461121532ba9"
+          },
+          {
+            "name": "coppersmiths-foundation.png",
+            "hash": "sha256:279d345be46c3e5294bde08b8208057161d28389a560db10c0416c707cecaa2e",
+            "previousHash": "sha256:87dbf54e21ba0a7808d8164750940f89d731528055f97207537d24625e45e2e7",
+            "seatOnlyHash": "sha256:279d345be46c3e5294bde08b8208057161d28389a560db10c0416c707cecaa2e"
+          },
+          {
+            "name": "coppersmiths-upslope.png",
+            "hash": "sha256:58558039b3dcc6b70b5a2fb51ca45377dbc819fea4d5fa75aca258416c9c86f4",
+            "previousHash": "sha256:286096b560997a033d7d92cd75c19d97ae52d7fd2a5cc4018b64efb9af837627",
+            "seatOnlyHash": "sha256:50924d0278b22fba6ae5f7dacc1d9e81840b47f1fa6fed446ada038a61954472"
+          },
+          {
+            "name": "coppersmiths-roof-context.png",
+            "hash": "sha256:0e899aab85a51e5f11fbc906d41ad0e04b4bd2ea046ed3296daa51959ac353f4",
+            "previousHash": "sha256:bc6e78ce33ee84d7aab9ba57c09334ee22b546a793b9e593554c534edfb3c632",
+            "seatOnlyHash": "sha256:0e899aab85a51e5f11fbc906d41ad0e04b4bd2ea046ed3296daa51959ac353f4"
+          }
+        ]
+      }
+    ],
+    "targetedGateHash": "sha256:67803d80630425183bd362bbb41215e31218d3c37562164c5850641fc0cdc284",
+    "derivativesHash": "sha256:01a2aba7f296ca4ebb92ee001568305772baaf658a0f82b496718b52f49dcb30"
+  }
 }

@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mirador_sanchinarro",
+  "inputHash": "sha256:c97fb344006b2356f8da5c9ed8a2790c04d3946b0efb49e9d6cb92186e9994ea",
+  "sourceHash": "sha256:029b61d87061097cd2e5d8e5b0f13ce4c1593639e724c4ba6ebf2a1c07528dd1",
+  "runtimeHash": "sha256:4e2b2a2151f44c00a1e8a2d7eafce7e971d770f39c7c967bfc5f7753ee8dabfe",
+  "placementHash": "sha256:b4f01081232a125bcadcdea57c4c79ca0d5e693f1aa4fa14c30accc91693aa0c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "madrid.sanchinarro.mirador",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "madrid.sanchinarro.mirador",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 50.6,
+    "baseElevation": 692.65,
+    "groundAtAnchor": 692.56,
+    "siteGrades": [],
+    "planM2": 1128,
+    "footprint": {
+      "mappedIdentity": "way/890595914",
+      "overlapIoU": 0.938,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/890595914",
+          "id": 35185262684746,
+          "areaM2": 1056,
+          "covered": 1
+        },
+        {
+          "osm": "way/392317269",
+          "id": 35184764406101,
+          "areaM2": 576,
+          "covered": 1
+        },
+        {
+          "osm": "way/220801642",
+          "id": 35184592890474,
+          "areaM2": 322,
+          "covered": 1
+        },
+        {
+          "osm": "way/220801641",
+          "id": 35184592890473,
+          "areaM2": 256,
+          "covered": 1
+        },
+        {
+          "osm": "way/219021069",
+          "id": 35184591109901,
+          "areaM2": 242,
+          "covered": 1
+        },
+        {
+          "osm": "way/220801645",
+          "id": 35184592890477,
+          "areaM2": 236,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.71,
+      "gapP95": -1.41,
+      "gapMax": -1.38,
+      "zeroMin": -0.85,
+      "zeroP50": 0.09,
+      "zeroMax": 1.42,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 692.65,
+      "groundAtAnchor": 692.52,
+      "gapP50": -2.7,
+      "gapMax": -1.45,
+      "zeroMin": -1.14,
+      "zeroP50": 0.1,
+      "zeroMax": 1.35,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The four walls follow the mapped outline of way 890595914; the overlap of 0.938 is lowered only by cabins, balconies and the outer stair that stand out of the walls. No road runs inside, the mapped block with its parts is replaced and nothing generic is left. The walls go 2.8 m down and reach at least 1.4 m into the ground on both terrains, so no part of the rim floats. The street falls about 2.3 m along the building, which is hidden by the base."
+}

@@ -1,109 +1,83 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "ohrid_ancient_theatre",
   "assetId": "molen.worldgen.structure.ohrid_ancient_theatre",
+  "inputHash": "sha256:c03a355c1f74503c7c7833318d6a41a00b1e71ec7cdae96617d18f75aa3f5efd",
+  "sourceHash": "sha256:7eed11ac25450f9f191d3046e8db72f446284366fe2391bb3efeb4c0e1944daf",
+  "runtimeHash": "sha256:a21de57c18b2ebb56b35407b3419e4f4d40e7f9a9a8ace35b0d127833684c24b",
+  "placementHash": "sha256:e9aaee50c0122cff54c3d13ff6b8494e3ad4d4eb035f02f3f30632336ea29886",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "ohrid-ancient-theatre",
-  "placementHash": "sha256:7695e1681acef177f6b89b72eb103b184fd549aafaf6b5e4f734ee4c185a09d9",
-  "anchor": [
-    20.79381586897483,
-    41.11461515679222
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 741.35,
-  "identity": "way/1497789103",
-  "mapFeatureId": "way/1497789103",
-  "runtimeShard": "structures/placements/cells/srq.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 18276,
-      "y": 12271,
-      "hash": "sha256:7a275b11a3ff4d836b51153924f6197b86952f1676ee87e98d2f10ca664c3c2c"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ohrid-ancient-theatre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 741.35,
+    "groundAtAnchor": 743.37,
+    "siteGrades": [],
+    "planM2": 1330,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.827,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 2.3,
+      "buildings": [
+        {
+          "osm": "way/1447215882",
+          "id": 35185819304714,
+          "areaM2": 1064,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/1447215883",
+          "id": 35185819304715,
+          "areaM2": 401,
+          "covered": 0.66
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 18277,
-      "y": 12271,
-      "hash": "sha256:374aaf840e86cc02c491bb1a3aadb553df2987b0b83c16c3b953d391e96ab101"
-    }
-  ],
-  "mapCoverage": {
-    "unescoProperty": 99,
-    "nativeWay": 1497789103,
-    "archivePoi": 35185869877935,
-    "stageBearingDegrees": 154.3291946711613,
-    "retainedApproaches": [
-      35184566560640,
-      35184566560620,
-      35184566560647,
-      35184642621730,
-      35184566548180
-    ],
-    "exactGroundOpeningSquareMeters": 1813.4551532076257,
-    "gradeRange": [
-      744.1044658985869,
-      749.378707236534
-    ],
-    "floorControl": {
-      "rawElevation": 744.8980078133991,
-      "modeled": 741.92
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
     },
-    "levelChecks": [
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "name": "buildSkyline",
-        "probes": 109,
-        "maximumPlanDepartureMeters": 8.895784805422296e-7
-      },
-      {
-        "name": "buildDistrict",
-        "probes": 109,
-        "maximumPlanDepartureMeters": 0.000001034441272480727
-      },
-      {
-        "name": "buildStreet",
-        "probes": 109,
-        "maximumPlanDepartureMeters": 0.0000012007659459022286
-      },
-      {
-        "name": "buildCloseup",
-        "probes": 109,
-        "maximumPlanDepartureMeters": 0.0000013158037533769253
+        "id": 35184733430850,
+        "osm": "way/361342018",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 86
       }
     ],
-    "scope": "The surviving theatre cavea, stairs, orchestra and currently photographed performance stage and open canopy."
-  },
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18276,
-        "y": 12271,
-        "hash": "sha256:7a275b11a3ff4d836b51153924f6197b86952f1676ee87e98d2f10ca664c3c2c"
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18276/12271.png",
-      "elevationSha256": "sha256:6d404a6b7a985f353ad2fe5f2332ace7120853edb5fd0932bddc6506aa2d0428"
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.04,
+      "gapP95": -0.92,
+      "gapMax": -0.84,
+      "zeroMin": -6.32,
+      "zeroP50": -2.79,
+      "zeroMax": 0.78,
+      "floatingRimShare": 0
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18277,
-        "y": 12271,
-        "hash": "sha256:374aaf840e86cc02c491bb1a3aadb553df2987b0b83c16c3b953d391e96ab101"
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18277/12271.png",
-      "elevationSha256": "sha256:a02efdafbbb7c066d450d84082b6015f06e9fa62350eaec1d57e8be9b61e02b6"
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 741.35,
+      "groundAtAnchor": 744.86,
+      "gapP50": -4.53,
+      "gapMax": -2.47,
+      "zeroMin": -8,
+      "zeroP50": -4.3,
+      "zeroMax": -0.64,
+      "floatingRimShare": 0
     }
-  ],
-  "groundOpeningLifecycle": {
-    "applicable": true,
-    "hiddenRestored": true,
-    "visibleOpen": true,
-    "visibleCapped": false,
-    "unchanged": false
   },
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "The PMTiles POI and three mapped radial stairs match the native seating arc and performance stage. The terrain opening is confined to the 1,813.46 m² native named polygon. It opens during placement and restores on unload. The floor and side cheeks meet the stone courses, with the rear promenade joining the measured Terrarium rim. Outside paving and approach features remain with the host. All 436 probes pass across four detail levels. The stage faces 154.329 degrees. The floor datum and restoration heights are estimates."
+  "notes": "On the published terrain the ground falls away under the stage, and its front and sides stood up to 1.5 m in the air along 18 % of the rim. The stage now has a foundation of its own that goes 2.5 m down; the lowest edge lies 0.84 m below the drawn ground on the published terrain and 2.45 m below it on the regional one, and nothing floats on either. Looked at in the viewer from the west, from the front and from above: the masonry under the stage meets the slope, the seats lie in the hillside, and the top wall follows the street behind it. The model stands on a fixed sea-level height, 741.35 m. Both mapped outlines of the theatre, way/1447215882 and way/1447215883, give way to it. A mapped footpath, way/361342018, runs 86 m through the orchestra and along the seats; it is the visitors' way inside the theatre and is hidden under the model."
 }

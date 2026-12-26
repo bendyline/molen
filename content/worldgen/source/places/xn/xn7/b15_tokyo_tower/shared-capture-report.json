@@ -1,17 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-  "inputHash": "sha256:0248a2c6add533a0fbdb079868fdfcb3a6184118a27209dc13e9f88400383f8f",
-  "sourceHash": "sha256:f61190d3a903b8b9c81a1e3b4fcd2422be657ac64552f0d63d65c8dfb35626f4",
-  "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
+  "inputHash": "sha256:462ff86601190329379bf63ea3ff26b5b05523d55c530490094aa82fa61ce164",
+  "sourceHash": "sha256:36e07bc26b96f647f15c9dbe4f2b12b8aa4a2ff0ba88014d30c2511c20018f10",
+  "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:9181e62ce4e4659ef34f61f69591df2b27ef115cc24b04030284b96d1963f980",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:ffd91a61d77c88884f073d4a524fabe4f86807e7fe077c9dc59c75a5b8c000ed",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:d4e63012e2163f073f8aac3fdf57c4d6fe5bf7bd51adf09589a941fb79520117",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -20,308 +18,232 @@
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.stone_granite": {
+      "path": "materials/stone_granite.matgraph.json",
+      "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:a9898e2ae9b8633e930388779c7ff30b519c7a8e7e692932dd5849fd47bb06d9",
+      "hash": "sha256:48bdde046530647c80d1c2df0848858ccabf072acbb5df0977fc2acc0e79685b",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 8065
+        "draws": 5,
+        "renderedTriangles": 8105
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:1d9bca489bdad9faa31600395222acb028ffc3c61f83d0b4f21fc510295cd941",
+      "hash": "sha256:64cea47894603fc17dfbadaa3e00933df3d63e8a725d2e7e0ff57582a813bad1",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 8065
+        "draws": 5,
+        "renderedTriangles": 8105
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:47dc7f2117d5234e8c37f3b68d6a21cd461190e3b1b9240d55a1d993c0d348d9",
+      "hash": "sha256:65c372bb6f7281d6acf793e3294e559a350f3f0b7d0ef961f88abb9be6bb8aed",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 8065
+        "draws": 5,
+        "renderedTriangles": 8105
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:7c77019260bfbead1808ad914e528226c434809409c38e8a231c7bc0beea9853",
+      "hash": "sha256:aced949beffed87a266f388d9af6c970462bfe640f8bec0f172b474317cdfde8",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 8065
+        "draws": 5,
+        "renderedTriangles": 8105
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:0ff0161df2a4676470e963971d7d5d490e5df78a38c784328064f21106c7721c",
+      "hash": "sha256:39b2994a1158030ec4ca96c050d9b7d35d358f9d08d70d4fe493b3f18f1e71fa",
       "camera": {
         "name": "overview",
         "position": [
@@ -338,74 +260,54 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 8065
+        "draws": 5,
+        "renderedTriangles": 8105
       }
     },
     {
       "path": "shots/shared/detail.png",
-      "hash": "sha256:1095e8d826237c073616e5259428890d65d6e40fcfab74b533bf88951793828e",
+      "hash": "sha256:d81850a2de7f74f91d7785d77a20850fe68ef83ebe26580f16e14f1273ccdbd9",
       "camera": {
         "name": "detail",
         "position": [
@@ -422,74 +324,54 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 3,
-        "renderedTriangles": 8046
+        "draws": 5,
+        "renderedTriangles": 8105
       }
     },
     {
       "path": "shots/shared/reverse.png",
-      "hash": "sha256:8af917744ca89707c2f7209ced45e08cdabc3eb7a37a2a266469fb4f90ee6471",
+      "hash": "sha256:491ac685c536f01d943940b0fc0cfe95adca4c3c6660beee605feb08fd62a090",
       "camera": {
         "name": "reverse",
         "position": [
@@ -506,143 +388,49 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -125.6574054993689,
           0,
-          -128.93551474250853
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
+        "meshes": 4,
+        "triangles": 8103,
         "bounds": {
           "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
+            -60.21100616455078,
+            -2.5999999046325684,
+            -62.261207580566406
           ],
           "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
+            64.89619445800781,
+            332.9800109863281,
+            60.39061737060547
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "18149843-79ee-4ae0-88d1-d2903901e554",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ee37f764-770b-42b2-8739-3e06f2d451a7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8c58fbb1-072f-4a2f-8086-d19684564ceb"
         },
         "loads": [
           "molen.worldgen.structure.b15_tokyo_tower"
         ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
-        },
-        "draws": 4,
-        "renderedTriangles": 8065
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:3e0cee0c4ecb73aacf6a449514ae5b9f4362ecc82f2d25512d7207bacc83bab9",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.b15_tokyo_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "b15-tokyo-tower",
-        "position": [
-          -125.6574054993689,
-          0,
-          -128.93551474250853
-        ],
-        "heading": 0,
-        "meshes": 3,
-        "triangles": 8063,
-        "bounds": {
-          "min": [
-            -57.65036356821656,
-            45.58835983276367,
-            -59.70288687385619
-          ],
-          "max": [
-            62.36372792348266,
-            381.1683654785156,
-            57.81379861198366
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -57.650360107421875,
-            45.58835809536743,
-            -59.70288848876953
-          ],
-          "max": [
-            62.363731384277344,
-            381.1683689863281,
-            57.813804626464844
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
-        },
-        "loads": [
-          "molen.worldgen.structure.b15_tokyo_tower"
-        ],
-        "selectionBounds": [
-          139.74405071691965,
-          35.657438552150694,
-          139.74688108308197,
-          35.65973823903597
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "b15-tokyo-tower"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 5,
-        "renderedTriangles": 8065
+        "renderedTriangles": 8105
       }
     }
   ],

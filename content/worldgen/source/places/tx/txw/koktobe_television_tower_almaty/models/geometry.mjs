@@ -1,9 +1,9 @@
-import { loft, normalFor, radialRing } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, loft, normalFor, radialRing } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { cleanRing, rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/node_modules/earcut/src/earcut.js';
 
-function poly(out, slot, input, bottom, top, color) {
+function poly(out, slot, input, bottom, top, color, roof = color) {
   const ring = cleanRing(input);
   const signedArea = ring.reduce((sum, a, i) => {
     const b = ring[(i + 1) % ring.length];
@@ -28,7 +28,7 @@ function poly(out, slot, input, bottom, top, color) {
       const points = xy.map(([x, z]) => [x, y, z]);
       const ny = y === top ? 1 : -1;
       if (ny * normalFor(...points)[1] < 0) points.reverse();
-      out.addTriangle(slot, 'palette:#ffffff', points, [0, ny, 0], xy, color);
+      out.addTriangle(slot, 'palette:#ffffff', points, [0, ny, 0], xy, ny > 0 ? roof : color);
     }
   }
 }
@@ -41,11 +41,17 @@ export const surfaces = {
   glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.26, metallic: 0.25 },
 };
 const concrete = rgb('a7a7a3');
-const silver = rgb('aeb5b8');
-const light = rgb('d2d6d4');
-const dark = rgb('686f71');
-const glazing = rgb('3f575d');
-const red = rgb('a6503b');
+const silver = rgb('b4bab8');
+const light = rgb('dcdeda');
+const under = rgb('a3a89f');
+const seam = rgb('6a7070');
+const dark = rgb('4c5152');
+const glazing = rgb('33424a');
+const strut = rgb('8a5a45');
+const red = rgb('b8573c');
+const cream = rgb('ddd3b7');
+const roofRed = rgb('8d4f47');
+const rust = rgb('a96a48');
 
 const base = [
   [22.69,13.85],[22.69,35.13],[16.41,34.92],[16.38,36.22],[12.74,36.22],
@@ -57,15 +63,54 @@ const base = [
   [27.47,3.38],[27.47,13.82],
 ];
 
-function towerDeck(out, ring, y, r, detail, high) {
-  const lower = y - (high ? 5.1 : 2.9);
-  loft(out,'gray',[ring(lower,r*.91),ring(lower+.9,r),ring(y+.2,r)],dark);
-  loft(out,'glass',[ring(lower+1.1,r*1.006),ring(y-.16,r*1.006)],glazing,{cap:false});
-  if(high)
-    loft(out,'white',[ring(y-2.08,r*1.01),ring(y-1.64,r*1.01)],light,{cap:false});
-  loft(out,'white',[ring(y+.18,r*1.025),ring(y+.78,r*.97)],light);
-  if(detail>0)
-    loft(out,'white',[ring(lower+.62,r*.995),ring(lower+1.05,r*1.018)],light,{cap:false});
+const radiusAt = (profile, y) => {
+  const i = Math.max(1, profile.findIndex(([value]) => value >= y));
+  const [lo, a] = profile[i - 1], [hi, b] = profile[i];
+  return a + (b - a) * (y - lo) / (hi - lo);
+};
+const corner = (r, i, y, sides) => {
+  const a = Math.PI / 16 + (i / sides) * 2 * Math.PI;
+  return [r * Math.cos(a), y, r * Math.sin(a)];
+};
+
+/** A service deck: concrete cone, white fascias, and dark window bands crossed by struts. */
+function towerDeck(out, ring, sides, detail, { cone, bands, roof }) {
+  loft(out, 'concrete', cone.map(([y, r]) => ring(y, r)), under);
+  if (detail === 0) {
+    // One dark band between two white ones is all that carries this far.
+    const [lo, hi] = [bands[0], bands.at(-1)], mid = bands.filter((band) => band.glass);
+    loft(out, 'white', [ring(lo.y0, lo.r0), ring(hi.y1, hi.r1)], light);
+    for (const band of mid)
+      loft(out, 'glass', [ring(band.y0, band.r0 + .32), ring(band.y1, band.r1 + .32)], glazing, { cap: false });
+    return;
+  }
+  for (const band of bands) {
+    loft(out, band.glass ? 'glass' : 'white', [ring(band.y0, band.r0), ring(band.y1, band.r1)],
+      band.glass ? glazing : light);
+    if (!band.glass || detail < 2) continue;
+    for (let i = 0; i < sides; i++) {
+      const a = corner(band.r0 + .1, i, band.y0, sides), b = corner(band.r0 + .1, i + 1, band.y0, sides);
+      const c = corner(band.r1 + .1, i + 1, band.y1, sides), e = corner(band.r1 + .1, i, band.y1, sides);
+      beam(out, 'red', a, c, .2, .16, strut);
+      beam(out, 'red', b, e, .2, .16, strut);
+      beam(out, 'white', a, e, .34, .3, light);
+    }
+  }
+  const [y, r] = roof;
+  loft(out, 'gray', [ring(y - .75, r - .35), ring(y - .7, r), ring(y, r)], dark);
+  loft(out, 'red', [ring(y - .05, r - .5), ring(y + .5, r * .45)], rust);
+}
+/** A ring platform with its brackets and railing. */
+function platform(out, ring, sides, y, inner, reach, detail) {
+  if (detail === 0) {
+    loft(out, 'gray', [ring(y - 1, inner), ring(y + .6, inner + reach)], dark);
+    return;
+  }
+  loft(out, 'gray', [ring(y - 1.7, inner - .02), ring(y - .2, inner + reach * .92), ring(y, inner + reach), ring(y + .2, inner + reach)], seam);
+  if (detail === 1) return;
+  loft(out, 'gray', [ring(y + 1.05, inner + reach - .1), ring(y + 1.17, inner + reach - .1)], dark);
+  for (let i = 0; i < sides; i++)
+    beam(out, 'gray', corner(inner + reach - .16, i, y + .15, sides), corner(inner + reach - .16, i, y + 1.1, sides), .1, .1, dark);
 }
 
 function build(out,detail) {
@@ -78,7 +123,7 @@ function build(out,detail) {
   const eastAnnex = [east(-8.29), base[28], base[29], east(3.148)];
   for (const outline of [westBase, eastAnnex]) {
     poly(out, 'concrete', outline, -10.8, .3, concrete);
-    poly(out, 'gray', outline, .27, 8.06, silver);
+    poly(out, 'white', outline, .27, 8.06, cream, roofRed);
   }
   // The separate eastern footway ends on the retained annex boundary.
   box(out, 'concrete', [60.16, 3.55, -4.13], [61.13, 4.01, -1.21], concrete);
@@ -90,7 +135,7 @@ function build(out,detail) {
     [-22.50,-18.08],[22.87,-17.66],[22.87,-11.54],[27.43,-11.54],[27.43,13.79],
     [22.68,13.79],[22.68,19.92],[-22.47,19.02],[-22.47,12.90],[-27.22,12.90],
     [-27.02,-12.16],[-22.50,-12.38],
-  ],8.02,11.0,light);
+  ],8.02,11.0,cream,roofRed);
   if (detail > 0) {
     for (const [from, to, count] of [
       [5, 6, detail > 1 ? 11 : 7],
@@ -122,35 +167,66 @@ function build(out,detail) {
   }
   const sides=detail===0?8:16;
   const ring=(y,r)=>radialRing(y,r,r,sides,[0,0],Math.PI/16);
-  const shaft = [
-    [10.76, 9.25], [33, 9.25], [37.2, 7.8], [40, 7.22],
-    [143.3, 6.5], [147.1, 6.41], [249.3, 4.5], [257.2, 4.5],
-  ];
-  loft(out, 'gray', shaft.map(([y, r]) => ring(y, r)), silver);
-  towerDeck(out, ring, 146, 13.41, detail, false);
-  towerDeck(out, ring, 252, 10.57, detail, true);
-  if (detail > 0) {
-    const at = (y) => {
-      const index = shaft.findIndex(([value]) => value >= y);
-      const [low, a] = shaft[index - 1];
-      const [high, b] = shaft[index];
-      return a + (b - a) * (y - low) / (high - low);
-    };
-    for (const y of [38.75, 43.6, 125.7, 160.45, 214.8, 230.8, 255.5]) {
-      loft(out, 'white', [
-        ring(y, at(y) - .02), ring(y + .1, at(y + .1) + .14),
-        ring(y + .46, at(y + .46) + .14), ring(y + .56, at(y + .56) - .02),
-      ], light, { cap: false });
-    }
+  // Heights of the steps, rings and decks follow the mapped building parts; radii the published ones.
+  const lower = [[10.76, 9.25], [39, 9.25], [39.05, 7.75], [43.9, 7.6], [43.95, 6.85], [166, 6.35]];
+  const upper = [[180, 4.75], [234, 4.5]];
+  loft(out, 'gray', lower.map(([y, r]) => ring(y, r)), silver);
+  loft(out, 'gray', upper.map(([y, r]) => ring(y, r)), silver);
+  for (const [y, inner, reach] of [[39.2, 7.7, 3.2], [44.1, 6.8, 2.3], [125.6, 6.5, 2.1], [160.4, 6.35, 2.1],
+    [214.7, 4.55, 1.9], [230.7, 4.5, 1.9]])
+    if (detail > 0 || y === 125.6 || y === 214.7) platform(out, ring, sides, y, inner, reach, detail);
+  towerDeck(out, ring, sides, detail, {
+    cone: [[164.4, 6.3], [170.4, 11.5]],
+    bands: [
+      { y0: 170.3, y1: 173.6, r0: 11.75, r1: 12.2 },
+      { y0: 173.55, y1: 176.2, r0: 11.85, r1: 11.95, glass: true },
+      { y0: 176.15, y1: 178.1, r0: 12.25, r1: 12.3 },
+      { y0: 178.05, y1: 180.4, r0: 11.95, r1: 11.95, glass: true },
+    ],
+    roof: [181, 12.45],
+  });
+  towerDeck(out, ring, sides, detail, {
+    cone: [[232.4, 4.45], [238.7, 8.3]],
+    bands: [
+      { y0: 238.6, y1: 241.7, r0: 8.65, r1: 9 },
+      { y0: 241.65, y1: 244.4, r0: 8.7, r1: 8.8, glass: true },
+      { y0: 244.35, y1: 247.6, r0: 9.15, r1: 9.3 },
+      { y0: 247.55, y1: 250.6, r0: 8.95, r1: 9.05, glass: true },
+      { y0: 250.55, y1: 252.4, r0: 9.4, r1: 9.4 },
+    ],
+    roof: [253, 9.5],
+  });
+  if (detail > 1) {
+    // Dark seams at the facet edges and, close up, the horizontal joints of the cladding.
+    for (const [profile, lo, hi] of [[lower, 11, 38.9], [lower, 44.2, 164.6], [upper, 181.4, 232.6]])
+      for (let i = 0; i < sides; i++)
+        beam(out, 'gray', corner(radiusAt(profile, lo + .01), i, lo, sides), corner(radiusAt(profile, hi), i, hi, sides), .22, .22, seam);
+    if (detail > 2)
+      for (const [profile, lo, hi] of [[lower, 18, 38], [lower, 52, 160], [upper, 188, 230]])
+        for (let y = lo; y < hi; y += 9) {
+          const q = radiusAt(profile, y) + .03;
+          loft(out, 'gray', [ring(y, q), ring(y + .22, q)], seam, { cap: false });
+        }
+    // The cable ladder and aerials on one side of the upper shaft.
+    for (const a of [.35, .62])
+      for (let y = 183; y < 213; y += 5) {
+        const at = (r, h) => [r * Math.cos(a), h, r * Math.sin(a)];
+        beam(out, 'gray', at(5.5, y), at(5.5, y + 4.4), .5, .5, dark);
+        beam(out, 'gray', at(4.6, y + 2), at(5.6, y + 2), .25, .25, dark);
+      }
   }
+  // The aerial: red and white lengths with ring platforms.
   const mast = [
-    [257.1,2.06],[277.8,1.87],[293.8,1.61],[317.8,1.32],
-    [343.4,.98],[363.1,.72],[371.5,.52],
-  ];
+    [252.9,1.9],[262,1.78],[271,1.66],[280,1.54],[289,1.42],[298,1.3],[307,1.2],[316,1.1],[325,1],
+    [334,.92],[343,.84],[352,.76],[361,.68],[368.6,.6],
+  ].filter((_,i)=>detail>0||i%2===0||i===13);
   for(let i=0;i<mast.length-1;i++){
     const [lo,a]=mast[i],[hi,b]=mast[i+1];
-    loft(out,i%2?'red':'white',[ring(lo,a),ring(hi,b)],i%2?red:light);
+    loft(out,i%2?'white':'red',[ring(lo,a),ring(hi,b)],i%2?light:red);
   }
+  for(const [y,r] of [[285.4,1.45],[315,1.12],[346.6,.82]])
+    loft(out,'gray',detail>0?[ring(y-.5,r),ring(y,r+1.5),ring(y+.45,r+1.5)]:[ring(y-.5,r),ring(y+.4,r+1.5)],seam);
+  loft(out,'gray',[ring(368.5,.95),ring(371.5,.95)],dark);
 }
 
 export const buildSkyline=out=>build(out,0);

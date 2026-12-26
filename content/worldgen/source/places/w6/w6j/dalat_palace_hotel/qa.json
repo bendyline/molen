@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.dalat_palace_hotel",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:b3b57db268a589ab0c7d687f48ef763a399d058ba044ae2c728027419e3937ad",
@@ -38,38 +38,19 @@
   },
   "captureReportHash": "sha256:978bf3e58d7c4d3a6745d476dafa136e6c05405e1a8ed15638c2c8c9659d288a",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:cf55ae006d416a8a601cfd8cd7437806cadeac486ab993f8c517300f0a89f872",
-    "mapGeometryHash": "sha256:a7594426448b0e70e3524dc21f68d4bb04c816063affd59e46d4fe703b17b43f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:4a4c7ce7736732c46e2e57a59306776b270da333e23c15dc9bcd1917eb8db8c6",
-      "descriptorHash": "sha256:d263d454875c8496728a54c20bf54b61e96a7995bd68b8eaa452dfecfcfe8639",
-      "heightfieldHash": "sha256:d49cab2c79c96a74fb8077ac6839443c838fd4604f7ed0d28c29ce4c7d07d975",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:4a4c7ce7736732c46e2e57a59306776b270da333e23c15dc9bcd1917eb8db8c6",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-26254-15289.png",
-          "hash": "sha256:066b08eafd25a1ef079c260ceddada0e38af2989eedcca42c5d3b3a4ef33c8e8"
-        }
-      ],
-      "extentMeters": 400,
-      "datum": 1507.9154,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/dalat-palace-hotel-source-terrain.png",
-        "hash": "sha256:3764288f453ed2868c37c67f8b4248e8054595193094b6a0b210fb1f6c65a1c2",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Whole original main building/hipped endwings/stepped front and immediate entry stairs exposed in unchanged independent source field. Provider-relative clearance below parts of lower structure/entry remains visible on coarse hillside; exact foundations/threshold/grade tie unsurveyed. All16641 values/grid/PNG/one raw tile unchanged; no fit/flatten/reacquire/site plate."
-      }
-    },
+    "inputHash": "sha256:b3b57db268a589ab0c7d687f48ef763a399d058ba044ae2c728027419e3937ad",
+    "sourceHash": "sha256:9eccdbcfa34b7820f7885aa7bfc834ce07baf582c8bd68491dc269feda3ac6fa",
+    "runtimeHash": "sha256:d42f3379422245616fe42dedc78bb602dbb6bde87c9b5e592acdc8a85aa83050",
+    "placementHash": "sha256:083a37395b760c6068c165a3442a0b612dc41855ac60ef0ea25420c448f0236f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "dalat-palace-hotel",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original named main building/nativeway407699702, broader hotelQ5210229. All16 native ground controls retained at108.44041010000001,11.93752425 with heading-.8817087729089538; +Xsoutheast/+Zsouthwest/front-Znortheast. Native front axial stairway99661291 confirms facing; its long garden walk is context only, not modeled. North-up native placement personally inspected. Final unchanged400m source field personally inspected: complete main building and immediate steps remain exposed, with provider-relative clearance below portions of the lower structure/entry on the coarse hillside. Exact foundations/threshold/grade tie remain unresolved, not claimed surveyed or passed. Floor0 chosen after fixed1507.9154m SW datum freeze; all16641 grid values/PNG/one original raw tile unchanged. No ground fitting/flattening/reacquisition/site plate. Regional individual placement compiler/check passed; preview/replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:d45a3da86caa0a088f77b61f6fc28cf40ee30f5a85aa4b7666894c093bc309ee",
+    "notes": "The setting takes away way 407699702 (2,383 m2), the mapped main building, and nothing else; the modern blocks in the northwest and southwest stay. The model repeats its sixteen corners, overlap 0.92 with a centre offset of 0.6 m, and the rest is the entrance stair and the eaves. Pending because most of the hotel hangs in the air: the base is taken from a point west of the house, drawn at 1,509.8 m, while the ground under the house falls away to the southeast, 0.7 to 4.2 m under the base along the southwest side, up to 5.8 m at the southeast end and 4.8 to 6.1 m at the entrance stair in the northeast, which itself goes down only 2.6 m; 83 percent of the rim is free. On the regional terrain half of the rim still hangs, up to 2.7 m. A level terrace at the height of the base is needed, with the ground at the stair foot 2.6 m lower. No open bare-ground model was found for the town."
   },
   "fidelityReview": {
     "target": "medium-fi",

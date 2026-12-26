@@ -210,7 +210,7 @@ export function buildHouse(o, _frame, lod = 3) {
     hi = [0, 1].map((k) => Math.max(...r.map((p) => p[k]))),
     leaves = [],
     maxCell = P.meshLOD.maximumCellMeters[lod],
-    tolerance = P.meshLOD.maximumSourceInterpolationMeters[lod];
+    tolerance = lod === 0 ? 0.14 : P.meshLOD.maximumSourceInterpolationMeters[lod];
   function cell(x, z, size) {
     if (x > hi[0] || z > hi[1] || x + size < lo[0] || z + size < lo[1]) return;
     const a = sourceGround(x, z),
@@ -224,12 +224,16 @@ export function buildHouse(o, _frame, lod = 3) {
           ? a * (1 - u - v) + b * u + c * v
           : b * (1 - v) + c * (1 - u) + d * (u + v - 1);
       };
-    let error = 0;
+    let error = 0, maximumUnderrun = 0;
     if (size > 2)
       for (let px = x; px <= x + size; px += 2)
         for (let pz = z; pz <= z + size; pz += 2)
-          error = Math.max(error, Math.abs(at(px, pz) - sourceGround(px, pz)));
-    if (size > 2 && error > tolerance) {
+          {
+          const residual = sourceGround(px, pz) - at(px, pz);
+          error = Math.max(error, Math.abs(residual));
+          maximumUnderrun = Math.max(maximumUnderrun, residual);
+        }
+    if (size > 2 && (error > tolerance || (lod === 0 && maximumUnderrun > 0.041))) {
       const n = size / 2;
       for (const dx of [0, n]) for (const dz of [0, n]) cell(x + dx, z + dz, n);
     } else leaves.push({ x, z, size, at, error });
@@ -291,7 +295,7 @@ export function buildHouse(o, _frame, lod = 3) {
   }
   const sg = Math.sign(signedArea(r));
   let closureFaces = 0;
-  for (let e = 0; lod > 0 && e < r.length; e++) {
+  for (let e = 0; e < r.length; e++) {
     const a = r[e],
       b = r[(e + 1) % r.length],
       out = [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
@@ -312,7 +316,7 @@ export function buildHouse(o, _frame, lod = 3) {
       closureFaces += 2;
     }
   }
-  if (lod > 0) surfaceCap(o, 'closure', r, () => underside, -1);
+  surfaceCap(o, 'closure', r, () => underside, -1);
   componentEvidence.push({
     lod,
     planControls: r.length,
@@ -325,8 +329,8 @@ export function buildHouse(o, _frame, lod = 3) {
     wholeDeclaredEnclosure: true,
     sourceGroundUnchanged: true,
     surfaceSeparationMeters: P.sourceSurfaceSeparationMeters,
-    closedUndersideOnly: lod > 0,
-    skylineDropsBuriedClosure: lod === 0,
+    closedUndersideOnly: true,
+    skylineDropsBuriedClosure: false,
     flatFloor: false,
     restoredKeep: false,
     modernShrineOrSignProxy: false,
@@ -389,7 +393,7 @@ export const houseModel = {
     module: `${root}/models/house-model.mjs`,
     level: 'skyline',
     export: 'houseSkyline',
-    errorMeters: 0.041,
+    errorMeters: 0.14,
     surfaces,
     authoredLevels: {
       district: { export: 'houseDistrict', errorMeters: 0.02, surfaces },

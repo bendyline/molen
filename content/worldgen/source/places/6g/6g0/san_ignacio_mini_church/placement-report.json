@@ -4,165 +4,2204 @@
   "assetId": "molen.worldgen.structure.san_ignacio_mini_church",
   "placementId": "san-ignacio-mini-church",
   "placementHash": "sha256:da6ddefca3cbcbf28e54e507df6589641a401e6dfce2fea93636d48fed78b3cd",
-  "anchor": [
-    -55.53187710784129,
-    -27.255237910511916
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 167.175,
-  "identity": "way/159299662",
-  "mapFeatureId": "way/159299662",
-  "runtimeShard": "structures/placements/cells/6g.json",
-  "status": "pending",
-  "reviewedOn": "2026-12-17",
-  "archivedContext": {
-    "previousArchive": "https://build.protomaps.com/20261128.pmtiles",
-    "currentArchive": "https://build.protomaps.com/20261217.pmtiles",
-    "exactTileHashes": [
-      "sha256:09d5df26d961007caaa17800817fa765ec74b00b7f5c95ff74ea6c416a6e7c05",
-      "sha256:e4a19316619379f5d85981eaaf2a8107a0ab4227a3c3f83cb88b3af03f4de930"
-    ],
-    "churchMask": {
-      "archive": "https://build.protomaps.com/20261217.pmtiles",
-      "source": "OpenStreetMap contributors; Protomaps Basemap",
-      "license": "ODbL 1.0",
-      "buildingId": 35184531388494,
-      "actualCoverage": 0.9981101778360143,
-      "requiredCoverage": 0.84,
-      "sourceHashPair": [
-        "sha256:09d5df26d961007caaa17800817fa765ec74b00b7f5c95ff74ea6c416a6e7c05",
-        "sha256:e4a19316619379f5d85981eaaf2a8107a0ab4227a3c3f83cb88b3af03f4de930"
-      ],
-      "neighboringProtection": [
-        {
-          "wayId": 159299691,
-          "liveOverlapSqM": 0,
-          "archive": [
-            {
-              "id": 35184531388523,
-              "fractionCovered": 0.007613870986647809,
-              "centerInside": false
-            }
-          ]
+  "inputHash": "sha256:a79fd7c268cb6985e6f5dd78d053a80bc2c79167ddd741d1328f6cc01b7e93e7",
+  "sourceHash": "sha256:df088efbacf5db0411e1b8fcf941284d1b0fccf92106e3bc3d6c5bbf65a8da71",
+  "runtimeHash": "sha256:4e49c0f9ff6d9f91d93f42d16ac30b517f2b96ab9e823391d9b9fc59ab8dfcb1",
+  "reviewedOn": "2026-12-24",
+  "status": "passed",
+  "groundContactVerified": true,
+  "notes": "The church keeps its approved source geometry and recorded pose. Two interior refinements derived from the open elevation samples prevent terrain from burying the ochre aisle and west paving in Economy and High. The independent ruins and nearby approach keep their measured ground and surfaces.",
+  "limitations": "The ruin remains an approximate geographic preview. Underlying sample spacing limits the reconstruction of individual stone treads. The two interior adjustments use the same published elevation grid that constrained the original paving.",
+  "evidence": {
+    "id": "san_ignacio_mini_church",
+    "variant": "compact",
+    "qualified": true,
+    "currentInput": "sha256:d25a0d70a86d9c692abfa3ff61b96b26861c12a9e2b5f5d2b4afc7d16e70c437",
+    "placement": "sha256:da6ddefca3cbcbf28e54e507df6589641a401e6dfce2fea93636d48fed78b3cd",
+    "gate": "369a1e8eb01c6723",
+    "result": [
+      {
+        "mode": "economy",
+        "controls": 31,
+        "controlMax": {
+          "ground": 0.004995387917347216,
+          "surface": 0.000012294680033164695,
+          "roof": 0.00000762939453125
         },
-        {
-          "wayId": 159301131,
-          "liveOverlapSqM": 0,
-          "archive": [
-            {
-              "id": 35184531389963,
-              "fractionCovered": 0,
-              "centerInside": false
-            }
-          ]
-        }
-      ],
-      "nearestOpenPaths": [
-        {
-          "id": 35184531383940,
-          "class": "footway",
-          "distanceFromMaskM": 5.923481819724174
+        "beforeCounts": {
+          "buried": 54,
+          "min": -0.24147253796982682
         },
-        {
-          "id": 35184531382530,
-          "class": "footway",
-          "distanceFromMaskM": 16.597099235273475
+        "afterCounts": {
+          "buried": 0,
+          "min": -0.011904252542876748,
+          "over3cm": 0
         },
-        {
-          "id": 35184531411890,
-          "class": "track",
-          "distanceFromMaskM": 445.1491733970516
-        },
-        {
-          "id": 35185178987980,
-          "class": "track",
-          "distanceFromMaskM": 534.2095316318109
-        }
-      ]
-    },
-    "fixtureTerrain": {
-      "tiles": [
-        {
-          "tile": {
-            "zoom": 15,
-            "x": 11329,
-            "y": 18963,
-            "hash": "sha256:92786c49d60dd474d07db62a98d4c3d356242a18365dedd7880900625d8b11c6"
-          },
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11329/18963.png"
-        },
-        {
-          "tile": {
-            "zoom": 15,
-            "x": 11329,
-            "y": 18964,
-            "hash": "sha256:587f9ef5aa0c21e477411fdabb37974fe13a0538b6b43fae5184ac34865d6993"
-          },
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11329/18964.png"
-        }
-      ],
-      "fixtureSamples": 4225,
-      "fixtureMaxErrorM": 0.00007628754736854759,
-      "authoredFloorControlSamples": 429,
-      "floorControlMaxErrorM": 0.00004983962111770879,
-      "elevationAtAnchorM": 167.17473186416723,
-      "sourceSpacingM": 4.246914286469812,
-      "lateralEntryRelativeHeightsM": {
-        "0": [
-          -0.3158,
-          -0.5009,
-          -0.5568,
-          -0.6129,
-          -0.7211,
-          -0.8872,
-          -1.0362
-        ],
-        "-1.2": [
-          -0.3476,
-          -0.5272,
-          -0.582,
-          -0.6373,
-          -0.7422,
-          -0.9059,
-          -1.0501
-        ],
-        "1.2": [
-          -0.3042,
-          -0.4858,
-          -0.5407,
-          -0.5954,
-          -0.7029,
-          -0.8685,
-          -1.0217
-        ]
+        "before": "sha256:650616460021a07ccbb0cbb3a67c8a4ee9022630ca047facccab6bdfd0982547",
+        "after": "sha256:3adcac43bfbb119d09f0982172aef148283cc225c27f85af660bd597f79bed26",
+        "beforeImage": "sha256:863b557668f86f5ed585f797d1e4c0671ec863cd5800edd856e3bdaa6f8ba033",
+        "afterImage": "sha256:f37a8ca806d5e2fc2eca04fdfddd97b41b0f696a007bb203a0c4190a34b03c87"
       },
-      "northEntryRelativeHeightsM": {
-        "-38.5": [
-          0.1196,
-          -0.2626,
-          -0.7418,
-          -1.1048,
-          -1.2048
-        ],
-        "-34.5": [
-          -0.0209,
-          -0.4916,
-          -0.9875,
-          -1.2546,
-          -1.265
-        ],
-        "-31.5": [
-          -0.0846,
-          -0.6355,
-          -1.1595,
-          -1.3538,
-          -1.3076
-        ]
-      },
-      "attributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "method": "Two native Terrarium tiles were decoded with pixel-centred Web Mercator interpolation and compared across the exact heightfield and existing 2 m floor-geometry controls."
-    }
+      {
+        "mode": "high",
+        "controls": 31,
+        "controlMax": {
+          "ground": 0.0050825056908365696,
+          "surface": 0.000014188492400535324,
+          "roof": 0.00000762939453125
+        },
+        "beforeCounts": {
+          "buried": 0,
+          "min": -0.0061139416584410355
+        },
+        "afterCounts": {
+          "buried": 0,
+          "min": 0.039330644390986436,
+          "over3cm": 0
+        },
+        "before": "sha256:6f9386b7342ef641bdc61f4ff77caf94fa36a510319e42a6c30fcf45cb50a3e1",
+        "after": "sha256:cedd51b0cc70e31157834ada416b4cf2d8a0cc4892d646c18b2291eeb84822a3",
+        "beforeImage": "sha256:b87b9ecb6838e7668f639637a3b8240a8c954adf72b7b733e37b3516bc11c9d2",
+        "afterImage": "sha256:456e4266da6467fec17185058acc4d0732e15545b6fcd3647f9714fb04962159"
+      }
+    ]
   },
-  "notes": "Current open sources verify church identity, the unchanged church-only mask, and the protected adjoining ranges. The side steps and front masonry relief stay inside the existing visibility bounds. The grade and historic access paving have approximate vertical registration."
+  "nativePackage": {
+    "descriptor": "sha256:ded57544665ce855c5e241faa79b57b037911eeac4d596d16c63854cb2a7dd7f",
+    "files": [
+      {
+        "path": "elevation.pmtiles",
+        "bytes": 1065876,
+        "sha256": "72c020f791507bcceab0ff7c8c78bde163ed4f5ec1017108b8dcd1fa1cce7b09"
+      },
+      {
+        "path": "world.pmtiles",
+        "bytes": 32523,
+        "sha256": "2e2c2f58730eb48efe73ee226c73480e27f195b621d0143a9b756a2aa38ddcc0"
+      }
+    ]
+  },
+  "refinement": {
+    "sites": [
+      "san-ignacio-nave-open-terrain-refinement",
+      "san-ignacio-west-paving-open-terrain-refinement"
+    ],
+    "count": 198,
+    "controls": 31,
+    "spacing": 2.55,
+    "blend": 5.2
+  },
+  "references": {
+    "photos": [
+      {
+        "file": "church-front.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Main_facade_of_the_church_at_San_Ignacio_Mini,_Misiones,_Argentina.jpg",
+        "title": "File:Main facade of the church at San Ignacio Mini, Misiones, Argentina.jpg",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "nativeUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Main_facade_of_the_church_at_San_Ignacio_Mini%2C_Misiones%2C_Argentina.jpg",
+        "dimensions": [
+          4288,
+          2848
+        ],
+        "nativeSha1": "cabb4da3c9b51b66bc2949f179e8ddca25f4dce2",
+        "sha256": "sha256:5d76b4be3ad4d54f0d9d67d9bda9fa63db8ce9e853b012de7a7e5ac9cc3ef20a",
+        "firstUpload": "2026-07-22T11:08:44Z",
+        "creatorAccount": "JosepMGracia",
+        "creatorAccountId": 14981617,
+        "firstDescriptionRevision": 1250528709,
+        "revisionMetadata": {
+          "file": "church-front-revisions.json",
+          "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3AMain+facade+of+the+church+at+San+Ignacio+Mini%2C+Misiones%2C+Argentina.jpg&prop=revisions&rvslots=main&rvdir=newer&rvlimit=2&rvprop=ids%7Ctimestamp%7Cuser%7Ccontent",
+          "sha256": "sha256:455795d3a14a3c8be8587cf079ec88258a9bf31376a8cec0c18040484750e2c8"
+        },
+        "creationTime": null
+      },
+      {
+        "file": "nave.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Main_nave_of_the_church_ruins_at_San_Ignacio_Mini,_Misiones,_Argentina.jpg",
+        "title": "File:Main nave of the church ruins at San Ignacio Mini, Misiones, Argentina.jpg",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "nativeUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Main_nave_of_the_church_ruins_at_San_Ignacio_Mini%2C_Misiones%2C_Argentina.jpg",
+        "dimensions": [
+          4288,
+          2848
+        ],
+        "nativeSha1": "e8ace5ccfee4bbcbaa2043ac2bbc320822347ca7",
+        "sha256": "sha256:79affa28e941e2bfbde2f9ec5985691f432e54495a8cd1c4e1f0c513a87d586d",
+        "firstUpload": "2026-07-22T11:09:03Z",
+        "creatorAccount": "JosepMGracia",
+        "creatorAccountId": 14981617,
+        "firstDescriptionRevision": 1250528828,
+        "revisionMetadata": {
+          "file": "nave-revisions.json",
+          "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3AMain+nave+of+the+church+ruins+at+San+Ignacio+Mini%2C+Misiones%2C+Argentina.jpg&prop=revisions&rvslots=main&rvdir=newer&rvlimit=2&rvprop=ids%7Ctimestamp%7Cuser%7Ccontent",
+          "sha256": "sha256:0d3640965c42a02dc4f58f453e91bb2946555a8c548dfb4b1da39b77877ee856"
+        },
+        "creationTime": null
+      },
+      {
+        "file": "east-side-door.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Decorated_lateral_doorway_of_the_church_at_San_Ignacio_Mini,_Argentina.jpg",
+        "title": "File:Decorated lateral doorway of the church at San Ignacio Mini, Argentina.jpg",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "nativeUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Decorated_lateral_doorway_of_the_church_at_San_Ignacio_Mini%2C_Argentina.jpg",
+        "dimensions": [
+          4288,
+          2848
+        ],
+        "nativeSha1": "b238113d36f7b6e987e35686f3ac44f37fdf6755",
+        "sha256": "sha256:9e99f4f0545e65f05483d25a3df9f308e4f322be5e24b66198d923cc8bc54595",
+        "firstUpload": "2026-07-22T11:09:09Z",
+        "creatorAccount": "JosepMGracia",
+        "creatorAccountId": 14981617,
+        "firstDescriptionRevision": 1250528862,
+        "revisionMetadata": {
+          "file": "east-side-door-revisions.json",
+          "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3ADecorated+lateral+doorway+of+the+church+at+San+Ignacio+Mini%2C+Argentina.jpg&prop=revisions&rvslots=main&rvdir=newer&rvlimit=2&rvprop=ids%7Ctimestamp%7Cuser%7Ccontent",
+          "sha256": "sha256:1284c3596a3e01ffd43c4140f40c6faf3fc836d73c63cb79baf877f520e68f41"
+        },
+        "creationTime": null
+      },
+      {
+        "file": "east-wall.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Side_view_of_the_church_ruins_at_San_Ignacio_Mini,_Misiones,_Argentina.jpg",
+        "title": "File:Side view of the church ruins at San Ignacio Mini, Misiones, Argentina.jpg",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "nativeUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Side_view_of_the_church_ruins_at_San_Ignacio_Mini%2C_Misiones%2C_Argentina.jpg",
+        "dimensions": [
+          4288,
+          2848
+        ],
+        "nativeSha1": "dd0003b07b4f0f7df29da13a0dea392d119a7648",
+        "sha256": "sha256:4fae240d3aaaac9f02faa83d929d90f45ae4d1087367d9b256f5aef838bba66f",
+        "firstUpload": "2026-07-22T11:08:54Z",
+        "creatorAccount": "JosepMGracia",
+        "creatorAccountId": 14981617,
+        "firstDescriptionRevision": 1250528778,
+        "revisionMetadata": {
+          "file": "east-wall-revisions.json",
+          "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3ASide+view+of+the+church+ruins+at+San+Ignacio+Mini%2C+Misiones%2C+Argentina.jpg&prop=revisions&rvslots=main&rvdir=newer&rvlimit=2&rvprop=ids%7Ctimestamp%7Cuser%7Ccontent",
+          "sha256": "sha256:33605b372f3c4b2a123f0ca1170f9e92db8b3da41063653a05d403405a593061"
+        },
+        "creationTime": null
+      },
+      {
+        "file": "sacristy.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_San_Ignacio_Min%C3%AD_-_Sacristy.jpg",
+        "title": "File:Ruins of San Ignacio Miní - Sacristy.jpg",
+        "credit": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "nativeUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ruins_of_San_Ignacio_Min%C3%AD_-_Sacristy.jpg",
+        "dimensions": [
+          4008,
+          2672
+        ],
+        "nativeSha1": "908a2dd1af3ab5ae22d7a8ab6807c9ef746b5a8d",
+        "sha256": "sha256:4c0244696cdab7c8c7c6894f8fc7ddc0ff4ab72d24c2cabaf7ca799f4a74d7f7",
+        "firstUpload": "2024-12-20T18:43:46Z",
+        "creatorAccount": "Fernando",
+        "creatorAccountId": 4923257,
+        "firstDescriptionRevision": 973149242,
+        "revisionMetadata": {
+          "file": "sacristy-revisions.json",
+          "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&titles=File%3ARuins+of+San+Ignacio+Min%C3%AD+-+Sacristy.jpg&prop=revisions&rvslots=main&rvdir=newer&rvlimit=2&rvprop=ids%7Ctimestamp%7Cuser%7Ccontent",
+          "sha256": "sha256:78037c311faf9c697348f993aa292976bed6dc3dfd9a6fa8fea665eb8e1ed21c"
+        },
+        "creationTime": "2018-04-22 20:51:32"
+      }
+    ],
+    "mapSources": [
+      {
+        "file": "osm-current.json",
+        "id": 159299662,
+        "sha256": "sha256:fd4173e309586bc1e3d5e017edd9bd40af1682ab2ddae84c65b0b824e22c9461",
+        "url": "https://www.openstreetmap.org/way/159299662/history/1",
+        "osmTimestamp": "2012-04-13T08:29:24Z"
+      },
+      {
+        "file": "osm-adjacent-159299691.json",
+        "id": 159299691,
+        "sha256": "sha256:c86d89979f09c5b916929309db00e21f2734d132042b69059af9cfeacbf8cb07",
+        "url": "https://www.openstreetmap.org/way/159299691/history/1",
+        "osmTimestamp": "2012-04-13T08:29:27Z"
+      },
+      {
+        "file": "osm-adjacent-159301131.json",
+        "id": 159301131,
+        "sha256": "sha256:0e760d6f7f9c5441c68dfe7cdf29aa9caca5a0b0e439a51a16c23713f166119e",
+        "url": "https://www.openstreetmap.org/way/159301131/history/1",
+        "osmTimestamp": "2012-04-13T08:34:36Z"
+      }
+    ],
+    "grid": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. Protomaps basemap and Mapzen elevation archives."
+  },
+  "previous": {
+    "path": "historical-preview-placement-report.json",
+    "reportHash": "sha256:9d1da2c0799e6a2eabb08d8da246611fdf578f7b3dda4499459f3189aa01047c",
+    "qa": {
+      "status": "pending",
+      "inputHash": "sha256:950513187adeb1f30dfa31da29bdbf1a1248b9d85ecd6defd03bd4e5b75230a8",
+      "placementHash": "sha256:da6ddefca3cbcbf28e54e507df6589641a401e6dfce2fea93636d48fed78b3cd",
+      "mapGeometryHash": "sha256:4346ece1b2bebf8add4f5041d5d5793191848ba8d160f97d8f08b61604106bd6",
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The live OSM church perimeter and byte-identical vector archive match the current pose. The existing building-only cutout removes the procedural duplicate without suppressing the separate neighboring ranges or mapped paths. Four current native views show the church opening, visibly grounded east treads and continuous paving through the major nave bands, plus a localized 6.1 mm terrain crossing at the west edge in the 198-point comparison. The small native-paving adjustment tapers before the portal thresholds and preserves the recorded elevation controls and the surrounding terrain. Precise archaeological paving elevations and present visitor access remain unverified. Maintain the existing approximate geographic preview.",
+      "footprintReview": {
+        "status": "passed",
+        "source": "https://www.openstreetmap.org/way/159299662",
+        "license": "ODbL 1.0",
+        "licenseUrl": "https://www.openstreetmap.org/copyright",
+        "wayId": 159299662,
+        "version": 1,
+        "outlineMaximumDifferenceM": 0.00005615763344489695,
+        "boundary": [
+          [
+            -7.6191652324050665,
+            -36.59183273231611
+          ],
+          [
+            16.655790333636105,
+            -33.33018086152151
+          ],
+          [
+            9.510858445428312,
+            29.331550385802984
+          ],
+          [
+            5.265462629497051,
+            29.331550385802984
+          ],
+          [
+            1.5544523010030389,
+            37.29091539233923
+          ],
+          [
+            -13.57657381426543,
+            35.96620953362435
+          ],
+          [
+            -14.110959301702678,
+            33.03849876578897
+          ],
+          [
+            -16.070372755639255,
+            28.47438830602914
+          ],
+          [
+            -9.044193198904395,
+            -27.02951304242015
+          ]
+        ],
+        "liveEvidence": [
+          {
+            "file": "osm-current.json",
+            "url": "https://api.openstreetmap.org/api/0.6/way/159299662/full.json",
+            "sha256": "fd4173e309586bc1e3d5e017edd9bd40af1682ab2ddae84c65b0b824e22c9461",
+            "sha1": "0753a00b66238767116a5be0772eefef9e972e0d",
+            "size": 2086
+          },
+          {
+            "file": "osm-church-poi.json",
+            "url": "https://api.openstreetmap.org/api/0.6/node/3286841262.json",
+            "sha256": "faa1715b4989be4334a2a6c3db557b6c8bf7f04cbf5a42fcd99fea6d7805b4cc",
+            "sha1": "f8a3299a5cf5fa6ca851a7a303cea4890e6b9b30",
+            "size": 529
+          },
+          {
+            "file": "osm-adjacent-159299691.json",
+            "url": "https://api.openstreetmap.org/api/0.6/way/159299691/full.json",
+            "sha256": "c86d89979f09c5b916929309db00e21f2734d132042b69059af9cfeacbf8cb07",
+            "sha1": "0f52a2f75df7c019a8d0662218a110eea9bbca17",
+            "size": 1181
+          },
+          {
+            "file": "osm-adjacent-159301131.json",
+            "url": "https://api.openstreetmap.org/api/0.6/way/159301131/full.json",
+            "sha256": "0e760d6f7f9c5441c68dfe7cdf29aa9caca5a0b0e439a51a16c23713f166119e",
+            "sha1": "3342102f9dfac1d0a950d74c6212eb835ca3bab0",
+            "size": 1364
+          }
+        ]
+      },
+      "terrain": {
+        "tiles": [
+          {
+            "tile": {
+              "zoom": 15,
+              "x": 11329,
+              "y": 18963,
+              "hash": "sha256:92786c49d60dd474d07db62a98d4c3d356242a18365dedd7880900625d8b11c6"
+            },
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11329/18963.png"
+          },
+          {
+            "tile": {
+              "zoom": 15,
+              "x": 11329,
+              "y": 18964,
+              "hash": "sha256:587f9ef5aa0c21e477411fdabb37974fe13a0538b6b43fae5184ac34865d6993"
+            },
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11329/18964.png"
+          }
+        ],
+        "fixtureSamples": 4225,
+        "fixtureMaxErrorM": 0.00007628754736854759,
+        "authoredFloorControlSamples": 429,
+        "floorControlMaxErrorM": 0.00004983962111770879,
+        "elevationAtAnchorM": 167.17473186416723,
+        "sourceSpacingM": 4.246914286469812,
+        "lateralEntryRelativeHeightsM": {
+          "0": [
+            -0.3158,
+            -0.5009,
+            -0.5568,
+            -0.6129,
+            -0.7211,
+            -0.8872,
+            -1.0362
+          ],
+          "-1.2": [
+            -0.3476,
+            -0.5272,
+            -0.582,
+            -0.6373,
+            -0.7422,
+            -0.9059,
+            -1.0501
+          ],
+          "1.2": [
+            -0.3042,
+            -0.4858,
+            -0.5407,
+            -0.5954,
+            -0.7029,
+            -0.8685,
+            -1.0217
+          ]
+        },
+        "northEntryRelativeHeightsM": {
+          "-38.5": [
+            0.1196,
+            -0.2626,
+            -0.7418,
+            -1.1048,
+            -1.2048
+          ],
+          "-34.5": [
+            -0.0209,
+            -0.4916,
+            -0.9875,
+            -1.2546,
+            -1.265
+          ],
+          "-31.5": [
+            -0.0846,
+            -0.6355,
+            -1.1595,
+            -1.3538,
+            -1.3076
+          ]
+        },
+        "attributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "method": "Two native Terrarium tiles were decoded with pixel-centred Web Mercator interpolation and compared across the exact heightfield and existing 2 m floor-geometry controls.",
+        "contactVerified": false
+      },
+      "churchOnlyMask": {
+        "archive": "https://build.protomaps.com/20261217.pmtiles",
+        "source": "OpenStreetMap contributors; Protomaps Basemap",
+        "license": "ODbL 1.0",
+        "buildingId": 35184531388494,
+        "actualCoverage": 0.9981101778360143,
+        "requiredCoverage": 0.84,
+        "sourceHashPair": [
+          "sha256:09d5df26d961007caaa17800817fa765ec74b00b7f5c95ff74ea6c416a6e7c05",
+          "sha256:e4a19316619379f5d85981eaaf2a8107a0ab4227a3c3f83cb88b3af03f4de930"
+        ],
+        "neighboringProtection": [
+          {
+            "wayId": 159299691,
+            "liveOverlapSqM": 0,
+            "archive": [
+              {
+                "id": 35184531388523,
+                "fractionCovered": 0.007613870986647809,
+                "centerInside": false
+              }
+            ]
+          },
+          {
+            "wayId": 159301131,
+            "liveOverlapSqM": 0,
+            "archive": [
+              {
+                "id": 35184531389963,
+                "fractionCovered": 0,
+                "centerInside": false
+              }
+            ]
+          }
+        ],
+        "nearestOpenPaths": [
+          {
+            "id": 35184531383940,
+            "class": "footway",
+            "distanceFromMaskM": 5.923481819724174
+          },
+          {
+            "id": 35184531382530,
+            "class": "footway",
+            "distanceFromMaskM": 16.597099235273475
+          },
+          {
+            "id": 35184531411890,
+            "class": "track",
+            "distanceFromMaskM": 445.1491733970516
+          },
+          {
+            "id": 35185178987980,
+            "class": "track",
+            "distanceFromMaskM": 534.2095316318109
+          }
+        ]
+      },
+      "placementReportHash": "sha256:9d1da2c0799e6a2eabb08d8da246611fdf578f7b3dda4499459f3189aa01047c",
+      "nativePavingContact": {
+        "sampledPositions": 198,
+        "beforeMinimumMarginM": -0.07950813116303834,
+        "currentMinimumMarginM": -0.006113945279565769,
+        "maxPavingAllowanceM": 0.121
+      },
+      "privateCandidateNativeComparison": {
+        "captureHash": "sha256:c6b37dcb66e8e45e333d35446341486cf8f88683417b04234a9fa0c733b0341c",
+        "sourceHash": "sha256:df088efbacf5db0411e1b8fcf941284d1b0fccf92106e3bc3d6c5bbf65a8da71",
+        "runtimeHash": "sha256:4e49c0f9ff6d9f91d93f42d16ac30b517f2b96ab9e823391d9b9fc59ab8dfcb1",
+        "inspectedViews": [
+          {
+            "name": "northern-plaza-and-fragments",
+            "imageHash": "sha256:10d029aa69228d5d39614fd1d1ce53ac9bb63241013708cbfcd53cac89c0f234",
+            "groundAtCamera": 166.35674588306657,
+            "grade": [
+              {
+                "lon": -55.53187710784129,
+                "lat": -27.255237910511916,
+                "height": 167.17542827140124,
+                "renderedTerrain": 167.10065974051923,
+                "renderedModel": 167.2446083850361,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175317335222,
+                "lat": -27.25522742581432,
+                "height": 166.61595018306215,
+                "renderedTerrain": 166.58905496114122,
+                "renderedModel": 173.06500244140625,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531728135823364,
+                "lat": -27.255230416428194,
+                "height": 166.41045906020778,
+                "renderedTerrain": 166.3995325192671,
+                "renderedModel": 166.5050048828125,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531830683076635,
+                "lat": -27.254930753217586,
+                "height": 166.18811712290912,
+                "renderedTerrain": 166.2298627545498,
+                "renderedModel": 166.2684253170327,
+                "terrainTile": "surface:16/22658/37928"
+              }
+            ]
+          },
+          {
+            "name": "east-portal-and-steps",
+            "imageHash": "sha256:93c992a7f28d6d86073d4d71c8aedc18df494de6724faae0d1a9a40bebfb6108",
+            "groundAtCamera": 165.77840062957438,
+            "grade": [
+              {
+                "lon": -55.53187710784129,
+                "lat": -27.255237910511916,
+                "height": 167.17542827140124,
+                "renderedTerrain": 167.10065974051923,
+                "renderedModel": 167.2446083850361,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175317335222,
+                "lat": -27.25522742581432,
+                "height": 166.61595018306215,
+                "renderedTerrain": 166.58905496114122,
+                "renderedModel": 173.06500244140625,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531728135823364,
+                "lat": -27.255230416428194,
+                "height": 166.41045906020778,
+                "renderedTerrain": 166.3995325192671,
+                "renderedModel": 166.5050048828125,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531830683076635,
+                "lat": -27.254930753217586,
+                "height": 166.18811712290912,
+                "renderedTerrain": 166.2298627545498,
+                "renderedModel": 166.2684253170327,
+                "terrainTile": "surface:16/22658/37928"
+              }
+            ]
+          },
+          {
+            "name": "paving-approach-to-sacristy",
+            "imageHash": "sha256:ab8db3071ca0598ae05818dc519ff9fb5225ef54a4d5d8bc8cb84c4f055a5368",
+            "groundAtCamera": 166.53468992266784,
+            "grade": [
+              {
+                "lon": -55.53187710784129,
+                "lat": -27.255237910511916,
+                "height": 167.17542827140124,
+                "renderedTerrain": 167.10065974051923,
+                "renderedModel": 167.2446083850361,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175317335222,
+                "lat": -27.25522742581432,
+                "height": 166.61595018306215,
+                "renderedTerrain": 166.58905496114122,
+                "renderedModel": 173.06500244140625,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531728135823364,
+                "lat": -27.255230416428194,
+                "height": 166.41045906020778,
+                "renderedTerrain": 166.3995325192671,
+                "renderedModel": 166.5050048828125,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531830683076635,
+                "lat": -27.254930753217586,
+                "height": 166.18811712290912,
+                "renderedTerrain": 166.2298627545498,
+                "renderedModel": 166.2684253170327,
+                "terrainTile": "surface:16/22658/37928"
+              }
+            ]
+          },
+          {
+            "name": "nave-opening-and-neighbors",
+            "imageHash": "sha256:32e2183cdf95f30c89931889e0393a181859dee3b23787195a4d60c8659e9491",
+            "groundAtCamera": 166.62056594504799,
+            "grade": [
+              {
+                "lon": -55.53193876361006,
+                "lat": -27.254934158413242,
+                "height": 167.0662889065161,
+                "renderedTerrain": 167.07067690954958,
+                "renderedModel": 167.19719265063105,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53192324034216,
+                "lat": -27.254936012598733,
+                "height": 166.8989608880382,
+                "renderedTerrain": 166.9250438810036,
+                "renderedModel": 167.03392316911655,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189319530753,
+                "lat": -27.254939601344788,
+                "height": 166.59571137077958,
+                "renderedTerrain": 166.64892580340495,
+                "renderedModel": 166.7274717129018,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318631502729,
+                "lat": -27.254943190090724,
+                "height": 166.31652496872368,
+                "renderedTerrain": 166.37195173748202,
+                "renderedModel": 166.44768051595753,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53183310523826,
+                "lat": -27.25494677883652,
+                "height": 166.0747111768328,
+                "renderedTerrain": 166.1779789085868,
+                "renderedModel": 166.21156424363582,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53180306020363,
+                "lat": -27.254950367582214,
+                "height": 165.9293269734075,
+                "renderedTerrain": 166.0288820969364,
+                "renderedModel": 166.06578338774654,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53177301516899,
+                "lat": -27.25495395632781,
+                "height": 165.8481876460398,
+                "renderedTerrain": 165.90702693792895,
+                "renderedModel": 165.98832057621973,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53174297013436,
+                "lat": -27.254957545073264,
+                "height": 165.83640512407632,
+                "renderedTerrain": 165.95895187953911,
+                "renderedModel": 165.9795351203218,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531727446866476,
+                "lat": -27.254959399258375,
+                "height": 165.8725452131025,
+                "renderedTerrain": 165.97777000725168,
+                "renderedModel": 166.00479889414325,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53194145490077,
+                "lat": -27.25495196465583,
+                "height": 167.02396880046138,
+                "renderedTerrain": 167.0460714678902,
+                "renderedModel": 167.1858839869962,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53192593163287,
+                "lat": -27.25495381884103,
+                "height": 166.8381474470846,
+                "renderedTerrain": 166.90041677220492,
+                "renderedModel": 167.00608058769632,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189588659824,
+                "lat": -27.254957407586495,
+                "height": 166.51126255731495,
+                "renderedTerrain": 166.62429869456838,
+                "renderedModel": 166.67923399721155,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53186584156361,
+                "lat": -27.25496099633185,
+                "height": 166.22384128523976,
+                "renderedTerrain": 166.33144389050895,
+                "renderedModel": 166.3886689621323,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531835796528966,
+                "lat": -27.254964585077087,
+                "height": 165.99285459793262,
+                "renderedTerrain": 166.1232969154226,
+                "renderedModel": 166.1568355048451,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53180575149434,
+                "lat": -27.25496817382221,
+                "height": 165.86556559029117,
+                "renderedTerrain": 165.97515258914865,
+                "renderedModel": 166.02603411443684,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5317757064597,
+                "lat": -27.254971762567216,
+                "height": 165.8029424451333,
+                "renderedTerrain": 165.87956906733945,
+                "renderedModel": 165.9625991523755,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53174566142507,
+                "lat": -27.254975351312098,
+                "height": 165.80178612742614,
+                "renderedTerrain": 165.91643477590927,
+                "renderedModel": 165.97271386939897,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53173013815717,
+                "lat": -27.254977205496917,
+                "height": 165.84537328175153,
+                "renderedTerrain": 165.95591198105012,
+                "renderedModel": 166.00389329257374,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531944280756,
+                "lat": -27.254970661207466,
+                "height": 167.00190666133386,
+                "renderedTerrain": 167.02871708383844,
+                "renderedModel": 167.1937042968829,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319287574881,
+                "lat": -27.254972515392346,
+                "height": 166.8095747536712,
+                "renderedTerrain": 166.87455830808665,
+                "renderedModel": 167.00083965659408,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189871245347,
+                "lat": -27.254976104137217,
+                "height": 166.4658452312565,
+                "renderedTerrain": 166.5962448146763,
+                "renderedModel": 166.65743745821285,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53186866741884,
+                "lat": -27.254979692881957,
+                "height": 166.16209095152308,
+                "renderedTerrain": 166.2889106513018,
+                "renderedModel": 166.35753014565861,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53183862238421,
+                "lat": -27.254983281626608,
+                "height": 165.93413601508155,
+                "renderedTerrain": 166.06588082249058,
+                "renderedModel": 166.12770212126077,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531808577349565,
+                "lat": -27.25498687037112,
+                "height": 165.80779639306326,
+                "renderedTerrain": 165.94632182498725,
+                "renderedModel": 166.00209881869873,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53177853231494,
+                "lat": -27.25499045911552,
+                "height": 165.75095039088072,
+                "renderedTerrain": 165.85073830325842,
+                "renderedModel": 165.95475296993877,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531748487280296,
+                "lat": -27.254994047859803,
+                "height": 165.7713984439163,
+                "renderedTerrain": 165.87142757143303,
+                "renderedModel": 165.98235723084804,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531732964012406,
+                "lat": -27.254995902044303,
+                "height": 165.8218248311291,
+                "renderedTerrain": 165.91090477657264,
+                "renderedModel": 166.0173249639119,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531946972046704,
+                "lat": -27.25498846744419,
+                "height": 166.98835330206197,
+                "renderedTerrain": 167.01218909879955,
+                "renderedModel": 167.1758992146141,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53193144877882,
+                "lat": -27.254990321628778,
+                "height": 166.78553137328964,
+                "renderedTerrain": 166.84993119945113,
+                "renderedModel": 166.97719778662784,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531901403744186,
+                "lat": -27.254993910373088,
+                "height": 166.43206438925452,
+                "renderedTerrain": 166.55573696785592,
+                "renderedModel": 166.63119215875915,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53187135870954,
+                "lat": -27.254997499117255,
+                "height": 166.13209763869574,
+                "renderedTerrain": 166.2484028042659,
+                "renderedModel": 166.33859159642307,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53184131367491,
+                "lat": -27.25500108786131,
+                "height": 165.93068434197943,
+                "renderedTerrain": 166.01444747627067,
+                "renderedModel": 166.12856944272875,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531811268640276,
+                "lat": -27.255004676605264,
+                "height": 165.8190903039949,
+                "renderedTerrain": 165.91886395445317,
+                "renderedModel": 166.0055692509941,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53178122360565,
+                "lat": -27.255008265349087,
+                "height": 165.77158832389324,
+                "renderedTerrain": 165.8232804326689,
+                "renderedModel": 165.95995687964697,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531751178571014,
+                "lat": -27.255011854092796,
+                "height": 165.7911719202489,
+                "renderedTerrain": 165.83342457484946,
+                "renderedModel": 165.9824681412639,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531735655303116,
+                "lat": -27.25501370827701,
+                "height": 165.82824830216322,
+                "renderedTerrain": 165.884636862134,
+                "renderedModel": 166.01270716187017,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53194952877288,
+                "lat": -27.25500538336646,
+                "height": 166.99128435416222,
+                "renderedTerrain": 166.9964875134212,
+                "renderedModel": 167.15700771719546,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531934005504986,
+                "lat": -27.255007237550767,
+                "height": 166.798407275524,
+                "renderedTerrain": 166.82458867676752,
+                "renderedModel": 166.96322276319077,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531903960470345,
+                "lat": -27.255010826294505,
+                "height": 166.46059501572478,
+                "renderedTerrain": 166.51725451330097,
+                "renderedModel": 166.62577679090379,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53187391543572,
+                "lat": -27.25501441503814,
+                "height": 166.1660582999047,
+                "renderedTerrain": 166.2407897880781,
+                "renderedModel": 166.34462388102992,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53184387040108,
+                "lat": -27.255018003781657,
+                "height": 165.97459789099184,
+                "renderedTerrain": 166.03214472349435,
+                "renderedModel": 166.1405278857901,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53181382536645,
+                "lat": -27.25502159252504,
+                "height": 165.8562690602677,
+                "renderedTerrain": 165.95927426376454,
+                "renderedModel": 166.02081284854955,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531783780331814,
+                "lat": -27.25502518126834,
+                "height": 165.79741174845012,
+                "renderedTerrain": 165.88640380418866,
+                "renderedModel": 165.96792527806008,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175373529717,
+                "lat": -27.255028770011492,
+                "height": 165.8095284053816,
+                "renderedTerrain": 165.89976417359335,
+                "renderedModel": 165.9871267956422,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53173821202929,
+                "lat": -27.25503062419541,
+                "height": 165.83728467130328,
+                "renderedTerrain": 165.95097646082343,
+                "renderedModel": 166.00993724836894,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53195222006359,
+                "lat": -27.255023189597633,
+                "height": 166.99570225385776,
+                "renderedTerrain": 166.95015106761002,
+                "renderedModel": 167.16684737975103,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319366967957,
+                "lat": -27.25502504378164,
+                "height": 166.81320362854734,
+                "renderedTerrain": 166.85454299061925,
+                "renderedModel": 166.9850362852561,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531906651761055,
+                "lat": -27.255028632524816,
+                "height": 166.48851008941244,
+                "renderedTerrain": 166.63945318553442,
+                "renderedModel": 166.66875745908203,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53187660672643,
+                "lat": -27.255032221267864,
+                "height": 166.21272488259808,
+                "renderedTerrain": 166.3653970168172,
+                "renderedModel": 166.41252341339987,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53184656169179,
+                "lat": -27.255035810010813,
+                "height": 166.0465267905431,
+                "renderedTerrain": 166.13805254331118,
+                "renderedModel": 166.2285563238782,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53181651665715,
+                "lat": -27.25503939875363,
+                "height": 165.93822221543715,
+                "renderedTerrain": 166.04451155424252,
+                "renderedModel": 166.1132463477638,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531786471622524,
+                "lat": -27.25504298749634,
+                "height": 165.87895272438055,
+                "renderedTerrain": 165.97164109458535,
+                "renderedModel": 166.05227651750045,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175642658788,
+                "lat": -27.25504657623893,
+                "height": 165.87835429755387,
+                "renderedTerrain": 165.96959533024003,
+                "renderedModel": 166.0510493057658,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53174090331999,
+                "lat": -27.25504843042255,
+                "height": 165.88798462142168,
+                "renderedTerrain": 166.02080761748823,
+                "renderedModel": 166.05907006024214,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53195504591883,
+                "lat": -27.2550418861373,
+                "height": 167.00042443904312,
+                "renderedTerrain": 166.96804286593823,
+                "renderedModel": 167.19492680384218,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53193952265092,
+                "lat": -27.255043740320996,
+                "height": 166.84136095185767,
+                "renderedTerrain": 166.86753569657444,
+                "renderedModel": 167.03463269579933,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531909477616296,
+                "lat": -27.25504732906356,
+                "height": 166.5644049942472,
+                "renderedTerrain": 166.72194813116306,
+                "renderedModel": 166.75951848017192,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531879432581654,
+                "lat": -27.255050917806013,
+                "height": 166.33658774313562,
+                "renderedTerrain": 166.49623460695807,
+                "renderedModel": 166.5377471832989,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531849387547034,
+                "lat": -27.25505450654835,
+                "height": 166.18012756895948,
+                "renderedTerrain": 166.2525287909471,
+                "renderedModel": 166.37477021702628,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318193425124,
+                "lat": -27.255058095290572,
+                "height": 166.06746479295415,
+                "renderedTerrain": 166.15242955298248,
+                "renderedModel": 166.26168040868004,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531789297477765,
+                "lat": -27.25506168403268,
+                "height": 165.99050173371964,
+                "renderedTerrain": 166.0611402494192,
+                "renderedModel": 166.18791810431412,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175925244313,
+                "lat": -27.25506527277466,
+                "height": 165.96101145222437,
+                "renderedTerrain": 166.04291804464415,
+                "renderedModel": 166.1571996112709,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531743729175226,
+                "lat": -27.25506712695798,
+                "height": 165.94829508152705,
+                "renderedTerrain": 166.08458892972382,
+                "renderedModel": 166.14779180680245,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531957602644994,
+                "lat": -27.255058802051426,
+                "height": 166.99880314148356,
+                "renderedTerrain": 166.98423068346742,
+                "renderedModel": 167.18774059696503,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531942079377096,
+                "lat": -27.255060656234846,
+                "height": 166.86450114629585,
+                "renderedTerrain": 166.88209826208595,
+                "renderedModel": 167.05235196445742,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53191203434246,
+                "lat": -27.255064244976865,
+                "height": 166.63126391503812,
+                "renderedTerrain": 166.73370343654258,
+                "renderedModel": 166.8196269293127,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531881989307834,
+                "lat": -27.25506783371878,
+                "height": 166.4433767743372,
+                "renderedTerrain": 166.5881158710853,
+                "renderedModel": 166.6403008017034,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318519442732,
+                "lat": -27.25507142246057,
+                "height": 166.3072199988097,
+                "renderedTerrain": 166.35610253885278,
+                "renderedModel": 166.50046824162237,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53182189923856,
+                "lat": -27.255075011202244,
+                "height": 166.20182347561263,
+                "renderedTerrain": 166.25600330092573,
+                "renderedModel": 166.39297087969317,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531791854203924,
+                "lat": -27.255078599943793,
+                "height": 166.11743720217316,
+                "renderedTerrain": 166.15590406286876,
+                "renderedModel": 166.30642486631587,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53176180916929,
+                "lat": -27.25508218868524,
+                "height": 166.06003655537592,
+                "renderedTerrain": 166.10447761365998,
+                "renderedModel": 166.24684024632447,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5317462859014,
+                "lat": -27.255084042868276,
+                "height": 166.02740213538698,
+                "renderedTerrain": 166.08196071286892,
+                "renderedModel": 166.21974177698272,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319602939357,
+                "lat": -27.255076608274038,
+                "height": 166.9921555433011,
+                "renderedTerrain": 167.00127049133454,
+                "renderedModel": 167.16423447209624,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531944770667806,
+                "lat": -27.255078462457167,
+                "height": 166.8891428103754,
+                "renderedTerrain": 166.89913807001466,
+                "renderedModel": 167.0579989631502,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531914725633165,
+                "lat": -27.255082051198627,
+                "height": 166.71214190991049,
+                "renderedTerrain": 166.74607744225497,
+                "renderedModel": 166.88134935003325,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53188468059853,
+                "lat": -27.255085639939946,
+                "height": 166.5791983579834,
+                "renderedTerrain": 166.60048987675304,
+                "renderedModel": 166.74835700105814,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318546355639,
+                "lat": -27.255089228681175,
+                "height": 166.47013911379076,
+                "renderedTerrain": 166.46838422184175,
+                "renderedModel": 166.63673957303692,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53182459052927,
+                "lat": -27.255092817422263,
+                "height": 166.3698076622647,
+                "renderedTerrain": 166.36702629443195,
+                "renderedModel": 166.53629313373568,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179454549464,
+                "lat": -27.25509640616325,
+                "height": 166.26915287242767,
+                "renderedTerrain": 166.26824757384625,
+                "renderedModel": 166.43630994070523,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53176450046,
+                "lat": -27.255099994904114,
+                "height": 166.17497335563314,
+                "renderedTerrain": 166.15934520111745,
+                "renderedModel": 166.34042064588942,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53174897719211,
+                "lat": -27.25510184908686,
+                "height": 166.1220159625287,
+                "renderedTerrain": 166.08930470512985,
+                "renderedModel": 166.29251930470767,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531963119790944,
+                "lat": -27.255095304804733,
+                "height": 166.97838538574663,
+                "renderedTerrain": 166.97284120836628,
+                "renderedModel": 167.11938641350952,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53194759652305,
+                "lat": -27.255097158987542,
+                "height": 166.90876756717827,
+                "renderedTerrain": 166.88319203588378,
+                "renderedModel": 167.04452166129295,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53191755148841,
+                "lat": -27.25510074772839,
+                "height": 166.79476536373548,
+                "renderedTerrain": 166.85690001604527,
+                "renderedModel": 166.93063538868654,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53188750645378,
+                "lat": -27.255104336469124,
+                "height": 166.7153202771099,
+                "renderedTerrain": 166.73759092350906,
+                "renderedModel": 166.85029295243982,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53185746141914,
+                "lat": -27.25510792520973,
+                "height": 166.6347318330854,
+                "renderedTerrain": 166.61828183095747,
+                "renderedModel": 166.76939000972658,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53182741638451,
+                "lat": -27.255111513950236,
+                "height": 166.54669764297412,
+                "renderedTerrain": 166.48838213911597,
+                "renderedModel": 166.67873690908462,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179737134988,
+                "lat": -27.2551151026906,
+                "height": 166.42864493532056,
+                "renderedTerrain": 166.38960341850688,
+                "renderedModel": 166.56435257082035,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53176732631525,
+                "lat": -27.255118691430877,
+                "height": 166.30285602261176,
+                "renderedTerrain": 166.28735644285138,
+                "renderedModel": 166.43726643695453,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175180304735,
+                "lat": -27.255120545613305,
+                "height": 166.23186833162669,
+                "renderedTerrain": 166.19976068481984,
+                "renderedModel": 166.3692326884764,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319656765171,
+                "lat": -27.255112220710743,
+                "height": 166.95939265135922,
+                "renderedTerrain": 166.90651009744272,
+                "renderedModel": 167.07295005681627,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53195015324922,
+                "lat": -27.255114074893275,
+                "height": 166.916225428163,
+                "renderedTerrain": 166.90009126425008,
+                "renderedModel": 167.02496846776415,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531920108214585,
+                "lat": -27.255117663633573,
+                "height": 166.8599576796261,
+                "renderedTerrain": 166.91496277246802,
+                "renderedModel": 166.96738999644617,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189006317995,
+                "lat": -27.255121252373748,
+                "height": 166.82409563067606,
+                "renderedTerrain": 166.8732125698951,
+                "renderedModel": 166.9320174924341,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531860018145316,
+                "lat": -27.255124841113822,
+                "height": 166.7753103678461,
+                "renderedTerrain": 166.75390347745,
+                "renderedModel": 166.88268034353473,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53182997311068,
+                "lat": -27.25512842985378,
+                "height": 166.7041452047358,
+                "renderedTerrain": 166.6249159123141,
+                "renderedModel": 166.79262022235022,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179992807605,
+                "lat": -27.25513201859361,
+                "height": 166.57328957649227,
+                "renderedTerrain": 166.49940156372634,
+                "renderedModel": 166.68114075072134,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53176988304141,
+                "lat": -27.255135607333337,
+                "height": 166.42280993986776,
+                "renderedTerrain": 166.400622843265,
+                "renderedModel": 166.529990544971,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175435977352,
+                "lat": -27.255137461515474,
+                "height": 166.3368753185823,
+                "renderedTerrain": 166.31558037973144,
+                "renderedModel": 166.44546288114302,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53196836780782,
+                "lat": -27.25513002692481,
+                "height": 166.93561309337622,
+                "renderedTerrain": 166.92429875888473,
+                "renderedModel": 167.04443283032725,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531952844539916,
+                "lat": -27.255131881107047,
+                "height": 166.91622028620657,
+                "renderedTerrain": 166.9178799256784,
+                "renderedModel": 167.02337031821878,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53192279950528,
+                "lat": -27.255135469846763,
+                "height": 166.91795937684202,
+                "renderedTerrain": 166.92914199561724,
+                "renderedModel": 167.02257906726837,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189275447065,
+                "lat": -27.255139058586376,
+                "height": 166.93038126978732,
+                "renderedTerrain": 166.95701349928856,
+                "renderedModel": 167.033698947027,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53186270943602,
+                "lat": -27.25514264732586,
+                "height": 166.92039008503355,
+                "renderedTerrain": 166.89666310517055,
+                "renderedModel": 167.01545157242572,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53183266440139,
+                "lat": -27.255146236065247,
+                "height": 166.86544767207945,
+                "renderedTerrain": 166.7687319625237,
+                "renderedModel": 166.9459126278615,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53180261936675,
+                "lat": -27.255149824804505,
+                "height": 166.71539050145927,
+                "renderedTerrain": 166.63762917977797,
+                "renderedModel": 166.8139580821725,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531772574332116,
+                "lat": -27.25515341354365,
+                "height": 166.53982962553394,
+                "renderedTerrain": 166.51619983805082,
+                "renderedModel": 166.64344300415874,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53175705106421,
+                "lat": -27.255155267725492,
+                "height": 166.43841548808365,
+                "renderedTerrain": 166.43749584769742,
+                "renderedModel": 166.54426277177276,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53197509603458,
+                "lat": -27.255174542447516,
+                "height": 166.87317368244393,
+                "renderedTerrain": 166.9472045001852,
+                "renderedModel": 166.97579922863298,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53195957276668,
+                "lat": -27.255176396629015,
+                "height": 166.8899990376908,
+                "renderedTerrain": 166.9371013986791,
+                "renderedModel": 166.999595308568,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53192952773204,
+                "lat": -27.255179985367295,
+                "height": 166.9893944495176,
+                "renderedTerrain": 166.95319673078188,
+                "renderedModel": 167.08753530012478,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189948269741,
+                "lat": -27.25518357410547,
+                "height": 167.08238178302568,
+                "renderedTerrain": 166.97855923451678,
+                "renderedModel": 167.1787360165623,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53186943766278,
+                "lat": -27.25518716284352,
+                "height": 167.136438537331,
+                "renderedTerrain": 167.02137241195595,
+                "renderedModel": 167.23341998525905,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53183939262815,
+                "lat": -27.255190751581466,
+                "height": 167.09700285842078,
+                "renderedTerrain": 166.98886534094368,
+                "renderedModel": 167.18879720244672,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531809347593516,
+                "lat": -27.25519434031929,
+                "height": 166.9582687324145,
+                "renderedTerrain": 166.8460361894499,
+                "renderedModel": 167.05829846770033,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53177930255889,
+                "lat": -27.255197929057005,
+                "height": 166.76930333274092,
+                "renderedTerrain": 166.69723835462628,
+                "renderedModel": 166.86923249729523,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53176377929098,
+                "lat": -27.255199783238098,
+                "height": 166.64867813805506,
+                "renderedTerrain": 166.6072228899207,
+                "renderedModel": 166.7490161407354,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531981824261344,
+                "lat": -27.255219057952402,
+                "height": 166.8374042417353,
+                "renderedTerrain": 166.92717463253368,
+                "renderedModel": 166.9210606872541,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53196630099344,
+                "lat": -27.25522091213315,
+                "height": 166.86300967323012,
+                "renderedTerrain": 166.9372318548262,
+                "renderedModel": 166.95283680095878,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53193625595881,
+                "lat": -27.255224500870014,
+                "height": 166.9799032591408,
+                "renderedTerrain": 166.95752259250764,
+                "renderedModel": 167.05829214694043,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53190621092418,
+                "lat": -27.255228089606742,
+                "height": 167.09170440368126,
+                "renderedTerrain": 167.0142766297048,
+                "renderedModel": 167.16956494919881,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53187616588954,
+                "lat": -27.255231678343367,
+                "height": 167.18481776921539,
+                "renderedTerrain": 167.09092270015893,
+                "renderedModel": 167.25705122859603,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318461208549,
+                "lat": -27.255235267079865,
+                "height": 167.15295458250904,
+                "renderedTerrain": 167.10661490311003,
+                "renderedModel": 167.23334725659785,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53181607582028,
+                "lat": -27.25523885581626,
+                "height": 167.04617836469873,
+                "renderedTerrain": 166.96802612697894,
+                "renderedModel": 167.12688652734732,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531786030785646,
+                "lat": -27.255242444552525,
+                "height": 166.87637733824104,
+                "renderedTerrain": 166.81724619432015,
+                "renderedModel": 166.95000913211956,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53177050751775,
+                "lat": -27.255244298732894,
+                "height": 166.75526142701375,
+                "renderedTerrain": 166.7383815179392,
+                "renderedModel": 166.83654231950618,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531988552488095,
+                "lat": -27.255263573439485,
+                "height": 166.84883238990182,
+                "renderedTerrain": 166.90765563436793,
+                "renderedModel": 166.94015259748255,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531973029220204,
+                "lat": -27.2552654276195,
+                "height": 166.86541926770482,
+                "renderedTerrain": 166.91573426741218,
+                "renderedModel": 166.95665364337896,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53194298418557,
+                "lat": -27.2552690163549,
+                "height": 166.9365068947865,
+                "renderedTerrain": 166.93137033139968,
+                "renderedModel": 167.028968505403,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53191293915094,
+                "lat": -27.2552726050902,
+                "height": 167.02257962934644,
+                "renderedTerrain": 166.9398045183791,
+                "renderedModel": 167.11423013369847,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318828941163,
+                "lat": -27.255276193825374,
+                "height": 167.09002633874445,
+                "renderedTerrain": 166.98063170597243,
+                "renderedModel": 167.18090635167823,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53185284908166,
+                "lat": -27.25527978256046,
+                "height": 167.07102881523065,
+                "renderedTerrain": 167.02669607310048,
+                "renderedModel": 167.16358232566418,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53182280404703,
+                "lat": -27.255283371295405,
+                "height": 166.98996859243175,
+                "renderedTerrain": 166.87028018739483,
+                "renderedModel": 167.08257760424277,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179275901241,
+                "lat": -27.255286960030237,
+                "height": 166.84044106346607,
+                "renderedTerrain": 166.7318108266081,
+                "renderedModel": 166.92243888792592,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53177723574451,
+                "lat": -27.25528881420985,
+                "height": 166.7329273794199,
+                "renderedTerrain": 166.66194016324215,
+                "renderedModel": 166.8225651571291,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53199528071486,
+                "lat": -27.255308088908734,
+                "height": 166.89217327823337,
+                "renderedTerrain": 166.96423243000245,
+                "renderedModel": 166.99465522901485,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531979757446976,
+                "lat": -27.255309943088008,
+                "height": 166.8840114458974,
+                "renderedTerrain": 166.94330044372265,
+                "renderedModel": 166.97824843337975,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531949712412334,
+                "lat": -27.255313531821972,
+                "height": 166.88590136384894,
+                "renderedTerrain": 166.9027869218057,
+                "renderedModel": 166.98174910626705,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53191966737769,
+                "lat": -27.25531712055585,
+                "height": 166.91264274781417,
+                "renderedTerrain": 166.89858083051115,
+                "renderedModel": 167.00703937606255,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531889622343066,
+                "lat": -27.2553207092896,
+                "height": 166.92501033653633,
+                "renderedTerrain": 166.9014685520099,
+                "renderedModel": 167.01864612792917,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53185957730843,
+                "lat": -27.255324298023222,
+                "height": 166.89167923793246,
+                "renderedTerrain": 166.89028407577746,
+                "renderedModel": 166.98588736513744,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531829532273804,
+                "lat": -27.255327886756728,
+                "height": 166.81277700570763,
+                "renderedTerrain": 166.74708398704794,
+                "renderedModel": 166.90293932130086,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179948723916,
+                "lat": -27.255331475490134,
+                "height": 166.66237148878275,
+                "renderedTerrain": 166.5983810711202,
+                "renderedModel": 166.75351170192235,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53178396397127,
+                "lat": -27.25533332966901,
+                "height": 166.57276737234758,
+                "renderedTerrain": 166.51984919811392,
+                "renderedModel": 166.662717550201,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53199945221546,
+                "lat": -27.255335688490725,
+                "height": 166.9288595605816,
+                "renderedTerrain": 167.0000404798728,
+                "renderedModel": 167.04336641952352,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53198392894756,
+                "lat": -27.25533754266953,
+                "height": 166.90201875731532,
+                "renderedTerrain": 166.97774394913384,
+                "renderedModel": 167.00734970454602,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53195388391293,
+                "lat": -27.255341131402616,
+                "height": 166.8546123000394,
+                "renderedTerrain": 166.89517209066025,
+                "renderedModel": 166.96421867396532,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319238388783,
+                "lat": -27.25534472013559,
+                "height": 166.8378432461256,
+                "renderedTerrain": 166.83614581889816,
+                "renderedModel": 166.9441104979689,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189379384366,
+                "lat": -27.25534830886845,
+                "height": 166.8078470245557,
+                "renderedTerrain": 166.83903354037938,
+                "renderedModel": 166.9136444179148,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53186374880903,
+                "lat": -27.25535189760119,
+                "height": 166.74700217722432,
+                "renderedTerrain": 166.73466316127445,
+                "renderedModel": 166.85393090609648,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531833703774396,
+                "lat": -27.255355486333823,
+                "height": 166.65135454624797,
+                "renderedTerrain": 166.5961025276722,
+                "renderedModel": 166.75751207843172,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53180365873977,
+                "lat": -27.25535907506631,
+                "height": 166.49654868420163,
+                "renderedTerrain": 166.44175561614605,
+                "renderedModel": 166.60267046149588,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531788135471864,
+                "lat": -27.25536092924473,
+                "height": 166.41142406938448,
+                "renderedTerrain": 166.35743450132568,
+                "renderedModel": 166.51398245312953,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53200200894163,
+                "lat": -27.255352604360173,
+                "height": 166.94372496452857,
+                "renderedTerrain": 167.01828745425206,
+                "renderedModel": 167.06795984348548,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531986485673734,
+                "lat": -27.255354458538694,
+                "height": 166.90627243915762,
+                "renderedTerrain": 166.99599092351664,
+                "renderedModel": 167.01867563433393,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319564406391,
+                "lat": -27.255358047271237,
+                "height": 166.8329689563277,
+                "renderedTerrain": 166.86869774706577,
+                "renderedModel": 166.94742133116029,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531926395604465,
+                "lat": -27.255361636003673,
+                "height": 166.7884187624211,
+                "renderedTerrain": 166.7978791988096,
+                "renderedModel": 166.8893045418252,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189635056982,
+                "lat": -27.255365224735975,
+                "height": 166.73245051098013,
+                "renderedTerrain": 166.75457006101928,
+                "renderedModel": 166.84425919307137,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531866305535196,
+                "lat": -27.25536881346817,
+                "height": 166.65484480972142,
+                "renderedTerrain": 166.63928260075346,
+                "renderedModel": 166.76525969572913,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53183626050056,
+                "lat": -27.25537240220025,
+                "height": 166.54468773648725,
+                "renderedTerrain": 166.5035655042466,
+                "renderedModel": 166.653717153132,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53180621546593,
+                "lat": -27.255375990932208,
+                "height": 166.38825894365726,
+                "renderedTerrain": 166.34221112427855,
+                "renderedModel": 166.49939392488196,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179069219803,
+                "lat": -27.25537784511035,
+                "height": 166.3039256825135,
+                "renderedTerrain": 166.2578900094306,
+                "renderedModel": 166.4104662306084,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.532004834796865,
+                "lat": -27.25537130084447,
+                "height": 166.96678251336613,
+                "renderedTerrain": 167.03845516278588,
+                "renderedModel": 167.08748002182392,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531989311528974,
+                "lat": -27.255373155022674,
+                "height": 166.91587683737885,
+                "renderedTerrain": 166.97512431011296,
+                "renderedModel": 167.02416849098773,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53195926649434,
+                "lat": -27.255376743754617,
+                "height": 166.81340814889177,
+                "renderedTerrain": 166.83943663047475,
+                "renderedModel": 166.9245006918627,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531929221459706,
+                "lat": -27.255380332486432,
+                "height": 166.73429880977298,
+                "renderedTerrain": 166.75558451353484,
+                "renderedModel": 166.84502182215016,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53189917642507,
+                "lat": -27.255383921218144,
+                "height": 166.646815221803,
+                "renderedTerrain": 166.64914944147642,
+                "renderedModel": 166.75775790653685,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53186913139044,
+                "lat": -27.255387509949745,
+                "height": 166.54425725108257,
+                "renderedTerrain": 166.5338619811595,
+                "renderedModel": 166.6530555221577,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318390863558,
+                "lat": -27.255391098681205,
+                "height": 166.41402061164243,
+                "renderedTerrain": 166.39539042279415,
+                "renderedModel": 166.5230650561491,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531809041321175,
+                "lat": -27.255394687412572,
+                "height": 166.2521979536417,
+                "renderedTerrain": 166.23118637689768,
+                "renderedModel": 166.3630680005591,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179351805327,
+                "lat": -27.255396541590397,
+                "height": 166.16573523009862,
+                "renderedTerrain": 166.14597830815262,
+                "renderedModel": 166.2726703127548,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53200739152304,
+                "lat": -27.255388216708496,
+                "height": 166.97946721660517,
+                "renderedTerrain": 167.0187552675999,
+                "renderedModel": 167.07143058381791,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53199186825515,
+                "lat": -27.255390070886435,
+                "height": 166.91239136781616,
+                "renderedTerrain": 166.94864996649997,
+                "renderedModel": 166.99965005434711,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53196182322051,
+                "lat": -27.255393659617816,
+                "height": 166.7867127536537,
+                "renderedTerrain": 166.81304078509416,
+                "renderedModel": 166.87607079218247,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53193177818588,
+                "lat": -27.255397248349098,
+                "height": 166.68241827028197,
+                "renderedTerrain": 166.67899184470375,
+                "renderedModel": 166.76978738041964,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531901733151244,
+                "lat": -27.255400837080263,
+                "height": 166.5683934751915,
+                "renderedTerrain": 166.57136344024434,
+                "renderedModel": 166.65627481958603,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5318716881166,
+                "lat": -27.255404425811303,
+                "height": 166.4421799508038,
+                "renderedTerrain": 166.4637350358554,
+                "renderedModel": 166.5285260908242,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531841643081975,
+                "lat": -27.25540801454223,
+                "height": 166.2960350069598,
+                "renderedTerrain": 166.28846895313066,
+                "renderedModel": 166.3841724063869,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53181159804734,
+                "lat": -27.25541160327305,
+                "height": 166.13199498944425,
+                "renderedTerrain": 166.1235501105343,
+                "renderedModel": 166.2179431189531,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53179607477945,
+                "lat": -27.255413457450594,
+                "height": 166.04146822581578,
+                "renderedTerrain": 166.0383420418625,
+                "renderedModel": 166.12614239498387,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53201142845909,
+                "lat": -27.255414925962256,
+                "height": 166.99081546983052,
+                "renderedTerrain": 166.97859722410337,
+                "renderedModel": 167.06520049190758,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319959051912,
+                "lat": -27.255416780139736,
+                "height": 166.9044125114974,
+                "renderedTerrain": 166.90862837745192,
+                "renderedModel": 166.97941935412152,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53196586015657,
+                "lat": -27.25542036887028,
+                "height": 166.74672365680408,
+                "renderedTerrain": 166.76364508947438,
+                "renderedModel": 166.82499031228207,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531935815121926,
+                "lat": -27.255423957600694,
+                "height": 166.59828716104906,
+                "renderedTerrain": 166.58539374453733,
+                "renderedModel": 166.67682013814735,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.5319057700873,
+                "lat": -27.25542754633098,
+                "height": 166.44356332874554,
+                "renderedTerrain": 166.47776534011518,
+                "renderedModel": 166.5235646204265,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531875725052664,
+                "lat": -27.25543113506117,
+                "height": 166.28497397708534,
+                "renderedTerrain": 166.30896798213377,
+                "renderedModel": 166.36312293001797,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53184568001804,
+                "lat": -27.25543472379123,
+                "height": 166.11636358455027,
+                "renderedTerrain": 166.118516953763,
+                "renderedModel": 166.194775452615,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531815634983396,
+                "lat": -27.255438312521186,
+                "height": 165.93677354603545,
+                "renderedTerrain": 165.94924063086452,
+                "renderedModel": 166.01583420882957,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531800111715505,
+                "lat": -27.255440166698286,
+                "height": 165.84139229325746,
+                "renderedTerrain": 165.84732824017945,
+                "renderedModel": 165.9202058758337,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.532016811040506,
+                "lat": -27.255450538290617,
+                "height": 166.9507043898738,
+                "renderedTerrain": 166.92548258160096,
+                "renderedModel": 167.02083307063822,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.532001287772616,
+                "lat": -27.25545239246751,
+                "height": 166.85101555102878,
+                "renderedTerrain": 166.84497990136057,
+                "renderedModel": 166.9240911575498,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53197124273798,
+                "lat": -27.255455981196896,
+                "height": 166.66288089745623,
+                "renderedTerrain": 166.65381349335908,
+                "renderedModel": 166.73825961083008,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.531941197703354,
+                "lat": -27.255459569926156,
+                "height": 166.4721552463692,
+                "renderedTerrain": 166.46264708555705,
+                "renderedModel": 166.54915599106684,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53191115266871,
+                "lat": -27.255463158655314,
+                "height": 166.27749246596858,
+                "renderedTerrain": 166.29016264201857,
+                "renderedModel": 166.35649653278784,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53188110763408,
+                "lat": -27.25546674738434,
+                "height": 166.08256642254494,
+                "renderedTerrain": 166.0888799213888,
+                "renderedModel": 166.16170133807557,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53185106259944,
+                "lat": -27.255470336113255,
+                "height": 165.88834474310147,
+                "renderedTerrain": 165.88900814816208,
+                "renderedModel": 165.96676280019375,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53182101756481,
+                "lat": -27.255473924842068,
+                "height": 165.69169602153832,
+                "renderedTerrain": 165.6967763617493,
+                "renderedModel": 165.77048605558588,
+                "terrainTile": "surface:16/22658/37928"
+              },
+              {
+                "lon": -55.53180549429692,
+                "lat": -27.255475779018568,
+                "height": 165.58945348803178,
+                "renderedTerrain": 165.597456605461,
+                "renderedModel": 165.66857657856312,
+                "terrainTile": "surface:16/22658/37928"
+              }
+            ]
+          }
+        ],
+        "isolatedUnmaskedComparison": {
+          "captureHash": "sha256:eaf8facc9ab6219feb2e4c8bc2080c6012f88aeb72ba548d6b9cc6a39cb6981c",
+          "imageHash": "sha256:52e89428b78d1308c97a82ced712efb1de84af34ef536622b1dd59bd777ebbdd",
+          "name": "nave-opening-and-neighbors",
+          "alternatePlacementHash": "sha256:42ad8d4b9725bc3c51cf7b715c58cad330051a2c59718baaafb77f6ddc0e7701"
+        }
+      }
+    }
+  }
 }

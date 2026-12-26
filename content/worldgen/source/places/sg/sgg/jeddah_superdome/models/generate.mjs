@@ -52,9 +52,12 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] < 0, 'The foundation must reach below the authored grade');
 if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
+  assert(
+    Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.1,
+    'The battens may stand up to 0.1 m over the published height',
+  );
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });

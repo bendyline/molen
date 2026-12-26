@@ -21,9 +21,8 @@ const cladding = [0.052, 0.058, 0.056];
 const decks = [0.129, 0.133, 0.111];
 const seating = [0.35, 0.367, 0.251];
 const tint = (color, factor) => color.map((value) => value * factor);
-// Generic open-air fan: 20 rows at a 0.95 m tread between concentric arcs about the stage centre
-// (front row radius 12 m, back row 31 m) spanning 48 degrees either side of +Z. The stage spans the
-// chord of the front row and the retaining plinth extends 1.1 m beyond it on each side.
+// Retain the 20-row stage-facing fan and its front arc. The compact back line follows the
+// photographed audience direction and stops before the separately mapped rear footway.
 const stageWidth = 17.84;
 const retainHalf = stageWidth / 2 + 1.1;
 const apronZ = 6.6;
@@ -43,11 +42,11 @@ export const audienceFront = [
   [8.92, 8.03],
 ];
 export const audienceBack = [
-  [-23.04, 20.74],
-  [-12.61, 28.32],
-  [0, 31],
-  [12.61, 28.32],
-  [23.04, 20.74],
+  [-18,20.1],
+  [-10,22.6],
+  [0,23.8],
+  [10,23.1],
+  [18,21.5],
 ];
 export const siteOutline = [
   [-retainHalf, -4.4],

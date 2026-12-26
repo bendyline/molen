@@ -111,8 +111,6 @@ it('reconstitutes the complete curved hotel source,signed separate body/podium f
     ).toBeCloseTo(1.4, 2);
   }
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(49);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
   expect(

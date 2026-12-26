@@ -1,0 +1,97 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hangzhou_olympic_aquatics_and_gymnasium",
+  "inputHash": "sha256:43dbf31db63699b8194d3ff49910288e8042ad4943b033ba4908b15cae9d69b9",
+  "sourceHash": "sha256:0742b30d8d7aa3f7f562434bce93ea0a3c052de63a269c78974374948795b9ab",
+  "runtimeHash": "sha256:78b8c0b3ba910040f570dfff01b0e21be6b0bbed5b1d4be06f3439cb12cc0acf",
+  "placementHash": "sha256:c3b55fde11f54da47bfc7d5e1ad3e4871ddc2ddda3d506121ed96f2a0fb95793",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hangzhou.olympic.aquatics.and.gymnasium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hangzhou.olympic.aquatics.and.gymnasium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -32.3,
+    "baseElevation": 8.35,
+    "groundAtAnchor": 8.93,
+    "siteGrades": [
+      "Hangzhou Olympic twin halls western plaza entry toe",
+      "Hangzhou Olympic twin halls aquatics stair toe",
+      "Hangzhou Olympic twin halls central forecourt ramp toe",
+      "Hangzhou Olympic twin halls gymnasium stair toe",
+      "Hangzhou Olympic twin halls canal side entry toe"
+    ],
+    "planM2": 143747,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.387,
+      "modelOutsideMapped": 0.61,
+      "centroidOffsetM": 23.7,
+      "buildings": [
+        {
+          "osm": "way/385665186",
+          "id": 35184757754018,
+          "areaM2": 55603,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184954179599,
+        "osm": "way/582090767",
+        "kind": "unclassified",
+        "level": "tunnel",
+        "insideM": 266
+      },
+      {
+        "id": 35184907710212,
+        "osm": "way/535621380",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 108
+      },
+      {
+        "id": 35184908771189,
+        "osm": "way/536682357",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 1191
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.11,
+      "gapP95": -2.15,
+      "gapMax": -1.67,
+      "zeroMin": -5.86,
+      "zeroP50": -1.11,
+      "zeroMax": 0.33,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.35,
+      "groundAtAnchor": 9,
+      "gapP50": -3.11,
+      "gapMax": -1.7,
+      "zeroMin": -5.99,
+      "zeroP50": -1.11,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The shell fills the mapped hall outline and the terrace fills the mapped terrace relation, so the model is larger than the hall outline alone (overlap 0.39 with that outline). One mapped building is removed and none stays inside. The terrace walls and stairs reach below the terrain on all sides (at least 1.6 m); court floors lie above the highest terrain in them. The stairs end on the existing grades at the street."
+}

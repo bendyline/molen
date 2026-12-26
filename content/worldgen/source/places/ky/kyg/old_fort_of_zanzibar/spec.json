@@ -11,23 +11,23 @@
     "latitude": -6.161446725609756
   },
   "size": [
-    102.17893600463867,
-    16.798280477523804,
+    102.08491897583008,
+    15.372000217437744,
     85.60877227783203
   ],
   "actualBounds": {
     "min": [
-      -55.555912017822266,
-      -1.1923863887786865,
+      -55.46189498901367,
+      -2.4000000953674316,
       -44.19200134277344
     ],
     "max": [
       46.623023986816406,
-      15.605894088745117,
+      12.972000122070312,
       41.416770935058594
     ]
   },
-  "visualBrief": "Ngome Kongwe, the coral-stone waterfront fort of Stone Town, with rounded bastions, stepped battlements, two open courts and the open-air theatre.",
+  "visualBrief": "Ngome Kongwe, the coral-stone fort on the waterfront of Stone Town: four round towers, rounded battlements, a two-storey gate block, two level courts, a row of shops and the open-air theatre.",
   "nativeAxes": {
     "x": "southwest along Mizingani Road",
     "y": "up",
@@ -86,6 +86,12 @@
         "roughness": 0.86,
         "metallic": 0
       },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.92,
+        "metallic": 0
+      },
       "recess": {
         "slot": "window",
         "localRef": "palette:#ffffff",
@@ -120,6 +126,12 @@
             "slot": "door",
             "graph": "wood_plain",
             "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.92,
             "metallic": 0
           },
           "recess": {
@@ -158,6 +170,12 @@
             "roughness": 0.86,
             "metallic": 0
           },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.92,
+            "metallic": 0
+          },
           "recess": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -194,6 +212,12 @@
             "roughness": 0.86,
             "metallic": 0
           },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.92,
+            "metallic": 0
+          },
           "recess": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -208,7 +232,8 @@
     "stone_limestone_raw",
     "stone_limestone_weathered",
     "stone_limestone",
-    "wood_plain"
+    "wood_plain",
+    "metal_corrugated"
   ],
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
@@ -238,7 +263,7 @@
         -6.161076095977716
       ],
       "modelHeight": 0,
-      "basis": "Approximate waterfront paving between the fort wall and Mizingani Road."
+      "basis": "Level paving between the fort wall and Mizingani Road."
     },
     "replaceFootprint": false,
     "buildingCutout": {
@@ -584,21 +609,12 @@
     ],
     "source": "https://www.openstreetmap.org/relation/5310369",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:b48d3a4b36e1ce908c50c178001414d518b19b8b6056cc8c517154543efe40c9",
+    "mapGeometryHash": "sha256:677aec5d2c7cd9051a0387e997c002c58648684ecffff42de9c192dc6890e334",
     "notes": "The modern native outline controls the standing fort envelope and its open courtyards. The original street photograph controls the 2004 stonework, opening rhythm and crenellations. Rear elevation and period yard fittings require estimates."
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
-      "slot": "wall",
-      "uv": "repeats",
-      "repeatMeters": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "wall",
       "uv": "repeats",
       "repeatMeters": [
@@ -616,6 +632,15 @@
       ]
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        1.2
+      ]
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "door",
       "uv": "repeats",
@@ -623,14 +648,24 @@
         2,
         0.25
       ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        2
+      ]
     }
   ],
   "limitations": [
-    "The model depicts the standing fort in July 2004, including the two open courts and the documented open-air theatre.",
-    "The native outer and inner rings constrain the masonry envelope and courtyards. The original photograph informs the waterfront wall color, cornice, two tiers of openings and rounded crenellations. Unseen elevations, the roof walks and theatre seating profiles are reconstructed estimates.",
-    "Original terrain is preserved. The inland field rises toward the rear towers and may include roof or canopy elevations. Wall contact and historical terrace levels are approximate."
+    "The model shows the fort as it stood in July 2004, with both open courts and the open-air theatre. Later photographs of the same parts help with the shape.",
+    "The mapped rings fix the walls, courts and towers. Heights come from three photographs and may be off by about a metre. The outer sides in the south and the east were not seen from the street, and their openings are estimates.",
+    "The ground is level at the open terrain height west of the fort. The low grass bank at the south wall of the west court, the old foundations, the trees, the cafe and the stage house are left out.",
+    "The bowl of the theatre is shown about 0.8 m less deep than it is, because the model cannot dig into the drawn ground."
   ],
-  "sourceLicense": "Original geometry under the repository license, OpenStreetMap ODbL 1.0 and one exact first-party public-domain Qualla photo.",
+  "sourceLicense": "Original geometry under the repository license and OpenStreetMap ODbL 1.0. Photographs were used as references only and are listed in reference-rights/open-review.md.",
   "qaLodCameras": [
     {
       "name": "whole-zanzibar-old-fort-skyline",
@@ -691,42 +726,68 @@
   ],
   "qaCameras": [
     {
-      "name": "mizingani-waterfront-gate-and-battlements",
+      "name": "waterfront-gate-block-and-sea-walls",
       "position": [
+        14,
+        2.2,
+        68
+      ],
+      "lookAt": [
         -11,
-        8.4,
-        102
-      ],
-      "lookAt": [
-        -5.2,
-        6.5,
-        24
+        5,
+        36
       ]
     },
     {
-      "name": "eastern-shoulder-with-window-recesses",
+      "name": "theatre-shops-and-towers-from-the-east",
       "position": [
-        -97,
-        18,
-        74
+        -73,
+        17,
+        8
       ],
       "lookAt": [
-        -42,
-        7.2,
-        20.5
+        10,
+        1.5,
+        0
       ]
     },
     {
-      "name": "two-open-courts-and-amphitheatre",
+      "name": "level-west-court-with-round-towers",
       "position": [
-        -45,
-        76,
-        -62
+        33,
+        1.8,
+        20
       ],
       "lookAt": [
-        -3.2,
-        4.8,
-        0.2
+        10,
+        4.2,
+        -20
+      ]
+    },
+    {
+      "name": "theatre-steps-and-benches",
+      "position": [
+        -18.5,
+        3.2,
+        14.5
+      ],
+      "lookAt": [
+        -38,
+        0.6,
+        -1
+      ]
+    },
+    {
+      "name": "two-courts-and-towers-from-above",
+      "position": [
+        -40,
+        62,
+        -84
+      ],
+      "lookAt": [
+        -2,
+        2,
+        0
       ]
     }
   ],
@@ -734,10 +795,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15320,
-    "vertices": 45960,
-    "materials": 5,
-    "bytes": 2168240,
-    "sha256": "sha256:176b2011eb5707aa6318f0d8aba5c2a17fabbd3f7941ae6ae0731d015b1be7bd"
+    "triangles": 18153,
+    "vertices": 54459,
+    "materials": 6,
+    "bytes": 2543044,
+    "sha256": "sha256:157d0a1569ef2ed91edc1b54d53c710c109fbc7ba9cd05c53d0b3dc92c6b406a"
   }
 }

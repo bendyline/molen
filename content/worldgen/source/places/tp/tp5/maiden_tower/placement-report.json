@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.maiden_tower",
   "inputHash": "sha256:feeb7008ffda564acb9ca32c59ae5b3c718f4a444595019ef85da1f12e45e063",
-  "placementHash": "sha256:9ff1f58ce19cef5d35a13f447f519d3a83478ea7e1c4579fbd01cbab231e92ff",
+  "sourceHash": "sha256:2ed5b01856b931eec9876813ceb9633672b0e23f68b93c4a2f1157b29578d480",
+  "runtimeHash": "sha256:f4358451ae380e6700047d5471a70c6c8b81a05218cd6eb70c3c5fb5966a873d",
+  "placementHash": "sha256:dbec9abbb763bfacf1b586e412d774c60c58d602e5441f945aa30861e250c66a",
   "entry": {
     "id": "maiden.tower",
     "title": "Maiden Tower",
@@ -19,11 +21,77 @@
       "wikidata": "Q842822",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/299418016",
-    "note": "Cached attributed OSM way299418016 for Q842822, captured2026-09-27T16:21:24.079Z, supplies the17-point asymmetric outline and center[49.837270733,40.366150763]. Heading0.081716996579rad maps native+X slightly north of east and the western doorway toward west/slightly south. Published Presidential Library text independently identifies the western arched entrance. Roof/shadow displacement and map generalization leave approximately two-metre positional and five-degree angular uncertainty. The rebuilt fixture checks this signed transform, not a surveyed roof or terrain fit. Complete static medium-fi tower exterior. Original detailed heritage recipe remains byte-reproducible. Published 16.5 m cylinder, 31 m north-side height envelope, smooth lower 12 m, upper raised masonry courses, western arched doorway, eight narrow slit indications, circular open roof parapet and asymmetric rounded seaside buttress remain. The reviewed roof restores an inset buttress terrace and closed parapet instead of the draft solid top slab; a small sloping stairhead is proportionally interpreted from the reserve illustration, not a measured current fitting. Forty-three course positions and slit heights are photographic estimates, not a block survey. Skyline/district average course groups into broad low-contrast tonal zones; street/closeup preserve individual physical raised bands. The original inscription panel preserves published dimensions without invented text. Museum interior, well, buried foundations and separately mapped adjoining low defensive buildings are separate scope. No private bitmap is embedded; two canonical shared material graphs supply metric limestone and painted metal. Ground0 is the lowest exterior base, not the roof, and the reported three-metre grade difference requires real terrain fitting. Flat fixtures cannot certify slope or foundation contact. Cached exact-QID OSM outline establishes the directed eastern/southeastern arm; projected roof displacement prevents surveyed placement. Native footprint is retained and replacement disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Cached attributed OSM way299418016 for Q842822, captured2026-09-27T16:21:24.079Z, supplies the17-point asymmetric outline and center[49.837270733,40.366150763]. Heading0.081716996579rad maps native+X slightly north of east and the western doorway toward west/slightly south. Published Presidential Library text independently identifies the western arched entrance. Roof/shadow displacement and map generalization leave approximately two-metre positional and five-degree angular uncertainty. The rebuilt fixture checks this signed transform, not a surveyed roof or terrain fit. Complete static medium-fi tower exterior. Original detailed heritage recipe remains byte-reproducible. Published 16.5 m cylinder, 31 m north-side height envelope, smooth lower 12 m, upper raised masonry courses, western arched doorway, eight narrow slit indications, circular open roof parapet and asymmetric rounded seaside buttress remain. The reviewed roof restores an inset buttress terrace and closed parapet instead of the draft solid top slab; a small sloping stairhead is proportionally interpreted from the reserve illustration, not a measured current fitting. Forty-three course positions and slit heights are photographic estimates, not a block survey. Skyline/district average course groups into broad low-contrast tonal zones; street/closeup preserve individual physical raised bands. The original inscription panel preserves published dimensions without invented text. Museum interior, well, buried foundations and separately mapped adjoining low defensive buildings are separate scope. No private bitmap is embedded; two canonical shared material graphs supply metric limestone and painted metal. Ground0 is the lowest exterior base, not the roof, and the reported three-metre grade difference requires real terrain fitting. Flat fixtures cannot certify slope or foundation contact. Cached exact-QID OSM outline establishes the directed eastern/southeastern arm; projected roof displacement prevents surveyed placement. The mapped tower is replaced while the model is loaded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "maiden.tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "maiden.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 4.7,
+    "baseElevation": -17.92,
+    "groundAtAnchor": -17.92,
+    "siteGrades": [],
+    "planM2": 276,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.937,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/299418016",
+          "id": 35184671506848,
+          "areaM2": 259,
+          "covered": 1
+        },
+        {
+          "osm": "way/418164347",
+          "id": 35184790253179,
+          "areaM2": 213,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.22,
+      "gapP95": 0.76,
+      "gapMax": 0.77,
+      "zeroMin": -0.59,
+      "zeroP50": -0.22,
+      "zeroMax": 0.77,
+      "floatingRimShare": 0.22
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 0,
+      "gapMax": 0,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped tower (way 299418016, 259 m2) and its round part (way 418164347) now go; the model has the drum and the long buttress to the south-east in the same places, overlap 0.94, centers 0.4 m apart. The quarter's houses stay and no road crosses the plan. The tower has no foundation: its wall ends exactly at the model's zero, 17.92 m below sea level, and round the south-west side the published ground is lower, so about 15 m of the wall hang 0.4 to 0.77 m over it. On the other sides the ground covers the foot by 0.3 to 0.6 m. The regional figure of 0 means nothing here, because that terrain is cut off at sea level. A foundation 1 m deep would close the gap."
 }

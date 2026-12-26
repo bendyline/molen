@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_3_fuel_removal_cover",
+  "inputHash": "sha256:cb43bd2a99afce3f25a7e2f27963457721d7edb5c7ab3215c3bd3685cbb507aa",
+  "sourceHash": "sha256:d0bcb888d9b68fcda4d4daf10277d225b9ea35ea01b613ef9ce462038f5409fe",
+  "runtimeHash": "sha256:d419644438584acc500cad4e5d9b0a228f59d423f55b382ddcd0e82c19638687",
+  "placementHash": "sha256:34efa0555221b8a15c58f531b41b1f3854c39f778cf1b68c65386abe3b1ffc29",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-3-fuel-removal-cover",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-3-fuel-removal-cover",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 10,
+    "groundAtAnchor": 10.5,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 1329,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/743332913",
+          "id": 35185115421745,
+          "areaM2": 2813,
+          "covered": 0.47
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 33.91,
+      "gapP95": 35.3,
+      "gapMax": 35.3,
+      "zeroMin": -0.6,
+      "zeroP50": -0.49,
+      "zeroMax": -0.23,
+      "floatingRimShare": 0.85
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10,
+      "groundAtAnchor": 10.5,
+      "gapP50": 33.91,
+      "gapMax": 35.3,
+      "zeroMin": -0.6,
+      "zeroP50": -0.49,
+      "zeroMax": -0.23,
+      "floatingRimShare": 0.85
+    }
+  },
+  "notes": "Explicit original Unit3 envelope GERS1a07336c-51b8-41a7-b3c5-dd22e664f80a/OSMw743332913@1 has13controls, preserved as context only. Written57x22.8m cover registered to source southern west-projecting roof corridor centre [141.032761,37.42097075] heading0; exact cover corners/bearing-side ownership not native map tags.8m horizontal/3degree heading uncertainty. Independent256m129x129 field16641values/2rawtiles/datum14.0067m frozen before .5/16.9m bearings/36workfloor/47.6eave/53.5crown/portal sections. Personally inspected own original unmasked field: western long tower bearings meet variable source relief, with one west toe/bottom partly buried and thin toe/shadow exposure at another. Eastern shorter towers terminate at deliberately elevated16.9m bearing blocks, requiring omitted reactor3F support; standalone isolated/shared views show those blocks floating above flat ground. Own DEM has adjacent building returns and partly rises toward them, which does not verify support/contact. No field/frame/floor/main-section mask, flatten, refit or reframe. Update of 24 December 2026: the cover now has the same zero, 10.0 m, as the Unit 3 building under it, on the corrected yard (GSI DEM5A). So its parts meet: the western towers stand on the yard and go 1.2 m into it, and the eastern bearing blocks, which floated on their own, end 0.7 m inside the flat roof at 27 m of the Unit 3 terrace and service wing. The rest of the rim, up to 35 m, is the bridge between the towers and hangs by design. In the plan it lies on the southern band of way 743332913 with its western projection; that block is removed by the Unit 3 building."
+}

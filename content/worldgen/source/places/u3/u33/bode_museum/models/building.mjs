@@ -234,8 +234,9 @@ function pavilion(out, F, L, detail) {
     Y = CORNICE,
     G = Y + 4.1,
     back = -4.5;
-  tri(out, 'stone', F.P(0, Y, d - 0.35), F.P(L, Y, d - 0.35), F.P(m, G - 0.3, d - 0.35), STONE_LIGHT);
-  tri(out, 'stone', F.P(L, Y, back), F.P(0, Y, back), F.P(m, G - 0.3, back), STONE_DARK);
+  // Both walls reach the roof planes.
+  tri(out, 'stone', F.P(-0.3, Y, d - 0.35), F.P(L + 0.3, Y, d - 0.35), F.P(m, G, d - 0.35), STONE_LIGHT);
+  tri(out, 'stone', F.P(L + 0.3, Y, back), F.P(-0.3, Y, back), F.P(m, G, back), STONE_DARK);
   quad4(out, 'roof', F.P(L + 0.3, Y, d), F.P(L + 0.3, Y, back), F.P(m, G, back), F.P(m, G, d), DECK);
   quad4(out, 'roof', F.P(-0.3, Y, back), F.P(-0.3, Y, d), F.P(m, G, d), F.P(m, G, back), DECK);
   if (detail < 2) return;
@@ -317,10 +318,11 @@ function rotunda(out, detail) {
         figure(out, s, RAIL - 0.05, 3, detail);
       }
     }
-  // Three steps up from the bridge.
+  // Three steps up from the terrace of the bridge, in front of the three middle arches. The outer arches
+  // stand over the river, so the steps end where the quay walls of the terrace meet the building.
   for (const [r, y] of detail > 1 ? [[R + 3.6, 0.17], [R + 3.1, 0.33], [R + 2.6, 0.5]] : [[R + 3, 0.45]]) {
-    const n = pick(detail, 7, 7, 14, 28);
-    const ring = [...Array.from({ length: n + 1 }, (_, i) => onArc(i / n, r)), [C[0], C[1]]];
+    const n = pick(detail, 3, 3, 6, 12);
+    const ring = [...Array.from({ length: n + 1 }, (_, i) => onArc((2 + (3 * i) / n) / BAYS, r)), [C[0], C[1]]];
     extrude(out, 'base', ring, -1.2, y, DECK, {});
   }
   // Rooflights round the dome.

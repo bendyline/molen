@@ -6,24 +6,24 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -49.26664,
-    "latitude": -25.40993
+    "longitude": -49.2665853,
+    "latitude": -25.4098905
   },
-  "visualBrief": "A low, wide white parabolic envelope frames a dark diamond-glazed wall, suspended by a single yellow tower over the entrance plaza.",
+  "visualBrief": "A white shell with the outline of an eye: a high round upper lid, a shallow lower lid and nearly black glass with a faint diamond net on both long sides. It balances on one yellow block with Niemeyer's black drawing on the end walls. White ramps lead from the street round the block and down to the path along the old museum.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z points toward the provisional plaza-side broad face. Exact axis and core coordinate remain for footprint fitting."
+    "front": "Positive Z looks from the glazed east side to Rua Marechal Hermes.",
+    "origin": "Centre of the mapped eye at the level of the basin"
   },
   "sourceFacts": {
-    "pavilionWidthMeters": 70,
+    "pavilionLengthMeters": 70,
     "pavilionDepthMeters": 30,
     "supportWidthMeters": 20,
     "supportDepthMeters": 10,
-    "reportedTowerHeightMeters": 21
+    "reportedTowerHeightMeters": 21,
+    "osmWay": 171653980
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural model. Plan and ramp line from OpenStreetMap, sizes from the engineers' published figures, shape and colors from openly licensed photographs.",
   "referencePages": [
     "https://www.museuoscarniemeyer.org.br/sobre/historia",
     "https://avantecengenharia.com.br/case-museu-oscar-niemeyer/",
@@ -35,16 +35,16 @@
     "https://whc.unesco.org/en/statesparties/br/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -49.26664,
-      -25.40993
+      -49.2665853,
+      -25.4098905
     ],
-    "heading": 2.74,
+    "heading": 1.3449,
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/File:Museu_Oscar_Niemeyer_Curitiba.jpg",
+    "source": "https://www.openstreetmap.org/way/171653980",
     "sourceDocument": "site-reference.json",
-    "note": "Use the published annex photo object coordinate as a provisional siting point. The federal directory and institution map identify the larger museum, and the proposed model covers the Olho annex. Confirm exact support center, eye axis and surrounding water and walkways against native data."
+    "note": "The anchor is the centre of the mapped eye and the heading follows its long sides."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -58,7 +58,7 @@
         "surfaces": {
           "slab": {
             "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
           "shell": {
@@ -85,11 +85,6 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.23
-          },
-          "water": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.33
           }
         }
       }
@@ -98,71 +93,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights of the shell are read from two photographs taken near the street; only the plan and the support have published sizes.",
+    "The drawing on the end walls is reduced to a few strokes, and the ramp's heights are estimates.",
+    "The basin and the old museum building belong to the map, not to the model."
   ],
   "qaCameras": [
     {
-      "name": "eye-and-yellow-core",
+      "name": "street-side-with-ramp",
       "position": [
-        75,
-        43,
-        103
+        -38,
+        8,
+        74
       ],
       "lookAt": [
         0,
-        15,
-        2
-      ],
-      "fov": 46
-    },
-    {
-      "name": "rear-lens-and-shell",
-      "position": [
-        -68,
-        48,
-        -99
-      ],
-      "lookAt": [
-        0,
-        15,
-        1
-      ],
-      "fov": 46
-    },
-    {
-      "name": "glazing-and-reflecting-basin",
-      "position": [
-        43,
         14,
-        50
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "yellow-block-and-drawing",
+      "position": [
+        -58,
+        9,
+        34
+      ],
+      "lookAt": [
+        -4,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-shell-from-above",
+      "position": [
+        70,
+        58,
+        -84
       ],
       "lookAt": [
         0,
-        16,
-        3
+        13,
+        0
       ],
-      "fov": 51
+      "fov": 44
+    },
+    {
+      "name": "curved-ramp",
+      "position": [
+        52,
+        16,
+        34
+      ],
+      "lookAt": [
+        10,
+        6,
+        4
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    70,
-    27.639999389648438,
-    38.81999969482422
+    70.7997055053711,
+    31.750000476837158,
+    78.13276290893555
   ],
   "actualBounds": {
     "min": [
-      -35,
-      0,
-      -19.170000076293945
+      -35.20000076293945,
+      -3.4000000953674316,
+      -36.26910400390625
     ],
     "max": [
-      35,
-      27.639999389648438,
-      19.649999618530273
+      35.59970474243164,
+      28.350000381469727,
+      41.8636589050293
     ]
   },
   "sharedSurfaces": [
@@ -187,16 +197,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2050,
-    "vertices": 4100,
-    "materials": 7,
-    "bytes": 176240,
-    "sha256": "sha256:f5acb5bdcc00b8cddbf30676ee855f802b53c155b3b09dd528fb7de4b77ffdc0"
+    "triangles": 2629,
+    "vertices": 5265,
+    "materials": 6,
+    "bytes": 224816,
+    "sha256": "sha256:28489c42add13b4f81744627771cff19d154969aaa6893751d0a3cbc2c00d2d7"
   }
 }

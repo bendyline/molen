@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_pavilion_1_western_low_annex",
+  "inputHash": "sha256:b2a8591d1005621be4abe9a1574022d61bbb7b0223803ccdf1671b91e950265d",
+  "sourceHash": "sha256:411980e7ebaaeb16b2186f15c5cebb48f29eb7264a3f5c0a413b74cf3f9b9863",
+  "runtimeHash": "sha256:c29ed8e4e89692f1f2a1d56406ad2eedb5a92ca43d12b612a9e9cdc4758032e4",
+  "placementHash": "sha256:317a8decd403848ddc4df5e9799b15f469bbad2f5b7b6df79b2c8a87bf8bd44e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-pavilion-1-western-low-annex",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-pavilion-1-western-low-annex",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -75.9,
+    "baseElevation": 10.11,
+    "groundAtAnchor": 10.11,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 37,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/1235550055",
+          "id": 35185607638887,
+          "areaM2": 240,
+          "covered": 0.09
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.19,
+      "gapMax": -1.19,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.11,
+      "groundAtAnchor": 10.11,
+      "gapP50": -1.2,
+      "gapMax": -1.19,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The narrow annex stands at the west end of the mapped way/1235550055, half inside it; the record of the pavilion 1 central hall removes that building, so none is left in the plan. Base 1.2 m in the ground on both terrains, north sill 0.25 m above it, service road 9 m to the west. The height is now fixed at 10.11 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.02 to 0.01 m, largest gap -1.19 m)."
+}

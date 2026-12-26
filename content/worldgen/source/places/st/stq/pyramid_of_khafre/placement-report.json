@@ -1,40 +1,71 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "pyramid_of_khafre",
+  "assetId": "molen.worldgen.structure.pyramid_of_khafre",
+  "inputHash": "sha256:f98845e5afb82108d99756ee6948bfc4e35aef97f00f4fef79f0053ed5a6c2e2",
+  "sourceHash": "sha256:5ca7b376ecf2b2f4abb79c20b69155be9e701858c717eaa55d5cdda5e75192e2",
+  "runtimeHash": "sha256:f3a86354984d2de9b0327326f36a745d12df67e6eb7a7ea352a52f3e4610ef16",
+  "placementHash": "sha256:432855b6fd29484df4d930c27a9046fb06f785bf097f3db96f65f44377167d40",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "pyramid-of-khafre",
-  "placementHash": "sha256:cf4ba90aa6b920725969b33a396b833462891e22ac9d7c2b39294057632a2d7f",
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "tile": {
-    "x": 19217,
-    "y": 13521,
-    "zoom": 15,
-    "hash": "sha256:c610a2c012cff6b85e669585cf7955505648aab96c3a15895cf4c0b26c950efb"
-  },
-  "anchor": [
-    31.13073706626892,
-    29.975989311068588
-  ],
-  "heading": 0,
-  "osmid": 4420396,
-  "namedPoi": [
-    31.13073706626892,
-    29.97598466873474
-  ],
-  "replaced": [
-    {
-      "id": 4420396,
-      "coverage": 0.99999
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pyramid-of-khafre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 70.5,
+    "groundAtAnchor": 70.5,
+    "siteGrades": [
+      "Pyramid of Khafre, levelled court, west and north scarps"
+    ],
+    "planM2": 43763,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.99,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/4420396",
+          "id": 35184376509228,
+          "areaM2": 44213,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8,
+      "gapP95": -8,
+      "gapMax": -8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 70.5,
+      "groundAtAnchor": 70.5,
+      "gapP50": -8,
+      "gapMax": -8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     }
-  ],
-  "preservedTileBuildings": 226,
-  "independentPoiIds": [
-    97577625
-  ],
-  "terrain": {
-    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19217/13521.png",
-    "sha256": "sha256:7372f7f24b1af55688d3860c3c9fc7a381d9e22c9036592539d63fb6cc6a3fc8",
-    "baseElevationMeters": 72,
-    "extent": 140
   },
-  "notes": "The named PMTiles shape establishes the four corners. The footprint cutout replaces the matched pyramid. The foundation height is approximate."
+  "notes": "The model fills the mapped pyramid way/4420396 (44,213 m2) with an outline agreement of 0.99 and the same middle, sides to the four compass points. The ring of paths, the mortuary temple on the east and the small satellite building on the south stay outside it, and the record replaces the mapped block, so no plain building is left inside. Ground: the elevation data carried a blurred copy of the pyramid that stood up to 36 m (planet) and 41 m (regional) above the base at the rim. A new site grade levels the court. The base moves from 72 to 70.5 m: Perring's levelling of 1837, printed by Vyse in 1840, puts it 33 ft 2 in above the base of the Great Pyramid, and Cole's levelling of 1925 gives 60.4 m for that one. Now the ground meets the model's ground line all along the rim on both terrains (0.0 m) and the footing reaches 8 m into it. The terrace cut into the rock is kept: the court is level for 30 m on the west and 60 m on the north, then the ground climbs to 75 to 78 m behind the western scarp, as the 10 m step in the ICESat-2 heights shows. On the east it falls to 65 to 69 m at 60 m from the base. The scarp is spread over about 15 m, so it reads as a steep bank and not as an upright rock face."
 }

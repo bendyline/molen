@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.sharp_centre_for_design",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ec6db8da8bf84eada738f3450e32f07efc0721761af2d596ece1baec3eeaa319",
+  "sourceHash": "sha256:95efc14d278686e4a04e636a8ab4ff6b253d03ac503cb616fbdc24215221c9cb",
+  "runtimeHash": "sha256:200bbeb00551cefe94888ec02b893b6a866929a4809f2ee48803c081d1f13b28",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:38c2c3af5b84ee4d32723bc7292338d2da4e2892c6637ec5665ad53be9bd1c79",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/mccaul-pixels-and-legs.png",
+      "shots/grange-park-overlook.png",
+      "shots/slender-columns-and-underside.png",
+      "shots/roof-and-stacked-campus.png"
+    ],
+    "notes": "The white corrugated box is scattered with black squares on the sides and underneath, with small blue windows in two storeys, and stands on six pairs of pencil-shaped legs in yellow, red, purple, white, blue and near-black. The long red stair climbs under the box from the plant room. Seen from McCaul Street this agrees with the two street photographs in the order, lean and color of the legs."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d1d9cd6c5773e90d7276e07ffcfbe6506665bb98665f36d595aee1989049dffb",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/mccaul-pixels-and-legs.png",
+      "shots/shared/grange-park-overlook.png",
+      "shots/shared/slender-columns-and-underside.png",
+      "shots/shared/roof-and-stacked-campus.png"
+    ],
+    "notes": "In the shared materials the cladding is off-white with fine vertical ribs, the legs are smooth painted steel and the core is nearly black. The underside is in full shade and looks dark olive grey, darker than in the photographs, where light from the street reaches it."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9400ca30e8275b516a269cdfcc68aa7a66173c3e8d2674728e50f0d131202426",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/mccaul-pixels-and-legs.png",
+      "medium-fi/grange-park-overlook.png",
+      "medium-fi/slender-columns-and-underside.png",
+      "medium-fi/roof-and-stacked-campus.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The black squares, the legs and the red stair stay visible from the street to the block frames at noon and late, in both modes. The skyline level keeps the white box on thin legs with a coarser scatter. The street camera of the first capture stood behind a context house and was moved to a clear place."
+  },
+  "captureReportHash": "sha256:38c2c3af5b84ee4d32723bc7292338d2da4e2892c6637ec5665ad53be9bd1c79",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Raised box with all four sides, underside and roof, six pairs of coloured legs, red stair, dark core and plant room; not the brick campus building below",
+    "notes": "The box follows the mapped outline with the published size and 26 m clearance. Leg positions were computed from two photographs and may be off by about 1.5 m. The black squares follow the measured grid and density, but not the real pattern."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three photographs with open licences from Wikimedia Commons, published dimensions, OpenStreetMap for the outline, the core and the brick building, and open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:bbe948e024061e5cf1344e552a4991b5b60074de0a5acf91a4d4da891321659d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:90a452c67150c405eaf1c20c2f396817c0fb2b5d9b05581fbc4ac16f96c32f35",
+        "bytes": 75824,
+        "gzipBytes": 16528,
+        "triangles": 964,
+        "cpuBytes": 72024,
+        "gpuBytes": 72024,
+        "errorMeters": 2.8,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:43152f2b433376237d209b832b682a1c06322e262dd5969b558d885a1d75e264",
+        "bytes": 216496,
+        "gzipBytes": 47402,
+        "triangles": 2902,
+        "cpuBytes": 212676,
+        "gpuBytes": 212676,
+        "errorMeters": 0.9,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:104a7d049375a681b084080cc2248a37ea5c2ed5fc8232eb2b167bd344725953",
+        "bytes": 276404,
+        "gzipBytes": 65715,
+        "triangles": 3670,
+        "cpuBytes": 272580,
+        "gpuBytes": 272580,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:a21b75204d37d125e5370fcc02b23a4bfefa5228941f12b6ece8a5ca8b5bfaae",
+        "bytes": 311960,
+        "gzipBytes": 76986,
+        "triangles": 4126,
+        "cpuBytes": 308148,
+        "gpuBytes": 308148,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/slender-columns-and-underside.png, medium-fi/mccaul-pixels-and-legs.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Leg positions are read from photographs and may be off by about 1.5 m.",
+    "The scatter of black squares and windows is generated and does not repeat the real pattern.",
+    "The brick campus building with its glass front is plain map context."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ec6db8da8bf84eada738f3450e32f07efc0721761af2d596ece1baec3eeaa319",
+    "sourceHash": "sha256:95efc14d278686e4a04e636a8ab4ff6b253d03ac503cb616fbdc24215221c9cb",
+    "runtimeHash": "sha256:200bbeb00551cefe94888ec02b893b6a866929a4809f2ee48803c081d1f13b28",
+    "placementHash": "sha256:b4fdcf80ca5f79082f52aa5e35baea12915aaa76b7c991cdb52db2facd2bf1ab",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "toronto.sharp.centre.for.design",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:5d27a2fe195db7d14376c361296d07f907bce35a0d9b77c16747345729f9fd24",
+    "notes": "The box covers 96 percent of way 27616814. Most of the rim hangs 25 to 26 m above the ground, because the real box is raised; the feet of the legs end about 0.6 m below the terrain. The public footway way 5686862 passes under the box between the legs. The mapped brick campus building of 14 m stays below and carries the core and the plant room."
+  }
+}

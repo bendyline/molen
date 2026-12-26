@@ -1,0 +1,96 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.canada_aviation_and_space_museum",
+  "inputHash": "sha256:611020df3bb1e3399a50196cc0a85d566ce74f0dd5aac0f27736a50d8859647e",
+  "sourceHash": "sha256:c3cf0242af6618d091a7d4dcc7009611487d5440248153ef21fe6e0e34e5605c",
+  "runtimeHash": "sha256:0300b723f697bdb603c56fbb51a7190afaaa1380f2e383bf9d0ce037bf71ed14",
+  "placementHash": "sha256:123c2ce385b7402d5fab2654e06595dd8c65e92500390b4e90d7d3f6bf904b47",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "canada-aviation-and-space-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "canada-aviation-and-space-museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 61.2,
+    "baseElevation": 57.97,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 57.39,
+    "siteGrades": [],
+    "planM2": 27441,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.96,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/68586489",
+          "id": 35184440675321,
+          "areaM2": 16514,
+          "covered": 1
+        },
+        {
+          "osm": "way/15519914",
+          "id": 35184387608746,
+          "areaM2": 7757,
+          "covered": 1
+        },
+        {
+          "osm": "way/482706853",
+          "id": 35184854795685,
+          "areaM2": 2070,
+          "covered": 1
+        },
+        {
+          "osm": "way/1284933642",
+          "id": 35185657022474,
+          "areaM2": 472,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185053389076,
+        "osm": "way/681300244",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.17,
+      "gapP95": -0.31,
+      "gapMax": 15.71,
+      "zeroMin": -3,
+      "zeroP50": 0.02,
+      "zeroMax": 2.96,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 57.5,
+      "groundAtAnchor": 57,
+      "gapP50": -1.51,
+      "gapMax": 15.22,
+      "zeroMin": -2.99,
+      "zeroP50": -0.12,
+      "zeroMax": 2.64,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "Position unchanged; scope and note of the record were updated. Outline agreement 0.96, centre 1.1 m off, heading 61.2 degrees; ways 68586489, 15519914, 482706853 and 1284933642 are covered and no generic building stands inside. The window row faces the runway, the doors of the reserve hangar face the museum. 95 % of the rim ends at least 0.31 m in the ground; the rest, up to 15.7 m above it, is the open portals, the roof overhang and the leaning hangar corner, open by design. The mapped passage way/681300244 runs 13 m under the open southwest tip and is not drawn on the surface."
+}

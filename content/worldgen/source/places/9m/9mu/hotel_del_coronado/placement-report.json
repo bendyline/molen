@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hotel_del_coronado",
+  "inputHash": "sha256:cfccb7d8c39f3d0dee6e5dd135e5f118ec2ef6ae501374bfb34d0a71e74ad0dd",
+  "sourceHash": "sha256:045d285a16d8643b34f48f9143dfc0a54bb7a72dc6dcb1169252a644330fd209",
+  "runtimeHash": "sha256:cf4206cde373ed8698c45aa87500c498c87dfc640302d4e3bd3dd701118780b8",
+  "placementHash": "sha256:a2da049ed16890849a6f3a3d612bbea9128b123c339f63ed2bb1c8d4b84b1ad4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hotel-del-coronado",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hotel-del-coronado",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -36.2,
+    "baseElevation": 6.65,
+    "groundAtAnchor": 7.22,
+    "siteGrades": [],
+    "planM2": 10796,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.72,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 13,
+      "buildings": [
+        {
+          "osm": "relation/1785615",
+          "id": 52776559918863,
+          "areaM2": 13138,
+          "covered": 0.76
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184403011388,
+        "osm": "way/30922556",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.83,
+      "gapP95": 0.25,
+      "gapMax": 1.3,
+      "zeroMin": -0.75,
+      "zeroP50": -0.43,
+      "zeroMax": 0.46,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.7,
+      "groundAtAnchor": 7.11,
+      "gapP50": -1.75,
+      "gapMax": 1.33,
+      "zeroMin": -0.76,
+      "zeroP50": -0.35,
+      "zeroMax": 0.21,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The map joins the hotel and the round pavilion north-east of it in one shape (relation 1785615, 13135 m²). The new building cutout takes away only the hotel, which the model fills with its courtyard, verandas and ballroom; the pavilion, a real building that the model leaves out, stays with 1637 m² and the corridor to the hotel wall. A USGS NAIP orthophoto shows both. The covered drive on the east side (way 1460403844) loses a strip of 11 m² where it meets the hotel. The ballroom lies on the ocean side in the south, as in the orthophoto. The ground lies within 0.8 m of the floor all around and the walls go 1.4 m or more into it. The free rim of 1.3 m is the raised porch at the west end of the ocean front, about 18 m long, whose deck is open underneath; the wall 3 to 4 m behind it is in the ground."
+}

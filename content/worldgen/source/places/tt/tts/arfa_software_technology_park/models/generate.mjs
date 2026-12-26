@@ -84,7 +84,7 @@ if (oldMaster && sourceModel.sha256) {
 const reviewed = review?.status === 'approved-preview' && review.sourceHash === sha256;
 sourceModel.sha256 = sha256;
 spec.visualBrief =
-  'A tapered blue-gray glass tower with pale horizontal bands and an open roof screen behind the low crescent entrance and six-storey garage.';
+  'A pointed, lens-shaped tower of teal glass with pale bands on its two broad sides, all-glass points, pale shields with rounded shoulders at the top and a dark louvre crown that falls from the northern point and stops short of the stepped southern end, behind a tall clear entrance hall and beside the pale garage and university block.';
 spec.nativeAxes = {
   up: '+Y',
   front: site.axes,
@@ -103,7 +103,8 @@ spec.geographicProposal = {
 spec.referencePages = rights.references.map(({ url }) => url);
 spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
 spec.limitations = [
-  'The original tower and road crescent follow their mapped edges. The attached garage is a generic block between the mapped service roads; garage and roof details are exterior estimates from published daylight photographs.',
+  'The tower and the entrance hall follow their mapped edges. Heights come from two openly licensed photographs; the side away from the road repeats the road side. The garage is a generic block between the mapped service roads with the storeys that the photograph of the northern point shows.',
+  'The lettering is left out. The far side of the garage and the ground floor behind the garden wall are generic.',
   'Separate technology development and offices are outside this existing landmark model.',
 ];
 source.files.generators = [

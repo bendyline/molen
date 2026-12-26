@@ -193,6 +193,16 @@ function buildPart(o, _frame, lod = 3, P) {
         }
       }
       if (w.kind === 'door') {
+        const tread = P.renderedEntryTread;
+        if (tread?.part === P.part) {
+          const treadEdge = [
+            at(w.x0 - tread.sideMargin, 0, -0.02),
+            at(w.x1 + tread.sideMargin, 0, -0.02),
+            at(w.x1 + tread.sideMargin, 0, tread.projection),
+            at(w.x0 - tread.sideMargin, 0, tread.projection),
+          ].map(([x, , z]) => [x, z]);
+          polygon(o, 'foundation', treadEdge, P.foundationBottom + 0.035, P.floor - tread.riseToSill);
+        }
         const left = at(w.x0 - 0.3, P.floor + 2.55, 0.04),
           right = at(w.x1 + 0.3, P.floor + 2.55, 0.04),
           rr = [

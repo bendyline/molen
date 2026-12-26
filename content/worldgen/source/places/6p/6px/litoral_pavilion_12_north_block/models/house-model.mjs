@@ -59,7 +59,7 @@ function cap(o, k, r, y, up) {
       [0, up, 0],
     );
 }
-function polygon(o, k, r, y0, y1) {
+function polygon(o, k, r, y0, y1, close = true) {
   const sign = Math.sign(
     r.reduce((s, a, i) => {
       const b = r[(i + 1) % r.length];
@@ -81,6 +81,7 @@ function polygon(o, k, r, y0, y1) {
       [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign],
     );
   }
+  if (!close) return;
   cap(o, k, r, y0, -1);
   cap(o, k, r, y1, 1);
 }

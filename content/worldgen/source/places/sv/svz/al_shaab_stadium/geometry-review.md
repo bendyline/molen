@@ -1,16 +1,14 @@
 # Al-Shaab Stadium geometry review
 
-Reviewed December 1, 2026. Inspected all seven offline views after moving the street camera inside the bowl to show the covered main stand and canopy soffit. The blue oval, pitch markings, blue and white seating rhythm, single roof and four perimeter lights read at current tiers. Stand side and precise mast positions are approximate. Native footprint, terrain, current grade and browser captures remain pending.
+Reviewed December 25, 2026. The model was rebuilt from mapped outlines and open photographs. The earlier version was a symmetrical oval turned 43 degrees away from the real pitch.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 744 |
-| District | 2,136 |
-| Street | 4,448 |
-| Closeup | 7,848 |
+What people know the stadium by, and where it is in the model:
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+- The bowl is a C, open toward the grandstand. It is deepest and highest in the middle of the east side and falls toward both ends.
+- Outside, pairs of inclined legs meet in a node under the tiers, and the rim reaches out beyond them.
+- A flight of steps divides every block of seats, with a dark entrance beside it a third of the way up.
+- The grandstand is straight and stands under a ribbed roof that rises toward the pitch.
+- Lattice masts with square lamp frames stand outside the bowl; a wide dark score board stands on the rim behind the southern goal.
+- The track is blue-grey with pale lines.
 
-Named stadium pitch way supplies the bowl center. Historic planning evidence signs a northwest–southeast axis. The exact modern oval/stands azimuth and light standards remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:66a9fa3d01ed8d6d9f15367652455129d5d6927460eb548e326de35c4dc7b3de`.
+`spec.json` lists the triangle counts of the detail levels.

@@ -138,12 +138,60 @@ export function buildHouse(o, _frame, lod = 3) {
         );
       }
     };
+    if (i === P.entryEdge) {
+      // A short apron at the shutter and a stepped threshold at the crew door.
+      // Vertical returns terminate below the lower of the two estimated yard levels.
+      const landing = (u, v, runs) => {
+        const profile = [
+          [-0.04, P.foundationBottom],
+          ...runs,
+          [runs.at(-1)[0], P.foundationBottom],
+        ];
+        const axis = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L];
+        for (const [j, [d, y]] of profile.entries()) {
+          const [q, h] = profile[(j + 1) % profile.length];
+          const out = [n[0] * (y - h), q - d, n[2] * (y - h)];
+          face(o, 'foundation', [at(u, y, d), at(v, y, d), at(v, h, q), at(u, h, q)], out);
+        }
+        for (const x of [u, v]) {
+          const side = x === u ? axis.map((k) => -k) : axis;
+          for (const [j, [d, y]] of runs.slice(1).entries()) {
+            const [q, h] = runs[j];
+            if (d > q)
+              face(
+                o,
+                'foundation',
+                [
+                  at(x, P.foundationBottom, q),
+                  at(x, P.foundationBottom, d),
+                  at(x, y, d),
+                  at(x, h, q),
+                ],
+                side,
+              );
+          }
+        }
+      };
+      landing(30.2, 35.8, [
+        [-0.04, 0.23],
+        [0.38, 0.23],
+        [2.9, -0.24],
+      ]);
+      landing(36.2, 37.8, [
+        [-0.04, 0.23],
+        [0.68, 0.23],
+        [0.68, 0.07],
+        [1.04, 0.07],
+        [1.04, -0.09],
+        [1.4, -0.09],
+      ]);
+    }
     const openings = [];
     if (i === P.entryEdge) {
       const narrow = L < 12,
-        doorMid = L * (narrow ? 0.32 : 0.46),
+        doorMid = 33,
         doorHalf = narrow ? L * 0.25 : 2.4,
-        personMid = L * (narrow ? 0.8 : 0.75),
+        personMid = 37,
         personHalf = narrow ? L * 0.08 : 0.6;
       openings.push(
         {
@@ -161,7 +209,7 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'door',
         },
       );
-    } else if (L >= 12) {
+    } else if (i !== 4 && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);
@@ -204,8 +252,12 @@ export function buildHouse(o, _frame, lod = 3) {
       if (lod > 1) {
         recesses++;
         const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];
-        for (let j = 0; j < 4; j++)
-          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]]);
+        for (let j = 0; j < 4; j++) {
+          // The four reveal normals face into the opening, independent of ring winding.
+          const side = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L];
+          const inward = [[0, 1, 0], side.map((x) => -x), [0, -1, 0], side][j];
+          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]], inward);
+        }
         for (const t of [w.x0, w.x1])
           beam(o, 'trim', at(t, w.y0, 0.02), at(t, w.y1, 0.02), 0.07, 0.07, colors.trim);
         for (const y of [w.y0, w.y1])
@@ -241,7 +293,7 @@ export function buildHouse(o, _frame, lod = 3) {
         [at(u, top(u)), at(v, top(v)), at(v, top(v) + 0.15), at(u, top(u) + 0.15)],
         n,
       );
-      if (lod > 0)
+      if (lod > 0 && i !== 4)
         beam(
           o,
           'trim',
@@ -252,7 +304,7 @@ export function buildHouse(o, _frame, lod = 3) {
           colors.trim,
         );
     }
-    if (lod > 0) {
+    if (lod > 0 && i !== 4) {
       for (let y = P.plinthTop + 8; y < P.eave - 3; y += 8)
         beam(o, 'trim', at(0, y, 0.045), at(L, y, 0.045), 0.085, 0.09, colors.trim);
       const bays = Math.max(1, Math.round(L / 7));

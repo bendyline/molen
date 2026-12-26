@@ -2,18 +2,18 @@
   "id": "civic_centre_lagos",
   "title": "The Civic Centre",
   "category": "convention_center",
-  "visualBrief": "The low waterfront event hall rises through outward-projecting levels, long slanted side fins and an open three-chord roof truss.",
+  "visualBrief": "Pale waterfront hall that grows wider with every storey, held by leaning slate blue fins that rise above the roof, with two giant fins at each end, slit windows in pairs and a white three-chord arch over the roof.",
   "axes": {
     "up": "+Y up",
     "longitudinal": "+X along the waterfront frontage",
-    "front": "+Z faces Cowrie Creek to the north-northwest",
+    "front": "+Z faces Cowrie Creek to the north-northwest; +X is the end with the glazed bay between the giant fins",
     "origin": "Building ground datum at the center of the four fitted levels"
   },
   "facts": {
     "completedYear": 2006,
     "architect": "James Cubitt Architects Nigeria",
     "publishedDevelopmentAreaSquareMeters": 2190,
-    "form": "inverted ziggurat with sloping fins and flying triple-layer truss"
+    "form": "upside-down stepped hall with five leaning fins on each long side, a pair of giant fins with a glazed bay between them at the end, and a three-chord steel arch"
   },
   "geographic": {
     "status": "draft",
@@ -28,66 +28,81 @@
     "note": "Four retained building outlines identify the convention hall above its small footprint and wider stepped levels. The waterfront face follows the Cowrie Creek shore. The independent pier, Civic Towers and road remain in the base map."
   },
   "limitations": [
-    "The four stepped body outlines and mapped 5/10/15/19 m bands control the fit. Height and exact framing of the flying truss and the landward entrance details are estimates from the published photo and section.",
-    "The envelope represents the convention and events pavilion. Civic Towers, boats, logos and the lagoon itself are outside the model.",
-    "The revised proposal uses retained zoom-15 map and effective zoom-13 elevation for standard World Explorer footprint, waterfront and entrance grade review."
+    "Storeys, fins, windows and the arch were measured in one open street photograph solved against the four mapped outlines. The creek side follows a second, distant photograph.",
+    "The east-northeast end is not shown close by. One giant fin tip is visible there from the creek, so the end repeats the opposite one.",
+    "The doors on the ground floor and the grey curved roof under the arch are approximate. Lettering, street walls, boats and the lower waterfront terrace are left out."
   ],
   "documents": [
     "geometry-review.md",
-    "preview.png"
+    "preview.png",
+    "reference-rights/open-review.md"
   ],
   "preview": {
     "position": [
-      78,
-      58,
-      112
+      70,
+      16,
+      -52
     ],
     "lookAt": [
       0,
-      15,
-      2
+      13,
+      0
     ],
-    "fov": 41
+    "fov": 40
   },
   "cameras": [
     {
-      "name": "lagoon-front",
+      "name": "avenue-corner",
       "position": [
-        4,
-        6,
-        81
-      ],
-      "lookAt": [
-        0,
-        14,
-        5
-      ],
-      "fov": 43
-    },
-    {
-      "name": "fin-profile",
-      "position": [
-        75,
-        10,
-        21
+        70.5,
+        1.7,
+        -41.7
       ],
       "lookAt": [
         3,
-        15,
+        13.5,
+        2
+      ],
+      "fov": 27
+    },
+    {
+      "name": "lagoon-front",
+      "position": [
+        60,
+        8,
+        95
+      ],
+      "lookAt": [
+        2,
+        13,
         0
       ],
-      "fov": 52
+      "fov": 32
+    },
+    {
+      "name": "glazed-bay-between-giants",
+      "position": [
+        52,
+        3,
+        9
+      ],
+      "lookAt": [
+        18,
+        11.5,
+        0
+      ],
+      "fov": 50
     },
     {
       "name": "triple-arch",
       "position": [
         47,
-        56,
-        -59
+        46,
+        -52
       ],
       "lookAt": [
         0,
-        21,
+        17,
         0
       ],
       "fov": 43

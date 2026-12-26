@@ -126,8 +126,6 @@ it('reproduces the original master mesh and uses mapped main entrance to sign th
     );
   expect(p.anchor).toEqual([7.0466733, 57.9824978]);
   expect(p.heading).toBe(-3.0647546436407804);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.mappedIdentity.entranceNative[0]).toBeCloseTo(0, 8);
   expect(f.mappedIdentity.entranceNative[1]).toBeGreaterThan(3);
   expect(f.geometry.outlines[1].every((p) => p[1] < -2)).toBe(true);

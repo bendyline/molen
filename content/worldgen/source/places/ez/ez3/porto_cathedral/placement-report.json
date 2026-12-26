@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.porto_cathedral",
   "inputHash": "sha256:89c8f1b31143f6e502af6fe82970bcee721495d8874ef210128aa54532d957c2",
-  "placementHash": "sha256:635d8b310d918e8fb94a660927b967510e2b98645ebad0d2d0ec6e9bd5f71064",
+  "sourceHash": "sha256:2dfee9ff2ac51a8c82cb1bc3fc9d4fee94b880ea4ad66dc8b7a528648686e4f3",
+  "runtimeHash": "sha256:fd99e337335a073d1dfaadc463d385fb5090d2102325075bd7c5ed46b84b3486",
+  "placementHash": "sha256:d1f5d2044ca5bffb7912ac44069c5fa5e0aee9ab43c5642a885d7a928f2c2788",
   "entry": {
     "id": "porto.cathedral",
     "title": "Porto Cathedral",
@@ -12,22 +14,14 @@
       41.142799644
     ],
     "heading": 0.027014727523,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 70.76,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q1441255",
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "terrainReference": {
-      "anchor": [
-        -8.611214702,
-        41.142799644
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer DEM datum 70.919308m; selected raw perimeter -4.85..2.36m. Floor0.5m and adaptive footings crossY=0. Exact hilltop terraces, square/door/step/base joins, absolute altitude and walking remain unverified. Raw DEM is retained without terrain cutout or flattening."
-    },
     "bounds": [
       -8.618,
       41.137,
@@ -37,7 +31,141 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261014.pmtiles",
-    "note": "Exact retained way/210461448 and Q1441255 match current cathedral whole35184582550280 and its same-ID Sé do Porto POI. Preserve the raw whole, mapped architectural parts and immediate cloister/Casa do Cabido ranges. Anchor and heading0.027014727523rad unchanged. +X east toward choir, -X west twin-tower/rose facade, -Z north baroque loggia, +Z south cloister courtyard. No horizontal rescale. Separate southeastern bishop palace and neighboring buildings remain host content. Standard viewer DEM datum 70.919308m; selected raw perimeter -4.85..2.36m. Floor0.5m and adaptive footings crossY=0. Exact hilltop terraces, square/door/step/base joins, absolute altitude and walking remain unverified. Raw DEM is retained without terrain cutout or flattening. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Exact retained way/210461448 and Q1441255 match current cathedral whole35184582550280 and its same-ID Sé do Porto POI. Preserve the raw whole, mapped architectural parts and immediate cloister/Casa do Cabido ranges. Anchor and heading0.027014727523rad unchanged. +X east toward choir, -X west twin-tower/rose facade, -Z north baroque loggia, +Z south cloister courtyard. No horizontal rescale. Separate southeastern bishop palace and neighboring buildings remain host content. Standard viewer DEM datum 70.919308m; selected raw perimeter -4.85..2.36m. Floor0.5m and adaptive footings crossY=0. Exact hilltop terraces, square/door/step/base joins, absolute altitude and walking remain unverified. Raw DEM is retained without terrain cutout or flattening. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Height fixed at 70.76 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Luiz I Bridge, Porto, both banks and the avenues at the deck ends\" changes the ground here. Reference point -8.6112147, 41.1427996, model height 0 m. Standard viewer DEM datum 70.919308m; selected raw perimeter -4.85..2.36m. Floor0.5m and adaptive footings crossY=0. Exact hilltop terraces, square/door/step/base joins, absolute altitude and walking remain unverified. Raw DEM is retained without terrain cutout or flattening."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "porto.cathedral",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "porto.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 1.5,
+    "baseElevation": 70.76,
+    "groundAtAnchor": 70.76,
+    "siteGrades": [
+      "Luiz I Bridge, Porto, both banks and the avenues at the deck ends"
+    ],
+    "planM2": 2967,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.882,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 2,
+      "buildings": [
+        {
+          "osm": "way/210461448",
+          "id": 35184582550280,
+          "areaM2": 1539,
+          "covered": 0.95
+        },
+        {
+          "osm": "relation/3219925",
+          "id": 52776561353173,
+          "areaM2": 1108,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/699787859",
+          "id": 35185071876691,
+          "areaM2": 306,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/211055200",
+          "id": 35184583144032,
+          "areaM2": 180,
+          "covered": 1
+        },
+        {
+          "osm": "way/210461441",
+          "id": 35184582550273,
+          "areaM2": 164,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/211055201",
+          "id": 35184583144033,
+          "areaM2": 41,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/217548857",
+          "id": 35184589637689,
+          "areaM2": 480,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184411790674,
+        "osm": "way/39701842",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184470924891,
+        "osm": "way/98836059",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185071876677,
+        "osm": "way/699787845",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184582454699,
+        "osm": "way/210365867",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184754619229,
+        "osm": "way/382530397",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 53
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.82,
+      "gapP95": -0.57,
+      "gapMax": -0.33,
+      "zeroMin": -2.43,
+      "zeroP50": 1.69,
+      "zeroMax": 4.2,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 70.76,
+      "groundAtAnchor": 70.76,
+      "gapP50": -0.8,
+      "gapMax": -0.33,
+      "zeroMin": -2.43,
+      "zeroP50": 1.69,
+      "zeroMax": 4.36,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Exact retained way/210461448 and Q1441255 match current cathedral whole35184582550280 and its same-ID Sé do Porto POI. Preserve the raw whole, mapped architectural parts and immediate cloister/Casa do Cabido ranges. Anchor and heading0.027014727523rad unchanged. +X east toward choir, -X west twin-tower/rose facade, -Z north baroque loggia, +Z south cloister courtyard. No horizontal rescale. Separate southeastern bishop palace and neighboring buildings remain host content. Mapped part maxima retained: twin tower bodies31m and caps37m, central crossing26m, choir23m, nave/transept21m, side aisles16m, buttresses20m, north loggia9m, northeast round chapel13m and low north flank9m. Cloister10m, east range13m, west chapter range19m, south ranges17/20/11m. All roof eaves, stage divisions, dome/finial profiles, opening sizes, crenellations, porch steps and carved details are picture estimates within those mapped heights. Floor0.5m above local standard DEM datum; mapped heights are treated above that estimated attachment plane. No independent height/width/length facts. Standard viewer DEM datum 70.919308m; selected raw perimeter -4.85..2.36m. Floor0.5m and adaptive footings crossY=0. Exact hilltop terraces, square/door/step/base joins, absolute altitude and walking remain unverified. Raw DEM is retained without terrain cutout or flattening. All 372 actual viewer-footprint checks cover 55 selected map controls, preserve the open cloister court and retain four neighboring buildings plus west/north square regions. Three nearby northeast parts were excluded when their geometry showed they belong to separate host buildings. No terrain cutout, flattening or road replacement. Exact terrace/stair/base contact remains unverified. The height is now fixed at 70.76 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -2.43 to 4.2 m, largest gap -0.33 m)."
 }

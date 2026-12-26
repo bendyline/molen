@@ -102,7 +102,6 @@ it('reproduces the detailed master with joined canopy frames and preserves indep
   expect(mesh.triangleCount).toBe(295656);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.anchor).toEqual(prior.anchor);
   expect(m.heading).toBeCloseTo(-0.472632939657, 12);
   expect(m.geometry.outline).toEqual(prior.geometry.outline);

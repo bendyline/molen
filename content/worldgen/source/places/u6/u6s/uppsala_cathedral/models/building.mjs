@@ -38,18 +38,21 @@ export const surfaces = {
   door: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.85 },
 };
 
-const BRICK = rgb('b0745f'),
-  BRICK_DARK = rgb('925a4a'),
-  BRICK_PALE = rgb('bd826b'),
+const BRICK = rgb('bb8069'),
+  BRICK_DARK = rgb('9a6351'),
+  BRICK_PALE = rgb('c58c75'),
   STONE = rgb('cfc6b2'),
   STONE_SHADE = rgb('a59c88'),
   GRANITE = rgb('9b9a96');
 const ROOF = rgb('545b5e'),
+  SHEET = rgb('4b5255'),
   COPPER = rgb('52675f'),
+  PATINA = rgb('6f877d'),
   BLACK = rgb('3b3c39'),
   BLACK_PALE = rgb('4b4c47'),
   STAR = rgb('a9aca4'),
-  GOLD = rgb('b39347');
+  GOLD = rgb('b39347'),
+  DIAL = rgb('262a2e');
 const GLASS = rgb('3a444c'),
   DARK = rgb('2a2624'),
   DOOR = rgb('4a2f22');
@@ -196,8 +199,8 @@ function rose(out, F, u, y, r, d, detail) {
   ringOf(out, F, u, y, r * 0.15, d + 0.18, 12, r * 0.06);
 }
 
-/** A buttress that steps back with sloped limestone set-offs. */
-function buttress(out, F, u0, u1, steps, detail) {
+/** A buttress that steps back with sloped set-offs in green copper sheet. */
+function buttress(out, F, u0, u1, steps, detail, banded = false) {
   const list = detail > 1 ? steps : steps.filter((_, i) => i % 2 === 0 || i === steps.length - 1);
   let low = -1.2;
   list.forEach(([high, d], i) => {
@@ -208,11 +211,13 @@ function buttress(out, F, u0, u1, steps, detail) {
     quad4(out, 'brick', F.P(u1, low, d), F.P(u1, low, 0), F.P(u1, high, 0), F.P(u1, high, d), BRICK);
     tri(out, 'brick', F.P(u0, high, next), F.P(u0, high, d), F.P(u0, top, next), BRICK);
     tri(out, 'brick', F.P(u1, high, d), F.P(u1, high, next), F.P(u1, top, next), BRICK);
-    quad4(out, 'stone', F.P(u0, high, d), F.P(u1, high, d), F.P(u1, top, next), F.P(u0, top, next), i === list.length - 1 ? COPPER : STONE);
-    if (detail === 3) fbox(out, 'stone', F, u0 - 0.12, u1 + 0.12, high - 0.32, high, 0, d + 0.12, STONE);
+    quad4(out, 'stone', F.P(u0, high, d), F.P(u1, high, d), F.P(u1, top, next), F.P(u0, top, next), PATINA);
+    if (detail === 3) fbox(out, 'stone', F, u0 - 0.12, u1 + 0.12, high - 0.2, high, 0, d + 0.12, COPPER);
     low = high;
   });
   if (detail > 1) fbox(out, 'stone', F, u0 - 0.2, u1 + 0.2, -1.2, 1.5, 0, list[0][1] + 0.2, GRANITE);
+  // The white courses of the towers run round the buttresses too.
+  if (banded && detail > 1) for (const [y, d] of [[4.1, list[0][1]], [15.2, list[1][1]]]) fbox(out, 'stone', F, u0 - 0.1, u1 + 0.1, y, y + 0.32, 0, d + 0.1, STONE);
 }
 
 /** The choir's fins sweep down in a curve instead of a straight slope. */
@@ -263,21 +268,34 @@ function towers(out, detail) {
         if (detail === 3) fbox(out, 'stone', F, -0.14, 0.14, 43.6, 50.6, 0.08, 0.32, STONE);
         else flat(out, 'stone', F, -0.14, 0.14, 43.6, 50.6, 0.22, STONE);
         ringOf(out, F, 0, 52.7, 1, 0.2, detail === 3 ? 14 : 8, 0.26);
-        if (detail === 3)
+        // Clocks: the south tower to the west and the south, the north tower to the north.
+        if (side === 'out' || (side === 'west' && c > 0)) {
+          const n = detail === 3 ? 14 : 8;
+          pane(out, 'glass', F, Array.from({ length: n }, (_, i) => [-Math.cos((i / n) * 2 * Math.PI), 52.7 + Math.sin((i / n) * 2 * Math.PI)]), 0.18, DIAL);
+          strip(out, 'spire', F, [0, 52.7], [0.32, 53.2], 0.24, 0.14, GOLD);
+          strip(out, 'spire', F, [0, 52.7], [-0.66, 53.1], 0.24, 0.1, GOLD);
+          if (detail === 3)
+            for (let i = 0; i < 12; i++) {
+              const t = (i * Math.PI) / 6;
+              strip(out, 'spire', F, [0.68 * Math.cos(t), 52.7 + 0.68 * Math.sin(t)], [0.84 * Math.cos(t), 52.7 + 0.84 * Math.sin(t)], 0.24, 0.09, GOLD);
+            }
+        } else if (detail === 3)
           for (const a of [0, 1, 2, 3]) {
             const t = (a * Math.PI) / 2 + Math.PI / 4;
             ringOf(out, F, 0.45 * Math.cos(t), 52.7 + 0.45 * Math.sin(t), 0.36, 0.18, 6, 0.12);
           }
       }
       // String courses and cornice.
-      for (const [y, h, d] of [
-        [20.3, 0.45, 0.2],
-        [33, 0.55, 0.22],
-        [42.4, 0.5, 0.22],
+      for (const [y, h, d, color] of [
+        [4.1, 0.3, 0.16, STONE],
+        [15.2, 0.35, 0.18, STONE],
+        [20.3, 0.35, 0.2, COPPER],
+        [33, 0.45, 0.22, COPPER],
+        [42.4, 0.4, 0.22, COPPER],
       ]) {
         if (y < from) continue;
-        if (detail > 1) fbox(out, 'stone', F, -w, w, y, y + h, 0, d, STONE);
-        else flat(out, 'stone', F, -w, w, y, y + 0.7, 0.12, STONE);
+        if (detail > 1) fbox(out, 'stone', F, -w, w, y, y + h, 0, d, color);
+        else flat(out, 'stone', F, -w, w, y, y + 0.6, 0.12, color);
       }
       fbox(out, 'brick', F, -w - 0.35, w + 0.35, 58.6, TOP, -0.3, 0.35, BRICK_DARK, { bottom: true });
       if (detail > 1) {
@@ -294,34 +312,37 @@ function towers(out, detail) {
           for (const u of [-1.9, 1.9]) pane(out, 'glass', F, arch({ u, half: 0.36, low: 25.4, spring: 28, rise: 0.6 }, 2), 0.06, DARK);
       }
       if (side === 'west' || side === 'out') {
-        light(out, F, 0, 6.2, 1.55, 12.2, detail, { lights: 3, rise: 2.4, stone: true });
-        if (detail > 1) {
-          // White stone lines of the old gables over the ground-floor windows.
-          strip(out, 'stone', F, [-3.4, 14.6], [0, 20.2], 0.16, 0.34, STONE);
-          strip(out, 'stone', F, [3.4, 14.6], [0, 20.2], 0.16, 0.34, STONE);
+        light(out, F, 0, 4.5, 1.55, 10.6, detail, { lights: 3, rise: 2.3, stone: true });
+        if (detail > 1 && side === 'west') {
+          // White stone lines of the old gables over the ground-floor windows, with a cross on top.
+          for (const s of [-1, 1]) strip(out, 'stone', F, [s * 1.9, 14], [0, 18.6], 0.26, 0.3, STONE);
+          strip(out, 'stone', F, [0, 18.4], [0, 20.3], 0.28, 0.24, STONE);
+          strip(out, 'stone', F, [-0.5, 19.6], [0.5, 19.6], 0.3, 0.22, STONE);
         }
       }
       // The gable at the foot of the spire.
       const g = 3.3;
-      slab(out, 'brick', F, [[-g, TOP], [g, TOP], [0, 67.4]], 0.05, -1.3, BRICK);
+      slab(out, 'brick', F, [[-g, TOP], [g, TOP], [0, 69.2]], 0.05, -2.5, BRICK);
       if (detail > 1) {
-        for (const s of [-1, 1]) beam(out, 'stone', F.P(s * (g + 0.2), TOP, -0.6), F.P(0, 67.6, -0.6), 0.35, 1.7, COPPER);
-        for (const [u, y] of [[0, 64.6], [-1, 61.9], [1, 61.9]]) diamond(out, 'stone', F, u, y, 0.42, 0.11, STAR);
+        for (const s of [-1, 1]) beam(out, 'stone', F.P(s * (g + 0.2), TOP, -1.2), F.P(0, 69.4, -1.2), 0.3, 2.9, COPPER);
+        // A trefoil opening at the foot of the gable.
+        for (const [u, y] of [[0, 62.9], [-0.55, 62], [0.55, 62]]) diamond(out, 'glass', F, u, y, 0.55, 0.11, DARK);
       }
     }
     // Buttresses at the corners; the inner pair of the west front frames the portal bay.
     const tall = [
-      [12, 4.4],
-      [22.6, 3.3],
-      [32.8, 2.3],
-      [42.4, 1.5],
-      [52, 0.8],
+      [9.6, 4.4],
+      [15.8, 3.8],
+      [22.8, 3],
+      [32.4, 2.2],
+      [44, 1.4],
+      [53, 0.8],
     ];
     const W = facade([X0, 0], [0, 1]);
-    for (const [a, b] of c < 0 ? [[-17.4, -14], [-7.7, -4.1]] : [[3.7, 7.2], [13.6, 17.1]]) buttress(out, W, a, b, tall, detail);
+    for (const [a, b] of c < 0 ? [[-17.4, -14], [-7.7, -4.1]] : [[3.7, 7.2], [13.6, 17.1]]) buttress(out, W, a, b, tall, detail, true);
     const S = facade([0, c + outer * HALF], [outer, 0]);
     for (const [a, b] of [[-57, -53.4], [-47.6, -44.6]])
-      buttress(out, S, outer > 0 ? a : -b, outer > 0 ? b : -a, tall.map(([y, d]) => [y, d * 0.82]), detail);
+      buttress(out, S, outer > 0 ? a : -b, outer > 0 ? b : -a, tall.map(([y, d]) => [y, d * 0.82]), detail, true);
     const E = facade([X1, 0], [0, -1]);
     for (const z of [c + outer * 4.6])
       buttress(out, E, -z - 1.4, -z + 1.4, [[42.4, 1.3], [52, 0.7]], detail);
@@ -334,11 +355,18 @@ function needle(out, c, detail) {
   const R = Math.PI / 8,
     k = 1 / Math.cos(R);
   const ring = (y, r) => [y, r * k, r * k];
-  const at = (y) => (y < 65 ? 6.8 - ((y - 59.6) / 5.4) * 1.75 : 5.05 - ((y - 65) / 45) * 4.75);
-  lathe(out, 'spire', c, [ring(59.6, at(59.6)), ring(65, at(65)), ring(84, at(84)), ring(110, at(110))], 8, BLACK, { rotation: R });
+  const at = (y) => (y < 66.4 ? 5.9 - ((y - 59.6) / 6.8) * 0.9 : 5 - ((y - 66.4) / 43.6) * 4.7);
+  // The octagon starts as a brick drum between the four gables; copper sheet covers the tower corners beside it.
+  lathe(out, 'brick', c, [ring(59.6, at(59.6)), ring(66.4, at(66.4))], 8, BRICK, { rotation: R });
+  lathe(out, 'spire', c, [ring(66.4, at(66.4) + (detail > 0 ? 0.12 : 0)), ring(84, at(84)), ring(110, at(110))], 8, BLACK, { rotation: R });
+  for (const [a, b] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) {
+    const p = (x, y, z) => [c[0] + a * x, y, c[1] + b * z];
+    const t = [p(7.6, 59.75, 7.4), p(5.9, 59.75, 2.4), p(4, 65.2, 4), p(2.4, 59.75, 5.9)];
+    for (const k of [[t[0], t[1], t[2]], [t[0], t[2], t[3]]]) tri(out, 'spire', ...(a * b > 0 ? k.reverse() : k), COPPER);
+  }
   beam(out, 'spire', [c[0], 109.5, c[1]], [c[0], 118.7, c[1]], detail > 1 ? 0.3 : 0.45, detail > 1 ? 0.3 : 0.45, BLACK);
   if (detail === 0) return;
-  beam(out, 'spire', [c[0], 115.6, c[1] - 1.5], [c[0], 115.6, c[1] + 1.5], 0.3, 0.3, GOLD);
+  beam(out, 'spire', [c[0], 115.6, c[1] - 1.5], [c[0], 115.6, c[1] + 1.5], 0.3, 0.3, COPPER);
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4;
     const F = (y) => facade([c[0] + at(y) * Math.cos(a), c[1] + at(y) * Math.sin(a)], [Math.sin(a), -Math.cos(a)]);
@@ -358,12 +386,12 @@ function needle(out, c, detail) {
       if (detail === 3) {
         const b = a + R;
         const p = (y) => [c[0] + at(y) * k * Math.cos(b), y, c[1] + at(y) * k * Math.sin(b)];
-        beam(out, 'spire', p(65), p(109), 0.24, 0.24, BLACK_PALE);
+        beam(out, 'spire', p(66.4), p(109), 0.24, 0.24, BLACK_PALE);
       }
     }
   }
   if (detail > 1)
-    lathe(out, 'spire', c, [[109, 0.35, 0.35], [110.6, 0.75, 0.75], [111.6, 0.6, 0.6], [112.6, 0.2, 0.2]], detail === 3 ? 10 : 6, GOLD);
+    lathe(out, 'spire', c, [[109, 0.35, 0.35], [110.6, 0.75, 0.75], [111.6, 0.6, 0.6], [112.6, 0.2, 0.2]], detail === 3 ? 10 : 6, COPPER);
 }
 
 function front(out, detail) {
@@ -464,6 +492,27 @@ function fin(out, x, s, zOut, zIn, yOut, yIn, detail) {
   if (detail > 1) beam(out, 'stone', F.P(zIn, yIn + 0.05, 0), F.P(zOut + 0.2, yOut + 0.05, 0), 1.5, 0.25, COPPER);
 }
 
+/**
+ * South of the nave the flyers are thin and curved: each springs from a brick pier that stands on the aisle, and between
+ * the piers the wall of the inner aisle shows over the roof of the outer one, with a hollow copper coping.
+ */
+const SOUTH = { z: 11.4, low: 15.3, high: 17.2 };
+function curvedFin(out, x, detail) {
+  const F = facade([x, 0], [0, 1]);
+  const z = SOUTH.z;
+  abox(out, 'brick', [x - 1.05, 13, z - 1.5], [x + 1.05, 18.7, z + 0.75], BRICK, { bottom: false });
+  const cap = [[x - 1.25, z - 1.7], [x + 1.25, z - 1.7], [x + 1.25, z + 0.95], [x - 1.25, z + 0.95]];
+  for (let i = 0; i < 4; i++) {
+    const [a, b] = [cap[i], cap[(i + 1) % 4]];
+    tri(out, 'roof', [b[0], 18.7, b[1]], [a[0], 18.7, a[1]], [x, 19.4, z - 0.4], PATINA);
+  }
+  const top = [[z - 1.4, 18.8], [z - 3.6, 20.1], [z - 5.4, 22], [4.7, 24]];
+  slab(out, 'brick', F, [[4.7, 18], [z - 1.4, 16.4], ...top], 0.32, -0.32, BRICK);
+  if (detail > 1)
+    for (let i = 0; i + 1 < top.length; i++)
+      beam(out, 'roof', F.P(top[i][0], top[i][1] + 0.05, 0), F.P(top[i + 1][0], top[i + 1][1] + 0.05, 0), 0.85, 0.22, PATINA);
+}
+
 const bays = (edges) => edges.slice(1).map((b, i) => (edges[i] + b) / 2);
 
 function nave(out, detail) {
@@ -475,14 +524,31 @@ function nave(out, detail) {
     const zOut = s > 0 ? 18.1 : -18.2,
       zIn = s > 0 ? 4.7 : -5.3;
     abox(out, 'brick', [x0, -1.2, Math.min(zOut, zIn)], [x1, AISLE, Math.max(zOut, zIn)], BRICK, { bottom: false });
-    lean(out, x0, x1, zOut + s * 0.35, zIn, AISLE - 0.1, LEAN, COPPER);
+    if (s < 0 || detail === 0) lean(out, x0, x1, zOut + s * 0.35, zIn, AISLE - 0.1, LEAN, SHEET);
+    else {
+      lean(out, x0, x1, zOut + 0.35, SOUTH.z, AISLE - 0.1, SOUTH.low, SHEET);
+      abox(out, 'brick', [x0, AISLE - 0.1, zIn], [x1, SOUTH.high, SOUTH.z], BRICK, { bottom: false });
+      lean(out, x0, x1, SOUTH.z + 0.1, zIn, SOUTH.high, LEAN, SHEET);
+      if (detail > 1)
+        for (const [a, b] of [x0 + 0.1, ...NAVE_BAYS].map((x, i, all) => [x, all[i + 1] ?? x1])) {
+          // The coping rises to the pier at each end of its bay.
+          const at = (t) => [a + (b - a) * t, SOUTH.high + 0.05 + 1.1 * (2 * t - 1) ** 2];
+          const n = 4;
+          for (let i = 0; i < n; i++) {
+            const [p, q] = [at(i / n), at((i + 1) / n)];
+            slab(out, 'brick', facade([0, SOUTH.z], [1, 0]), [[p[0], SOUTH.high - 0.1], [q[0], SOUTH.high - 0.1], q, p], 0.05, -0.45, BRICK);
+            beam(out, 'roof', [p[0], p[1] + 0.05, SOUTH.z - 0.2], [q[0], q[1] + 0.05, SOUTH.z - 0.2], 0.75, 0.16, PATINA);
+          }
+        }
+    }
     const F = facade([0, zOut], [s, 0]),
       H = facade([0, zIn], [s, 0]);
     if (detail > 0) fbox(out, 'brick', F, s > 0 ? x0 : -x1, s > 0 ? x1 : -x0, AISLE - 0.9, AISLE - 0.1, 0, 0.3, BRICK_DARK);
     if (detail > 1) fbox(out, 'stone', F, s > 0 ? x0 : -x1, s > 0 ? x1 : -x0, -1.2, 1.4, 0, 0.25, GRANITE);
     for (const x of NAVE_BAYS) {
       if (detail > 0) buttress(out, F, x * s - 1, x * s + 1, detail > 1 ? [[6, 1.6], [12.6, 1.2]] : [[12.6, 1.5]], detail);
-      if (detail > 0) fin(out, x, s, Math.abs(zOut) - 0.4, Math.abs(zIn), AISLE + 1.2, 23.6, detail);
+      if (detail > 0 && s > 0) curvedFin(out, x, detail);
+      else if (detail > 0) fin(out, x, s, Math.abs(zOut) - 0.4, Math.abs(zIn), AISLE + 1.2, 23.6, detail);
     }
     for (const x of bays([-42.6, ...NAVE_BAYS, -6.4])) {
       light(out, F, x * s, 3.6, 1.35, 8.6, detail, { lights: 3 });
@@ -504,9 +570,17 @@ function transept(out, detail) {
     // The brick gable stands a little above the roof.
     slab(out, 'brick', F, [[-5.5, EAVE], [5.5, EAVE], [0, 37.6]], 0.05, -0.9, BRICK);
     if (detail > 0) for (const e of [-1, 1]) beam(out, 'roof', F.P(e * 5.7, EAVE, -0.4), F.P(0, 37.8, -0.4), 0.4, 1.3, COPPER);
-    rose(out, F, 0, 30.4, 1.4, 0.12, detail > 1 ? 1 : 0);
-    if (detail > 1) for (const [u, y] of [[-2, 28.4], [2, 28.4], [0, 33.6]]) diamond(out, 'stone', F, u, y, 0.4, 0.12, STONE);
+    if (s > 0) {
+      rose(out, F, 0, 30.4, 1.4, 0.12, detail > 1 ? 1 : 0);
+      if (detail > 1) for (const [u, y] of [[-2, 28.4], [2, 28.4], [0, 33.6]]) diamond(out, 'stone', F, u, y, 0.4, 0.12, STONE);
+    } else {
+      // North: a tall window of three lights between two small lancets, on a white course.
+      light(out, F, 0, 29.3, 1.2, 32.4, detail, { lights: 3, rise: 1.8, stone: true });
+      if (detail > 0) for (const e of [-1, 1]) light(out, F, e * 2.75, 29.2, 0.34, 30.4, Math.min(detail, 2), { lights: 1, rise: 0.6 });
+      if (detail > 1) fbox(out, 'stone', F, -4.2, 4.2, 28.6, 28.85, 0, 0.16, STONE);
+    }
   }
+  if (detail > 1) abox(out, 'stone', [x0 - 0.15, 18.2, -22.9], [x1 + 0.15, 18.55, 22.9], PATINA);
   // South: a tall recessed arch holds the window and, below it, the limestone portal.
   const S = facade([mid, 23], [1, 0]);
   const big = arch({ half: 3.3, low: 0.3, spring: 16.6, rise: 5.6 }, steps);
@@ -518,7 +592,7 @@ function transept(out, detail) {
   // North: the limestone front with the portal gable and the great rose.
   const NN = facade([mid, -24.3], [-1, 0]);
   fbox(out, 'stone', NN, -4.6, 4.6, -1.2, 23.4, -1.4, 0, STONE_SHADE, { bottom: false });
-  rose(out, NN, 0, 17.6, 3.6, 0.12, detail);
+  rose(out, NN, 0, 18, 3.85, 0.12, detail);
   for (const [F, w, y, apex, top, gable] of [
     [S, 2.9, 4.2, 3.2, 7.8, 0],
     [NN, 3.4, 4.1, 3.6, 7.9, 12.8],
@@ -552,25 +626,26 @@ function transept(out, detail) {
   // North buttresses stand square, the southern ones at 45 degrees.
   for (const [a, b] of [[-7.8, -4.7], [3.6, 6.7]]) {
     const F = facade([0, -23], [-1, 0]);
-    fbox(out, 'brick', F, -b, -a, -1.2, 23.2, -2, 4.1, BRICK, { bottom: false });
-    fbox(out, 'brick', F, -b - 0.2, -a + 0.2, 22.5, 23.4, -2, 4.3, BRICK_DARK, { bottom: true });
-    if (detail > 0) extrude(out, 'roof', [[a - 0.1, -27.2], [b + 0.1, -27.2], [b + 0.1, -21], [a - 0.1, -21]], 23.4, 23.8, COPPER);
+    fbox(out, 'brick', F, -b, -a, -1.2, 28, -2, 4.1, BRICK, { bottom: false });
+    fbox(out, 'brick', F, -b - 0.2, -a + 0.2, 27.3, 28.2, -2, 4.3, BRICK_DARK, { bottom: true });
+    if (detail > 0) extrude(out, 'roof', [[a - 0.1, -27.2], [b + 0.1, -27.2], [b + 0.1, -21], [a - 0.1, -21]], 28.2, 28.6, COPPER);
     if (detail > 1) {
-      fbox(out, 'stone', F, -b - 0.2, -a + 0.2, 6.2, 6.7, -0.5, 4.3, STONE);
+      fbox(out, 'stone', F, -b - 0.2, -a + 0.2, 3.3, 3.6, -0.5, 4.3, STONE);
       fbox(out, 'stone', F, -b - 0.3, -a + 0.3, -1.2, 1.6, -0.5, 4.4, GRANITE);
-      fbox(out, 'stone', F, -b - 0.12, -a + 0.12, 15.6, 16, -0.5, 4.22, STONE);
+      fbox(out, 'stone', F, -b - 0.12, -a + 0.12, 14.2, 14.6, -0.5, 4.3, PATINA);
     }
   }
   for (const s of [-1, 1]) {
     const c = [mid + s * 6.6, 23];
     const turn = (r, y, Y, color, slot = 'brick') =>
       extrude(out, slot, [[c[0], c[1] - r], [c[0] + r, c[1]], [c[0], c[1] + r], [c[0] - r, c[1]]], y, Y, color, { bottom: y > 0 });
-    turn(3.5, -1.2, 24.4, BRICK);
-    turn(3.75, 23.6, 24.6, BRICK_DARK);
-    if (detail > 0) turn(3.5, 24.6, 25.1, COPPER, 'roof');
+    turn(3.5, -1.2, 27, BRICK);
+    turn(3.75, 26.4, 27.4, BRICK_DARK);
+    if (detail > 0) turn(3.5, 27.4, 27.9, COPPER, 'roof');
     if (detail > 1) {
       turn(3.8, -1.19, 1.6, GRANITE, 'stone');
-      turn(3.68, 6.2, 6.7, STONE, 'stone');
+      turn(3.68, 3.9, 4.2, STONE, 'stone');
+      turn(3.72, 14.4, 14.8, PATINA, 'stone');
     }
   }
 }
@@ -590,7 +665,7 @@ const APSE = [[30.4, -5], [33.4, -2.6], [33.4, 2.2], [30.4, 4.7]];
 
 function choir(out, detail) {
   const top = 14.4;
-  extrude(out, 'brick', CHEVET, -1.2, top, BRICK, { topSlot: 'roof', topColor: COPPER });
+  extrude(out, 'brick', CHEVET, -1.2, top, BRICK, { topSlot: 'roof', topColor: SHEET });
   // Upper choir with its polygonal end and hipped roof.
   const high = [[5, -5], ...APSE, [5, 4.7]];
   extrude(out, 'brick', high, -1.2, EAVE, BRICK);
@@ -600,16 +675,16 @@ function choir(out, detail) {
   quad4(out, 'roof', e(APSE[0]), [-0.5, EAVE - 0.05, -5.3], [-0.5, RIDGE, -0.15], ridge, ROOF);
   for (let i = 0; i < 3; i++) tri(out, 'roof', e(APSE[i + 1]), e(APSE[i]), ridge, ROOF);
   // Lean-to roofs of the choir aisles and the ambulatory.
-  lean(out, 5.2, 30.9, 21.4, 4.7, top - 0.05, LEAN, COPPER);
-  lean(out, 5.2, 30.9, -21.7, -5, top - 0.05, LEAN, COPPER);
+  lean(out, 5.2, 30.9, 21.4, 4.7, top - 0.05, LEAN, SHEET);
+  lean(out, 5.2, 30.9, -21.7, -5, top - 0.05, LEAN, SHEET);
   const outer = [[30.9, -21.6], [36.2, -18], [44.6, -10], [47, -3], [47, 3], [45, 10], [37.4, 17.6], [30.9, 21.4]],
     inner = [[30.9, -4.6], [30.9, -4.6], [33.4, -2.6], [33.4, -2.6], [33.4, 2.2], [33.4, 2.2], [30.9, 4.3], [30.9, 4.3]];
   for (let i = 0; i + 1 < outer.length; i++) {
     const [a, b, c, d] = [outer[i + 1], outer[i], inner[i], inner[i + 1]];
-    if (Math.hypot(c[0] - d[0], c[1] - d[1]) < 0.01) tri(out, 'roof', [a[0], top, a[1]], [b[0], top, b[1]], [c[0], LEAN, c[1]], COPPER);
+    if (Math.hypot(c[0] - d[0], c[1] - d[1]) < 0.01) tri(out, 'roof', [a[0], top, a[1]], [b[0], top, b[1]], [c[0], LEAN, c[1]], SHEET);
     else {
-      tri(out, 'roof', [a[0], top, a[1]], [b[0], top, b[1]], [c[0], LEAN, c[1]], COPPER);
-      tri(out, 'roof', [a[0], top, a[1]], [c[0], LEAN, c[1]], [d[0], LEAN, d[1]], COPPER);
+      tri(out, 'roof', [a[0], top, a[1]], [b[0], top, b[1]], [c[0], LEAN, c[1]], SHEET);
+      tri(out, 'roof', [a[0], top, a[1]], [c[0], LEAN, c[1]], [d[0], LEAN, d[1]], SHEET);
     }
   }
   for (const { c, ring } of CHAPELS)
@@ -695,8 +770,8 @@ function fleche(out, detail) {
   }
   beam(out, 'spire', [c[0], 72.6, c[1]], [c[0], 77, c[1]], 0.22, 0.22, BLACK);
   if (detail > 1) {
-    lathe(out, 'spire', c, [[73, 0.2, 0.2], [73.6, 0.5, 0.5], [74.2, 0.2, 0.2]], 6, GOLD);
-    fbox(out, 'spire', facade([c[0], c[1] + 0.08], [1, 0]), -0.6, 0.6, 76.4, 77.3, -0.16, 0, GOLD, { bottom: true });
+    lathe(out, 'spire', c, [[73, 0.2, 0.2], [73.6, 0.5, 0.5], [74.2, 0.2, 0.2]], 6, COPPER);
+    fbox(out, 'spire', facade([c[0], c[1] + 0.08], [1, 0]), -0.6, 0.6, 76.4, 77.3, -0.16, 0, COPPER, { bottom: true });
   }
 }
 
@@ -709,8 +784,8 @@ function skyline(out) {
     box([X0 - 1.8, -1.2, c - HALF + 0.3], [X1 - 0.5, 30, c + HALF - 0.3]);
     for (const F of [facade([X0, c], [0, 1]), facade([X1, c], [0, -1]), facade([mid, c + HALF], [1, 0]), facade([mid, c - HALF], [-1, 0])]) {
       pane(out, 'glass', F, arch({ half: 1.8, low: 43.6, spring: 52, rise: 3.7 }, 1), 0.12, DARK);
-      flat(out, 'stone', F, -7.4, 7.4, 41.9, 42.9, 0.12, STONE);
-      tri(out, 'brick', F.P(-3.4, TOP, 0), F.P(3.4, TOP, 0), F.P(0, 67.4, 0), BRICK);
+      flat(out, 'stone', F, -7.4, 7.4, 42.2, 42.9, 0.12, COPPER);
+      tri(out, 'brick', F.P(-3.4, TOP, 0), F.P(3.4, TOP, 0), F.P(0, 69.2, 0), BRICK);
     }
     needle(out, [mid, c], 0);
   }

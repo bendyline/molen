@@ -1,18 +1,19 @@
 # Geometry review
 
-The Palm House and ten connected glass galleries follow the exact three-fragment W284835739 outline. The corrected 2.133 rad heading aligns the long central and perpendicular return galleries. The preserved 27.43 m Palm House dome, two subordinate glazed cupolas and arched entrance follow restoration and Garden references. Both mapped lily pools remain clear. The preserved forecourt route reaches the modeled threshold.
+The first version had torn roofs over the pavilions, jagged gallery walls and a stone band in the same plane as the glass, which flickered. All houses are drawn again from the mapped outline, from openly licensed photographs and from the published heights.
 
-The glazed framing, eaves, utility wing and visitor threshold give a medium-fi exterior interpretation. Retained level-13 terrain is interpolated in the viewer and gives approximate local grades. The approach projects up to 2.15 m past the mapped building edge onto its own arrival path.
+- Palm House: twenty bays with fan windows, limestone base, white entablature, lower dome, glazed drum with cornice, upper dome and lantern to 27.43 m, and the classical porch with arched door, balustrade and crest.
+- Large pavilions: cross-shaped, with curved hipped roofs, a cross-shaped clerestory and a second roof to 14.0 m, and white side porches with glass gables.
+- Corner pavilions: square with cut corners, curved roof, eight-sided lantern and small dome.
+- Galleries: curved glass roofs with a rafter every 2.3 m, window bands on a limestone base; the two return galleries end in five-sided apses.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 991 |
-| district | 3924 |
-| street | 5577 |
-| closeup | 10625 |
+| skyline | 976 |
+| district | 3686 |
+| street | 12464 |
+| closeup | 27170 |
 
-The four levels reproduced byte-for-byte and two standalone shared-material views confirmed two shared material references. The standard viewer settled with zero tile or layer failures in all three reviewed views.
+The glass is opaque: dark in the walls, pale in the roofs, as it looks from outside in most photographs. Far levels leave out ribs and frames and mix their color into the glass.
 
-Source sha256:a67702d16889ba6497d168066626b467d5695eb485731141167f88e72d5cbae5. Runtime sha256:fb3498f171109d9ec93868de83987534bf8bf38a3076840d97027c5928dbc5df.
-
-[Native geographic placement review](native-placement-review.json)
+[Open sources](reference-rights/open-review.md) · [First geographic placement review](native-placement-review.json)

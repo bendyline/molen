@@ -11,7 +11,7 @@
   },
   "size": [
     38.22867202758789,
-    8.483616352081299,
+    11.050000190734863,
     32.258381843566895
   ],
   "actualBounds": {
@@ -22,11 +22,11 @@
     ],
     "max": [
       20.223857879638672,
-      7.983616352081299,
+      10.550000190734863,
       16.37356185913086
     ]
   },
-  "visualBrief": "Whole4cornerMalekTimcheh/allouterwalls/fullroof/base.12 estimated peripheral vaults, an estimated open central court with two storeys of arcaded galleries, and closed arched exterior entries fromclearedCosteconstructionvocabulary; exactrooflayout/heights/hiddeninnercourts/currentfinish unmeasured. Separatewholemarket, notGrandBazaar2kmproxy.",
+  "visualBrief": "Malek Timcheh, one trading hall of the Isfahan bazaar on its four mapped corners (OpenStreetMap way 435328911): outer walls with closed arched entries, a vaulted hall two storeys high in the middle, which rises over the roof with three domes in a row, and twelve low domes on the lower roof around it. Open photographs of 2015, 2018 and 2021 show the hall from inside: three domes in a row with large glazed roof lights, a taller middle dome, pointed arches with wooden fronts on two floors, a tile band between the floors, lattice windows under the domes and a pool. This order is modeled, much simplified; the tile patterns, the net of ribs under the domes and the wooden tie beams are left out. The map gives only the outline. The hall of 16 by 10 m, its long axis from west to east, its place in the middle, its height of 8 m under domes of 2 m, the 6 m walls, the twelve bays around it and all outer walls are estimates and may be off by 3 m. One photograph shows an open court with a pool and two storeys of galleries that belongs to Malek Timcheh too. Whether it lies inside the mapped outline is not known; it is not modeled. The floor stands 0.2 m over the ground that the site grade of the bazaar quarter gives (1572.5 m), as in the markets that adjoin. The raw elevation data hold the roofs of the bazaar; terrain-grid.json keeps them as they are.",
   "nativeAxes": {
     "x": "east-northeast along native 0-to-1 edge",
     "y": "up",
@@ -84,6 +84,18 @@
         "graph": "wood_plain",
         "roughness": 0.9,
         "metallic": 0
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "tile_ceramic",
+        "roughness": 0.6,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "metal_painted",
+        "roughness": 0.3,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -113,6 +125,18 @@
             "slot": "door",
             "graph": "wood_plain",
             "roughness": 0.9,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "metal_painted",
+            "roughness": 0.3,
             "metallic": 0
           }
         }
@@ -144,6 +168,18 @@
             "graph": "wood_plain",
             "roughness": 0.9,
             "metallic": 0
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "metal_painted",
+            "roughness": 0.3,
+            "metallic": 0
           }
         }
       },
@@ -174,6 +210,18 @@
             "graph": "wood_plain",
             "roughness": 0.9,
             "metallic": 0
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "metal_painted",
+            "roughness": 0.3,
+            "metallic": 0
           }
         }
       }
@@ -183,16 +231,14 @@
     "brick",
     "plaster_lime",
     "stone_sandstone",
-    "wood_plain"
+    "wood_plain",
+    "tile_ceramic",
+    "metal_painted"
   ],
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 1,
-    "groundY": 0,
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    }
+    "groundY": 0
   },
   "fidelityStatus": "review-in-qa.json",
   "reviewStatus": "review-in-qa.json",
@@ -235,6 +281,24 @@
       ]
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "window",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        2.4
+      ]
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats",
@@ -263,16 +327,13 @@
     }
   ],
   "limitations": [
-    "Whole independent native435328911/MalekTimcheh4corner steppedmarket building: allouterwalls/fullroof/base and estimatedbrick/plaster lowvault-roof grid/smallrooflights/closedarchedentries. Nativewayhasnocourtholes/containingrelation; hiddenunmappedinternalcourts not asserted surveyedabsent. Exactrooflayout/heights/entriesandhistoricalconstructionfamily carryover estimated. SeparateQeysarieh/BazarchehNow/mosques/palaces/publicsquare/whole2kmGrandBazaar remain separate. Axis labels clarified before floor/sections; original anchor, heading, geometry and independently sampled field unchanged.",
-    "Originalnamed MalekTimcheh/ملک تیمچه marketbuildingway435328911: all4wholebuildingoutercontrols retained; no containingmultipolygon/explicitcourthole found. Heading follows native0to1longedge, exactsignedprojection/anchor fixed beforeindependentfield. Contemporaryhorizontalplan is actualnumericalmapping; heights/roofvaultgrid/oculi/hiddeninnercourt/closedentries/facade/finish are explicitoriginal estimates usingalreadyclearednearbyCosteconstructionfamily, not photographedMalekTimcheh elevations.",
-    "Wholeoriginalnamed4cornersteppedmarketbuilding preserved; no containingrelation/explicitcourtholes or enclosedindependentfeatures in savednumericcontext. Inner courtyard and two gallery levels follow newly consulted written typological evidence; their dimensions and exact coverage are estimates. No wholeGrandBazaar2kmcompletion fromthismember.",
-    "6m wall/roofbase abovefloor and1.8m shallowvault rise are originalestimates with3m heightuncertainty.12authored8m-grid vaultedbays/2.6mradii/.35moculi, closedperimeterarchedentries/pilasters/parapets andplainbrick/plaster/wood finishes are not observedroof/facadecensuses. ClearedCoste1840interior suppliesnearbyconstructionvocabulary only, not modernMalek Timchehappearance/colour/survey.",
-    "Fullbody/allwalls/roof retained. Skylinecaps tinyoculiconically; higherLODsrestore12actualmodelopenoculi and innerroofskins. Closedarchedentries are shallowgeometricalinterpretations againstouterwall, not openinteriorpassageorstructuralportalstudy. Paintedmotifs/sculpture/people/marketgoods andotherbuildings excluded.",
-    "Independent256m129x129field/16641heights/1rawtiles/datum1572.3539m fixed BEFORE floor.2/foundation-.5..+.2/roof6.2/parapet6.45/vaulttopsabout8m. Sourcegrade/verticalcontact approximate; no fieldflatten/mask/refetch/reframe/refit.",
-    "Qualla-first38families/zero conflicts alreadyscreened; sameexactalreadyclearedCoste1840/1867engraving/death1879/nativeSHA1/expirygrant. Originalonly personallyinspected for vault/pointedarch constructionvocabulary. No questionablemodern/aerialsource adopted orphototextures.",
-    "MIT 4.175 Streets & Squares, 2005, PDF pages16-17, written architectural descriptions identify Malek as a two-storey timcheh with court-facing roofed galleries, with the court possibly open or roofed. No report photographs, drawings or map pixels used. Authored open 14x12m central courtyard, upper floor3.2m, 1.2m deep galleries, three arches per side per floor and12 peripheral vault bays are explicit unsurveyed choices. They preserve the original full four-corner footprint/floor.2/roof6.2/parapet6.45/independent source field and datum. This is a factual typology correction to an unaccepted draft, never a terrain-contact refit; no accepted model reopened."
+    "Malek Timcheh, one trading hall of the Isfahan bazaar on its four mapped corners (OpenStreetMap way 435328911): outer walls with closed arched entries, a vaulted hall two storeys high in the middle, which rises over the roof with three domes in a row, and twelve low domes on the lower roof around it.",
+    "Open photographs of 2015, 2018 and 2021 show the hall from inside: three domes in a row with large glazed roof lights, a taller middle dome, pointed arches with wooden fronts on two floors, a tile band between the floors, lattice windows under the domes and a pool. This order is modeled, much simplified; the tile patterns, the net of ribs under the domes and the wooden tie beams are left out.",
+    "The map gives only the outline. The hall of 16 by 10 m, its long axis from west to east, its place in the middle, its height of 8 m under domes of 2 m, the 6 m walls, the twelve bays around it and all outer walls are estimates and may be off by 3 m.",
+    "One photograph shows an open court with a pool and two storeys of galleries that belongs to Malek Timcheh too. Whether it lies inside the mapped outline is not known; it is not modeled.",
+    "The floor stands 0.2 m over the ground that the site grade of the bazaar quarter gives (1572.5 m), as in the markets that adjoin. The raw elevation data hold the roofs of the bazaar; terrain-grid.json keeps them as they are."
   ],
-  "sourceLicense": "Originalproceduralgeometry/repositorylicense. OriginalcompleteOSM4cornernumericplanODbL; samealreadyclearedpublishedCoste1840engraving/death1879/1867publication publicdomain forconstructionvocabulary only. No exteriorphoto/colour/surveyclaim, questionedimagery or phototextures.",
+  "sourceLicense": "Originalproceduralgeometry/repositorylicense. OriginalcompleteOSM4cornernumericplanODbL; the photographs listed in reference-rights/open-review.md (CC BY 2.0, CC BY-SA 4.0) were read for facts only; no photograph is used as a texture.",
   "qaLodCameras": [
     {
       "name": "whole-malek-timcheh-building-skyline",
@@ -333,6 +394,32 @@
   ],
   "qaCameras": [
     {
+      "name": "inside-the-vaulted-hall",
+      "position": [
+        7.2,
+        1.9,
+        3.6
+      ],
+      "lookAt": [
+        -4,
+        4.6,
+        -1.6
+      ]
+    },
+    {
+      "name": "entry-side-at-street-level",
+      "position": [
+        30,
+        1.9,
+        12
+      ],
+      "lookAt": [
+        17,
+        3,
+        -2
+      ]
+    },
+    {
       "name": "whole-four-corner-market-and-vaulted-roof",
       "position": [
         45,
@@ -346,15 +433,15 @@
       ]
     },
     {
-      "name": "two-storey-court-galleries-vaults-and-oculi-detail",
+      "name": "raised-hall-with-three-domes",
       "position": [
-        -18,
-        25,
-        20
+        -20,
+        17,
+        22
       ],
       "lookAt": [
         0,
-        2,
+        7,
         0
       ]
     }
@@ -363,10 +450,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7944,
-    "vertices": 23832,
-    "materials": 4,
-    "bytes": 1097284,
-    "sha256": "sha256:103148d86a9d9f63a9a1570a8dc5139cd954e242fbe4eabce9c4d8f76714b31f"
+    "triangles": 10456,
+    "vertices": 31368,
+    "materials": 6,
+    "bytes": 1441944,
+    "sha256": "sha256:78622bc79e33e80fb608b5d35b958630c40bc0b899e96655a228ee3f1ca03028"
   }
 }

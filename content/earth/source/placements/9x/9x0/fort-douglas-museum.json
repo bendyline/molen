@@ -7,18 +7,10 @@
     40.7638832
   ],
   "heading": 0.5796269561454868,
-  "datum": "terrain",
-  "elevation": 0,
+  "datum": "sea-level",
+  "elevation": 1487.97,
   "orientation": "fixed",
   "replaceFootprint": false,
-  "terrainReference": {
-    "anchor": [
-      -111.83382908347188,
-      40.764041989360834
-    ],
-    "modelHeight": 0,
-    "basis": "Original public terrain beside the street-facing porch. Raised porch and staircase are modeled relative to it."
-  },
   "bounds": [
     -111.83395997442739,
     40.76375680099491,
@@ -28,7 +20,7 @@
   "minLevel": 14,
   "status": "preview",
   "mapIdentity": {
-    "provider": "Named OpenStreetMap museum footprint and Potter Street centerline, matched to the published street photograph.",
+    "provider": "OpenStreetMap Dumke Museum footprint and Potter Street centerline, USGS 3DEP Salt Lake County bare-earth survey and open USDA NAIP.",
     "featureIds": [
       "way/238500757",
       "way/10129746",
@@ -50,5 +42,43 @@
     "scope": "The museum’s main sandstone gallery and its occupied porch, registered to the named Dumke building footprint and documented Potter Street frontage."
   },
   "source": "https://www.openstreetmap.org/way/238500757",
-  "note": "Mapped front and rear outline, National Register single-storey masonry and gabled roof facts, and the original Qualla 2022 photo for the porch section and visible materials."
+  "note": "Historic May 2022 exterior of the Dumke Building on Potter Street. The exact OpenStreetMap footprint suppresses the duplicate generic museum. The separately mapped Kauffman barracks retain their own context. Height fixed at 1487.97 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"fort-douglas-dumke-museum-usgs-bare-earth\" changes the ground here. Reference point -111.8338291, 40.764042, model height 0 m. Retained porch reference on the original surveyed building frame. The bounded USGS 3DEP 1 m bare-earth grade resolves the site slope. Local porch section follows the licensed May 2022 photograph.",
+  "buildingCutout": {
+    "outline": [
+      [
+        19.100505854293633,
+        -20.027192864981245
+      ],
+      [
+        -12.280487634922485,
+        -20.02715666668438
+      ],
+      [
+        -12.28030387443381,
+        7.235134416613608
+      ],
+      [
+        -6.035796692851161,
+        7.22504134921313
+      ],
+      [
+        -6.0354582737754505,
+        4.484412718719149
+      ],
+      [
+        -0.7871245309675439,
+        4.48744135838596
+      ],
+      [
+        -0.7804738120638621,
+        8.310359503710034
+      ],
+      [
+        19.100595204187506,
+        8.312814447476585
+      ]
+    ],
+    "minimumCoverage": 0.95,
+    "basis": "The current ODbL Dumke museum building way 238500757 v3. Keep the adjacent Kauffman barracks independent."
+  }
 }

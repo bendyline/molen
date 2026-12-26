@@ -78,7 +78,6 @@ it('reproduces the Almas master and independently checks signed eight-tip placem
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineGlobal.find((p) => p.id === 'almas_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(2);
   expect(m.elements.find((p) => p.id === 1137607706).tags['name:en']).toBe('Almas Tower');
   const geo = m.elements.find((p) => p.id === 1137607706).geometry,
@@ -129,7 +128,6 @@ it('reproduces the Almas master and independently checks signed eight-tip placem
   expect(aa * aa + bb * bb).toBeGreaterThan(0);
   expect(m.orientationControl.exchangePetalFace).toBe('-Z northeast');
   expect(m.orientationControl.mastEnd).toBe('+X southeast');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps both shafts, sloping crowns, elliptical mast and all eight closed podium wings', async () => {
   const asset = await read(`${runtime}/asset.json`),

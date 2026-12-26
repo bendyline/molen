@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.amazon_theatre",
+  "inputHash": "sha256:86e6c4308d8fc260be8b4d7c9f1a3ade48f3f71774e7c4536086bcf4d27ceda8",
+  "sourceHash": "sha256:78feacbaf1673b08a61aa58ef0cb6c916063293abcd134d49f4fd2ba4b2842a2",
+  "runtimeHash": "sha256:ad8ef32e908c7c1ec023bbd0bf7053fb77c418b991d31cdc1674f5be534bd322",
+  "placementHash": "sha256:573ea0db1356894534afce0a27a6f6cf738ff149bbe34e0f2a82068e9ea96580",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "amazon-theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "amazon-theatre",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 90,
+    "baseElevation": 42.36,
+    "groundAtAnchor": 46.35,
+    "siteGrades": [],
+    "planM2": 3482,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.577,
+      "modelOutsideMapped": 0.42,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/794449274",
+          "id": 35185166538106,
+          "areaM2": 2010,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184605693528,
+        "osm": "way/233604696",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 63
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.13,
+      "gapP95": -2.17,
+      "gapMax": -1.64,
+      "zeroMin": -3.69,
+      "zeroP50": -1.43,
+      "zeroMax": 1.06,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 43.2,
+      "groundAtAnchor": 46.49,
+      "gapP50": -3.65,
+      "gapMax": -0.51,
+      "zeroMin": -1.92,
+      "zeroP50": -0.95,
+      "zeroMax": 2.19,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model takes the place of the mapped theatre (way 794449274). The building lies on the mapped outline, with the middles 0.1 m apart; the overlap of 0.58 is low because the model includes the terrace, which is not mapped and whose outline is an estimate. The hill falls between 4 and 5 m from the southwest to the northeast corner of the terrace. Its wall had hung up to 0.7 m over the published terrain and 1.8 m over the regional one; the foot was lengthened to 2.7 m below the reference height and now stands at least 1.6 m and 0.5 m in the ground. In the explorer the red wall and both stairs rise from the lawn on the plaza side and along the south side without a gap, and the wall grows toward the low northeast corner, as in the photographs. At the high southwest corner the lawn reaches the level of the terrace floor. A mapped service road enters under the terrace for 63 m; in reality it climbs to it on a ramp. The north side was only partly in view, behind a mapped house."
+}

@@ -1,29 +1,39 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-  "inputHash": "sha256:aaccedfeda9d292d4825568e6c37f3dd0d106f6678104dd944683dea2b7b70ff",
-  "sourceHash": "sha256:0a90a6c56b5ee495f2ea9da2eab0c9fb36266c53e56146bae70fc218e5c7a506",
-  "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
+  "inputHash": "sha256:6b68fc06a693c6b696007d02500c5db3b5076662ec90659418c63f6488fa6549",
+  "sourceHash": "sha256:5c75d84c67a7ac3f3dbecaa2210cd6df78e06fee981c983f3261d0f8df6da4f2",
+  "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
   "reviewGroundY": 1854.299476,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:ff33bd1d6506976ee9620e9291ab55d008f63a4089f45bfebc3cb4d0afe12e59",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:79c853884923b4fa544e63e09a9578458110b2ad262a34ae448970db87fe1ea3",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:0003778e0a635e16b05277a8536236aab044ae2e2f7debb66aa28262d443474e",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
       "path": "materials/brick.matgraph.json",
       "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
     },
+    "matgraph:molen.worldgen.material.plaster_lime": {
+      "path": "materials/plaster_lime.matgraph.json",
+      "hash": "sha256:6fd11cfb3e828b576e578676b086ac725efde3e690d3ad77276d5b2d6a56867b"
+    },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "matgraph:molen.worldgen.material.wood_plain": {
-      "path": "materials/wood_plain.matgraph.json",
-      "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
+    "matgraph:molen.worldgen.material.tile_flat": {
+      "path": "materials/tile_flat.matgraph.json",
+      "hash": "sha256:8af796755a889556872b1c1679cd0210e9668c5d145f2be9f65fcb3bb90e0448"
+    },
+    "matgraph:molen.worldgen.material.concrete_plain": {
+      "path": "materials/concrete_plain.matgraph.json",
+      "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+    },
+    "matgraph:molen.worldgen.material.stone_limestone_raw": {
+      "path": "materials/stone_limestone_raw.matgraph.json",
+      "hash": "sha256:161db68297258e06dffbf475b4d81f282e67f2ec64a6a7d04d77933205d3215b"
     },
     "matgraph:molen.worldgen.material.window_grid": {
       "path": "materials/window_grid.matgraph.json",
@@ -33,311 +43,255 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6d784597caff0fada2c90f98c8d54eb55f4699a8d7db97998b81760287fae614",
+      "hash": "sha256:501e8603893610c416e036cd2fcd8be9cf063dfa5a1aa8343b70df438842a309",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:40f5f4ffe65517bbc2363038507f0045a1d69a95cc37983ea57b8a8a500ba869",
+      "hash": "sha256:6f2d78db48cce44e425146818d550f1c1391f8916b00dbc43b16574ceaa086e7",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:a1de57f34a58606959034477ae65b87a3914585f908755d47dc23f1375a0039b",
+      "hash": "sha256:067f15c29056a9bfdd78537b6d49f194fda57a644cea0f52dfc33761746af6e2",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:34fd4b61c0dcff160982e652790f6b09a384569bc3a8bf75a332e15fd6615482",
+      "hash": "sha256:25fcac20a145b35e6131ccf0f28149db7e7f4e65cfe0bbbf45c3edd115eb9979",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
       "path": "shots/shared/hilltop-memorial-campus.png",
-      "hash": "sha256:2c24761c2e0d9903c43c6ab123a56e4b7e6d384a369a19e175445ca292ca9081",
+      "hash": "sha256:55cb1fa1f6edfb1f2b3726cf4b70ab27a5ba82a6e5f308cf439c8e43ca41c9f8",
       "camera": {
         "name": "hilltop-memorial-campus",
         "position": [
@@ -354,76 +308,62 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
       "path": "shots/shared/brick-classroom-facades.png",
-      "hash": "sha256:f76fc93cdc7cbd55580508ccb06e85b8203088667c1300b1bc8ef63f207c83f1",
+      "hash": "sha256:082f8afd741cd80f26484fdd99b2200ddf4e63521e48b1ef901135727263743c",
       "camera": {
         "name": "brick-classroom-facades",
         "position": [
@@ -440,76 +380,62 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
       "path": "shots/shared/open-courts-and-low-school-ranges.png",
-      "hash": "sha256:3feb2ecf66da8dc6ddc3cd8e6c773a06528aad627a85948f4b0ec27ededbd005",
+      "hash": "sha256:293af41e17a4a2497be7b5a5954d24bb5ee475f7a94deb248adeed1f71703145",
       "camera": {
         "name": "open-courts-and-low-school-ranges",
         "position": [
@@ -526,147 +452,273 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     },
     {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:602c40925849f4960c27e9040e329b534b2b5de16f9fec73f51fc47c0c5e6bdf",
+      "path": "shots/shared/main-building-from-the-forecourt.png",
+      "hash": "sha256:d01c684c165d770642d488542df8ad6548f80d5e9c278789244c5c1f8cd81ed4",
       "camera": {
-        "name": "placement",
-        "placement": true
+        "name": "main-building-from-the-forecourt",
+        "position": [
+          -53,
+          0.5,
+          239
+        ],
+        "lookAt": [
+          -61,
+          1.4,
+          198
+        ],
+        "fov": 55
       },
       "state": {
         "asset": "molen.worldgen.structure.murambi_genocide_memorial",
-        "mode": "geographic-flat-terrain",
-        "placementId": "murambi-genocide-memorial",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -233.7090188167058,
           0,
-          -189.8590169051895
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 7704,
+        "meshes": 8,
+        "triangles": 28842,
         "bounds": {
           "min": [
-            -103.81085597490892,
-            1833.984375,
-            -180.6925654510269
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
           ],
           "max": [
-            62.07140720868483,
-            1859.699462890625,
-            227.67494915926363
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -103.81085205078125,
-            1833.9843998740234,
-            -180.69256591796875
-          ],
-          "max": [
-            62.0714111328125,
-            1859.6994763205566,
-            227.67495727539062
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
           ]
         },
         "reviewGroundY": 1854.299476,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "9d50917d-a49b-4ede-a91a-0fd93b5717e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "454d4e22-5587-4e9b-bd4f-0e1849e1f141",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c393c28-1607-4943-9540-9dcd400cca12",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "83991732-c3b7-46c6-a42f-d952bfbadb29"
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
         },
         "loads": [
           "molen.worldgen.structure.murambi_genocide_memorial"
         ],
-        "selectionBounds": [
-          29.5657686279101,
-          -2.4568355877340293,
-          29.5695962621909,
-          -2.4530114663449094
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "murambi-genocide-memorial"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.window_grid": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7706
+        "draws": 9,
+        "renderedTriangles": 28844
+      }
+    },
+    {
+      "path": "shots/shared/lawn-between-verandas-and-windows.png",
+      "hash": "sha256:b8d061eeddd32206a82ef8542c76f188f7f83c897c3c92a0674ebb377a247acf",
+      "camera": {
+        "name": "lawn-between-verandas-and-windows",
+        "position": [
+          -30,
+          3.2,
+          -58
+        ],
+        "lookAt": [
+          -32,
+          1.2,
+          -100
+        ],
+        "fov": 62
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.murambi_genocide_memorial",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 8,
+        "triangles": 28842,
+        "bounds": {
+          "min": [
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
+          ],
+          "max": [
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
+          ]
+        },
+        "reviewGroundY": 1854.299476,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
+        },
+        "loads": [
+          "molen.worldgen.structure.murambi_genocide_memorial"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 28844
+      }
+    },
+    {
+      "path": "shots/shared/veranda-with-concrete-bands.png",
+      "hash": "sha256:5d319150ff7aca2d046e3516aabc98514d7c4a74015ce22121d1f933c356e24a",
+      "camera": {
+        "name": "veranda-with-concrete-bands",
+        "position": [
+          -5,
+          2.6,
+          -61
+        ],
+        "lookAt": [
+          -14,
+          1.1,
+          -78
+        ],
+        "fov": 60
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.murambi_genocide_memorial",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 8,
+        "triangles": 28842,
+        "bounds": {
+          "min": [
+            -85.36222839355469,
+            -9.25,
+            -151.90565490722656
+          ],
+          "max": [
+            -7.540604114532471,
+            11.250008583068848,
+            206.1069793701172
+          ]
+        },
+        "reviewGroundY": 1854.299476,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick": "faa84dc0-9803-4d66-9f12-1c24e3ee2049",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9202ec62-ef5a-417a-b927-aa618d0c756f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "11bf150a-16ae-4a8c-b2c8-77f9692bf25a",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "79ef0a8f-2b07-449a-9523-cb4c3effe547",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2897d851-b6ea-40f7-a35c-8910a5a48375",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2f6e7882-d710-4217-a60c-d12ccd58018a",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "718e9e15-0827-4445-b6ad-4a88176c9dbf"
+        },
+        "loads": [
+          "molen.worldgen.structure.murambi_genocide_memorial"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 28844
       }
     }
   ],

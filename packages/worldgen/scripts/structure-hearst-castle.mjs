@@ -520,7 +520,7 @@ function mainHouse(o, frame, detail) {
     B(o, 'concrete', x, 22.6, -8, 1.4, 0.3, 1.4, white);
   }
   // Entrance landing and broad red stair cascade connect to the lower front terrace.
-  B(o, 'concrete', 0, -2.9, 3.8, 31, 2.9, 6.7, white);
+  B(o, 'concrete', 0, -7.6, 3.8, 31, 7.6, 6.7, white);
   for (let i = 0; i < 15; i++)
     B(o, 'roof', 0, -2.8 + i * 0.19, 12.0 - i * 0.42, 19.5, 0.2, 0.44, tile);
   for (const x of [-12.4, 12.4]) {
@@ -528,6 +528,10 @@ function mainHouse(o, frame, detail) {
     if (detail) railing(o, [x - 1.6, 5.9], [x - 1.6, 11.7], -1.2, detail);
   }
 }
+// Heights above the model zero (489.6 m) that set each detached part on its own terrace of the hill,
+// after the USGS 3DEP bare-earth survey. The parts themselves keep the levels they were drawn with.
+const LEVEL = { monte: 3.3, mar: -1.5, sol: 3.3, roman: 3.3, neptune: -1.8 };
+const raised = (o, role) => facing(o, 0, 0, 0, LEVEL[role]);
 function guest(o, feature, role, detail) {
   const r = feature.rings[0],
     levels = { monte: [-12, -1.0], mar: [-11, 4.2], sol: [-14.7, -2.0] },
@@ -719,9 +723,9 @@ function build(o, detail) {
     [2, 'mar'],
     [3, 'sol'],
   ])
-    guest(role === 'sol' ? facing(o, 0, 0, 0, -4) : o, frame.features[i], role, detail);
-  roman(o, frame.features[4], detail);
-  neptune(o, frame, detail);
+    guest(raised(o, role), frame.features[i], role, detail);
+  roman(raised(o, 'roman'), frame.features[4], detail);
+  neptune(raised(o, 'neptune'), frame, detail);
   // Immediate forecourt. Hill, trees and landscaping remain the viewer's terrain/context.
   B(o, 'concrete', -1.5, -7, 20, 34, 7.8, 21, white);
   B(o, 'roof', -1.5, 0.8, 20, 34, 0.1, 21, tile);
@@ -749,8 +753,12 @@ export function hearstDistrict(o) {
   B(f, 'concrete', 0, 15.6, 1.1, 11.8, 0.2, 0.9, white);
   const frame = JSON.parse(fs.readFileSync(framePath));
   outlineWindows(f, frame.features[0].rings[0], [2.3, 6.3, 10], 1, -12);
-  for (let i = 1; i <= 3; i++)
-    outlineWindows(o, frame.features[i].rings[0], [i === 3 ? -10 : -5], 1);
+  for (const [i, role] of [
+    [1, 'monte'],
+    [2, 'mar'],
+    [3, 'sol'],
+  ])
+    outlineWindows(raised(o, role), frame.features[i].rings[0], [i === 3 ? -6 : -5], 1);
   for (const [x, z] of [
     [-35, -62],
     [28, -64],
@@ -758,7 +766,7 @@ export function hearstDistrict(o) {
     [28, -37],
   ])
     B(f, 'concrete', x, 12.5, z, 5.5, 7.5, 5.7, stucco);
-  const pool = facing(o, -0.65, -64.5337, 89.107);
+  const pool = facing(raised(o, 'neptune'), -0.65, -64.5337, 89.107);
   for (const x of [-5, -3, -1, 1, 3, 5]) cylinder(pool, x, -12.3, 0.35, -12.7, 6, white, 6);
   arcade(pool, -12, 0, 12, Math.PI * 0.48, Math.PI * 1.1, -13.2, 0);
   arcade(pool, 12, 0, 12, -Math.PI * 0.1, Math.PI * 0.52, -13.2, 0);
@@ -838,19 +846,19 @@ export function hearstSkyline(o) {
     cylinder(main, x, -4.9, 3.8, 31.6, 0.4, white, 8);
     cylinder(main, x, -4.9, 2, 32, 3, gold, 8, 0.2);
   }
-  for (const [x, z, w, d, b, t, a] of [
-    [-35.4, 39, 19, 23.5, -12, -1, 0.07],
-    [24, 59, 19.4, 24, -11, 4.2, -0.85],
-    [-14.3, 79.2, 19.5, 19, -18.7, -6, -0.26],
+  for (const [role, x, z, w, d, b, t, a] of [
+    ['monte', -35.4, 39, 19, 23.5, -12, -1, 0.07],
+    ['mar', 24, 59, 19.4, 24, -11, 4.2, -0.85],
+    ['sol', -14.3, 79.2, 19.5, 19, -14.7, -2, -0.26],
   ]) {
-    const fo = facing(o, a, x, z);
+    const fo = facing(raised(o, role), a, x, z);
     B(fo, 'concrete', 0, b, 0, w, t - b, d, stucco);
     hip(fo, 0, 0, w + 0.5, d + 0.5, t, 1.7, 0);
   }
-  const fo = facing(o, -0.68, -57.4, -102.5);
+  const fo = facing(raised(o, 'roman'), -0.68, -57.4, -102.5);
   B(fo, 'concrete', 0, -19.3, 0, 41, 12.5, 42, stucco);
   B(o, 'concrete', -1.5, -7, 20, 34, 7.8, 21, white);
-  const pool = facing(o, -0.65, -64.5337, 89.107);
+  const pool = facing(raised(o, 'neptune'), -0.65, -64.5337, 89.107);
   B(pool, 'concrete', 0, -22, 0, 48, 8.8, 31, white);
   B(pool, 'glass', 0, -13.15, 0, 31.7, 0.05, 17.68, water);
   B(pool, 'concrete', 0, -13.2, -15.1, 14, 7.7, 5, white);
@@ -878,7 +886,7 @@ export const hearstModel = {
   geographicStatus: 'preview-proposal',
   mediumFiContext: { scale: 3 },
   groundContactBasis:
-    'Ground reference [0,3] near the Casa Grande entrance defines datum 492.9056 m. The physical forecourt deck is 0.8 m and the stair-top landing 3.8 m above this coarse terrain sample; retaining geometry is stepped without altering the DEM. Independent terrain controls range -18.30..0.95 m across five main building footprints. The raised Neptune pool deck is -13.2 m with retaining walls reaching -22 m, keeping temple columns above the coarse hillside. Casa del Sol has a roof eave at -6 m and lower terrace at -14.6 m; these inferred levels meet the independently sampled slope. Guest houses and pool are stepped below the main house; foundations and terrace retaining walls enter the hill. Exact ground and historic retaining levels are not surveyed.',
+    'Model zero is 489.6 m above sea level, 0.9 m below the paving of the main terrace, after the USGS 3DEP bare-earth survey of the hill. The stair-top landing of Casa Grande lies 3.8 m above zero. The detached parts stand on the terraces of the same survey: the Neptune pool deck at 474.6 m, the lower terrace of Casa del Sol at 482.3 m, the roof courts of the Roman Pool at 486.1 m, the eaves of the guest houses at 491.9 m (Casa del Monte), 492.3 m (Casa del Mar) and 490.9 m (Casa del Sol). Foundations and terrace retaining walls enter the hill. The survey gives the ground; the heights of the walls above it are estimates from photographs.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-hearst-castle.mjs',
     level: 'skyline',
@@ -894,7 +902,7 @@ export const hearstModel = {
     'The rectangular stone entrance has actual jamb/head reveals, threshold steps, recessed metal grille with arched fan and opaque inner boundary. Width, 0.55 m depth, levels and ornament are photographic estimates; interiors are not modeled.',
     'Main facade and twin towers, rear wing layout, three guest-house footprints, pool temple/colonnades and terraced setting are retained. Fine carved figures, tile motifs, unseen window rhythms, interiors and complete garden ornament are generalized or omitted.',
     'The 1941 aerial is supplementary layout evidence only. Modern exterior photographs control visible fabric; exact current roof services and restoration details remain uncertain.',
-    'Neptune pool center is mapped; basin dimensions come from California State Parks. Detailed curved perimeter, retaining joins and vertical terrace levels are interpretations, with unmodified host terrain retained for review.',
+    'Neptune pool center is mapped; basin dimensions come from California State Parks. Detailed curved perimeter, retaining joins and the exact edges of the terraces are interpretations; the ground around them is a site grade after the USGS survey.',
     'Guest roofs and hidden sides are conservative approximations. Outlying service buildings, the broader estate, vegetation and zoo are outside this model. Reference photos are not embedded or redistributed.',
   ],
 };

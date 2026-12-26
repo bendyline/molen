@@ -1,147 +1,92 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03",
-  "reviewedOn": "2026-12-19",
-  "inputHash": "sha256:74d3fe2a8ec8a8eab6f52239b1effa61d4dc31fc3fdb6cf94f0a95d74a6b3d8f",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:7d20ddf38f18fda2d476001d742d5da0979ea47f0d03a3653931014b5c093b91",
   "sourceHash": "sha256:a772416cf9b4a856ac24ba0aa69dd59ad688fd4a3f114a19c2be774f2ec0d263",
   "runtimeHash": "sha256:79e3b6dbac4f3a95b05ac7f985da929323aa29cac274e78ee4d0275daefd42ff",
-  "fixtureHash": "sha256:e008e4e474b8fc5fd4bc10afdcdfae882166c3b6e5cbb2ddf02d89e3a72954b5",
-  "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. Commercial imagery references were removed on 2026-12-15. The curved profile follows the photographed pylon.",
-  "captureReportHash": "sha256:7d4913ff0d01b460f8fc27a4702c0664f168cacb114b090cf787ed765c4b8c26",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:74d3fe2a8ec8a8eab6f52239b1effa61d4dc31fc3fdb6cf94f0a95d74a6b3d8f",
+    "captureReportHash": "sha256:62ab46e9bb45c3b732701f03b96dde1ade4bb0703f4642fb759f95e91bff5212",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:6ba2a68019b293886e55c2d91bc2903571cb773071d8e520449f546ddaf56f21"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:9dca6bac0684e723ed0235a9f0550e4f18d2c87f74509ef37aafa25019a510cb"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:23439990e2277716eaed0af3a18dd3f35661352509fb2f6961403419e76e0f0e"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:bec9d73388cc20ebedf4bf7314434188e9c297cc992594f07708a0aa9d195d0f"
-      }
-    ],
-    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.2% of the closeup was seen through in its worst view before, 0.09% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges.",
-    "captureReportHash": "sha256:7d4913ff0d01b460f8fc27a4702c0664f168cacb114b090cf787ed765c4b8c26"
+    "notes": "A slim deck that turns through 92 degrees and rises by 5 m so gently that it looks level. The bend is made of straight lengths, and where it is tightest the corners, up to 10 degrees each, can be seen from near in both parapets. Both parapets run through until the last part: the far one ends at 484 m, the near one at 576 m, where the link comes beside the Doha Link. Thirteen light poles stand 47 m apart on the inner side of the bend; the one that stood in the last opening is gone. The round piers, 34 m apart, grow taller toward the Doha Link."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:74d3fe2a8ec8a8eab6f52239b1effa61d4dc31fc3fdb6cf94f0a95d74a6b3d8f",
-    "captureReportHash": "sha256:40669b41f2bae5272b6ed91447f1a7dc9931d9dfe06fb7840a7545a0328be55c",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      }
-    },
+    "captureReportHash": "sha256:6fb83aaa70e7c87fb96a8f85ed1e3997d10905853134c749465b7509a8576cda",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/shared/angle-0.png",
-        "hash": "sha256:c046713b11e45d3ae86cec289fe5dbbe7f726b4c284980d19c63ee81a655b706"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:e362d589152259e41542ca66c3338627cc5e26aa3ac56864bd7401922c04d023"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:298d0518776db3b3b742a7a966db95a061fa2e1b926a8b96cb5536b6c74ab139",
-    "placementHash": "sha256:c65e70bc0e3de878e7e527f434bb8135c17bc3aa632127c4aa09b738785d726b",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:74d3fe2a8ec8a8eab6f52239b1effa61d4dc31fc3fdb6cf94f0a95d74a6b3d8f",
-    "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The source master retains the individual road decks and support profiles. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
+    "notes": "The near view shows broken centre line and edge lines following every corner without a break, pale parapets with a thin rail, and round shafts with board marks, a flared head and a darker foot ring. The four corner views show the whole bend with even spacing of the piers and closed ends of the girder."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:74d3fe2a8ec8a8eab6f52239b1effa61d4dc31fc3fdb6cf94f0a95d74a6b3d8f",
-    "captureReportHash": "sha256:8bbc8274afa8579405b8d86441fc8b0987556b370dcb36615393b25863957dd1",
+    "captureReportHash": "sha256:4424dc28fdc80ced06908a4fbb4bbabd8c8af0cccca46f7385abdd1d73781e03",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:3062ca8d32b87afc3e3af9be3b76a6ee0d7df445af1e986b2d88d2602b550868"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:dc991ed2f637b136625e2e616633383be61218ac69b9a78a976bc42e529fff88"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
+    "notes": "Only the street level was changed; it shows three poles, the rail and the pier heads clearly in late light, and the shadow follows the deck with a clear strip of light between them. At block distance the parapets still draw two light lines and every pier is there. The skyline level keeps the bend smooth to the eye, without poles or rail. The bare silhouette has no jag."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03/models/source.glb",
-        "hash": "sha256:a772416cf9b4a856ac24ba0aa69dd59ad688fd4a3f114a19c2be774f2ec0d263",
-        "bytes": 688176
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03/model.glb",
-        "hash": "sha256:79e3b6dbac4f3a95b05ac7f985da929323aa29cac274e78ee4d0275daefd42ff",
-        "bytes": 687800
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03/model.skyline.glb",
-        "hash": "sha256:7b01b02bacc3a5e10d34b2e3fcbe92a4ad7b8a8dba7ae9234b408094019feb8c",
-        "bytes": 34316
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03/model.district.glb",
-        "hash": "sha256:4d6526b9f768c2242cd5f92fb937c0c213b9421a35375861aac73092f2ad9885",
-        "bytes": 64316
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03/model.street.glb",
-        "hash": "sha256:8f2311c10c71160d3da5402239e28e5a1e019cdb8f275c5844cab99e9c7aafbe",
-        "bytes": 223980
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_03/model.closeup.glb",
-        "hash": "sha256:d487b01630e640727b309685a0990d1b25700e9247d2a8c63808e30dfc781fa3",
-        "bytes": 516900
-      }
-    ]
+  "captureReportHash": "sha256:62ab46e9bb45c3b732701f03b96dde1ade4bb0703f4642fb759f95e91bff5212",
+  "geographicReview": {
+    "inputHash": "sha256:7d20ddf38f18fda2d476001d742d5da0979ea47f0d03a3653931014b5c093b91",
+    "sourceHash": "sha256:a772416cf9b4a856ac24ba0aa69dd59ad688fd4a3f114a19c2be774f2ec0d263",
+    "runtimeHash": "sha256:79e3b6dbac4f3a95b05ac7f985da929323aa29cac274e78ee4d0275daefd42ff",
+    "placementHash": "sha256:dd5135fed35854716140b9163926c726fc20cb1e0de22b20eb00c95e9f5f29c1",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.03",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:de39f525a75a97550eebe8d34b07146fe01a806f999a624cba0eaee2c008bfff",
+    "notes": "Plan opened: the long bend from ramp_02 at 5.80 m to the Doha Link, doha_07, at 10.98 m, closed at both ends to within 0.02 m, within 0.33 m of way 638776008. At its northeast part a mapped link bridge branches off to the shore; it is not modelled and stays a mapped bridge. The 17 piers reach 1.1 m or more below the water. The deck is 5.8 m or more above the sea, so the red rim is its free edge."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The 611 m long two-lane link at the southern shore that carries the road from ramp 02 in a wide bend up to the westbound deck of the Doha Link, on 17 piers in shallow water. The mapped branch to the shore in its northeast part is not modelled.",
+    "notes": "The plan is the mapped one, within 0.33 m. Both end heights are those of the neighbouring models, which are estimates themselves; between them the deck rises evenly at 0.8 percent. No open photograph shows this link, and its girder, piers and poles follow the open photograph of the main viaducts at a smaller size."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap way 638776008 for the link; GEDTM30 and the planet terrain for shore and shallow water; the CC BY-SA photographs of the main viaducts by Dss98 and Diego Delso for the general form only."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:4898935e2de21b895a6e76aec5361f9a02427c8fe41dcd2a213defcaca72529f",
+    "recipeHash": "sha256:aea244fc079f8a5a63cf74bf504e55dc55e972dff504bc5b8ce35921ebf56bb9",
     "levels": [
       {
         "name": "skyline",
@@ -170,12 +115,12 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:089bf3e9a8aff609470eadb1ee801e3cbfdb7f82fe6748af36516572897f80df",
-        "bytes": 266024,
-        "gzipBytes": 78168,
-        "triangles": 2717,
-        "cpuBytes": 262076,
-        "gpuBytes": 262076,
+        "hash": "sha256:41f0aecf812c9ff8a47c0ba802bfedbe9a5c57333b1694503ce5f5fc2209f3fd",
+        "bytes": 264152,
+        "gzipBytes": 77598,
+        "triangles": 2693,
+        "cpuBytes": 260204,
+        "gpuBytes": 260204,
         "errorMeters": 0.27,
         "drawCalls": 3
       },
@@ -192,5 +137,17 @@
         "drawCalls": 3
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/section.png, medium-fi/street-late-high.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "The mapped branch from the northeast part to the shore is not modelled; there the map draws its own bridge.",
+    "Over the last 120 m the link lies under the edge of the Doha Link, by up to its full width at the end and up to 0.5 m lower; a real bridge has one widened slab there.",
+    "The bend is drawn with straight lengths; corners of up to 10 degrees show from near.",
+    "Parapet ends and the two outer edges of the girder ends have small openings that show only from near.",
+    "Height, pier places and light poles are estimates; no open photo of the link was found."
+  ]
 }

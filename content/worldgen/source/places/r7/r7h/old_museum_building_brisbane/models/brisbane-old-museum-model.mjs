@@ -277,6 +277,16 @@ function plinth(out, lod) {
     const p = indices.slice(i, i + 3).map((j) => [ring[j][0], s.basementTop, ring[j][1]]);
     face(out, 'band', p, up, c.stone);
   }
+  // The exhibition hall is one straight block, but the mapped outline steps back at both east
+  // corners. Carry its walls down there, 4 cm behind the brick, or they hang over the slope.
+  const [l, r, rear, front] = s.exhibitionBounds;
+  for (const [f, a, b] of [
+    [facade('z', rear + 0.04, -1), l + 0.04, r - 0.04],
+    [facade('z', front - 0.04, 1), l + 0.04, r - 0.04],
+    [facade('x', r - 0.04, 1), rear + 0.04, front - 0.04],
+  ]) {
+    panel(out, 'foundation', f, a, b, s.foundation, s.basementTop - 0.02, c.plinth, 0);
+  }
 }
 
 function gableRoof(out, bounds, eave, ridge, along, lod) {
@@ -345,7 +355,8 @@ function hall(out, bounds, eave, ridge, along, lod) {
       if (lod && major && i > 0)
         pier(out, f, a + i * bay, s.basementTop, eave - 0.31, 0.6, lod >= 2 ? lod : 0);
     }
-    archRow(out, f, a, b, s.basementTop + 0.012, eave - 0.044, windows, lod >= 2 ? 1 : 0);
+    // Sink the main wall edge into the offset mapped plinth beneath it to close the seam.
+    archRow(out, f, a, b, s.basementTop - 0.08, eave - 0.044, windows, lod >= 2 ? 1 : 0);
     if (lod) {
       ledge(out, 'band', f, a, b, eave - 0.15, 0.27, 0.22, c.bandDark);
       for (const y of [1.12, 1.68, eave - 0.65]) {

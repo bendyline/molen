@@ -1,81 +1,166 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.b18_petronas_towers_kuala_lumpur",
+  "inputHash": "sha256:e5f8e960d4c95d268f2a1fb22f77f43cd938782cb5c188661271450ae6b2fd7b",
+  "sourceHash": "sha256:564602f3bcc428a5944abd823b74d3021c433ca4f66b4d96d3fc6a60077ab342",
+  "runtimeHash": "sha256:551294a1a9227c275d0c45afabe21e683422b447e48188fc5bab1ccf2cffcf4d",
+  "placementHash": "sha256:9688934de6f4290fb93e4f5b3a6eaed8e3955555606896807605666b042924ab",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "b18-petronas-towers-kuala-lumpur",
-  "placementHash": "sha256:2d144f196df2bc538bc29c2e940d38aaa62b5e3a11be0728f4d69862b7f912c2",
-  "anchor": [
-    101.7118,
-    3.15785
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 31.920833,
-  "identity": "Q83063",
-  "runtimeShard": "structures/placements/cells/w2.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 25641,
-      "y": 16096,
-      "hash": "sha256:70a9938f94df60d23983f4f18da254b621bbd3e1015be38516489a375bda5136"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "b18-petronas-towers-kuala-lumpur",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 40,
+    "groundAtAnchor": 40.3,
+    "siteGrades": [
+      "Petronas Towers and KLCC, Jalan Ampang to the park"
+    ],
+    "planM2": 6406,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.925,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/279944536",
+          "id": 35184652033368,
+          "areaM2": 6125,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/137331252",
+          "id": 35184509420084,
+          "areaM2": 2225,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/137396348",
+          "id": 35184509485180,
+          "areaM2": 2226,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/137396383",
+          "id": 35184509485215,
+          "areaM2": 1871,
+          "covered": 1
+        },
+        {
+          "osm": "way/137331265",
+          "id": 35184509420097,
+          "areaM2": 1869,
+          "covered": 1
+        },
+        {
+          "osm": "way/137396351",
+          "id": 35184509485183,
+          "areaM2": 1483,
+          "covered": 1
+        },
+        {
+          "osm": "way/137331253",
+          "id": 35184509420085,
+          "areaM2": 1483,
+          "covered": 1
+        },
+        {
+          "osm": "way/137331264",
+          "id": 35184509420096,
+          "areaM2": 937,
+          "covered": 1
+        },
+        {
+          "osm": "way/137396381",
+          "id": 35184509485213,
+          "areaM2": 933,
+          "covered": 1
+        },
+        {
+          "osm": "way/23034336",
+          "id": 35184395123168,
+          "areaM2": 28592,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/137396365",
+          "id": 35184509485197,
+          "areaM2": 554,
+          "covered": 1
+        },
+        {
+          "osm": "way/137396367",
+          "id": 35184509485199,
+          "areaM2": 425,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 25642,
-      "y": 16096,
-      "hash": "sha256:e8970a0feea1fc444f7eaa220e1fed643079ac4e196fa2922e65c015d5185784"
-    }
-  ],
-  "selectedBuildingFeatures": [
-    137396348,
-    137396351,
-    137396360,
-    137396362,
-    137396365,
-    137396367,
-    137396371,
-    137396372,
-    137396373,
-    137396374,
-    137396379,
-    137396381,
-    137396383,
-    279944536,
-    137331252,
-    137331253,
-    137331255,
-    137331256,
-    137331258,
-    137331259,
-    137331260,
-    137331261,
-    137331262,
-    137331263,
-    137331264,
-    137331265
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 25641,
-        "y": 16096
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25641/16096.png",
-      "sha256": "sha256:89a8cb8d387b7dbc08ef1f8d7dcd2b621b3601a0058f6c9b1ccfc1be6b506b63"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 25642,
-        "y": 16096
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376763020,
+        "osm": "way/4674188",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 23
       },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25642/16096.png",
-      "sha256": "sha256:c67a16626d982e004f061d30fc7f833d736d88bbbda3ba3cb756523d953b5fb8"
+      {
+        "id": 35184382678893,
+        "osm": "way/10590061",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184396488658,
+        "osm": "way/24399826",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 29
+      },
+      {
+        "id": 35184898674428,
+        "osm": "way/526585596",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.67,
+      "gapP95": -2.26,
+      "gapMax": 18.54,
+      "zeroMin": -0.47,
+      "zeroP50": -0.07,
+      "zeroMax": 0.37,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 40,
+      "groundAtAnchor": 40.3,
+      "gapP50": -2.67,
+      "gapMax": 18.54,
+      "zeroMin": -0.47,
+      "zeroP50": -0.07,
+      "zeroMax": 0.37,
+      "floatingRimShare": 0
     }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Verified plan alignment against the corresponding native OSM perimeter and Protomaps building features. Local vertical origin follows the sampled site datum."
+  },
+  "notes": "The plan shows both star-shaped towers, the two round annexes and the bridge on the mapped building and its parts (overlap 0.925, offset 0.1 m). No street crosses them; the only ways under the model are two short footways at the annexes and two tunnels. The model used to stand at 31.9 m under terrain that rose to 80 m. A site grade from laser heights of the streets now gives an even ground of 39.6 to 40.5 m under the plan on both terrains, and the model zero stands at 40.0 m, the forecourt. Along the rim the ground lies between 0.5 m above and 0.4 m below that level, and the foundation reaches 2.2 m or more into it. One red dot at the east tip of Tower 2 is an upper floor that reaches past the base, 18.5 m up."
 }

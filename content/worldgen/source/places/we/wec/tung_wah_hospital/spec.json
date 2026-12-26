@@ -11,23 +11,23 @@
     "latitude": 22.2851937
   },
   "size": [
-    37.840213775634766,
-    29.384912490844727,
-    40.68630409240723
+    39.47348213195801,
+    26.519999980926514,
+    45.98573303222656
   ],
   "actualBounds": {
     "min": [
-      -18.920108795166016,
-      -10.014911651611328,
-      -20.343154907226562
+      -19.062152862548828,
+      -7.599999904632568,
+      -24.96096420288086
     ],
     "max": [
-      18.92010498046875,
-      19.3700008392334,
-      20.343149185180664
+      20.41132926940918,
+      18.920000076293945,
+      21.024768829345703
     ]
   },
-  "visualBrief": "The historic Main Block of Tung Wah Hospital in Sheung Wan with a six-storey cream facade, two entrance porches and small-pane windows.",
+  "visualBrief": "The 1934 Main Block of Tung Wah Hospital in Sheung Wan: a cream front to Po Yan Street with red-brown bands, wide steel windows and deep flat eaves, a recessed granite portico in its middle and a covered drive at the northeast end.",
   "nativeAxes": {
     "x": "east",
     "y": "up",
@@ -55,8 +55,7 @@
     "landmark-model-helpers.mjs": "sha256:00384d17ea16de37cfc9924105d69f8ff7a3ddea73da447cf9dc184a4948cf4e",
     "authored-structure-mesh.mjs": "sha256:e3935bae2e34d73fa1971f2aeef407f5c825fd6a8d0a727a523ad5c71234a10a",
     "structure-mesh.mjs": "sha256:ad5f4ab808f482c2a638499290d1af930e623909c3fc9072e40ce89eed3362f4",
-    "heritage-tower-detail-mesh.mjs": "sha256:7e512a5bf8c96b011a28626300bfa99ee2844e8f324e3fe0d708bd7080203c67",
-    "polygon-triangulation.mjs": "sha256:6ca035a36a7c2777b99e56ddf373f1e75a1701c4596480e5ba904dcfac26c2ac"
+    "heritage-tower-detail-mesh.mjs": "sha256:7e512a5bf8c96b011a28626300bfa99ee2844e8f324e3fe0d708bd7080203c67"
   },
   "runtimeLodOverlay": {
     "module": "content/worldgen/source/places/we/wec/tung_wah_hospital/models/tung-wah-hospital-model.mjs",
@@ -72,7 +71,7 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone",
+        "graph": "stone_granite",
         "roughness": 0.92,
         "metallic": 0
       },
@@ -102,7 +101,7 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "stone_granite",
             "roughness": 0.92,
             "metallic": 0
           },
@@ -132,7 +131,7 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "stone_granite",
             "roughness": 0.92,
             "metallic": 0
           },
@@ -162,7 +161,7 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "stone_granite",
             "roughness": 0.92,
             "metallic": 0
           },
@@ -184,17 +183,13 @@
   },
   "portableCanonicalFallbacks": [
     "plaster_lime",
-    "stone_limestone",
+    "stone_granite",
     "concrete_plain"
   ],
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 0.95,
-    "groundY": 0,
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    }
+    "groundY": -4.9
   },
   "fidelityStatus": "review-in-qa.json",
   "reviewStatus": "review-in-qa.json",
@@ -281,117 +276,130 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "trim",
       "uv": "repeats",
       "repeatMeters": [
-        2.4,
-        1.6
+        2,
+        2
       ]
     }
   ],
   "limitations": [
-    "This May 2025 exterior represents the 1934 Main Block, including the assembly-hall entrance. Modern hospital towers and indoor galleries are outside the scope.",
-    "The protected entrance columns, dark doors and steps follow the exact cleared photograph. Upper façade bay counts, roof fixtures, porch positions and the opposite elevations are approximate.",
-    "The hillside elevation grid varies sharply around the block and nearby towers. Original relief remains unchanged; paving levels and ground contact are estimates."
+    "This exterior represents the 1934 Main Block (Block L, Li Shiu Chung Memorial Building) as photographed between 2008 and 2025. The other hospital wings, the gateway and the fence on Po Yan Street and the interior are outside the scope.",
+    "The street front and the northeast end follow photographs. The side toward the other wings and the southwest end are not on any open photograph; their windows repeat a plain rhythm. The roof box is an assumption.",
+    "Heights are proportions from photographs, not a survey. The level of the ground around the block is an estimate and may be wrong by about 3 m; the differences between court, forecourt and portico floor follow the photographs to about 0.3 m."
   ],
   "sourceLicense": "Original geometry under the repository license. The mapped outline is ODbL. The Qualla reference is CC0 own work by Suwm HorC POONZ.",
   "qaLodCameras": [
     {
       "name": "main-block-skyline",
       "position": [
-        -65.65205816211653,
-        21,
-        -4.450534695749127
+        64.3604606530185,
+        19,
+        5.977550044228554
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        2.1728141030284456,
+        4.5,
+        0.5280898348583225
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "main-block-district",
       "position": [
-        -65.65205816211653,
-        21,
-        -4.450534695749127
+        64.3604606530185,
+        19,
+        5.977550044228554
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        2.1728141030284456,
+        4.5,
+        0.5280898348583225
       ],
       "reviewLod": "district"
     },
     {
       "name": "main-block-street",
       "position": [
-        -65.65205816211653,
-        21,
-        -4.450534695749127
+        64.3604606530185,
+        19,
+        5.977550044228554
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        2.1728141030284456,
+        4.5,
+        0.5280898348583225
       ],
       "reviewLod": "street"
     },
     {
       "name": "main-block-closeup",
       "position": [
-        -65.65205816211653,
-        21,
-        -4.450534695749127
+        64.3604606530185,
+        19,
+        5.977550044228554
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        2.1728141030284456,
+        4.5,
+        0.5280898348583225
       ],
       "reviewLod": "closeup"
     }
   ],
   "qaCameras": [
     {
-      "name": "classical-assembly-hall-porch",
+      "name": "granite-portico",
       "position": [
-        -6.757060755966343,
-        3,
-        -21.43226842730791
+        19.262654931779082,
+        -0.6,
+        9.74423547433081
       ],
       "lookAt": [
-        -0.6305428722201256,
-        -1.6,
-        -11.797135910308585
+        5.344553719677997,
+        0.2,
+        4.520591281843127
       ]
     },
     {
-      "name": "historic-main-block-and-two-porches",
+      "name": "po-yan-street-front",
       "position": [
-        -23.029340361881342,
-        13,
-        -54.84204119557023
-      ],
-      "lookAt": [
-        -2.2905230227191415,
+        19.15134722708762,
         6,
-        -1.9373962636470545
+        42.39370117585304
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
       ]
     },
     {
-      "name": "parapet-and-banded-elevations",
+      "name": "court-canopy",
       "position": [
-        4.822865099818905,
-        29,
-        40.75217751518253
+        9.387908107759111,
+        0.5,
+        -40.519960283300755
       ],
       "lookAt": [
-        -0.6457987545490181,
-        9,
-        0.7635076742397138
+        9.979653313712202,
+        -1,
+        -16.444042074201615
+      ]
+    },
+    {
+      "name": "court-side-and-roof",
+      "position": [
+        -49.914269606059094,
+        32,
+        -2.926719954769311
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
       ]
     }
   ],
@@ -399,10 +407,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4711,
-    "vertices": 14133,
+    "triangles": 2388,
+    "vertices": 7164,
     "materials": 4,
-    "bytes": 703776,
-    "sha256": "sha256:70e3f1fb2b07eeab17b245f6189cad855e7efc62d9a6358c1bdb9c036defd290"
+    "bytes": 517852,
+    "sha256": "sha256:673c49a00c4c2c764f7a8e552d822fd3f3bc056006a10d4dbb93a746f683d065"
   }
 }

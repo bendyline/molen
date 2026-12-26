@@ -1,16 +1,14 @@
-# Hangzhou International Expo Center geometry and placement review
+# Hangzhou International Expo Center geometry review
 
-Reviewed 2026-12-11 in World Explorer against the retained December 8 Protomaps snapshot and Mapzen/USGS height data. The 2016 venue's two named outlines and integral northern wings follow the current map, and the completed 2016 Xinhua daylight photograph confirms the curved silver ribbon and raised gardens. The northwest elevated link to Phase 2 and separately mapped southeast pavilion retain their own footprints.
+Rebuilt on 2026-12-25 from openly licensed photographs and OpenStreetMap. The earlier model had flat glass walls with gold strips, wings shaped as straight slabs that rose toward the east, and a ribbon that only fell from north to south.
 
-The southwest entrance follows the mapped canopy. The daylight photograph shows three paired curved stone piers, a silver-white slatted roof, dark bronze beams and blue-gray glazing behind the threshold. The current terrace allows all six piers and the public doorway to sit on its paved approach. Shared concrete and metal graphs carry the material colors. The roof geometry keeps the large glazed shell and smaller open apertures, rolling down above the front façade.
+| Part | Evidence | Model |
+| --- | --- | --- |
+| Wings | Two photographs of the northwest corner, one from across the river and one from the air: a level ridge from the northwest to the southeast corner of each wing, a roof that falls from it as a quarter ellipse to the other two corners, window bands on all walls | The same shape on the four mapped rectangles |
+| Wing heights | Camera fitted to the corner photograph with the mapped plan: 96, 51, 81 and 96 m over the street; the contractor states 99.95 m for the tallest | 96, 51, 83 and 99.95 m |
+| Ribbon | Camera fitted to the river photograph: edge at 78 m over the dome, 64 m in the dip, 68 m at the second crest, then a fall to 22 m at the south front | The same profile; the five openings are the mapped ones |
+| Arches | The same camera: feet on the garden, 31 to 38 m apart, tips under the ribbon's edge | Four on each side; the east side repeats the west side |
+| Dome | Published 60 m width and 23.5 m rise | Glass shell on the garden under the round opening |
+| Galleries | 21 bays, a floor at 27 to 28 m, a stone base to about 13.6 m | The same on the west side, repeated on the east side |
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 990 | Main podium and entry profile, straight wings and curving ribbon |
-| District | 3,976 | Roof apertures, sky gardens, recurring tower bands and portico detailing |
-| Street | 8,014 | Small openings, paired piers, balcony and glazing bands |
-| Closeup | 9,378 | Full exterior mesh and close portico detail |
-
-The 44 m roof garden and reported 99.95 m tallest wing ground the scale. Specific slope breaks, planting groups, unmeasured wing sections and fine glass construction are exterior approximations. The 9.2 m placement datum uses World Explorer's retained ground. The independent GEDTM sample records the local height differences without altering the game terrain.
-
-Commercial imagery references were removed on 2026-12-15. The roof gardens are now the mapped OpenStreetMap grass areas (ways 582138512 and 1016020304); the ribbon fills the gap between them, and its dome opening, four smaller openings, paths and ponds follow stated generic rules. The changed roof has not been reviewed in World Explorer.
+The south storey east of the ribbon, the planting, the shop fronts and the glazing divisions are plain estimates.

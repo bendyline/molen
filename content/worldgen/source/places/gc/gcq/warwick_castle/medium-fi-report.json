@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.warwick_castle",
-  "sourceHash": "sha256:cb18d533e9cbbbfb3c31c5b16db382fbaefae5eb45fd2ed09d3fe94660a33c72",
-  "runtimeHash": "sha256:f926c3e4fc58a15619c35ef60864d0cfb78d3ccd930f42fe3b189db7b699d517",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.warwick_castle",
+    "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6"
+  },
+  "sourceHash": "sha256:bfa251e9d66df8f04f6fc96907487bc8f9a986e6514958b135b1ab373948e9d2",
+  "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9e8df176b26ceb9b7463ed5ee17e129f7a2cf666ece5b5d7c336de3836b74f62",
-      "bytes": 94584,
-      "gzipBytes": 15876,
-      "triangles": 938,
-      "cpuBytes": 93180,
-      "gpuBytes": 93180,
+      "hash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
+      "bytes": 94316,
+      "gzipBytes": 15977,
+      "triangles": 935,
+      "cpuBytes": 92912,
+      "gpuBytes": 92912,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:21138d83a9dcccee2e4a6a270c7834ff589f023d6530ea9b9dc41240e2980cbe",
-      "bytes": 338496,
-      "gzipBytes": 82209,
-      "triangles": 3884,
-      "cpuBytes": 332584,
-      "gpuBytes": 332584,
+      "hash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
+      "bytes": 338072,
+      "gzipBytes": 82612,
+      "triangles": 3879,
+      "cpuBytes": 332160,
+      "gpuBytes": 332160,
       "errorMeters": 0.7,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3bf95c3c82f0f919ad3a1c1cea78c71013ebee0df836723ac8704737f519581f",
-      "bytes": 642388,
-      "gzipBytes": 143262,
-      "triangles": 7301,
-      "cpuBytes": 636476,
-      "gpuBytes": 636476,
+      "hash": "sha256:637855cac8e36c3653521586b89bf52a89b753cefb227b0fc625d7e34712a66c",
+      "bytes": 641968,
+      "gzipBytes": 143845,
+      "triangles": 7296,
+      "cpuBytes": 636052,
+      "gpuBytes": 636052,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f98407359646b30bfb3f1548b077cc3c5f332ebe45ae1d3cd91425a8b345e02e",
-      "bytes": 764740,
-      "gzipBytes": 166954,
-      "triangles": 8649,
-      "cpuBytes": 758828,
-      "gpuBytes": 758828,
+      "hash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
+      "bytes": 764320,
+      "gzipBytes": 167594,
+      "triangles": 8644,
+      "cpuBytes": 758404,
+      "gpuBytes": 758404,
       "errorMeters": 0.1,
       "drawCalls": 5
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:13e20d1c44c77c385098a648250041de2bafc71d830816a109f6761cf2bbaea1",
+      "hash": "sha256:cc2728d5abfb3b64fea5049f6973c293402a5e5af8627a7c7918b0d492358cc9",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -106,12 +123,12 @@
         "position": [
           105.1735,
           60.1141,
-          166
+          164.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -122,19 +139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:740505025cd69e9c71f7f6a85d6a5169a44e6c58a8d0e6a5053645bc667f1cf3",
+      "hash": "sha256:f20008fc82c63b83c6570c401d4287ada7c29603e321f69358e5eec50ea30774",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -143,12 +172,12 @@
         "position": [
           105.1735,
           60.1141,
-          166
+          164.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -159,19 +188,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:98331986a6992ac7fbe12a0356608a92ec220a35147e2332d8fc936f58598d6e",
+      "hash": "sha256:666b32228e00e4f2a3984e1dcdbca5d61bbeafa90809d33da255c800d52b9e78",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -180,12 +221,12 @@
         "position": [
           105.1735,
           60.1141,
-          166
+          164.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -196,19 +237,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5f92ca043dd26b2d0e1d6fdcef873c0c86a69d1d2d0c1cb1dca27ec8ec7a23ca",
+      "hash": "sha256:dd6c2ebd2cea63aca3829e7fcace04fb147d6a4e3af896f693741379659b740d",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -217,12 +270,12 @@
         "position": [
           105.1735,
           60.1141,
-          166
+          164.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -233,19 +286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:98fdf09f1ba61f2d6653e3df323fe03ebb019fee03c0603cbaae18c5883dbb6b",
+      "hash": "sha256:a472d540de89316fdec67888494c5e9b5e7a624ea1c7824b2c798adcc1d6bff0",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 60922,
+        "triangles": 60917,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -254,12 +319,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -270,19 +335,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b9b73fab718745065b827051bb16ae78155cfd640e870281cbe8ce4f62113ea6",
+      "hash": "sha256:98a00051e61b8ba6a87dc873d1d397197dbc7dcb59b9cc25f258d148c0313ca0",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 60922,
+        "triangles": 60917,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -291,12 +368,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -307,19 +384,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7cf69aa205ff38d87577f5993d5c737f3aff968473740e10c2f3e7a5d9ba8aad",
+      "hash": "sha256:6c96b1bc5f6af276d86f75ec11410fecae04cc691ed5483e7048781e4650158c",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 60922,
+        "triangles": 60917,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -328,12 +417,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -344,19 +433,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:404a5577e143728783b92849c0f840e7af3986cdf8e82f6126f843c4203a121b",
+      "hash": "sha256:cf6466cdc243719afd4a8104894f32482f017c3b1d34089186cb6bc7477b8600",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 60922,
+        "triangles": 60917,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -365,12 +466,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -381,19 +482,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9d33369918142d4ba235e4fc2a5fb50459f8171f745b1e4e13fbe89cfdab38f4",
+      "hash": "sha256:69e47953ec8d09587bc1c87082fddf1f0c2b10423d704c692ea9fad4865ba8bd",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57976,
+        "triangles": 57973,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -402,12 +515,12 @@
         "position": [
           397.1735,
           208.1141,
-          672
+          670.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -418,19 +531,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cac0141e2cea58ebf3d4cbc553fe4bbefa63fa35a8f9791c344e824a5a645a65",
+      "hash": "sha256:49a726519da7a036ba3312f205311735f4d31d45a09509659cd39986e89ccd19",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57976,
+        "triangles": 57973,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -439,12 +564,12 @@
         "position": [
           397.1735,
           208.1141,
-          672
+          670.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -455,19 +580,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:540ab6f8595ad76776ec629a3882f7cf08b257dfa4f2285fd0b366b347def53a",
+      "hash": "sha256:221a6988f48f3196b524297084bbf0cfbf1d2309ba6e646bfc3018769088a7de",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57976,
+        "triangles": 57973,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -476,12 +613,12 @@
         "position": [
           397.1735,
           208.1141,
-          672
+          670.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -492,19 +629,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3bd4b4299e4d661f211216117fbcc72f5c361168e655bd738e945ab69c37bf0a",
+      "hash": "sha256:22047ff44d7c714f2f7d0cd6cb3b2ef6d6e614919c6e13cfb8f3fe04514d1b59",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57976,
+        "triangles": 57973,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -513,12 +662,12 @@
         "position": [
           397.1735,
           208.1141,
-          672
+          670.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -529,19 +678,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d92be6f5f2f8971790ac41b4e4d31eb6d4daa162478822a770e9531003c751c2",
+      "hash": "sha256:18ff0e7da5837a0c723945effe35ac9df742a7fec5da13e322067ed6b8a5beaf",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53420,
+        "triangles": 53417,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -550,12 +711,12 @@
         "position": [
           397.1735,
           208.1141,
-          672
+          670.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -566,19 +727,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-towers-gate-and-barbican.png",
-      "hash": "sha256:df4e5f3ece2d37980d6f4202ac7bd7d11f0797aaa8e5b89d56a33bcb3380475c",
+      "hash": "sha256:6dfe3605fd0f2b8b007ea05e3869f8fabae0674de0c2e20e59bd1d069e35eda7",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -603,19 +776,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/caesar-lobes-and-upper-stage.png",
-      "hash": "sha256:e96a82a30c565c1034524dabebb7fb7a9d2228d3f3670551d539d68c2e5def7a",
+      "hash": "sha256:f47c6a85d8341664ed319374cc87d3e40583a31484dd4892068b9fe1f525306b",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -640,19 +825,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court-and-domestic-roofs.png",
-      "hash": "sha256:454ea51b492a3eacdb5e2334f58fb9d57309fc262991c07a37e8f1d776e9e574",
+      "hash": "sha256:1133794c156f49bf3ccd21b5ce9edec5d59c2ff2b3efb08bbd18b20a07cb2cde",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -677,19 +874,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-clock-and-gate-opening.png",
-      "hash": "sha256:f7f66c65036d97ebab0bc95907d82ed1ac90a660d24f487a79c55aa9b51ea6db",
+      "hash": "sha256:00e5b733187a19a84fbfa2a98c6e01000a317607d94cd8cebdc74a6fb63cc8ec",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -714,19 +923,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/river-domestic-window-bays.png",
-      "hash": "sha256:0933f7adaf2875713fea237be11eac5943b3e48f055929797057561552a5e1c8",
+      "hash": "sha256:341dfaf401a6f0eb5a128460bd4c668506313892b7be21078f89c475c24266d1",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -751,19 +972,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/motte-gate-and-stepped-ramparts.png",
-      "hash": "sha256:17a6b51d1f9e41ff576fa69f5d885e65c769aab93af89832576e63b9c4966e6f",
+      "hash": "sha256:0f179b1cafb53be667ffdf4a88868bfe4d7a1b0cdc8c0bfae9b5054ea69f81c2",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 65677,
+        "triangles": 65672,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -788,19 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-warwick-skyline.png",
-      "hash": "sha256:19cf9a824574cb7199427f08bc1e516b8d3b1d9aebf394dcda96bfb01c55badf",
+      "hash": "sha256:0060f7264fcdfe17b4649f86b487a1a3c2d1c47130fe99fd9a99b888ba36a0b7",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57976,
+        "triangles": 57973,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -825,19 +1070,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-warwick-district.png",
-      "hash": "sha256:d4aa03e926a1eebf8b21fd09e288902cc83d2609f428b2477e77fa64afb03705",
+      "hash": "sha256:d931ba4e4d24e85f587615a95c8b4917273b231c7c75977d88d07fde781d85aa",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 60922,
+        "triangles": 60917,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -862,19 +1119,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-warwick-street.png",
-      "hash": "sha256:ec9925d3a9d15353886da980d32a11394b7b6955287740dc5b3ea060147b7b0e",
+      "hash": "sha256:e666dbee09a2532535f15a21f5150b90a8d63e21d9640442f18625c012498098",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:637855cac8e36c3653521586b89bf52a89b753cefb227b0fc625d7e34712a66c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64339,
+        "triangles": 64334,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -899,19 +1168,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-warwick-closeup.png",
-      "hash": "sha256:ba1f0c58ae7f44754ce139725503589fe3b4f8a612cc174cda2defc59de07fa1",
+      "hash": "sha256:7893bbdf3838cbd92d73f676ccb3a6418242a0adf479a5d71f4b8ad5bd475126",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -936,19 +1217,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c3d8bcf4bdb13a2554d17ba5e27e1d8279ae2748c6482c0c2b6ec5288b66e938",
+      "hash": "sha256:37221ffe81fc7179c3eedd0f7d72c6de180523ff549939f5ca5d2f5db8c78f28",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:ad77671e088815fc55009898e872251ce40e2df828c7ea32e9e2038b09de259a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57976,
+        "triangles": 57973,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -957,12 +1250,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -973,19 +1266,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b9b73fab718745065b827051bb16ae78155cfd640e870281cbe8ce4f62113ea6",
+      "hash": "sha256:98a00051e61b8ba6a87dc873d1d397197dbc7dcb59b9cc25f258d148c0313ca0",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:81f427ba3ff44c76a3d9db021052cf7a571fbcb1ace3a0f00b1bff876b992afc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 60922,
+        "triangles": 60917,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -994,12 +1299,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -1010,19 +1315,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f90bf1a1a7a8e0fc7b23f1fce930f4441bce38f92cb97fc533626cee04267878",
+      "hash": "sha256:731dceacf91c3769fbe338929d1133f38c8f5738c89d76623b1091752cf55555",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:637855cac8e36c3653521586b89bf52a89b753cefb227b0fc625d7e34712a66c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64339,
+        "triangles": 64334,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -1031,12 +1348,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -1047,19 +1364,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f002db13daa38b2bd8ee58b4a5783f3d286af53814a45b457d26e15f5f1ed38b",
+      "hash": "sha256:5fdf17c5de3a639becc98fe67af0badfeb5485209cc43c3f98bb1ace20a32797",
       "state": {
+        "assetId": "molen.worldgen.structure.warwick_castle",
+        "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+        "lodHash": "sha256:9232c6607ad6b3de60fb1e22fc8b4f0a7cb324437498a588d1410048448aff6b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65687,
+        "triangles": 65682,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/warwick_castle/terrain-review.terrain.json",
@@ -1068,12 +1397,12 @@
         "position": [
           203.1735,
           132.1141,
-          336
+          334.7984
         ],
         "lookAt": [
           9.1735,
           30.1141,
-          0
+          -1.2016
         ],
         "graphReads": {
           "molen.worldgen.material.brick_flemish": 1,
@@ -1084,7 +1413,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.1735,
+          8.1141,
+          -1.2016
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

@@ -85,7 +85,7 @@ function segments(level, extra) {
 
 function bowl(out, level) {
   const edges = segments(level, []),
-    rows = level === 0 ? 5 : 10;
+    rows = level === 0 ? 4 : 10;
   for (let k = 0; k + 1 < edges.length; k++) {
     const a = edges[k],
       b = edges[k + 1],
@@ -176,6 +176,21 @@ function bowl(out, level) {
       f = (a - x) / (y - x);
     return p(x, outerWalk, upperY(x)).map((v, j) => lerp(v, p(y, outerWalk, upperY(y))[j], f));
   };
+  // The far level closes the back of the seating, which stands in the hillside.
+  if (level === 0)
+    for (let k = 0; k + 1 < arcProfile.length; k++) {
+      const A = arcProfile[k],
+        B = arcProfile[k + 1];
+      quad4(
+        out,
+        'rubble',
+        p(B.a, B.r, floor(...uv(B.a, B.r))),
+        p(A.a, A.r, floor(...uv(A.a, A.r))),
+        p(A.a, A.r, A.grade + 0.035),
+        p(B.a, B.r, B.grade + 0.035),
+        wall,
+      );
+    }
   const outerAngles = segments(
     level,
     arcProfile.map((q) => q.a),
@@ -264,9 +279,11 @@ function foundations(out, level) {
       [u, v, y] = a.edge,
       [w, z, h] = b.edge;
     up(out, 'grit', a.shelf, b.shelf, b.foot, a.foot, tint(soil, i % 2 ? 0.03 : 0));
-    // The closed cut edge keeps the fill continuous where the two grades meet.
-    const lo = P(u, floor(u, v) - 0.12, v),
-      hi = P(w, floor(w, z) - 0.12, z);
+    // The closed cut edge keeps the fill continuous where the two grades meet. Round the stage it goes
+    // on down as a foundation: the open terrain models differ by 1.6 m along the stage front.
+    const depth = Math.min(v, z) > 1.5 ? 2.5 : 0.12;
+    const lo = P(u, floor(u, v) - depth, v),
+      hi = P(w, floor(w, z) - depth, z);
     const c = P(u, y + 0.21, v),
       d = P(w, h + 0.21, z);
     quad4(out, 'rubble', lo, hi, d, c, tint(wall, -0.012));

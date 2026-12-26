@@ -370,6 +370,19 @@ function entranceWall(out, volume, a, b, n, tier) {
     [0, 0, 1],
     glass,
   );
+  // The landing runs on under the recessed doors.
+  quad(
+    out,
+    'foundation',
+    [
+      [door[0], entrance.yTop, recessed],
+      [door[0], entrance.yTop, z],
+      [door[1], entrance.yTop, z],
+      [door[1], entrance.yTop, recessed],
+    ],
+    [0, 1, 0],
+    stair,
+  );
   for (const x of door) {
     box(out, 'paleWave', [x - 0.075, entrance.yTop, z - 0.53], [x + 0.075, head, z + 0.035], pale);
   }
@@ -452,6 +465,19 @@ function approach(out, tier) {
   const toe = (x) => lerp(toeNorth, toeSouth, (x - x0) / (x1 - x0));
   const atStep = (x, t) => lerp(toe(x) + 0.075, yTop, t);
   slabStrip(out, x0, x1, foot, first, toe, (x) => atStep(x, 0));
+  // The lowest step closes the stair toward the avenue.
+  wallFace(
+    out,
+    'foundation',
+    [x0, foot],
+    [x1, foot],
+    structureBottom,
+    structureBottom,
+    toe(x0),
+    toe(x1),
+    [0, 0, 1],
+    stair,
+  );
   slabStrip(
     out,
     x0,

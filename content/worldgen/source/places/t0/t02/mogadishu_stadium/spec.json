@@ -6,38 +6,48 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 45.33547,
-    "latitude": 2.06746
+    "longitude": 45.3354897,
+    "latitude": 2.0675602
   },
-  "visualBrief": "Restored open concrete athletics oval with long side terracing, red oval track, green marked football pitch, pale exterior buttresses and four tall floodlight pylons.",
+  "visualBrief": "A concrete bowl in the shape of a stadium curve with 28 rows, cream with light blue bench edges, below a pink parapet with a blue rail. Ten stair openings on each side cut into the rows between white cheeks; white walls part the blocks. Eight tall lattice masts stand on light blue blocks on the rim. In the west a cream building with a dark flat roof and a white canopy with a blue edge covers the main stand, over the south end sits a glazed cabin, and outside a cream gallery on white columns runs around the bowl. Green artificial turf lies inside a red track that ends at the main stand.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +X is the longitudinal pitch axis and +Z shows the main long-side grandstand. The OSM stadium way identifies the bowl, and orientation remains provisional until the oval and track are matched in native maps."
+    "origin": "Middle of the bowl at field level",
+    "note": "+Z is the main stand in the west, +X runs south along the pitch."
   },
   "sourceFacts": {
-    "opened": 1978,
-    "reopened": 2020
+    "mappedPitchMeters": [
+      112.8,
+      74.9
+    ],
+    "estimatedBowlLengthMeters": 234,
+    "estimatedBowlWidthMeters": 152,
+    "estimatedRimHeightMeters": 11.8,
+    "estimatedMastTopMeters": 39.9,
+    "rows": 28,
+    "stateShown": "After the rebuilding: photographs of June 2021 and September 2022"
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://inside.fifa.com/en/advancing-football/fifa-forward/news/joyous-return-for-stadium-mogadishu-after-16-year-wait",
-    "https://sonna.so/en/article/joyous-return-for-stadium-mogadishu-after-16-year-wait",
-    "https://revenuedirectorate.gov.so/sites/default/files/gbb-uploads/2023000360SOMeng003_Fiscal%20Pulse%20.pdf#page=7",
-    "https://mapcarta.com/34490432"
+    "https://commons.wikimedia.org/wiki/File:Mogadishustadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mogadishu_stadium_25_September_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gidaamow_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:MOGADISHU_STADIUM_(6136126981).jpg",
+    "https://commons.wikimedia.org/wiki/File:MOGADISHU_STADIUM_(6136745150).jpg",
+    "https://www.openstreetmap.org/relation/8464541"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      45.33547,
-      2.06746
+      45.3354897,
+      2.0675602
     ],
-    "heading": 0.22,
+    "heading": -1.4339,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/34490432",
+    "source": "https://www.openstreetmap.org/way/609620228",
     "sourceDocument": "site-reference.json",
-    "note": "Local +X is the longitudinal pitch axis and +Z shows the main long-side grandstand. The OSM stadium way identifies the bowl, and orientation remains provisional until the oval and track are matched in native maps. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Center, size and direction from the mapped rims and pitch in OpenStreetMap; the mapped main building in the west and the photographs tie the front to the west side."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -45,39 +55,52 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "concrete": {
-        "graph": "concrete_plain",
-        "slot": "wall",
-        "roughness": 0.87,
-        "metallic": 0
-      },
-      "apron": {
-        "graph": "stone_limestone",
-        "slot": "foundation",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "metal": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "roughness": 0.75,
-        "metallic": 0.12
-      },
-      "turf": {
+      "sand": {
         "localRef": "palette:#ffffff",
-        "name": "green sports turf",
+        "name": "sandy ground",
         "slot": "foundation",
         "roughness": 0.97,
         "metallic": 0
       },
       "track": {
         "localRef": "palette:#ffffff",
-        "name": "oxide red athletics surface",
+        "name": "red athletics surface",
         "slot": "foundation",
         "roughness": 0.91,
         "metallic": 0
       },
-      "markings": {
+      "turf": {
+        "localRef": "palette:#ffffff",
+        "name": "artificial turf",
+        "slot": "foundation",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "seats": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "lines": {
         "localRef": "palette:#ffffff",
         "name": "white sports lines",
         "slot": "trim",
@@ -90,39 +113,52 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "concrete": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "apron": {
-            "graph": "stone_limestone",
-            "slot": "foundation",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "metal": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.75,
-            "metallic": 0.12
-          },
-          "turf": {
+          "sand": {
             "localRef": "palette:#ffffff",
-            "name": "green sports turf",
+            "name": "sandy ground",
             "slot": "foundation",
             "roughness": 0.97,
             "metallic": 0
           },
           "track": {
             "localRef": "palette:#ffffff",
-            "name": "oxide red athletics surface",
+            "name": "red athletics surface",
             "slot": "foundation",
             "roughness": 0.91,
             "metallic": 0
           },
-          "markings": {
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "artificial turf",
+            "slot": "foundation",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "seats": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "lines": {
             "localRef": "palette:#ffffff",
             "name": "white sports lines",
             "slot": "trim",
@@ -136,68 +172,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The state is that after the rebuilding. The stairs, openings, masts and the shape of the main stand are measured in photographs of September 2011, before it, and checked against the aerial of June 2021.",
+    "The outside is seen only from the northwest. The gallery, the stairs in the other three quarters and the white walls behind the masts repeat it by assumption.",
+    "The windows of the main building toward the entrance side and the front wall below the canopy are arranged by assumption.",
+    "A mapped block against the east stand appears in no photograph; it is a plain box.",
+    "The blue bench edges are drawn as sloping faces, so that they show from the field and from above.",
+    "Seats of the main stand are blue rows without single chairs; signs, dugouts and fences are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "aerial-from-the-northwest-like-the-photograph",
       "position": [
-        166,
-        129,
-        210
+        -222,
+        117,
+        118
       ],
       "lookAt": [
         0,
-        8,
+        0,
         0
       ],
-      "fov": 45
+      "fov": 44
     },
     {
-      "name": "reverse-overview",
+      "name": "east-stand-from-the-pitch-like-the-photograph",
       "position": [
-        -152,
-        136,
-        -222
+        12.2,
+        1.5,
+        44.7
+      ],
+      "lookAt": [
+        8.6,
+        5.5,
+        -60
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-end-from-the-clock-cabin",
+      "position": [
+        108,
+        12.4,
+        -2
+      ],
+      "lookAt": [
+        8,
+        8,
+        -2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "main-stand-from-the-pitch",
+      "position": [
+        -14,
+        3,
+        -22
       ],
       "lookAt": [
         0,
-        8,
-        0
+        9,
+        75
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "close-detail",
+      "name": "gallery-stairs-and-mast-from-the-northwest",
       "position": [
-        30,
-        32,
-        98
+        -146,
+        24,
+        108
       ],
       "lookAt": [
-        0,
-        8,
-        11
+        -64,
+        5,
+        40
       ],
-      "fov": 45
+      "fov": 44
     }
   ],
   "size": [
-    237.89999389648438,
-    41.20000076293945,
-    146.25
+    237.24354553222656,
+    43.900001525878906,
+    177.9499969482422
   ],
   "actualBounds": {
     "min": [
-      -118.94999694824219,
-      0,
-      -70.94999694824219
+      -117.34354400634766,
+      -4,
+      -86.0999984741211
     ],
     "max": [
-      118.94999694824219,
-      41.20000076293945,
-      75.30000305175781
+      119.9000015258789,
+      39.900001525878906,
+      91.8499984741211
     ]
   },
   "sharedSurfaces": [
@@ -207,21 +275,29 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 6040,
-    "vertices": 12010,
-    "materials": 5,
-    "bytes": 507984,
-    "sha256": "sha256:b26c7c77c313c197b2973fad8ada7fd19083d1bb0e0112603f8fe3d75ff2e076"
+    "triangles": 15952,
+    "vertices": 32864,
+    "materials": 6,
+    "bytes": 1378112,
+    "sha256": "sha256:98d4979fbf43c93a526930701a6bbb33aebe9ad970b7e709b765eacbf880dd36"
+  },
+  "mediumFiContext": {
+    "groundY": -0.2
   }
 }

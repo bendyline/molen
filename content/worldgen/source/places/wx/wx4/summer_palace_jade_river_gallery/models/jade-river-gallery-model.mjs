@@ -58,12 +58,19 @@ function plinth(out, length, detail) {
   }
 }
 
+const eave = 2.8;
+const slopeStops = [0, 0.36, 0.68, 1];
+/** A point on the curved slope: t runs from the eave (0) to the ridge (1). */
+const roofSlope = (width) => (x, t, side) => [
+  x,
+  eave + 0.92 * t * (0.48 + 0.52 * t),
+  (side * width * (1 - t)) / 2,
+];
+
 function roof(out, length, width, detail) {
   const half = width / 2;
-  const eave = 2.8;
-  const ridge = 0.92;
-  const profile = detail ? [0, 0.36, 0.68, 1] : [0, 1];
-  const point = (x, t, side) => [x, eave + ridge * t * (0.48 + 0.52 * t), side * half * (1 - t)];
+  const profile = detail ? slopeStops : [0, 1];
+  const point = roofSlope(width);
   for (const side of [-1, 1]) {
     for (let i = 1; i < profile.length; i++) {
       const a = profile[i - 1];
@@ -193,8 +200,22 @@ function paintedCrossbeam(out, x, width, detail) {
     panel(0.13, 2.516, 2.648, 0.39, 0.45, warmWhite);
   }
   if (detail < 3) return;
+  // The rafters follow the curved slope from below; a straight one would cut through the tiles.
+  const under = (t, side) => {
+    const [, y, z] = roofSlope(width)(x, t, side);
+    return [x, y - 0.155, z];
+  };
   for (const side of [-1, 1])
-    beam(out, 'timber', [x, 2.722, side * width * 0.47], [x, 3.49, 0], 0.103, 0.117, darkRed);
+    for (let i = 1; i < slopeStops.length; i++)
+      beam(
+        out,
+        'timber',
+        under(Math.max(0.06, slopeStops[i - 1]), side),
+        under(slopeStops[i], side),
+        0.103,
+        0.117,
+        darkRed,
+      );
 }
 
 function galleryRail(out, x, end, detail) {

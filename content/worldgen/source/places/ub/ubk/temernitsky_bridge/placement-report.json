@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.temernitsky_bridge",
   "inputHash": "sha256:1476588492e5aa4cc3210b38960360cf3a2841ec424e1a66c2dc8cf760f9ef63",
-  "placementHash": "sha256:38908c6b01fa5e3c7370c4e9fc8d2afce1bcc3b7ed38b8e6f6dfeb310196a495",
+  "sourceHash": "sha256:91138a21f8fc2e913d79d988bee114e0f4b71295eafcf7346eaf25f67b29fce7",
+  "runtimeHash": "sha256:6f18fe69e0ba6a935e77509ccc421f597e9a8143212651cc9d78019f009e8b21",
+  "placementHash": "sha256:ae4e36a0c2448c64b2053af855ba819dc170e0b748edaeb6c233ed0ab24d5675",
   "entry": {
     "id": "temernitsky.bridge",
     "title": "Temernitsky Bridge",
@@ -208,8 +210,11 @@
       ],
       "includeConnectedApproaches": true,
       "bridgeFeatureIds": [
-        35185092070230,
-        35185092070240
+        35185092070234,
+        35185092070235,
+        35185092070236,
+        35185092070249,
+        35184399314149
       ],
       "additionalDecks": [
         {
@@ -402,8 +407,12 @@
           ],
           "includeConnectedApproaches": true,
           "bridgeFeatureIds": [
-            35184477053450,
-            35184462036430
+            35184477053451,
+            35184462036435,
+            35184462036436,
+            35185092070234,
+            35185092070236,
+            35184399314149
           ]
         },
         {
@@ -588,8 +597,13 @@
           ],
           "includeConnectedApproaches": true,
           "bridgeFeatureIds": [
-            35184477053450,
-            35184462036430
+            35184477053451,
+            35184477053454,
+            35184462036435,
+            35184462036436,
+            35185092070234,
+            35185092070236,
+            35184399314149
           ]
         },
         {
@@ -782,9 +796,11 @@
           ],
           "includeConnectedApproaches": true,
           "bridgeFeatureIds": [
-            35185092070230,
             35185092070234,
-            35185092070240
+            35185092070236,
+            35185092070237,
+            35185092070248,
+            35184399314149
           ]
         }
       ]
@@ -794,5 +810,81 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "The model covers the approximately 462 m named highway crossing and short connections to the elevated viaducts. The continuing viaducts and ramps remain native viewer geometry. The four mapped carriageway and sidewalk lines and both Don banks fix the horizontal fit. The deck profile, pier shapes, spacing and heights are photo-based visualization estimates. The adjacent steel railway lift bridge is a separate mapped crossing. It remains in the renderer as an independent railway feature. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "temernitsky.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "temernitsky.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 118.2,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.99,
+    "siteGrades": [],
+    "planM2": 14938,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184755172881,
+        "osm": "way/383084049",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 32
+      },
+      {
+        "id": 35184399061453,
+        "osm": "way/26972621",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 70
+      },
+      {
+        "id": 35184508303759,
+        "osm": "way/136214927",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 8,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.52,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 14.68,
+      "gapP95": 18.36,
+      "gapMax": 18.57,
+      "zeroMin": -12.9,
+      "zeroP50": -2.79,
+      "zeroMax": -0.69,
+      "floatingRimShare": 0.95
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0.86,
+      "gapP50": 14.98,
+      "gapMax": 18.6,
+      "zeroMin": -13.09,
+      "zeroP50": -2.68,
+      "zeroMax": -0.7,
+      "floatingRimShare": 0.94
+    }
+  },
+  "notes": "Plan, elevation and road clipping looked at. Both mapped carriageways (104964619 with 89947603 and 89947604) and both footways (719981402, 719981404) are removed along the whole 472 m deck, so nothing is drawn twice. They leave the deck at 17.9 m in the south-east and 16.9 m in the north-west, 7 to 13 m over the ground, and carry on there as the mapped viaducts. The eight pier rows stand on ground of 0.8 to 11.8 m and their feet reach 0.5 to 3.9 m below it. The Don is drawn at 2.15 m, about 17 m under the deck. The street 26972621 and the short service road 136214927 pass under the south-east span, and the ferry line 383084049 crosses in mid-river; all three rightly stay. The 95 % free rim, up to 18.57 m, are the open spans."
 }

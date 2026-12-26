@@ -1,3 +1,5 @@
 # Museo de los Niños, San José
 
-The former Central Penitentiary is modeled from its mapped exterior shell and the heritage record. The yellow administration frontage, circular towers, axial approach and radial wings preserve the site layout. The Galería Nacional, Crea+ and Auditorio Nacional remain distinct building masses within the connected shell. Regenerate with `node models/generate.mjs` and verify with `--check`.
+The former Central Penitentiary, today the children's museum with the Galería Nacional and the Auditorio Nacional. The yellow castle front with its two slim round towers fills the mapped rectangle at the head of the approach road. A battlemented wall with the high auditorium gate runs east from it to a corner turret. A raised roof with a broad white eave stands over the middle of the castle. Behind stand the wings on their mapped outline, under pale metal roofs that meet at a small dark dome.
+
+The front follows open photographs listed in [open-review.md](reference-rights/open-review.md). The rear and north wings are plain estimates. Regenerate with `node models/generate.mjs` and verify with `--check`.

@@ -6,156 +6,291 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 71.46786,
-    "latitude": 30.19883
+    "longitude": 71.467861,
+    "latitude": 30.198828
   },
-  "visualBrief": "Northbrook Tower rises over terracotta civic wings with arched upper arcades, deep cornices and small domed cupolas. The south facade and clock face address the roundabout.",
+  "visualBrief": "Clock tower and former town hall of Multan, built in 1884 to 1888: a two-storey building of red brick with white trim, about 40 m wide, in the shape of a U around a court open to the north. Arcades with stilted cusped arches run along the front and the sides. A square clock tower with a vaulted eave, an open octagonal lantern and a ribbed bulb dome rises in the middle of the front above a porch. Open eight-sided towers with domes stand on the two front corners, domed turrets between the bays and at the rear corners, and small capped piers along the sides.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the documented southern clock tower frontage.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the square, to the south, 1.6 degrees toward the east; +X is the east side",
+    "origin": "Middle of the mapped outline at the level of the ground beside the building"
   },
   "sourceFacts": {
-    "builtBetween": [
-      1884,
-      1888
-    ],
-    "towerPosition": "South facade"
+    "modelTopMeters": 27.34,
+    "built": "1884 to 1888",
+    "mappedWidthMeters": 40.4,
+    "mappedDepthMeters": 28.4
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://doam.gov.pk/public/sites/10385",
-    "https://www.orientalarchitecture.com/sid/1389/pakistan/multan/ghanta-ghar-clock-tower",
-    "https://www.thenews.com.pk/latest/191672-Rang-Do-Multan-change-in-mood-environment",
-    "https://whc.unesco.org/en/statesparties/pk/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
-    "https://whc.unesco.org/en/tentativelists/1884",
-    "https://mapcarta.com/W1338579325"
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower,_Multan_City_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Ghanta_Ghar,_Multan_-_Multan_Pakistan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Towr_Multan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ghanta_Ghar2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ghnata_Ghar_Chowk_Mutan_%DA%AF%DA%BE%D9%86%D9%B9%DB%81_%DA%AF%DA%BE%D8%B1_%DA%86%D9%88%DA%A9_%D9%85%D9%84%D8%AA%D8%A7%D9%86.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ghanta_Ghar_Clock_Tower_Multan_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ghanta_Ghar_The_Clock_Tower_of_Multan.jpg",
+    "https://www.openstreetmap.org/way/1338579325",
+    "https://en.wikipedia.org/wiki/Clock_Tower,_Multan"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      71.46786,
-      30.19883
+      71.467861,
+      30.198828
     ],
-    "heading": 3.141592653589793,
+    "heading": 0.0273,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1338579325",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W1338579325 maps the named civic building. The national inventory records 30.198803 N, 71.467842 E and identifies the southern facade. Exact corner rotation, setback and public steps await native review."
+    "note": "Middle and south side of the mapped outline, OpenStreetMap way 1338579325."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tt/tt6/ghanta_ghar_multan/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 2,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.8,
         "surfaces": {
           "brick": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.86
+            "metallic": 0,
+            "roughness": 0.9
           },
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.79
+            "metallic": 0,
+            "roughness": 0.9
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
             "roughness": 0.86
           },
-          "tile": {
-            "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.59
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.48
+          "dome": {
+            "slot": "roof",
+            "graph": "brick",
+            "metallic": 0,
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.86
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glass, iron and clock faces",
+            "roughness": 0.55
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "brick",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glass, iron and clock faces",
+            "roughness": 0.55
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "brick",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Glass, iron and clock faces",
+        "roughness": 0.55
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Overall exterior dimensions and the rear elevation are medium-fi reconstructions.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The west side, the rear and the walls of the court are not shown in open photographs. The west side mirrors the east side; rear and court walls have plain arched windows.",
+    "The rooms behind the arcades and the roofs are plain.",
+    "Carved trim, scallops and brackets are simplified. The clock faces carry no maker or advertising text.",
+    "Fences, gates, signs, cables, trees and parked cars are left out."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "from-the-southeast",
       "position": [
-        77,
-        40,
-        88
+        34,
+        5,
+        46
+      ],
+      "lookAt": [
+        -1,
+        9.5,
+        4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "front-from-the-square",
+      "position": [
+        -3,
+        1.8,
+        58
       ],
       "lookAt": [
         0,
-        12,
-        0
+        11,
+        14
       ],
       "fov": 42
     },
     {
-      "name": "Opposite view",
+      "name": "clock-tower-and-porch",
       "position": [
-        -83,
-        47,
-        -88
+        9,
+        3,
+        36
       ],
       "lookAt": [
         0,
-        12,
-        0
+        14.5,
+        15
       ],
-      "fov": 42
+      "fov": 50
     },
     {
-      "name": "Entrance and footing",
+      "name": "corner-tower-and-side-arcade",
       "position": [
-        6,
-        10,
-        48
+        34,
+        2.4,
+        28
+      ],
+      "lookAt": [
+        15,
+        7.5,
+        6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "court-and-roofs-from-the-northwest",
+      "position": [
+        -38,
+        27,
+        -44
       ],
       "lookAt": [
         0,
         6,
-        5
+        0
       ],
-      "fov": 45
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    55.599998474121094,
-    30.87999938428402,
-    33.04071521759033
+    40.841129302978516,
+    29.94000005722046,
+    32.79191017150879
   ],
   "actualBounds": {
     "min": [
-      -27.799999237060547,
-      -0.23999999463558197,
-      -13.630000114440918
+      -20.420564651489258,
+      -2.5999999046325684,
+      -15.17190933227539
     ],
     "max": [
-      27.799999237060547,
-      30.639999389648438,
-      19.410715103149414
+      20.420564651489258,
+      27.34000015258789,
+      17.6200008392334
     ]
   },
   "sharedSurfaces": [
@@ -165,31 +300,36 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2032,
-    "vertices": 3400,
-    "materials": 5,
-    "bytes": 150116,
-    "sha256": "sha256:9c5627d59f8b676b6f9e8d22a2cbc3d3ce1a2a8dd0e5f3e1d3b7625144dbc3a3"
+    "triangles": 38250,
+    "vertices": 83526,
+    "materials": 7,
+    "bytes": 3470112,
+    "sha256": "sha256:d955229f7ed9a53dd06324d6bbd6f9ca8df0cb0e21fc3e96e8cddcc837931458"
   }
 }

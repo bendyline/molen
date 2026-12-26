@@ -103,8 +103,6 @@ it('reconstitutes the exact complete4 Times Square source andsigned native frame
   ])
     expect(field.sampleHeight(...p)).toBeCloseTo(fourTimesSquareGroundY(...p), 2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.replaceFootprint).toBe(true);
-  expect(placement.elevation).toBe(17);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(

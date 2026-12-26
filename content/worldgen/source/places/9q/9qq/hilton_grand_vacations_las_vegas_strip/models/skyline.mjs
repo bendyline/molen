@@ -1,8 +1,12 @@
-// Skyline geometry sha256:99784ef56903e038193950035c55393ff9a356bd122e53d9a902b4f4e1701780
+// Skyline geometry sha256:4e509b46e607e6f4de9723feb02524986ab2df9419760ffab5227cdf555b3fde
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'hilton_grand_vacations_las_vegas_strip');
 
 export function buildSkyline(out) {
   model.build(out, false);
+}
+
+export function buildDistrict(out) {
+  model.build(out, 2);
 }

@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.saloma_link_kuala_lumpur",
+  "inputHash": "sha256:3927a0cc4328d0d861ec14e66cf1d6cd8962fb9a6a59686165a23c1f0700cbb5",
+  "sourceHash": "sha256:f44d4198885837d164fd56e17db5ff870b79b53ba794ef1b73006e71a080253a",
+  "runtimeHash": "sha256:ba7fcd76e70b1eed80b7f00c5d504dd8d694eec684c218580eb59d6a5a63c1ac",
+  "placementHash": "sha256:b5592f780750975b24811a4c406a3c10989dbeac1b63c932331081882d80d3d0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "saloma.link.kuala.lumpur",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saloma.link.kuala.lumpur",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -50.2,
+    "baseElevation": 42.7,
+    "groundAtAnchor": 27.7,
+    "siteGrades": [
+      "saloma-link-reviewed-highway-corridor-2"
+    ],
+    "planM2": 992,
+    "footprint": {
+      "mappedIdentity": "way/775839625",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396488084,
+        "osm": "way/24399252",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 14
+      },
+      {
+        "id": 35184476840190,
+        "osm": "way/104751358",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 21
+      },
+      {
+        "id": 35184376763020,
+        "osm": "way/4674188",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184560792883,
+        "osm": "way/188704051",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184396488123,
+        "osm": "way/24399291",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.17,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 4.2,
+      "gapP95": 12.25,
+      "gapMax": 13.55,
+      "zeroMin": 0.33,
+      "zeroP50": 10.64,
+      "zeroMax": 15,
+      "floatingRimShare": 0.72
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 42.7,
+      "groundAtAnchor": 27.7,
+      "gapP50": 4.2,
+      "gapMax": 13.55,
+      "zeroMin": 0.33,
+      "zeroP50": 10.64,
+      "zeroMax": 15,
+      "floatingRimShare": 0.72
+    }
+  },
+  "notes": "The span lies on the mapped bridge, way 775839625, over the river and both motorways, and the platform and the ramp follow the mapped footways. It is a bridge, so the red rim marks in the plan are the deck in the air; every column ends between half a metre and six metres below the graded ground at its own place. The lower chord hangs 3.8 m under the deck, so the room above the southern motorway is small, about 3 to 4 m."
+}

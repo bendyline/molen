@@ -29,3 +29,5 @@ export const facade = [
   [-39.4565, -17.9911, 83.6349],
   [-40.5739, -17.2117, 83.7166],
 ];
+/** Entrance axis and column plane of the measured front on this outline. */
+export const axis = { x: -0.45, z: 8.7 };

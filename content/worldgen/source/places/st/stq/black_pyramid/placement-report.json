@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.black_pyramid",
+  "inputHash": "sha256:c987c6d04c01c52c7d155193954ebcdd8210f76e0c01c89865c7ed05ee5bd19b",
+  "sourceHash": "sha256:d05fd0e2a7715fe0d8f1145723f875f8cd5050ee95c42311edf5d7e4d3185dd1",
+  "runtimeHash": "sha256:393cf4a727feee6e2428b53e3b3b74cae4309e69535b44a7a92ee93cfdb3c6fe",
+  "placementHash": "sha256:ab4d84cd189a72849de8a3e0bab7f2d57b0fc9a643a6e55fa0c77b66ddcd6b72",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "black-pyramid",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "black-pyramid",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -90,
+    "baseElevation": 42.42,
+    "groundAtAnchor": 48.6,
+    "siteGrades": [],
+    "planM2": 8512,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.51,
+      "gapP95": 5.68,
+      "gapMax": 6.93,
+      "zeroMin": -6.34,
+      "zeroP50": 3.06,
+      "zeroMax": 7.48,
+      "floatingRimShare": 0.73
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 43.27,
+      "groundAtAnchor": 48.6,
+      "gapP50": 2.37,
+      "gapMax": 6.02,
+      "zeroMin": -5.34,
+      "zeroP50": 2.92,
+      "zeroMax": 6.57,
+      "floatingRimShare": 0.76
+    }
+  },
+  "notes": "The planet tiles show no building under the pyramid, so nothing is removed in this plan; the 1442 m² outline that newer map data puts on its core (way/1543303459) would go with the model. The ruin stands alone in the desert, clear of roads. The ground is not right: the model has one level base at 42.4 m, while the terrain falls from 47 m on the north-west to 35 m on the south-east. Its rubble skirt ends 1.5 to 6.9 m above the planet terrain on the north-east, east and south (73 % of the rim; up to 6.0 m on the regional terrain) and is up to 6.3 m below it on the west. It needs a site grade that carries the base near 42.4 m, or a skirt that follows the slope."
+}

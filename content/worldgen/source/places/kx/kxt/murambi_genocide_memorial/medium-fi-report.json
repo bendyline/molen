@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-    "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744"
+    "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b"
   },
-  "sourceHash": "sha256:0a90a6c56b5ee495f2ea9da2eab0c9fb36266c53e56146bae70fc218e5c7a506",
-  "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:5c75d84c67a7ac3f3dbecaa2210cd6df78e06fee981c983f3261d0f8df6da4f2",
+  "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,50 +42,50 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
-      "bytes": 38908,
-      "gzipBytes": 13667,
-      "triangles": 444,
-      "cpuBytes": 36216,
-      "gpuBytes": 36216,
+      "hash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
+      "bytes": 61064,
+      "gzipBytes": 14780,
+      "triangles": 720,
+      "cpuBytes": 52488,
+      "gpuBytes": 52488,
       "errorMeters": 3.15,
-      "drawCalls": 2
+      "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:188a1edc397dd43ac47226f663e2bac34d3c6af10e614de4cf1351958c388f7a",
-      "bytes": 92824,
-      "gzipBytes": 29253,
-      "triangles": 1120,
-      "cpuBytes": 88944,
-      "gpuBytes": 88944,
+      "hash": "sha256:56f75cb72f4d10ec8969a1b83ddd133a742137d2dde63017d4957d9ec9b874cd",
+      "bytes": 300208,
+      "gzipBytes": 69654,
+      "triangles": 3808,
+      "cpuBytes": 290400,
+      "gpuBytes": 290400,
       "errorMeters": 0.78,
-      "drawCalls": 3
+      "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
-      "bytes": 607584,
-      "gzipBytes": 147661,
-      "triangles": 7704,
-      "cpuBytes": 602496,
-      "gpuBytes": 602496,
+      "hash": "sha256:c781681b083cb2ac9bc0752b982a94b7f80382e63d4e23c6f787363c3bb064c7",
+      "bytes": 1126468,
+      "gzipBytes": 249336,
+      "triangles": 14478,
+      "cpuBytes": 1116612,
+      "gpuBytes": 1116612,
       "errorMeters": 0.23,
-      "drawCalls": 4
+      "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
-      "bytes": 607584,
-      "gzipBytes": 147661,
-      "triangles": 7704,
-      "cpuBytes": 602496,
-      "gpuBytes": 602496,
+      "hash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
+      "bytes": 2246872,
+      "gzipBytes": 491400,
+      "triangles": 28842,
+      "cpuBytes": 2237004,
+      "gpuBytes": 2237004,
       "errorMeters": 0.062,
-      "drawCalls": 4
+      "drawCalls": 8
     }
   ],
   "terrainFixture": {
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:bbbe77a5cb4b4673555297736a7b5fd89111ee73aef5ffde8490b6c1ad9463e9",
+      "hash": "sha256:dccb03a8ab31d99d7c14e9e22eda3443a0451a7f28345be5e6fb4e04103e8de7",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 67482,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -135,9 +142,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -155,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0cccd951d53747dd82257cb0ccff448e4c942b0ba9092ce73e0366545f1e33c7",
+      "hash": "sha256:3ac67f4ced98c7ad077ab73c1c4284567c43687364e60523e2f12e354f20423e",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 67482,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -186,9 +196,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -206,17 +219,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:637308a817c78e1097c1cb1367044fcce9c912cdae4769503ed7b74f8d524f59",
+      "hash": "sha256:2109389eb93710997f62ab9702863fb213d254a5c3a13810464d42209b4822b0",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 67482,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -237,9 +250,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -257,17 +273,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:26ccafaadc79864900c53ee15113fea2a5c25109a78e8bdc231fd0cae6089d18",
+      "hash": "sha256:075b582bf578439db6a0cd63dc1474c5108e2531400ef992745686224e613f64",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 67482,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -288,9 +304,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -308,17 +327,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6b2974e7f809f767977dbf594fd25e572d00b8db1eab71d43a9c68fae3bb2b87",
+      "hash": "sha256:bb4efd1b6f581e506967e8d223bc783c86fd81c65216aaacc0f15742a7ed4309",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:188a1edc397dd43ac47226f663e2bac34d3c6af10e614de4cf1351958c388f7a",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:56f75cb72f4d10ec8969a1b83ddd133a742137d2dde63017d4957d9ec9b874cd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 40130,
+        "drawCalls": 11,
+        "triangles": 42448,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -339,9 +358,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -359,17 +381,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9785b48f84b3fb04239ed1a112ccb8f94b5742c7e4d954671b77d46d272f1ebf",
+      "hash": "sha256:9cb1ad6af049f756b8bc88c0e3be4a249f7fbc813d73957efa5b439622f02798",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:188a1edc397dd43ac47226f663e2bac34d3c6af10e614de4cf1351958c388f7a",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:56f75cb72f4d10ec8969a1b83ddd133a742137d2dde63017d4957d9ec9b874cd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 40130,
+        "drawCalls": 11,
+        "triangles": 42448,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -390,9 +412,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -410,17 +435,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:58377fb91f41eed372dffbd618a9ce0ae35bd2f9577957da29c875edc93d7d9f",
+      "hash": "sha256:637c08a0c65f4519b7c7f804af497cec3fb07d17dd3011731a83259541fd31be",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:188a1edc397dd43ac47226f663e2bac34d3c6af10e614de4cf1351958c388f7a",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:56f75cb72f4d10ec8969a1b83ddd133a742137d2dde63017d4957d9ec9b874cd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 40130,
+        "drawCalls": 11,
+        "triangles": 42448,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -441,9 +466,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -461,17 +489,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b1708cc725c052653c3e1f1aaa4acc9632d0afaec427ba113221c1307e2ef326",
+      "hash": "sha256:956ce1ea8baf836bedd7c2f29779a7b1288cd7678725053d8aaabc4a51084df1",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:188a1edc397dd43ac47226f663e2bac34d3c6af10e614de4cf1351958c388f7a",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:56f75cb72f4d10ec8969a1b83ddd133a742137d2dde63017d4957d9ec9b874cd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 40130,
+        "drawCalls": 11,
+        "triangles": 42448,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -492,9 +520,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -512,17 +543,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1f03613d542aa83332caa419575f7fa6ea4e18604183f9980944f7c6a53c4d1f",
+      "hash": "sha256:1c91eb3b8e8cd29ebd283c6aeb60e24adbccbf4707cdd7c3007b9130a88c5c62",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 39454,
+        "drawCalls": 13,
+        "triangles": 39730,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -543,9 +574,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -563,17 +597,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:879779d67a412ed099ff56085992f666cce9d84477f865a0c0839971eef7e7ad",
+      "hash": "sha256:ce2e6d8cb44ef3fd73e5eaeaf9586f45a56b1f8075a2b10b7ad607c29f902574",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 39454,
+        "drawCalls": 13,
+        "triangles": 39730,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -594,9 +628,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -614,17 +651,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5847e1bd868bac9ac20d32e9fa5965479607a3ba939f030f75554e4a70ec99bb",
+      "hash": "sha256:c9020449a92d1e4594ff6a939053987511e813a59789466724038fcd50aedca1",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 39454,
+        "drawCalls": 13,
+        "triangles": 39730,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -645,9 +682,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -665,17 +705,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b932fcc716daa65c8b864de51de7ca71d52c67db7753de2221cde12797a288ca",
+      "hash": "sha256:ecde1305f68467f09dc32ecf399613dd4e1bfcf8cbfee68b0a22e6838d614e97",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 39454,
+        "drawCalls": 13,
+        "triangles": 39730,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -696,9 +736,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -716,17 +759,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8ba45b703778a00917a6916b4afb44113ee752840b5eb69fc513f704150cca6f",
+      "hash": "sha256:5f74a11c7857804ba737af7a7ab6cab0f2f0623c1c754234652a120415120a20",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 4,
-        "triangles": 33214,
+        "drawCalls": 9,
+        "triangles": 33490,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -747,9 +790,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -767,17 +813,17 @@
     },
     {
       "path": "medium-fi/hilltop-memorial-campus.png",
-      "hash": "sha256:58548f040773fd210ad95cfe8b6e5c7875d9c0355d477544f804ea5565e561a9",
+      "hash": "sha256:b35c5b2dca5028ef9a5010884d1e6dbf489a8e480598595361d0a64741bfed99",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 13,
+        "triangles": 67844,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -798,9 +844,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -818,17 +867,17 @@
     },
     {
       "path": "medium-fi/brick-classroom-facades.png",
-      "hash": "sha256:1a3a5b0ca3634f5b5ad8089edea979413f3861328f6d839a7aea4ec694d8cfc8",
+      "hash": "sha256:360fc118d1bcbe091d54cba71472d96cdc04be2d3190ade386194a7059fa3b4b",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 67482,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -849,9 +898,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -869,17 +921,17 @@
     },
     {
       "path": "medium-fi/open-courts-and-low-school-ranges.png",
-      "hash": "sha256:69249f0e5ec712c8581e58f0325246b6066c72b185dfd612bbe6f24a5a1c8af8",
+      "hash": "sha256:0fc6aa1d9dfd063c6991e46cbd61c4a93b873e6476a5be5934fbe5990d145303",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 14,
+        "triangles": 67852,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -900,9 +952,174 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          13.480222,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/main-building-from-the-forecourt.png",
+      "hash": "sha256:268ed43ba873b8c8239a6bb7321f028aca290e21751fc9ccecdc5a784795c4a2",
+      "state": {
+        "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 67852,
+        "groundY": -86,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.height.png"
+        },
+        "position": [
+          -53,
+          0.5,
+          239
+        ],
+        "lookAt": [
+          -61,
+          1.4,
+          198
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          13.480222,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/lawn-between-verandas-and-windows.png",
+      "hash": "sha256:54cdfb00af24f5d29e21747354618dfb24a14226a8f1fa34f3e8960c9590c86c",
+      "state": {
+        "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 67482,
+        "groundY": -86,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.height.png"
+        },
+        "position": [
+          -30,
+          3.2,
+          -58
+        ],
+        "lookAt": [
+          -32,
+          1.2,
+          -100
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          13.480222,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/veranda-with-concrete-bands.png",
+      "hash": "sha256:aa5aea836f60480e77f22e4fcd9b4cc35d0b257a2acfae651334f9a156b559c8",
+      "state": {
+        "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 67482,
+        "groundY": -86,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.height.png"
+        },
+        "position": [
+          -5,
+          2.6,
+          -61
+        ],
+        "lookAt": [
+          -14,
+          1.1,
+          -78
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -920,17 +1137,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7321d8a33ba59ff9cc539f975ced5c327f930dee88912f3b3509f5282a782b81",
+      "hash": "sha256:a0ea97ebca16c39813138256b692b9f6c340eaf3c2d9d9d0940ad0e7139d14c7",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:76eb1aa55a93f3c900b472d26d120ff8216ef6e177e18488c5fe1e1e453da4b6",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:8028ca8db99b4c18a2caa5653c487c8344acb7a2bb0cca8ff5a9abafcbd4fbed",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 39454,
+        "drawCalls": 9,
+        "triangles": 39616,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -951,9 +1168,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -971,17 +1191,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9785b48f84b3fb04239ed1a112ccb8f94b5742c7e4d954671b77d46d272f1ebf",
+      "hash": "sha256:9cb1ad6af049f756b8bc88c0e3be4a249f7fbc813d73957efa5b439622f02798",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:188a1edc397dd43ac47226f663e2bac34d3c6af10e614de4cf1351958c388f7a",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:56f75cb72f4d10ec8969a1b83ddd133a742137d2dde63017d4957d9ec9b874cd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 40130,
+        "drawCalls": 11,
+        "triangles": 42448,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -1002,9 +1222,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -1022,17 +1245,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c6fafdc0d5c0f084a7cd8ef3573eb911bf02ca5f42eef5eaceed2ac9d0010a02",
+      "hash": "sha256:68707cb8c9af52cc19d57f5b75b86bcaf72d21557ea0dfc757aa87a7ea2d7061",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:c781681b083cb2ac9bc0752b982a94b7f80382e63d4e23c6f787363c3bb064c7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 53118,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -1053,9 +1276,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -1073,17 +1299,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b1d708c0584d1e8dea959792bbd744f440abf7601bc25ad7fd15c20fd67e0f6c",
+      "hash": "sha256:ba68a28c22f1a5cbae4f89214efcbe34147ffdcd537ef417673013a5a788d611",
       "state": {
         "assetId": "molen.worldgen.structure.murambi_genocide_memorial",
-        "runtimeHash": "sha256:46d0595bd7f0008ff1fb714834fccf24332f99f8b63086f8be4cecc0184d1744",
-        "lodHash": "sha256:65680d7624de79b6ea1a16fcf78c6f86a437e7059bedb5452fab15eacb2be051",
+        "runtimeHash": "sha256:52811b476d5243f46c084b2c1eae78a0d8c8b67279eabb57fe57b042b67e605b",
+        "lodHash": "sha256:2d1762d245484929a8eb67d6708c48485de88a38107c71d698bd8502cdc77b8c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46714,
+        "drawCalls": 11,
+        "triangles": 67482,
         "groundY": -86,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/terrain-review.terrain.json",
@@ -1104,9 +1330,12 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,

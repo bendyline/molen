@@ -1,0 +1,174 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lanxess_arena_cologne",
+  "inputHash": "sha256:803c3acd868c6724d4a83bec095f79fbdd12f67d11997f76d8cb240e31375882",
+  "sourceHash": "sha256:c329ac98ae8fbbcadfe6b7a28bd4c739d9e097c1521a2331ed0f4d36f47f2a7a",
+  "runtimeHash": "sha256:d10adb6320ba6c5b56c1582a2e828b6efaadb49a724fe3384bc7f2014ed6e28f",
+  "placementHash": "sha256:5eb136cb94e8e44c5614c690fb1df200e263f28cf0ac1fabc3e4ca62ca2d2db1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lanxess.arena.cologne",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lanxess.arena.cologne",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -9.2,
+    "baseElevation": 60.5,
+    "groundAtAnchor": 61.16,
+    "siteGrades": [],
+    "planM2": 19938,
+    "footprint": {
+      "mappedIdentity": "way/7827669",
+      "overlapIoU": 0.734,
+      "modelOutsideMapped": 0.27,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/7827669",
+          "id": 35184379916501,
+          "areaM2": 14513,
+          "covered": 1
+        },
+        {
+          "osm": "way/293699204",
+          "id": 35184665788036,
+          "areaM2": 563,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/293699232",
+          "id": 35184665788064,
+          "areaM2": 86,
+          "covered": 1
+        },
+        {
+          "osm": "way/293699233",
+          "id": 35184665788065,
+          "areaM2": 84,
+          "covered": 1
+        },
+        {
+          "osm": "way/293699218",
+          "id": 35184665788050,
+          "areaM2": 44,
+          "covered": 1
+        },
+        {
+          "osm": "way/293699213",
+          "id": 35184665788045,
+          "areaM2": 43,
+          "covered": 1
+        },
+        {
+          "osm": "way/293777493",
+          "id": 35184665866325,
+          "areaM2": 42,
+          "covered": 1
+        },
+        {
+          "osm": "way/293777494",
+          "id": 35184665866326,
+          "areaM2": 42,
+          "covered": 1
+        },
+        {
+          "osm": "way/293699137",
+          "id": 35184665787969,
+          "areaM2": 17,
+          "covered": 0.39
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184394982841,
+        "osm": "way/22894009",
+        "kind": "primary",
+        "level": "tunnel",
+        "insideM": 56
+      },
+      {
+        "id": 35184376621038,
+        "osm": "way/4532206",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 68
+      },
+      {
+        "id": 35184400374819,
+        "osm": "way/28285987",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184400399559,
+        "osm": "way/28310727",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 202
+      },
+      {
+        "id": 35184632122486,
+        "osm": "way/260033654",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 299
+      },
+      {
+        "id": 35184590025619,
+        "osm": "way/217936787",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184395191904,
+        "osm": "way/23103072",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 37
+      },
+      {
+        "id": 35184632122487,
+        "osm": "way/260033655",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 58
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 28.02,
+      "gapP95": 30.97,
+      "gapMax": 31.42,
+      "zeroMin": -0.15,
+      "zeroP50": 1.62,
+      "zeroMax": 4.45,
+      "floatingRimShare": 0.83
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 60.5,
+      "groundAtAnchor": 61,
+      "gapP50": 27.76,
+      "gapMax": 31.58,
+      "zeroMin": -0.19,
+      "zeroP50": 1.19,
+      "zeroMax": 4.66,
+      "floatingRimShare": 0.83
+    }
+  },
+  "notes": "Wall, arch and blocks lie on the mapped arena; the overlap of 0.73 comes only from the roof, which reaches 11 to 14 m past the mapped wall and stays clear of the office blocks east and west. Walls, columns and arch feet go below the lowest ground. A footpath runs 68 m under the roof as in reality, light rail and road pass below in tunnels. No mapped building is left inside."
+}

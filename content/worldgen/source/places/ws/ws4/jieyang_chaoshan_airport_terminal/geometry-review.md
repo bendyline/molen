@@ -1,9 +1,19 @@
-# Jieyang Chaoshan International Airport terminal
+# Jieyang Chaoshan International Airport terminal geometry review
 
-The roof, curtain wall and public drop-off follow the original terminal and its completed 2022 addition. The mapped outlines (OSM ways 449010384, 1037271950, 1037290966 and 528685136) register the original concourse, the long southwest domestic wing, the smaller international finger and the open court. The design uses the published 23.9 m height for the domestic addition. Daylight photographs show pale metal wave eaves, blue-grey glazing and light opaque wall panels. The model keeps those surfaces identifiable at street and district distances. [Builder’s expansion record](https://www.cscec.com.cn/xwzx_new/zqydt_new/202301/3613318.html) · [Completion report](https://oss.yanshougs.com/661a407c301c0e01b4a0d0869ba505ca.pdf#page=16) · [Daylight curb photograph](https://commons.wikimedia.org/wiki/File:Jieyang_Chaoshan_Airport.JPG)
+The front was rebuilt on 2026-12-25 from two openly licensed photographs of 2012. The earlier model had a thin roof edge with ripples of 1.6 m and an upright blue glass wall right below it.
 
-The detailed placement removes five terminal fragments from three mapped source features. The transport center remains a separate map feature. The coarser placement cuts only the three terminal polygons in their two building groups, leaving the other terminal-area groups available to the basemap. [Signed placement and production receipt](native-placement-review.json)
+| Part | Photographs | Model |
+| --- | --- | --- |
+| Front eave | Waves about 6 m high, one crest at each outward swing of the mapped roof edge, lower corners | Crests at 23.5 to 23.9 m, dips at 17.6 m, corners at 18.3 m |
+| Edge | Rounded pale nose above a dark panel band | The same, nose 0.55 m deep, band about 2.4 m high |
+| Soffit | Slatted, falling quickly behind the edge and then running flat to the glass | The same curve |
+| Glass wall | Dark green-gray, leaning outward, set back about 20 m | Foot 22 m behind the eave, leaning out by 3.2 m |
+| Ends of the hall | Blank pale panels with a slanted front edge, one low strip of windows | The same |
+| Porches | Curved concrete hoods in front of the departure doors | Six hoods about 45 m apart |
+| Drop-off | Elevated road on concrete columns with the arrivals road below | The inner road and walk; the outer road belongs to the map |
 
-The 266 m inner drop-off and its sidewalk meet the preserved carriageway at rendered elevations of approximately 9.99 m and 9.98 m. Two approaches were checked in the rendered scene and in both applicable vector resolutions. The modeled doorway walk occupies only the building side of the public road. The map supplies the adjacent through carriageway and airfield. The public aisle heights are fitted to the rendered terrain; the documents establish the building heights and plan. Commercial imagery references were removed on 2026-12-15; the unsourced roof skylights were removed.
+Both cameras were fitted together to eight points of the mapped roof edge (mean error 9 pixels of 1,280). The fit alone would put the crests at 26 to 28 m. They were scaled to the published height of 23.9 m, which belongs to the extension of 2022, so the older hall may be somewhat higher.
 
-The five settled World Explorer views matched the production source, placement and all four runtime assets. The portable scene passed validation and a 30-tick simulation. Small skylights, metal seams, individual doors and paved surfaces are representative medium-fi details.
+The outlines are those of OpenStreetMap: relation 7613677 (the hall of 2011 with its court), way 1037271950 (the south-west extension) and way 1037290966 (the north-east finger). The placement removes these three mapped buildings and keeps the transport center and the outer carriageway. The [placement receipt of 2026-12-11](native-placement-review.json) describes the earlier model at the same place.
+
+[Open sources](reference-rights/open-review.md)

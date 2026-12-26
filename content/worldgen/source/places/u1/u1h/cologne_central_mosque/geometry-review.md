@@ -1,16 +1,36 @@
 # Geometry review
 
-The 43-point W151467218 cultural-centre mask and two separate minaret ways register a group of six curving concrete vaults, their glazed opening and the connected podium and wings. The model uses the structurally documented 34.5 m highest concrete shell and operator’s 36.5 m glazed crown. Both minaret tips reach 55 m. Two public stairs connect their native approach footways to the raised courtyard. All unrelated neighboring buildings, rail and vehicle routes retain their map geometry.
+Axes: +X points to the street side (about east-south-east), +Z to Venloer Straße, y = 0 is the pavement there.
 
-The exterior shell glazing, oak façade details and roof features use medium-fi proportions. The public stairways extend beyond the mapped building shell and are based on exact retained step centerlines and approximate visual widths. The Innere Kanalstraße landing extends into the podium between the mapped stair endpoint and the raised square. Ground and stair grades follow level-13 regional terrain interpolated to the native review level.
+## Measured
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 934 |
-| district | 3061 |
-| street | 14693 |
-| closeup | 21823 |
+Four open photographs were matched to mapped corners, both minaret axes and the published heights;
+the same points were then read in two or more of them.
 
-Source sha256:57ef3b644f7108a81f6c84bf66157ce8ba386441cd16ef9c41a62463978313a7. Runtime sha256:378b4d0efa759ba6618943034587fc5f96ce12b9f52b5f5e7957b5b6698293f7.
+- The dome is an ellipsoid round (16.6, 17.2) with a radius of 16.4 m and its top at 34.7 m. It draws
+  in to about 13.4 m at the ground. The published height of the concrete shell is 34.5 m.
+- A glazed slit runs over the dome from the street to the courtyard. On the street side it opens into
+  a tall window with one straight and one arched edge and a free concrete slab in front of it; on the
+  courtyard side the same shape is turned round and holds a tall wooden door.
+- Two hoods stand on each side of the dome, one inside the other, with crests at about 25 m and 17 to
+  18 m on the south and 24 m and 15 m on the north. Their feet follow the mapped outline, they are
+  about 1 m thick, and arched glass fills the gap between each rim and the next surface.
+- The minarets are 55 m high with a shaft about 2.5 m thick, gold rings near 35 and 42 m, and a point
+  cut on one side: the south minaret toward the north, the other toward the west.
 
-[Native geographic placement review](native-placement-review.json)
+## Taken from the map
+
+Outline, wing heights (17.4, 16.85 and 14.8 m), courtyard level (5.83 m), minaret centres and the two
+public stairs. The stairs follow the mapped step lines; their widths are estimated.
+
+## Estimated
+
+- The west rims of the hoods, seen in fewer photographs, and the crest lines between the rims.
+- The spacing of the wing fins (about 1.75 m) and the wooden rails between the windows.
+- Doors and windows in the south hood are placed from one photograph.
+- The crescents on the minarets, signs, planting and the shops under the courtyard are left out.
+
+The regional terrain rises under the street front, so in the world the lowest 2 to 3 m of the glass
+there are hidden.
+
+[Earlier placement review](native-placement-review.json)

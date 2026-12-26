@@ -644,6 +644,25 @@ function transepts(out, detail) {
   }
 }
 
+/** The four corners beside the tower: over them the aisle roofs of two arms run together in a valley. */
+function corners(out) {
+  const foot = AISLE - 1;
+  for (const sx of [-1, 1])
+    for (const sz of [-1, 1]) {
+      const [x, xi, z, zi] = [sx * 13.9, sx * H, sz * A, sz * H];
+      block(out, Math.min(x, xi), Math.min(z, zi), Math.max(x, xi), Math.max(z, zi), BASE, foot);
+      const low = [x, sx < 0 ? AISLE : AISLE - 0.6, z],
+        inner = [xi, LEAN, zi],
+        along = [x, LEAN, zi],
+        across = [xi, LEAN, z];
+      const turn = (points) => (sx * sz > 0 ? points : points.toReversed());
+      tri(out, 'lead', ...turn([low, along, inner]), LEAD);
+      tri(out, 'lead', ...turn([low, inner, across]), LEAD);
+      quad4(out, 'stone', ...turn([[x, foot, z], [x, foot, zi], along, low]), STONE);
+      quad4(out, 'stone', ...turn([[xi, foot, z], [x, foot, z], low, across]), STONE);
+    }
+}
+
 // ---------------------------------------------------------------------------------- the east arm
 
 const PRESBYTERY = [7.5, 15.7, 22.4, 29.2, EAST];
@@ -825,6 +844,7 @@ function build(out, detail) {
   nave(out, detail);
   tower(out, detail);
   transepts(out, detail);
+  corners(out);
   presbytery(out, detail);
   retrochoir(out, detail);
   ladyChapel(out, detail);

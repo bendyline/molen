@@ -1,0 +1,102 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.eon_free_zone_phase_one_pune",
+  "inputHash": "sha256:9cd3ed1a9935060ddc521256b6b6e0eca71a7468b280cb71f72faef270089863",
+  "sourceHash": "sha256:aec4582879f5f77cdd1a71a08c953ac91e6c82215da1a1078b1d093d3469e99c",
+  "runtimeHash": "sha256:3bc9640bcca950ff25691cfd619810912daa8f221dc2cad08c5a3b92a18ca6e9",
+  "placementHash": "sha256:a3208ce3c938422e8067c030e35b8496e6a8ca96a6a15f2e7dc940cd99c8e1bf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "eon.free.zone.phase.one.pune",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "eon.free.zone.phase.one.pune",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 556.06,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 559.01,
+    "siteGrades": [],
+    "planM2": 59183,
+    "footprint": {
+      "mappedIdentity": "way/206530452",
+      "overlapIoU": 0.958,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/168802450",
+          "id": 35184540891282,
+          "areaM2": 13106,
+          "covered": 1
+        },
+        {
+          "osm": "way/168802454",
+          "id": 35184540891286,
+          "areaM2": 13071,
+          "covered": 1
+        },
+        {
+          "osm": "way/243776644",
+          "id": 35184615865476,
+          "areaM2": 12923,
+          "covered": 1
+        },
+        {
+          "osm": "way/168802447",
+          "id": 35184540891279,
+          "areaM2": 12570,
+          "covered": 1
+        },
+        {
+          "osm": "way/628748657",
+          "id": 35185000837489,
+          "areaM2": 5091,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185038673079,
+        "osm": "way/666584247",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.9,
+      "gapP95": 28.61,
+      "gapMax": 39.52,
+      "zeroMin": -6.41,
+      "zeroP50": 1.15,
+      "zeroMax": 12.06,
+      "floatingRimShare": 0.37
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 555.4,
+      "groundAtAnchor": 559.07,
+      "gapP50": -5.82,
+      "gapMax": 37.85,
+      "zeroMin": -7.45,
+      "zeroP50": 0.37,
+      "zeroMax": 10.4,
+      "floatingRimShare": 0.37
+    }
+  },
+  "notes": "All five mapped buildings are covered, overlap 0.96 with an offset of 0.3 m, and no mapped building is left inside. The service road way 666584247 passes at least 0.67 m outside the eaves and stays. Each cluster has its own ground level between 2 m below and 4.5 m above the height of 556 m, because the open terrain is uneven; the parking decks reach below it."
+}

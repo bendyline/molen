@@ -1,25 +1,20 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.fords_theatre",
-  "inputHash": "sha256:1031e4612c425ce812c651daec4b51067dcd15708b7a6edab20e2268953db726",
-  "sourceHash": "sha256:293914866bc196ee8ed97d3f7892fbc5db56a836773d84e668a0f1c03a8bd083",
-  "runtimeHash": "sha256:c0184d981fa26df9adb65c362cd196541cd0e3bfb21163683dd579057d99c700",
+  "inputHash": "sha256:37c478f9d48f5427df0161d576415400112c90c201a46c598e76f61479c179a6",
+  "sourceHash": "sha256:03a855bcd6d6204ac89c69304fc1b959e11eb3f648faa5d2d35fd07451131dec",
+  "runtimeHash": "sha256:c186a15374ec1379b967845ae4a70011338a18b2b5231305ec0418d70818c039",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:e16e19650f374ade2a60468f37227b7900de3e824a00c4e59eecaf9f78a3d094",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:d4666fc4e92f8379cdf3babb947b5de655ec5bccd7b392d160140dbfbe43f92e",
   "footprintLabel": "Protomaps ensemble footprint; taller theatre and lower south wing partition",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "placementHash": "sha256:15d8e1574c97b3574b3076ebf5fe3c132374abeec20ef01d4f6f5b4637a52f92",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:37c1c10af22ba3e7b61f4399d55a2d702982be72442d6c87275d1b4746a795dc",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
       "path": "materials/brick.matgraph.json",
       "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
-    },
-    "matgraph:molen.worldgen.material.concrete_plain": {
-      "path": "materials/concrete_plain.matgraph.json",
-      "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
     "matgraph:molen.worldgen.material.slate": {
       "path": "materials/slate.matgraph.json",
@@ -37,7 +32,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:8a96b65a8311d8c85243ed6fa1a4a85316cb607d73aed94bfd75de0a4553c18e",
+      "hash": "sha256:76d306d79d0d5b988e06389bf55cb1e8007eebcb3f71d3306594a96ad5cbfe7e",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -52,27 +47,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -98,20 +92,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 7,
-        "renderedTriangles": 8036
+        "draws": 6,
+        "renderedTriangles": 8371
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b560bb91fd1d4edae15d973cb77ee1560220f1dbcae885e84cd27b8c78f809d8",
+      "hash": "sha256:5151a26c292f98aa51cd4ba534e1f5d27c0b4e0e46a4516fc98ab7fcf5f9bddf",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -126,27 +120,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -172,20 +165,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 7,
-        "renderedTriangles": 8036
+        "draws": 6,
+        "renderedTriangles": 8371
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:4281bccc184ea4fecbae4fdb385d377290b774c059a84e8a5ed8c88c42d190bb",
+      "hash": "sha256:e5dee59b98487e8414e701ba7bb8d350835ad7284ee9934ae14049a9d8ce13f0",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -200,27 +193,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -246,20 +238,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 7,
-        "renderedTriangles": 8036
+        "draws": 6,
+        "renderedTriangles": 8371
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:10152a5c0362d47e7a50e6b8d2fc01111f8939a9b3936e8480f94d37cfec3a9f",
+      "hash": "sha256:2738a2e7185ea3c1983cb3a1cde16ca63e0f3e3c986a2cb5d682bd5342d72f19",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -274,27 +266,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -320,31 +311,31 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 7,
-        "renderedTriangles": 8036
+        "draws": 6,
+        "renderedTriangles": 8371
       }
     },
     {
       "path": "shots/shared/front.png",
-      "hash": "sha256:a4875d2af69d95cd22d3bdb153e54dc841d823ce8bd45cd4b10e6ed028481fdd",
+      "hash": "sha256:ef62fdf23b3c9d3d64e61e8749e560bd9fa9d68faadd9e61f591ea2a217487a9",
       "camera": {
         "name": "front",
         "position": [
-          -0.05485057830810547,
-          15.665000247955323,
-          71.7165002822876
+          -0.28985023498535156,
+          17.225000309944154,
+          71.57399845123291
         ],
         "lookAt": [
-          -0.05485057830810547,
-          7.560000133514404,
-          0.7580995559692383
+          -0.28985023498535156,
+          7.5950001001358025,
+          0.8056001663208008
         ]
       },
       "state": {
@@ -357,27 +348,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -403,31 +393,31 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 7,
-        "renderedTriangles": 8036
+        "draws": 6,
+        "renderedTriangles": 8371
       }
     },
     {
       "path": "shots/shared/back.png",
-      "hash": "sha256:368d44466d776871df786acf3ebec90913f9e720066926f02233b047bf0d75c4",
+      "hash": "sha256:f31d9390ee4fe4102cc3254fc2d0c4c11b1fdf379d076a2d81c8c2d779cf6017",
       "camera": {
         "name": "back",
         "position": [
-          -0.05485057830810547,
-          19.280000305175783,
-          -70.20030117034912
+          -0.28985023498535156,
+          21.200000381469728,
+          -69.96279811859131
         ],
         "lookAt": [
-          -0.05485057830810547,
-          7.560000133514404,
-          0.7580995559692383
+          -0.28985023498535156,
+          7.5950001001358025,
+          0.8056001663208008
         ]
       },
       "state": {
@@ -440,27 +430,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -486,20 +475,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 7,
-        "renderedTriangles": 8036
+        "draws": 6,
+        "renderedTriangles": 8371
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:eb0dacdc08c11a8e31695119d650decb397f03f6528c2b93692b9a006c81f1e8",
+      "hash": "sha256:79841dd33d1778a7d68dff7bd1f2a44216a17d3aa0fbbb2a998d26a7c8367c19",
       "camera": {
         "name": "placement",
         "placement": true
@@ -514,27 +503,26 @@
           0
         ],
         "heading": -1.5707963267948966,
-        "meshes": 6,
-        "triangles": 8034,
+        "meshes": 5,
+        "triangles": 8369,
         "bounds": {
           "min": [
             -18.49769973754883,
-            -1.25,
-            -16.825000762939457
+            -2.4000000953674316,
+            -17.194999694824215
           ],
           "max": [
-            16.981500625610355,
-            22.850000381469727,
-            16.715299606323246
+            16.886499404907227,
+            24.100000381469727,
+            16.61529922485352
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6a8a243c-6069-4469-a3a0-4018f024843d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d2379f11-5bf3-4eb6-8832-1ed0c25435cb",
-          "worldgen:matgraph:molen.worldgen.material.slate": "8172c4e3-2ac0-4531-aab9-0091f2dc9de7",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "13732d3b-f80f-4b36-9e2e-607dc470034b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "d8f52cc5-5c23-4e36-953a-944b54979906"
+          "worldgen:matgraph:molen.worldgen.material.brick": "cc6ac3e3-e4d8-4bce-b11b-0794a896f27a",
+          "worldgen:matgraph:molen.worldgen.material.slate": "76dc2a93-d24b-4dd4-9427-352d76e6f742",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "df13ef5e-97d5-44e0-810f-1c51ad72c0c4",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "37328486-db9e-4673-8c00-30c81c31c3c2"
         },
         "loads": [
           "molen.worldgen.structure.fords_theatre"
@@ -560,15 +548,15 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 8,
-        "renderedTriangles": 8036
+        "draws": 7,
+        "renderedTriangles": 8371
       }
     }
   ],

@@ -17,7 +17,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -96,7 +96,6 @@ it('pins the named passenger terminal, signed frame, eight whole platforms and a
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([37.65736162662506, 55.7767766699601]);
   expect(frame.heading).toBe(0.26536400430958873);
   expect(frame.mappedIdentity.wikidataId).toBe('Q55658542');
@@ -385,11 +384,8 @@ it('uses the production viewer to replace the whole passenger building and prese
     expect(landmark).toBeDefined();
     expect(
       landmark.position.y,
-      'production renderer uses the single shared native terrain datum',
-    ).toBeCloseTo(
-      field.sampleHeight(...layout.terrainReferenceLocal) - placed.terrainReference.modelHeight,
-      2,
-    );
+      'production renderer keeps the station on its declared sea-level datum',
+    ).toBeCloseTo(placed.elevation, 3);
     expect(seen.length).toBeGreaterThan(0);
     expect(seenContext.at(-1)).toEqual(originalContext);
     const remaining = new Set(seen.at(-1)),

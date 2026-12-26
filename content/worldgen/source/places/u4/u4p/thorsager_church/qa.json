@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:6696db7e281a0cdc5bf23aaf8c4933e4332879cb4b4209bc174fd310d7ea85c2",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f61d18cd7c859e27ec15e25c86b47018412e88543db73d210a380e214b543a97",
+    "placementHash": "sha256:22371a36551c6ce5c219ecce1cc85ab5c5bf86289f1584cd7fb53f827c172325",
     "mapGeometryHash": "sha256:7cbc79944cd4453ecd3836b9f6fb9eba5e311f1ac6c8f83c669be51148d29914",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,93 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The native perimeter fixes the church arrangement and south porch approach. A separate render used the original Terrarium field and preserved the local grade without a ground opening. Absolute vertical registration is approximate."
+    "notes": "OSM way 224780905 v5 and the public-domain April 2009 porch photograph fix the round church and its southern entrance. The surveyed OSM cemetery path ends just short of the exact porch footprint. A narrow cobbled continuation removes a generated shrub from the photographed entry and joins the path to the doorstep at the retained pose. The byte-verified original Terrarium slope meets the rounded nave and porch without exposed underside. Some general cemetery paths still show drape seams away from the entrance. Absolute elevation, stone surfacing and cemetery details remain approximate.",
+    "reviewedOn": "2026-12-22",
+    "openMap": [
+      {
+        "ident": "way/224780905",
+        "version": 5,
+        "url": "https://www.openstreetmap.org/way/224780905/history/5"
+      },
+      {
+        "ident": "way/1136120215",
+        "version": 1,
+        "url": "https://www.openstreetmap.org/way/1136120215/history/1"
+      },
+      {
+        "ident": "way/98108504",
+        "version": 4,
+        "url": "https://www.openstreetmap.org/way/98108504/history/4"
+      }
+    ],
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-11-10",
+      "placementHash": "sha256:f61d18cd7c859e27ec15e25c86b47018412e88543db73d210a380e214b543a97",
+      "notes": "The native perimeter fixes the church arrangement and south porch approach. A separate render used the original Terrarium field and preserved the local grade without a ground opening. Absolute vertical registration is approximate."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/scandinavia/thorsager/native-paved-approach/capture.json",
+      "reportHash": "sha256:b9e19d299135e928f13dee759b1c89bb3a09bd1d3cec7beff5a597c0d28ea21d",
+      "sourceHash": "sha256:8177c81a9c0fd6ba5765884039155c1016309eb55761fda27780f11ec2fa9c8a",
+      "runtimeHash": "sha256:dd90e6b971e50c7bf656795a1f368ae2c75005ea80ef84b6b586952dbb033138",
+      "inputHash": "sha256:ba5b6f85fcd56c9730254f7a5e9123dd61e18b96a004b405b47d1c8789f24c3c",
+      "modelCheckStamp": "6d660897faf16d9f",
+      "siteGradesHash": "sha256:301d1701c0a61f374ccdd29677b78045f8aad53cbba939c38a445d94a9dcecdc",
+      "placementPavingHash": "sha256:5449130f54ed0da97054c7fbbe01a97ea05988c50bc2bdcb8ee69e0fc5c2e85c",
+      "placementPavingPatch": "thorsager-porch-cobble-connector",
+      "display": "World Explorer hardware WebGL, exact Terrarium and OSM archive, with the reviewed local paving",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "porch-from-cemetery-path",
+          "path": ".artifacts/review-resume/scandinavia/thorsager/native-paved-approach/porch-from-cemetery-path.png",
+          "hash": "sha256:5b56b71033104afd2de81c2a99a98912bcebb12165102bfd31969d6f7c056d32",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fthorsager%2Fnative-terrain%2Fpackage.json&lon=10.460771847501093&lat=56.34211385239353&alt=23.7&yaw=-1.8140873574614826&pitch=-0.10333553561698963",
+          "triangles": 4413,
+          "modelElevation": 20.036561674654095,
+          "notes": "The paved connector closes the grass strip at the doorway and clears the generated shrubs along the approach. The door remains seated at its original host elevation."
+        },
+        {
+          "name": "south-gate-and-porch-line",
+          "path": ".artifacts/review-resume/scandinavia/thorsager/native-paved-approach/south-gate-and-porch-line.png",
+          "hash": "sha256:44a81ac50825bb9f38317e51ff53d8f29e68006ed08a44b882271b38b7bba4ff",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fthorsager%2Fnative-terrain%2Fpackage.json&lon=10.46082459113721&lat=56.34201466080492&alt=23.6&yaw=-1.8376507803859912&pitch=0.004728268920947513",
+          "triangles": 4413,
+          "modelElevation": 20.036561674654095,
+          "notes": "The mapped cemetery approach meets the southern porch on the local grade. The refreshed surface closes the last gap between the mapped path and the door."
+        },
+        {
+          "name": "approach",
+          "path": ".artifacts/review-resume/scandinavia/thorsager/native-paved-approach/approach.png",
+          "hash": "sha256:b8d5f2fe49b6273aacf2f0069ef4dfe1e48ef4c1bb495f8239507aa06ce7a9b3",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fthorsager%2Fnative-terrain%2Fpackage.json&lon=10.460966860657836&lat=56.34205233578111&alt=22.737299999999998&yaw=-2.109147342483666&pitch=0.10468830026252911",
+          "triangles": 4413,
+          "modelElevation": 20.036561674654095,
+          "notes": "The brick and gray metal palette reads in daylight, and the south porch meets the grade. A drape seam is still visible on the outlying generated cemetery footpaths."
+        },
+        {
+          "name": "rear-foundation",
+          "path": ".artifacts/review-resume/scandinavia/thorsager/native-paved-approach/rear-foundation.png",
+          "hash": "sha256:a871c3887e0909a9080ba47c51779674a9b605f6e2dd31a7bdcba883d3057f28",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fthorsager%2Fnative-terrain%2Fpackage.json&lon=10.460458307789418&lat=56.34249784201596&alt=24.0373&yaw=0.9756264794428604&pitch=0.05651090606498693",
+          "triangles": 4413,
+          "modelElevation": 20.036561674654095,
+          "notes": "The circular nave and rear wings retain contact with the terrain without an underside gap. Original ground shape and neighboring paths are retained."
+        },
+        {
+          "name": "site-overview",
+          "path": ".artifacts/review-resume/scandinavia/thorsager/native-paved-approach/site-overview.png",
+          "hash": "sha256:6e8e845200fed83ac8a75c91ba2795816837cd04f8044721ff67409410a8aced",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fscandinavia%2Fthorsager%2Fnative-terrain%2Fpackage.json&lon=10.461037702944015&lat=56.34204304401622&alt=47.18078248004913&yaw=-2.2003270149659806&pitch=-0.5604446619451745",
+          "triangles": 4413,
+          "modelElevation": 20.036561674654095,
+          "notes": "The one registered landmark follows the named outline. The small apron joins the local paths and leaves the surrounding cemetery footprint and modeled church pose intact."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

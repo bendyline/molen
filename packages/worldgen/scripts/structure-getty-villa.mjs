@@ -601,7 +601,7 @@ function terrace(o, d) {
     rail(facing(o, 0, x, 89.2), 5.4, 1, d);
   }
   for (const x of [-36, 35.5]) {
-    rect(o, x - 4, 77.5, x + 4, 82.8, -9.6, 1, 'brick', brick);
+    rect(o, x - 4, 77.5, x + 4, 82.8, -10.4, 1, 'brick', brick);
     rail(facing(o, 0, x, 82.8), 8, 1, d);
   }
   rail(facing(o, 0, -1.25, 83), 48, 1, d);
@@ -655,8 +655,9 @@ function skyline(o) {
   );
   rect(o, -14, -62, 12, -36, -2.5, 1, 'marble', paving);
   pool(o, -1.2, -48.8, 2.8, 13, 0);
-  rect(o, -38, -67, -22.5, -31, -2, 10.9);
+  rect(o, -38, -67, -22.5, -31, -3, 10.9);
   hip(o, -30.25, -49, 16.5, 37, 11, 1.4, 0);
+  rect(o, -44, -67, -38, -31, -1, 1, 'marble', paving);
   rect(o, -44, -67, -38, -31, 6.08, 6.3, 'marble', marble);
   series(o, -Math.PI / 2, -43.5, -49, 34.6, 1, 4.75, 0);
   roofFace(
@@ -675,13 +676,15 @@ function skyline(o) {
   }
   rect(o, -15.2, -24, 12.5, -18, 6, 6.3, 'marble', marble);
   series(o, 0, -1.35, -18.5, 27, 1, 4.75, 0);
-  rect(o, -20.5, -18, 18.2, 77.8, -3.3, 1, 'marble', paving);
+  rect(o, -20.5, -18, 17.6, 77.8, -10, 1, 'marble', paving);
+  rect(o, -20.5, 77.8, 17.6, 78, -10, 0.5, 'brick', brick);
   rect(o, 17.6, -18, 18.2, 78, -10, 1, 'brick', brick);
   corridor(o, Math.PI / 2, -15.5, 29.5, 95, 0);
   corridor(o, -Math.PI / 2, 13.1, 29.5, 95, 0);
   corridor(o, Math.PI, -1.2, 72.7, 28.6, 0, true);
   pool(o, -1.2, 28.3, 8.4, 70, 0);
-  rect(o, -40, 77, 40, 83, 0.5, 1, 'marble', paving);
+  rect(o, -25.5, 77, 23, 83, 0.5, 1, 'marble', paving);
+  for (const x of [-36, 35.5]) rect(o, x - 4, 77.5, x + 4, 82.8, -10.4, 1, 'brick', brick);
   const f = facing(o, 0, -1.25, 82);
   for (let i = 0; i < 5; i++) {
     const x = -19.2 + i * 9.6;
@@ -771,7 +774,7 @@ export function getty(o, _frame, d = 3) {
     [-38, -55.7, -34.5, -43],
     [-26, -55.7, -22.5, -43],
   ])
-    rect(o, x0, z0, x1, z1, -2, 10.9);
+    rect(o, x0, z0, x1, z1, -3, 10.9);
   roofRing(
     o,
     [-38.5, -67.5, -22, -30.5],
@@ -785,7 +788,7 @@ export function getty(o, _frame, d = 3) {
   if (d > 1)
     for (let j = 0; j < 6; j++)
       B(o, 'marble', -30.25, 10.81, -55.5 + j * 2.4, 8.5, 0.08, 0.07, marble);
-  rect(o, -44, -67, -38, -31, 0.6, 1, 'marble', paving);
+  rect(o, -44, -67, -38, -31, -1, 1, 'marble', paving);
   rect(o, -44, -67, -38, -31, upper - 0.22, upper, 'marble', marble);
   series(o, -Math.PI / 2, -43.5, -49, 34.6, 1, 4.75, d, 'corinthian', true);
   const wf = facing(o, -Math.PI / 2, -38.03, -49);
@@ -829,8 +832,10 @@ export function getty(o, _frame, d = 3) {
         if (d > 1) window(f, xx, 2.4, 1.25, 2.3, d);
       }
   }
-  // Raised outer court: sloping independent ground remains under the built platform.
-  rect(o, -20.5, -18, 18.2, 77.8, -3.3, 1, 'marble', paving);
+  // Raised outer court: sloping independent ground remains under the built platform. Its foundation
+  // reaches the drive at the foot of the south arcade, and a brick wall closes it behind the arches.
+  rect(o, -20.5, -18, 17.6, 77.8, -10, 1, 'marble', paving);
+  rect(o, -20.5, 77.8, 17.6, 78, -10, 0.5, 'brick', brick);
   rect(o, 17.6, -18, 18.2, 78, -10, 1, 'brick', brick);
   corridor(o, Math.PI / 2, -15.5, 29.5, 95, d);
   corridor(o, -Math.PI / 2, 13.1, 29.5, 95, d);
@@ -924,7 +929,7 @@ export const gettyModel = {
   limitations: [
     'New outer-pool broad beveled coping and24jointed curved-end panels from native cleared Qualla CC0aerial and two exact native Highsmith photographer-public-domain pool views/detail. Original basin footprint/water/inner walls/straight sides and all other original geometry retained; three lower levels exact. Full fixed museum/both peristyles/roofs/pools/attached terrace retained pending broader cleared exterior review. Earlier attribution/private visitor-plan/satellite controls excluded; hidden joins, gallery depths, heights, stone profiles/panel dimensions and fine ornament remain medium-fi estimates, not surveyed geometry.',
     'Main villa, peristyles, pools and attached viewing terrace only. Modern theater, entry pavilion, cafe, auditorium, parking and separate campus buildings excluded. No artworks, vegetation, people, interiors or photographic pixels copied.',
-    'Independent unmodified USGS CA_LosAngeles_B23 raster 114605 retained. Bare-earth ground under structures is interpolated by the source; host terrain may differ. Footprint replacement remains disabled.',
+    'Independent unmodified USGS CA_LosAngeles_B23 raster 114605 retained. Bare-earth ground under structures is interpolated by the source; host terrain may differ. The placement removes the mapped museum building (see the placement report).',
     'Column capitals/fluting, painted wall panels, roof tiles, balusters and brick arcade details are simplified progressively with distance. No physical-device frame-rate measurement claimed.',
   ],
 };

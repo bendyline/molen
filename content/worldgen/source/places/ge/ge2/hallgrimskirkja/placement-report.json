@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hallgrimskirkja",
   "inputHash": "sha256:3ecdf5e9b3c005abc64d347821815b03bb2d940c80c488e60bcd27f2abd3b10a",
-  "placementHash": "sha256:58a57eb51583c637b818cbba46fd87e72040600e24775e91564b720be57388e3",
+  "sourceHash": "sha256:d986c290e419cfc4b068a083f6a1fa80c44e9543ecb5e72de4d4fd44d9aaab88",
+  "runtimeHash": "sha256:09656edc313e8a803b69d8d776afcf13cbac9ba1c6ae30463126dc53c09aa48f",
+  "placementHash": "sha256:fab1c9c62b1720fc600df4cee9bafb9778ce1aa14e8e8a6675358e6042c02a40",
   "entry": {
     "id": "hallgrimskirkja",
     "title": "Hallgrímskirkja",
@@ -201,7 +203,136 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/6184378",
-    "note": "Y = 0 is the plaza at the front door: the anchor is the tower's middle and +Z runs north-west to the plaza, the statue 54 m out on the axis. The first outline replaces the mapped church (52776564317626) and its parts, the second keeps the statue's plinth clear. No grading: the hill falls 2.4 m towards the choir, whose basement storey shows there, 0.8 m along the wings and 1.8 m towards the statue; walls go down to -4 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Y = 0 is the plaza at the front door: the anchor is the tower's middle and +Z runs north-west to the plaza, the statue 54 m out on the axis. The first outline replaces the mapped church (52776564317626) and its parts, the second keeps the statue's plinth clear. The planet ground is kept; a site grade only takes a false hump of 7 m out of the finer regional ground under the nave. The hill falls 2.4 m towards the choir, whose basement storey shows there, 0.8 m along the wings and 1.8 m towards the statue; walls go down to -4 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hallgrimskirkja",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hallgrimskirkja",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -148.5,
+    "baseElevation": 105.4,
+    "groundAtAnchor": 105.58,
+    "siteGrades": [
+      "Hallgrímskirkja, ground under the nave and choir"
+    ],
+    "planM2": 1704,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.954,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/6184378",
+          "id": 52776564317626,
+          "areaM2": 1624,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6184382",
+          "id": 52776564317630,
+          "areaM2": 687,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6184394",
+          "id": 52776564317642,
+          "areaM2": 91,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6184484",
+          "id": 52776564317732,
+          "areaM2": 91,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6184379",
+          "id": 52776564317627,
+          "areaM2": 90,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6184482",
+          "id": 52776564317730,
+          "areaM2": 82,
+          "covered": 1
+        },
+        {
+          "osm": "way/414884130",
+          "id": 35184786972962,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6184483",
+          "id": 52776564317731,
+          "areaM2": 78,
+          "covered": 1
+        },
+        {
+          "osm": "way/414884136",
+          "id": 35184786972968,
+          "areaM2": 67,
+          "covered": 1
+        },
+        {
+          "osm": "way/414884139",
+          "id": 35184786972971,
+          "areaM2": 55,
+          "covered": 1
+        },
+        {
+          "osm": "way/414884137",
+          "id": 35184786972969,
+          "areaM2": 44,
+          "covered": 1
+        },
+        {
+          "osm": "way/414884124",
+          "id": 35184786972956,
+          "areaM2": 43,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "terrainZoom": 12,
+      "gapP50": -3.46,
+      "gapP95": -1.1,
+      "gapMax": -1.03,
+      "zeroMin": -0.09,
+      "zeroP50": 0.54,
+      "zeroMax": 2.2,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 105.4,
+      "groundAtAnchor": 105.58,
+      "gapP50": -3.46,
+      "gapMax": -0.7,
+      "zeroMin": -0.09,
+      "zeroP50": 0.54,
+      "zeroMax": 2.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on relation 6184378 and its parts with an overlap of 0.954 and a centre offset of 0.1 m; the tower front faces the plaza in the north-west and the statue stands on its mapped plinth. No mapped building is left inside and no road or path crosses the plan. Ground: the finer regional terrain had a hump of up to 7 m under the nave and choir that could bury the basement windows. A site grade now gives it the planet's ground there. On both terrains the floor lies between 0.1 m below and 2.3 m above the ground along the rim, 0.54 m above it in the middle, which leaves the basement windows of the choir free, and the walls go at least 1.0 m (planet) and 0.7 m (regional) into the ground everywhere. The planet ground stays the same to 0.1 m under the church and to 0.3 m beside it. All heights here count from the ellipsoid, some 66 m above the sea-level heights of Reykjavik, for the terrain and the model alike."
 }

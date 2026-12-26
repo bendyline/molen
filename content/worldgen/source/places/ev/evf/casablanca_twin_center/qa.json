@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.casablanca_twin_center",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:8be46b8bd7a9bbb3649b85b09e2aa2876234f4c23d22dc8aa49168f97b5dce4f",
+  "sourceHash": "sha256:d1919aec1c2688fef59bdb390602c5bf8f6b9ed224ab694510d5a88b2ed2680d",
+  "runtimeHash": "sha256:52bf2dbc0f50cbb0e3042996e0623d60ff64928ed8a59295ba63b5fccd6c0c0a",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4430d7119a930dc5c0a9472135946d42825c78f66b73ae2283ff48f8be68fc3f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/towers-from-the-boulevard.png",
+      "shots/west-tower-from-the-crossing.png",
+      "shots/window-fields.png",
+      "shots/shopping-center-from-the-southeast.png"
+    ],
+    "notes": "The boulevard frame shows the picture of the photograph of 2010: two square pale towers turned slightly against each other, the left one with its blank wall toward the right one, five window columns that join into three tall fields between single rows of windows, rows of small holes at every floor and seven notches below the roof. No holes or torn faces in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:31610055f08c6f4cca64a8c39a090f7597c5b826a888f31254a9ea11ff082789",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/towers-from-the-boulevard.png",
+      "shots/shared/west-tower-from-the-crossing.png",
+      "shots/shared/window-fields.png",
+      "shots/shared/shopping-center-from-the-southeast.png"
+    ],
+    "notes": "With the shared materials the pale walls, the blue glass and the darker ground floor stay clearly apart; the thin aerials stay legible from the boulevard."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:302266b4e0a5ccea601954482fc8f0e503c31619c16ebee39e5c4e30728185dc",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/towers-from-the-boulevard.png",
+      "medium-fi/west-tower-from-the-crossing.png",
+      "medium-fi/window-fields.png",
+      "medium-fi/shopping-center-from-the-southeast.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline frames read at noon and late in both modes. The four transition frames keep the towers, the window fields and the shopping center; the farthest level joins the window rows into plain bands."
+  },
+  "captureReportHash": "sha256:4430d7119a930dc5c0a9472135946d42825c78f66b73ae2283ff48f8be68fc3f",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Both towers with their window fields and blank walls, the aerials of the West Tower, and the wedge-shaped shopping center",
+    "notes": "Order and height of the window fields, the solid margins, the storey height and the blank walls were read from the photographs. The company sign on the West Tower and the lettering of the shopping center are left out. The south fronts and the east front of the East Tower repeat the photographed ones."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four openly licensed photographs (CC BY-SA 3.0, CC BY 3.0, CC BY-SA 4.0) and OpenStreetMap for the five outlines, names, levels and height."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:abed3f9c4c0c523a518a4250e28a0d7a9777a1afea77a6f94a878c0c3ce0b060",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f717ca9903c11ace1080ccac99f490a7d6df3380fff3262408a8ae731ef42020",
+        "bytes": 18844,
+        "gzipBytes": 4881,
+        "triangles": 195,
+        "cpuBytes": 15176,
+        "gpuBytes": 15176,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8c9e0267d923ecbcec300c6db41109ecbd858767dd09731cb31ce17aabd76540",
+        "bytes": 237400,
+        "gzipBytes": 51260,
+        "triangles": 3073,
+        "cpuBytes": 231308,
+        "gpuBytes": 231308,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:3a68bf65fdc83416c0e31fd66b4bf45c140048040c32ab90c9550981d289d4d0",
+        "bytes": 670652,
+        "gzipBytes": 161522,
+        "triangles": 12627,
+        "cpuBytes": 664608,
+        "gpuBytes": 664608,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:3a68bf65fdc83416c0e31fd66b4bf45c140048040c32ab90c9550981d289d4d0",
+        "bytes": 670652,
+        "gzipBytes": 161522,
+        "triangles": 12627,
+        "cpuBytes": 664608,
+        "gpuBytes": 664608,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/towers-from-the-boulevard.png, medium-fi/west-tower-from-the-crossing.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The ground follows laser heights of the streets west of the towers; the blocks east of them have no measured height and follow an even slope.",
+    "The south fronts, the east front of the East Tower and most of the shopping center are not shown by open photographs and follow the photographed parts.",
+    "The planted terraces between the shopping center and the towers are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:8be46b8bd7a9bbb3649b85b09e2aa2876234f4c23d22dc8aa49168f97b5dce4f",
+    "sourceHash": "sha256:d1919aec1c2688fef59bdb390602c5bf8f6b9ed224ab694510d5a88b2ed2680d",
+    "runtimeHash": "sha256:52bf2dbc0f50cbb0e3042996e0623d60ff64928ed8a59295ba63b5fccd6c0c0a",
+    "placementHash": "sha256:f689a2fc3cb846e3365ca455dcb04641a1b87be3797eb6bf62eeeb2964c8f355",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "casablanca.twin.center",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:6a4f1f1d1c145cdc74eca4bcc5814c1213bb2113aa7c1c26f83e05d3221f1808",
+    "notes": "The five mapped outlines (both towers and the three parts of the shopping center) are covered with an overlap of 0.948 and a center offset of 0.1 m; exactly these five buildings go, and no street crosses the model. The ground now follows laser heights of NASA's satellite ICESat-2 from 2019, which read the open streets west of the towers at 23.3 to 24.8 m; before, the terrain held roofs as ground and rose to 51 m under the West Tower. The street heights of 30 to 35 m, on which the earlier level of 33.5 m rested, came from the same terrain and were too high as well. Model zero moves to 24.3 m, the measured level of the boulevard in front, and lies within 0.3 m below and 0.4 m above the drawn ground, the same on both terrains. The walls reach at least 4.6 m into the ground along the whole rim."
+  }
+}

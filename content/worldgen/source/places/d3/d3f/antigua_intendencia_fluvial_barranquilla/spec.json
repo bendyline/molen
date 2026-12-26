@@ -9,28 +9,28 @@
     "longitude": -74.77583259,
     "latitude": 10.98578333
   },
-  "visualBrief": "The restored pale-blue Republican-era port office has white trim, tall glazed bays, a four-column canal-facing balcony, and a red clay hipped roof.",
+  "visualBrief": "Two-storey river port office of 1926 to 1928: light blue walls, white banded corners and pilasters, a white cornice and a parapet with piers round a steep red hip roof. Toward the canal a portico of paired square pillars carries a balcony; toward the plaza stands a walled porch with its own balcony. Both short sides have a small balcony over a door.",
   "size": [
-    21.27999973297119,
-    9.860000371932983,
-    17.980000495910645
+    24,
+    15.899999976158142,
+    21.010000228881836
   ],
   "actualBounds": {
     "min": [
-      -10.609999656677246,
-      -0.7200000286102295,
-      -9.0600004196167
+      -11.899999618530273,
+      -1.899999976158142,
+      -10.949999809265137
     ],
     "max": [
-      10.670000076293945,
-      9.140000343322754,
-      8.920000076293945
+      12.100000381469727,
+      14,
+      10.0600004196167
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Y is up. +Z faces the Caño de las Compañías across the promenade. +X follows the long northwest edge toward the north-northeast.",
-    "origin": "Mapped named feature point at the building center with the model datum near the visual front threshold."
+    "origin": "Mapped name point at the middle of the building. Height 0 is the foot of the white plinth."
   },
   "sourceFacts": {
     "constructionPeriod": [
@@ -41,7 +41,7 @@
     "restored": 2014,
     "storeys": 2,
     "mappedWay": 676847544,
-    "roofHeightBasis": "Approximate two-storey heritage envelope inferred from exterior views and mapped proportions"
+    "roofHeightBasis": "Solve of two open photographs with the mapped length of 21.9 m as scale: parapet 10.3 m, ridge 14.0 m"
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -51,7 +51,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -63,16 +63,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -93,57 +83,57 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/676847544",
     "orientationPolicy": "approximate-visualization",
-    "note": "Exact W676847544 and the same-ID named point locate the independent rectangular shell. The historic broad balcony frontage faces across the retained promenade toward Caño de las Compañías."
+    "note": "The rectangle of W676847544 holds the body and the canal portico. The portico of paired pillars faces the canal (+Z), the walled porch faces the plaza (-Z)."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior elevations, colored finishes, trim depth and tile pitch are medium-fi estimates based on reference views.",
-    "The site uses the ordinary retained PMTiles ground with effective zoom-13 elevation; the rear terrain is higher than the canal-facing threshold.",
-    "The nearby public promenade, canal, Avenida Carrera 46 and Transmetro corridor remain independent."
+    "Heights and the depth of the body come from a solve of two photographs and may be off by about half a meter.",
+    "No open photograph shows the north side. It repeats the south side, as the published description says that opposite fronts are alike.",
+    "Capitals, pierced panels and window bars are simplified. Air-conditioning units, lamps in the street and plants are left out."
   ],
   "qaCameras": [
     {
-      "name": "canal-facing",
+      "name": "canal-portico-corner",
       "position": [
-        18,
-        12,
-        34
+        -22,
+        2.2,
+        24
       ],
       "lookAt": [
-        0,
-        3.8,
-        1
+        -1,
+        5,
+        3
       ],
-      "fov": 45
+      "fov": 46
     },
     {
-      "name": "cornice-and-roof",
+      "name": "plaza-front",
       "position": [
-        -15,
-        23,
-        -28
+        2.5,
+        1.8,
+        -31
+      ],
+      "lookAt": [
+        0.1,
+        5.6,
+        -9
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roof-and-parapet",
+      "position": [
+        20,
+        19,
+        25
       ],
       "lookAt": [
         0,
-        4,
+        6,
         0
       ],
-      "fov": 50
-    },
-    {
-      "name": "canal-entry",
-      "position": [
-        0,
-        3,
-        20
-      ],
-      "lookAt": [
-        0,
-        3.1,
-        7
-      ],
-      "fov": 47
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -164,29 +154,19 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "tile_flat",
+        "graph": "tile_ceramic",
         "roughness": 0.87
-      },
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_ashlar",
-        "roughness": 0.88
       },
       "sash": {
         "slot": "trim",
-        "graph": "wood_plain",
-        "roughness": 0.72
-      },
-      "railing": {
-        "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.72,
-        "metallic": 0.24
+        "metallic": 0.1
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.28,
+        "roughness": 0.3,
         "metallic": 0.05
       }
     },
@@ -206,29 +186,19 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_flat",
+            "graph": "tile_ceramic",
             "roughness": 0.87
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.88
           },
           "sash": {
             "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.72
-          },
-          "railing": {
-            "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.72,
-            "metallic": 0.24
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.28,
+            "roughness": 0.3,
             "metallic": 0.05
           }
         },
@@ -249,29 +219,19 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_flat",
+            "graph": "tile_ceramic",
             "roughness": 0.87
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.88
           },
           "sash": {
             "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.72
-          },
-          "railing": {
-            "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.72,
-            "metallic": 0.24
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.28,
+            "roughness": 0.3,
             "metallic": 0.05
           }
         },
@@ -283,10 +243,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4680,
-    "vertices": 9362,
-    "materials": 7,
-    "bytes": 397360,
-    "sha256": "sha256:80415c21b163230f0044eeadc53941e9d603892eeda0d6217c26f7420a00e7c3"
+    "triangles": 7790,
+    "vertices": 15870,
+    "materials": 5,
+    "bytes": 668056,
+    "sha256": "sha256:9692e6fbcb0f2ad7f07ebcb20aa35574cac76db5d73176f82727d10c616e0679"
   }
 }

@@ -9,22 +9,22 @@
     "longitude": 101.66782513260841,
     "latitude": 3.178996163636127
   },
-  "visualBrief": "Silvery seed roof with three swept aluminium sleeves, dark recessed slots, undulating bronze-gray shades across the southwest glazed wall, and two distinct public approaches.",
+  "visualBrief": "One long silver shell with a dark diamond grid that curls to the ground at both ends like a rubber seed, over a lower shell on each side; a dark glass front with stepped bands, two pale shafts and the name toward the park; loading decks and a round ramp on the other side.",
   "size": [
-    161.6841812133789,
-    43.975000739097595,
-    308.6999969482422
+    161.15655517578125,
+    60.65009069442749,
+    312.4700622558594
   ],
   "actualBounds": {
     "min": [
-      -81.44499206542969,
-      -0.8999999761581421,
-      -149.8000030517578
+      -81.19999694824219,
+      -4.599999904632568,
+      -166.60000610351562
     ],
     "max": [
-      80.23918914794922,
-      43.07500076293945,
-      158.89999389648438
+      79.95655822753906,
+      56.05009078979492,
+      145.87005615234375
     ]
   },
   "nativeAxes": {
@@ -33,20 +33,15 @@
     "origin": "North visitor sill near 63.70 m in the World Explorer terrain frame."
   },
   "sourceFacts": [
-    "RSP identifies the rubber-seed form, which houses eleven exhibition halls across three main levels.",
-    "The operator identifies opposite north and south public arrival points and rear loading ramps. Songket weaving informs the aluminum diamond pattern.",
-    "The December 8 map establishes a roughly 286.6 by 100.9 m core roof plan, with attached canopy and service terraces extending beyond it."
+    "Published descriptions give the shape of a rubber seed, diamond motifs from songket weaving, eleven halls on three double-height levels, building from December 2012 to December 2016 and the handover on 8 August 2017.",
+    "Open photographs of 2020, 2025 and 2026 by Renek78 and *angys* show both ends, the glass front toward the park in the north-east, the loading decks toward MATRADE in the south-west and the canopy at the north drive.",
+    "The map gives the outlines of the main roof, 286 by 101 m, of the two lower roofs, the canopy, the loading decks and the ramp."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -86,68 +81,72 @@
     "note": "Reviewed 2017 MITEC exhibition complex with its own attached north canopy, southwest curtain wall and rear loading terraces. Main roof and its side parts are distinct from MATRADE and MITI facilities. The two mapped end roof lips of OSM way 498363051 set the 42.07° east-of-south orientation."
   },
   "fidelityTarget": "medium-fi",
+  "mediumFiContext": {
+    "scale": 2.4
+  },
   "fidelityStatus": "approved-preview",
   "limitations": [
-    "Exterior medium-fi. The 43 m maximum roof height is an existing visual envelope estimate. Published floor and rigging clearances constrain proportions without establishing the overall survey height.",
-    "Entrances and service surfaces use approximate grades from 30 m bare earth and completed site photographs.",
-    "The separate northwest garage ramp, adjacent MATRADE and MITI buildings, existing public and service routes, and waterways remain part of the native scene."
+    "No published height was found. The crest of 56 m and the lower roofs of 37 to 44 m are measured in photographs against the mapped width, good to about 4 m.",
+    "The silver panels are drawn as facets of about 4 by 7 m; the finer joints inside each diamond are left out.",
+    "The loading decks are seen in one aerial photograph; the number of gates and the ramp levels are representative.",
+    "MATRADE, MITI, the park, its basin and all streets stay on the map."
   ],
   "qaCameras": [
     {
-      "name": "seed-roof-and-curtain-wall",
+      "name": "glass-front-from-the-park",
       "position": [
-        -165,
-        84,
-        193
+        285,
+        46,
+        -70
       ],
       "lookAt": [
-        0,
-        19,
-        4
+        24,
+        18,
+        2
       ],
-      "fov": 49
+      "fov": 40
     },
     {
-      "name": "north-glazing",
+      "name": "south-east-end",
       "position": [
-        -5,
-        2.43,
-        -184
+        -18,
+        2,
+        236
       ],
       "lookAt": [
-        -1,
-        13.3,
-        -142
+        -4,
+        28,
+        140
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "south-covered-entrance",
+      "name": "from-the-north-in-the-air",
       "position": [
-        -29,
-        1.53,
-        181
+        -115,
+        150,
+        -330
       ],
       "lookAt": [
-        -16,
-        5.3,
-        146
+        -4,
+        12,
+        -10
       ],
-      "fov": 55
+      "fov": 44
     },
     {
-      "name": "east-aluminium-sleeves",
+      "name": "loading-side",
       "position": [
-        121,
-        5.8,
-        60
+        -215,
+        60,
+        -165
       ],
       "lookAt": [
-        57,
-        15.3,
-        30
+        -22,
+        14,
+        -10
       ],
-      "fov": 51
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -161,30 +160,25 @@
         "graph": "concrete_plain",
         "roughness": 0.87
       },
-      "roof": {
+      "shell": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.77
+        "localRef": "palette:#fefefe",
+        "name": "Silver shell panels",
+        "roughness": 0.48,
+        "metallic": 0.2
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.58,
-        "metallic": 0.26
+        "metallic": 0.15
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Cool curtain glazing",
-        "roughness": 0.32,
-        "metallic": 0.21
-      },
-      "shade": {
-        "slot": "trim",
-        "localRef": "palette:#ffffff",
-        "name": "Champagne anodised sunshades",
-        "roughness": 0.63,
-        "metallic": 0.23
+        "name": "Dark curtain glazing",
+        "roughness": 0.22,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -196,30 +190,25 @@
             "graph": "concrete_plain",
             "roughness": 0.87
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.77
+            "localRef": "palette:#fefefe",
+            "name": "Silver shell panels",
+            "roughness": 0.48,
+            "metallic": 0.2
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.58,
-            "metallic": 0.26
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Cool curtain glazing",
-            "roughness": 0.32,
-            "metallic": 0.21
-          },
-          "shade": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "name": "Champagne anodised sunshades",
-            "roughness": 0.63,
-            "metallic": 0.23
+            "name": "Dark curtain glazing",
+            "roughness": 0.22,
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -232,30 +221,25 @@
             "graph": "concrete_plain",
             "roughness": 0.87
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.77
+            "localRef": "palette:#fefefe",
+            "name": "Silver shell panels",
+            "roughness": 0.48,
+            "metallic": 0.2
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.58,
-            "metallic": 0.26
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Cool curtain glazing",
-            "roughness": 0.32,
-            "metallic": 0.21
-          },
-          "shade": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "name": "Champagne anodised sunshades",
-            "roughness": 0.63,
-            "metallic": 0.23
+            "name": "Dark curtain glazing",
+            "roughness": 0.22,
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -266,10 +250,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 41828,
-    "vertices": 103572,
-    "materials": 5,
-    "bytes": 4233740,
-    "sha256": "sha256:fffffa59710ba5fb6bc5304abc61ac5acfc6f4572f20e61e03317c9be77ff5ec"
+    "triangles": 30500,
+    "vertices": 81360,
+    "materials": 4,
+    "bytes": 3297700,
+    "sha256": "sha256:f494e863cb403b05c29dd3daa472f9ab38a7bd9dfdd6f6849209d39f4b58be9b"
   }
 }

@@ -24,6 +24,10 @@ const pale = rgb('c0a181');
 const ochre = rgb('a78460');
 const deep = rgb('6a5140');
 const door = rgb('9b6d57');
+/** The minaret goes this deep, below the court in front of its plinth. */
+const FOOT = -2.4;
+/** Ruin walls and pier stubs go this far below the ground beside them. */
+const FEET = 1;
 const rubble = ['b19878', 'ac9376', 'a58b6d', 'c0a787'].map(rgb);
 const [ex, ez] = site.east;
 const [sx, sz] = site.south;
@@ -42,12 +46,12 @@ for (const {
   along: [x, z],
   height,
 } of site.terrainSamples) {
-  if (x === -23) gridRows.push({ z, height: [] });
+  if (x === -27.5) gridRows.push({ z, height: [] });
   gridRows.at(-1).height.push(height - site.terrainDatum);
 }
 function terrainY(x, z) {
   const section = x < 0 ? 0 : 1;
-  const t = Math.max(0, Math.min(1, (x + (section === 0 ? 23 : 0)) / 23));
+  const t = Math.max(0, Math.min(1, (x + (section === 0 ? 27.5 : 0)) / 27.5));
   const sample = (row) => row.height[section] * (1 - t) + row.height[section + 1] * t;
   const high = gridRows.findIndex((row) => z <= row.z);
   if (high === 0) return sample(gridRows[0]);
@@ -84,7 +88,7 @@ function actualArchedReveal(out, F, u, width, spring, head, level) {
 function frontElevation(out, F, level) {
   const u = F.length / 2;
   const half = 0.8,
-    base = -1.22,
+    base = FOOT,
     top = 24.53;
   fbox(out, 'ashlar', F, 0, u - half, base, top, -0.81, 0, sand);
   fbox(out, 'ashlar', F, u + half, F.length, base, top, -0.81, 0, sand);
@@ -161,9 +165,9 @@ function frontElevation(out, F, level) {
 }
 
 function tower(out, level) {
-  box(out, 'ashlar', -3.25, -2.36, -3.25, 2.44, -1.22, 24.53, ochre);
-  box(out, 'ashlar', 2.36, 3.25, -3.25, 2.44, -1.22, 24.53, sand);
-  box(out, 'ashlar', -2.36, 2.36, -3.25, -2.34, -1.22, 24.53, sand);
+  box(out, 'ashlar', -3.25, -2.36, -3.25, 2.44, FOOT, 24.53, ochre);
+  box(out, 'ashlar', 2.36, 3.25, -3.25, 2.44, FOOT, 24.53, sand);
+  box(out, 'ashlar', -2.36, 2.36, -3.25, -2.34, FOOT, 24.53, sand);
   const face = wallFace(plan(-3.25, 3.25), plan(3.25, 3.25));
   frontElevation(out, face, level);
   box(out, 'rubble', -3.23, 3.24, -3.23, 3.24, 24.17, 24.58, ochre);
@@ -190,16 +194,30 @@ function tower(out, level) {
   }
 }
 
+/** The plinth at the foot of the minaret and the steps from the court up to its door. */
+function plinth(out, level) {
+  box(out, 'rubble', -6.1, 6.9, -2.5, 4.15, FOOT, 0, rubble[0]);
+  if (level === 0) return;
+  const rise = 0.2,
+    tread = 0.3;
+  for (let i = 1; i <= 5; i++) {
+    const z = 4.15 + (i - 1) * tread;
+    box(out, 'relief', -1.2, 1.2, z, z + tread, FOOT, -i * rise, pale);
+  }
+  box(out, 'relief', -1.15, 1.15, 3.25, 3.86, -0.1, 0.185, pale);
+  box(out, 'relief', -1.15, 1.15, 3.25, 3.55, -0.1, 0.37, pale);
+}
+
 function wallSegment(out, a, b, height, width, variant) {
   const y0 = terrainY(...a),
     y1 = terrainY(...b);
   beam(
     out,
     'rubble',
-    point(a[0], y0 + height * 0.35, a[1]),
-    point(b[0], y1 + height * 0.35, b[1]),
+    point(a[0], y0 + (height - FEET) / 2, a[1]),
+    point(b[0], y1 + (height - FEET) / 2, b[1]),
     width,
-    height * 1.3,
+    height + FEET,
     rubble[variant % rubble.length],
   );
 }
@@ -284,7 +302,7 @@ function connectedRuins(out, level) {
         x + w,
         z - w * 0.86,
         z + w * 0.86,
-        y - 0.32,
+        y - FEET,
         y + h,
         rubble[(r * 3 + c) % rubble.length],
       );
@@ -295,6 +313,7 @@ function connectedRuins(out, level) {
 function build(sink, level) {
   const out = withFootprintCaps(sink);
   tower(out, level);
+  plinth(out, level);
   connectedRuins(out, level);
 }
 

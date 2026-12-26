@@ -9,10 +9,10 @@
     "longitude": 2.1943,
     "latitude": 41.40252
   },
-  "visualBrief": "A lifted cubic stack stands behind lime-green steel braces. The two sun-facing elevations use different lightweight ETFE cushions, with a triangular diaphragm on the southeast and vertical cushions on the southwest.",
+  "visualBrief": "A 44 m cube of offices hung from four green steel frames, with a different skin on every side: a net of silver and olive air cushions around open bays to the southeast, blue glass behind the end frame to the northeast, dark walls behind an open green net to the northwest, and upright cloud cushions to the southwest.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces southeast through the triangular ETFE diaphragm. Local -X faces southwest through the vertical ETFE cushions.",
+    "front": "Local +Z faces southeast through the net of triangular ETFE cushions. Local +X faces northeast with the glass front and the end frame, -Z northwest with the open net, -X southwest with the upright cushions.",
     "origin": "Local model grade beneath the draft site anchor"
   },
   "sourceFacts": {
@@ -24,27 +24,32 @@
     "structuralFrames": 4,
     "publishedSteelSpanMeters": 40
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Drawn from published dimensions, the mapped outline and openly licensed photographs. The layout of the southeast net is read from the photographs row by row.",
   "referencePages": [
     "https://www.arquitecturacatalana.cat/en/works/edifici-mediatic",
     "https://arquitecturaviva.com/works/media-tic-building",
-    "https://multimedia.3m.com/mws/media/708235O/freestyle-membrane-architecture.pdf#page=11",
-    "https://bcnsostenible.cat/en/web/punt/edifici-media-tic",
-    "https://commons.wikimedia.org/wiki/File:Barcelona_-_Edifici_Media-TIC.jpg",
-    "https://mapcarta.com/W208429163",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_-_Cibern%C3%A0rium-Edificio_MediaTIC_5.jpg",
+    "https://commons.wikimedia.org/wiki/File:BCN_-_POBLE_NEU_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_-_Cibern%C3%A0rium-Edificio_MediaTIC_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_-_Cibern%C3%A0rium-Edificio_MediaTIC_2.jpg",
+    "https://www.flickr.com/photos/129231073@N06/36659704273/",
+    "https://www.flickr.com/photos/129231073@N06/37329140221/",
+    "https://www.flickr.com/photos/129231073@N06/37329138771/",
+    "https://www.flickr.com/photos/jointhedots/5545008512/",
+    "https://www.openstreetmap.org/way/208429163",
     "https://whc.unesco.org/en/statesparties/es/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       2.1943,
       41.40252
     ],
     "heading": 0.785,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W208429163",
+    "source": "https://www.openstreetmap.org/way/208429163",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap W208429163 names the building at Carrer de Roc Boronat and Sancho de Ávila. The ETFE supplier and architectural record identify the two sun-facing façades and establish an initial southeast bearing for the diaphragm. A city directory entrance pin lies east of the named building reference. Exact block edges and face bearings require map and native review."
+    "note": "The anchor is the middle of the mapped outline and the heading follows its sides. The architects' accounts put the net of triangular cushions on the southeast side and the upright cushions on the southwest side; the photographs show how the other two adjoin."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -99,85 +104,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior includes the open lower passage, the exposed steel framework and the distinct cushion systems. The exterior colors describe daytime appearance. The cushion control system, exposed services and interior rooms are outside the model.",
-    "The canopy shapes and truss sections are interpretations within the published cube. Native ground and block-edge checks remain pending."
+    "The knots of the southeast net are measured in a photograph that is almost square on. The hollows of the olive cushions are drawn a little shallower than they look there, and the holes of the perforated ground-floor wall are left out.",
+    "No open photograph of the southwest side was found. Its upright cushions follow the published description, their number and width are estimated.",
+    "Roof panels, plant room and the shaded ground floor are drawn from the description in simple shapes. Rooms, lettering and lighting are left out."
   ],
   "qaCameras": [
     {
-      "name": "two-sun-facing-skins",
+      "name": "southeast-net",
       "position": [
-        -61,
-        35,
-        78
+        4,
+        7,
+        76
+      ],
+      "lookAt": [
+        0,
+        17.5,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east-corner",
+      "position": [
+        60,
+        14,
+        58
       ],
       "lookAt": [
         0,
         17,
         0
       ],
-      "fov": 53
+      "fov": 44
     },
     {
-      "name": "open-lower-passage",
+      "name": "north-corner",
       "position": [
-        17,
-        4.2,
-        37
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 60
-    },
-    {
-      "name": "bare-north-frame",
-      "position": [
-        64,
-        49,
-        -71
-      ],
-      "lookAt": [
-        0,
-        19,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "roof-and-vertical-cushions",
-      "position": [
-        -65,
-        78,
-        -26
-      ],
-      "lookAt": [
-        0,
+        56,
         18,
+        -60
+      ],
+      "lookAt": [
+        0,
+        17,
         0
       ],
-      "fov": 57
+      "fov": 46
+    },
+    {
+      "name": "southwest-cushions-and-roof",
+      "position": [
+        -66,
+        58,
+        44
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    44,
-    38.36999970674515,
-    44
+    44.63999938964844,
+    39.01444852352142,
+    44.34000015258789
   ],
   "actualBounds": {
     "min": [
-      -22,
-      -0.550000011920929,
-      -22
+      -22.31999969482422,
+      -0.8999999761581421,
+      -22.100000381469727
     ],
     "max": [
-      22,
-      37.81999969482422,
-      22
+      22.31999969482422,
+      38.11444854736328,
+      22.239999771118164
     ]
   },
   "sharedSurfaces": [
@@ -203,10 +209,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2928,
-    "vertices": 6336,
+    "triangles": 11800,
+    "vertices": 27164,
     "materials": 6,
-    "bytes": 266776,
-    "sha256": "sha256:858b413f52adcb7f2b315668e7229449325f589ced5911d711e1548c8c3f9016"
+    "bytes": 1123128,
+    "sha256": "sha256:63c9cd0f57aa363ee560b92e32dbb2ed4b58924744ecf988ffd61575f20f5fdb"
   }
 }

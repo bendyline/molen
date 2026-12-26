@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.larnach_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.larnach_castle",
-    "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad"
+    "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9"
   },
-  "sourceHash": "sha256:c1ec03f02ce85171d350023366a4b53636ce0744b57f56f3f91da5e5bd88052b",
-  "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:ed7c8ea2d3281a31715220297c0185f2b9b105ce55f1b3ea75f316a05b34eb91",
+  "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
-      "bytes": 71544,
-      "gzipBytes": 20824,
-      "triangles": 808,
-      "cpuBytes": 66556,
-      "gpuBytes": 66556,
+      "hash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
+      "bytes": 81428,
+      "gzipBytes": 23033,
+      "triangles": 920,
+      "cpuBytes": 76444,
+      "gpuBytes": 76444,
       "errorMeters": 1.8,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:83f7e7b4efcd89018f1b4ef0a58c2d09af33d6024c5487d5f62ebf453a451442",
-      "bytes": 322408,
-      "gzipBytes": 76686,
-      "triangles": 3751,
-      "cpuBytes": 316200,
-      "gpuBytes": 316200,
+      "hash": "sha256:ae981e6541e66d77cbc5c9573383875838bfb809d07f33752d2e0cd0f72ae5dd",
+      "bytes": 336688,
+      "gzipBytes": 79454,
+      "triangles": 3905,
+      "cpuBytes": 330480,
+      "gpuBytes": 330480,
       "errorMeters": 0.75,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1c5fe19db8d41e7adc8ecebadc04c522d0bdbb3ae53b571708ed50fda381faa2",
-      "bytes": 1204728,
-      "gzipBytes": 270543,
-      "triangles": 14399,
-      "cpuBytes": 1198476,
-      "gpuBytes": 1198476,
+      "hash": "sha256:1648c6b286ecddce5c98e25bbe64ea4098f0d488b31c6e48b224712a0a937d31",
+      "bytes": 1175392,
+      "gzipBytes": 265205,
+      "triangles": 14041,
+      "cpuBytes": 1169148,
+      "gpuBytes": 1169148,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
-      "bytes": 3459964,
-      "gzipBytes": 734554,
-      "triangles": 40743,
-      "cpuBytes": 3453684,
-      "gpuBytes": 3453684,
+      "hash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
+      "bytes": 3990004,
+      "gzipBytes": 841353,
+      "triangles": 46733,
+      "cpuBytes": 3983724,
+      "gpuBytes": 3983724,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ee27a42a9fafb195ce6a0aa3aa2a8094d89b9eb6f6e6d9565178eecda03f5cdb",
+      "hash": "sha256:a22d44cd1dae396aef6d41d0cadd1b4c572af26b9ad35c8a1e74a543ed51a379",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -121,23 +129,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bb8fece22ccde2a90624fac140d641572aa52a4bcf32352954ab7f5cf84ab105",
+      "hash": "sha256:726cc9e9e9733e16f4d0d3a521a2fb8c3b98a1bdcea6ff1a8eaf94735ce8fb78",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -161,23 +177,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0ea5509ed8a950c4ff7a7da5eac26b2a64d917d1e595e7f44c4814c8be1608f4",
+      "hash": "sha256:72b549c15a2f206d6dda14e4368cb981bb48be1aa379e1cf6a3846c6acbc3a00",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -201,23 +225,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e2f15fe8852e747bb901031519ae8df782e4586f2a537f13b436ff3214ee9c3c",
+      "hash": "sha256:38aaa7ccb51d1da1daf6ee930b0d09b6e9f717c14c6d74a907cb7e4f86d0b408",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -241,23 +273,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:24d3368fcbe933d4e98aec8f4307541442b8620ecf5452abbd6f53a758a6d1e0",
+      "hash": "sha256:4fb4be3123bf04940a09b61e6cc51ac173142b6ce05ffd440ecf64adaf67ce83",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:83f7e7b4efcd89018f1b4ef0a58c2d09af33d6024c5487d5f62ebf453a451442",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:ae981e6541e66d77cbc5c9573383875838bfb809d07f33752d2e0cd0f72ae5dd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9993,
+        "triangles": 10147,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -281,23 +321,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2dcaef5ef43cb68ec9cc10245c9e1863a08acef320534f7ffc01d97996d69291",
+      "hash": "sha256:c2645cf93351687e9179f7cae7cc79e46976b7b72ff0ef0392a9e93617fc9aa0",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:83f7e7b4efcd89018f1b4ef0a58c2d09af33d6024c5487d5f62ebf453a451442",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:ae981e6541e66d77cbc5c9573383875838bfb809d07f33752d2e0cd0f72ae5dd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9993,
+        "triangles": 10147,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -321,23 +369,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8fd5ffc3c526e3057fc27dca87d143ae41592a15915d910547e35d265dde71b8",
+      "hash": "sha256:33abfc752f79ef943892bd181df6998dcb070aa462033dc3115a16938ca3e2ab",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:83f7e7b4efcd89018f1b4ef0a58c2d09af33d6024c5487d5f62ebf453a451442",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:ae981e6541e66d77cbc5c9573383875838bfb809d07f33752d2e0cd0f72ae5dd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9993,
+        "triangles": 10147,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -361,23 +417,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ffcee1e9b18a2446e8bafcb10ccb686299d4c4aafa17626d0b45ee4fa9ea917d",
+      "hash": "sha256:3bd657eb0649f0523b243214b48427698818e1f0b11cfc2a59248d8d1aae6a6a",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:83f7e7b4efcd89018f1b4ef0a58c2d09af33d6024c5487d5f62ebf453a451442",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:ae981e6541e66d77cbc5c9573383875838bfb809d07f33752d2e0cd0f72ae5dd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9993,
+        "triangles": 10147,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -401,23 +465,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a43f74dbd6a5c3c96f89e08be5f9e957485a0c588ba6fad2bc3fe62625660284",
+      "hash": "sha256:d97b2440336e3d3ce2dc409371585b185887a25d77ffa0f0de06e06ffca2c62b",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7050,
+        "triangles": 7162,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -441,23 +513,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8957e548a333cbe9f3f51ec552aafb6173e27ecf04d8462fa05e4a89f90e740c",
+      "hash": "sha256:c89b36abcfcf8d1c2a382a1f114a56e855ba80a2e9f251979447c54a3f2e46e5",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7050,
+        "triangles": 7162,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -481,23 +561,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6f716d96c3b8eeab030deb973586683458e48b2c16f32ee1e364a406dc8e6912",
+      "hash": "sha256:dcb96b8c815574dfdccdbbdfe2e777d60d51a0db80128a1caf4acb53a1c7126b",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7050,
+        "triangles": 7162,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -521,23 +609,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e27bc440e7490f807421a66080c317f55fb79fa6382503f5ade1f38a1e4139ce",
+      "hash": "sha256:206f80eddb545f55bce6b6978698fd73807642e6027b41ea920a5d353a27e02f",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7050,
+        "triangles": 7162,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -561,23 +657,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c7a375d9eb971607cc9a2d5f6e968a8d383131c3bad5ae861ffe8211be3ac129",
+      "hash": "sha256:d214679a7452430a64f26373e08f13c7087fcfa73c01e87ed1fb179d661c4d6b",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 810,
+        "triangles": 922,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -601,23 +705,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-main-house-ballroom-and-rear-wing.png",
-      "hash": "sha256:220d92db553f9bfa65d9ad7a3ab0056394025210197a19eee2a8cd64495a8834",
+      "hash": "sha256:6a0882afe806dc3bffeec8410e1f26ef7a8425c268aa0524d4f2ac77950e2fa0",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -641,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-tower-arched-entrance-steps-and-glazed-verandas.png",
-      "hash": "sha256:9127c0b557ad4a2160fe7ab06555c6f798c28fd4f4df0d04d6f38e34f9444bbd",
+      "hash": "sha256:33ab08bd21e8a12a3529e59308086e34199305e251021d351c69a4da8d3312d9",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -681,23 +801,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-footprint-ballroom-and-connected-north-extension-plan.png",
-      "hash": "sha256:e9d4b535f9906d1da6827a18b525f81ea5fe30ab25eef727213a59c1af3de482",
+      "hash": "sha256:6334e22d48f89231a7cf73088d971a9282b88392e248299ed9615e2ddbd83458",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -721,23 +849,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-veranda-ironwork-masonry-and-tower-windows.png",
-      "hash": "sha256:d5dbce74f92db4f8393fd2d44454921b4e024fa14dd2415f5ad9e6e398bf677b",
+      "hash": "sha256:ff11b466c40e90b6f27ba3a30fec141160f83e7e5828183d066437dcc2ca083d",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -761,23 +897,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-attached-ballroom-and-connector.png",
-      "hash": "sha256:3058090cfcaed2d4cb15d102c00061dba6c8b4b26969aa63de8aff0848a08912",
+      "hash": "sha256:e8d3c395d2a8e463173babb51724710673da3db42cf45866fb8f3989abdc51ae",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -801,23 +945,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0f7b621350059224d3bd2d8cc416c9d4dcde042b7623522a6c216063cca1961d",
+      "hash": "sha256:fe046ccec413159c934c99e72ec63af3eda8d7afd1106a2c92f38a640932c88e",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:24130c3ac69df1ed0e42af48404efd8c93563068e73f5ece711801a2336a7480",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:4470534aa648c6f37ec5ce949c87d9771ded4eb4ce38c06f665d19f3f35ff194",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7050,
+        "triangles": 7162,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -841,23 +993,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2dcaef5ef43cb68ec9cc10245c9e1863a08acef320534f7ffc01d97996d69291",
+      "hash": "sha256:c2645cf93351687e9179f7cae7cc79e46976b7b72ff0ef0392a9e93617fc9aa0",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:83f7e7b4efcd89018f1b4ef0a58c2d09af33d6024c5487d5f62ebf453a451442",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:ae981e6541e66d77cbc5c9573383875838bfb809d07f33752d2e0cd0f72ae5dd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9993,
+        "triangles": 10147,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -881,23 +1041,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c575449da1e785c554cd9b032831edb3f4be6bce32ba3416a514c3fcebb086aa",
+      "hash": "sha256:e9ff1e0f7f8259544c30c5039d2ae75cb82103feba595182d072a876f8cc26a5",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:1c5fe19db8d41e7adc8ecebadc04c522d0bdbb3ae53b571708ed50fda381faa2",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:1648c6b286ecddce5c98e25bbe64ea4098f0d488b31c6e48b224712a0a937d31",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20641,
+        "triangles": 20283,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -921,23 +1089,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f648335e01a36aa4dd5712a1517f4f21ecce6581897c4e0f2b099eebc0b81753",
+      "hash": "sha256:610fde887c929f9674d64a366d8707fe668c540771888ead7b805dc90229ceee",
       "state": {
         "assetId": "molen.worldgen.structure.larnach_castle",
-        "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
-        "lodHash": "sha256:ce6c4045f5d2c3413a10f488f6acd5c3cce7074e10a0d14510cd4ed665d37e15",
+        "runtimeHash": "sha256:03bf59879c7d239c69792adc672c35c5ae2ba97d446af40ba874dc48b9b011a9",
+        "lodHash": "sha256:0cd4a3d35931b2d7ba4ae8f0dfe144d3461a38fa8f0d862964a42affa0efc902",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46985,
+        "triangles": 52975,
         "groundY": 11.7058,
         "terrainFixture": null,
         "position": [
@@ -961,6 +1137,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 3.141592653589793,
         "reflections": "none"
       }

@@ -39,7 +39,7 @@
   "captureReportHash": "sha256:61fbf74bf8718b53a8e587a49ceb4665af4581b424af3791f5c6558673148ef2",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:076954727ac7d9e9f6d175f73d75af99ddcbf5c5bf701eb33ae7f4bc453bf459",
+    "placementHash": "sha256:47fccd9c8986e35a387501a4f38cad27248433b8ea4311163b79737a69ff85d3",
     "mapGeometryHash": "sha256:7914611823678b4266a77c509709534d824627b50a93cca40ab7f64af5ed7709",
     "terrain": {
       "path": "terrain-grid.json",
@@ -64,9 +64,19 @@
       "verticalRegistrationVerified": false,
       "observedSourceGrade": "Own original unmasked512m source field personally inspected. The local source grade is nearly flat at the central body; small foundation strips/pads meet or slightly disappear into the coarse ground, with limited edge exposure in some views. This is approximate host contact without a surveyed vertical tie. Original frame, source field, initial floor and main sections remain unchanged; no fit, cutout, flattening, masking or point movement."
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Original anonymous OSM shaft node9567476637 at [136.8719252,-30.4586285] retained. All aboveground footprint, facing, topology and dimensions explicitly estimated. Own512m129x129 original field and two raw tiles acquired before floor/main sections, frozen unchanged. Nominal60m horizontal and15m height/component allowances are estimates, not measured error bounds. Own original unmasked512m source field personally inspected. The local source grade is nearly flat at the central body; small foundation strips/pads meet or slightly disappear into the coarse ground, with limited edge exposure in some views. This is approximate host contact without a surveyed vertical tie. Original frame, source field, initial floor and main sections remain unchanged; no fit, cutout, flattening, masking or point movement."
+    "notes": "The mapped anonymous shaft point and approximate open rectangular plant envelope are retained. Individual generic concrete pads seat the exposed original columns in the existing terrain. The stair follows the original plan and upper gallery and starts at the local grade. The reference photos establish the isolated surface plant context. Pad construction and crew access are generic estimates. The revised pads have minimum sampled footing cover of 0.280 m and minimum visible cap of 0.133 m across the raw and rendered grades. The independently mapped private service road clears the estimated envelope by 48.696 m. The revised stair toe is within 0.087 m of the sampled approaches. The first sampled street-level tread was 0.195 m below rendered grade. The corrected tread rises 0.328 m above the adjoining grade on the existing industrial flight. Roof geometry is unchanged in the runtime master and all four levels.",
+    "placementId": "olympic-dam-southern-shaft-surface-structure",
+    "inputHash": "sha256:5e5e45ef583a40881f28e7e091c716f473067ccedacaed0d7aba9838934cdf46",
+    "reviewedBy": "Codex",
+    "reviewedOn": "2026-12-24",
+    "reportHash": "sha256:3b5714a10913cd2c8c45912709abbe46862444e13ab966a0e40a6e3a8c78e82f",
+    "captureReportHash": "sha256:3b5714a10913cd2c8c45912709abbe46862444e13ab966a0e40a6e3a8c78e82f",
+    "nativeStockContact": {
+      "adaptive15": true,
+      "parent14": true
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -171,5 +181,73 @@
     "Original published Qualla NASA ISS038-E-29810 first and existing published ISS038-E-29809 for the isolated southern central body. Both native NASA JSC ESRS mission/roll/frame public-domain releases and exact local image bytes bound. No photo texture, copyrighted report figure or other appearance source. Exact2014-to2026 footprint continuity, detailed condition and equipment identity unverified.",
     "Own independent512m129x129/16641height source field and raw source tile acquired before initial floor/main sections. Geographic frame, original field, floor and main sections frozen. No masking, flattening, roof/floor fitting or terrain cutout. Coarse grade can disagree with equipment foundations; no surveyed vertical tie.",
     "Four complete authoredLODs retain the estimated central-body envelope, all main housings, contained vessels, full framework, ducts and maintenance deck silhouettes. Near levels add frame bracing, rails, stairs, vessel collars and equipment face divisions. Internal yard openings remain open. Historical2014context preview/currentworldeligiblefalse."
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedBy": "Codex",
+    "reviewedOn": "2026-12-24",
+    "scope": "Documented local column footing and maintenance stair contact inside the existing plant envelope",
+    "inputHash": "sha256:5e5e45ef583a40881f28e7e091c716f473067ccedacaed0d7aba9838934cdf46",
+    "sourceHash": "sha256:52a3fedd0d3ae3c350f053c7104a53dc069f11a293deeba1c32f55ad525be2a9",
+    "runtimeHash": "sha256:04f9ba6927fbfe1dee55af801fd6e6e60220ab937f98d23a6a140675aad932e2",
+    "recipeHash": "sha256:792dac320c8b4c970a19aa2dc745d09fb45361a19de636146f5f9ce143bb509d",
+    "modelCheck": "a84c428cd635b2f3",
+    "originalModelCheck": "7e817e44b83c494d",
+    "originalVisualCaptureHash": "sha256:61fbf74bf8718b53a8e587a49ceb4665af4581b424af3791f5c6558673148ef2",
+    "inspection": {
+      "status": "inspected",
+      "frames": [
+        {
+          "image": "coarse-base/shaft-south-ground.png",
+          "hash": "sha256:746db241e65c58d54c9826715d85fe7573b70ff33d92fe3ef39cbbc8a651911b"
+        },
+        {
+          "image": "coarse-trial/shaft-south-ground.png",
+          "hash": "sha256:b36bc5cd253e2d5f24ffb79d106dcb21366509c3d27e7b3d72601cdc77e571f0"
+        },
+        {
+          "image": "coarse-base/shaft-north-supports.png",
+          "hash": "sha256:504f34e53445ab203ca0485fd3da31afbf44b572eea98e16ef50d3b16f7ce303"
+        },
+        {
+          "image": "coarse-trial/shaft-north-supports.png",
+          "hash": "sha256:72f97ba9f4fcfecc705ba82425e346f767e0db4e4c718b7e1518506c9ef819b6"
+        },
+        {
+          "image": "coarse-base/shaft-district.png",
+          "hash": "sha256:3c9558ca99be8adf62d981455426f507d0cc7fc55e1ea8796865f81e9de414eb"
+        },
+        {
+          "image": "coarse-trial/shaft-district.png",
+          "hash": "sha256:b2ff79026cd28554c0d9333f18996505dffc70ceb32a47faf54813c7dca15f24"
+        },
+        {
+          "image": "fine-base/shaft-south-ground.png",
+          "hash": "sha256:3d2b0a23d8200f7d0d1c8d9ab9318d17b845be9e4b8e54063be33b1b8e6b2deb"
+        },
+        {
+          "image": "fine-trial/shaft-south-ground.png",
+          "hash": "sha256:dc8fd336ef7bdb219ed01afa42066f5169693cd961c014cc5847a98dd772d5e5"
+        },
+        {
+          "image": "fine-base/shaft-north-supports.png",
+          "hash": "sha256:28640dd954a4c16e301e90d00c644fb1fc7543141f6fe514ff16df2a5beb7843"
+        },
+        {
+          "image": "fine-trial/shaft-north-supports.png",
+          "hash": "sha256:c0034579736653c16883d5130d9ac2fb46387a04cdcf4ffad211fd0d6929c1f8"
+        },
+        {
+          "image": "fine-base/shaft-district.png",
+          "hash": "sha256:59a8cc5d633363ec95980d85ec670d4983a3a3adb31403d7c8a654a0cc82b9b0"
+        },
+        {
+          "image": "fine-trial/shaft-district.png",
+          "hash": "sha256:e488a775f70a12e8f79241861613e3cb173222839029db98fb43abb568472a68"
+        }
+      ],
+      "nativeProofHash": "sha256:1143f0c960d43f88c3d0efd1d29668083da8040a9951c26d6453013bc394cfb7"
+    },
+    "notes": "The mapped anonymous shaft point and approximate open rectangular plant envelope are retained. Individual generic concrete pads seat the exposed original columns in the existing terrain. The stair follows the original plan and upper gallery and starts at the local grade. The reference photos establish the isolated surface plant context. Pad construction and crew access are generic estimates. The revised pads have minimum sampled footing cover of 0.280 m and minimum visible cap of 0.133 m across the raw and rendered grades. The independently mapped private service road clears the estimated envelope by 48.696 m. The revised stair toe is within 0.087 m of the sampled approaches. The first sampled street-level tread was 0.195 m below rendered grade. The corrected tread rises 0.328 m above the adjoining grade on the existing industrial flight. Roof geometry is unchanged in the runtime master and all four levels."
+  }
 }

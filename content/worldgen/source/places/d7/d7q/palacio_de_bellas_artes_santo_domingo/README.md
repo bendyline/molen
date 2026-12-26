@@ -1,5 +1,5 @@
 # Palacio de Bellas Artes
 
-Symmetrical cream arts palace with a tall triangular portico, rounded silver dome on a windowed drum, narrower flanking wings and a formal raised approach.
+A long, low cream palace of 1956 with tall Doric half columns, two storeys of small windows, a flat cornice over a relief frieze, stepped attics on the corner blocks and a low dome in the middle.
 
-Local +Z shows the principal raised colonnade documented in public photographs. Position uses the named building way. Entrance direction and attached wing extents remain provisional. Pending native viewer footprint, terrain contact and overlap review.
+Local +Z shows one of the two long sides. The plan and the position follow the mapped building way; the elevation follows a public-domain photograph of 1955. See [the sources](reference-rights/open-review.md).

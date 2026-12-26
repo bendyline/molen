@@ -87,8 +87,6 @@ it('preserves exact original source and the actual tower center with explicitly 
     );
   expect(p.anchor).toEqual([-70.0513486, 12.6137665]);
   expect(p.heading).toBe(-1.2);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.orientationControl.uncertaintyDegrees).toBe(15);
   expect(f.geometry.outline).toHaveLength(0);
   expect(f.geometry.centerlines[0]).toHaveLength(7);

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_1_south_forecourt_hall",
+  "inputHash": "sha256:53b8c1c501f0303f9f4065dfa0caae8a531087e7147a72f5da7515e9dc5e3858",
+  "sourceHash": "sha256:8aeabfc2021fe1ce64480b46030550ab11443a91ad7bc4de10ad6526b694f066",
+  "runtimeHash": "sha256:94ade751fddeaae5407dcf2aa80e077e6af7921f7947ed254d9bd47ab2275841",
+  "placementHash": "sha256:6fe2a3ff95a176025a224d3902af49645307bd429d5d3a5f20f7b4df7727cefa",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-1-south-forecourt-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-1-south-forecourt-hall",
+    "status": "historical",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 9.6,
+    "groundAtAnchor": 9.44,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 369,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/103919892",
+          "id": 35184476008724,
+          "areaM2": 362,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.46,
+      "gapP95": -0.54,
+      "gapMax": -0.51,
+      "zeroMin": -0.24,
+      "zeroP50": 0.19,
+      "zeroMax": 1.14,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.6,
+      "groundAtAnchor": 9.44,
+      "gapP50": -1.46,
+      "gapMax": -0.51,
+      "zeroMin": -0.24,
+      "zeroP50": 0.19,
+      "zeroMax": 1.14,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Whole saved numerical feature buildings/35184476008724 and all four corners remain at [141.0344472527504,37.423373727607526] in the cardinal frame. Each hall has its own 256 m, 129 x 129 source field, 16641 heights and two raw tiles, fixed before floor .25 m, foundation -1.65 m, eave 3.65 m and ridge 5.25 m. Current-to-1971 same-building continuity and individual roof-to-footprint assignment are explicitly approximate, with 10 m registration and 5 degree heading uncertainty. Personally inspected the final model on its original unmasked field. Uneven source grade buries the lower base and some lower wall on the west side; the east side exposes a taller part of the closing base and end-door bottom. Main walls, both gables and full pitched roof remain readable. Exact historic ground contact is approximate. The field, frame, floor and main sections remain fixed; no cutout, masking or refitting. Update of 24 December 2026: set at 9.6 m, the same as its north neighbour, on the corrected ground (GSI DEM5A). The yard falls toward the quay under the hall: the zero is 0.24 m under the ground at the west end and 1.14 m above it at the east end, where part of the closing base is seen; the base remains 0.5 m in the ground at the lowest place (0.34 m as the viewer draws it). The plan matches way 103919892 with an overlap of 0.98, and only that block is replaced."
+}

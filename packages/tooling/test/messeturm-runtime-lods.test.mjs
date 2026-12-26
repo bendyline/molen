@@ -76,14 +76,12 @@ it('reproduces Messeturm detailed master and nine independent signed map ways', 
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineGlobal.find((p) => p.id === 'messeturm').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(9);
   expect(m.elements.find((p) => p.id === 23916129).tags.wikidata).toBe('Q156198');
   expect(m.orientationControl.lobbyWay).toBe(927655685);
   expect(m.orientationControl.pyramidWay).toBe(183063660);
   expect(m.heading).toBeCloseTo(0.959433125809, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the closed granite envelope, curved lobby and all three crown stages through every level', async () => {
   const asset = await read(`${runtime}/asset.json`),

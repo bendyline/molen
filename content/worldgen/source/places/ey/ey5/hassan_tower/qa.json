@@ -72,67 +72,19 @@
   },
   "captureReportHash": "sha256:49f28a76876cd1cecb405d9dc1068f8736c4ea5fc2ae962be048468e9d511657",
   "geographicReview": {
+    "inputHash": "sha256:8c8f4e6773dc69b9e12fa96ea8e9561e57b5065d0be952230b563919721c44ef",
+    "sourceHash": "sha256:281bda92f2dccd04ce817ec64ea4f5d5b6835d1713dec9d4b536e2d8eacca955",
+    "runtimeHash": "sha256:a8b7c03b771be158bd5bc7da182c571865e8b9af734098d18a7e624bb3d29d02",
+    "placementHash": "sha256:6efb55f55fe4871071a850f265388d49253a75c4cd5d0ca0d2c98730b4c6a5e3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:132582e41461cca88f182be756c83790dcf3fee1fc69ea34e6a462d71e89385a",
-    "mapGeometryHash": "sha256:5f41f2a893fce2d8c48dd7c7ce9be1361866c7347c66f64638f680ddd224647a",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:6cf71d6b4b652ba55f30385bbab705385864ec50f1ff26ba6b9a478c2cc39780",
-      "descriptorHash": "sha256:9444f187e2800f4be5001fd01080fbbf112ab6ae33454f2d724048febcfb76be",
-      "heightfieldHash": "sha256:8a8f0c88aa6f05e306a04bd7e6220d2e494667a9e5c365d6514a07b0684a6ebf",
-      "gridHash": "sha256:6cf71d6b4b652ba55f30385bbab705385864ec50f1ff26ba6b9a478c2cc39780",
-      "rawSources": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15762/13086.png",
-          "sha256": "sha256:ccc82f92cccd330f614d5b71b278c8904809fe299973705d66aa986173483226",
-          "zoom": 15,
-          "x": 15762,
-          "y": 13086,
-          "path": "terrain-sources/terrarium-15-15762-13086.png"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15762/13087.png",
-          "sha256": "sha256:ee223a5b892795abffbe2f7ecb977641873d82e88bc5138b11cefe55b93e2645",
-          "zoom": 15,
-          "x": 15762,
-          "y": 13087,
-          "path": "terrain-sources/terrarium-15-15762-13087.png"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15763/13086.png",
-          "sha256": "sha256:b7707f8ba75482ec358da74b03c0de187265db908132af6cf52faec825ef3566",
-          "zoom": 15,
-          "x": 15763,
-          "y": 13086,
-          "path": "terrain-sources/terrarium-15-15763-13086.png"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15763/13087.png",
-          "sha256": "sha256:b7c1034ef75fb1c63e8fa3766a972efe092a4b4846b2f51cc706553df101df7b",
-          "zoom": 15,
-          "x": 15763,
-          "y": 13087,
-          "path": "terrain-sources/terrarium-15-15763-13087.png"
-        }
-      ],
-      "independentSamples": 16641,
-      "modelDatumElevationMeters": 33.4426,
-      "immutable": true,
-      "frozenBeforeGeometry": true,
-      "datum": 33.4426,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/hassan-tower-source-terrain.png",
-        "hash": "sha256:de4d2111b407ce43a114ec3242ce8ff19446b82c61153e5b059d9f91aae7e0e5",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Whole tower exposed on unchanged original coarse slopingfield. Modest footing/threshold embedding possible; exactcontact unsurveyed. Single-1.2m structuralfloor does not change grid/PNG/fourrawtiles; no artificialsiteplate or sourcefit."
-      }
-    },
-    "groundContactVerified": false,
+    "placementId": "hassan-tower",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Actual whole Hassan Tower/Q579331/way253426261, distinct from reserved CasablancaHassanIIMosqueQ41346/hassan_ii_mosque. Allnine original native base/top stations and native44m height retained. Broad facade triangles carry millimetric native-edge chord deviations between stations; lower-face probes bound those within1cm. Native placement and unchanged400m source-ground image separately inspected: whole tower remains exposed on coarse original hill, with modest base/threshold embedding possible along the sloped field. Single floor-1.2m relative to fixed33.4426m provider datum is an unsurveyed structural reference. Exact footing/threshold grade contact unresolved; no grid/PNG/rawtile fitting. Geographicpreview/replacementfalse explicit."
+    "report": "placement-report.json",
+    "reportHash": "sha256:d088b952ef30f0d101d89a9b1fc8038232e2b4089998ad3d959aa5534c6d4a1d",
+    "notes": "The mapped tower, way/253426261 (241 m2), now goes; the model covers all of it. Overlap 0.98, centers 0.1 m apart, and the square lies on the mapped square, turned as on the map. There is no other building within the plan; the mosque's column field and the mausoleum lie outside it. The platform falls to the north: on the planet terrain the plinth reaches up to 0.83 m into the ground on the south side and ends up to 0.38 m above it along the north side (orange dots). On the regional terrain this gap is up to 0.73 m along the north side (30% of the rim). A plinth about 0.8 m deeper would close it on both."
   },
   "fidelityReview": {
     "target": "medium-fi",

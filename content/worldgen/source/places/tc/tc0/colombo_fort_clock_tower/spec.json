@@ -6,50 +6,48 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.84283,
-    "latitude": 6.93473
+    "longitude": 79.8428285,
+    "latitude": 6.9347155
   },
-  "visualBrief": "A tapered warm stone clock tower with four large dials, a balustraded gallery and a dark former lighthouse lantern.",
+  "visualBrief": "A square cream tower with toothed brown quoins on a rusticated brown base that stands open in four round arches. Louvred round-headed lights in pairs, a clock dial on every side and a row of four louvres climb to a cream cornice on brown brackets and a balustrade. Inside the balustrade stands the glazed lighthouse lantern with its crossed bars under a gilded dome and an arrow vane.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "At the centered plinth. Four repeated clock faces make the default cardinal orientation provisional.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z",
+    "origin": "Middle of the mapped tower, at the level of the paving in the arches",
+    "note": "All four sides are alike. +Z looks south along Janadhipathi Mawatha and +X east along Chatham Street."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 29,
+    "masonryTowerHeightMeters": 29,
+    "modelTopMeters": 36.8,
+    "modelTopBasis": "Tip of the vane, measured in the photographs from the published 29 m of the masonry tower and the published six-foot dial.",
     "clockFaces": 4,
+    "publishedDialMeters": 1.83,
     "completed": 1857,
+    "lighthouseLantern": 1867,
     "lighthouseDecommissioned": 1952,
-    "architect": "Emily Elizabeth Ward and the Ceylon Public Works Department"
+    "designer": "Emily Elizabeth Ward"
   },
-  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.culturaldept.gov.lk/images/2026/Guwanviduli/book_lonch/A-Century_of_Radio_Broadcasting.pdf#page=126",
-    "https://www.touristboard.wp.gov.lk/destination.php?destid=165",
-    "https://en.wikipedia.org/wiki/Old_Colombo_Lighthouse",
-    "https://www.cbsl.gov.lk/sites/default/files/cbslweb_images/publications/museum_guide_e.pdf#page=7",
-    "https://mapcarta.com/W1465741240",
-    "https://whc.unesco.org/en/statesparties/lk"
+    "https://commons.wikimedia.org/wiki/File:Colombo_Clock_Tower_(43641420884).jpg",
+    "https://commons.wikimedia.org/wiki/File:LK-colombo-uhrturm.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Colombo_Lighthouse_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Fort_Lighthouse_Clock_Tower_Colombo_Ceylon_(5438094137).jpg",
+    "https://commons.wikimedia.org/wiki/File:Queen_Street,_showing_light_house,_Colombo_(NYPL_Hades-2359794-4044559).jpg",
+    "https://www.openstreetmap.org/way/1465741240",
+    "https://en.wikipedia.org/wiki/Old_Colombo_Lighthouse"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.84283,
-      6.93473
+      79.8428285,
+      6.9347155
     ],
-    "heading": 0,
+    "heading": -0.1798,
     "groundModelY": 0,
-    "terrainReference": {
-      "anchor": [
-        79.84283,
-        6.93473
-      ],
-      "modelHeight": 0,
-      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
-    },
-    "source": "https://mapcarta.com/W1465741240",
+    "source": "https://www.openstreetmap.org/way/1465741240",
     "sourceDocument": "site-reference.json",
-    "note": "Named retained place identity at the intersection of Chatham Street and Janadhipathi Mawatha. Mapcarta W1465741240 identifies the surviving clock tower. Its early date marking refers to a predecessor. The current tower was completed in 1857. Spacing to the road geometry and true bearing remain draft."
+    "note": "Center, size and direction from OpenStreetMap way 1465741240, the tower in the middle of its roundabout at Chatham Street and Janadhipathi Mawatha. The four sides are alike."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -61,46 +59,46 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "stone": {
-            "graph": "stone_sandstone",
+          "plaster": {
+            "graph": "stucco",
             "slot": "wall",
-            "roughness": 0.82,
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "blocks": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
             "metallic": 0
           },
           "trim": {
             "graph": "stone_limestone",
             "slot": "trim",
-            "roughness": 0.78,
+            "roughness": 0.82,
             "metallic": 0
           },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.92,
-            "metallic": 0
-          },
-          "slate": {
+          "gilt": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.68,
-            "metallic": 0.3
+            "roughness": 0.46,
+            "metallic": 0.2
           },
-          "iron": {
-            "graph": "metal_bronze_cast",
+          "louvre": {
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.18
+            "roughness": 0.78,
+            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.22,
-            "metallic": 0.2
+            "roughness": 0.2,
+            "metallic": 0.15
           },
           "clock": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.68,
+            "roughness": 0.7,
             "metallic": 0
           }
         }
@@ -110,89 +108,91 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Exterior of the 1857 clock tower. Height follows the national account. Width, exact local bearing and the graded traffic island around the foot remain estimates. The present Galle Buck Lighthouse and Khan Clock Tower are separate structures."
+    "The published 29 m belong to the masonry tower up to the gallery. The lantern, dome and vane above it were measured in the photographs and may be off by about half a meter.",
+    "The four sides repeat one another. The stair inside the base is a plain flight, and the clock hands stand still.",
+    "The traffic island around the foot is left to the terrain and the map."
   ],
   "qaCameras": [
     {
       "name": "front-quarter",
       "position": [
-        38,
-        22,
-        42
+        33,
+        15,
+        41
       ],
       "lookAt": [
         0,
-        13,
+        18,
         0
       ],
-      "fov": 48
+      "fov": 44
     },
     {
-      "name": "street-front",
+      "name": "open-base-and-first-lights",
       "position": [
-        11,
-        3,
-        29
+        7.5,
+        2.2,
+        17
       ],
       "lookAt": [
         0,
-        13,
+        7.2,
         0
       ],
-      "fov": 48
+      "fov": 52
     },
     {
-      "name": "rear-quarter",
+      "name": "dials-gallery-and-lantern",
       "position": [
-        -39,
-        26,
-        -38
+        -15,
+        31,
+        18
       ],
       "lookAt": [
         0,
-        13,
+        28.5,
         0
       ],
-      "fov": 48
+      "fov": 46
     },
     {
-      "name": "roof-and-plan",
+      "name": "rear-quarter-from-above",
       "position": [
-        28,
-        54,
-        30
+        -33,
+        48,
+        -40
       ],
       "lookAt": [
         0,
-        13,
+        17,
         0
       ],
-      "fov": 48
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    6.239999771118164,
-    29,
-    6.239999771118164
+    7.360000133514404,
+    38.49999928474426,
+    7.360000133514404
   ],
   "actualBounds": {
     "min": [
-      -3.119999885559082,
-      0,
-      -3.119999885559082
+      -3.680000066757202,
+      -1.7000000476837158,
+      -3.680000066757202
     ],
     "max": [
-      3.119999885559082,
-      29,
-      3.119999885559082
+      3.680000066757202,
+      36.79999923706055,
+      3.680000066757202
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -202,7 +202,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -218,10 +218,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3652,
-    "vertices": 7286,
+    "triangles": 14188,
+    "vertices": 27868,
     "materials": 7,
-    "bytes": 310196,
-    "sha256": "sha256:b8b0874d88729a3426adf1fc12677c6a4113d8dbe19fb14adf9afb8562d22d61"
+    "bytes": 1177600,
+    "sha256": "sha256:d70d1a346609ec1a45fc300235158e481a037b61ce761ea0042e881db130e6eb"
   }
 }

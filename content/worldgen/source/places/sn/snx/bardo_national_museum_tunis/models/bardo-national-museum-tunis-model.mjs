@@ -223,7 +223,7 @@ function arcade(out, level) {
     floor = 0.22,
     spring = 2.31,
     rise = 1.45;
-  place(out, 'trim', f, -0.1, f.length + 0.1, -0.22, floor, -d.arcadeDepth, 0.31, c.paving);
+  place(out, 'trim', f, -0.1, f.length + 0.1, -1.4, floor, -d.arcadeDepth, 0.31, c.paving);
   place(out, 'wall', f, -0.12, f.length + 0.12, top - 0.57, top, -d.arcadeDepth, 0.21, c.plaster);
   place(
     out,
@@ -260,6 +260,7 @@ function arcade(out, level) {
       const pa = at(a, -0.17),
         qa = at(b, -0.17);
       face(out, 'wall', [q, p, [p[0], top - 0.49, p[2]], [q[0], top - 0.49, q[2]]], c.plaster);
+      face(out, 'wall', [pa, qa, [qa[0], top - 0.49, qa[2]], [pa[0], top - 0.49, pa[2]]], c.plaster);
       face(out, 'wall', [p, q, qa, pa], c.plaster);
     }
   }
@@ -278,7 +279,7 @@ function extension(out, level) {
     f,
     u - width / 2 - 1.1,
     u + width / 2 + 1.1,
-    -0.3,
+    -1.4,
     top + 1.3,
     0.01,
     0.51,
@@ -336,7 +337,18 @@ function extension(out, level) {
   if (level < 2) return;
   for (const z of [-24, -12, 0, 12, 24, 36]) {
     const lo = z + 36;
-    place(out, 'trim', f, lo, lo + 0.36, 12.62, 15.29, 0.02, 0.102, c.trim);
+    place(
+      out,
+      'trim',
+      f,
+      lo,
+      lo + 0.36,
+      d.modernParapetY - 4.78,
+      d.modernParapetY - 2.11,
+      0.02,
+      0.102,
+      c.trim,
+    );
   }
 }
 

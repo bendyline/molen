@@ -42,10 +42,11 @@ const MARBLE = rgb('ece9e1'),
   WARM = rgb('d9d3c5'),
   BASE = rgb('c4c0b5'),
   BACK = rgb('9a958a');
-const BRONZE = rgb('75847b'),
-  GILT = rgb('8a8a72'),
+const BRONZE = rgb('66756d'),
+  PATINA = rgb('56665f'), // the king and his horse
+  GILT = rgb('716f58'),
   GOLD = rgb('c79a3a'),
-  MOSAIC = rgb('a5814d');
+  MOSAIC = rgb('7b5637');
 const DARK = rgb('33373a'),
   ELEVATOR = rgb('7fa39c'),
   WATER = rgb('5d7f80');
@@ -534,21 +535,21 @@ function altar(out, detail) {
     }
   }
   if (detail < 2) {
-    box(out, 'bronze', -1.3, 1.3, 40, 43, -3.4, 3, GILT);
-    for (const k of [-2.6, 2.2]) box(out, 'bronze', -1.1, 1.1, 36, 40.2, k - 0.5, k + 0.5, GILT, false);
-    box(out, 'bronze', -0.7, 0.7, 42, 46, 2.4, 4.4, GILT);
-    box(out, 'bronze', -1, 1, 43, 47.8, -1.2, 0.4, GILT);
+    box(out, 'bronze', -1.3, 1.3, 40, 43, -3.4, 3, PATINA);
+    for (const k of [-2.6, 2.2]) box(out, 'bronze', -1.1, 1.1, 36, 40.2, k - 0.5, k + 0.5, PATINA, false);
+    box(out, 'bronze', -0.7, 0.7, 42, 46, 2.4, 4.4, PATINA);
+    box(out, 'bronze', -1, 1, 43, 47.8, -1.2, 0.4, PATINA);
     return;
   }
-  horse(out, 'bronze', [0, 36, 0], 9, 0, detail, GILT, 1);
-  box(out, 'bronze', -1.25, 1.25, 42.4, 45.4, -1.6, 0.2, GILT);
+  horse(out, 'bronze', [0, 36, 0], 9, 0, detail, PATINA, 1);
+  box(out, 'bronze', -1.25, 1.25, 42.4, 45.4, -1.6, 0.2, PATINA);
   for (const s of [-1, 1]) {
-    beam(out, 'bronze', [s * 1.35, 43, -0.6], [s * 1.75, 40.8, 0.8], 0.8, 0.95, GILT);
-    beam(out, 'bronze', [s * 1.75, 41, 0.8], [s * 1.75, 38.8, 0.4], 0.55, 0.6, GILT);
-    beam(out, 'bronze', [s * 1.4, 45.1, -0.7], [s * (s > 0 ? 1.7 : 0.7), 43.6, 1.1], 0.55, 0.55, GILT);
+    beam(out, 'bronze', [s * 1.35, 43, -0.6], [s * 1.75, 40.8, 0.8], 0.8, 0.95, PATINA);
+    beam(out, 'bronze', [s * 1.75, 41, 0.8], [s * 1.75, 38.8, 0.4], 0.55, 0.6, PATINA);
+    beam(out, 'bronze', [s * 1.4, 45.1, -0.7], [s * (s > 0 ? 1.7 : 0.7), 43.6, 1.1], 0.55, 0.55, PATINA);
   }
-  sphere(out, 'bronze', [0, 46.3, -0.6], [0.72, 0.95, 0.78], GILT, 8, 6);
-  lathe(out, 'bronze', [0, -0.6], [[46.7, 0.95, 1], [47.2, 0.6, 0.65], [48.3, 0.25, 0.25]], 8, GILT);
+  sphere(out, 'bronze', [0, 46.3, -0.6], [0.72, 0.95, 0.78], PATINA, 8, 6);
+  lathe(out, 'bronze', [0, -0.6], [[46.7, 0.95, 1], [47.2, 0.6, 0.65], [48.3, 0.25, 0.25]], 8, PATINA);
 }
 
 function colonnade(out, detail) {
@@ -721,9 +722,9 @@ function skyline(out) {
   extrude(out, 'marble', [[-17, 9], [-9, 13.2], [0, 15.2], [9, 13.2], [17, 9], [17, -11], [-17, -11]], 6.3, 19.2, SHADE);
   box(out, 'plain', -1.7, 1.7, 9.6, 16.6, 15, 15.6, GOLD);
   lathe(out, 'marble', [0, 0.2], [[19, 5.4, 7.6], [25.6, 4.6, 7], [36, 3.4, 5.8]], 6, PALE);
-  box(out, 'bronze', -1.3, 1.3, 38.6, 43, -3.6, 3.4, GILT);
-  box(out, 'bronze', -1, 1, 43, 47.8, -1.2, 0.6, GILT);
-  box(out, 'bronze', -0.9, 0.9, 36, 38.8, -3.2, 2.8, GILT, false);
+  box(out, 'bronze', -1.3, 1.3, 38.6, 43, -3.6, 3.4, PATINA);
+  box(out, 'bronze', -1, 1, 43, 47.8, -1.2, 0.6, PATINA);
+  box(out, 'bronze', -0.9, 0.9, 36, 38.8, -3.2, 2.8, PATINA, false);
   arcBox(out, 'marble', FRONT - 0.6, 131, 25.3, 37, 5, SHADE, { bottom: false });
   arcBox(out, 'marble', 125, 131, 37, 53, 5, BACK, { top: false, bottom: false });
   arcBox(out, 'marble', FRONT, 131, 53, 63.6, 5, MARBLE);

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.miramare_castle",
-  "inputHash": "sha256:957c1baad82abe0869c4d67f920cb3c8ba40b726b92a5fcfa0ff33e34f480c3c",
-  "placementHash": "sha256:d2033585cc0e022e7c3aaf9fe0bdc7fc777110c6088ccbe0b6bd9829ee5ed955",
+  "inputHash": "sha256:37063efe56a911631efd555eef9ba89791c850b3faf42aacb36627c7fe376689",
+  "sourceHash": "sha256:a685f6920204d45123ac9b729b93afac33d14a8ca55e2895e69ca444516884e5",
+  "runtimeHash": "sha256:5ce6288e8d33163e59d5574cfffe935ffaaa69f97c217686c58a5df1d6d1923a",
+  "placementHash": "sha256:e0868951442bfc97245c4350df7a18f26914a18349746dbc63f3b57aa1728a59",
   "entry": {
     "id": "miramare.castle",
     "title": "Miramare Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q165069",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         13.712453245,
@@ -33,5 +35,77 @@
     "source": "https://www.openstreetmap.org/way/361092895",
     "note": "The inspected aerial picture confirms the ivory angled crenellated wings, recessed entrance, sea-side bay and southwest square clock tower with four corner turrets. Standard viewer PMTiles and the retained building outline set approximate coastal location and signed orientation. Coarse inland ground rises above the anchor sample; a reconstructed7.2m working rise clears it, with bounded castle foundations extending below the sampled slope. This is approximate fit, not a surveyed sea/terrace datum. Anchor 13.712453245,45.702528846; heading 0.008338727695; standard PMTiles datum 3.7358245453613077m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "miramare.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "miramare.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0.5,
+    "baseElevation": 2.96,
+    "groundAtAnchor": 2.96,
+    "siteGrades": [],
+    "planM2": 1401,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.902,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/361092895",
+          "id": 35184733181727,
+          "areaM2": 1263,
+          "covered": 1
+        },
+        {
+          "osm": "way/36395784",
+          "id": 35184408484616,
+          "areaM2": 1213,
+          "covered": 1
+        },
+        {
+          "osm": "way/36428859",
+          "id": 35184408517691,
+          "areaM2": 50,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.26,
+      "gapP95": -1.75,
+      "gapMax": 10.86,
+      "zeroMin": -5.6,
+      "zeroP50": 1.52,
+      "zeroMax": 3.42,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.63,
+      "groundAtAnchor": 4.63,
+      "gapP50": -1.11,
+      "gapMax": 11.16,
+      "zeroMin": -4.57,
+      "zeroP50": 2.55,
+      "zeroMax": 4.62,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The mapped castle (way 361092895, 1,263 m2) and its two parts, the main body (way 36395784) and the square clock tower (way 36428859), now go; the model repeats the angled wings and has the tower in the south-west corner by the sea, overlap 0.90, centers 0.2 m apart. The overlap is lower only because of bays and corner turrets. Nothing else is mapped near it. The ground rises from the sea side, 2.4 to 3.4 m below the model's zero, to 3 to 5.6 m above it at the landward wall, and the walls end 1.4 m or more under it; on the regional terrain two or three points in the north-west are up to 0.32 m clear. The one red dot is the underside of an arch or bay 10.9 m up in the recessed entrance. Heights of sea terrace and floors are estimates."
 }

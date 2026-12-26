@@ -2,96 +2,71 @@
   "id": "fondazione_feltrinelli_milan",
   "title": "Fondazione Giangiacomo Feltrinelli",
   "category": "cultural_center",
-  "visualBrief": "Two narrow concrete and glass buildings run along Porta Volta with sharp gables and closely spaced diagonal ribs.",
+  "visualBrief": "Two long, steep-gabled buildings of pale concrete and glass stand on one line with a narrow slanted passage between them. Thin concrete frames, all cut on the same slant, run from the ground over the roof to a toothed ridge. The outer gables are glazed from top to bottom.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X east along Viale Pasubio",
-    "front": "+Z approximately south toward the street-side public corridor",
-    "origin": "Grade beneath the published Porta Volta ensemble point"
+    "longitudinal": "+X along Viale Pasubio to the east-southeast",
+    "front": "+Z toward the open square, south-southwest",
+    "origin": "Middle of both mapped outlines at ground level"
   },
   "facts": {
     "address": "Viale Pasubio 5, Milan",
     "designer": "Herzog & de Meuron",
     "completionYear": 2016,
-    "foundationStories": 5,
-    "reportedComplexLengthMeters": 188,
-    "reportedHeightMeters": 32
+    "levelsBelowEaves": 4,
+    "levelsInRoof": 4,
+    "reportedLengthMeters": 188,
+    "mappedLengthMeters": 187,
+    "mappedWidthMeters": 15.8,
+    "ridgeHeightMeters": 32,
+    "baysReadFromPhotographs": {
+      "foundation": 22,
+      "longBuilding": 48
+    }
   },
   "geographic": {
-    "status": "draft",
-    "anchor": [
-      9.18435833,
-      45.48141667
-    ],
-    "heading": 0.12,
+    "status": "preview",
+    "anchor": [9.1835297, 45.4816208],
+    "heading": -0.3585,
     "groundModelY": 0,
-    "source": "https://it.wikipedia.org/wiki/Feltrinelli_Porta_Volta",
-    "note": "The published complex point identifies both buildings at Viale Pasubio 5. +X follows the approximate eastward street alignment along the adjacent mapped Boris Pasternak promenade, with +Z facing out toward Viale Pasubio. No exact retained polygon or Terrarium tile 17219/11725 was found."
+    "source": "https://www.openstreetmap.org/way/459404449",
+    "note": "The middle of ways 459404449 and 459404450 is the anchor. The heading follows their long walls: +X runs 20.5 degrees south of east, +Z faces the square."
   },
   "limitations": [
-    "Exterior represents both commissioned gabled volumes and the small intervening gap. Interior program, roof equipment and surrounding offices are outside scope.",
-    "The two relative wing lengths, facade grid and path direction are based on public observations and reported enclosure dimensions.",
-    "Native grade, exact street bearing and plaza contact await review."
+    "The number of bays in the long building follows from the spacing in the photographs.",
+    "The far west gable is modelled like the photographed east gable.",
+    "Lettering behind the glass, interior floors and roof equipment are left out."
   ],
-  "documents": [
-    "geometry-review.md",
-    "preview.png"
-  ],
+  "documents": ["geometry-review.md", "preview.png", "reference-rights/open-review.md"],
   "preview": {
-    "position": [
-      124,
-      74,
-      133
-    ],
-    "lookAt": [
-      6,
-      11,
-      0
-    ],
-    "fov": 52
+    "position": [150, 1.8, 14],
+    "lookAt": [78, 14, 0],
+    "fov": 50
   },
   "cameras": [
     {
-      "name": "gable-and-street-entrance",
-      "position": [
-        108,
-        8,
-        48
-      ],
-      "lookAt": [
-        71,
-        13,
-        0
-      ],
-      "fov": 61
+      "name": "glazed-gable-and-square-side",
+      "position": [150, 1.8, 14],
+      "lookAt": [78, 14, 0],
+      "fov": 50
     },
     {
-      "name": "repeated-concrete-ribs",
-      "position": [
-        -78,
-        12,
-        39
-      ],
-      "lookAt": [
-        -24,
-        16,
-        4
-      ],
-      "fov": 67
+      "name": "passage-between-the-buildings",
+      "position": [72, 1.8, 50],
+      "lookAt": [27, 14, 0],
+      "fov": 62
     },
     {
-      "name": "two-buildings-and-gap",
-      "position": [
-        47,
-        134,
-        -117
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 59
+      "name": "both-buildings-from-the-square",
+      "position": [70, 48, 130],
+      "lookAt": [0, 8, 0],
+      "fov": 56
+    },
+    {
+      "name": "viale-pasubio-side",
+      "position": [-20, 1.8, -34],
+      "lookAt": [30, 14, 0],
+      "fov": 70
     }
   ]
 }

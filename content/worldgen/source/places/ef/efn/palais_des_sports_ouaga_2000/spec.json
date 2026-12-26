@@ -6,37 +6,40 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -1.49855,
-    "latitude": 12.31576
+    "longitude": -1.4986747,
+    "latitude": 12.3162175
   },
-  "visualBrief": "The circular 90 m indoor hall has a shallow steel roof, pale masonry, splayed perimeter supports and broad stairs framing a central entrance clock.",
+  "visualBrief": "A round sports hall, about 90 m across: slanting ribs and dark window bands below, the stands leaning out to a tall cream parapet, and a shallow white steel dome with a raised round cap over the middle. Four flat canopies on posts mark the entrances.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the photographed clock entrance. The real compass bearing remains provisional.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z is the south entrance at the head of the long drive.",
+    "origin": "Center of the mapped round hall at ground level"
   },
   "sourceFacts": {
     "hallDiameterMeters": 90,
-    "roofSteelTonnes": 400
+    "roofSteelTonnes": 400,
+    "mappedRadiusMeters": 43.5,
+    "mappedRoofCapRadiusMeters": 8.3,
+    "mappedEntranceCanopies": 4
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from two openly licensed distant photographs, the OpenStreetMap outlines and published facts.",
   "referencePages": [
-    "https://www.aicagencebf.com/index.php?id_rea=57&page=realisation",
-    "https://burkina24.com/2011/09/27/palais-des-sports-de-ouaga-2000-la-necessite-de-construire-des-plateaux-annexes/",
-    "https://gouvernement.gov.bf/?p=15903",
-    "https://mapcarta.com/W149548250"
+    "https://commons.wikimedia.org/wiki/File:Ouagadougou-bf_(6).JPG",
+    "https://commons.wikimedia.org/wiki/File:Ouaga_2000_District,_Burkina_Faso,_2008_(1).jpg",
+    "https://www.openstreetmap.org/way/1149923398",
+    "https://www.aicagencebf.com/index.php?id_rea=57&page=realisation"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -1.49855,
-      12.31576
+      -1.4986747,
+      12.3162175
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/149548250",
+    "source": "https://www.openstreetmap.org/way/1149923398",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W149548250 identifies the sports complex. Its published point is a draft search centre. Confirm the exact circular arena and its clock-side approach in native mapping before approval."
+    "note": "OpenStreetMap fixes the place: the anchor is the center of the mapped round hall (way 1149923398, 43.5 m in radius) on the grounds named Palais des Sports de Ouaga 2000 (way 149548250). The four mapped entrance canopies stand on the points of the compass, so the heading is 0. Local +Z is the south entrance, at the head of the long drive from the avenue (way 296669985)."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -48,132 +51,142 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88,
+            "metallic": 0
+          },
           "concrete": {
-            "slot": "wall",
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
-          },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.85
-          },
-          "stone": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.82
+            "roughness": 0.92,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.76
-          },
-          "metal": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.56,
-            "metallic": 0.22
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark strip windows",
+            "slot": "window",
+            "roughness": 0.36,
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Roof height, stairs and support profiles are estimated from published exterior photos. The model covers the main arena and immediate approach."
+    "The only open photographs, of 2007 and 2008, show the hall from far off: outline, roof, parapet and recess are readable, the windows and doors are not.",
+    "Number of ribs and windows follows a regular rule of 40 bays.",
+    "Heights are read against the mapped diameter, with an error of about 2 m."
   ],
   "qaCameras": [
     {
-      "name": "Front and characteristic silhouette",
+      "name": "southwest-as-in-the-2007-photograph",
       "position": [
-        71,
-        39,
-        118
+        -170,
+        5,
+        95
       ],
       "lookAt": [
         0,
-        8,
-        10
+        10,
+        0
       ],
-      "fov": 40
+      "fov": 32
     },
     {
-      "name": "Opposite elevated view",
+      "name": "south-entrance",
       "position": [
-        -85,
-        86,
-        85
+        26,
+        2.4,
+        92
+      ],
+      "lookAt": [
+        2,
+        9,
+        34
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roof-and-cap",
+      "position": [
+        88,
+        66,
+        100
       ],
       "lookAt": [
         0,
+        10,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "west-canopy-over-the-drive",
+      "position": [
+        -74,
+        2.4,
+        34
+      ],
+      "lookAt": [
+        -42,
         7,
         0
       ],
-      "fov": 39
-    },
-    {
-      "name": "Entrance detail",
-      "position": [
-        22,
-        10,
-        87
-      ],
-      "lookAt": [
-        0,
-        8,
-        43
-      ],
-      "fov": 42
+      "fov": 56
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    92.94392395019531,
-    16.58999939262867,
-    99.70357513427734
+    108.30000305175781,
+    30.200000286102295,
+    100
   ],
   "actualBounds": {
     "min": [
-      -46.471961975097656,
-      -0.20000000298023224,
-      -46.457698822021484
+      -55.900001525878906,
+      -3.5999999046325684,
+      -49.599998474121094
     ],
     "max": [
-      46.471961975097656,
-      16.389999389648438,
-      53.24587631225586
+      52.400001525878906,
+      26.600000381469727,
+      50.400001525878906
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2984,
-    "vertices": 5470,
+    "triangles": 5920,
+    "vertices": 11992,
     "materials": 4,
-    "bytes": 235636,
-    "sha256": "sha256:c179db95bde850e183b1e6b63b917692e6d4a666a768b5a2fde2bb707e5da7ef"
+    "bytes": 505572,
+    "sha256": "sha256:e9bf9b9745475d7e46c9529a4d4e86bb3486f4d2c938afad42f4ded26c0e25d9"
   }
 }

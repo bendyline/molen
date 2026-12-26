@@ -9,46 +9,44 @@
     "longitude": -3.98013,
     "latitude": 5.31749
   },
-  "visualBrief": "A long low double concrete deck crosses the Ébrié Lagoon on shared crossheads and twin circular piers. Short abutments link the two outer shore approaches.",
+  "visualBrief": "A long, low, straight concrete bridge over the Ébrié Lagoon: two box-girder decks side by side on thirty 50 m spans, each pier a broad crosshead on two round piles standing in the water. A line of double-armed lamps runs down the middle; a green fence parts the eastern carriageway from the walkway.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z runs toward Marcory. Local -Z runs toward the Riviéra end of the Cocody bridge.",
-    "origin": "Midpoint of the nominal lagoon water reference plane under the double deck"
+    "front": "Local +Z looks east, the side with the walkway. Local +X runs north to the Riviéra dike, -X south to Marcory.",
+    "origin": "Middle of the bridge at sea level"
   },
   "sourceFacts": {
     "completion": 2014,
     "lagoonDeckLengthMeters": 1500,
     "spans": 30,
     "spanMeters": 50,
-    "deckClearWidthMeters": 28,
-    "parallelDecks": 2,
+    "deckWidthMeters": 28,
+    "boxGirders": 60,
     "lanesPerDeck": 3,
-    "pierColumnsPerSupport": 2,
-    "publishedPileDiameterMeters": 2,
-    "publishedSidewalkMeters": 3
+    "pilesPerSupport": 2,
+    "pileDiameterMeters": 2,
+    "walkwayMeters": 3,
+    "mappedLengthMeters": 1538
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://www.bouygues-construction.com/en/activities/mobility/bridges-and-viaducts/henri-konan-bedie-bridge",
+    "https://www.openstreetmap.org/way/371655658",
+    "https://panoramax.openstreetmap.fr/",
+    "https://www.flickr.com/photos/husseinabdallah/24772740178",
     "https://www.afgc.asso.fr/app/uploads/2016/10/07-The-Henri-Konan-Bedie-bridge-in-Abidjan-Ivory-Coast.pdf#page=1",
-    "https://www.gouv.ci/doc/DOCUMENT_3eme%20_PONT.pdf#page=2",
-    "https://www.gouv.ci/actualite/pont-henri-konan-bedie-une-infrastructure-qui-ameliore-la-mobilite-dans-la-ville-dabidjan-2453",
-    "https://trevispa.com/en/wp-content/uploads/sites/3/2025/07/BRIDGE_003.pdf#page=13",
-    "https://mapcarta.com/W371655658",
-    "https://en.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9_Bridge",
-    "https://whc.unesco.org/en/list/1322/maps/"
+    "https://trevispa.com/en/wp-content/uploads/sites/3/2025/07/BRIDGE_003.pdf#page=13"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -3.98013,
       5.31749
     ],
-    "heading": 0.092,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/W371655658",
+    "heading": 1.6473,
+    "groundModelY": 1,
+    "source": "https://www.openstreetmap.org/way/371655658",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W371655658 identifies the physical lagoon viaduct. Independently published northern and southern points on the route establish a first-pass southeast bearing. The mainland toll route, dike and broader interchange extend beyond the model. Review the nominal sea-level datum, alignment, paired carriageway road cuts, both abutments and any drivable collision before replacing native roads."
+    "note": "OpenStreetMap draws the whole bridge as an area (way 371655658, version 10): the middle of its two ends fixes the anchor and its long edges the heading, and the two carriageways (ways 262976657 and 329914083) and the walkway (way 352905325) lie on the model’s decks. Local +X runs north to the Riviéra dike, +Z east. Heights are above sea level; the deck falls from 10.5 m in the middle to the open terrain at both banks."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -75,8 +73,8 @@
           "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.56,
-            "metallic": 0.16
+            "roughness": 0.62,
+            "metallic": 0
           },
           "paint": {
             "localRef": "palette:#ffffff",
@@ -89,87 +87,88 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The model covers the full 1,500 metre viaduct and short illustrative shore transitions. The toll plaza, airport highway, unrelated interchanges, and lagoon water are external.",
-    "Published span count, paired supports and width are encoded. Horizontal curve, levels above lagoon, exact tie-in geometry, and native road collisions are pending."
+    "The toll plaza 300 m north of the bridge, the approach roads and the Marcory interchange are outside the model; the map draws them.",
+    "The deck height is an estimate: its shallow curve follows the GPS heights stored with open street photographs, the level over the water is judged, and the last 290 m fall faster than the real road to meet the open terrain at the two banks.",
+    "The box section, crossheads, lamp spacing and fence bars are read from photographs taken on the deck and from the published span and pile numbers."
   ],
   "qaCameras": [
     {
+      "name": "northbound-carriageway",
+      "position": [
+        -60,
+        12.4,
+        5.4
+      ],
+      "lookAt": [
+        60,
+        11.4,
+        3.4
+      ],
+      "fov": 62
+    },
+    {
+      "name": "piers-and-walkway-side",
+      "position": [
+        -28,
+        5,
+        62
+      ],
+      "lookAt": [
+        8,
+        6.5,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "marcory-landing",
+      "position": [
+        -840,
+        26,
+        70
+      ],
+      "lookAt": [
+        -735,
+        4,
+        0
+      ],
+      "fov": 52
+    },
+    {
       "name": "across-ebrie-lagoon",
       "position": [
-        1450,
-        335,
-        184
+        -420,
+        60,
+        330
       ],
       "lookAt": [
-        0,
+        60,
         4,
-        -15
+        0
       ],
-      "fov": 57
-    },
-    {
-      "name": "paired-concrete-piers",
-      "position": [
-        92,
-        15,
-        116
-      ],
-      "lookAt": [
-        0,
-        3.7,
-        114
-      ],
-      "fov": 64
-    },
-    {
-      "name": "twin-road-decks",
-      "position": [
-        38,
-        36,
-        278
-      ],
-      "lookAt": [
-        0,
-        8,
-        355
-      ],
-      "fov": 56
-    },
-    {
-      "name": "marcory-shore-transition",
-      "position": [
-        78,
-        35,
-        893
-      ],
-      "lookAt": [
-        0,
-        5,
-        761
-      ],
-      "fov": 49
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    37.27169227600098,
-    16.093082427978516,
-    1737
+    1538.4000244140625,
+    28.89556312561035,
+    28
   ],
   "actualBounds": {
     "min": [
-      -16,
-      0,
-      -879
+      -769.2000122070312,
+      -6,
+      -14
     ],
     "max": [
-      21.271692276000977,
-      16.093082427978516,
-      858
+      769.2000122070312,
+      22.89556312561035,
+      14
     ]
   },
   "sharedSurfaces": [
@@ -185,10 +184,21 @@
     }
   ],
   "mesh": {
-    "triangles": 7412,
-    "vertices": 14824,
+    "triangles": 15400,
+    "vertices": 30800,
     "materials": 4,
-    "bytes": 625272,
-    "sha256": "sha256:b348f3eb02ba7bf75267adc92c3e461280a5a423be560165636d42c1dac2a999"
+    "bytes": 1296280,
+    "sha256": "sha256:27c285bbb1ef2a2b53dfaad845184660eed0de2febfdbc973059f29f1517894d"
+  },
+  "mediumFiContext": {
+    "groundY": 1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -560,
+        6,
+        0
+      ]
+    }
   }
 }

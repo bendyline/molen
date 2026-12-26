@@ -216,6 +216,7 @@ await json('source.json', {
       { id: 'master', path: 'models/generate.mjs' },
       { id: 'geometry', path: `models/${module}` },
       { id: 'footprint-controls', path: 'models/footprint-controls.mjs' },
+      { id: 'mapped-outlines', path: 'models/mapped-outlines.mjs' },
     ],
     scripts: [],
     textures: [],

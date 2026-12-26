@@ -165,6 +165,19 @@ function range(out, [x0, x1, z0, z1], ground, eave, crest, alongX, lod) {
   }
   hipped(out, [x0 - 0.08, x1 + 0.08, z0 - 0.05, z1 + 0.23], eave, crest, alongX);
 }
+// The gently tapered flags meet the public paving ahead of the timber court.
+function entranceFlag(out, [x0, x1, z0, z1], back, toe, foundation, color) {
+  const edge = [[x0, z0], [x0, z1], [x1, z1], [x1, z0]];
+  const top = edge.map(([x, z]) => [x, z === z0 ? back : toe, z]);
+  const bottom = edge.map(([x, z]) => [x, foundation, z]);
+  face(out, 'base', top, color);
+  face(out, 'base', bottom.toReversed(), color);
+  for (let i = 0; i < edge.length; i++) {
+    const next = (i + 1) % edge.length;
+    face(out, 'base', [bottom[i], bottom[next], top[next], top[i]], color);
+  }
+}
+
 function courtyard(out, lod) {
   const z = plan.section.rearBridge;
   const y = 3.59,
@@ -175,7 +188,7 @@ function courtyard(out, lod) {
     panel(out, dz > 0 ? b : a, dz > 0 ? a : b, y, eave, [y + 0.05, eave - 0.16], lod, true, false);
     for (const side of [-1, 1]) {
       const x = 5.2 + side * 1.9;
-      solid(out, 'timber', [x - 0.15, x + 0.15, z + dz - 0.11, z + dz + 0.11], 0.53, y, t.black);
+      solid(out, 'timber', [x - 0.15, x + 0.15, z + dz - 0.11, z + dz + 0.11], 0.365, y, t.black);
       const chain = [
         [x, 2.03, z + dz],
         [5.2 + side * 1.32, 2.97, z + dz],
@@ -189,18 +202,26 @@ function courtyard(out, lod) {
   }
   hipped(out, [2.8, 7.58, z - 1.12, z + 1.09], eave, 8.42, true);
   const front = plan.section.streetEdge;
-  solid(out, 'base', [3.3, 7.17, z + 0.94, front + 0.25], -0.69, 0.37, t.path);
-  if (lod > 0) solid(out, 'base', [4.69, 5.5, z + 0.93, front + 0.27], 0.36, 0.41, t.masonry);
+  const flagStart = front - 0.24;
+  const flagEnd = front + 0.47;
+  solid(out, 'base', [3.3, 7.17, z + 0.94, flagStart], -0.69, 0.37, t.path);
+  entranceFlag(out, [3.3, 7.17, flagStart, flagEnd], 0.37, 0.34, -0.69, t.path);
+  if (lod > 0) {
+    solid(out, 'base', [4.69, 5.5, z + 0.93, flagStart], 0.36, 0.41, t.masonry);
+    entranceFlag(out, [4.69, 5.5, flagStart, flagEnd], 0.41, 0.34, 0.33, t.masonry);
+  }
 }
 function streetEntry(out, lod) {
   if (lod === 0) return;
   const z = plan.section.streetEdge;
-  solid(out, 'timber', [9.01, 10.54, z + 0.075, z + 0.18], 0.52, 2.98, t.black);
-  solid(out, 'glazing', [9.2, 10.35, z + 0.17, z + 0.205], 0.56, 2.73, t.dark);
-  for (let i = 0; i < 3; i++) {
-    const start = z + 0.15 + i * 0.31;
-    solid(out, 'brick', [8.83, 10.7, start, start + 0.34], -0.75, 0.52 - i * 0.13, t.brown);
-  }
+  // Start at the surveyed-frontage paving. Two low brick risers fit before the street edge.
+  const apron = 0.67;
+  const rise = 0.145;
+  const sill = apron + 2 * rise;
+  solid(out, 'timber', [9.01, 10.54, z + 0.075, z + 0.18], sill, 3.08, t.black);
+  solid(out, 'glazing', [9.2, 10.35, z + 0.17, z + 0.205], sill + 0.04, 2.87, t.dark);
+  solid(out, 'brick', [8.83, 10.7, z + 0.03, z + 0.51], -0.75, apron + rise, t.brown);
+  solid(out, 'brick', [8.83, 10.7, z + 0.03, z + 0.28], apron + rise, sill, t.brown);
   solid(out, 'timber', [6.65, 7.05, -0.12, z + 0.09], 1.37, 2.64, t.black);
   solid(out, 'glazing', [6.613, 6.663, 0.0, z + 0.05], 1.57, 2.43, t.glass);
   for (let i = 1; i < 6; i++) {

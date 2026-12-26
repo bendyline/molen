@@ -1,0 +1,131 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sutro_tower",
+  "inputHash": "sha256:3d4275a5d737d458f2246254dfe914b80fb87a9f32e140f7f287f302d49ece84",
+  "sourceHash": "sha256:533cf457b2b54396d51b3277b12673d12197695bdb0585e8f86610759b8c7aa9",
+  "runtimeHash": "sha256:d4f06056c20b704cf2045c185cfd2c1ea2c4eba6c7817759fc92691001af0869",
+  "placementHash": "sha256:97f7faea8e1afc8f3e5086c66bc712b7bd3e0a88f65540e53834f296708f2b6a",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sutro-tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sutro-tower",
+    "status": "preview",
+    "heading": 0,
+    "baseElevation": 254.94,
+    "groundAtAnchor": 254.94,
+    "siteGrades": [],
+    "planM2": 921,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.813,
+      "modelOutsideMapped": 0.17,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/3829019",
+          "id": 52776561962267,
+          "areaM2": 763,
+          "covered": 0.98
+        },
+        {
+          "osm": "relation/18290619",
+          "id": 52776576423867,
+          "areaM2": 330,
+          "covered": 0.97
+        },
+        {
+          "osm": "relation/18290618",
+          "id": 52776576423866,
+          "areaM2": 217,
+          "covered": 0.99
+        },
+        {
+          "osm": "relation/18290617",
+          "id": 52776576423865,
+          "areaM2": 179,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18290615",
+          "id": 52776576423863,
+          "areaM2": 150,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18290616",
+          "id": 52776576423864,
+          "areaM2": 101,
+          "covered": 1
+        },
+        {
+          "osm": "way/579951457",
+          "id": 35184952040289,
+          "areaM2": 28,
+          "covered": 0.9
+        },
+        {
+          "osm": "way/580775592",
+          "id": 35184952864424,
+          "areaM2": 53,
+          "covered": 0.25
+        },
+        {
+          "osm": "way/579951456",
+          "id": 35184952040288,
+          "areaM2": 1317,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/1346698683",
+          "id": 35185718787515,
+          "areaM2": 1055,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/1346698671",
+          "id": 35185718787503,
+          "areaM2": 130,
+          "covered": 0.07
+        },
+        {
+          "osm": "way/1350848293",
+          "id": 35185722937125,
+          "areaM2": 7,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184381007330,
+        "osm": "way/8918498",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 39
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 16.84,
+      "gapP95": 228.72,
+      "gapMax": 229.97,
+      "zeroMin": -0.94,
+      "zeroP50": -0.03,
+      "zeroMax": 0.7,
+      "floatingRimShare": 0.79
+    }
+  },
+  "notes": "The legs, decks and crossarm lie over the mapped tower and its parts with an overlap of 0.81 and a centre offset of 0.2 m; the difference is the wider crossarm and the piers. The feet stand in the hillside at each leg. The high rim values are the crossarm and the decks overhead. The transmitter building and huts beside the base stay mapped, and one service road passes between the legs as on the map."
+}

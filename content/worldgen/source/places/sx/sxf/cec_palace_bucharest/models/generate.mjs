@@ -75,6 +75,7 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
+spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.street = { export: 'buildStreet', errorMeters: 1, surfaces };
 spec.mesh = {

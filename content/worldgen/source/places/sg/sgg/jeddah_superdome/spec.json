@@ -6,43 +6,42 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.149086889,
-    "latitude": 21.748542194
+    "longitude": 39.1517304,
+    "latitude": 21.7491924
   },
-  "visualBrief": "Low, pale freestanding geodesic dome with fine triangular roof seams and low perimeter access additions.",
+  "visualBrief": "White shallow geodesic dome of triangular panels, 210 m across and 46 m high, on a low round wall, with a flat-roofed entrance building on the west side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local X is east–west to the operator's west and east docks. Local +Z faces south."
+    "front": "-X",
+    "origin": "Ground level at the centre of the mapped circle",
+    "note": "Local -X looks west to the entrance building. Local +Z looks south."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 46,
-    "outerDiameterMeters": 220,
-    "insideDiameterMeters": 210,
-    "opened": 2021
+    "clearDiameterMeters": 210.107,
+    "coveredAreaSquareMeters": 34636,
+    "domeSurfaceSquareMeters": 39753
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model from the mapped outlines and the published diameter, height and areas. No photograph was used.",
   "referencePages": [
-    "https://jeddahsuperdome.com/",
-    "https://jeddahsuperdome.com/accessibility/",
-    "https://www.guinnessworldrecords.com/world-records/632532-largest-geodesic-dome",
-    "https://www.losbergerdeboer.com/global/cases/event-space/jeddah-superdome-saudi-arabia/",
+    "https://www.openstreetmap.org/relation/14279323",
+    "https://www.openstreetmap.org/relation/14279322",
     "https://en.wikipedia.org/wiki/Jeddah_Super_Dome",
-    "https://whc.unesco.org/en/list/1361/maps/"
+    "https://www.losbergerdeboer.com/global/cases/event-space/jeddah-superdome-saudi-arabia/",
+    "https://www.guinnessworldrecords.com/world-records/632532-largest-geodesic-dome"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      39.149086889,
-      21.748542194
+      39.1517304,
+      21.7491924
     ],
     "heading": 0,
     "groundModelY": 0,
     "datum": "terrain",
-    "source": "https://en.wikipedia.org/wiki/Jeddah_Super_Dome",
+    "source": "https://www.openstreetmap.org/relation/14279323",
     "sourceDocument": "site-reference.json",
-    "note": "The published center identifies the freestanding dome west of King Abdullah Sports City, distinct from the main stadium. The operator confirms paired west and east docks. Their exact facade positions, the remaining bays and the native footprint require survey."
+    "note": "The anchor is the centre of the mapped circle. The mapped entrance building lies due west of it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,21 +68,21 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.14,
-            "roughness": 0.61
+            "metallic": 0.04,
+            "roughness": 0.66
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.42,
-            "roughness": 0.56
+            "metallic": 0.2,
+            "roughness": 0.58
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "name": "recessed dome entrance glazing",
             "slot": "window",
-            "metallic": 0.24,
-            "roughness": 0.3
+            "metallic": 0.1,
+            "roughness": 0.34
           }
         }
       }
@@ -92,71 +91,72 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No openly licensed photograph was found: the panels, colours, wall and entrance front are estimates.",
+    "The net of the dome is a regular one in five sectors; the true net is not known.",
+    "The drop-off loop, the car parks and the inside are left out."
   ],
   "qaCameras": [
     {
-      "name": "shallow-dome-and-annexes",
+      "name": "west-entrance",
       "position": [
-        146,
-        74,
-        176
+        -250,
+        24,
+        90
       ],
       "lookAt": [
-        0,
+        -20,
         14,
         0
       ],
-      "fov": 47
+      "fov": 48
     },
     {
-      "name": "triangular-roof-and-perimeter",
+      "name": "dome-panels",
       "position": [
-        77,
-        14,
-        123
+        -160,
+        70,
+        170
       ],
       "lookAt": [
-        0,
-        15,
-        22
+        -10,
+        24,
+        10
       ],
-      "fov": 58
+      "fov": 48
     },
     {
-      "name": "geodesic-cap-from-above",
+      "name": "east-doors",
       "position": [
-        -115,
-        185,
-        -168
+        190,
+        8,
+        60
       ],
       "lookAt": [
-        0,
-        11,
+        70,
+        16,
         0
       ],
-      "fov": 51
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    248.83999633789062,
-    46,
-    219.9753875732422
+    238.8000030517578,
+    51.06999206542969,
+    212.5133056640625
   ],
   "actualBounds": {
     "min": [
-      -124.41999816894531,
-      0,
-      -109.9876937866211
+      -132.5,
+      -5,
+      -106.25665283203125
     ],
     "max": [
-      124.41999816894531,
-      46,
-      109.9876937866211
+      106.30000305175781,
+      46.06999206542969,
+      106.25665283203125
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +182,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7912,
-    "vertices": 21558,
+    "triangles": 11168,
+    "vertices": 24756,
     "materials": 5,
-    "bytes": 874280,
-    "sha256": "sha256:1e80ee9d0a9fa570d07c2efb1c61c0c98f91f601b4771544d951fd11ef114a43"
+    "bytes": 1028488,
+    "sha256": "sha256:ac7f7d94b8ce47e4f62cf252367425446580797635dddf794895033c89f929ff"
   }
 }

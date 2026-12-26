@@ -2,11 +2,13 @@
  * Seattle Center Monorail station model (the generator next to this file emits it). The 1962
  * terminal of the Alweg line at Seattle Center, between the Armory and MoPOP: three platforms
  * along the two guideway beams that end here at buffer stops (north of the north beam, between the
- * beams, south of the south beam), joined across the west end by a concourse at platform level; a
- * white folded-plate canopy on thin steel columns over the mapped station; a broad stair and a
- * glass lift from the plaza up to the concourse; open concrete bents under the platforms, which
- * also carry the beams; glass guards, benches, a ticket booth at the stair foot and the SEATTLE
- * CENTER sign over the stair head.
+ * beams, south of the south beam), joined across the west end by a concourse at platform level.
+ * Photographs give the roof (reference-rights/open-review.md): black steel frames, a row of
+ * two-armed columns on the centre platform and one-armed ones on the outer edges, carry light
+ * corrugated metal that rises toward each track, where a clear barrel vault runs over the train.
+ * The red ALWEG MONORAIL sign stands on the south edge near the west corner, over a curved white
+ * fascia. White mesh guards, a round ticket booth and globe lamps complete the platforms; a broad
+ * stair and a glass lift lead up from the plaza, and open concrete bents carry it all.
  *
  * Frame (footprint.json): +X runs east turned 1.359 degrees counterclockwise, along the mapped
  * station's long side (OSM way 161609433); +Z runs south; the origin is on the mapped Seattle
@@ -19,6 +21,8 @@
  * edges 1.60 m from the track centrelines. Stairs lean their risers back 45 degrees (rise 0.158 m,
  * going 0.30 m) so the walker's 50 degree slope limit climbs them.
  */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
@@ -29,6 +33,7 @@ import {
   lathe,
   quad4,
   rgb,
+  tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 const round = (value, digits = 2) =>
@@ -89,35 +94,55 @@ const FLIGHT_RUN = (STAIR.risers - 1) * STAIR.going + RISE + TOP_TREAD;
 const STAIR_LENGTH = STAIR.flights * FLIGHT_RUN + (STAIR.flights - 1) * STAIR.landing;
 /** Foot of the stair, on the plaza (the region DEM there is 0.00 m from the origin's). */
 const STAIR_FOOT = WEST_EDGE - STAIR_LENGTH;
-/** Folded-plate canopy over the mapped station 161609433, with a small overhang. */
+/** The roof over the mapped station 161609433, heights above the platform (top of the metal). */
 const ROOF = {
   x0: -6.8,
   x1: 45.0,
-  folds: 16,
   north: -11.6,
-  valley: 3.55,
-  ridge: 4.05,
-  thick: 0.18,
+  /** Outer edges, the line beside each track, and the valley over the centre platform. */
+  eave: 3.15,
+  spring: 3.65,
+  valley: 3.25,
+  thick: 0.16,
+  /** The vaults over the tracks: half width, rise, and where they begin at the west. */
+  vault: 1.6,
+  rise: 1.35,
+  vaultStart: 3.6,
 };
+/** The sign runs along the roof's slanted south edge. */
+const SIGN_TURN = -0.0806;
+/** Steel frames, x along the station: one over each bent and one between. */
+const FRAMES = [-3.2, 1.975, 7.15, 12.325, 17.5, 22.675, 27.85, 33.025, 38.2, 43.375];
 
 const col = {
-  concrete: rgb('c9c5bb'),
-  girder: rgb('bfbab0'),
-  deck: rgb('b3aea3'),
-  stair: rgb('bcb7ac'),
-  edge: rgb('e2b32c'),
-  steel: rgb('e9e6de'),
-  soffit: rgb('dcd8cf'),
-  roof: rgb('e3e2dd'),
-  rail: rgb('6a6e72'),
+  concrete: rgb('bdbab1'),
+  girder: rgb('aeaba2'),
+  deck: rgb('8f908e'),
+  stair: rgb('a9a69e'),
+  edge: rgb('d9a62e'),
+  steel: rgb('d9dad6'),
+  frame: rgb('26292c'),
+  soffit: rgb('8d9294'),
+  roof: rgb('e4e3dc'),
+  rail: rgb('eceee9'),
+  mesh: rgb('e6e8e3'),
   glass: rgb('d6e6ea'),
-  dark: rgb('8296aa'),
+  vault: rgb('dfe8ea'),
+  rib: rgb('e4e7e5'),
+  dark: rgb('3a444b'),
   cab: rgb('9aa0a4'),
   door: rgb('b6babd'),
-  sign: rgb('b3342b'),
-  letter: rgb('f3efe6'),
-  bench: rgb('9c7350'),
-  booth: rgb('d8cdb3'),
+  letter: rgb('c4322b'),
+  booth: rgb('eceae2'),
+  band: rgb('6f9fbd'),
+  lamp: rgb('f4f4ee'),
+};
+/** The far level has no material maps, which darken the near one: the same looks, set to match. */
+const FAR = {
+  roof: rgb('c8c7c0'),
+  vault: rgb('b4bbbb'),
+  concrete: rgb('9c9991'),
+  sign: rgb('96322c'),
 };
 
 const glassSurface = {
@@ -128,21 +153,30 @@ const glassSurface = {
   alphaMode: 'BLEND',
   baseColorFactor: [1, 1, 1, 0.3],
 };
+/** Expanded metal of the guards and clear plastic of the vaults: both a white veil at a distance. */
+const veilSurface = {
+  ...glassSurface,
+  localRef: 'palette:#edf2f1',
+  roughness: 0.4,
+  baseColorFactor: [1, 1, 1, 0.5],
+};
 export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
   deck: { slot: 'roof', graph: 'concrete_panel', roughness: 0.85, metallic: 0 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.8, metallic: 0 },
+  roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.55, metallic: 0.1 },
   steel: { slot: 'wall', graph: 'metal_painted', roughness: 0.55, metallic: 0.1 },
   trim: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.6, metallic: 0.1 },
   // Guards and the lift shaft are looked through; authored facing both ways, since walking
   // collision is one-sided, and never smoothed.
   glass: glassSurface,
+  veil: veilSurface,
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.25, metallic: 0.15 },
 };
 
 // ---------------------------------------------------------------------------------------------
 // Small geometry helpers.
 
+const lerp = (a, b, t) => a + (b - a) * t;
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 const cross = (a, b) => [
   a[1] * b[2] - a[2] * b[1],
@@ -345,8 +379,8 @@ function platformLevel(out) {
 }
 
 /** A square concrete column from below the ground to `top`. */
-function column(out, x, z, top, half = 0.25) {
-  abox(out, 'concrete', [x - half, -3.0, z - half], [x + half, top, z + half], col.concrete, {
+function column(out, x, z, top, half = 0.25, color = col.concrete) {
+  abox(out, 'concrete', [x - half, -3.0, z - half], [x + half, top, z + half], color, {
     bottom: false,
   });
 }
@@ -393,157 +427,237 @@ function bents(out) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Canopy: a white folded plate on thin round steel columns.
+// The roof: black steel frames under light corrugated metal, a clear vault over each track.
 
-const foldX = (i) => ROOF.x0 + ((ROOF.x1 - ROOF.x0) * i) / ROOF.folds;
-const foldY = (i) => PLATFORM + (i % 2 === 0 ? ROOF.valley : ROOF.ridge);
-/** The roof's south edge follows the mapped station's slanted south side, 0.5 m out. */
+/** The mapped station's slanted south side, 0.5 m out. */
 const roofSouth = (x) => 7.97 + (44.67 - x) * (4.04 / 50.02) + 0.5;
-/** Underside of the canopy at x. */
-function soffitAt(x) {
-  const t = ((x - ROOF.x0) / (ROOF.x1 - ROOF.x0)) * ROOF.folds;
-  const i = Math.min(ROOF.folds - 1, Math.max(0, Math.floor(t)));
-  return foldY(i) + (foldY(i + 1) - foldY(i)) * (t - i) - ROOF.thick;
+
+/** The roof's lines across the station at x, north to south: [z, height above the model's zero]. */
+function section(x) {
+  const north = zAt(NORTH_TRACK, x);
+  const south = zAt(SOUTH_TRACK, x);
+  const [eave, spring, valley] = [ROOF.eave, ROOF.spring, ROOF.valley].map((h) => PLATFORM + h);
+  return [
+    [ROOF.north, eave],
+    [north - ROOF.vault, spring],
+    [north + ROOF.vault, spring],
+    [(north + south) / 2, valley],
+    [south - ROOF.vault, spring],
+    [south + ROOF.vault, spring],
+    [roofSouth(x), eave],
+  ];
+}
+/** Underside of the roof over a point of the floor. */
+function soffitAt(x, z) {
+  const line = section(x);
+  let i = 0;
+  while (i < line.length - 2 && z > line[i + 1][0]) i++;
+  const [[za, ya], [zb, yb]] = [line[i], line[i + 1]];
+  return ya + ((z - za) / (zb - za)) * (yb - ya) - ROOF.thick;
 }
 
-function canopy(out) {
-  for (let i = 0; i < ROOF.folds; i++) {
-    const xa = foldX(i),
-      xb = foldX(i + 1),
-      ya = foldY(i),
-      yb = foldY(i + 1),
-      t = ROOF.thick;
-    const n = ROOF.north,
-      sa = roofSouth(xa),
-      sb = roofSouth(xb);
-    quadToward(
-      out,
-      'roof',
-      [xa, ya, n],
-      [xb, yb, n],
-      [xb, yb, sb],
-      [xa, ya, sa],
-      col.roof,
-      [0, 1, 0],
-    );
-    quadToward(
-      out,
-      'steel',
-      [xa, ya - t, n],
-      [xb, yb - t, n],
-      [xb, yb - t, sb],
-      [xa, ya - t, sa],
-      col.soffit,
-      [0, -1, 0],
-    );
-    quadToward(
-      out,
-      'steel',
-      [xa, ya - t, n],
-      [xb, yb - t, n],
-      [xb, yb, n],
-      [xa, ya, n],
-      col.steel,
-      [0, 0, -1],
-    );
-    quadToward(
-      out,
-      'steel',
-      [xa, ya - t, sa],
-      [xb, yb - t, sb],
-      [xb, yb, sb],
-      [xa, ya, sa],
-      col.steel,
-      [0.08, 0, 1],
-    );
-  }
-  for (const [i, hint] of [
-    [0, -1],
-    [ROOF.folds, 1],
+/** Quad that may be twisted, as two triangles facing along `hint`. */
+function sheet(out, slot, a, b, c, d, color, hint) {
+  for (const t of [
+    [a, b, c],
+    [a, c, d],
   ]) {
-    const x = foldX(i),
-      y = foldY(i);
-    quadToward(
-      out,
-      'steel',
-      [x, y - ROOF.thick, ROOF.north],
-      [x, y - ROOF.thick, roofSouth(x)],
-      [x, y, roofSouth(x)],
-      [x, y, ROOF.north],
-      col.steel,
-      [hint, 0, 0],
-    );
+    const up = dot(cross(sub(t[1], t[0]), sub(t[2], t[0])), hint) > 0;
+    tri(out, slot, t[0], up ? t[1] : t[2], up ? t[2] : t[1], color);
   }
-  // Thin round columns on the platforms at the bents, and three on the concourse.
-  const post = (x, z) =>
-    lathe(
-      out,
-      'steel',
-      [x, z],
-      [
-        [PLATFORM, 0.13, 0.13],
-        [soffitAt(x) + 0.05, 0.13, 0.13],
-      ],
-      8,
-      col.steel,
-      { capTop: false },
-    );
-  for (const x of [7.15, 17.5, 27.85, 38.2, 44.0])
-    for (const z of [centre.north(x), centre.middle(x), centre.south(x)]) post(x, z);
-  for (const z of [-9.0, 0.0, 8.0]) post(1.0, z);
+}
+
+function roof(out, detail) {
+  const at3 = (x, [z, y], drop = 0) => [x, y - drop, z];
+  const t = ROOF.thick;
+  const strips = (x0, x1, skip) => {
+    const a = section(x0);
+    const b = section(x1);
+    for (let i = 0; i + 1 < a.length; i++) {
+      if (skip.includes(i)) continue;
+      const corners = (drop) => [at3(x0, a[i], drop), at3(x1, b[i], drop), at3(x1, b[i + 1], drop), at3(x0, a[i + 1], drop)];
+      sheet(out, 'roof', ...corners(0), detail ? col.roof : FAR.roof, [0, 1, 0]);
+      if (detail) sheet(out, 'steel', ...corners(t), col.soffit, [0, -1, 0]);
+    }
+    // Black edges: the two eaves, and both sides of each vault.
+    for (const [i, side] of [[0, -1], [6, 1], ...(skip.length ? [[1, 1], [2, -1], [4, 1], [5, -1]] : [])])
+      quadToward(out, 'steel', at3(x0, a[i], t + 0.14), at3(x1, b[i], t + 0.14), at3(x1, b[i]), at3(x0, a[i]), col.frame, [0, 0, side]);
+  };
+  strips(ROOF.x0, ROOF.vaultStart, []);
+  strips(ROOF.vaultStart, ROOF.x1, [1, 4]);
+  for (const [x, hint] of [[ROOF.x0, -1], [ROOF.x1, 1]]) {
+    const line = section(x);
+    for (let i = 0; i + 1 < line.length; i++) {
+      if (hint > 0 && (i === 1 || i === 4)) continue;
+      quadToward(out, 'steel', at3(x, line[i], t + 0.14), at3(x, line[i + 1], t + 0.14), at3(x, line[i + 1]), at3(x, line[i]), col.frame, [hint, 0, 0]);
+    }
+  }
+  for (const track of [NORTH_TRACK, SOUTH_TRACK]) vault(out, track, detail);
+  if (detail) for (const x of FRAMES) frame(out, x, detail);
+  if (detail) fascia(out, detail);
+}
+
+/** A clear barrel vault along a track, with white ribs; closed at the west, open to the east. */
+function vault(out, track, detail) {
+  const steps = [2, 4, 8, 8][detail];
+  const slot = detail ? 'veil' : 'roof';
+  const color = detail ? col.vault : FAR.vault;
+  const spring = PLATFORM + ROOF.spring;
+  const arc = (x, k, off = 0) => {
+    const a = Math.PI * (k / steps);
+    return [x, spring + (ROOF.rise + off) * Math.sin(a), zAt(track, x) - (ROOF.vault + off) * Math.cos(a)];
+  };
+  const middle = (x) => [x, spring, zAt(track, x)];
+  for (let k = 0; k < steps; k++) {
+    const [a, b, c, d] = [arc(ROOF.vaultStart, k), arc(ROOF.x1, k), arc(ROOF.x1, k + 1), arc(ROOF.vaultStart, k + 1)];
+    const mid = Math.PI * ((k + 0.5) / steps);
+    const hint = [0, Math.sin(mid), -Math.cos(mid)];
+    quadToward(out, slot, a, b, c, d, color, hint);
+    if (detail) quadToward(out, slot, a, b, c, d, col.vault, hint.map((v) => -v));
+    const cap = (sign) => {
+      const t = [middle(ROOF.vaultStart), a, d];
+      const west = cross(sub(t[1], t[0]), sub(t[2], t[0]))[0] < 0;
+      tri(out, slot, t[0], ...(west === sign ? [t[1], t[2]] : [t[2], t[1]]), color);
+    };
+    cap(true);
+    if (detail) cap(false);
+  }
+  if (detail < 1) return;
+  const count = detail > 1 ? 26 : 9;
+  const half = detail > 1 ? 0.04 : 0.09;
+  for (let i = 0; i <= count; i++) {
+    const x = ROOF.vaultStart + 0.05 + ((ROOF.x1 - ROOF.vaultStart - 0.1) * i) / count;
+    for (let k = 0; k < steps; k++) {
+      const mid = Math.PI * ((k + 0.5) / steps);
+      const hint = [0, Math.sin(mid), -Math.cos(mid)];
+      for (const [off, sign] of [[0.05, 1], [-0.05, -1]])
+        quadToward(out, 'trim', arc(x - half, k, off), arc(x + half, k, off), arc(x + half, k + 1, off), arc(x - half, k + 1, off), col.rib, hint.map((v) => v * sign));
+    }
+  }
+}
+
+/** One frame: a two-armed column on the centre platform and a one-armed one at each outer edge. */
+function frame(out, x, detail) {
+  const line = section(x);
+  const plate = (points, half) =>
+    solid(out, 'steel', points.map(([z, y]) => [x - half, y, z]), points.map(([z, y]) => [x + half, y, z]), col.frame);
+  const under = (z) => soffitAt(x, z);
+  const arm = (from, to) => {
+    // Tapered beam, with the knee that rounds the corner under it.
+    const s = Math.sign(to - from);
+    plate([[from, under(from)], [to, under(to)], [to, under(to) - 0.2], [from, under(from) - 0.5]], 0.1);
+    if (detail > 1)
+      plate([[from + s * 0.14, under(from) - 0.42], [from + s * 1.05, under(from + s * 1.05) - 0.4], [from + s * 0.42, under(from) - 0.72], [from + s * 0.14, under(from) - 1.25]], 0.09);
+  };
+  const post = (z) =>
+    abox(out, 'steel', [x - 0.17, PLATFORM, z - 0.15], [x + 0.17, under(z), z + 0.15], col.frame, { bottom: false });
+  const middle = line[3][0];
+  post(middle);
+  arm(middle, line[2][0]);
+  arm(middle, line[4][0]);
+  const north = NORTH_OUTER + 0.35;
+  const south = zAt(southOuter, x) - 0.35;
+  if (x > LIFT.x1) {
+    post(north);
+    arm(north, line[1][0]);
+  }
+  post(south);
+  arm(south, line[5][0]);
+}
+
+/** The curved white fascia and the sign on the south edge near the west corner. */
+function fascia(out, detail) {
+  const [x0, x1] = [ROOF.x0, ROOF.vaultStart];
+  const profile = [
+    [0.02, ROOF.eave - 0.32],
+    [0.34, ROOF.eave - 0.5],
+    [0.52, ROOF.eave - 0.82],
+    [0.56, ROOF.eave - 1.25],
+  ];
+  const at3 = (x, [o, h]) => [x, PLATFORM + h, roofSouth(x) + o];
+  for (let i = 0; i + 1 < profile.length; i++) {
+    const [p, q] = [profile[i], profile[i + 1]];
+    const n = [0, q[0] - p[0], p[1] - q[1]];
+    const corners = [at3(x0, p), at3(x1, p), at3(x1, q), at3(x0, q)];
+    quadToward(out, 'trim', ...corners, col.lamp, n);
+    quadToward(out, 'trim', ...corners, col.lamp, n.map((v) => -v));
+    if (detail < 2) continue;
+    for (let k = 0; k <= 7; k++) {
+      const x = lerp(x0 + 0.04, x1 - 0.04, k / 7);
+      const lift = ([o, h]) => [o + 0.035, h + 0.02];
+      quadToward(out, 'trim', at3(x - 0.04, lift(p)), at3(x + 0.04, lift(p)), at3(x + 0.04, lift(q)), at3(x - 0.04, lift(q)), col.soffit, n);
+    }
+  }
+  // ALWEG over MONORAIL, red letters before two black boards on a light black trestle.
+  const middle = -3.2;
+  const along = [Math.cos(SIGN_TURN), Math.sin(SIGN_TURN)];
+  const F = facade([middle, roofSouth(middle) - 0.35], along);
+  const y = PLATFORM + ROOF.eave;
+  for (const [word, base, half] of [
+    ['MONORAIL', 0.32, 2.75],
+    ['ALWEG', 1.3, 1.75],
+  ]) {
+    fbox(out, 'trim', F, -half, half, y + base - 0.06, y + base + 0.24, -0.12, 0, col.frame, { bottom: true });
+    if (detail > 1) lettering(out, 'trim', F, word, y + base, 0.56, 0.035, col.letter);
+    else fbox(out, 'trim', F, -half * 0.94, half * 0.94, y + base + 0.24, y + base + 0.56, -0.08, 0, col.letter);
+  }
+  for (const u of [-1.5, 0, 1.5]) fbox(out, 'trim', F, u - 0.04, u + 0.04, y - 0.05, y + 1.24, -0.2, -0.12, col.frame);
 }
 
 // ---------------------------------------------------------------------------------------------
-// Guards: clear glass between a steel shoe and top rail, with posts.
+// Guards: panels of white expanded metal between posts and a top rail.
 
-function guard(out, a, b, y, height = 1.1) {
+function guard(out, detail, a, b, y, height = 1.1) {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const F = facade(a, [b[0] - a[0], b[1] - a[1]]);
   const p = (u, h) => F.P(u, h, 0);
   const y0 = y + 0.08,
     y1 = y + height - 0.08;
-  quad4(out, 'glass', p(0, y0), p(length, y0), p(length, y1), p(0, y1), col.glass);
-  quad4(out, 'glass', p(0, y0), p(0, y1), p(length, y1), p(length, y0), col.glass);
+  quad4(out, 'veil', p(0, y0), p(length, y0), p(length, y1), p(0, y1), col.mesh);
+  quad4(out, 'veil', p(0, y0), p(0, y1), p(length, y1), p(length, y0), col.mesh);
   fbox(out, 'trim', F, 0, length, y1, y + height, -0.05, 0.05, col.rail, { bottom: true });
+  if (detail < 2) return;
   fbox(out, 'trim', F, 0, length, y, y0, -0.05, 0.05, col.rail);
-  const n = Math.max(1, Math.round(length / 2.5));
+  const n = Math.max(1, Math.round(length / 1.7));
   for (let i = 0; i <= n; i++) {
     const u = Math.min(length - 0.04, Math.max(0.04, (length * i) / n));
     fbox(out, 'trim', F, u - 0.04, u + 0.04, y0, y1, -0.04, 0.04, col.rail);
   }
 }
 
-function guards(out) {
+function guards(out, detail) {
   const y = PLATFORM;
   const inset = 0.06;
   // North outer edge, from the lift to the platform end; the south outer edge, west to east.
-  guard(out, [LIFT.x1, NORTH_OUTER + inset], [EAST_END - inset, NORTH_OUTER + inset], y);
+  guard(out, detail, [LIFT.x1, NORTH_OUTER + inset], [EAST_END - inset, NORTH_OUTER + inset], y);
   const southIn = offsetLine(SOUTH_TRACK, EDGE + SOUTH_WIDTH - inset);
   guard(
     out,
+    detail,
     [WEST_EDGE + inset, zAt(southIn, WEST_EDGE + inset)],
     [SOUTH_BEND, zAt(southIn, SOUTH_BEND)],
     y,
   );
   guard(
     out,
+    detail,
     [SOUTH_BEND, zAt(southIn, SOUTH_BEND)],
     [EAST_END - inset, zAt(southIn, EAST_END - inset)],
     y,
   );
   // Platform ends.
   const end = EAST_END - inset;
-  guard(out, [end, NORTH_OUTER + inset], [end, zAt(northEdge, end)], y);
-  guard(out, [end, zAt(northMiddle, end)], [end, zAt(southMiddle, end)], y);
-  guard(out, [end, zAt(southEdge, end)], [end, zAt(southIn, end)], y);
+  guard(out, detail, [end, NORTH_OUTER + inset], [end, zAt(northEdge, end)], y);
+  guard(out, detail, [end, zAt(northMiddle, end)], [end, zAt(southMiddle, end)], y);
+  guard(out, detail, [end, zAt(southEdge, end)], [end, zAt(southIn, end)], y);
   // Across the two track slots past the buffers.
   const slot = SLOT_END - inset;
-  guard(out, [slot, zAt(northEdge, SLOT_END)], [slot, zAt(northMiddle, SLOT_END)], y);
-  guard(out, [slot, zAt(southMiddle, SLOT_END)], [slot, zAt(southEdge, SLOT_END)], y);
+  guard(out, detail, [slot, zAt(northEdge, SLOT_END)], [slot, zAt(northMiddle, SLOT_END)], y);
+  guard(out, detail, [slot, zAt(southMiddle, SLOT_END)], [slot, zAt(southEdge, SLOT_END)], y);
   // Plaza edge of the concourse, either side of the stair head.
   const west = WEST_EDGE + inset;
-  guard(out, [west, LIFT.z1], [west, -STAIR.half - 0.25], y);
-  guard(out, [west, STAIR.half + 0.25], [west, zAt(southIn, west)], y);
+  guard(out, detail, [west, LIFT.z1], [west, -STAIR.half - 0.25], y);
+  guard(out, detail, [west, STAIR.half + 0.25], [west, zAt(southIn, west)], y);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -553,7 +667,7 @@ function guards(out) {
  * One flight rising along +x from (x0, y0): 45-degree leaning risers and level treads across
  * z in [-half, half], with its soffit from `soffitStart` below the first riser.
  */
-function flight(out, x0, y0, soffitStart) {
+function flight(out, x0, y0, soffitStart, detail) {
   const { half, risers, going, thickness } = STAIR;
   let x = x0,
     y = y0;
@@ -568,6 +682,7 @@ function flight(out, x0, y0, soffitStart) {
     }
   }
   profile.push([x + TOP_TREAD, y]);
+  if (detail < 2) profile.splice(1, profile.length - 2);
   for (let i = 0; i + 1 < profile.length; i++) {
     const [[xa, ya], [xb, yb]] = [profile[i], profile[i + 1]];
     quadToward(
@@ -577,7 +692,7 @@ function flight(out, x0, y0, soffitStart) {
       [xb, yb, -half],
       [xb, yb, half],
       [xa, ya, half],
-      ya === yb ? col.stair : col.concrete,
+      ya === yb || detail < 2 ? col.stair : col.concrete,
       [-(yb - ya), xb - xa, 0],
     );
   }
@@ -610,7 +725,7 @@ function flight(out, x0, y0, soffitStart) {
   }
 }
 
-function stair(out) {
+function stair(out, detail) {
   const { half, flights, landing, thickness } = STAIR;
   // A ramped toe meets the plaza wherever the drawn ground lies within 0.6 m of the DEM.
   quadToward(
@@ -626,7 +741,7 @@ function stair(out) {
   let x = STAIR_FOOT;
   for (let f = 0; f < flights; f++) {
     const y0 = f * STAIR.risers * RISE;
-    flight(out, x, y0, f === 0 ? -0.6 : y0 - thickness);
+    flight(out, x, y0, f === 0 ? -0.6 : y0 - thickness, detail);
     x += FLIGHT_RUN;
     if (f === flights - 1) break;
     const y = (f + 1) * STAIR.risers * RISE;
@@ -644,7 +759,7 @@ function stair(out) {
 
 function lift(out) {
   const { x0, x1, z0, z1, ground } = LIFT;
-  const top = soffitAt(x0) + 0.05;
+  const top = soffitAt(x0, z0) + 0.05;
   const zc = (z0 + z1) / 2;
   for (const [x, z] of [
     [x0, z0],
@@ -701,71 +816,142 @@ function lift(out) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Furniture: benches, the ticket booth and the sign.
+// Furniture: the round ticket booth and the globe lamps past the roof.
 
-function bench(out, x, z, y) {
-  abox(out, 'trim', [x - 1.0, y + 0.4, z - 0.24], [x + 1.0, y + 0.47, z + 0.24], col.bench);
-  for (const u of [-0.8, 0.8])
-    abox(out, 'trim', [x + u - 0.06, y, z - 0.2], [x + u + 0.06, y + 0.4, z + 0.2], col.rail, {
-      bottom: false,
-    });
-}
-
-function furniture(out) {
-  for (const x of [12.3, 22.6, 33.0]) bench(out, x, centre.middle(x), PLATFORM);
-  for (const x of [12.3, 33.0]) {
-    bench(out, x, NORTH_OUTER + 0.75, PLATFORM);
-    bench(out, x, zAt(southOuter, x) - 0.75, PLATFORM);
+function furniture(out, detail) {
+  // The booth on the concourse: white drum, dark panes, a blue band under a flat lid.
+  const [x, z] = [0.2, 4.6];
+  const drum = (y0, y1, r, slot, color, cap) =>
+    lathe(out, slot, [x, z], [[PLATFORM + y0, r, r], [PLATFORM + y1, r, r]], detail > 1 ? 14 : 8, color, { capTop: cap });
+  drum(0, 2.32, 0.66, 'trim', col.booth, false);
+  drum(2.32, 2.72, 0.7, 'trim', col.band, true);
+  if (detail > 1)
+    for (const a of [0.35, 1.45, 2.55, 3.65, 4.75, 5.85]) {
+      const n = [Math.cos(a), Math.sin(a)];
+      const F = facade([x + n[0] * 0.6, z + n[1] * 0.6], [n[1], -n[0]]);
+      fbox(out, 'dark', F, -0.24, 0.24, PLATFORM + 1.05, PLATFORM + 2.12, 0, 0.1, col.dark);
+    }
+  if (detail < 2) return;
+  const lx = 48.2;
+  for (const lz of [zAt(northEdge, lx) - 0.7, zAt(northMiddle, lx) + 0.7, zAt(southMiddle, lx) - 0.7, zAt(southEdge, lx) + 0.7]) {
+    const ball = (y, r) => [PLATFORM + 4.1 + y, r, r];
+    lathe(out, 'trim', [lx, lz], [[PLATFORM, 0.07, 0.07], [PLATFORM + 3.95, 0.06, 0.06]], 6, col.rail, { capTop: false });
+    lathe(out, 'trim', [lx, lz], [ball(-0.24, 0.05), ball(-0.12, 0.2), ball(0.06, 0.23), ball(0.2, 0.13), ball(0.25, 0)], 8, col.lamp);
   }
-  // Ticket booth beside the stair foot (the DEM there is 0.21 m above the origin's).
-  const [bx0, bx1, bz0, bz1] = [STAIR_FOOT - 2.6, STAIR_FOOT - 0.2, 3.9, 6.3];
-  abox(out, 'concrete', [bx0, -0.6, bz0], [bx1, 2.75, bz1], col.booth, { bottom: false });
-  abox(out, 'steel', [bx0 - 0.35, 2.75, bz0 - 0.35], [bx1 + 0.35, 2.95, bz1 + 0.35], col.steel);
-  // Windows and a counter toward the plaza (west), a window toward the stair foot (north).
-  const west = facade([bx0, bz0], [0, 1]);
-  fbox(out, 'dark', west, 0.3, bz1 - bz0 - 0.3, 1.05, 2.3, 0, 0.02, col.dark);
-  fbox(out, 'trim', west, 0.2, bz1 - bz0 - 0.2, 0.95, 1.05, 0, 0.3, col.rail);
-  fbox(
-    out,
-    'dark',
-    facade([bx1, bz0], [-1, 0]),
-    0.3,
-    bx1 - bx0 - 0.3,
-    1.05,
-    2.3,
-    0,
-    0.02,
-    col.dark,
-  );
-  // The sign over the stair head, lettered on both faces.
-  const sx = ROOF.x0 + 0.3;
-  const y0 = PLATFORM + 2.25,
-    y1 = soffitAt(sx) + 0.05;
-  abox(out, 'trim', [sx, y0, -6.3], [sx + 0.2, y1, 6.3], col.sign);
-  lettering(
-    out,
-    'trim',
-    facade([sx, 0], [0, 1]),
-    'SEATTLE CENTER',
-    y0 + 0.22,
-    0.72,
-    0.012,
-    col.letter,
-  );
-  lettering(
-    out,
-    'trim',
-    facade([sx + 0.2, 0], [0, -1]),
-    'SEATTLE CENTER',
-    y0 + 0.22,
-    0.72,
-    0.012,
-    col.letter,
-  );
 }
 
 // Block capitals as strokes in a unit cell ([u, y] from its lower left).
 const GLYPHS = {
+  G: [
+    [
+      [1, 0.86],
+      [0.75, 1],
+    ],
+    [
+      [0.75, 1],
+      [0.2, 1],
+    ],
+    [
+      [0.2, 1],
+      [0, 0.75],
+    ],
+    [
+      [0, 0.75],
+      [0, 0.25],
+    ],
+    [
+      [0, 0.25],
+      [0.2, 0],
+    ],
+    [
+      [0.2, 0],
+      [1, 0],
+    ],
+    [
+      [1, 0],
+      [1, 0.48],
+    ],
+    [
+      [1, 0.48],
+      [0.6, 0.48],
+    ],
+  ],
+  I: [
+    [
+      [0.5, 0],
+      [0.5, 1],
+    ],
+  ],
+  M: [
+    [
+      [0, 0],
+      [0.2, 1],
+    ],
+    [
+      [0.2, 1],
+      [0.5, 0.2],
+    ],
+    [
+      [0.5, 0.2],
+      [0.8, 1],
+    ],
+    [
+      [0.8, 1],
+      [1, 0],
+    ],
+  ],
+  O: [
+    [
+      [0.25, 0],
+      [0.75, 0],
+    ],
+    [
+      [0.75, 0],
+      [1, 0.28],
+    ],
+    [
+      [1, 0.28],
+      [1, 0.72],
+    ],
+    [
+      [1, 0.72],
+      [0.75, 1],
+    ],
+    [
+      [0.75, 1],
+      [0.25, 1],
+    ],
+    [
+      [0.25, 1],
+      [0, 0.72],
+    ],
+    [
+      [0, 0.72],
+      [0, 0.28],
+    ],
+    [
+      [0, 0.28],
+      [0.25, 0],
+    ],
+  ],
+  W: [
+    [
+      [0, 1],
+      [0.25, 0],
+    ],
+    [
+      [0.25, 0],
+      [0.5, 0.8],
+    ],
+    [
+      [0.5, 0.8],
+      [0.75, 0],
+    ],
+    [
+      [0.75, 0],
+      [1, 1],
+    ],
+  ],
   A: [
     [
       [0, 0],
@@ -778,20 +964,6 @@ const GLYPHS = {
     [
       [0.22, 0.42],
       [0.78, 0.42],
-    ],
-  ],
-  C: [
-    [
-      [1, 1],
-      [0, 1],
-    ],
-    [
-      [0, 1],
-      [0, 0],
-    ],
-    [
-      [0, 0],
-      [1, 0],
     ],
   ],
   E: [
@@ -858,45 +1030,13 @@ const GLYPHS = {
       [1, 0],
     ],
   ],
-  S: [
-    [
-      [1, 1],
-      [0, 1],
-    ],
-    [
-      [0, 1],
-      [0, 0.5],
-    ],
-    [
-      [0, 0.5],
-      [1, 0.5],
-    ],
-    [
-      [1, 0.5],
-      [1, 0],
-    ],
-    [
-      [1, 0],
-      [0, 0],
-    ],
-  ],
-  T: [
-    [
-      [0, 1],
-      [1, 1],
-    ],
-    [
-      [0.5, 1],
-      [0.5, 0],
-    ],
-  ],
 };
 
 /** `text` in strokes on facade F, centred on u = 0, letters `height` tall from `y0`, `d` proud. */
 function lettering(out, slot, F, text, y0, height, d, color) {
-  const width = height * 0.72,
-    pitch = height * 1.12,
-    stroke = height * 0.1;
+  const width = height * 0.8,
+    pitch = height * 1.2,
+    stroke = height * 0.16;
   const start = -((text.length - 1) * pitch + width) / 2;
   [...text].forEach((letter, k) => {
     for (const [[pu, py], [qu, qy]] of GLYPHS[letter] ?? []) {
@@ -924,13 +1064,65 @@ function lettering(out, slot, F, text, y0, height, d, color) {
 /** Smoothing angles per surface for the master (none: every face reads as a plane). */
 export const smooth = {};
 
-/** The master: platform level, bents, canopy, guards, stair, lift and furniture. */
-export function buildSeattleCenterStation(out) {
+/** The whole station at a level of detail: 1 district, 2 street and closeup. */
+function station(out, detail) {
   platformLevel(out);
   bents(out);
-  canopy(out);
-  guards(out);
-  stair(out);
+  roof(out, detail);
+  guards(out, detail);
+  stair(out, detail);
   lift(out);
-  furniture(out);
+  furniture(out, detail);
 }
+
+/** From afar: floor, bents, roof with its vaults, stair and lift, in few faces. */
+function farStation(out) {
+  const south = (x) => zAt(southOuter, x);
+  extrude(
+    out,
+    'concrete',
+    [
+      [WEST_EDGE, NORTH_OUTER],
+      [EAST_END, NORTH_OUTER],
+      [EAST_END, south(EAST_END)],
+      [WEST_EDGE, south(WEST_EDGE)],
+    ],
+    PLATFORM - 0.7,
+    PLATFORM,
+    FAR.concrete,
+    { bottom: true, topSlot: 'deck', topColor: col.deck },
+  );
+  for (const x of [-5.4, ...BENTS.slice(0, -1)]) {
+    for (const z of [centre.north(x), centre.middle(x), centre.south(x)]) column(out, x, z, PLATFORM - 0.7, 0.35, FAR.concrete);
+    if (x > 0)
+      abox(out, 'concrete', [x - 0.4, BEAM_BOTTOM - 0.85, centre.north(x)], [x + 0.4, BEAM_BOTTOM, centre.south(x)], FAR.concrete);
+  }
+  roof(out, 0);
+  for (const x of [1.975, 17.5, 33.025, 43.375])
+    for (const z of [NORTH_OUTER + 0.35, section(x)[3][0], south(x) - 0.35])
+      abox(out, 'steel', [x - 0.25, PLATFORM, z - 0.25], [x + 0.25, soffitAt(x, z), z + 0.25], col.frame, { bottom: false });
+  for (const [a, b] of [
+    [[LIFT.x1, NORTH_OUTER + 0.06], [EAST_END, NORTH_OUTER + 0.06]],
+    [[WEST_EDGE, south(WEST_EDGE) - 0.06], [EAST_END, south(EAST_END) - 0.06]],
+  ])
+    fbox(out, 'trim', facade(a, [b[0] - a[0], b[1] - a[1]]), 0, Math.hypot(b[0] - a[0], b[1] - a[1]), PLATFORM, PLATFORM + 1.1, -0.06, 0.06, col.mesh);
+  const { half } = STAIR;
+  solid(
+    out,
+    'deck',
+    [[STAIR_FOOT, -0.6], [WEST_EDGE, PLATFORM - 0.6], [WEST_EDGE, PLATFORM + 0.6], [STAIR_FOOT, 0.6]].map(([x, y]) => [x, y, -half - 0.25]),
+    [[STAIR_FOOT, -0.6], [WEST_EDGE, PLATFORM - 0.6], [WEST_EDGE, PLATFORM + 0.6], [STAIR_FOOT, 0.6]].map(([x, y]) => [x, y, half + 0.25]),
+    col.stair,
+  );
+  abox(out, 'dark', [LIFT.x0, -1, LIFT.z0], [LIFT.x1, PLATFORM + 2.9, LIFT.z1], col.door, { bottom: false });
+  const F = facade([-3.2, roofSouth(-3.2) - 0.35], [Math.cos(SIGN_TURN), Math.sin(SIGN_TURN)]);
+  fbox(out, 'trim', F, -2.7, 2.7, PLATFORM + ROOF.eave, PLATFORM + ROOF.eave + 1.8, -0.15, 0, FAR.sign);
+}
+
+const LAYERS = ['foundation', 'concrete', 'deck', 'roof', 'steel', 'trim', 'dark'];
+const SEE_THROUGH = ['glass', 'veil'];
+const level = (build, maxTriangles) =>
+  layered(outward(build, { grade: -2, maxTriangles, open: SEE_THROUGH }), { over: LAYERS, grade: -2 });
+export const buildSeattleCenterStation = level((out) => station(out, 2), 16000);
+export const buildDistrict = level((out) => station(out, 1), 4000);
+export const buildSkyline = level(farStation, 1000);

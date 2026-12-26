@@ -220,7 +220,7 @@ function body(out, lod) {
       wall = edge(a, b),
       w = wall.length;
     if (wall.z > 60.5 && Math.abs(wall.x) < 10.8 && wall.normal[2] > 0.75) continue;
-    const yBase = Math.min(-2.1, ground(...a) - 0.45, ground(...b) - 0.45);
+    const yBase = Math.min(-5.2, ground(...a) - 0.45, ground(...b) - 0.45);
     const front = wall.normal[2] > 0.5 && wall.z > 54;
     const rear = wall.normal[2] < -0.5 && wall.z < -54;
     const rearCenter = rear && Math.abs(wall.x) < 7;

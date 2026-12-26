@@ -85,7 +85,7 @@ function section(center, normal, lod) {
   const height = wallHeight(x, z);
   const radius = 5.0 + 0.83 * Math.sin(x * 0.049 - z * 0.027);
   const p = (side, y) => [x + side * normal[0], y, z + side * normal[1]];
-  const onGround = (side) => grade(x + side * normal[0], z + side * normal[1]) - 0.68;
+  const onGround = (side) => grade(x + side * normal[0], z + side * normal[1]) - 2.7;
   if (lod === 0)
     return [p(radius, onGround(radius)), p(0, ground + height), p(-radius, onGround(-radius))];
   const lowOuter = radius + 3.65,

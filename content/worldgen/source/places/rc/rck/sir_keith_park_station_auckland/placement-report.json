@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sir_keith_park_station_auckland",
+  "inputHash": "sha256:0bf2d8213a0a9c32fdefcc5118861f1fdc8a0288d24e9fc4ad1ec28b545c6479",
+  "sourceHash": "sha256:10c9e2047bf9d523f1b8e8f181a8b77c99fa8e8b17e1773277624bc399ab52cb",
+  "runtimeHash": "sha256:b2e9cce712645e94aa17965a6134f6879fe6eb1b6dff97799fc2b9482f9cacf1",
+  "placementHash": "sha256:75fe6298a4b1046d8409b37298c42d27064c7a8211b57fe3ab4de1aa45ed33ba",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sir-keith-park-station-auckland",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sir-keith-park-station-auckland",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 26.6,
+    "baseElevation": 3.59,
+    "groundAtAnchor": 3.66,
+    "siteGrades": [],
+    "planM2": 22,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.802,
+      "modelOutsideMapped": 0.2,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/614275368",
+          "id": 35184986364200,
+          "areaM2": 17,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.45,
+      "gapP95": -0.34,
+      "gapMax": -0.26,
+      "zeroMin": -0.17,
+      "zeroP50": -0.02,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.25,
+      "groundAtAnchor": 3.33,
+      "gapP50": -0.45,
+      "gapMax": -0.27,
+      "zeroMin": -0.15,
+      "zeroP50": -0.02,
+      "zeroMax": 0.09,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The small mapped shelter (way 614275368, 17 m2) goes and the model stands exactly on it, a little larger by its roof edge (IoU 0.80), with the narrow platform strip towards the railway in the north. The next building stands 25 m away and stays. The ground is level to 0.3 m, and the base lies 0.3 to 0.6 m in it all round on both terrains."
+}

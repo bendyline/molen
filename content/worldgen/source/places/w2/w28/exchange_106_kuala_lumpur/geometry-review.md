@@ -1,14 +1,22 @@
 # The Exchange 106 geometry review
 
-Reviewed 2026-12-11 in World Explorer. The revised heading follows the known tower sides and the attached podium plan. Three curved annexes and the near-southeast Gallery canopy are fitted to their individual map polygons. The dark reflective blue shaft, silver stainless steel details and lighter facets in the 48 m crown follow the built daylight reference. [Mulia Land exterior](https://www.mulialand.com/commercial-properties/exchange-106) · [Council on Vertical Urbanism height](https://www.skyscrapercenter.com/building/id/24971) · [Institute of Engineers Malaysia](https://www.myiem.org.my/download/downloadlink.aspx?fn=14453_Visit+The+Exchange+106.pdf&id=14453)
+Rebuilt on 24 December 2026 ([open-review.md](reference-rights/open-review.md)).
 
-The native review confirms the west covered drive, lower Gallery and south podium footway. The exact z15 mask suppresses five site-owned proxies while retaining the mall, other buildings and independent circulation. Lower zooms use the existing native large-building geometry. Three small terrain corrections seat the entrances. [Exchange 106 facilities](https://exchange106.my/facilities) · [Native placement and elevation review](native-placement-review.json)
+The first version had clipped corners, upright ribs, a crown of four coarse tiers and flat glass boxes at the
+foot. Open photographs show something else, and the model now follows them:
 
-| Runtime level | Triangles | Draw calls |
-| --- | ---: | ---: |
-| skyline | 957 | 4 |
-| district | 3550 | 4 |
-| street | 8196 | 4 |
-| closeup | 10940 | 4 |
+- Sharp corners, sides bowed by about 2 m, a line at every floor. The shaft narrows from 61 m to 46 m.
+- A gate on each side under the crown, its wedges flush with the glass at the foot and 1.5 m proud at the top.
+- A crown of 13 rows of glass pyramids between staggered nodes, on slanted legs at the corners.
+- Louvred bays beside the corners above the lobby, at mid height and under the crown; three framed openings on
+  the north side.
+- A barrel-shaped drum behind curved fins, and wings of two storeys that stand 11.5 m above the drives.
 
-The signed review records the compared source and runtime bytes and the capture poses.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 943 |
+| district | 3,761 |
+| street | 15,221 |
+| closeup | 37,813 |
+
+The flicker between metal and curtain wall at the north-west corner of the first version is gone.

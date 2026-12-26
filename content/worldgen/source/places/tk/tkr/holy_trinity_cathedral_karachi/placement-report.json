@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.holy_trinity_cathedral_karachi",
+  "inputHash": "sha256:df2e1e9d09d3973264d9850736d7315ab3bf9f34a6d31d91a8b591ff8158fe80",
+  "sourceHash": "sha256:788a1062ca4d7a9c8239f0d47d5cf21f164c1d619ec1c8c31fc9a2664a2b886a",
+  "runtimeHash": "sha256:edf3f2687229effe16d9726d209fa97a58a5b16668cf4543bcd0e7043f28d131",
+  "placementHash": "sha256:53f7c160e33018a49b5dbda2e1930f6f7a2d9ef5619ad8cd67f7827e41ea9b1c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "holy-trinity-cathedral-karachi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "holy-trinity-cathedral-karachi",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -156.8,
+    "baseElevation": 15.31,
+    "groundAtAnchor": 15.14,
+    "siteGrades": [],
+    "planM2": 1141,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.96,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/687683620",
+          "id": 35185059772452,
+          "areaM2": 1095,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184856295362,
+        "osm": "way/484206530",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.92,
+      "gapP95": -0.38,
+      "gapMax": -0.34,
+      "zeroMin": -2.21,
+      "zeroP50": 0.2,
+      "zeroMax": 3.57,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 14.86,
+      "groundAtAnchor": 15.47,
+      "gapP50": -2.58,
+      "gapMax": -2,
+      "zeroMin": -1.94,
+      "zeroP50": -0.42,
+      "zeroMax": 1.67,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church lies on the mapped building, way 687683620: overlap 0.96, middle 0.1 m off. The bell tower stands on the mapped projection at the northwest end and faces the service loop, way 484206530, which touches the tower front for 7 m and enters nowhere. The cutout removes the mapped building and nothing mapped is left inside; the neighbours keep clear. The southeast end hung up to 1.57 m above the planet ground. The walls now go 2.1 m below the ground they were drawn for, and every wall ends in the ground, by at least 0.34 m on the planet and 2 m on the regional terrain. The floor is level while the planet terrain falls to the southeast, so up to about 3.5 m of plain base shows at that end, and 1 to 2 m on the regional terrain. Both sheets of the rebuilt model were looked at: only the base is longer."
+}

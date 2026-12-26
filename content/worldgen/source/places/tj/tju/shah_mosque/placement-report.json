@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.shah_mosque",
   "inputHash": "sha256:41c39da5b773d8cdb9b60473a5178ef0896fed295743f0d5de35dce905e820f8",
-  "placementHash": "sha256:68e658c04a589f8fa30e0a5e6f55a54e2a0117f6a2f6035a1d90b201cbdcb575",
+  "sourceHash": "sha256:51d3460514ce70c6f9f45290fd3c11720057581733582bf0a40ce9f58cc8a17a",
+  "runtimeHash": "sha256:59a7536e8be4b2ee7547b795237594fbc1f33503d8258934fd6b3901622c7403",
+  "placementHash": "sha256:d15406772b849b44d7bb50496600123e0da7be3e8357886e4210d89f6dd37a43",
   "entry": {
     "id": "shah.mosque",
     "title": "Shah Mosque",
@@ -12,22 +14,14 @@
       32.654893778
     ],
     "heading": 1.006149928764,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 1569.97,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q643098",
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "terrainReference": {
-      "anchor": [
-        51.677832934,
-        32.654893778
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer DEM datum1581.578325m;whole perimeter-10.58..-2.33m relative to anchor. Working floor2.826m is maximum bilinear sample over the core at2m spacing plus0.3m;not surveyed paving elevation. Raw DEM retained without cutout/flattening;adaptive footings extend below it and crossY=0. Model court paving stays inside whole footprint. Exact altitude,street/threshold/terrace/terrain joins,planting and walking unverified;adjacent square and city remain host content."
-    },
     "bounds": [
       51.671,
       32.648,
@@ -37,7 +31,150 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261014.pmtiles",
-    "note": "Retained exact relation/1627974 /Q643098 matches current PMTiles whole52776559761222 (3*2^44+1627974). Earlier retained outline/four courtyard holes remain separate from current25-point outer/four four-point holes and18 raw building/part controls. Anchor[51.677832934,32.654893778] and heading1.006149928764rad unchanged,no horizontal rescale. Native−X southwest prayer hall/main dome,+X northeast angled square entrance;+Z southeast side iwan/pavilion,−Z northwest side iwan. The entrance front follows its mapped diagonal rather than rotating it onto the prayer axis. Exact components locate52m main dome,overlapping38m dome component,two22m side caps,27m entrance/prayer frames,three18m side frames,four48m minarets and6/9/12m ranges. Adjacent Naqsh-e Jahan square arcades,roads and city buildings remain host content. Opening/cornice/pavilion/roof profiles are picture estimates within about2.5m/facing about3°. Standard viewer DEM datum1581.578325m;whole perimeter-10.58..-2.33m relative to anchor. Working floor2.826m is maximum bilinear sample over the core at2m spacing plus0.3m;not surveyed paving elevation. Raw DEM retained without cutout/flattening;adaptive footings extend below it and crossY=0. Model court paving stays inside whole footprint. Exact altitude,street/threshold/terrace/terrain joins,planting and walking unverified;adjacent square and city remain host content. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Retained exact relation/1627974 /Q643098 matches current PMTiles whole52776559761222 (3*2^44+1627974). Earlier retained outline/four courtyard holes remain separate from current25-point outer/four four-point holes and18 raw building/part controls. Anchor[51.677832934,32.654893778] and heading1.006149928764rad unchanged,no horizontal rescale. Native−X southwest prayer hall/main dome,+X northeast angled square entrance;+Z southeast side iwan/pavilion,−Z northwest side iwan. The entrance front follows its mapped diagonal rather than rotating it onto the prayer axis. Exact components locate52m main dome,overlapping38m dome component,two22m side caps,27m entrance/prayer frames,three18m side frames,four48m minarets and6/9/12m ranges. Adjacent Naqsh-e Jahan square arcades,roads and city buildings remain host content. Opening/cornice/pavilion/roof profiles are picture estimates within about2.5m/facing about3°. Standard viewer DEM datum1581.578325m;whole perimeter-10.58..-2.33m relative to anchor. Working floor2.826m is maximum bilinear sample over the core at2m spacing plus0.3m;not surveyed paving elevation. Raw DEM retained without cutout/flattening;adaptive footings extend below it and crossY=0. Model court paving stays inside whole footprint. Exact altitude,street/threshold/terrace/terrain joins,planting and walking unverified;adjacent square and city remain host content. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Height fixed at 1569.97 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Naqsh-e Jahan Square with the Shah Mosque, Isfahan\" changes the ground here. Reference point 51.6778329, 32.6548938, model height 0 m. Standard viewer DEM datum1581.578325m;whole perimeter-10.58..-2.33m relative to anchor. Working floor2.826m is maximum bilinear sample over the core at2m spacing plus0.3m;not surveyed paving elevation. Raw DEM retained without cutout/flattening;adaptive footings extend below it and crossY=0. Model court paving stays inside whole footprint. Exact altitude,street/threshold/terrace/terrain joins,planting and walking unverified;adjacent square and city remain host content."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shah.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shah.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 57.6,
+    "baseElevation": 1569.97,
+    "groundAtAnchor": 1572.6,
+    "siteGrades": [
+      "Naqsh-e Jahan Square with the Shah Mosque, Isfahan"
+    ],
+    "planM2": 17941,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.61,
+      "modelOutsideMapped": 0.39,
+      "centroidOffsetM": 4.2,
+      "buildings": [
+        {
+          "osm": "relation/1627974",
+          "id": 52776559761222,
+          "areaM2": 10931,
+          "covered": 1
+        },
+        {
+          "osm": "way/599146023",
+          "id": 35184971234855,
+          "areaM2": 1852,
+          "covered": 1
+        },
+        {
+          "osm": "way/599146025",
+          "id": 35184971234857,
+          "areaM2": 1615,
+          "covered": 1
+        },
+        {
+          "osm": "way/462926957",
+          "id": 35184835015789,
+          "areaM2": 860,
+          "covered": 1
+        },
+        {
+          "osm": "way/804961910",
+          "id": 35185177050742,
+          "areaM2": 784,
+          "covered": 1
+        },
+        {
+          "osm": "way/804961911",
+          "id": 35185177050743,
+          "areaM2": 737,
+          "covered": 1
+        },
+        {
+          "osm": "way/805401440",
+          "id": 35185177490272,
+          "areaM2": 648,
+          "covered": 1
+        },
+        {
+          "osm": "way/602161615",
+          "id": 35184974250447,
+          "areaM2": 255,
+          "covered": 1
+        },
+        {
+          "osm": "way/602161616",
+          "id": 35184974250448,
+          "areaM2": 255,
+          "covered": 1
+        },
+        {
+          "osm": "way/805110484",
+          "id": 35185177199316,
+          "areaM2": 76,
+          "covered": 1
+        },
+        {
+          "osm": "way/805110486",
+          "id": 35185177199318,
+          "areaM2": 48,
+          "covered": 1
+        },
+        {
+          "osm": "way/805110487",
+          "id": 35185177199319,
+          "areaM2": 47,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184756945775,
+        "osm": "way/384856943",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 77
+      },
+      {
+        "id": 35185609426575,
+        "osm": "way/1237337743",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.07,
+      "gapP95": -6.02,
+      "gapMax": -5.49,
+      "zeroMin": -2.64,
+      "zeroP50": -2.63,
+      "zeroMax": -2.63,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1569.97,
+      "groundAtAnchor": 1572.6,
+      "gapP50": -9.07,
+      "gapMax": -5.49,
+      "zeroMin": -2.64,
+      "zeroP50": -2.63,
+      "zeroMax": -2.63,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mosque lies on its mapped outline (relation 1627974), entrance to the square in the north and the main dome in the southwest, as on the plan. Both elevation sets held the mosque's own roofs as a hill of up to 9 m, and the model stood on top of it, its court floor about 12 m over the square. The site grade now gives level ground at 1572.6 m. The court floor is 2.83 m above model zero, so the record fixes zero at 1569.97 m, which puts the floor 0.2 m over the ground of the square; the foundations go at least 5.5 m down. Nothing of the model itself was changed."
 }

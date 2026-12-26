@@ -7,136 +7,219 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 14.2797278,
-    "latitude": 40.8582056
+    "longitude": 14.2797975,
+    "latitude": 40.8582213
   },
   "sourceFacts": {
     "publishedHeightMeters": 129,
+    "mappedRoofHeightMeters": 118,
     "floors": 33,
     "completed": 1995
   },
-  "visualBrief": "Tall dark central shaft composed of strong vertical bays. Stepped shoulders between tower and podium. Two much lower bodies frame the office tower.",
+  "visualBrief": "Slender slab of dark blue mirrored glass, 58 m long and 19 m deep. It consists of two parallel slabs with a recessed strip between them; the roofs step down from north to south in three levels. Two pale concrete cores rise through the roofs and show as two vertical strips on the south side. A dark band of louvres crosses the north side below the roof; a lattice mast stands on the western core.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z is the broad podium entrance side. The provisional heading follows the orthogonal paths of the Centro Direzionale development.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z points south, +X runs east along the slab.",
+    "origin": "Ground at the middle of the mapped outline"
   },
   "referencePages": [
-    "https://www.skyscrapercenter.com/building/telecom-italia/4603",
-    "https://it.wikipedia.org/wiki/Torre_Telecom_Italia_(Napoli)",
+    "https://www.openstreetmap.org/way/333561255",
     "https://www.wikidata.org/wiki/Q3995301",
     "https://it.wikipedia.org/wiki/Torre_Telecom_Italia_(Napoli)",
-    "https://whc.unesco.org/en/list/726/maps/"
+    "https://www.skyscrapercenter.com/building/telecom-italia/4603",
+    "https://commons.wikimedia.org/wiki/Category:Centro_Direzionale_(Naples)"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model from the mapped outline and open photographs. Sources: reference-rights/open-review.md.",
   "limitations": [
-    "Wing widths, façade bay spacing, visible lower shapes and roof installations are approximate photo-based controls.",
-    "Verify podium project limits independently from the adjacent Centro Direzionale lots."
+    "No open photograph shows the tower from close by. Steps, cores, louvre band and glass rows were read from three distant photographs, taken from the west and northwest.",
+    "The east end is assumed to mirror the west end. Its mapped outline has two grooves in place of one.",
+    "The lowest third stands behind other buildings in every photograph. Ground floor, piers and plinth are assumed.",
+    "The photographs show the south side at a flat angle only. The width of the two core strips is accurate to about 1.5 m.",
+    "The two lower blocks beside the tower are separate mapped buildings and are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "tower and two lower podium bodies",
+      "name": "west-end-from-afar",
       "position": [
-        112,
-        89,
-        154
+        -330,
+        95,
+        92
       ],
       "lookAt": [
         0,
-        54,
+        66,
         0
       ],
-      "fov": 48
+      "fov": 26
     },
     {
-      "name": "tower rear and stepped shoulders",
+      "name": "north-side-and-west-end",
       "position": [
-        -104,
-        133,
-        -125
+        -185,
+        125,
+        -128
       ],
       "lookAt": [
-        0,
-        59,
+        -2,
+        66,
         0
       ],
-      "fov": 48
+      "fov": 38
     },
     {
-      "name": "vertical bays and podium exterior",
+      "name": "south-side-with-cores",
       "position": [
-        41,
-        19,
-        72
+        -78,
+        52,
+        150
       ],
       "lookAt": [
         0,
-        16,
+        60,
         0
       ],
-      "fov": 49
+      "fov": 46
+    },
+    {
+      "name": "stepped-roofs-and-mast",
+      "position": [
+        -66,
+        146,
+        46
+      ],
+      "lookAt": [
+        -13,
+        113,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "glass-grid-and-ground-floor",
+      "position": [
+        -58,
+        4,
+        -26
+      ],
+      "lookAt": [
+        -27,
+        14,
+        -2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "east-end",
+      "position": [
+        120,
+        96,
+        80
+      ],
+      "lookAt": [
+        0,
+        62,
+        0
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
     "level": "skyline",
-    "module": "content/worldgen/source/places/sr/sr6/telecom_italia_tower_naples/models/telecom-italia.mjs",
+    "module": "content/worldgen/source/places/sr/sr6/telecom_italia_tower_naples/models/telecom-tower.mjs",
     "export": "buildSkyline",
     "errorMeters": 6,
     "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 3,
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
         "surfaces": {
-          "metal": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.62,
-            "metallic": 0.28
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark blue reflective glazing",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.15
           },
-          "wall": {
-            "graph": "concrete_panel",
+          "concrete": {
             "slot": "wall",
-            "roughness": 0.78,
+            "graph": "concrete_panel",
+            "roughness": 0.82,
             "metallic": 0
           },
-          "plinth": {
-            "graph": "stone_granite",
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "base": {
             "slot": "foundation",
+            "graph": "stone_granite",
             "roughness": 0.88,
             "metallic": 0
           },
           "roof": {
-            "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.84,
+            "graph": "membrane",
+            "roughness": 0.9,
             "metallic": 0
-          },
+          }
+        }
+      },
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "smoky reflective office glazing",
+            "name": "dark blue reflective glazing",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.12
+            "roughness": 0.24,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
     }
   },
   "size": [
-    92,
-    129.02999877929688,
-    54.10000038146973
+    58.65999984741211,
+    129.60000002384186,
+    19.699999809265137
   ],
   "actualBounds": {
     "min": [
-      -46,
-      0,
-      -26
+      -29.329999923706055,
+      -0.6000000238418579,
+      -9.739999771118164
     ],
     "max": [
-      46,
-      129.02999877929688,
-      28.100000381469727
+      29.329999923706055,
+      129,
+      9.960000038146973
     ]
   },
   "sharedSurfaces": [
@@ -162,10 +245,14 @@
     }
   ],
   "mesh": {
-    "triangles": 1228,
-    "vertices": 2456,
+    "triangles": 21738,
+    "vertices": 43476,
     "materials": 5,
-    "bytes": 106344,
-    "sha256": "sha256:32c8e2e4fb52a41546d1c8de0c377e0aa5e521e5571549e4ae59fe7be3daac4a"
+    "bytes": 1829248,
+    "sha256": "sha256:caf0449e1f72b54e392eeff32522311cb3749a49be83e3bd0614123972622cba"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
   }
 }

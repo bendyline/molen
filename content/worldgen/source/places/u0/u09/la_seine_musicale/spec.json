@@ -9,22 +9,22 @@
     "longitude": 2.229855,
     "latitude": 48.825992066666686
   },
-  "visualBrief": "A tapering pale concrete hull on Île Seguin with a glazed 70 m timber-grid auditorium, a curved photovoltaic sail, broad entrance steps and the landscaped Jardin Bellini.",
+  "visualBrief": "A tapering pale concrete hull on Île Seguin with a glazed timber-grid auditorium, a three-cornered solar sail that turns round it, a garden hill on the roof, and a forecourt between two garden arms in front of a very large screen.",
   "size": [
-    101.96136474609375,
-    52.65391302108765,
-    335.6999969482422
+    102.5,
+    53.07867622375488,
+    332
   ],
   "actualBounds": {
     "min": [
-      -48.88050842285156,
-      -7.599999904632568,
-      -181.5
+      -49.599998474121094,
+      -8.399999618530273,
+      -174
     ],
     "max": [
-      53.08085632324219,
-      45.05391311645508,
-      154.1999969482422
+      52.900001525878906,
+      44.67867660522461,
+      158
     ]
   },
   "nativeAxes": {
@@ -33,9 +33,10 @@
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "The regional planning study sets the low bank at 29 m NGF, the main forecourt and podium datum at 36 m NGF, the long roof at 54.1 m NGF and the planted hill at 60 m NGF. The solar sail reaches 81 m NGF.",
-    "HESS TIMBER construction documentation gives a 70 m by 45 m glazed timber shell, 27.5 m high. The structure has 15 horizontal rings and 42 diagonals in each direction.",
-    "The exterior sail rotates around the shell on a rail. The model captures one observed daylight position."
+    "The regional planning study sets the low bank at 29 m, the forecourt at 36 m, the long roof at 54.1 m and the planted hill at 60 m above sea level. The solar sail reaches 81 m.",
+    "Timber engineering documentation gives a glazed shell of 70 m by 45 m, 27.5 m high, with 15 horizontal rings and 42 diagonals in each direction. The open laser survey shows 67 m by 45 m from above.",
+    "The sail rotates around the shell on a rail. The model shows the position in the open laser survey, on the south-west side.",
+    "The open laser survey gives the heights of terrace, walls, garden hill, arms, screen block and sail."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -74,10 +75,13 @@
     "https://mapcarta.com/W487605450",
     "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/Avis_de_l_AE_sur_le_projet_de_construction_de_la_cite_Musicale_sur_l_ile_Seguin_07_novembre_2013_cle1f98d1.pdf#page=4",
     "https://hess-timber.com/wp-content/uploads/2025/07/IHF_2017_HESS_TIMBER_Hofmann_La_Seine_Musicale_-_Das_neue_Musikkulturzentrum_an_der_Seine.pdf#page=6",
-    "https://jdg-architectes.com/en/seine-musicale/",
     "https://www.laseinemusicale.com/infos-pratiques/comment-venir/",
     "https://www.data.gouv.fr/dataservices/api-geoplateforme-calcul-altimetrique",
-    "https://build.protomaps.com/20261208.pmtiles"
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://data.geopf.fr/wms-r/wms",
+    "https://commons.wikimedia.org/wiki/File:Gare_embarcad%C3%A8re_de_S%C3%A8vres.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bob_Dylan_fa%C3%A7ade_de_la_Seine_Musicale.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chantier_de_la_Cit%C3%A9_musicale_de_l%27%C3%8Ele_Seguin_-_septembre_2016.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -94,65 +98,81 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The glass reflections, roof planting and exposed timber scaling are simplified at medium fidelity.",
-    "The fixed solar-sail pose represents one photographed time of day. Interiors and the remainder of Île Seguin are outside this model."
+    "The sail stands still in the surveyed position; the real one follows the sun.",
+    "The openings of the west wall were placed from one photograph across the river. The east side has a plain glazed band, because no open photograph of it was found.",
+    "The upper and lower quays beside the hull belong to the map, not to the model; the lower part of the walls is therefore bare.",
+    "Shrubs, benches, kiosks and parasols are reduced to a few shrubs. The screen is dark. Interiors are outside this model."
   ],
   "qaCameras": [
     {
-      "name": "sail-from-the-river",
+      "name": "sevres-bank",
       "position": [
-        149,
-        72,
-        -178
+        -93.3,
+        -1.9,
+        -216.3
+      ],
+      "lookAt": [
+        -30,
+        8,
+        -30
+      ],
+      "fov": 46
+    },
+    {
+      "name": "sail-and-roof-garden",
+      "position": [
+        -150,
+        95,
+        75
+      ],
+      "lookAt": [
+        -12,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "forecourt-screen",
+      "position": [
+        14,
+        9,
+        196
+      ],
+      "lookAt": [
+        -2,
+        11,
+        118
+      ],
+      "fov": 52
+    },
+    {
+      "name": "island-tip",
+      "position": [
+        22,
+        6,
+        -228
       ],
       "lookAt": [
         -8,
-        15,
-        -27
+        10,
+        -60
       ],
-      "fov": 49
+      "fov": 50
     },
     {
-      "name": "roof-garden-and-oval-shell",
+      "name": "garden-from-the-east",
       "position": [
-        157,
-        151,
-        -96
+        140,
+        115,
+        70
       ],
       "lookAt": [
-        -4,
-        10,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "main-public-approach",
-      "position": [
-        5,
-        10,
-        184
-      ],
-      "lookAt": [
-        0,
-        10,
-        121
-      ],
-      "fov": 57
-    },
-    {
-      "name": "downstream-quay",
-      "position": [
-        5,
+        -5,
         8,
-        -216
+        15
       ],
-      "lookAt": [
-        -3,
-        2,
-        -161
-      ],
-      "fov": 56
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -280,10 +300,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 30654,
-    "vertices": 64806,
+    "triangles": 25955,
+    "vertices": 56163,
     "materials": 6,
-    "bytes": 2704604,
-    "sha256": "sha256:919d348f6bcd9410c853b346e080c70d59bccbf8c33aff494092a87c71e9f6c7"
+    "bytes": 2337060,
+    "sha256": "sha256:ee0b1ce2087d1599dc563c30641e5983db07f490d58578d2271cdb14ff802f5d"
   }
 }

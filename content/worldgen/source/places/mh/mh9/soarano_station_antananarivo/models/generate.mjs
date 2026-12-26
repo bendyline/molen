@@ -54,7 +54,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(Math.abs(min[1] + 1.72) < 1e-5, 'Source model must retain its footings');
+assert(Math.abs(min[1] + 2.6) < 1e-5, 'Source model must retain its footings');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.002);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -69,6 +69,7 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
+spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.street = { export: 'buildStreet', errorMeters: 1, surfaces };
 spec.mesh = {

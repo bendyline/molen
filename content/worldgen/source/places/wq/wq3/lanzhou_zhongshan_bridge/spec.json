@@ -6,39 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 103.814518,
-    "latitude": 36.064846
+    "longitude": 103.8145691,
+    "latitude": 36.0648099
   },
-  "visualBrief": "Five repeated arched steel through-truss spans over masonry piers on the Yellow River.",
+  "visualBrief": "Lead-gray steel river bridge of five equal spans: parallel-chord through trusses crowned by arched ribs with crossed bracing, walks with railings outside the trusses, on four concrete piers with cutwaters.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local X follows the draft bridge deck axis. Verify abutment span and elevations against mapped banks and river surface."
+    "origin": "River surface below the middle of the mapped bridge",
+    "note": "Local +X runs south along the mapped deck; the road lies 8.5 m above y 0."
   },
   "sourceFacts": {
     "spanCount": 5,
-    "reportedLengthMeters": 233
+    "spanMeters": 45.9,
+    "reportedLengthMeters": 233.5,
+    "trussHeightMeters": 5.1,
+    "roadwayWidthMeters": 6,
+    "riverPiers": 4
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://lanzhou.gogansu.com/2026-08/24/c_1207819.htm",
-    "https://lanzhou.gogansu.com/2023-10/17/c_960732.htm",
-    "https://en.wikipedia.org/wiki/Zhongshan_Bridge",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E6%A1%A5_%28%E5%85%B0%E5%B7%9E%29",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://en.wikipedia.org/wiki/Zhongshan_Bridge",
+    "https://www.openstreetmap.org/way/223253546",
+    "https://commons.wikimedia.org/wiki/Category:Zhongshan_Bridge_(Lanzhou)"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      103.814518,
-      36.064846
+      103.8145691,
+      36.0648099
     ],
-    "heading": 0,
+    "heading": -1.49341,
     "groundModelY": 0,
-    "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E6%A1%A5_%28%E5%85%B0%E5%B7%9E%29",
+    "source": "https://www.openstreetmap.org/way/223253546",
     "sourceDocument": "site-reference.json",
-    "note": "Exact published WGS84 identifies Lanzhou's historic crossing and distinguishes it from the other Zhongshan bridges and newer Yellow River crossings."
+    "note": "Deck axis and middle come from the mapped bridge, OSM way 223253546 (中山桥, tagged length 233 m): the anchor is the middle of the line and +X runs along it to the south bank. The line is 224.5 m long and ends at the mapped squares on both banks; the published 233.5 m deck reaches 4.5 m further onto each. Model y 0 is the river surface, 1512.1 m on both open terrains. The deck lies 8.5 m above it: 7.3 m measured in a photograph of 2008 from the published spans, and the 1.2 m by which the bridge was raised in 2010. Site grades hold the squares at both ends at the deck; the bank under the south end is cut below it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,11 +57,6 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.83
-          },
-          "joint": {
-            "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.85
           },
           "stone": {
             "slot": "foundation",
@@ -82,71 +80,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. Panel count, rib heights, pier shape and member sizes are read from open photographs, in proportion to the published 5.1 m truss and 45.9 m span.",
+    "The deck height over the river is measured in a photograph of 2008, scaled by the published spans, plus the published raise of 1.2 m; no survey level was found, and the river level varies by season."
   ],
   "qaCameras": [
     {
-      "name": "five-steel-spans",
+      "name": "five-arched-spans",
       "position": [
-        147,
-        48,
-        173
+        150,
+        52,
+        96
       ],
       "lookAt": [
-        0,
         8,
+        6,
         0
       ],
-      "fov": 47
+      "fov": 44
     },
     {
-      "name": "through-truss-and-deck",
+      "name": "river-side-truss",
       "position": [
-        15,
-        9,
-        28
+        -52,
+        6,
+        32
       ],
       "lookAt": [
-        0,
-        7,
+        -24,
+        10,
         0
       ],
       "fov": 56
     },
     {
-      "name": "stone-piers-and-trusses",
+      "name": "portal-and-roadway",
       "position": [
-        -119,
-        95,
-        -160
+        -124,
+        9.2,
+        -1.5
       ],
       "lookAt": [
-        0,
-        9,
+        -90,
+        11,
+        0.5
+      ],
+      "fov": 58
+    },
+    {
+      "name": "piers-from-the-water",
+      "position": [
+        60,
+        3,
+        40
+      ],
+      "lookAt": [
+        8,
+        6,
         0
       ],
-      "fov": 46
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    239.3000030517578,
-    16.460222244262695,
-    11.9399995803833
+    234.5,
+    21.700000286102295,
+    13.550000190734863
   ],
   "actualBounds": {
     "min": [
-      -119.6500015258789,
-      0,
-      -5.96999979019165
+      -117.25,
+      -2.5999999046325684,
+      -6.775000095367432
     ],
     "max": [
-      119.6500015258789,
-      16.460222244262695,
-      5.96999979019165
+      117.25,
+      19.100000381469727,
+      6.775000095367432
     ]
   },
   "sharedSurfaces": [
@@ -157,11 +169,6 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -177,10 +184,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8716,
-    "vertices": 18720,
-    "materials": 5,
-    "bytes": 781884,
-    "sha256": "sha256:b223c3cb1410facebd9ca6a7f02d0f3806f94e9aaf033c520a766d83f02ce5ab"
+    "triangles": 10488,
+    "vertices": 21888,
+    "materials": 4,
+    "bytes": 916724,
+    "sha256": "sha256:c220d3850c0c9bc74456f410773a746f4fddced8a878c0429a5437939be8778e"
   }
 }

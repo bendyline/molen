@@ -1,0 +1,9 @@
+# National Theatre placement fit references
+
+Checked 2026-12-24. [OpenStreetMap way 445339808 version 6](https://www.openstreetmap.org/way/445339808/history/6) records the 13-step Max-Joseph-Platz stair. [Way 23458583 version 56](https://www.openstreetmap.org/way/23458583/history/56) records the theatre outline. [Way 373820851 version 15](https://www.openstreetmap.org/way/373820851/history/15) records the retained neighboring theatre. [Way 3753848 version 33](https://www.openstreetmap.org/way/3753848/history/33) records Alfons-Goppel-Straße and both sidewalks. © OpenStreetMap contributors, Open Database License 1.0. The Protomaps archive dated 2026-12-17 provides the actual native archive features.
+
+[Bavarian DGM1](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1), Bayerische Vermessungsverwaltung, Creative Commons Attribution 4.0 International, supports the relative slopes at the three stair toes, public approach and side and rear sidewalks. The 1 m survey records the central stair rising 1.992 m and the plaza sidewalk continuing smoothly to the crossing. Mapzen terrain and the provider credits in the native package remain the rendering basis.
+
+[Wilfredor, Nationaltheater façade, 2024-02-02, CC0 1.0](https://commons.wikimedia.org/wiki/File:Facade_of_the_Nationaltheater_in_Munich.jpg) shows the low stone kerb and paved strip in front of the lowest tread. The narrow simulated join follows the mapped crossing and uses an estimated curb height based on the retained adjacent rendered levels.
+
+[Bayerische Staatsoper visitor information](https://www.staatsoper.de/en/visit) supplies plain factual identification of the front, Maximilianstraße access and the Friends Foyer at Alfons-Goppel-Straße. The rear sash and opening dimensions remain estimates. The simplified threshold meets the measured native sidewalk.

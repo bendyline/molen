@@ -42,12 +42,14 @@ const {
   limits,
   cameras,
   mapSource,
+  state,
+  mediumFiContext,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
   { name: 'skyline', fn: buildSkyline, export: 'buildSkyline', cap: 1000, errorMeters: 2.8 },
   { name: 'district', fn: buildDistrict, export: 'buildDistrict', cap: 4000, errorMeters: 0.9 },
-  { name: 'street', fn: buildStreet, export: 'buildStreet', cap: 16000, errorMeters: 0 },
+  { name: 'street', fn: buildStreet, export: 'buildStreet', cap: 16000, errorMeters: 0.35 },
   { name: 'closeup', fn: buildCloseup, export: 'buildCloseup', cap: 64000, errorMeters: 0 },
 ];
 
@@ -79,7 +81,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] < 0, 'The foundations must reach into the ground');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -129,7 +131,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state,
     anchor,
     heading,
     groundModelY: 0,
@@ -148,6 +150,7 @@ await json('spec.json', {
         .map(({ name, export: fn, errorMeters }) => [name, { export: fn, errorMeters, surfaces }]),
     ),
   },
+  ...(mediumFiContext ? { mediumFiContext } : {}),
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: limits,
@@ -234,6 +237,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        'reference-rights/open-review.md',
         ...(previous?.files.documents ?? []),
       ]),
     ],

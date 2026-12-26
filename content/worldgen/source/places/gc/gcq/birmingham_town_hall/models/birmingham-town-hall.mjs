@@ -20,7 +20,7 @@ const plinth=[[-30.54,-17.67],[30.55,-17.67],[30.49,17.55],[-30.54,17.78]];
 const upper=[[-24.55,-13.80],[26.19,-13.68],[25.96,13.70],[-24.25,14.11]];
 const eaves=[[-29.17,-17.26],[29.77,-17.39],[29.58,17.42],[-29.1,17.48]];
 const entrance=wallFace(plinth[3],plinth[2]);
-const surface=[[-13.6,-1.46],[-12,-1.26],[-6,-.49],[0,.39],[6,.84],[12,1.0],[13.6,1.08]];
+const surface=[[-13.6,-.565],[-12,-.41],[-6,.185],[0,.59],[6,.874],[12,1.05],[13.6,1.11]];
 function threshold(x){
   const index=surface.findIndex(point=>point[0]>=x);
   if(index<=0)return index===0?surface[0][1]:surface.at(-1)[1];
@@ -127,8 +127,24 @@ function roof(out,detail){
   }
 }
 
+// The surveyed base and roof now share an outline (OSM 649312213 and 37716925).
+// Fit the full colonnade and the raised plinth in the same horizontal frame.
+function mappedHall(sink) {
+  const a=.935, b=-.0046, c=.005, d=.86;
+  const map=([x,y,z])=>[a*x+b*z+2.52,y,c*x+d*z+1.12];
+  const surface=key=>(slot,ref,points,[x,y,z],uv,color)=>{
+    const n=[d*x-c*z,(a*d-b*c)*y,a*z-b*x];
+    const length=Math.hypot(...n);
+    sink[key](slot,ref,points.map(map),n.map(v=>v/length),uv,color);
+  };
+  return withFootprintCaps({
+    addTriangle:surface('addTriangle'),
+    addQuad:surface('addQuad'),
+    addConvexPolygon:surface('addConvexPolygon'),
+  });
+}
 function build(sink,detail){
-  const out=withFootprintCaps(sink);
+  const out=mappedHall(sink);
   extrude(out,'base',plinth,-3.45,.32,granite,{bottom:true});
   extrude(out,'wall',plinth,.31,5.90,ash);
   extrude(out,'wall',upper,5.87,18.24,marble);
@@ -142,7 +158,7 @@ function build(sink,detail){
   upperWindows(out,detail);
 }
 export function buildSkyline(sink){
-  const out=withFootprintCaps(sink);
+  const out=mappedHall(sink);
   extrude(out,'base',plinth,-3.45,5.96,ash);
   extrude(out,'wall',upper,5.9,18.24,marble);
   for(const x of [-28,28])for(const z of [-15.5,-5.2,5.2,15.5]){
@@ -155,7 +171,7 @@ export function buildSkyline(sink){
   portalLanding(out);
 }
 export function buildDistrict(sink){
-  const out=withFootprintCaps(sink);
+  const out=mappedHall(sink);
   extrude(out,'base',plinth,-3.45,.45,granite);
   extrude(out,'wall',plinth,.43,5.95,ash);
   extrude(out,'wall',upper,5.9,18.23,marble);

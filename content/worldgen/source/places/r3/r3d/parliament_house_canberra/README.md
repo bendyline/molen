@@ -18,6 +18,6 @@ Primary text establishes real parking below the forecourt/pool. Only a bounded e
 
 Flag top is81m above an estimated20m roof deck, based on the Parliamentary Services maintenance account. Curved leg profiles, connection details and simplified flag graphics are estimates; no structural engineering claim.
 
-Bounded source-relative placement;the retained[-7,128]nominal forecourt reference yields596mAHD from original ACTcontours,not an independently surveyed deck elevation. Source terrain can interpolate beneath structural decks. Another live host field needs its own contact review. Footprint replacement disabled;no physical-device performance claim.
+Bounded source-relative placement;the retained[-7,128]nominal forecourt reference yields596mAHD from original ACTcontours,not an independently surveyed deck elevation. Source terrain can interpolate beneath structural decks. Another live host field needs its own contact review. In the world the model replaces the mapped buildings on its footprint and stands at a fixed height on a site grade from the same ACT contours (2026-12-25);no physical-device performance claim.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=parliament_house_canberra`. Add `--check` to verify exact regeneration. 54316 triangles; 6 materials; no embedded photographs.

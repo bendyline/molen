@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:e2fb31d24bfdf3bfec60f5eb95f744b3bf958c746dcceeaa2ae1151f6deed63a",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:84cf9757a178bb62082107138c443ab37bddacfba2a80a297d352495453f60d0",
+    "placementHash": "sha256:40881a76a54ad875af4aa601d247236b183a04237a6a50bb16a71b168a4fb761",
     "mapGeometryHash": "sha256:102e262d00c993d190d6f82fa70ac48aa2a689a38da1794eeeec257c8b9dc8d9",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,101 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named outline and built heritage inventory locate the tower and orient its clock toward the square. The independent original elevation field was rendered unchanged. The threshold and rear approach heights are approximate."
+    "notes": "The current OSM outline and official Flemish ortho match the tower on Zimmerplein. Native renders show one tower aligned with the square and its rear path. Comparing the baseline with a 0.28 m vertical adjustment verifies the front threshold, side footing and lowest visible rear stair against the rendered paving. The 1 m Flemish DTM shows about 0.19 m local rise from the square to the rear apron. The original host grid remains in use and represents that relief approximately. The stone stair is an exterior visual reconstruction.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-11-10",
+      "placementHash": "sha256:84cf9757a178bb62082107138c443ab37bddacfba2a80a297d352495453f60d0",
+      "groundContactVerified": false,
+      "notes": "The named outline and built heritage inventory locate the tower and orient its clock toward the square. The independent original elevation field was rendered unchanged. The threshold and rear approach heights are approximate."
+    },
+    "openMap": [
+      {
+        "ident": "way/89505428",
+        "version": 14,
+        "url": "https://www.openstreetmap.org/way/89505428/history/14"
+      }
+    ],
+    "localElevationCheck": {
+      "source": "https://geo.api.vlaanderen.be/dhmv/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=DHMVII_DTM_1m&subset=x(164040,164150)&subset=y(202080,202193)&format=image%2Ftiff",
+      "hash": "sha256:bd46b13a77f43ada1cd86c40daf4e7e2de1f069a6668a1ee06ad14825914e12c",
+      "verticalDatum": "Belgian Ostend height (TAW)",
+      "frontPavingMeters": 5.672,
+      "rearApronMeters": 5.86,
+      "geographicPoseOffsetMeters": 0.28,
+      "exactSurveyDatumRegistration": false
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/zimmer-tower/raised-native/capture.json",
+      "reportHash": "sha256:2878f2caf0e3429d2b46d1bec36ef94567e30f99afc04c239437f03661a5ff6e",
+      "beforeReport": ".artifacts/review-resume/zimmer-tower/native-output/capture.json",
+      "beforeReportHash": "sha256:cad301e679f84fb533ac554497df9a42f0769b7ba4f49fd10e6202b28a58e539",
+      "sourceHash": "sha256:f41d4d21dfb04d5d6369d2afaa37f67a42a7b658d8efa46f7eac9452fa6928fb",
+      "runtimeHash": "sha256:346949f1144f44a2b52afba5681b6698b3580ded31b209ddab680b8090d07698",
+      "inputHash": "sha256:0fd5b594d8420b247e0355f6ee8f5a8f7a9f69452b233eb9412ba920675205a5",
+      "modelCheckStamp": "640bcf54380035b6",
+      "siteGradesHash": "sha256:5616ee6b62d717a4d351d40691ff9283fb70045b095a80a3d054b7a2010c04e8",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "zimmerplein-approach",
+          "path": ".artifacts/review-resume/zimmer-tower/raised-native/zimmerplein-approach.png",
+          "hash": "sha256:5cdc16728d90fa84b08aa8adc21dbc586993ad63efb62c990c652017eb4e3c9d",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T13%3A25%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fzimmer-tower%2Fnative-terrain%2Fpackage.json&lon=4.569873923658073&lat=51.12921663172272&alt=7.0701&yaw=0.5293356497909124&pitch=0.27863293249043325",
+          "elevation": 5.051683038660091,
+          "triangles": 4011,
+          "notes": "The Jubilee Clock faces the correct paved, open Zimmerplein, with the road and water behind the mapped sides."
+        },
+        {
+          "name": "southwest-front-apron",
+          "path": ".artifacts/review-resume/zimmer-tower/raised-native/southwest-front-apron.png",
+          "hash": "sha256:40b3c056494e1b99241b13f9f127947e144d3e11f0cd3ca55b3f255a726af68e",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T13%3A25%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fzimmer-tower%2Fnative-terrain%2Fpackage.json&lon=4.570109962067906&lat=51.12925376579561&alt=7.0201&yaw=1.6015414276010593&pitch=0.0038527231344258027",
+          "elevation": 5.051683038660091,
+          "triangles": 4011,
+          "notes": "The sandstone pier and front sill meet the visible paved apron. The neighboring facade remains separate."
+        },
+        {
+          "name": "rear-stair-and-alley",
+          "path": ".artifacts/review-resume/zimmer-tower/raised-native/rear-stair-and-alley.png",
+          "hash": "sha256:54c5dc0284f5c58bebeba47b5e9bebdea434b51aa8ceda86281ee4c4ae4bf208",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T13%3A25%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fzimmer-tower%2Fnative-terrain%2Fpackage.json&lon=4.570278686099209&lat=51.1291260579521&alt=7.370100000000001&yaw=2.7567387962388645&pitch=0",
+          "elevation": 5.051683038660091,
+          "triangles": 4011,
+          "notes": "The sheltered short stair shows additional lower tread and the support posts still meet rear paving."
+        },
+        {
+          "name": "east-wall-ground",
+          "path": ".artifacts/review-resume/zimmer-tower/raised-native/east-wall-ground.png",
+          "hash": "sha256:3102fa14f4fc0534fb6fb0435de94b7052650bca23eac61fb74f5aec2730cb0f",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T13%3A25%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fzimmer-tower%2Fnative-terrain%2Fpackage.json&lon=4.57002595103952&lat=51.12905096852517&alt=7.3201&yaw=-0.8399629585494625&pitch=0.0709206584166997",
+          "elevation": 5.051683038660091,
+          "triangles": 4011,
+          "notes": "The lower banded flank meets the ground and the stair profile and porch support are visible from the opposite side."
+        },
+        {
+          "name": "site-overview",
+          "path": ".artifacts/review-resume/zimmer-tower/raised-native/site-overview.png",
+          "hash": "sha256:ec5adccd5d63dd1381468f12d97db1e67090cfeb0b6d6f06dfe455d0ac6af219",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T13%3A25%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fzimmer-tower%2Fnative-terrain%2Fpackage.json&lon=4.569738976676961&lat=51.12917633457303&alt=27.7701&yaw=0.20641823478033147&pitch=-0.574255518091344",
+          "elevation": 5.051683038660091,
+          "triangles": 4011,
+          "notes": "One native tower sits on its mapped bank. The adjacent buildings and canal remain independent context."
+        },
+        {
+          "name": "rear-stair-low",
+          "path": ".artifacts/review-resume/zimmer-tower/raised-native/rear-stair-low.png",
+          "hash": "sha256:14f4cae9488f23eebc93a3aa1975f7411cdf833593ac4def9c1c7d341e09f259",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T13%3A25%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fzimmer-tower%2Fnative-terrain%2Fpackage.json&lon=4.570278686099209&lat=51.1291260579521&alt=6.25&yaw=2.7567387962388645&pitch=-0.075",
+          "elevation": 5.051683038660091,
+          "triangles": 4011,
+          "notes": "The lower stair and canopy columns meet the side paving at sidewalk eye level."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

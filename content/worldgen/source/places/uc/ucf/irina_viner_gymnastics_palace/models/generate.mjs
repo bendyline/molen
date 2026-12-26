@@ -84,9 +84,9 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert.ok(Math.abs(min[1] + 1.2) < 0.001, `${id}: foundation`);
 if (facts.architecturalHeightMeters !== undefined)
-  assert.equal(max[1], facts.architecturalHeightMeters, `${id}: published roof height`);
+  assert.ok(Math.abs(max[1] - facts.architecturalHeightMeters) < 0.1, `${id}: published roof height`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');

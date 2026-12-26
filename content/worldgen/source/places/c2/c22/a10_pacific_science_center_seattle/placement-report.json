@@ -1,0 +1,470 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.a10_pacific_science_center_seattle",
+  "placementId": "seattle.pacific-science-center",
+  "placementHash": "sha256:27eca11da88603234d7cff705406488799f897af5b4625b83ccce65d123498b1",
+  "inputHash": "sha256:4d99c26539282e3c1dfe306722609d2ef12bc602260e9c353accded09d918b38",
+  "sourceHash": "sha256:18dc06a5866658349d05c279f100b7703eb6752cc35614920f7247dc4893a105",
+  "runtimeHash": "sha256:3698b8e0391de43b1728bcf6cf6e3e1c97d5190f4820142990ba271dc32458a1",
+  "reviewedOn": "2026-12-24",
+  "status": "passed",
+  "notes": "The fixed surveyed campus datum restores the north entrance, towers and both reflecting basins in High and Economy. USGS first returns set the revised forecourt stair profile and all five upper platforms. The mapped north approach and its independent side paths remain. Walk reached the raised deck from the mapped plaza in both modes. The Denny Way side was checked for exterior contact; the operator lists the south entrance as temporarily closed.",
+  "scope": "Current northern public access, two courtyard pools, stair and upper walk, and exterior foundation contact.",
+  "geographicFit": {
+    "firstModelCheck": "1cd434ecd0f128a6",
+    "finalModelCheck": "efc9c0426a323dde",
+    "modelBase": 44.605,
+    "stairToeSurvey": 46.87,
+    "midLandingSurvey": 47.72,
+    "upperDeckSurvey": [
+      48.5,
+      48.6
+    ],
+    "upperDeckModel": 48.555,
+    "layoutRule": "One raised approach and an independently mapped crossing at the foot of the stair. Tread positions and short nose bevels approximate the observed elevation profile.",
+    "sourcePins": {
+      "raster": "sha256:81e8b622e77680194b50ec69424e5588bba8847b871acf7a2a219a769317a90b",
+      "upperDeckPointCloud": "sha256:55c37c7dfd6329c7986a90d2ad8890b42cf6c564be9e8e9def687b1fbde8c5c9",
+      "northStairPointCloud": "sha256:f92d3aae695f73ba30786f7101d7074e50bd2e8bf28e0a1f4a3f9a85be342b13",
+      "deckClusters": "sha256:0a6ce84b8b6ef8462f8bcfca7d55bda135ad750478d1ddd5d4ecd427fc7fe02d",
+      "ortho": "sha256:a6b569de809252e27f556c1e04dd5560f6b184c21d7121bb2b1cad28ae605ba3"
+    },
+    "landcoverApron": {
+      "id": "seattle-pacific-science-center-north-stair-apron",
+      "cover": "gravel",
+      "outline": [
+        [
+          -122.3515966775,
+          47.6200816359
+        ],
+        [
+          -122.3514668697,
+          47.6200811729
+        ],
+        [
+          -122.3514674669,
+          47.6200050854
+        ],
+        [
+          -122.3515972747,
+          47.6200055483
+        ]
+      ],
+      "overlapClasses": [
+        "grass",
+        "grassland",
+        "garden",
+        "park",
+        "scrub",
+        "urban_area",
+        "other"
+      ],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "basis": "USDA public-domain 2023 NAIP shows a hard surfaced northern entry transition. The patch is contained beneath the surveyed model apron, leaves both mapped side paths and external planting outside, and prevents procedural vegetation through the concrete."
+    },
+    "offlineWalk": "sha256:b8026e2772a133f3893bbb85cd4f4c41568520063d92caa774259488969dc11b",
+    "fullControlsReceipt": "sha256:d385c9b15b62d9f3885a80fdcace3a2a0d68d488ec1606b9361d52fbd9690ba5",
+    "interimSharedEnvironment": "sha256:a1250e9f66aeea206ec4c8c0a349488e3573882b34eee15103ccf20d9c292ed4",
+    "modeChecks": {
+      "high": {
+        "captures": {
+          "base": {
+            "folder": "base-high",
+            "frames": {
+              "base-high/forecourt.png": "sha256:b90329dff876c42f72e4e5f85a2dd2cfe79bbe27891a8c0bf0e9f04c4101374b",
+              "base-high/pool-lower.png": "sha256:be4a21301d02681ee2dd8131119157659d89cd7b246495bef0796515f891ef8f",
+              "base-high/raised-walk.png": "sha256:08bf35106a5b33c359ec8ad6bad864c744220b13093c7d466b7b7e7a54615657",
+              "base-high/denny.png": "sha256:aee90ec9db84741331a42dbf4e7e65ec59e6e5391427f2b7aa1b51293cdc71a9"
+            },
+            "report": "sha256:abb2aa947f6c1e1d9adacd2ea366e1aa2ff16fd9549a3e6ed954e0e6a379aca0"
+          },
+          "fit": {
+            "folder": "fit-high",
+            "frames": {
+              "fit-high/forecourt.png": "sha256:5cc2dfaae01315e4a400e7453e6ab8a94775bedbb0b8a9448a90acded529b679",
+              "fit-high/pool-lower.png": "sha256:1347bfbb5b533ebceefabbdc7e671797980dd680525f74658aa6e0700e012bbc",
+              "fit-high/raised-walk.png": "sha256:38fcad2bc90081b6a958cc0c002ec89888e54ee501b35bf2f599af5b634a85f8",
+              "fit-high/denny.png": "sha256:16395f19ce0f19d9d8a7f2664d41e0402c5ced7fc66578a661ea6ea4b7fd3765"
+            },
+            "report": "sha256:ddd0e379a714cbdd96b294fbc1cfa071ad7302243894b71c7dae27510ab5a892"
+          },
+          "final": {
+            "folder": "final-high",
+            "frames": {
+              "final-high/forecourt.png": "sha256:ed42119c21df84e530c8d02b6794c5d7f270128038d88ed700f1120e95f46ed3"
+            },
+            "report": "sha256:13c4871623418935fb83e2cee9b43fc052635fc16fb0c2f0f796aaa378b3ac87"
+          },
+          "final-walk": {
+            "folder": "final-walk-high",
+            "frames": {
+              "final-walk-high/public-stair.png": "sha256:064fbe921c55c140b8ce7ecbc97964e401897d65276b56495a098c2c0d2b2934",
+              "final-walk-high/public-stair-entry.png": "sha256:fcb5a1795a72d6ac819cb9f9cb9f06523ccb0fdb0b78f8e09da3beb14e631d29"
+            },
+            "report": "sha256:662bfe6b5798c46565e8ef6ac76a752daa56890e581b68c7144620242e69cc13"
+          }
+        },
+        "oldAnchor": 44.53714573634346,
+        "correctedAnchor": 44.605,
+        "walk": {
+          "path": "final-walk-high/public-stair-route.json",
+          "hash": "sha256:5a4b2af6ce45dc60e8f1c53997e24cda01230735b2bd61335b041e5e40b17a67",
+          "start": [
+            -29.768321834069813,
+            -100.85144021374097
+          ],
+          "end": [
+            -29.768547876738108,
+            -79.56138639682388
+          ],
+          "travel": 21.29005381691711,
+          "feet": 48.56
+        },
+        "neighborIdentities": [
+          "35184603853767",
+          "35184767044735",
+          "35184767044741",
+          "35184767044742"
+        ],
+        "surveyGroups": {
+          "north-stair": {
+            "count": 72,
+            "surveyedElevations": [
+              44.566,
+              46.837
+            ],
+            "observedGroundBefore": [
+              45.457,
+              46.741
+            ],
+            "observedGroundAfter": [
+              45.457,
+              46.741
+            ],
+            "observedDrapeAfter": [
+              45.638,
+              47.169
+            ],
+            "renderedModelBefore": [
+              45.887,
+              71.884
+            ],
+            "renderedModelAfter": [
+              46.105,
+              71.952
+            ]
+          },
+          "upper-water": {
+            "count": 72,
+            "surveyedElevations": [
+              43.897,
+              44.892
+            ],
+            "observedGroundBefore": [
+              44.724,
+              46.054
+            ],
+            "observedGroundAfter": [
+              44.724,
+              46.054
+            ],
+            "observedDrapeAfter": [
+              44.904,
+              46.401
+            ],
+            "renderedModelBefore": [
+              45.137,
+              72.294
+            ],
+            "renderedModelAfter": [
+              45.205,
+              72.361
+            ]
+          },
+          "lower-water": {
+            "count": 60,
+            "surveyedElevations": [
+              43.861,
+              44.638
+            ],
+            "observedGroundBefore": [
+              41.673,
+              45.138
+            ],
+            "observedGroundAfter": [
+              41.673,
+              45.138
+            ],
+            "observedDrapeAfter": [
+              41.853,
+              45.54
+            ],
+            "renderedModelBefore": [
+              45.137,
+              72.089
+            ],
+            "renderedModelAfter": [
+              45.205,
+              72.157
+            ]
+          },
+          "other-apron": {
+            "count": 154,
+            "surveyedElevations": [
+              38.778,
+              46.929
+            ],
+            "observedGroundBefore": [
+              36.941,
+              46.767
+            ],
+            "observedGroundAfter": [
+              36.941,
+              46.767
+            ],
+            "observedDrapeAfter": [
+              37.121,
+              46.947
+            ],
+            "renderedModelBefore": [
+              45.137,
+              71.884
+            ],
+            "renderedModelAfter": [
+              45.205,
+              71.952
+            ]
+          },
+          "surveyed-route": {
+            "count": 8,
+            "surveyedElevations": [
+              42.965,
+              45.12
+            ],
+            "observedGroundBefore": [
+              41.012,
+              45.202
+            ],
+            "observedGroundAfter": [
+              41.012,
+              45.202
+            ],
+            "observedDrapeAfter": [
+              41.192,
+              45.382
+            ],
+            "renderedModelBefore": [
+              54.917,
+              60.407
+            ],
+            "renderedModelAfter": [
+              54.985,
+              60.475
+            ]
+          }
+        }
+      },
+      "economy": {
+        "captures": {
+          "base": {
+            "folder": "base-economy",
+            "frames": {
+              "base-economy/forecourt.png": "sha256:3f7ffbe1661f8bc98f1132679c87de2e72da76180bcca0f3af3ee3e5a4c46d9b",
+              "base-economy/pool-lower.png": "sha256:a0d13c3621702bc91538addab4415727dae051440a03530020fa230ece5c2810",
+              "base-economy/raised-walk.png": "sha256:55cbaf1b4dc8d4e1bea14cf4d3ee20214fa8ef4bd2b2b835f2820d415a1c613c",
+              "base-economy/denny.png": "sha256:426c0e279ee26b48d6f2c1591cae2e76d0b8d30820923aa56355c297e30d45ba"
+            },
+            "report": "sha256:aee06cdec726455bbc7fc672500dc1cdb4448a136ef9db6713bfe81bbd5a01ae"
+          },
+          "fit": {
+            "folder": "fit-economy",
+            "frames": {
+              "fit-economy/forecourt.png": "sha256:63bcc7b52a959d3512b7a4ee8f39e27a15a93b84f21f85726ec6f2a74c60088f",
+              "fit-economy/pool-lower.png": "sha256:f20116753a01d65dac112275e2e9fdbca9ff9cf275928772e7010895f9dfb056",
+              "fit-economy/raised-walk.png": "sha256:fecfb07b6f6b97bd1aeb7c2773cfadeb28b5a9691e44c7dc7e87500707dc21fa",
+              "fit-economy/denny.png": "sha256:33ae461172dba40fe61b86a24f35398e376a7940866ef610eb66a87fdd9f2b92"
+            },
+            "report": "sha256:cc9623c4725a9cbd92099c1bdf4414b5fedcbcdf66e705e03bba3c03114f47ea"
+          },
+          "final": {
+            "folder": "final-economy",
+            "frames": {
+              "final-economy/forecourt.png": "sha256:7ae3e5dab05ef578980285d203149fd95bb3181916c0bfd49817b9170c4766f2"
+            },
+            "report": "sha256:5f2e37cd27cf9bc2f0eb32fa334539217b9afab261320db4c2f994d218d79800"
+          },
+          "final-walk": {
+            "folder": "final-walk-economy",
+            "frames": {
+              "final-walk-economy/public-stair.png": "sha256:d71fdf2557bf03645c0177aac660608601e07e9f9350c65c86146b0de728ef00",
+              "final-walk-economy/public-stair-entry.png": "sha256:1b09847e1100f88dc9efdd51cb58148113467aae7e9cfe8dcbaf4490efe44272"
+            },
+            "report": "sha256:0ac73f2b3910bd181d0fe123386cf268992e1eaace6fa2aa8f164ac48f426515"
+          }
+        },
+        "oldAnchor": 40.50487494037559,
+        "correctedAnchor": 44.605,
+        "walk": {
+          "path": "final-walk-economy/public-stair-route.json",
+          "hash": "sha256:26d7fdf0d0bdf0b91c7d1ab6015c97e0fb6be36a6b32ae48323e6efbd4a0571b",
+          "start": [
+            -29.768321832802716,
+            -100.85136815770848
+          ],
+          "end": [
+            -29.768552425926377,
+            -80.31161354704291
+          ],
+          "travel": 20.539754610665568,
+          "feet": 48.56
+        },
+        "neighborIdentities": [
+          "35184603853767",
+          "35184767044735",
+          "35184767044741",
+          "35184767044742"
+        ],
+        "surveyGroups": {
+          "north-stair": {
+            "count": 72,
+            "surveyedElevations": [
+              44.566,
+              46.837
+            ],
+            "observedGroundBefore": [
+              45.579,
+              46.638
+            ],
+            "observedGroundAfter": [
+              45.579,
+              46.638
+            ],
+            "observedDrapeAfter": [
+              45.759,
+              47.066
+            ],
+            "renderedModelBefore": [
+              41.855,
+              67.852
+            ],
+            "renderedModelAfter": [
+              46.105,
+              71.952
+            ]
+          },
+          "upper-water": {
+            "count": 72,
+            "surveyedElevations": [
+              43.897,
+              44.892
+            ],
+            "observedGroundBefore": [
+              43.208,
+              46.143
+            ],
+            "observedGroundAfter": [
+              43.208,
+              46.143
+            ],
+            "observedDrapeAfter": [
+              43.388,
+              46.571
+            ],
+            "renderedModelBefore": [
+              41.105,
+              68.261
+            ],
+            "renderedModelAfter": [
+              45.205,
+              72.361
+            ]
+          },
+          "lower-water": {
+            "count": 60,
+            "surveyedElevations": [
+              43.861,
+              44.638
+            ],
+            "observedGroundBefore": [
+              40.071,
+              44.867
+            ],
+            "observedGroundAfter": [
+              40.071,
+              44.867
+            ],
+            "observedDrapeAfter": [
+              40.251,
+              45.106
+            ],
+            "renderedModelBefore": [
+              41.105,
+              68.057
+            ],
+            "renderedModelAfter": [
+              45.205,
+              72.157
+            ]
+          },
+          "other-apron": {
+            "count": 154,
+            "surveyedElevations": [
+              38.778,
+              46.929
+            ],
+            "observedGroundBefore": [
+              36.529,
+              46.627
+            ],
+            "observedGroundAfter": [
+              36.529,
+              46.627
+            ],
+            "observedDrapeAfter": [
+              36.709,
+              46.807
+            ],
+            "renderedModelBefore": [
+              41.105,
+              67.852
+            ],
+            "renderedModelAfter": [
+              45.205,
+              71.952
+            ]
+          },
+          "surveyed-route": {
+            "count": 8,
+            "surveyedElevations": [
+              42.965,
+              45.12
+            ],
+            "observedGroundBefore": [
+              38.112,
+              45.336
+            ],
+            "observedGroundAfter": [
+              38.112,
+              45.336
+            ],
+            "observedDrapeAfter": [
+              38.542,
+              45.516
+            ],
+            "renderedModelBefore": [
+              50.885,
+              56.375
+            ],
+            "renderedModelAfter": [
+              54.985,
+              60.475
+            ]
+          }
+        }
+      }
+    }
+  }
+}

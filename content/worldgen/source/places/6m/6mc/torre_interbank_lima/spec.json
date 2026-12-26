@@ -9,7 +9,7 @@
     "longitude": -77.0227,
     "latitude": -12.08945
   },
-  "visualBrief": "A curved titanium-screened tower leans over a heavy stone podium beside a low, glazed wing and its cantilevered cube.",
+  "visualBrief": "A tall, curved office slab leans over a terrace of dark rubble stone. Slanting metal tubes in a light frame veil its dark glass and brown floor bands, and the open crest rises to the east. Behind it stand a dark core with a round landing platform and a light sign on an arm, and an orange stair tower. A crescent canopy, a wedge of pink-brown granite that rises toward the tower and a six-storey glazed wing with a pale glass cube complete the site.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +X is geographic south along the main screen. Local +Z is west toward the Vía Expresa.",
@@ -63,16 +63,22 @@
         "errorMeters": 3,
         "surfaces": {
           "stone": {
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "slot": "foundation",
-            "roughness": 0.89,
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.55,
             "metallic": 0
           },
           "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.42,
-            "metallic": 0.29
+            "roughness": 0.45,
+            "metallic": 0.08
           },
           "deck": {
             "graph": "concrete_plain",
@@ -89,8 +95,8 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.31,
-            "metallic": 0.17
+            "roughness": 0.3,
+            "metallic": 0.06
           }
         }
       }
@@ -99,9 +105,12 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The visible exterior includes the curved screen and caps, linked wing and cube, Villarán lobby and photographed stone retaining walls. Interior and below-grade building areas are outside the model.",
-    "The 88 m helipad is measured above first-floor level. The office body uses Cosapi’s 3.4 m floor shift and the screen approximates the owner’s 5 m outline lean.",
-    "The absolute plaza datum is inferred from independent 30 m bare-earth samples. The surveyed relationship used in the model is Cosapi’s 8 m datum difference between the expressway and first floor."
+    "The visible outside is modelled: screen, office floors, core, stair tower, platform, wing, range, cube, canopy, granite wedge and terrace wall. Interiors and basements are left out.",
+    "The 88 m of the owner are given to the crest of the screen. The contractor's bulletin gives the same height for the landing platform, but the city map and open photographs show it about 3 m lower.",
+    "The wing (25 m) and the cube (16 to 28.7 m) are measured from one photograph, good to about 2 m. The range along Calle Carlos Villarán has its mapped height of 20 m.",
+    "The veil has far fewer fine tubes than the real screen. The wall between core and stair, the range and the doors on Calle Carlos Villarán have no close open photograph and are plain.",
+    "Two photographs show a slanted glass volume east of the wing that the city map does not have; it is left out.",
+    "The height of the terrace above sea level is inferred from independent 30 m bare-earth samples. The 8 m between expressway and first floor come from the contractor's section."
   ],
   "qaCameras": [
     {
@@ -165,23 +174,28 @@
     "optimize": false
   },
   "size": [
-    53.19999885559082,
+    52.3569393157959,
     96,
-    98.86502075195312
+    98.97894668579102
   ],
   "actualBounds": {
     "min": [
-      -24.899999618530273,
+      -24.05694007873535,
       -8,
-      -44
+      -43.67894744873047
     ],
     "max": [
       28.299999237060547,
       88,
-      54.865020751953125
+      55.29999923706055
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
@@ -198,16 +212,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5254,
-    "vertices": 10778,
-    "materials": 5,
-    "bytes": 454276,
-    "sha256": "sha256:fc1cfeed4306661f2bbc159ecd2f1996afbd8768cbb46938d9873b379720c6ee"
+    "triangles": 8448,
+    "vertices": 17070,
+    "materials": 6,
+    "bytes": 719592,
+    "sha256": "sha256:4882af952d7e43a7325c1192f46313cafc8457fda957a839451a474fadb28078"
   }
 }

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palais_des_congres_yaounde",
+  "inputHash": "sha256:7bdff5b58d73b7bfd121bbc2dfe7a2734c55b92d90e75c44258362430d421183",
+  "sourceHash": "sha256:ae354c9f6a67d8a583a789b86e459e96c333dcea7047918013f546df236edad3",
+  "runtimeHash": "sha256:b06cc5c97c6d464d25c391e4cfae55f8afb2fa92adcb813974a1bc9b9173c754",
+  "placementHash": "sha256:c59d38f81a7a2fece628cc6de76a4a22ec0aa057ba07d568d750981da814f632",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "palais.des.congres.yaounde",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "palais.des.congres.yaounde",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0.6,
+    "baseElevation": 834.82,
+    "groundAtAnchor": 836.02,
+    "siteGrades": [],
+    "planM2": 9887,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185573115951,
+        "osm": "way/1201027119",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.64,
+      "gapP95": -3.51,
+      "gapMax": 4.92,
+      "zeroMin": -2.21,
+      "zeroP50": 1.65,
+      "zeroMax": 8.73,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 835.19,
+      "groundAtAnchor": 836.39,
+      "gapP50": -8.77,
+      "gapMax": 8.4,
+      "zeroMin": -1.54,
+      "zeroP50": 2.66,
+      "zeroMax": 11.83,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The building stands on its mapped outline (way 37757299) inside the mapped ring drive, front to the south. Walls and terrace reach below the drawn hill on all sides. The red marks of the plan are the open canopy on posts over the north drive. The map tiles hold no block here, so nothing is drawn twice."
+}

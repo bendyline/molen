@@ -5,7 +5,7 @@ The 2004 OMA/LMN Central Library on the block between Fourth and Fifth Avenues, 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a04_seattle_central_library/models/generate-seattle-central-library.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 20847 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 20939 triangles,
 7 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a04_seattle_central_library`; its runtime
 levels come from the landmark LOD generator after import.
 
@@ -30,7 +30,7 @@ ground there (49.19 m). The placement in
 - Platform heights and plan offsets are read from street photographs (the Fifth Avenue elevation and the views from Fourth and Madison and Fifth and Spring) and the mapped roof parts; they are estimates, not survey levels.
 - Every skin plane spans straight between two platform edges, so the folds are simplified: the V-shaped plane under the books platform at Fourth and Madison, the sloped columns at the Fifth and Spring corner and the headquarters bevel toward Madison Street are approximations.
 - Glass is clear, mesh-laminated (light) or seen from below per plane; the scattered opaque diamonds and the interior (red floor, yellow escalators, books spiral) are not modelled.
-- The explorer terrain has a 5-9 m pit over this block that reaches about 25 m east of Fifth Avenue, so the level 3 Fifth Avenue entrance (modelled at real grade, 9.3 m above Fourth Avenue) can stand above the drawn street there.
+- The original elevation archive places a depression under the block and Fifth Avenue. The geographic placement uses a local one-metre USGS grade and keeps the native road network. The door and sill profiles are exterior visualization estimates.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 
 ## Rebuild

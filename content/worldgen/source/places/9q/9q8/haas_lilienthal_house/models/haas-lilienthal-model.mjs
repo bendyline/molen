@@ -16,8 +16,7 @@ import { quad } from '../../../../../../../../packages/worldgen/scripts/structur
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}.json`, import.meta.url)));
 const plan = read('plan-controls'),
-  frame = read('map-frame'),
-  terrain = read('terrain-grid');
+  frame = read('map-frame');
 const [outline] = frame.geometry.polygons;
 const { foundationBottom, mainFloor, secondFloor, eaves, annexEaves, porch, stairs, tower, roofs } =
   plan.section;
@@ -165,11 +164,27 @@ function envelope(out, ring, isAnnex, lod) {
   for (let i = 0; i < ring.length; i++) {
     const e = edge(ring[i], ring[(i + 1) % ring.length], sign),
       n = e.length;
-    panel(out, 'stone', e, 0, n, foundationBottom, floor, 0, color.base);
-    panel(out, 'lap', e, 0, n, floor, middle, 0, color.lap);
+    // The mapped porch projection includes the open stairwell. Keep the
+    // shingled upper wall and return the lower storeys to the recessed door.
+    const end = ring[(i + 1) % ring.length];
+    const recess = !isAnnex && ring[i][1] === 13.37 && end[0] < porch.x;
+    const left = [porch.x - porch.width / 2, 13.37];
+    const rear = porch.z - porch.depth / 2;
+    const lower = recess
+      ? [
+          edge([ring[i][0] - 0.025, 13.37], [ring[i][0] - 0.025, rear], sign),
+          edge([ring[i][0] - 0.025, rear], [left[0], rear], sign),
+          edge([left[0], rear], left, sign),
+          edge(left, end, sign),
+        ]
+      : [e];
+    for (const side of lower) {
+      panel(out, 'stone', side, 0, side.length, foundationBottom, floor, 0, color.base);
+      panel(out, 'lap', side, 0, side.length, floor, middle, 0, color.lap);
+    }
     panel(out, 'shingle', e, 0, n, middle, top, 0, color.shingle);
     if (lod || n > 2.8)
-      for (const y of [floor, middle, top])
+      for (const y of recess ? [middle, top] : [floor, middle, top])
         panel(out, 'trim', e, 0, n, y - 0.11, y + 0.14, 0.059, color.trim);
     if (n < (lod ? 2 : 3.5)) continue;
     const count = Math.max(1, Math.round(n / (lod ? 2.15 : 3.68)));
@@ -395,84 +410,106 @@ function turret(out, lod) {
   }
 }
 
-function groundAt(x, z) {
-  const [u, v] = [x, z].map((p, i) => (p - terrain.origin[i]) / terrain.stepMeters),
-    i = Math.floor(u),
-    j = Math.floor(v),
-    a = terrain.heightsMeters[j],
-    b = terrain.heightsMeters[j + 1];
-  return (
-    (a[i] + (a[i + 1] - a[i]) * (u - i)) * (1 - v + j) +
-    (b[i] + (b[i + 1] - b[i]) * (u - i)) * (v - j) -
-    terrain.modelDatumElevationMeters
-  );
-}
-
 function run(out, r, start, lod) {
-  const { x, front, back, top, width } = r,
-    count = lod ? r.steps : Math.ceil(r.steps / 2),
-    span = front - back;
-  const base = Math.min(start, 0) - 0.34;
+  const { x, front, back, top, width, flare = 0 } = r;
+  const count = lod ? r.steps : Math.ceil(r.steps / 2);
+  const tread = (front - back) / count,
+    rise = (top - start) / count;
+  const half = (f) => width / 2 + flare * f * f;
   for (let i = 0; i < count; i++) {
-    const depth = (span * (i + 1)) / count,
-      y = top - ((top - start) * i) / count;
-    box(out, 'stone', x, base, back + depth / 2, width, y - base, depth, color.stone);
+    const y = top - rise * i,
+      z = back + i * tread,
+      w = half((i + 1) / count);
+    box(
+      out,
+      'stone',
+      x,
+      foundationBottom,
+      z + tread / 2,
+      w * 2,
+      y - foundationBottom,
+      tread,
+      color.stone,
+    );
+    if (lod >= 2)
+      box(out, 'trim', x, y - 0.056, z + tread + 0.014, w * 2 + 0.03, 0.044, 0.036, color.trim);
   }
-  if (lod >= 2)
-    for (const dx of [-width / 2, width / 2]) {
-      beam(
+  if (!lod) return;
+  for (const side of [-1, 1]) {
+    const at = (f, h) => [
+      x + side * (half(f) + 0.065),
+      top - (top - start) * f + h,
+      back + (front - back) * f,
+    ];
+    const parts = flare ? 4 : 1;
+    for (let i = 0; i < parts; i++) {
+      const a = i / parts,
+        b = (i + 1) / parts;
+      beam(out, 'trim', at(a, 0.53), at(b, 0.53), 0.23, 0.1, color.trim);
+      const [ax, ay, az] = at(a, 0.53),
+        [bx, by, bz] = at(b, 0.53);
+      loft(
         out,
-        'trim',
-        [x + dx, start + 0.82, front],
-        [x + dx, top + 0.82, back],
-        0.055,
-        0.055,
-        color.dark,
+        'stone',
+        [0.094, -0.094].map((d) => [
+          [ax + d, foundationBottom, az],
+          [bx + d, foundationBottom, bz],
+          [bx + d, by, bz],
+          [ax + d, ay, az],
+        ]),
+        color.stone,
+        { cap: true },
       );
-      for (const f of [0, 0.5, 1])
-        box(
-          out,
-          'trim',
-          x + dx,
-          start + (top - start) * f,
-          front - span * f,
-          0.068,
-          0.85,
-          0.068,
-          color.dark,
-        );
+      if (lod >= 2) beam(out, 'trim', at(a, 0.86), at(b, 0.86), 0.047, 0.047, color.dark);
     }
+    if (lod >= 2)
+      for (const f of [0, 0.5, 1]) {
+        const [px, py, pz] = at(f, 0.5);
+        box(out, 'trim', px, py, pz, 0.056, 0.38, 0.056, color.dark);
+      }
+  }
 }
 
 function entry(out, lod) {
   const { x, z, width, depth } = porch,
-    front = z + depth / 2;
-  run(out, stairs.lower, groundAt(stairs.lower.x, stairs.lower.front), lod);
-  const low = -0.31,
-    span = stairs.upper.x - stairs.lower.x;
-  box(
-    out,
-    'stone',
-    (stairs.lower.x + stairs.upper.x) / 2,
-    low,
-    20.0,
-    span + 2.15,
-    stairs.lower.top - low,
-    1.22,
-    color.stone,
+    front = z + depth / 2,
+    rear = z - depth / 2;
+  const { lower, upper } = stairs;
+  run(out, lower, 0, lod);
+  const block = (a, b, u, v, y) =>
+    box(
+      out,
+      'stone',
+      (a + b) / 2,
+      foundationBottom,
+      (u + v) / 2,
+      b - a,
+      y - foundationBottom,
+      v - u,
+      color.stone,
+    );
+  block(
+    lower.x - lower.width / 2 - 0.15,
+    x + upper.width / 2 + 0.18,
+    upper.front,
+    lower.back,
+    lower.top,
   );
-  run(out, stairs.upper, stairs.lower.top, lod);
-  box(
-    out,
-    'stone',
-    x,
-    foundationBottom,
-    z,
-    width,
-    mainFloor - foundationBottom,
-    depth,
-    color.stone,
-  );
+  run(out, upper, lower.top, lod);
+  block(x - width / 2, x + width / 2, rear, upper.back, mainFloor);
+  for (const k of [-1, 1]) {
+    const inside = x + k * (upper.width / 2 + 0.14),
+      outside = x + (k * width) / 2;
+    block(
+      Math.min(inside, outside),
+      Math.max(inside, outside),
+      upper.back,
+      k < 0 ? upper.front : front,
+      mainFloor,
+    );
+  }
+  // A single support on the street edge leaves the cross landing open.
+  block(x - width / 2 + 0.11, x - width / 2 + 0.55, front - 0.42, front, mainFloor);
   box(out, 'trim', x, 6.39, z, width + 0.28, 0.33, depth + 0.25, color.trim);
   for (const k of [-1, 1]) {
     const u = x + k * (width / 2 - 0.32),
@@ -502,23 +539,11 @@ function entry(out, lod) {
     },
     lod,
   );
-  const back = edge([x + 1.41, 13.37], [x - 1.41, 13.37]);
+  const back = edge([x + 1.41, rear], [x - 1.41, rear]);
   sash(out, back, back.length / 2, 1.78, mainFloor + 0.04, 6.18, lod, 0.034, false, color.door);
   if (lod) {
     const e = edge([x + width / 2, front], [x - width / 2, front]);
     panel(out, 'trim', e, 0, width, 6.2, 6.42, 0.026, color.shadow);
-    for (const sign of [-1, 1])
-      box(
-        out,
-        'trim',
-        x + sign * width * 0.42,
-        mainFloor + 0.84,
-        front - 0.43,
-        0.61,
-        0.11,
-        0.13,
-        color.trim,
-      );
   }
 }
 
@@ -580,6 +605,13 @@ export const haasModel = {
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
+  appearance: {
+    kind: 'historical',
+    currentWorldEligible: false,
+    representedDate: plan.representedDate,
+    validFrom: plan.validFrom,
+    validUntil: plan.validUntil,
+  },
   brief:
     'The May 2015 Haas-Lilienthal House on Franklin Street, with its Queen Anne turret, shingled gables, entry stair, porch and attached 1929 guest wing.',
   camera,

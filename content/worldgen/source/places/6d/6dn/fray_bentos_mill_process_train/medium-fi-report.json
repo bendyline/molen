@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-    "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b"
+    "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa"
   },
-  "sourceHash": "sha256:c25e1f8abeb3dd753fa0a7895fd37302700c4664d2afe8222ee1447d92bf2d61",
-  "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:a0daa3959d0c3251a8d69c08f4ee32ba926dac0f44abf0eb6297c781ff60012c",
+  "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+      "hash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
       "bytes": 298900,
-      "gzipBytes": 57289,
+      "gzipBytes": 57319,
       "triangles": 3996,
       "cpuBytes": 292680,
       "gpuBytes": 292680,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ea7c86073f24ad775700f0691811141b37c588fc23404b1cc21b21120235a50f",
+      "hash": "sha256:0a79e6d205be540abc7dae842e6f897e5023dd473ac2482fdc90a164b2b38879",
       "bytes": 750852,
-      "gzipBytes": 143778,
+      "gzipBytes": 143788,
       "triangles": 10196,
       "cpuBytes": 744600,
       "gpuBytes": 744600,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+      "hash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
       "bytes": 1038568,
-      "gzipBytes": 203326,
+      "gzipBytes": 203343,
       "triangles": 14372,
       "cpuBytes": 1032312,
       "gpuBytes": 1032312,
@@ -84,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:f340a5337825422a540ff8c9ba80cc1d3b2656f7f0de07a8b93a734a55a464c0"
+      "hash": "sha256:9cf4f3ce3276237d3dc079c79f514efb37c1f5f1ccf263acffa0e2429885eb98"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:67ec4492b09c8b804a88118625c6df65f0d8b8b8125c236a5106e8e16ca21e7b"
+      "hash": "sha256:424162ff65d7968398870b8e21520cd6a2b57a09bf5727ade8ccb72617d6d577"
     }
   },
   "fixtureEntities": [],
@@ -97,30 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5c8168f8bbfcf1e47500f6eb707524996487fb862e646155a852e00a30226c03",
+      "hash": "sha256:7e82f45537807ee3c7000df222c3e03de131d2a8b08707ff9aa9c7c716b2095a",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           47.745,
-          52.4313,
+          54.3375,
           80.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -134,36 +141,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:28552c7ed48646723b93f4f489ca7e3bf8e98df3ef3d8f61972ba7d50b789049",
+      "hash": "sha256:cf28ae9bcfe1ba28234459af9ba923bb624ff06fe66befd76d24271c95eb7a12",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           47.745,
-          52.4313,
+          54.3375,
           80.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -177,36 +192,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0b58918f00ef9f29131f5d8c58fdd34586e86150899454cb3eb21f7bee4df6cd",
+      "hash": "sha256:af4ec68d9758a1f09cc78d2002cf80a3cfbb4b27cf080288abe6168cf50e6241",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           47.745,
-          52.4313,
+          54.3375,
           80.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -220,36 +243,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4d5139e67a05722e5d5672695bf3bb1878077253abd5505377469bed4260249c",
+      "hash": "sha256:3ca15f8bd27d78db577df09cc89e3b98fb341745e6784252126069cf8edcc6d4",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           47.745,
-          52.4313,
+          54.3375,
           80.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -263,36 +294,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e3ba24c747f64ee6c51622ce7e5d11a84fc80546adc8ac09babf8f71ca063d15",
+      "hash": "sha256:21e216a22873d779f19087773d2d2d08926c7e8b4f954f06f7e06ca5d1d69934",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 43006,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -306,36 +345,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:70b52d5adc9928e43ca794a08ed9c008ca810ed32b785d837c2ec099efae449c",
+      "hash": "sha256:fd82b908aa9bb17f98dad321f67ab6719ff2e5845b0b20fa4d7bfa383a330f4c",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 43006,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -349,36 +396,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6e87f5e8c6dc0387d64911b871f488b79dcf0319d579b8fc93ae0eb5c5586b9c",
+      "hash": "sha256:5e4a17e1220ef71d3bd548de646b3e0594dd5e077f50487d3a6b460b0cd32823",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 43006,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -392,36 +447,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:100fd1436fe5d53fc21211ede50a79b38bdf27f869b458aac3a7c89c89400080",
+      "hash": "sha256:29ef9f1f1f2c46b64ca3f3c58586369a4bf5a2910fd77dcfd2f4ed30c2fda9cd",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 43006,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -435,16 +498,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fc1570402fbd3272c517cd6acd5d6c43f3b23751ad682a2b0c6270f6f8436051",
+      "hash": "sha256:43a5ae5243c6bdad02108b598b72011406796b74e3000c485fa134626805da57",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "skyline",
@@ -452,19 +523,19 @@
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 39774,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           193.745,
-          126.4313,
+          128.3375,
           333.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -478,16 +549,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:679538ea40f91ad05568f6af4badd75f53c2c51b0f0eabcc1360ccef79411449",
+      "hash": "sha256:d7f2b616e86c3856edacc91b4ff43411638b0ed8394eef6d817a9ed6eeba40d7",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "skyline",
@@ -495,19 +574,19 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39774,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           193.745,
-          126.4313,
+          128.3375,
           333.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -521,16 +600,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:94b73242d3f9b0838596c49216b34c37083b1b42ba8946d3e1ffcce8d993f380",
+      "hash": "sha256:621c5be09cebc4f991a61f85c37115e14dd73bfc3f3298c7e01b41afe6490870",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "skyline",
@@ -538,19 +625,19 @@
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 39774,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           193.745,
-          126.4313,
+          128.3375,
           333.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -564,16 +651,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6566bf9a471b6d6acc4fe3169319041e2a64e42c8f8af81df0a837ec7e963903",
+      "hash": "sha256:4d670525ac1c6ef3ca8ff59f97b5b452f0113bc50c1da76265c5c4481ae4ff4a",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "skyline",
@@ -581,19 +676,19 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39774,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           193.745,
-          126.4313,
+          128.3375,
           333.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -607,16 +702,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:753501bffc30bf62c43696ab4e4249ccaa0d0de7d68f00a50352680bd2df047a",
+      "hash": "sha256:5d3244846ac25468c18e727ec099ca65f5092d4aadbb4e8407743f5a1be29cc6",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "skyline",
@@ -624,19 +727,19 @@
         "mode": "economy",
         "drawCalls": 7,
         "triangles": 33534,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           193.745,
-          126.4313,
+          128.3375,
           333.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -650,24 +753,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silver-vessels-blue-stair-and-white-duct.png",
-      "hash": "sha256:21d27b877754be69d4c0e957d55113f54ac764645d07ec930fc0359e56564899",
+      "hash": "sha256:5bb8660e2b48b2da39710ff330d869bbdea7875fa0c3101c6be3a12354cc849a",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
@@ -693,24 +804,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pipe-racks-and-open-process-structure.png",
-      "hash": "sha256:2437c35fcef1277ec51b399f21bfae444fc7bc984afcebaa2125cc154a18ba07",
+      "hash": "sha256:97c5de83979617d9e87d6ed631ad09d0086e57e64e480709bf3fdfc4b13af89e",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
@@ -736,16 +855,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-process-train-skyline.png",
-      "hash": "sha256:08e3f4d0ad793cc4d29fb28850d9b8c4ce784252c79397f6c51ea38c17eb93ec",
+      "hash": "sha256:0ed739841c7dc34691cb602ed76ddfd4963861a99fa7f561ecbad3a5a29a0bb1",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "street",
@@ -753,7 +880,7 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39774,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
@@ -779,24 +906,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-process-train-district.png",
-      "hash": "sha256:cb391a688bbb8de92e3b4a75cafdc691c57b3eeb67a0f290ab189cd1890b9f32",
+      "hash": "sha256:09e77b64891cec86e821bd527ad45e12160927b06f6aa40fc3c2ebabb82a1ccf",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 43006,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
@@ -822,24 +957,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-process-train-street.png",
-      "hash": "sha256:c580462f9fee7e5973daa99b4462c9f39c27c3067a35625a436957e0649ea568",
+      "hash": "sha256:a3161261d36d19bcd9ed946eb805b2a11d3087d1674b0f2650d06ed881f72084",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:ea7c86073f24ad775700f0691811141b37c588fc23404b1cc21b21120235a50f",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:0a79e6d205be540abc7dae842e6f897e5023dd473ac2482fdc90a164b2b38879",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49206,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
@@ -865,24 +1008,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-process-train-closeup.png",
-      "hash": "sha256:f6b3eb64e962b5e2268acfe88a005318609815ce0203d2598b6c562fa5653644",
+      "hash": "sha256:3242641aec53533148345fcdd16f2705d56ba487b34f66ec0de6f8424cf17ccc",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
@@ -908,16 +1059,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2303e4f7854db1c9e06061d31442391870318632f368c9c74683da8eb6723e9f",
+      "hash": "sha256:c0728ab35dbec13b96a6010c794694e8d9c647b1b9b8bf3e2b95e4bf4343c3a3",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
         "lodHash": "sha256:7cd5d7663f72b4f0c5e7be5824a1186bea4ae4140538b8144e38410f2ab8e114",
         "level": "skyline",
         "distance": "block",
@@ -925,19 +1084,19 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39774,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -951,36 +1110,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:70b52d5adc9928e43ca794a08ed9c008ca810ed32b785d837c2ec099efae449c",
+      "hash": "sha256:fd82b908aa9bb17f98dad321f67ab6719ff2e5845b0b20fa4d7bfa383a330f4c",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:3f5a032f303c5c9e4b796e929fcb4b99340efb7fd33967ea4759f8f056a75ae2",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:37cb3b27c8eac037b8fc859356202ea702203b41dac31a5c58209c7f16182b95",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 43006,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -994,36 +1161,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c4a0abf50f461750b8e1f195066614e0ac18ab6b67a02cec81e1207e8c47d430",
+      "hash": "sha256:b09bfdbe4bf2bc6ea9b177896fb38d8478ca8adc728d09b3d03ffb5103f9f6d9",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:ea7c86073f24ad775700f0691811141b37c588fc23404b1cc21b21120235a50f",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:0a79e6d205be540abc7dae842e6f897e5023dd473ac2482fdc90a164b2b38879",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49206,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -1037,36 +1212,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d49a14f80bb5bfbbb9e9e6c76ab66a92d64412084157694f3acd8b0c6905ef97",
+      "hash": "sha256:ceeea6ea8d330c73b054b9f152a4be8cf6e940acadbd98082c9a30e72e83e531",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_process_train",
-        "runtimeHash": "sha256:c50d4d77f9991e9900c24ffeb85996036305ddd12b41afa39176e0f48029b77b",
-        "lodHash": "sha256:a42e0fb823c441d921203829f59438a0fb0a8a7c1f5cd15c9594ab6718a4b617",
+        "runtimeHash": "sha256:a010520da418f29ca9de83f175072c7b9f85812cef8090f63cce39e0536e0daa",
+        "lodHash": "sha256:158723c5d0f84ee1f3b8efd6e03fa94b3102990aff85c4ea2e3a1ecffc1908eb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 53382,
-        "groundY": -6,
+        "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6d/6dn/fray_bentos_mill_process_train/terrain-review.height.png"
         },
         "position": [
           96.745,
-          88.4313,
+          90.3375,
           165.895
         ],
         "lookAt": [
           -0.255,
-          37.4313,
+          39.3375,
           -2.105
         ],
         "graphReads": {
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.255,
+          28.3375,
+          -2.105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

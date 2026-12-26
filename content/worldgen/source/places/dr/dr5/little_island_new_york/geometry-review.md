@@ -1,7 +1,14 @@
 # Little Island at Pier 55 geometry review
 
-The named pier outline locates the park 29.25 m west-northwest of its previous anchor. The 132 pale concrete pots follow the rising park, with the open amphitheater on the northwest water edge. Registered centerlines, permit widths and New York City 2022 bridge deck points set both public bridge profiles and the shoreside pavement transition. [Hudson River Park](https://hudsonriverpark.org/locations/pier-55-little-island/)
+The mapped outline of the pier sets the plan. Its 38 scallops became the edge pots, and 94 plainer pots carry the park behind them. The pot tops stand between 15 and 62 feet above the water, low before the stage and highest at the south-west corner, as in the river photograph. The ground, the lawn, the plaza and the paths follow the mapped areas and ways. Both footbridges keep the profiles fitted earlier to city elevation points and permit sections.
 
-All four settled World Explorer views show the registered approaches and the Hudson flowing beneath the deck. The replacement removes only duplicate park buildings, at-grade park trees and the two native bridge lines. Representative planting and simplified exterior paths preserve the main park layout. [Native placement review](native-placement-review.json)
+Heights inside the park, tree spots and the grid of the hidden pots are estimates. The model stands on piles in the river, so its rim hangs free over the water by design.
 
-The skyline, district, street and close-up tiers contain 834, 3658, 11466 and 11466 triangles. Source `sha256:ed9c2f94db2269063621fb125940e4a8b9e4f5fb241a5333c702b42eed08393d`. Runtime `sha256:6e1ee3630c067317343fea22aceafecf794efad180c094c0941214f8fc472fc1`.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 1000 |
+| district | 4000 |
+| street | 15722 |
+| closeup | 53345 |
+
+[Placement report](placement-report.json)

@@ -1,0 +1,94 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bogor_palace",
+  "inputHash": "sha256:af5462951516df4325724c4b18a5020a6360e337e75cfa97d48a813597422915",
+  "sourceHash": "sha256:6a57b8204d808ebac6b57c56bba7b263302507a120f4e70f26695f4860ac1650",
+  "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+  "placementHash": "sha256:8b80bd1e7ad467852f0722110a4f3214ab88b34a7f72befa7e7f44a691a4d68a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bogor-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bogor-palace",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.7,
+    "baseElevation": 269,
+    "groundAtAnchor": 269,
+    "siteGrades": [
+      "Bogor Palace, lawns and drives round the palace",
+      "Bogor Palace, pond northeast of the palace"
+    ],
+    "planM2": 7325,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 2.4,
+      "buildings": [
+        {
+          "osm": "way/244071888",
+          "id": 35184616160720,
+          "areaM2": 7165,
+          "covered": 0.93
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184951175393,
+        "osm": "way/579086561",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 16
+      },
+      {
+        "id": 35184391686317,
+        "osm": "way/19597485",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184951295453,
+        "osm": "way/579206621",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5,
+      "gapP95": -5,
+      "gapMax": -4.97,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.04,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 269,
+      "groundAtAnchor": 269,
+      "gapP50": -5,
+      "gapMax": -4.97,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.04,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped palace (way 244071888) goes and nothing mapped is left inside. The published tiles still hold an older outline about 2.5 m farther west (overlap 0.85); the model follows today's outline, so its position is right. Both terrains let the level palace site fall from 277 m in the east to 264 m in the west, and the model had taken over a part of that slope: the eastern pavilion was buried by up to 3 m and the western end stood on 6 m of bare foundation. The model now has one level for the whole row, a site grade makes the lawn level at 269 m, and the record has that fixed height. On both terrains the foundation goes 4.9 m or more into the ground, nothing hangs. Looked at in the explorer from the north, west and south, from the lawn in front of the east gallery and twice from the air: the drives and the lawn run level along the walls, and the floors stand about one meter above them. Two mapped drives go down short ramps to the galleries, because they are mapped as tunnels, and seem to end at the deep foundation there. The lawn is level only near the palace and falls gently to the ponds: the north lake lies at about 261.5 m with a natural bank of about 3 m, the pond in the south level with its shore. A second grade lifts the ground round the small pond in the northeast, so that its water stands 0.5 to 1.3 m below the shore on both terrains instead of up to 0.9 m above it. Looked at again from the north and south air and from the lake after this change. The level of 269 m is an assumption between the terrain models."
+}

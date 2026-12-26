@@ -1,16 +1,7 @@
 # Bangkok Art and Culture Centre geometry review
 
-The fitted gallery and rear wings stay within retained W48966995. The curved galleries and the recessed west landing face the southeast Pathum Wan approach. The native cutout suppresses the art centre way and retains the sidewalk, elevated public paths, rail and streets. The fitted outer wall clears the nearest mapped ground path centerline by 0.76 m, Rama I Road by 11.15 m and Phaya Thai Road by 18.64 m. The 20 footing checks lie 2.34–10.62 m below the ordinary displayed grade.
+The building was redrawn on 2026-12-24. Its plan is the mapped outline W48966995, drawn 0.15 m inside. The viewpoint of an open photograph from the raised walk was worked out from four corners of that outline, and the heights were measured from there: curved wall from 2.3 to 13.8 m and from 18.5 to 33 m, glass parapet to 34.9 m, wing 40 m, steel canopy about 42 m, gold rim from 47 to 51.7 m.
 
-Exterior and landing details are approximate. The standard elevation tile has zoom-13 effective resolution and a steep local west-to-east grade difference, so the buried skirt and partially screened east base reflect the displayed ground. Public skywalk geometry, BTS infrastructure and pedestrian routing remain independent.
+The wing reaches 27 m along Rama I Road and 16.5 m into the block. The drum has a radius of 12.8 m; how far it stands behind the curved wall is the least certain measure. The two rear walls are plain with narrow windows.
 
-All four runtime levels preserve the round gallery, rooftop skylight, slanted rear wall, lower glazing and attached recessed landing. Two WebGL material views verified concrete panel, plain concrete, painted metal and bronze trim. Every encoded triangle projects within the named art centre envelope.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 900 |
-| district | 1366 |
-| street | 2578 |
-| closeup | 3384 |
-
-Source sha256:391c6c856bbedf19f1f079a9c2919a668e0f36dc82abdfb41d32bbe3cd6657d1. Runtime sha256:e098bf89b0caea26dc82104689b96686ab2b139dc737d8f3838192bfe8125d4b.
+The forecourt blades stand outside the mapped outline, clear of the raised walk and its stairs. The skyline level keeps wing, curve, gallery, drum, rim and canopy as a plain slab. The slats begin at the district level, the name at closeup.

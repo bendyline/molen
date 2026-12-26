@@ -1,18 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.national_congress_palace",
-  "inputHash": "sha256:f07247272a4eb35b2a7f3f3564b6e26a091b7d8d1538e76a5a067d30809796b4",
-  "sourceHash": "sha256:14c545070f2d3f893f3e46d17a550e6f6bb7f4e9dbff33ab9509a3d8409d61f0",
-  "runtimeHash": "sha256:98bfed90590e3616b37cb5ff225fc8b095a190fad7c46692c27f3ea3af5a2c6a",
+  "inputHash": "sha256:c85efa8caf0351a6da7064c8527a4f9f0fb134b8db297d8a3b2560803f505430",
+  "sourceHash": "sha256:e844f5de0758d5b70153936b6a5c7b6fc147c35b95a905f918e8680441bb4f7b",
+  "runtimeHash": "sha256:d7335a95f8b954dd3a3f2bf504a0e4174987f692dc84c8170ddaf82bc747c4c7",
   "reviewGroundY": 3.5446,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:e034ba7e07b201d0ea19f254f7a709ee43202e7e95bfbe09acebc7c70eb759e5",
   "footprintLabel": "Whole mainpalace physical11-component ensemble",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:6216643195c1155abd34379f9f94fcb14e025c19bcbf2ef3b51a4fb1f00bb487",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:5306c79955b7c9a1e7f2dcb8c87885f72a00dacd3a987ad46253fd2a8a46442e",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_marble": {
       "path": "materials/stone_marble.matgraph.json",
@@ -34,70 +32,50 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:f0be93c208ad496a61f33a3dd84972c5d8a4bb90b3b592530b2759314527c57c",
+      "hash": "sha256:886b753b45556a2cb0ebf3dd3a4bb873b1c66718be8b03a1ac0a8ba110e57fac",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -105,75 +83,55 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:9cdae58a6245cae09020a48108ad043cdf6f6b10a693e888272ef776108f2ebb",
+      "hash": "sha256:32d0335ab6812053aa2a8e090f6babb2a1044ebd78df039850e26c32814f361e",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -181,75 +139,55 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:32a8a26e38821a4fe7df14dc62e05fdb0e6b877b203100a93f531619dedd0a23",
+      "hash": "sha256:993c5bd0bd41419bcf0acc2784148853f8769d532937537c1b7cdba9d3cc78c9",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -257,75 +195,55 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:e9d628a7b9c8f6c097a1f937a0f8a69cf1c54d043acee353e8e1af75b20e70ce",
+      "hash": "sha256:04055ce0bc3447dbd68245552cc927ef21db8eb024b14813398824c665ad3b09",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -333,12 +251,12 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/whole-palace-two-cupolas-twin-towers-and-front-ramp.png",
-      "hash": "sha256:772e788705757c16aa2f7e39b578b6901d526de54a1e58ba65bc1f4016211771",
+      "hash": "sha256:7e7667e6b2eed30d5753274bfc4a04bd7aaad7d8482feac15ea0665160b7f24c",
       "camera": {
         "name": "whole-palace-two-cupolas-twin-towers-and-front-ramp",
         "position": [
@@ -354,63 +272,43 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -418,12 +316,12 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/whole-eleven-native-component-palace-plan.png",
-      "hash": "sha256:fd212e8f3774a2405fbe394550244330f3d272933b47d4a03b428120eb03efb6",
+      "hash": "sha256:4a6e14843fed7742ea6a0727d134fa2fb566d1a4b5ef21b69e17fc8b5a949c9e",
       "camera": {
         "name": "whole-eleven-native-component-palace-plan",
         "position": [
@@ -439,63 +337,43 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -503,12 +381,12 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/glazed-podium-round-pilotis-marble-ramp-and-two-roof-shells.png",
-      "hash": "sha256:37b443e43610fd99a9b866cb8ecd88e13a7643632f6f22baad3f43b4dec83b56",
+      "hash": "sha256:eee86a8baa8fec8475187d12f485e515bea284a5f43623d89c3c8d7a83c9d493",
       "camera": {
         "name": "glazed-podium-round-pilotis-marble-ramp-and-two-roof-shells",
         "position": [
@@ -524,63 +402,43 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -588,12 +446,12 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/whole-rear-twin-towers-midbridge-and-two-cupolas.png",
-      "hash": "sha256:9d90c192ae197046721ff5a19bc726ac4596edb3e70fdbc7303a96abe9d0edac",
+      "hash": "sha256:b52b1b8acf5ab48bb1f75f17982bc6020d12f9a0da2cb3703e71f6499ecf2912",
       "camera": {
         "name": "whole-rear-twin-towers-midbridge-and-two-cupolas",
         "position": [
@@ -609,63 +467,43 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -673,12 +511,12 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     },
     {
       "path": "shots/shared/actual-native-tower-gap-bridge-and-recessed-glazing.png",
-      "hash": "sha256:5671e29a9bef5c30c524d46b9f03a7be9bf910ddd1ae58605f542e81d7d3ebdb",
+      "hash": "sha256:857a198df86579f5075070e712efe1f896ac94c9d2b17f7f64dd6a81b7c137f4",
       "camera": {
         "name": "actual-native-tower-gap-bridge-and-recessed-glazing",
         "position": [
@@ -694,63 +532,43 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          1062,
+          0,
           0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 26260,
+        "triangles": 26072,
         "bounds": {
           "min": [
             -89.3275375366211,
-            1064.5945999622345,
+            2.594599962234497,
             -108.95951843261719
           ],
           "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
+            89.33358001708984,
+            95.59459686279297,
             108.95951843261719
           ]
         },
         "reviewGroundY": 3.5446,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5ad35f60-164f-4bfc-bf5d-9ef1e98c037e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f2c6aa8b-bd59-49c8-883f-5cb36d094b0a",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "c9986d2d-3754-4d21-870d-2c50c930cdf2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7328a2fb-aa0e-42da-8277-2b9b650e1b16"
         },
         "loads": [
           "molen.worldgen.structure.national_congress_palace"
         ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -758,83 +576,7 @@
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 26262
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:1f3fef0135bf5149fa6a5d858b7b81fc3081cf923d9afc7445574a62dfa939cd",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.national_congress_palace",
-        "mode": "geographic-flat-terrain",
-        "placementId": "national-congress-palace",
-        "position": [
-          0,
-          1062,
-          0
-        ],
-        "heading": 0,
-        "meshes": 5,
-        "triangles": 26260,
-        "bounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -89.3275375366211,
-            1064.5945999622345,
-            -108.95951843261719
-          ],
-          "max": [
-            89.3381118774414,
-            1157.594596862793,
-            108.95951843261719
-          ]
-        },
-        "reviewGroundY": 3.5446,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "33b7c778-0209-41ca-ba57-aae4ae5f05a0",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7fde6a99-8428-46c7-9ab3-cc6d08302968",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "aa3394a0-c3a7-45c5-bd1c-07f80b8be850",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "b90757d5-7965-442e-9124-fcf75484130d"
-        },
-        "loads": [
-          "molen.worldgen.structure.national_congress_palace"
-        ],
-        "selectionBounds": [
-          -47.86518429161267,
-          -15.800842142664523,
-          -47.86279430966668,
-          -15.798542455537357
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "national-congress-palace"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 2,
-        "surfaceReads": {
-          "molen.worldgen.material.stone_marble": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 26262
+        "renderedTriangles": 26074
       }
     }
   ],
@@ -844,10 +586,7 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": true,
-    "hiddenRestored": true,
-    "visibleOpen": false,
-    "visibleCapped": true,
+    "applicable": false,
     "unchanged": true
   },
   "errors": [],

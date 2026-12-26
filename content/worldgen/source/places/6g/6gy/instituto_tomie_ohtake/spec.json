@@ -9,22 +9,22 @@
     "longitude": -46.69423391300624,
     "latitude": -23.560931976716063
   },
-  "visualBrief": "Wine-red and teal office glazing rises above curved blue and purple cultural volumes, a low gray entrance wave and a pale inverted office wing.",
+  "visualBrief": "A rounded office shaft striped in wine and teal glass with thin white lines hangs over five wavy metal bands in blue, pink and red, set against a smooth violet wall. An orange-red fin widens towards the top of its west side. To the right stands a dark glass wing whose light concrete ends step outward in three flat soffits, and a curved board-marked concrete wall with a low arch joins both at the street.",
   "size": [
-    101.15420722961426,
-    114.65399932861328,
-    90.1432991027832
+    100.97303199768066,
+    116.35399913787842,
+    94.0646858215332
   ],
   "actualBounds": {
     "min": [
       -73.5469970703125,
-      -4.5,
-      -65.00137329101562
+      -6.199999809265137,
+      -64.76468658447266
     ],
     "max": [
-      27.607210159301758,
+      27.426034927368164,
       110.15399932861328,
-      25.141925811767578
+      29.299999237060547
     ]
   },
   "nativeAxes": {
@@ -39,7 +39,8 @@
     "mainTowerFloors": 22,
     "secondaryTowerFloors": 6,
     "instituteAreaSquareMeters": 4400,
-    "mappedMainTowerHeightMeters": 110.154
+    "mappedMainTowerHeightMeters": 110.154,
+    "officeWingHeightMeters": 33.3
   },
   "sharedSurfaces": [
     {
@@ -60,11 +61,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -93,40 +89,41 @@
     "elevation": 743.7
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The architect’s 22- and 6-floor counts and municipal map heights establish the masses. Glazing panels, rooftop details, concrete curves and supports are original exterior approximations.",
-    "The model covers publicly visible architecture and visitor approaches. Artwork, building interiors and tenant signs are outside the scope.",
-    "Native review confirmed the tower, the four connected masses and the wave entrance. The settled thresholds place the paved approach at 743.74 to 744.08 m."
+    "The street side follows openly licensed photographs. The west block, the avenue side and the rear are plain: no open photograph shows them.",
+    "The rear end of the office wing repeats the stepped soffits of the street end, from the published description of an inverted trapezoid.",
+    "The office wing is 33.3 m high as measured in two photographs with fitted cameras; the city map gives 26.4 m.",
+    "Interiors, signs, artwork and tenant names are left out. The hall roof is a simple grid."
   ],
   "qaCameras": [
     {
       "name": "coropes-entrance",
       "position": [
-        -21,
-        5.6,
-        82
+        8.5,
+        3.4,
+        58
       ],
       "lookAt": [
-        0,
-        17,
-        9
+        -6,
+        16,
+        8
       ],
-      "fov": 49
+      "fov": 62
     },
     {
-      "name": "rounded-glazing",
+      "name": "color-bands",
       "position": [
-        -73,
-        65,
+        -14,
+        2.2,
         44
       ],
       "lookAt": [
-        -13,
-        45,
-        -7
+        -18,
+        24,
+        6
       ],
-      "fov": 52
+      "fov": 62
     },
     {
       "name": "opposite-towers",
@@ -137,10 +134,10 @@
       ],
       "lookAt": [
         4,
-        30,
+        34,
         -10
       ],
-      "fov": 42
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -149,42 +146,43 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.9
-      },
       "concrete": {
         "slot": "wall",
         "graph": "concrete_boardformed",
-        "roughness": 0.82
+        "roughness": 0.85,
+        "metallic": 0
       },
       "panel": {
         "slot": "wall",
         "graph": "concrete_panel",
-        "roughness": 0.62
+        "roughness": 0.75,
+        "metallic": 0
       },
       "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.52,
-        "metallic": 0.15
+        "roughness": 0.55,
+        "metallic": 0.05
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.85
+        "roughness": 0.85,
+        "metallic": 0
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.24,
-        "metallic": 0.24
+        "name": "wine, teal and dark glazing",
+        "roughness": 0.3,
+        "metallic": 0.1
       },
       "colored": {
         "slot": "wall",
         "localRef": "palette:#ffffff",
-        "roughness": 0.68
+        "name": "painted metal cladding",
+        "roughness": 0.5,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -192,42 +190,43 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.9
-          },
           "concrete": {
             "slot": "wall",
             "graph": "concrete_boardformed",
-            "roughness": 0.82
+            "roughness": 0.85,
+            "metallic": 0
           },
           "panel": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.62
+            "roughness": 0.75,
+            "metallic": 0
           },
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.52,
-            "metallic": 0.15
+            "roughness": 0.55,
+            "metallic": 0.05
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.85
+            "roughness": 0.85,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.24,
-            "metallic": 0.24
+            "name": "wine, teal and dark glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
           },
           "colored": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.68
+            "name": "painted metal cladding",
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         }
       }
@@ -237,10 +236,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3444,
-    "vertices": 7110,
-    "materials": 7,
-    "bytes": 301372,
-    "sha256": "sha256:508e75d759f5304d7bfdaa40de5f6e48cdfa93e7c766f72cb311fbc1088d0268"
+    "triangles": 6902,
+    "vertices": 14452,
+    "materials": 6,
+    "bytes": 606732,
+    "sha256": "sha256:f035508338bd1cc042175b6bec0e59e6c676bab2c8c4061c35d96e62069eb948"
   }
 }

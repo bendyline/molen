@@ -10,22 +10,22 @@
     "longitude": -43.29245645,
     "latitude": -22.893232549999997
   },
-  "visualBrief": "Four long white suspension arches over a shallow canopy and oval concrete stands, with a blue running track, green pitch, three concourses and west public stair.",
+  "visualBrief": "Four long white steel arches on eight free-standing concrete drums carry a pale ring of roof that is high over the two side stands and low over the open ends. Behind raked concrete frames lie blue seats, a blue running track and a green pitch; two round ramps and a stair stand on the west side.",
   "size": [
-    287.6000061035156,
-    71.17145848274231,
-    316.510009765625
+    311.1616516113281,
+    69.88363194465637,
+    316.1099395751953
   ],
   "actualBounds": {
     "min": [
-      -143.8000030517578,
+      -147.72364807128906,
       -3.200000047683716,
       -155.60000610351562
     ],
     "max": [
-      143.8000030517578,
-      67.9714584350586,
-      160.91000366210938
+      163.43800354003906,
+      66.68363189697266,
+      160.5099334716797
     ]
   },
   "nativeAxes": {
@@ -46,7 +46,15 @@
       105,
       68
     ],
-    "athleticsLanes": 9
+    "athleticsLanes": 9,
+    "columnCount": 8,
+    "photographicHeightsMeters": {
+      "columnTop": 35,
+      "sideArchCrown": 65.8,
+      "endArchCrown": 58,
+      "roofEdgeOverSideStands": 36,
+      "roofEdgeOverOpenEnds": 23.6
+    }
   },
   "sharedSurfaces": [
     {
@@ -91,28 +99,57 @@
     "groundModelY": 0,
     "elevationMeters": 24.112,
     "source": "https://www.openstreetmap.org/relation/2339171",
-    "note": "The actual football-pitch center and bearings align four suspension arches and three concourse ramps. The oval practice grounds and rail station keep their independent map geometry."
+    "note": "The mapped pitch center and its bearing set position and heading; the four arches, two round ramps, west landing and the east and north platforms then fall on their mapped outlines. The oval practice grounds and rail station keep their independent map geometry."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The four painted steel arches, canopy, color accents and concrete drums are estimated using public engineering material, operator specifications and photographs. North and east sector footprints and roof patterns remain exterior medium-fi approximations. The roof edge is a superellipse fitted to the OpenStreetMap relation 2339171 outer ring, with the outer wall 3 m inside it; the ramp drums and concourse decks fill OSM building parts 11385220, 11385221 and 11385223; the west landing fills part 11385222, with a generic 20-tread stair in front.",
-    "The main athletic bowl, west stair and three attached ramps were reviewed with the surrounding station and practice fields retained. Sponsor art and discrete interior seating are outside scope."
+    "Heights come from camera fits to two open photographs that share one assumption, column tops 35 m above the pitch; the true scale may differ by a few meters. The lattice legs, struts and edge truss are simplified in number.",
+    "Roof edge and roof opening follow OpenStreetMap relation 2339171. The ramp drums, the west landing and the east and north platforms fill its building parts 11385220 to 11385224; the platforms carry plain parapets, and the west stair is generic.",
+    "The south end has an entrance platform with ramps in the 2008 site plan and the 2025 photograph that the map does not outline; it is not modeled. Boards, score screens, lettering and single seats are outside scope."
   ],
   "qaCameras": [
     {
       "name": "four-arches",
       "position": [
-        160,
-        51,
-        162
+        -214,
+        24,
+        -251
       ],
       "lookAt": [
         0,
-        29,
+        22,
         0
       ],
       "fov": 48
+    },
+    {
+      "name": "south-end",
+      "position": [
+        -222,
+        7.6,
+        56
+      ],
+      "lookAt": [
+        -135,
+        28,
+        7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "bowl-interior",
+      "position": [
+        0,
+        27.5,
+        -101
+      ],
+      "lookAt": [
+        0,
+        14,
+        40
+      ],
+      "fov": 75
     },
     {
       "name": "track-and-canopy",
@@ -127,20 +164,6 @@
         0
       ],
       "fov": 57
-    },
-    {
-      "name": "concrete-end-stand",
-      "position": [
-        167,
-        12,
-        24
-      ],
-      "lookAt": [
-        -9,
-        23,
-        0
-      ],
-      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -171,39 +194,39 @@
         "slot": "roof",
         "graph": "metal_standing_seam",
         "roughness": 0.53,
-        "metallic": 0.22
+        "metallic": 0.12
       },
       "shade": {
         "slot": "window",
-        "localRef": "palette:#586562",
+        "localRef": "palette:#ffffff",
         "name": "shadowed concourse bays",
         "roughness": 0.72,
         "metallic": 0.05
       },
       "seats": {
         "slot": "wall",
-        "localRef": "palette:#7b8b97",
-        "name": "light seating bands",
+        "localRef": "palette:#ffffff",
+        "name": "blue seating bands",
         "roughness": 0.86,
         "metallic": 0
       },
       "track": {
         "slot": "foundation",
-        "localRef": "palette:#4e79ac",
+        "localRef": "palette:#ffffff",
         "name": "blue running track",
         "roughness": 0.97,
         "metallic": 0
       },
       "turf": {
         "slot": "foundation",
-        "localRef": "palette:#6b8c50",
+        "localRef": "palette:#ffffff",
         "name": "playing surface",
         "roughness": 0.96,
         "metallic": 0
       },
       "line": {
         "slot": "trim",
-        "localRef": "palette:#e0e0cf",
+        "localRef": "palette:#ffffff",
         "name": "track and playing field marks",
         "roughness": 0.84,
         "metallic": 0
@@ -236,39 +259,39 @@
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.53,
-            "metallic": 0.22
+            "metallic": 0.12
           },
           "shade": {
             "slot": "window",
-            "localRef": "palette:#586562",
+            "localRef": "palette:#ffffff",
             "name": "shadowed concourse bays",
             "roughness": 0.72,
             "metallic": 0.05
           },
           "seats": {
             "slot": "wall",
-            "localRef": "palette:#7b8b97",
-            "name": "light seating bands",
+            "localRef": "palette:#ffffff",
+            "name": "blue seating bands",
             "roughness": 0.86,
             "metallic": 0
           },
           "track": {
             "slot": "foundation",
-            "localRef": "palette:#4e79ac",
+            "localRef": "palette:#ffffff",
             "name": "blue running track",
             "roughness": 0.97,
             "metallic": 0
           },
           "turf": {
             "slot": "foundation",
-            "localRef": "palette:#6b8c50",
+            "localRef": "palette:#ffffff",
             "name": "playing surface",
             "roughness": 0.96,
             "metallic": 0
           },
           "line": {
             "slot": "trim",
-            "localRef": "palette:#e0e0cf",
+            "localRef": "palette:#ffffff",
             "name": "track and playing field marks",
             "roughness": 0.84,
             "metallic": 0
@@ -281,10 +304,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15828,
-    "vertices": 32452,
-    "materials": 9,
-    "bytes": 1362948,
-    "sha256": "sha256:54702c09f1ad3833db2d1beb4d4530975b642b84f93cfcbcce619f4b5a59e589"
+    "triangles": 15999,
+    "vertices": 33179,
+    "materials": 8,
+    "bytes": 1390816,
+    "sha256": "sha256:0795c6e921aa31aaf8dd975453a924d026fda9e8fbb6a6567ff777c4a565d40a"
   }
 }

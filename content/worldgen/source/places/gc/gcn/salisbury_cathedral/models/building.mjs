@@ -999,9 +999,10 @@ function cloister(out, detail) {
     [[x0 + 0.4, z0 - 11], [x0 + 0.4, z1 - 0.4], [gx0, gz1], [gx0, z0 - 11]],
     [[x0 + 0.4, z1 - 0.4], [x1 - 0.4, z1 - 0.4], [gx1, gz1], [gx0, gz1]],
     [[x1 - 0.4, z1 - 0.4], [x1 - 0.4, 52.5], [gx1, 52.5], [gx1, gz1]],
-    [[gx0, z0 + 0.4], [gx1, z0 + 0.4], [gx1, gz0], [gx0, gz0]],
+    [[gx0, z0 + 0.4], [-6.2, z0 + 0.4], [-6.2, gz0], [gx0, gz0]],
   ];
   for (const q of roofs) slab(out, LEAD_DARK, ...q.map(([x, z], i) => [x, i < 2 ? H - 0.1 : H - 0.7, z]));
+  if (detail > 1) face(out, 'lead', [[gx0, H - 0.7, z0 + 0.4], [gx0, H - 0.1, z0 + 0.4], [gx0, H - 0.7, gz0]], [-1, 0, 0], LEAD_DARK);
   // Garth walls, facing in.
   const inner = [[[gx0, gz0], [gx1, gz0]], [[gx1, gz0], [gx1, gz1]], [[gx1, gz1], [gx0, gz1]], [[gx0, gz1], [gx0, gz0]]];
   for (const [i, [a, b]] of inner.entries()) {
@@ -1023,7 +1024,12 @@ function cloister(out, detail) {
       const u = (k + 1) * w;
       stud(out, 'stone', F, u - 0.35, u + 0.35, -1, 2.6, 0, 1.15, STONE, { top: false });
       quad4(out, 'trim', F.P(u - 0.35, 2.6, 1.15), F.P(u + 0.35, 2.6, 1.15), F.P(u + 0.35, 3.8, detail === 2 ? 0 : 0.5), F.P(u - 0.35, 3.8, detail === 2 ? 0 : 0.5), WARM);
+      const cheeks = (y, d, Y, D) => {
+        for (const k of SIDES) face(out, 'stone', [F.P(u + k * 0.35, y, d), F.P(u + k * 0.35, y, D), F.P(u + k * 0.35, Y, D)], [F.along[0] * k, 0, F.along[1] * k], STONE);
+      };
+      cheeks(2.6, 1.15, 3.8, detail === 2 ? 0 : 0.5);
       if (detail === 2) continue;
+      cheeks(5, 0.5, 5.9, 0);
       stud(out, 'stone', F, u - 0.35, u + 0.35, 2.6, 5, 0, 0.5, STONE, { top: false });
       quad4(out, 'trim', F.P(u - 0.35, 5, 0.5), F.P(u + 0.35, 5, 0.5), F.P(u + 0.35, 5.9, 0), F.P(u - 0.35, 5.9, 0), WARM);
     }
@@ -1035,6 +1041,14 @@ function cloister(out, detail) {
       face(out, 'stone', [F.P(-e, 5.5, 0), F.P(F.length + e, 5.5, 0), F.P(F.length + e, 5.5, back), F.P(-e, 5.5, back)], DOWN, SHADE);
       flat(out, 'stone', F, -5.6, F.length + 5.6, 0.3, 5.6, back, WARM);
     }
+  }
+  // Garden side and coping of the north and east walls, which rise above the lead.
+  if (detail > 1) {
+    const [low, top, t] = [H - 0.4, H + 0.6, 0.4];
+    face(out, 'stone', [[x0, low, z0 + t], [x1, low, z0 + t], [x1, top, z0 + t], [x0, top, z0 + t]], [0, 0, 1], WARM);
+    face(out, 'trim', [[x0, top, z0], [x1, top, z0], [x1, top, z0 + t], [x0, top, z0 + t]], UP, PALE);
+    face(out, 'stone', [[x1 - t, low, 58.3], [x1 - t, low, z1], [x1 - t, top, z1], [x1 - t, top, 58.3]], [-1, 0, 0], WARM);
+    face(out, 'trim', [[x1 - t, top, 58.3], [x1, top, 58.3], [x1, top, z1], [x1 - t, top, z1]], UP, PALE);
   }
   // Outer buttresses and parapet.
   if (detail) {
@@ -1050,6 +1064,17 @@ function cloister(out, detail) {
   const roofed = (a, b, c, d, y, color = LEAD_DARK, low = -1.2) => {
     block(out, 'stone', a, b, c, d, low, y, STONE, { top: false });
     slab(out, color, [a, y - 0.35, b], [c, y - 0.35, b], [c, y - 0.35, d], [a, y - 0.35, d]);
+    if (detail < 2) return;
+    // Coping and inner side of the low parapet.
+    const [t, base] = [0.3, y - 0.4];
+    for (const [z, s] of [[b, 1], [d, -1]]) {
+      face(out, 'stone', [[a, base, z + s * t], [c, base, z + s * t], [c, y, z + s * t], [a, y, z + s * t]], [0, 0, s], WARM);
+      face(out, 'trim', [[a, y, z], [c, y, z], [c, y, z + s * t], [a, y, z + s * t]], UP, PALE);
+    }
+    for (const [x, s] of [[a, 1], [c, -1]]) {
+      face(out, 'stone', [[x + s * t, base, b + t], [x + s * t, base, d - t], [x + s * t, y, d - t], [x + s * t, y, b + t]], [s, 0, 0], WARM);
+      face(out, 'trim', [[x, y, b + t], [x, y, d - t], [x + s * t, y, d - t], [x + s * t, y, b + t]], UP, PALE);
+    }
   };
   roofed(gx1 - 0.02, 32, x1, 52.5, 11, LEAD_DARK, detail === 3 ? 6 : 5.8);
   wallRun(out, 'stone', [[x1, 52.5], [x1, 32]], -1.2, 6.5, STONE);
@@ -1061,6 +1086,7 @@ function cloister(out, detail) {
   roofed(x1, 48.4, -0.6, 58.3, 10.6);
   roofed(x1 + 0.1, 35.8, -1, 48.4, 3.6);
   roofed(-57.8, 13.5, -6.2, 24.6, 6.4, LEAD);
+  if (detail > 1) face(out, 'lead', [[gx0, H - 0.72, 13.4], [-57.4, H - 0.72, 13.4], [-57.4, H - 0.72, z0 + 0.4], [gx0, H - 0.72, z0 + 0.4]], UP, LEAD_DARK);
   {
     // Glazed lantern along the refectory roof.
     const [a, b, c, d] = [-54, 16.8, -17, 20.4];

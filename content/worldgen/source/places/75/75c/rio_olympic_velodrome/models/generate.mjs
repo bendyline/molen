@@ -114,6 +114,7 @@ await outputJson('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: geographic.status === 'preview' ? 'reviewed' : 'pending',
   limitations,
+  mediumFiContext: profile.mediumFiContext,
   qaCameras: cameras,
   runtimeLodOverlay: {
     level: 'skyline',

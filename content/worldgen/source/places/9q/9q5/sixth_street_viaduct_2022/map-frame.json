@@ -10,9 +10,9 @@
   "origin": "Model height zero corresponds to the native Arts District approach at 77.03 m in World Explorer.",
   "axis": "+X advances from Mateo Street toward Boyle Heights, +Z is roughly south, and the deck follows the mapped curve.",
   "source": "https://engineering.lacity.gov/about-us/major-projects/sixth-street-viaduct-replacement-project",
-  "note": "Mapped East 6th Street and Whittier Boulevard and the engineer plan control the curved deck, arch order and public ramps; the ten arch bays are spaced evenly between the mapped bridge-way ends. The modeled vertical profile follows approach grades and documented relative heights.",
-  "materialMethod": "Shared concrete and steel with vertex tints for exposed arch faces and forked piers. Authored asphalt panel and pale edge fittings follow the curved deck with metric texture scale.",
-  "visualBrief": "Ten pairs of outward-leaning tied concrete arches, slender hangers, forked supports, a continuous deck and a helical pedestrian ramp.",
+  "note": "Mapped East 6th Street and Whittier Boulevard control the curved deck and the public ramps. The arches stand where the public-domain USGS NAIP orthophoto of May 2022 shows them. The vertical profile follows the approach grades and documented relative heights.",
+  "materialMethod": "Shared concrete and steel with warm gray vertex tints; a darker soffit between pale cross beams, dark joints between legs and bases. The asphalt panel and pale edge fittings follow the curved deck with metric texture scale.",
+  "visualBrief": "Ten pairs of outward-leaning concrete arches that pass the deck edge and run on as curved legs into short piers, crossing hangers, a ribbed underside, a continuous curved deck and a helical pedestrian ramp.",
   "facts": {
     "bridgeLengthMeters": 1066.8,
     "nominalDeckWidthMeters": 30.48,
@@ -24,8 +24,9 @@
     "eastHelixLevels": 3.5
   },
   "limits": [
-    "Ten equal bays between the mapped bridge-way ends set the arch stations (generic estimate); the pier that would stand in the LA River channel sits on the east bank top, and pier foot grades are Terrarium samples less 1.5 m. The deck profile ties the measured terrain approaches to the 45 ft helix and documented crossing relationships. Individual engineering levels are visual estimates.",
-    "The model covers the 2022 roadway, arches, forks and public ramp paths. The separate park build-out, stair fittings and illumination remain generalized."
+    "The places of the piers are read from one orthophoto and one ground photograph and are uncertain by about four meters. The arch ends on the south side show about eight meters further east than those on the north; the model sets the piers square to the deck, which fits the ground photograph.",
+    "The shape of the legs is read from one photograph of the river span and scaled for the taller arches. The heights of the dark joints and bases at the other piers, the bridge's vertical profile and the depth of the deck are estimates.",
+    "The lowest leg of the first arch, the abutment, the walls of the filled west approach and the posts of the ramps are assumed. The park, stairs, mesh of the fence and lighting are left out."
   ],
   "skylineErrorMeters": 16,
   "districtErrorMeters": 3.2,
@@ -33,30 +34,30 @@
     {
       "name": "full-ribbon",
       "position": [
-        150,
-        192,
-        545
+        -300,
+        58,
+        200
       ],
       "lookAt": [
-        160,
-        8,
-        45
+        40,
+        4,
+        25
       ],
-      "fov": 49
+      "fov": 44
     },
     {
       "name": "river-tracks-and-arches",
       "position": [
-        47,
-        37,
-        115
+        -26,
+        0.6,
+        -31
       ],
       "lookAt": [
-        24,
-        13,
-        20
+        25.8,
+        8.3,
+        -1.7
       ],
-      "fov": 57
+      "fov": 46
     },
     {
       "name": "east-helix",
@@ -75,14 +76,14 @@
     {
       "name": "freeway-gateway",
       "position": [
-        598,
-        21,
-        70
+        560,
+        -0.5,
+        175
       ],
       "lookAt": [
-        644,
-        14,
-        155
+        640,
+        13,
+        150
       ],
       "fov": 56
     }

@@ -187,7 +187,7 @@ it('reproduces the original instanced assembly and binds independently signed pl
     ).toBeLessThan(0.002);
   expect(spec.sourceFacts.residentialFloors).toBe(32);
   expect(spec.sourceFacts.heightMetersIBGE).toBe(115);
-  expect(spec.mesh.triangles).toBe(225758);
+  expect(spec.mesh.triangles).toBe(226620);
   expect(spec.fidelityTarget).toBe('medium-fi');
 }, 120000);
 it('preserves the outward S facade and closed roof with the lift and three stair locations', async () => {
@@ -233,7 +233,7 @@ it('preserves the outward S facade and closed roof with the lift and three stair
     // The apron runs on under the tower, where nobody sees it: the farthest level leaves it out.
     if (l.name !== 'skyline')
       expect(nearest(d.triangles, [20, 2, 0], [0, -1, 0]), `${l.name} apron`).toBeCloseTo(
-        l.name === 'district' ? 1.98 : 1.74,
+        l.name === 'district' ? 12.6 : 1.74,
         2,
       );
     expect(

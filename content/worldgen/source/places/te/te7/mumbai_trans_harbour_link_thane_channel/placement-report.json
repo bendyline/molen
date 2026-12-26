@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_thane_channel",
   "inputHash": "sha256:430d0400622bf337431aa418756c2b1d42b53439088762e8b2269a7d5ed3bb85",
-  "placementHash": "sha256:505128ffd2b8bad71e962734f1da3f936a2115fe44da4053ad94ebcb3eb1f4e5",
+  "sourceHash": "sha256:6590816fef1e63214caf5f4abe40f95cd391b0e7e5c9b1a6a153b96e5a35a33a",
+  "runtimeHash": "sha256:5ff803f52e654bda6c6aa9cdb9430173911fb44d9d67f0cd58cca341142db60a",
+  "placementHash": "sha256:0481e3233433afabfdae8df8b3d8b87045365b7d434ece044fd4d3b44ff48cc4",
   "entry": {
     "id": "mumbai.trans.harbour.link.thane.channel",
     "title": "Atal Setu · Thane navigation spans",
@@ -452,12 +454,19 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185456396180,
-        35185456396170,
+        35185456396181,
+        35185456396183,
+        35185456396184,
+        35185456396187,
+        35185456396188,
+        35185456396179,
         35184622580490,
-        35185711890990,
+        35185711890996,
+        35185711890997,
         35185711891000,
-        35185658324920
+        35185658324922,
+        35185658324924,
+        35185221057522
       ]
     },
     "minLevel": 11,
@@ -465,5 +474,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.thane.channel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.thane.channel",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 5.4,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 63113,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 13.47,
+      "gapP95": 30.04,
+      "gapMax": 30.45,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.82
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 13.54,
+      "gapMax": 30.52,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.82
+    }
+  },
+  "notes": "The deck pair runs straight across the Thane Creek ship channel for 1.9 km, 5.4 degrees north of east, with nothing but mapped water around it. Both mapped lines of way/250491658 lie on its asphalt and are taken away by exact id; no other road, building or pier is inside. The road comes in from the thane_west piece at 28.50 m and goes down to 11.90 m at the thane_east piece; heights differ by 0.01 m and by nothing there, and the ends touch in plan. This is the highest part of the crossing, so the dots of the open spans reach 30.5 m above the water. All 66 piers stand 7.6 m deep in the water on both terrains."
 }

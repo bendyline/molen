@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.al_shaab_stadium",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:a4616d2b4af3739ad4c2c07618ae6b1f7b4a8cebba2d748753c4be36b6329978",
+  "sourceHash": "sha256:ee58838ab2b3ed74f9d02d7060b82d13b93f36789d42de783fa8c71e3a78cedb",
+  "runtimeHash": "sha256:9c5db53d0485d25f5084f0440e269f3bde9ae7471edaccfdc7b6cfe5bbf88aec",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:eebdf804c00b7d25e266d5a3c937e03516f63f3e41c3ab29e281a8627222555c",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/track-toward-the-southeast-mast.png",
+      "shots/bowl-from-the-northeast.png",
+      "shots/inclined-frames.png",
+      "shots/grandstand-from-the-pitch.png"
+    ],
+    "notes": "The stadium reads as in the open photographs: an open C of concrete tiers with blue and white seat blocks, carried on pairs of inclined frames, a covered grandstand on the west side, a blue-grey running track round the green field, a score board and four lattice masts. The turntable shows closed stands and roofs from all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b94c97521a50555bd471d3bc17e28801bbc0f1df72aafe308b6b5b2544ee6e7d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/track-toward-the-southeast-mast.png",
+      "shots/shared/bowl-from-the-northeast.png",
+      "shots/shared/inclined-frames.png",
+      "shots/shared/grandstand-from-the-pitch.png"
+    ],
+    "notes": "With the shared materials the concrete frames, the seat blocks, the track and the grass stay clearly apart. The full-size view from the northeast shows no flicker or overlap at the frames or under the grandstand roof."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ffb536ee745d76ba76162a36d406736148680cb5eeae55304000baf9c73eb817",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/track-toward-the-southeast-mast.png",
+      "medium-fi/bowl-from-the-northeast.png",
+      "medium-fi/inclined-frames.png",
+      "medium-fi/grandstand-from-the-pitch.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline views at noon and late, in both modes, keep the bowl, the frame rhythm, the roof and the masts. The skyline level simplifies frames and seats but keeps the open C. The transitions stay quiet. The small houses on the field in these frames belong to the test scene."
+  },
+  "captureReportHash": "sha256:eebdf804c00b7d25e266d5a3c937e03516f63f3e41c3ab29e281a8627222555c",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Al-Shaab Stadium in Baghdad: the C-shaped bowl on its inclined frames, the grandstand with its ribbed roof, the running track and field, the score board and four floodlight masts",
+    "notes": "The plan follows the mapped outlines and the frames were read in open photographs. The grandstand and the white seat blocks after the renovation, and three of the four mast places, are estimates. The rim height is good to about 2 m. The lane lines follow the mapped inner edge of the track in eight equal steps, with the straight sprint start at the northwest corner; their number is an estimate."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Wikimedia Commons listed in the reference notes, OpenStreetMap outlines, GEDTM30 for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:8e38ace01ecf7782baf002c1db93e0a429f5285ec50fee64a5a32756147c9cc5",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:85323e7cbb6d4f6ce73ba88d0bbb04982bddb92cba98457cffaf5223d43bf29b",
+        "bytes": 66684,
+        "gzipBytes": 18345,
+        "triangles": 818,
+        "cpuBytes": 59484,
+        "gpuBytes": 59484,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:67c6b899308a01e2104c0a6422740e2e360c690fee9c029c1d30f9dd4ddf91a6",
+        "bytes": 220324,
+        "gzipBytes": 63918,
+        "triangles": 2854,
+        "cpuBytes": 213072,
+        "gpuBytes": 213072,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:f9b78c89502410947a995bc44c802489adc42b330da2b162148d153744f98a9d",
+        "bytes": 1175644,
+        "gzipBytes": 363728,
+        "triangles": 15998,
+        "cpuBytes": 1168356,
+        "gpuBytes": 1168356,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d9b85c446078901a3c43dc6be2262e9b5b46acbfecbac68da06362770a62dc77",
+        "bytes": 2671256,
+        "gzipBytes": 815787,
+        "triangles": 31720,
+        "cpuBytes": 2667936,
+        "gpuBytes": 2667936,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/bowl-from-the-northeast.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph of the finished grandstand after the renovation was found.",
+    "Three of the four mast positions are estimates.",
+    "The narrow ditch between track and stands, about 2 m deep, is not in the ground."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:a4616d2b4af3739ad4c2c07618ae6b1f7b4a8cebba2d748753c4be36b6329978",
+    "sourceHash": "sha256:ee58838ab2b3ed74f9d02d7060b82d13b93f36789d42de783fa8c71e3a78cedb",
+    "runtimeHash": "sha256:9c5db53d0485d25f5084f0440e269f3bde9ae7471edaccfdc7b6cfe5bbf88aec",
+    "placementHash": "sha256:8a068e5fa32e2496321b5ed9f0dc4d530e54846bb231b1889e38a3adc860d12b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "al.shaab.stadium",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ec68102cf604eb0db234401393097900f7438d64af1ebd095e6fc6421f771331",
+    "notes": "Position and heading follow the mapped stadium; no generic building is left and no road runs through the bowl. The planet tiles hold older outlines, with the old grandstand about 8 m farther west, so the overlap is 0.77. The site grade \"Al-Shaab Stadium, Baghdad: field, forecourt and the ground round it\" replaces terrain that ran from 28 to 51 m by level ground at 32.0 m. ICESat-2 crosses the stadium and measures 32.2 to 32.5 m on track and field, which is where the model's track and field now lie. The feet of the inclined frames, the grandstand and the masts meet the ground on both terrains; the large gaps in the fit are the raked seats that lean out over the frames. In the daylight explorer the bowl, the yards and the practice pitches lie on one even plain. The outline of the track and the field was added to the cutout, because the viewer's shrubs grew through them. The ditch between track and stands is not in the ground, and at the edge of the grade the ground climbs to elevation data that stand 3 to 8 m too high."
+  }
+}

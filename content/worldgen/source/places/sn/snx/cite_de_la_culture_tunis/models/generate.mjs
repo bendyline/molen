@@ -98,12 +98,11 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',

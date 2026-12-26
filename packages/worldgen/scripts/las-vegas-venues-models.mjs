@@ -312,31 +312,157 @@ function sphereVenue(out, detail) {
   );
   exosphere(out, detail);
 
-  sphereShellRing(out, 'foundation', sphereLobby, (p) => p[2], 0.9, '#909694', false);
-  sphereShellRing(out, 'glass', sphereLobby, () => 0.9, 7.8, '#637d87', false);
-  sphereShellRing(out, 'wall', sphereLobby, () => 7.8, 8.5, '#a0a8a9');
-  sphereShellRing(
-    out,
-    'trim',
-    sphereEntrance,
-    () => sphereBridgeDeck - 0.46,
-    sphereBridgeDeck,
-    '#818b92',
-  );
-  sphereShellRing(out, 'glass', sphereEntrance, () => sphereBridgeDeck, 8.05, '#526b77', false);
-  sphereShellRing(out, 'roof', sphereEntrance, () => 8.05, 8.75, '#959fa2');
+  // Fit the raised public approach to the native Venetian footway at OSM N11110423531.
+  // The interior beyond the exterior vestibule is outside the model's scope.
+  const deck = sphereBridgeDeck + 3.311;
+  const sill = deck - 0.46;
+  const ceiling = deck + 3.2;
+  const roof = ceiling + 0.7;
+  const outer = -0.22;
+  const inner = 12.4;
+  const innerSkin = 0.08;
+  const openingHalfWidth = 1.65;
+  const halfWidth =
+    Math.hypot(
+      sphereEntrance[1][0] - sphereEntrance[2][0],
+      sphereEntrance[1][1] - sphereEntrance[2][1],
+    ) /
+      2 -
+    0.65;
+  const endpoint = [-41.1693, 77.2282];
+  const [u, v] = [0.865581, -0.500769];
+  const point = ([along, across], y) => [
+    endpoint[0] + along * u - across * v,
+    y,
+    endpoint[1] + along * v + across * u,
+  ];
+  const routeFrame = ([east, south]) => {
+    const x = south - endpoint[0];
+    const z = -east - endpoint[1];
+    return [x * u + z * v, -x * v + z * u];
+  };
+  const corridor = [
+    [outer, -halfWidth],
+    [inner, -halfWidth],
+    [inner, halfWidth],
+    [outer, halfWidth],
+  ];
+  const boundaries = [
+    ([along]) => along - outer,
+    ([, across]) => across + halfWidth,
+    ([along]) => inner - along,
+    ([, across]) => halfWidth - across,
+  ];
+  const interpolate = (a, b, t) => a.map((value, i) => value + t * (b[i] - value));
+  const clip = (polygon, distance, sign) => {
+    const result = [];
+    for (const [i, a] of polygon.entries()) {
+      const b = polygon[(i + 1) % polygon.length];
+      const da = distance(a);
+      const db = distance(b);
+      if (sign * da >= -1e-8) result.push(a);
+      if ((da < -1e-8 && db > 1e-8) || (da > 1e-8 && db < -1e-8)) {
+        result.push(interpolate(a, b, da / (da - db)));
+      }
+    }
+    return result;
+  };
+  const horizontal = (slot, polygon, y, direction, tint) => {
+    const indices = earcut(polygon.flat());
+    for (let i = 0; i < indices.length; i += 3) {
+      const pts = indices.slice(i, i + 3).map((j) => point(polygon[j], y));
+      if (normalFor(...pts)[1] * direction < 0) pts.reverse();
+      out.addTriangle(
+        slot,
+        'palette:#ffffff',
+        pts,
+        [0, direction, 0],
+        pts.map(([x, , z]) => [x, z]),
+        color(tint),
+      );
+    }
+  };
+  const edge = (slot, a, b, lo, hi, tint) =>
+    plane(out, slot, [point(b, lo), point(a, lo), point(a, hi), point(b, hi)], tint);
+  const slab = (slot, polygon, lo, hi, tint) => {
+    horizontal(slot, polygon, lo, -1, tint);
+    horizontal(slot, polygon, hi, 1, tint);
+    for (const [i, a] of polygon.entries()) {
+      edge(slot, a, polygon[(i + 1) % polygon.length], lo, hi, tint);
+    }
+  };
 
+  // Cut the old lobby cap and upper walls only where the raised sleeve passes through them.
+  sphereShellRing(out, 'foundation', sphereLobby, (p) => p[2], 0.9, '#909694', false);
+  const lobby = sphereLobby.toReversed().map(routeFrame);
+  sphereShellRing(out, 'glass', sphereLobby, () => 0.9, sill, '#637d87', false);
+  let remainder = lobby;
+  for (const boundary of boundaries) {
+    const outside = clip(remainder, boundary, -1);
+    if (outside.length >= 3) {
+      horizontal('wall', outside, 7.8, -1, '#a0a8a9');
+      horizontal('wall', outside, 8.5, 1, '#a0a8a9');
+    }
+    remainder = clip(remainder, boundary, 1);
+  }
+  for (const [i, a] of lobby.entries()) {
+    const b = lobby[(i + 1) % lobby.length];
+    const stations = [0, 1];
+    for (const boundary of boundaries) {
+      const da = boundary(a);
+      const db = boundary(b);
+      if (da * db < 0) stations.push(da / (da - db));
+    }
+    stations.sort((a, b) => a - b);
+    for (let j = 1; j < stations.length; j++) {
+      const lo = stations[j - 1];
+      const hi = stations[j];
+      const middle = interpolate(a, b, (lo + hi) / 2);
+      if (hi - lo < 1e-8 || boundaries.every((distance) => distance(middle) >= 0)) continue;
+      const from = interpolate(a, b, lo);
+      const to = interpolate(a, b, hi);
+      edge('glass', from, to, sill, 7.8, '#637d87');
+      edge('wall', from, to, 7.8, 8.5, '#a0a8a9');
+    }
+  }
+
+  slab('trim', corridor, sill, deck, '#818b92');
+  slab('roof', corridor, ceiling, roof, '#959fa2');
+  for (const [a, b] of [
+    [corridor[0], corridor[1]],
+    [corridor[1], corridor[2]],
+    [corridor[2], corridor[3]],
+  ]) {
+    edge('glass', a, b, deck, ceiling, '#526b77');
+  }
+  // Paired wall faces keep the interior legible with stock front-face rendering.
+  const inset = halfWidth - innerSkin;
+  const vestibule = inner - innerSkin;
+  edge('glass', [vestibule, -inset], [outer, -inset], deck, ceiling, '#637d87');
+  edge('glass', [vestibule, inset], [vestibule, -inset], deck, ceiling, '#637d87');
+  edge('glass', [outer, inset], [vestibule, inset], deck, ceiling, '#637d87');
+  for (const across of [-1, 1]) {
+    const side = across * halfWidth;
+    const opening = across * openingHalfWidth;
+    const limits = [side, opening].sort((a, b) => a - b);
+    slab(
+      'trim',
+      [
+        [outer, limits[0]],
+        [outer + 0.18, limits[0]],
+        [outer + 0.18, limits[1]],
+        [outer, limits[1]],
+      ],
+      deck,
+      deck + 0.94,
+      '#818b92',
+    );
+  }
   if (detail) {
-    for (const [a, b] of [
-      [sphereEntrance[0], sphereEntrance[1]],
-      [sphereEntrance[3], sphereEntrance[2]],
-    ]) {
-      for (const f of [0.28, 0.53, 0.78]) {
-        const [x, , z] = sphereLocal(
-          a.map((v, i) => v + (b[i] - v) * f),
-          0,
-        );
-        block(out, x, z, 0.28, 0.28, sphereBridgeDeck, 8.05, '#afb7b8', { slot: 'trim' });
+    for (const across of [-halfWidth, halfWidth]) {
+      for (const t of [0.4, 3.5, 6.5, 9.5, 12]) {
+        const [x, , z] = point([t, across], 0);
+        block(out, x, z, 0.21, 0.21, deck, ceiling, '#afb7b8', { slot: 'trim' });
       }
     }
   }
@@ -405,16 +531,32 @@ function palazzoRibs(out, a, b, normal, detail) {
       normal,
       color(tint),
     );
-  panel(0.06, 0.94, 22.3, 187.7, 0.031, 'glass', '#859b9e');
+  // The mapped terminal edges and the visible end piers are solid masonry.
+  const east = (a[0] + b[0]) / 2;
+  const south = (a[1] + b[1]) / 2;
+  const terminal = south < -66 || east > 55 || south > 64;
+  const jamb = Math.min(0.35, (terminal ? 8.2 : 2.6) / length);
+  if (!terminal || length > 26) {
+    panel(jamb, 1 - jamb, 22.3, 186.1, 0.031, 'glass', '#617d92');
+  }
+  for (const [low, high, tint] of [
+    [43.8, 47.2, '#d5c0a3'],
+    [55.6, 57.1, '#e0cdb0'],
+    [61.8, 65.1, '#e4d1b1'],
+    [174.8, 176.4, '#d4bda3'],
+    [186.6, 188.0, '#e4d0b1'],
+  ])
+    panel(0.001, 0.999, low, high, 0.19, 'stone', tint);
+  if (terminal && length <= 26) return;
   for (let i = 1; i < bays; i += detail ? 1 : 2) {
-    const t = 0.06 + (0.88 * i) / bays;
-    const width = (i % 3 === 0 ? 0.92 : 0.56) / length;
-    panel(t - width, t + width, 20.8, 188.45, 0.124, 'stone', '#d2bd9c');
+    const t = jamb + ((1 - 2 * jamb) * i) / bays;
+    const width = (i % 3 === 0 ? 1.04 : 0.68) / length;
+    panel(t - width, t + width, 22.1, 186.25, 0.124, 'stone', '#d7bfa0');
   }
   if (detail) {
     for (let i = 1; i <= 40; i++) {
       const y = 22.3 + 3.99 * i;
-      panel(0.065, 0.935, y, y + 0.22, 0.065, 'trim', '#aaa295');
+      panel(jamb, 1 - jamb, y, y + 0.22, 0.065, 'trim', '#a7a2a0');
     }
   }
 }
@@ -442,7 +584,22 @@ function palazzo(out, detail) {
       color('#b3a38c'),
     );
   }
-  block(out, -2, -13.7, 23.5, 15.2, 191.3, 195.7, '#ceb99a', { slot: 'stone', chamfer: 1.8 });
+  // Short terminal crowns distinguish the three wings at their established 195.7 m height.
+  block(out, -2, -13.7, 23.5, 15.2, 191.3, 194.0, '#ceb99a', { slot: 'stone', chamfer: 1.8 });
+  for (const [x, z, width, depth, height] of [
+    [66.8, 49, 10.0, 12.0, 195.7],
+    [-63.0, -21.4, 9.4, 22.0, 195.0],
+    [41.2, -55, 9.4, 11.5, 194.3],
+  ]) {
+    block(out, x, z, width, depth, 191.3, height - 0.52, '#cfb99b', {
+      slot: 'stone',
+      chamfer: 1.1,
+    });
+    block(out, x, z, width, depth, height - 0.52, height, '#dfc7a7', {
+      slot: 'trim',
+      chamfer: 1.1,
+    });
+  }
 }
 
 const resortTowers = {
@@ -1083,10 +1240,10 @@ const tiSite = {
 
 function treasureIsland(out, detail) {
   const podium = color('#c7a38c');
-  const stucco = color('#ab756a');
-  const cream = color('#e2c5ad');
+  const stucco = color('#bf806e');
+  const cream = color('#ebd8c2');
   const reveal = color('#704d49');
-  const darkGlass = color('#596c75');
+  const darkGlass = color('#7895a0');
   const roof = color('#a19385');
   const decking = color('#856b50');
   const wallWater = color('#5c8885');
@@ -1155,17 +1312,31 @@ function treasureIsland(out, detail) {
         if (tall || (a[1] + b[1]) * 0.5 > 29) {
           panel('stone', 0.005, 0.995, high - 0.94, high - 0.28, 0.03, cream);
         }
+        if (tall && detail) {
+          // Pale surrounds divide the tall window stacks at the cove.
+          for (let bay = 0; bay < bays; bay++) {
+            panel(
+              'stone',
+              (bay + 0.129) / bays,
+              (bay + 0.871) / bays,
+              base + 1.8,
+              high - 1.25,
+              0.012,
+              cream,
+            );
+          }
+        }
         const rows = tall ? (detail ? 27 : 1) : detail ? 2 : 1;
         for (let row = 0; row < rows; row++) {
           const bottom = base + (tall ? (detail ? 2.5 : 43.0) + row * 3.09 : 1.0 + row * 2.35);
           if (bottom > high - 2.1) continue;
-          const rise = tall && !detail ? 2.42 : 1.62;
+          const rise = tall ? 2.42 : 1.62;
           if (detail) panel('stone', 0.006, 0.994, bottom - 0.18, bottom + 0.04, 0.018, cream);
           for (let bay = 0; bay < bays; bay++) {
             panel(
               'glass',
-              (bay + 0.27) / bays,
-              (bay + 0.73) / bays,
+              (bay + (tall ? 0.18 : 0.27)) / bays,
+              (bay + (tall ? 0.82 : 0.73)) / bays,
               bottom,
               bottom + rise,
               0.031,
@@ -2145,15 +2316,10 @@ const caesarsResort = {
             [110.087881, 1.998188],
             [102.369558, -5.720135],
             [103.334348, -25.015944],
-            [78.902041, -26.006443],
-            [78.694409, -27.042192],
-            [78.226934, -32.496069],
-            [77.611663, -32.443331],
-            [76.212137, -39.424687],
-            [77.226942, -45.513515],
-            [78.748944, -45.834419],
-            [78.080859, -49.003049],
-            [78.969703, -50.861539],
+            // Continue the covered W1522615455 walk to the Forum edge.
+            // Recess only the lower return, about 2.3 m off the centreline.
+            [87.95, -25.64],
+            [80.95, -50.861539],
             [81.390515, -51.364222],
             [80.730429, -54.543059],
             [82.131213, -57.47197],
@@ -3171,7 +3337,7 @@ function caesarsPalace(out, detail) {
           if (!mode || length < 3.2 || (tier === 1 && mode !== 'hotel')) continue;
           if (mode === 'hotel') {
             const stride = [0, 5, 2, 1][tier];
-            const bays = Math.max(1, Math.round(length / 10.4));
+            const bays = Math.max(1, Math.round(length / 11.5));
             for (let j = 0; j < bays; j += tier === 1 ? 3 : 1) {
               const l = (j + 0.15) / bays,
                 r = (j + 0.84) / bays;
@@ -3191,26 +3357,39 @@ function caesarsPalace(out, detail) {
               for (let j = 0; j < cells; j += tier === 1 ? 2 : 1) {
                 const l = (j + 0.15) / cells,
                   r = (j + 0.85) / cells;
-                panel('glass', l, r, y, y + (mode === 'theatre' ? 4.2 : 3.1), 0.055, glass);
+                panel(
+                  'glass',
+                  l,
+                  r,
+                  y,
+                  y + (mode === 'theatre' ? 4.2 : 3.1),
+                  0.055,
+                  mode === 'theatre' ? color('#947e67') : glass,
+                );
                 if (tier < 2) continue;
-                const arch = [
-                  at(r, y + 4, 0.066),
-                  at(l, y + 4, 0.066),
-                  at((l + r) / 2, y + 5.45, 0.066),
-                ];
-                if (mode === 'theatre')
-                  out.addTriangle(
-                    'glass',
-                    'palette:#ffffff',
-                    arch,
-                    normal,
-                    [
-                      [0, 0],
-                      [1, 0],
-                      [0.5, 1],
-                    ],
-                    glass,
-                  );
+                if (mode === 'theatre') {
+                  // A low round head over each bay follows the Colosseum arcade.
+                  const spring = y + 4.18;
+                  const edge = (k) =>
+                    at(
+                      (r + l) / 2 + (r - l) * 0.5 * Math.cos((k * Math.PI) / 4),
+                      spring + 1.71 * Math.sin((k * Math.PI) / 4),
+                      0.066,
+                    );
+                  for (let k = 1; k < 4; k++)
+                    out.addTriangle(
+                      'glass',
+                      'palette:#ffffff',
+                      [edge(0), edge(k + 1), edge(k)],
+                      normal,
+                      [
+                        [0, 0],
+                        [1, 0],
+                        [0.5, 1],
+                      ],
+                      glass,
+                    );
+                }
               }
             for (const y of mode === 'theatre' ? [10.1, 20.3, 31.2] : [20.2, 27.5]) {
               panel('trim', 0, 1, y, y + 0.58, 0.078, pale);
@@ -3258,6 +3437,22 @@ function caesarsPalace(out, detail) {
     envelope(hall.upper, ceiling, hall.top, tone, 'base');
     roof(hall.upper, ceiling, grayRoof, -1);
     roof(hall.roof, hall.top);
+    if (hall.name === 'canopy' && tier >= 2) {
+      // Engaged columns sit on the existing curved entrance wall. Keep
+      // the through drive behind it open across its full width.
+      for (const [x, z] of [
+        [-195.14, 61.53],
+        [-190.44, 58.92],
+        [-185.62, 57.96],
+        [-181.52, 57.71],
+        [-177.66, 57.96],
+        [-173.56, 58.92],
+        [-169.43, 61.22],
+      ]) {
+        tube(out, 'stone', [x, foundation, z], [x, 10.58, z], 0.52, pale, 6);
+        tube(out, 'trim', [x, 10.5, z], [x, 11.25, z], 0.77, pale, 6);
+      }
+    }
   }
   building(
     tier ? theatre : skylineTheatre,
@@ -3376,7 +3571,7 @@ const guitarHotelSite = {
 
 function guitarHotel(out, detail) {
   const tier = detail === true ? 3 : Number(detail);
-  const skin = color('#638ca6');
+  const skin = color('#568dab');
   const metal = color('#55646b');
   const concrete = color('#a5a7a1');
   const c = Math.cos(-0.32);
@@ -3504,6 +3699,23 @@ function guitarHotel(out, detail) {
         ]);
       };
       for (const side of [-1, 1]) {
+        // Continue six narrow string lines down from the exposed neck.
+        // Follow the changing depth of each glass panel at its seams.
+        if (by > 51 && ay < 160) {
+          const stringPoint = (y, d, u) =>
+            onAxis([-16 + (160 - y) * 0.15 + u, y, side * (d + 0.19)]);
+          for (let k = 0; k < 6; k++) {
+            const u = (k - 2.5) * 1.42;
+            const strip = [
+              stringPoint(ay, ad, u - 0.26),
+              stringPoint(ay, ad, u + 0.26),
+              stringPoint(by, bd, u + 0.26),
+              stringPoint(by, bd, u - 0.26),
+            ];
+            if (side < 0) strip.reverse();
+            plane(out, 'trim', strip, '#d6d5be');
+          }
+        }
         for (let j = 0; j < floors; j += tier === 2 ? 2 : 1) {
           const low = (j + 0.2) / floors;
           const high = (j + 0.54) / floors;
@@ -3601,12 +3813,14 @@ export const venueModels = [
         'CC BY-SA for article text.',
       ),
       reference(
-        'https://www.hkexnews.hk/listedco/listconews/sehk/2010/0317/ltn20100317008_c.pdf#page=134',
-        'Daylight view of Palazzo’s tan ribs, curved facade and lower podium.',
+        'https://commons.wikimedia.org/wiki/File:Exterior_of_the_Palazzo_Building_in_Las_Vegas.jpg',
+        'Lchung9779, 2025-12-29. Pale ribs and blue-gray glazing, substantial solid end piers, grouped lower cornices and a stepped crown.',
+        'CC BY 4.0',
       ),
       reference(
-        'https://www.visitlasvegas.com/listing/the-palazzo-at-the-venetian-resort-las-vegas/35465/',
-        'Visitor bureau exterior photograph and relationship to the shared Venetian property.',
+        'https://commons.wikimedia.org/wiki/File:Palazzo_and_Venetian_Hotels_and_Casinos,_Las_Vegas,_NV_-_panoramio.jpg',
+        'Jim Gateley, 2008-06-22. The south-side view confirms the wing ribs and strong projecting masonry bands above the independently mapped casino.',
+        'CC BY 3.0',
       ),
       reference(
         'https://www.openstreetmap.org/way/30424125',
@@ -3621,10 +3835,6 @@ export const venueModels = [
       reference(
         'https://www.skyscrapercenter.com/building/the-palazzo/1827',
         'CVU lists the Palazzo at 195.7 m and 53 floors.',
-      ),
-      reference(
-        'https://www.venetianlasvegas.com/resort/las-vegas-hotels.html',
-        'Operator photography shows the pale tower wings and vertical blue-gray glazing.',
       ),
     ],
     mappedFootprint:

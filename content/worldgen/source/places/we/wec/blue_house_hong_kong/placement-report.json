@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.blue_house_hong_kong",
+  "inputHash": "sha256:6eb0abad6223b140e3cffdf45eee2e7928bc18aede4ca6fe33d09392a00895d3",
+  "sourceHash": "sha256:390b65becd079edd2f34e7a0e78c0ea5bb0cc8180cb1d1a7ea37f33eda85e41c",
+  "runtimeHash": "sha256:688b66d778d66a0a421283fddd4917b8bcac2826362f15b09ec4b1ba0235b563",
+  "placementHash": "sha256:47e6976192629de6d3377f6bbf7782cb6163896e6797d0ca0e61cb669365bade",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "blue-house-hong-kong",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "blue-house-hong-kong",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -109.4,
+    "baseElevation": 11,
+    "groundAtAnchor": 11.2,
+    "siteGrades": [
+      "Blue House, Stone Nullah Lane: the plot and the lane in front"
+    ],
+    "planM2": 269,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.868,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/405793051",
+          "id": 35184777881883,
+          "areaM2": 234,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395835428,
+        "osm": "way/23746596",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.43,
+      "gapP95": -2.51,
+      "gapMax": -2.5,
+      "zeroMin": -1,
+      "zeroP50": -0.93,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11,
+      "groundAtAnchor": 11.2,
+      "gapP50": -3.43,
+      "gapMax": -2.5,
+      "zeroMin": -1,
+      "zeroP50": -0.93,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Only the mapped corner building goes, way 405793051 with 234 m2; the plan overlaps it by 0.87 with the centre 0.4 m off, and only the last 6 m of a mapped footbridge reach into it. Before, both terrains drew the roofs of Wan Chai as ground: the house stood at 48.4 m on the planet terrain and 50.3 m on the regional one, 66 and 45 percent of its rim hung in the air, by up to 6.3 m. Now a small site grade gives the plot and Stone Nullah Lane the 11 to 12 m of the 5 m ground model kept with this landmark, and the record has the fixed height 11.0 m; on both terrains every wall ends at least 2.5 m below the ground, level with the model on the lane and up to 1 m higher in the yard behind. In the explorer the four shop fronts and their steps stand on the pavement, the lane runs level in front, and the blue end wall to the north and the cream one to the south meet the pavement without a gap. Behind it the outside stair starts from the yard, and the mapped footbridge comes in low over the ground beside it. North of it, on Queen's Road East, the block of the Old Wan Chai Market still stands on its older, about 25 m too high level; that belongs to the market's own entry and does not touch this house."
+}

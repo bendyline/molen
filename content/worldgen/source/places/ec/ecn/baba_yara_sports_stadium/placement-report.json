@@ -1,0 +1,90 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.baba_yara_sports_stadium",
+  "inputHash": "sha256:48e5de9e81e2c87d4b87b38ac89441ae9a69697c1ac7d5bb6fb4d97ba9c0beda",
+  "sourceHash": "sha256:d3a5fe4bdee67d4c0ad3e37aab32ef105b7d5108ac2d6e8fc4309b2ba86cbd1c",
+  "runtimeHash": "sha256:cfd4f13df09bd325e4d35e703f7cf9a84c80e3896e140ef80bd7d39529090809",
+  "placementHash": "sha256:4d031c0ca41705cf24945e8f22be038759c92cf377f6fbac6b3b30382cfaeb66",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "baba.yara.sports.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "baba.yara.sports.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 266.2,
+    "groundAtAnchor": 266.88,
+    "siteGrades": [],
+    "planM2": 22558,
+    "footprint": {
+      "mappedIdentity": "way/556150881",
+      "overlapIoU": 0.909,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 3.2,
+      "buildings": [
+        {
+          "osm": "relation/10488374",
+          "id": 52776568621622,
+          "areaM2": 21514,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1069219056",
+          "id": 35185441307888,
+          "areaM2": 2048,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184976616716,
+        "osm": "way/604527884",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 780
+      },
+      {
+        "id": 35184976616736,
+        "osm": "way/604527904",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 465
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.17,
+      "gapP95": -4.92,
+      "gapMax": 7.59,
+      "zeroMin": -9.31,
+      "zeroP50": -5.17,
+      "zeroMax": -1.61,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 266.2,
+      "groundAtAnchor": 266.29,
+      "gapP50": -8.46,
+      "gapMax": 7.83,
+      "zeroMin": -9.4,
+      "zeroP50": -5.46,
+      "zeroMax": -1.74,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline covers the mapped stadium (overlap 0.91). Only the mapped stand building and main stand go; the shops south of the rim and all houses stay, and no road crosses the model. The field lies in a hollow that the open terrain fills by up to 7 m, so the record opens the ground inside the oval. The opening runs under the terraces, and at no point of it does the drawn ground stand above the model. Outside, the ground meets the outer walls everywhere."
+}

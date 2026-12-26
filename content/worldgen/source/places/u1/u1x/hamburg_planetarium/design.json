@@ -2,58 +2,105 @@
   "id": "hamburg_planetarium",
   "title": "Hamburg Planetarium",
   "category": "planetarium",
-  "targetHeight": 64.5,
-  "visualBrief": "Monumental red-brick water tower with park-facing twin stairs, a columned rotunda, viewing terrace and low domed tank roof.",
+  "targetHeight": 59.3,
+  "visualBrief": "Brick water tower of 1916 with a half-round back, two square corner towers and a bow of five tall loggia openings toward the park, a pillared walk with a copper roof on a stone plinth, a round tank storey of thirty bays and a shallow brown metal dome.",
   "facts": [
-    "The industrial heritage inventory gives 64.5 m overall and a 23 m former water tank. The city gives a 42 m viewing terrace. The 70 m figure on the English visitor page is a broad descriptive figure and does not control the model.",
-    "The planetarium occupies the west end of the Stadtpark axis. Original built form is attributed to Oscar Menzel. The 2017 renovation added park-level entrance access in the existing lower plinth.",
-    "Retained W316456276 and its component polygons support the plinth, rotunda, shaft and upper circular envelope. Two mapped stairs set the signed approach heading."
+    "The building parts of OpenStreetMap give the plan: a tower 29 m across with a half-round back, a bow of 17.0 m radius, a tank storey of 26.7 m diameter, a pillared walk with twenty piers and the foyer ring with three entrances.",
+    "Two open photographs of the front, fitted to that plan with their camera positions, give the heights above the park path: plinth 3.8 m, roof of the pillared walk 11.3 m, corner towers 39.2 m, white cornice under the dome 51 m and crown of the dome 58.4 m.",
+    "The city's open building model has the roof of the pillared walk 11.3 m above the lowest ground beside it, which agrees with the photographs.",
+    "The published 64.5 m for the whole tower and 42 m for the viewing deck are about a tenth more than the photographs and the city model support. They are not used.",
+    "Photographs of 2017, 2018 and 2020 show a brown metal dome. It was green until 2009. The roof of the pillared walk is still green."
   ],
   "limitations": [
-    "Copper roof tone, narrow upper windows, masonry ornament, railings and 2017 glazed doors are exterior interpretations. Interiors and independent park landscape structures are outside scope."
+    "The three ground-level entrances, the outer face of the foyer ring and its flat roof are simple shapes: no open photograph shows them clearly.",
+    "The Hamburg coat of arms and the lion spouts are simplified reliefs.",
+    "The flanks are drawn alike; the open aerial photograph shows only the southern one.",
+    "Interiors, the pond, its walls and the park paths are outside scope."
   ],
   "cameras": [
     {
-      "name": "park-end",
+      "name": "park-front",
       "position": [
-        49,
+        8,
+        9,
+        120
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "front-corner",
+      "position": [
+        58,
+        46,
+        84
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "rear-aerial",
+      "position": [
+        -72,
+        84,
+        -62
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "bow-and-loggia",
+      "position": [
+        17,
+        9,
+        52
+      ],
+      "lookAt": [
+        2,
+        16,
+        14
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stair-and-colonnade",
+      "position": [
         44,
-        94
+        13,
+        44
       ],
       "lookAt": [
-        0,
-        29,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "rotunda",
-      "position": [
-        -40,
-        19,
-        79
-      ],
-      "lookAt": [
-        0,
         14,
-        0
+        9,
+        6
       ],
-      "fov": 49
+      "fov": 46
     },
     {
-      "name": "rear",
+      "name": "dome-and-drum",
       "position": [
-        54,
-        43,
-        -87
+        40,
+        64,
+        48
       ],
       "lookAt": [
         0,
-        28,
+        48,
         0
       ],
-      "fov": 51
+      "fov": 38
     }
   ]
 }

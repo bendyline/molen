@@ -9,18 +9,18 @@
     "longitude": 31.22431,
     "latitude": 30.04603
   },
-  "visualBrief": "Slender warm concrete observation tower with an open diamond lattice, flared lotus crown and tapered antenna.",
+  "visualBrief": "Slender warm concrete tower: an open net of crossing ribs whose cells grow taller upwards, a crown of sixteen points, a pale drum with two window storeys, a mast with a disc, and a square granite entrance block with blue glass and a copper eagle.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "The tower body is radial. The model does not encode a surveyed entrance direction."
+    "front": "-Z",
+    "origin": "Forecourt level below the centre of the mapped tower square",
+    "note": "The entrance front with its steps looks along -Z, which is north at heading 0, where the mapped steps meet the square."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 187,
     "completed": 1961
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model. Published heights and the mapped square fix the scale; the proportions are read from openly licensed photographs (reference-rights/open-review.md).",
   "referencePages": [
     "https://www.cairo.gov.eg/en/culture/cairo-history/modern-landmarks/cairo-tower/",
     "https://www.skyscrapercenter.com/building/wd/10271/",
@@ -38,7 +38,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/767933342",
     "sourceDocument": "site-reference.json",
-    "note": "The named OSM building way supplies the draft point. An independent location at [31.224290, 30.045915] lies about 13 m south. The actual shaft center, paving and terrain still require map validation."
+    "note": "The model's square covers the mapped square of way/767933342, its crown covers the mapped circle of way/999697744, and its steps lie on the mapped steps north of it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -74,6 +74,18 @@
             "metallic": 0.23,
             "roughness": 0.55
           },
+          "granite": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.7
+          },
+          "relief": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.3,
+            "roughness": 0.55
+          },
           "glass": {
             "localRef": "palette:#ffffff",
             "name": "observation window bands",
@@ -88,16 +100,17 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The other three sides of the entrance block are plain granite; no open photograph of them was found.",
+    "The net's radius, the sizes of the cells and the drums are read from photographs, to about half a metre.",
+    "The aerials on the mast and the terraces, the furniture of the forecourt and the interior are left out."
   ],
   "qaCameras": [
     {
       "name": "full-tower",
       "position": [
-        162,
-        100,
-        259
+        150,
+        92,
+        -270
       ],
       "lookAt": [
         0,
@@ -109,13 +122,13 @@
     {
       "name": "lotus-observatory",
       "position": [
-        28,
-        156,
-        49
+        26,
+        140,
+        -46
       ],
       "lookAt": [
         0,
-        149,
+        140,
         0
       ],
       "fov": 49
@@ -123,13 +136,13 @@
     {
       "name": "shaft-from-below",
       "position": [
-        20,
-        13,
-        43
+        16,
+        4,
+        -62
       ],
       "lookAt": [
         0,
-        83,
+        52,
         0
       ],
       "fov": 65
@@ -139,20 +152,20 @@
     "optimize": false
   },
   "size": [
-    21.600000381469727,
-    190.5,
-    21.600000381469727
+    23.800000190734863,
+    193,
+    32.29999923706055
   ],
   "actualBounds": {
     "min": [
-      -10.800000190734863,
-      -3.5,
-      -10.800000190734863
+      -11.800000190734863,
+      -6,
+      -19.899999618530273
     ],
     "max": [
-      10.800000190734863,
+      12,
       187,
-      10.800000190734863
+      12.399999618530273
     ]
   },
   "sharedSurfaces": [
@@ -172,16 +185,21 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 16000,
-    "vertices": 32106,
-    "materials": 5,
-    "bytes": 1351068,
-    "sha256": "sha256:55b7a0ef5a0e540a3c76b3447911dc747a235df70af792736019b84c3a5671e4"
+    "triangles": 13378,
+    "vertices": 26584,
+    "materials": 6,
+    "bytes": 1121256,
+    "sha256": "sha256:5413411f99b7351ce02d1e86aa22b12fc7f45f8ac1fba6657a31061f23b35d02"
   }
 }

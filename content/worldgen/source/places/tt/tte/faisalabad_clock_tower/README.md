@@ -1,7 +1,7 @@
 # Faisalabad Clock Tower
 
-Square red sandstone civic tower with four pale clocks, projecting cornices, corner cupolas and a domed lantern above a circular central island.
+The clock tower of Faisalabad (once Lyallpur), opened in 1905, stands where eight bazaars meet. The model shows the tower and its paved terrace.
 
-The field study records five stages, red and light brown sandstone, white Makrana stone, small cupolas and crowning dome. A separate account gives an approximate 64 ft scale, used here as a modeling estimate. Exact height and island edge are not surveyed.
+Sources and estimates: [open review](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Rebuild with `node content/worldgen/source/places/tt/tte/faisalabad_clock_tower/models/generate.mjs`; add `--check` to compare.

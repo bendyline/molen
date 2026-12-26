@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.madison_square_garden",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:716d49158fc95e53b7fba67bc22b8d44d277b8c3ae03e5af33e65444123a79e7",
+  "sourceHash": "sha256:de411d10ae416e85753f3ce7338dd3c35da279ced00426ad7065e345227c5dcd",
+  "runtimeHash": "sha256:5190fb2df7ef4e465e0a5537c177b2fae1e97d935c037c088462b950b5129795",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4d29f095f220726baa5d2ee03b2e0dc6f9ed1fdffb1897c21ce488090969b246",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eighth-avenue-northwest.png",
+      "shots/southwest-corner.png",
+      "shots/roof-from-the-south.png",
+      "shots/north-side.png"
+    ],
+    "notes": "The old drum had dark fins and heavy level bands. Now brown panels in nine strips with thin pale ribs stand between recessed grey piers, as in the 2023 photograph, and the theater block is plain pale stone with thin joints over a brown granite base. The white ring stands clear on its struts, the four dark glass towers sit on the diagonals, and the turntable shows no holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d5c6902cf346cffd39a865d3c2d5e38a6919fe4edd65927de4fd3a8236ecf1b7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eighth-avenue-northwest.png",
+      "shots/shared/southwest-corner.png",
+      "shots/shared/roof-from-the-south.png",
+      "shots/shared/north-side.png"
+    ],
+    "notes": "With shared materials the panels are warm brown, the piers grey, the ring and roof deck white and the glass near black. The dark bands that the old panel material drew every 3 m are gone. Entrance signs, screens, blue cornice and awnings are in place at the southwest and northwest corners."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8509e50e884f76039ee3fae76a135b118055083b12f1eb44a1c76850d62a8da0",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eighth-avenue-northwest.png",
+      "medium-fi/southwest-corner.png",
+      "medium-fi/roof-from-the-south.png",
+      "medium-fi/north-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street frames show ribs, joints and piers in relief without flicker between surfaces. At block distance the panel and pier rhythm stays; the skyline level keeps brown drum, pale piers, ring, roof and towers. The four transitions keep outline and colors, at noon and late."
+  },
+  "captureReportHash": "sha256:4d29f095f220726baa5d2ee03b2e0dc6f9ed1fdffb1897c21ce488090969b246",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Madison Square Garden exterior: panelled drum, ring, roof, four glass towers, theater block",
+    "notes": "Panel strips, ribs, pier width and setback, tower glazing, cornice and theater walls were compared with two open photographs of 2019 and 2023. Tall grey louvres in a few panels are missing, and the side toward Two Penn Plaza follows the mapped outline only."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two Commons photographs under CC BY 2.0 and CC BY 3.0 for the walls, OpenStreetMap parts for the plan and heights, state orthoimagery named in the README for the roof."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:19b3dd1b42f594a8c471301b77ebceafe2c82f54acc7ec65a1e9fa2e043f1507",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f7859267cff31fa56041ca128905c7f911998a484e4d2d3acb003b2adbcba2d5",
+        "bytes": 71956,
+        "gzipBytes": 16691,
+        "triangles": 928,
+        "cpuBytes": 65904,
+        "gpuBytes": 65904,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:479066499e390861a05ac2081df6019b88bdd5f23a4d422d5e361680ccdb2239",
+        "bytes": 292308,
+        "gzipBytes": 69519,
+        "triangles": 3831,
+        "cpuBytes": 284960,
+        "gpuBytes": 284960,
+        "errorMeters": 0.8,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:53234978130cbb7a37a6b912af39fa4388cec247e970b45365a540b2f3f791e7",
+        "bytes": 679788,
+        "gzipBytes": 164544,
+        "triangles": 8863,
+        "cpuBytes": 672416,
+        "gpuBytes": 672416,
+        "errorMeters": 0.25,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:fbf295d906c99cf32293107803771f41db63cfed72deae3d712de05aa313e387",
+        "bytes": 1651220,
+        "gzipBytes": 395788,
+        "triangles": 21387,
+        "cpuBytes": 1643816,
+        "gpuBytes": 1643816,
+        "errorMeters": 0.06,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/southwest-corner.png, medium-fi/eighth-avenue-northwest.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Tall grey louvres in a few panels are not modeled.",
+    "Screens show plain colored fields instead of advertising.",
+    "The east side, hidden behind Two Penn Plaza, is drawn from the mapped outline only."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:716d49158fc95e53b7fba67bc22b8d44d277b8c3ae03e5af33e65444123a79e7",
+    "sourceHash": "sha256:de411d10ae416e85753f3ce7338dd3c35da279ced00426ad7065e345227c5dcd",
+    "runtimeHash": "sha256:5190fb2df7ef4e465e0a5537c177b2fae1e97d935c037c088462b950b5129795",
+    "placementHash": "sha256:d464e2eebbacb5f59f8ca6d454e54fb0651de8660c016a43e85ee91308f88973",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "madison.square.garden",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:3354588414a965776ba52ada7ea14bf44d68826533087c895ddcf8e7748ce42f",
+    "notes": "The plan covers the mapped arena and its parts with an overlap of 0.964 and a centre offset of 0.2 m, and no generic building is left inside. The rim points above ground, up to 4.25 m, are the entrance canopies on Eighth Avenue and the blue awnings along the street, which hang free in the photographs too; the drum itself meets the ground."
+  }
+}

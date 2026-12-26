@@ -9,43 +9,42 @@
     "longitude": 7.01338,
     "latitude": 4.77534
   },
-  "visualBrief": "Low white paneled retail mass with a marked central entrance, glazed atrium, roof band and broad side wings.",
+  "visualBrief": "Broad flat box with stepped corners, three trading levels high · Pale plain walls with thin upright joints · One glazed customer entrance under a flat canopy on the side to the parking and the road",
   "size": [
-    114.20000076293945,
-    16.6400004029274,
-    76.44000244140625
+    94.8415641784668,
+    17.449999809265137,
+    95.32311630249023
   ],
   "actualBounds": {
     "min": [
-      -56.900001525878906,
-      -0.5400000214576721,
-      -38.720001220703125
+      -42.520748138427734,
+      -3,
+      -46.823116302490234
     ],
     "max": [
-      57.29999923706055,
-      16.100000381469727,
-      37.720001220703125
+      52.32081604003906,
+      14.449999809265137,
+      48.5
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z addresses the nominal Azikiwe Road frontage",
+    "front": "+X along the front to the south-east, +Z south-west to the parking and the road",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "The SPAR operator identifies the 1 Azikiwe Road mall and nearby Government House. The mapped way identifies the retail building.",
-    "An architectural field study documents a single prominent customer entrance, exterior photographs and two retail levels.",
-    "A published street photograph shows a pale panelized street elevation, dark central glazing and extensive low frontage."
+    "A published study of the mall describes one main customer entrance and shops on several floors, with a food court and a theatre on the second floor.",
+    "A published list gives 16,000 m² of lettable area and 2014 as the opening year; the mapped building covers 7,800 m²."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -61,10 +60,8 @@
     }
   ],
   "referencePages": [
-    "https://sparnigeria.com/store-locator/",
-    "https://ijaem.net/issue_dcp/Enhancing%20Customer%20Wayfinding%20Experience%20in%20a%20Shopping%20Facility%20to%20improve%20efficiency%20%20a%20case%20study%20of%20Port%20Harcourt%20Mall.pdf#page=2",
-    "https://www.pulse.ng/story/5-fun-places-to-go-in-port-harcourt-2024081819273007935",
-    "https://mapcarta.com/W755344367"
+    "https://ijaem.net/issue_dcp/Enhancing%20Customer%20Wayfinding%20Experience%20in%20a%20Shopping%20Facility%20to%20improve%20efficiency%20%20a%20case%20study%20of%20Port%20Harcourt%20Mall.pdf",
+    "https://www.openstreetmap.org/way/755344367"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -72,59 +69,74 @@
       7.01338,
       4.77534
     ],
-    "heading": 0,
+    "heading": -0.5651,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W755344367",
+    "source": "https://www.openstreetmap.org/way/755344367",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named way 755344367 supplies the exact mall identity. The street-side documents support the model’s approach. Its drafted southerly heading, occupied grade and loading side remain approximate."
+    "note": "Position and direction come from the mapped mall, OpenStreetMap way 755344367. The south-west side faces the mapped parking and Azikiwe Road and is taken as the front. Model y 0 is the front ground at 15.2 m above mean sea level in the open terrain."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior cover, frontage depth, exact floor heights and individual panels are photo-scaled estimates. Brand signage, interiors, parking and neighboring buildings are excluded."
+    "No open photograph of the building is known. The outline is mapped; the height of three levels, the wall colour, the joints and the look and exact place of the entrance are assumptions.",
+    "Shop signs, loading doors, parking and the planted edge are left out."
   ],
   "qaCameras": [
     {
-      "name": "azikiwe-frontage-and-atrium",
+      "name": "front-and-entrance",
       "position": [
-        99,
-        43,
-        120
+        52,
+        26,
+        122
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        2,
+        6,
+        20
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "entry-canopy-and-glazing",
+      "name": "entrance-close",
       "position": [
-        -28,
-        14,
-        68
+        -14,
+        3,
+        78
       ],
       "lookAt": [
-        0,
-        7,
-        30
+        5,
+        6,
+        44
       ],
-      "fov": 57
+      "fov": 55
     },
     {
-      "name": "roof-parapets-and-loading-wings",
+      "name": "rear-corner",
       "position": [
-        -106,
-        66,
-        -116
+        -104,
+        52,
+        -112
       ],
       "lookAt": [
         0,
         5,
         0
       ],
-      "fov": 52
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        4,
+        190,
+        60
+      ],
+      "lookAt": [
+        4,
+        6,
+        0
+      ],
+      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -140,24 +152,26 @@
       },
       "wall": {
         "slot": "wall",
-        "graph": "metal_painted",
-        "roughness": 0.77
+        "graph": "stucco",
+        "roughness": 0.84
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.86
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.05
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71
+        "roughness": 0.62,
+        "metallic": 0.05
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#526b6b",
-        "name": "Glazed shopping atrium",
-        "roughness": 0.36
+        "localRef": "palette:#ffffff",
+        "name": "Entrance and band glazing",
+        "roughness": 0.32
       }
     },
     "authoredLevels": {
@@ -171,24 +185,26 @@
           },
           "wall": {
             "slot": "wall",
-            "graph": "metal_painted",
-            "roughness": 0.77
+            "graph": "stucco",
+            "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.86
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.62,
+            "metallic": 0.05
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#526b6b",
-            "name": "Glazed shopping atrium",
-            "roughness": 0.36
+            "localRef": "palette:#ffffff",
+            "name": "Entrance and band glazing",
+            "roughness": 0.32
           }
         },
         "errorMeters": 2.2
@@ -203,24 +219,26 @@
           },
           "wall": {
             "slot": "wall",
-            "graph": "metal_painted",
-            "roughness": 0.77
+            "graph": "stucco",
+            "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.86
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.05
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.62,
+            "metallic": 0.05
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#526b6b",
-            "name": "Glazed shopping atrium",
-            "roughness": 0.36
+            "localRef": "palette:#ffffff",
+            "name": "Entrance and band glazing",
+            "roughness": 0.32
           }
         },
         "errorMeters": 1.2
@@ -231,10 +249,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 892,
-    "vertices": 1712,
+    "triangles": 294,
+    "vertices": 882,
     "materials": 5,
-    "bytes": 75576,
-    "sha256": "sha256:c4bdd6373dedc7db5f6c6a1ff94504d2e0a6e2074901b49bb302502dd797bfc5"
+    "bytes": 38492,
+    "sha256": "sha256:fa2129f766b8eea7a7bd047fa8234b7b84f664a999619f21c9cd4666dd675192"
   }
 }

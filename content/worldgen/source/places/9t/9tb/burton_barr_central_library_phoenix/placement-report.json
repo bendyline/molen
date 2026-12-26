@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.burton_barr_central_library_phoenix",
+  "inputHash": "sha256:5cf6259d2230c645d499ebb743de33c4160cd8aaba903144207504cf3a5b8186",
+  "sourceHash": "sha256:85bbe08cada940bb1c1ac4082d7b0af2e99182c39bc102ca36e61f995c7330f5",
+  "runtimeHash": "sha256:2dd32631e980794eab965a05ed9e2d61c9c93440dda717b504af76b10cf19771",
+  "placementHash": "sha256:98e28149720cec7a43eeb8320ae9f467f7306d0a53c9b0afe4ce167184b3bec0",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "burton.barr.central.library.phoenix",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "burton.barr.central.library.phoenix",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.3,
+    "baseElevation": 331.77,
+    "groundAtAnchor": 331.81,
+    "siteGrades": [],
+    "planM2": 6223,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.901,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 1.6,
+      "buildings": [
+        {
+          "osm": "way/35421843",
+          "id": 35184407510675,
+          "areaM2": 5623,
+          "covered": 1
+        },
+        {
+          "osm": "way/699964446",
+          "id": 35185072053278,
+          "areaM2": 1247,
+          "covered": 0.09
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.64,
+      "gapP95": 4.79,
+      "gapMax": 26.99,
+      "zeroMin": -0.04,
+      "zeroP50": -0.04,
+      "zeroMax": 0.11,
+      "floatingRimShare": 0.16
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 331.77,
+      "groundAtAnchor": 331.76,
+      "gapP50": -0.65,
+      "gapMax": 26.97,
+      "zeroMin": -0.1,
+      "zeroP50": 0.01,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0.16
+    }
+  },
+  "notes": "The plan lies on the mapped library with an overlap of 0.90 and its centre 1.6 m off; the mapped block is removed and no road crosses the model. The ground is level to about 0.1 m on both terrains and the base reaches 0.6 m below it. The red rim dots are the trellis and the canopies, which hang free in reality too."
+}

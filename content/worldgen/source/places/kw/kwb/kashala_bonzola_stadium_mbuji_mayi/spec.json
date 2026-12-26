@@ -6,42 +6,41 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 23.60523,
-    "latitude": -6.14518
+    "longitude": 23.6052137,
+    "latitude": -6.1451673
   },
-  "visualBrief": "An oval stadium bowl with exposed bright blue and concrete seating bands, open ends and one compact central stand roof. Include the pitch and outer stadium rim. Use the 2018 exterior for massing while treating seating coverage, current finish and sightlines as approximate.",
+  "visualBrief": "A low single-tier oval round a synthetic football field, uncovered but for one deeper central stand with a sheet roof on the west-southwest side. Seats in the national colors, blue with red and yellow blocks.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z is the nominal short-end axis. The named stadium center is mapped, but the precise bearing of the pitch and its covered stand is pending native corner registration."
+    "front": "Local -X is the central stand, west-southwest. Local Z is the long axis of the pitch.",
+    "origin": "Center of the mapped pitch at the level of the streets outside"
   },
   "sourceFacts": {
-    "reopenedAfterRehabilitationYear": 2018,
-    "reported2018Capacity": 22000,
-    "surface": "Synthetic football turf in published post-rehabilitation match photos",
-    "reportedCondition2026": "CAF inspected existing turf and drainage in January 2026; full completion or a new appearance was not verified"
+    "reopened": "2018-04",
+    "reportedCapacityOver": 22000,
+    "surface": "Synthetic turf",
+    "mappedLengthMeters": 190,
+    "mappedWidthMeters": 126
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from OpenStreetMap outlines and published text.",
   "referencePages": [
+    "https://www.openstreetmap.org/relation/9106149",
+    "https://www.openstreetmap.org/way/666101066",
     "https://www.mediacongo.net/publireportage-reportage-37754_le_stade_kashala_bonzola_enfin_operationnel.html",
-    "https://mapcarta.com/W666101066",
-    "https://www.radiookapi.net/node/193947",
-    "https://megaconstrucciones.net/?construccion=mbuji-mayi",
-    "https://acp.cd/sports/mbuji-mayi-infrastructures-sportives-visite-du-stade-kashala-bonzola-par-des-experts-de-la-caf/",
-    "https://actu7.cd/2024/01/07/mbuji-mayi-stade-kashala-bonzola-sieges-otes-bancs-de-reserve-delabres-murs-vetustes-un-patrimoine-delaisse/"
+    "https://actu7.cd/2024/01/07/mbuji-mayi-stade-kashala-bonzola-sieges-otes-bancs-de-reserve-delabres-murs-vetustes-un-patrimoine-delaisse/",
+    "https://www.wikidata.org/wiki/Q25055638"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      23.60523,
-      -6.14518
+      23.6052137,
+      -6.1451673
     ],
-    "heading": 0,
+    "heading": 0.195,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W666101066",
+    "source": "https://www.openstreetmap.org/relation/9106149",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z is the nominal short-end axis. The named stadium center is mapped, but the precise bearing of the pitch and its covered stand is pending native corner registration. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The outlines of OpenStreetMap relation 9106149 fix the place and the direction: an oval ring of 126 m by 190 m round the mapped pitch, with a deeper stand on the west-southwest side (local -X). Local Z is the long axis of the pitch. The elevation of 618 m is the middle value of both open terrain sets on the streets just outside the walls. The record stays a draft because no openly licensed photograph shows the stands."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,41 +49,41 @@
     "errorMeters": 5,
     "surfaces": {
       "concrete": {
-        "graph": "concrete_plain",
         "slot": "foundation",
-        "roughness": 0.9,
-        "metallic": 0
+        "graph": "concrete_plain",
+        "roughness": 0.9
       },
       "wall": {
-        "graph": "concrete_panel",
         "slot": "wall",
-        "roughness": 0.86,
-        "metallic": 0
+        "graph": "plaster_lime",
+        "roughness": 0.86
       },
-      "blue": {
-        "graph": "metal_painted",
+      "metal": {
         "slot": "trim",
-        "roughness": 0.85,
-        "metallic": 0.06
+        "graph": "metal_painted",
+        "metallic": 0.1,
+        "roughness": 0.62
       },
       "roof": {
-        "graph": "metal_corrugated",
         "slot": "roof",
-        "roughness": 0.8,
-        "metallic": 0.14
-      },
-      "frame": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "roughness": 0.78,
-        "metallic": 0.18
+        "graph": "metal_corrugated",
+        "metallic": 0.1,
+        "roughness": 0.7
       },
       "turf": {
-        "localRef": "palette:#ffffff",
         "slot": "foundation",
-        "roughness": 0.91,
-        "metallic": 0,
-        "name": "Striped green football field"
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      },
+      "seat": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32
       }
     },
     "authoredLevels": {
@@ -93,41 +92,41 @@
         "errorMeters": 2,
         "surfaces": {
           "concrete": {
-            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "wall": {
-            "graph": "concrete_panel",
             "slot": "wall",
-            "roughness": 0.86,
-            "metallic": 0
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
-          "blue": {
-            "graph": "metal_painted",
+          "metal": {
             "slot": "trim",
-            "roughness": 0.85,
-            "metallic": 0.06
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.62
           },
           "roof": {
-            "graph": "metal_corrugated",
             "slot": "roof",
-            "roughness": 0.8,
-            "metallic": 0.14
-          },
-          "frame": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.78,
-            "metallic": 0.18
+            "graph": "metal_corrugated",
+            "metallic": 0.1,
+            "roughness": 0.7
           },
           "turf": {
-            "localRef": "palette:#ffffff",
             "slot": "foundation",
-            "roughness": 0.91,
-            "metallic": 0,
-            "name": "Striped green football field"
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "seat": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32
           }
         }
       }
@@ -136,73 +135,88 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "No openly licensed photograph of the stadium is known. Walls, gates, windows, roof form, the pattern of the seat colors and all heights are generic.",
+    "Published text of 2024 reports missing seats, a fallen wall and a roof with missing sheets. The model shows the ground in good order.",
+    "The ground between turf and stands is shown as bare earth; its real surface is not known."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "oval-from-the-southeast",
       "position": [
-        158,
-        119,
-        166
+        170,
+        90,
+        190
       ],
       "lookAt": [
         0,
-        7,
+        2,
         0
       ],
-      "fov": 45
+      "fov": 42
     },
     {
-      "name": "reverse-overview",
+      "name": "central-stand-from-outside",
       "position": [
-        -161,
-        109,
-        -148
+        -190,
+        50,
+        110
       ],
       "lookAt": [
-        0,
-        7,
+        -10,
+        4,
         0
       ],
-      "fov": 45
+      "fov": 42
     },
     {
-      "name": "close-detail",
+      "name": "field-and-central-stand",
       "position": [
-        -32,
-        14,
-        30
+        30,
+        6,
+        60
       ],
       "lookAt": [
-        -64,
-        10,
-        0
+        -50,
+        4,
+        -10
       ],
-      "fov": 45
+      "fov": 62
+    },
+    {
+      "name": "outer-wall-and-gate",
+      "position": [
+        96,
+        7,
+        104
+      ],
+      "lookAt": [
+        40,
+        4,
+        60
+      ],
+      "fov": 48
     }
   ],
   "size": [
-    151.50399780273438,
-    18.100000381469727,
-    196.51119995117188
+    141.6999969482422,
+    18.72000002861023,
+    190.79696655273438
   ],
   "actualBounds": {
     "min": [
-      -75.75199890136719,
-      0,
-      -98.25559997558594
+      -78.5999984741211,
+      -3.799999952316284,
+      -95.39848327636719
     ],
     "max": [
-      75.75199890136719,
-      18.100000381469727,
-      98.25559997558594
+      63.099998474121094,
+      14.920000076293945,
+      95.39848327636719
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -223,10 +237,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6398,
-    "vertices": 18500,
-    "materials": 5,
-    "bytes": 746044,
-    "sha256": "sha256:3764a78e989b7d1eb6914e70dc2e89ac30fbdfa435e76aacc2beb97b780a4a6f"
+    "triangles": 6088,
+    "vertices": 12176,
+    "materials": 7,
+    "bytes": 515392,
+    "sha256": "sha256:ee761c10d7a91153025ca261e1c7a80f6e2c782af0f23022a06a4fe8ecaa3c27"
   }
 }

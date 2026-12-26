@@ -1,16 +1,16 @@
-# Shahrestan Bridge exterior review
+# Shahrestan Bridge geometry review
 
-The 104.205 m model follows the named bent crossing and the distinct widened northern gateway. The graded walkway reaches the south route and a narrow north threshold reaches the adjacent native walk. The exact replacement removes the generated duplicate crossing and its paving. The native lake, bank footpaths and unrelated buildings remain visible. All 42 support samples reach below the retained bed, and the 13 principal modeled arch crowns clear the sampled ground. Two standalone WebGL views show all four shared material bindings.
+2026-12-24. Arches, piers, parapet and gatehouse were built anew from open photographs. The earlier model had evenly spaced arches, square piers with small wedges and a closed box of 16.5 m as gatehouse.
 
-Vault profiles, roof, gate details and apron grades are approximate medium-fi geometry. Ordinary z15 terrain and map water show one retained lake surface. Lower openings are partly submerged at that level.
+## Measures
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 996 |
-| district | 1812 |
-| street | 3620 |
-| closeup | 4892 |
+- Bend, ends, deck profile and foundation depth are unchanged and follow the mapped crossing of 104.2 m.
+- Eleven arches of 3.5 to 5 m between the south bank and the gatehouse, eight vents of 1.2 to 3 m from the third arch on. The vents stand on the pier tops, 2.4 m below the deck.
+- Body 4.9 m wide, parapet 0.75 m over the deck with a ridge of bricks on edge.
+- Piers with eight sides, 0.55 m in front of the walls at the top and 1.35 m at the foot.
+- Gatehouse 9.4 m wide and 9 m long, roof 4.7 m over the deck. The passage is 3.5 m wide and open from front to front. One arch of 3 m lets the river through below.
+- Terrace 7.5 m long with walls of 0.7 m, then the narrow landing to the mapped path.
 
-Source sha256:49b03fa291596b84d9778cf8806f5b21d7af74d5d95d58dd4ee189a7d448081c. Runtime sha256:242c1a8c8af097b86c5dbe000df52623622e862e88de5f4e1bde5f5dcbb19b79.
+## Levels
 
-[Native geographic placement review](native-placement-review.json)
+The closeup and street levels have rims, niches and railings. The district level keeps all openings, the open bays and the rounded piers. The skyline level keeps arches, vents, passage and gatehouse with square piers.

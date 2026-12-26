@@ -161,7 +161,7 @@ function northTower(out, center, floor, lod) {
     [gatewayHalf, width / 2],
   ]) {
     const jamb = rect(l, -depth / 2, r, depth / 2).map(corners);
-    solid(out, jamb, floor - 0.19, floor + 4.84, 'wall', C.warm);
+    solid(out, jamb, floor - 1.5, floor + 3.35, 'wall', C.warm);
     for (const { w } of walls(jamb))
       if (lod > 0) band(out, w, floor + 4.11, 0.34, 0.2, 'crown', C.white);
   }
@@ -176,7 +176,7 @@ function northTower(out, center, floor, lod) {
         w,
         x - 0.22,
         x + 0.22,
-        floor + 0.05,
+        floor - 1.35,
         floor + 3.68,
         0.035,
         0.36,
@@ -208,7 +208,7 @@ function northTower(out, center, floor, lod) {
 }
 function sanctuary(out, center, floor, lod) {
   const p = ringBox(center, 9.75, 8.25);
-  solid(out, p, floor - 0.32, floor + 0.72, 'stone', C.stone);
+  solid(out, p, floor - 1.65, floor + 0.72, 'stone', C.stone);
   solid(out, p, floor + 0.7, floor + 5.04, 'wall', C.orange);
   if (lod > 0)
     for (const { w } of walls(p)) {
@@ -247,7 +247,7 @@ function hall(out, p, grade, lod, profile) {
   const baseY = grade(planarMid(p)) + 0.3,
     top = baseY + profile.wall;
   const footing = baseY + 0.63;
-  solid(out, p, (q) => Math.min(grade(q) - 0.22, footing - 0.45), footing, 'stone', C.stone);
+  solid(out, p, (q) => Math.min(grade(q) - 0.6, footing - 0.45), footing, 'stone', C.stone);
   solid(out, p, footing, top, 'wall', profile.color);
   solid(out, p, top - 0.025, top + 0.34, 'roof', C.roof);
   if (!lod) return;
@@ -338,7 +338,7 @@ function perimeter(out, outline, grade, lod) {
         const [x, , z] = w.p(u, 0, d);
         return [x, z];
       });
-      solid(out, strip, (q) => Math.min(grade(q) - 0.29, roof - 0.53), roof, 'wall', C.white);
+      solid(out, strip, (q) => Math.min(grade(q) - 0.9, roof - 0.53), roof, 'wall', C.white);
       wallAccent(out, w, roof, lod);
     }
   }

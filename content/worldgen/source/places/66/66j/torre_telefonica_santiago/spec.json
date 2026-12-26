@@ -9,7 +9,7 @@
     "longitude": -70.63263359049203,
     "latitude": -33.43705640502874
   },
-  "visualBrief": "Paired concrete service cores frame the blue curtain and two fields of pale X bracing. An angled crown, teal service mast and lower wings distinguish the skyline and street views.",
+  "visualBrief": "Two pale gray service cores hold a tall front of reflecting glass with white crossed bracing. The upper glass field is wider, stands proud of the eastern core and hangs over a dark crossed truss; a curved visor and a green two-bladed mast close the top. A long low wing with window bands runs east.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -51,23 +51,24 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9955/19616.png"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -70.63263359049203,
       -33.43705640502874
     ],
     "heading": -2.754381177784342,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/462866538",
-    "note": "The candidate moves 35.75 m to the tower-part polygon centroid. Its mapped 51.33 m plaza-front edge sets a 337.81 degree outward azimuth. Seven mapped building parts account for the complex outline. Their independent positions keep the rear pedestrian link clear. Standard Terrarium at the tower centre reads 617.86 m. Filtered bare earth at the same point reads 581.60 m. The lowest tested maximum entrance grade among corrections that preserve all 793 road and cycleway samples is 147.9%. The broader tests can move those routes by metres. The Earth placement remains draft pending a verified join between the low building entrances and the surrounding streets.",
+    "source": "https://www.openstreetmap.org/way/39928382",
+    "note": "Position and heading come from the mapped building, OSM way 39928382 (Torre Telefónica), and its parts: the anchor is the centre of the tower part, way 462866538, and its 51 m front on the plaza sets the heading. +Z looks to Plaza Baquedano. Model y 0 is 584 m, the ground of the streets in front of the tower and beside the low wing on both open terrains. The terrain rises to 618 m under the tower, as a surface that follows roofs, and needs a site grade before the model can stand free.",
     "sourceDocument": "site-reference.json"
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior only. Core heights, crown curvature, metal-brace widths, curtain panel rhythm, door spacing, and roof machinery are representative. The preserved wing grades follow an approximate 4.1 cm/m rise along local −X, capped at a 3.02 m increase.",
-    "The regional terrain fixture is an approximate bare-earth presentation of the building envelope. It leaves individual entry transitions, the underground site and exact curb levels unresolved.",
-    "Standard Terrarium at the tower centre reads 617.86 m. Filtered bare earth at the same point reads 581.60 m. The lowest tested maximum entrance grade among corrections that preserve all 793 road and cycleway samples is 147.9%. The broader tests can move those routes by metres. The Earth placement remains draft pending a verified join between the low building entrances and the surrounding streets."
+    "Exterior only. Step heights of the cores, the louvred openings, the visor and the mast are read from four open photographs in proportion to the published 143 m; they are good to about 2 m.",
+    "The back of the tower, the rear wing and its annex are simplified; no close open photograph of them was read.",
+    "Lower wing sills follow an approximate rise of the ground of 4.1 cm a metre towards local -X, at most 3.02 m. The entry steps and curbs are not modelled.",
+    "The open terrain stands up to 34 m above the streets under the tower. The model needs a site grade there."
   ],
   "qaCameras": [
     {
@@ -200,20 +201,20 @@
     "optimize": false
   },
   "size": [
-    127.69239807128906,
+    127.72419738769531,
     146.5,
-    54.11810111999512
+    56.07542037963867
   ],
   "actualBounds": {
     "min": [
-      -95.2781982421875,
+      -95.30999755859375,
       -3.5,
       -35.53810119628906
     ],
     "max": [
       32.41419982910156,
       143,
-      18.579999923706055
+      20.53731918334961
     ]
   },
   "sharedSurfaces": [
@@ -239,11 +240,11 @@
     }
   ],
   "mesh": {
-    "triangles": 6027,
-    "vertices": 12101,
+    "triangles": 5429,
+    "vertices": 10937,
     "materials": 5,
-    "bytes": 511192,
-    "sha256": "sha256:f7817e8dd124d88a4de723cf327c3b224291cd9d896a51cef8261a6cbec4479a"
+    "bytes": 462112,
+    "sha256": "sha256:3ab4d907a9b9aadbb20c4f22d5fbd5c97ca16da77ec73ec5e43c186fe0f882cb"
   },
   "geometrySource": "Independently authored from exact ODbL building-part plans and licensed daylight photography.",
   "mediumFiContext": {

@@ -68,34 +68,15 @@
   "captureReportHash": "sha256:429b2cfab669b9e9e91bea05dc3bf99cc2e3b89fb1ddd2da96e9be06f3f68af4",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:48b7898d6f67301a5051606f2a9e10ec3d965478cb31c2143da83280d4550057",
-    "mapGeometryHash": "sha256:cc83926b247dbf55449434da65e496ca28bcbcf049e0f8dc08064a78685acdfb",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:5ad7d95094729c909e7b0a536664bb2170457904b29c5cb33fa7e47f6aaec4d9",
-      "descriptorHash": "sha256:49e5e065dde431006d1af07c86b5ab9e33f242a94c17fd32798dfa36ee65a6ae",
-      "heightfieldHash": "sha256:ca5c58f7365372a6d8e4392cb52339d4b7a6af9aa4d8007b6e3048e96ee4a6e4",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 19.6346,
-      "absoluteHeightRangeMeters": [
-        11.3551,
-        24
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00010718402862508469,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Personally inspected this whole body on its own original unmasked field. Original coarse field exposes the near concrete foundation/band and leaves a narrow contact gap under part of the long wall and near corner. Source grade is below some lower foundation edges; no terrain adjustment made. Whole walls, roof, louvers and both closed entries remain clear. Exact threshold and vertical tie unverified; own field/frame/floor/main sections unchanged."
-    },
-    "groundContactVerified": false,
+    "reviewedBy": "Codex",
+    "reviewedOn": "2026-12-23",
+    "placementHash": "sha256:5346d165ac357751fc8a7c6a9062133801c42ba4acc37aa7803b8b3618e15d21",
+    "report": "placement-report.json",
+    "reportHash": "sha256:ac3ea8091da0af6a18eebdb71645554899178b58fe0dd46e7c8ffb34773ddde9",
+    "sourceHash": "sha256:0b91b764ba56cc6f88d1c89201a79bf705207535cd333e0f20b5c8beb595cf66",
+    "runtimeHash": "sha256:f0f184399c6c2d7f847c1f1370be599f79705375d949df96a8cde0f4cfcb5cc3",
     "approximateGeographicPreview": true,
-    "notes": "Whole original Overture/Google Open Buildings record eecc65a8-4e69-49d7-ba49-1b937f8f656e within original named Planta UPM factory way119015899. All 4 full-precision roof controls retained at [-58.26076825,-33.1158033], heading -1.3045324809548169radians. Own256m129x129/16641height field and 2raw tiles frozen before floor .25m/foundation-1.2m and main sections. Original automated footprint has5m horizontal uncertainty; source heights and exact historic continuity are estimates. Personally inspected this whole body on its own original unmasked field. Original coarse field exposes the near concrete foundation/band and leaves a narrow contact gap under part of the long wall and near corner. Source grade is below some lower foundation edges; no terrain adjustment made. Whole walls, roof, louvers and both closed entries remain clear. Exact threshold and vertical tie unverified; own field/frame/floor/main sections unchanged."
+    "notes": "Distinct West Hall roof and original footprint retained. The lowered preview and independently supported entrance transitions meet both open-data native terrain tiers. Inspection applies to the approximate closed 2023 exterior."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -212,5 +193,19 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedBy": "Codex",
+    "reviewedOn": "2026-12-23",
+    "modelCheck": "c1982dfb37c26f9a",
+    "previousModelCheck": "21b72fc223d54d8c",
+    "sourceHash": "sha256:0b91b764ba56cc6f88d1c89201a79bf705207535cd333e0f20b5c8beb595cf66",
+    "runtimeHash": "sha256:f0f184399c6c2d7f847c1f1370be599f79705375d949df96a8cde0f4cfcb5cc3",
+    "inputHash": "sha256:38f8595511377ac4abfb8ce88b1171b5de6ee16f6e54fae867c614780b4503fa",
+    "recipeHash": "sha256:564259f49da0858e637711d0578f1f9ee0d74bad7dd17fc64f191a1821ac44ef",
+    "report": "placement-report.json",
+    "reportHash": "sha256:ac3ea8091da0af6a18eebdb71645554899178b58fe0dd46e7c8ffb34773ddde9",
+    "scope": "Grade-free lower footing and two concrete approach transitions. Stock geometry 1/1, four Khronos LODs, strict medium-fi with zero findings."
+  }
 }

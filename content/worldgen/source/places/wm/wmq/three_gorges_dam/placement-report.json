@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.three_gorges_dam",
-  "inputHash": "sha256:6b80765f224e51581e3db1468995693dbf3cc54b598c81d18a8f79b05350e8c9",
-  "placementHash": "sha256:8657cabeb3d98d157520eab4d1990f9ce157be7c479cf24b147ed21152e68369",
+  "inputHash": "sha256:262eb373b571526ade3ba63e9527ca660c2ec96ce87e5cb621dfbb4d44343c0c",
+  "sourceHash": "sha256:560388e9df09777c7a8412685922759aef0ecbcfe57ac4cb51833520675a4189",
+  "runtimeHash": "sha256:71d397ca30b02e7a76f53b6b6ead0047f312b2099378c263908d3b671f4a44ff",
+  "placementHash": "sha256:6f77d6ae1e1381876b1240812df003c74bb3b37a36f7d5badad2d5da185a236c",
   "entry": {
     "id": "three.gorges.dam",
     "title": "Three Gorges Dam",
@@ -115,15 +117,136 @@
       "basis": "The two mapped powerhouses, the ship lift building and the detected roofs of the cranes, gate houses and trestle, all of which the model draws."
     },
     "bounds": [
-      110.9961289,
-      30.8166268,
-      111.0141894,
-      30.8313067
+      110.993,
+      30.8156,
+      111.0145,
+      30.833
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/894098127",
-    "note": "The upstream face runs along z = 0 with +Z downstream; the plan is the mapped outline. Y = 0 is 60 m above sea level, so the crest stands at 185 m. The ground under the stations, the apron and the right guide wall is taken below the tail water in terrain/site-grades.json. Reservoir and tail water are one mapped water body (19646963): it needs a split at the dam, 175 m above and 66 m below. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The upstream face runs along z = 0 with +Z downstream; the plan is the mapped outline. Y = 0 is 60 m above sea level, so the crest stands at 185 m. The ground under the stations, the apron and the right guide wall is taken below the tail water in terrain/site-grades.json. Reservoir and tail water are one mapped water body (19646963); hydrology/water-features.json splits it at the dam, 175 m above and 66 m below. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "three.gorges.dam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "three.gorges.dam",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 45.9,
+    "baseElevation": 60,
+    "groundAtAnchor": 63.92,
+    "siteGrades": [
+      "Three Gorges Dam left power station",
+      "Three Gorges Dam spillway apron",
+      "Three Gorges Dam right guide wall",
+      "Three Gorges Dam right guide wall head",
+      "Three Gorges Dam right power station"
+    ],
+    "planM2": 376903,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.209,
+      "modelOutsideMapped": 0.79,
+      "centroidOffsetM": 85,
+      "buildings": [
+        {
+          "osm": "way/749077021",
+          "id": 35185121165853,
+          "areaM2": 38757,
+          "covered": 1
+        },
+        {
+          "osm": "way/749077019",
+          "id": 35185121165851,
+          "areaM2": 34779,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/820099709",
+          "id": 35185192188541,
+          "areaM2": 7227,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184674994543,
+        "osm": "way/302905711",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 1720
+      },
+      {
+        "id": 35184424209607,
+        "osm": "way/52120775",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 174
+      },
+      {
+        "id": 35185121144851,
+        "osm": "way/749056019",
+        "kind": "service",
+        "level": "bridge",
+        "insideM": 19
+      },
+      {
+        "id": 35184405770118,
+        "osm": "way/33681286",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 930
+      },
+      {
+        "id": 35184801106039,
+        "osm": "way/429017207",
+        "kind": "service",
+        "level": "bridge",
+        "insideM": 15
+      },
+      {
+        "id": 35184405770118,
+        "osm": "way/33681286",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 276
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.11,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -65.63,
+      "gapP95": -18.28,
+      "gapMax": 19.78,
+      "zeroMin": -120.92,
+      "zeroP50": -12.07,
+      "zeroMax": 45.56,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 60,
+      "groundAtAnchor": 61.7,
+      "gapP50": -64.6,
+      "gapMax": 23.85,
+      "zeroMin": -120.84,
+      "zeroP50": -10.79,
+      "zeroMax": 44.19,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The dam follows the mapped crest line and the two mapped power stations, which it replaces together with the ship lift building; the detailed and the far test of the viewer remove the same three mapped buildings. The body reaches 181 metres below the crest, below the river bed of both terrain sources. The only parts with air under them are the bridge from the bank to the intake tower and the bridge over the lower head of the ship lift, which are bridges in reality. The bounds of the record were widened to hold the whole model."
 }

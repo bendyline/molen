@@ -227,8 +227,15 @@ const structure = rgb('3a5152');
 const roofColor = rgb('53696d');
 const fascia = rgb('7e4037');
 const glass = rgb('506060');
-const seating = ['944339', '9f4d43', 'a85146', 'a04b42'].map(rgb);
-const clubSeating = rgb('486454');
+const seating = ['b03c4a', 'b84352', 'ba4654', 'ad3c49'].map(rgb);
+const clubSeating = rgb('33473f');
+// Seen from the field the seats hide part of the concrete, so whole rows in one color take 75 %.
+// A row is 62 % seats and 38 % bare concrete in plan, and the wall behind it is hidden by the seats.
+const seatShare = 0.62;
+// The tint that makes the plain seat surface as light as the concrete, which darkens its tint to 0.71.
+const treadInSeats = [0.71, 0.78, 0.81].map((mean, i) => tan[i] * mean);
+const seatBack = (color) => blend(color, shadow, 0.14);
+const rowsAsOne = (color) => blend(treadInSeats, color, 0.75);
 const wallGreen = rgb('425f50');
 const lampColor = rgb('e2e2cb');
 const foulPole = rgb('e0bc63');
@@ -312,7 +319,8 @@ function seatStrip(out, a, b, start, end, nearY, farY, color, detail, steps) {
     bFar = at(b, end);
   const riser = (farY - nearY) / steps;
   if (steps === 1) {
-    ledge(out, 'seats', aNear, bNear, bFar, aFar, nearY, farY, color);
+    // One slope for many rows: from the field it shows more seat backs than concrete.
+    ledge(out, 'seats', aNear, bNear, bFar, aFar, nearY, farY, blend(treadInSeats, color, 0.92));
     return;
   }
   const gap = detail >= 2 ? 0.065 : 0.039;
@@ -327,17 +335,17 @@ function seatStrip(out, a, b, start, end, nearY, farY, color, detail, steps) {
     const left = blend(a0, b0, gap),
       nextLeft = blend(a1, b1, gap);
     ledge(out, 'concrete', a0, left, nextLeft, a1, y, y, aisle);
-    ledge(out, 'seats', left, b0, b1, nextLeft, y, y, color);
-    wallPanel(
-      out,
-      'concrete',
-      a1,
-      b1,
-      y,
-      y + riser,
-      detail >= 2 ? tan : shadow,
-      radial(a1).map((n) => -n),
-    );
+    if (detail >= 2) {
+      const seatLeft = blend(left, nextLeft, 1 - seatShare),
+        seatRight = blend(b0, b1, 1 - seatShare);
+      ledge(out, 'concrete', left, b0, seatRight, seatLeft, y, y, tan);
+      ledge(out, 'seats', seatLeft, seatRight, b1, nextLeft, y, y, color);
+    } else ledge(out, 'seats', left, b0, b1, nextLeft, y, y, rowsAsOne(color));
+    const inwards = radial(a1).map((n) => -n);
+    // The steps of the aisle are drawn only close by.
+    const from = detail === 3 ? nextLeft : a1;
+    if (detail === 3) wallPanel(out, 'concrete', a1, from, y, y + riser, aisle, inwards);
+    wallPanel(out, 'seats', from, b1, y, y + riser, seatBack(color), inwards);
   }
 }
 
@@ -384,18 +392,27 @@ function bowl(out, details, detail) {
     );
     ledge(out, 'concrete', fieldEdgeA, fieldEdgeB, at(b, 0.034), at(a, 0.034), curbY, curbY, tan);
     const behindHome = mid[0] < -32 && mid[2] > 14;
-    seatStrip(
-      out,
-      a,
-      b,
-      0.034,
-      tall ? 0.49 : 0.72,
-      curbY,
-      lowTop,
-      behindHome ? clubSeating : color,
-      detail,
-      [1, 2, 7, 15][detail],
-    );
+    if (behindHome && detail > 0) {
+      // Only the first rows behind home plate are dark green; the deck above them is red.
+      const rows = [1, 1, 2, 4][detail],
+        share = [0, 0.27, 2 / 7, 4 / 15][detail],
+        split = lerp(0.034, 0.49, share),
+        y = lerp(curbY, lowTop, share);
+      seatStrip(out, a, b, 0.034, split, curbY, y, clubSeating, detail, rows);
+      seatStrip(out, a, b, split, 0.49, y, lowTop, color, detail, [1, 1, 5, 11][detail]);
+    } else
+      seatStrip(
+        out,
+        a,
+        b,
+        0.034,
+        tall ? 0.49 : 0.72,
+        curbY,
+        lowTop,
+        color,
+        detail,
+        [1, 2, 7, 15][detail],
+      );
     aisleBand(out, a, b, tall ? 0.49 : 0.72, tall ? 0.53 : 0.93, lowTop);
     if (!tall) {
       const p = at(a, 0.93),
@@ -550,6 +567,8 @@ function gateFrame(out, gate, detail) {
   const tangent = [-direction[1], direction[0]];
   const height = levelOfUpperDeck(outerHeading(gate.local));
   const base = worldGround(gate.local) - 0.65;
+  // The street falls away beside some gates, so the brick goes deeper than the glass is measured from.
+  const foot = base - 1.4;
   const westBridge = gate.name === 'Gate 3';
   const width = westBridge ? 26 : 18;
   const top = height > 0.35 ? 15.8 + 5 * height : 11.9;
@@ -563,7 +582,7 @@ function gateFrame(out, gate, detail) {
       d = edge(x - 2.22, 1.72);
     ledge(out, 'concrete', a, b, c, d, top, top, tan);
     if (detail === 0) {
-      wallPanel(out, 'brick', d, c, base, top, brick, outward);
+      wallPanel(out, 'brick', d, c, foot, top, brick, outward);
       continue;
     }
     for (const [p, q] of [
@@ -574,7 +593,7 @@ function gateFrame(out, gate, detail) {
     ]) {
       const mid = blend(p, q, 0.5);
       const from = delta(mid, edge(x, -0.78));
-      wallPanel(out, 'brick', p, q, base, top, brick, [from[0], 0, from[1]]);
+      wallPanel(out, 'brick', p, q, foot, top, brick, [from[0], 0, from[1]]);
     }
     if (detail >= 1) {
       for (const y of [base + 2.1, base + 5.25, base + 8.65]) {

@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cotroceni_palace",
+  "inputHash": "sha256:be74fc93194461dd9c24efa49e6b3b732172dcccb2d67282e69eb62ec53c1a38",
+  "sourceHash": "sha256:06887b95ee15e6e3449f6c5a4eec5f283b448dc756fcd95668556e7ff2296ecf",
+  "runtimeHash": "sha256:fbd2709bfbb5664c82be9b721f0500b325d4a24ebba59da031034b29a4fb40dc",
+  "placementHash": "sha256:bbcb71d9f1aafa7a35cc26a8e0da116d7fcf6e668efc2074e52407b724e4d5d3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cotroceni-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cotroceni-palace",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -1.5,
+    "baseElevation": 90.73,
+    "groundAtAnchor": 90.73,
+    "siteGrades": [],
+    "planM2": 11392,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.934,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "relation/2272921",
+          "id": 52776560406169,
+          "areaM2": 10635,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947201",
+          "id": 35185828036033,
+          "areaM2": 2648,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947202",
+          "id": 35185828036034,
+          "areaM2": 2350,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947195",
+          "id": 35185828036027,
+          "areaM2": 1955,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947193",
+          "id": 35185828036025,
+          "areaM2": 1561,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947192",
+          "id": 35185828036024,
+          "areaM2": 876,
+          "covered": 1
+        },
+        {
+          "osm": "way/1185313187",
+          "id": 35185557402019,
+          "areaM2": 370,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947194",
+          "id": 35185828036026,
+          "areaM2": 247,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947189",
+          "id": 35185828036021,
+          "areaM2": 158,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947185",
+          "id": 35185828036017,
+          "areaM2": 147,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947184",
+          "id": 35185828036016,
+          "areaM2": 124,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455947196",
+          "id": 35185828036028,
+          "areaM2": 124,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184497908692,
+        "osm": "way/125819860",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.28,
+      "gapP95": 0.03,
+      "gapMax": 0.13,
+      "zeroMin": -0.53,
+      "zeroP50": 0.4,
+      "zeroMax": 2.14,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 90.63,
+      "groundAtAnchor": 90.63,
+      "gapP50": -0.27,
+      "gapMax": -0.19,
+      "zeroMin": -0.64,
+      "zeroP50": 0.43,
+      "zeroMax": 2.31,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped palace, relation/2272921, within 0.3 m of its center (IoU 0.934). The west court wing, the north range, the narrow east link, the south range with its round court bay and the garden pavilion all fall on their mapped parts, and +Z faces the garden to the south. The cutout follows the walls in two halves, so both courts stay open and the church in the east court keeps its own mapped building. One garden footway, way/125819860, runs for 9 m under the narrow east link and stays. The walls reach into the ground all round: the worst spot of the rim is 0.13 m above the planet terrain and 0.19 m below the regional terrain, and no part counts as floating."
+}

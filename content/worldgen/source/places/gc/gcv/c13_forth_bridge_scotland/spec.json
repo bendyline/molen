@@ -12,14 +12,25 @@
     "longitude": -3.3886,
     "latitude": 56.0004
   },
-  "visualBrief": "Three red tubular cantilever groups rise above twelve granite footings. Two suspended trusses, paired tracks, and northern and southern masonry viaducts complete the crossing.",
+  "visualBrief": "Three red double cantilevers of steel tubes carry the railway 48 m above the Firth of Forth. Each stands on four round granite piers, its towers rise to 110 m and lean inward, and six bays shorten toward the suspended girders of eight crossed bays. Battered granite end piers with an arch over the tracks, slender approach piers and lattice girders lead to both shores.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/models/landmark.mjs",
     "export": "buildMaster"
   },
   "referencePages": [
     "https://www.openstreetmap.org/relation/10070597",
-    "https://www.openstreetmap.org/relation/10070597"
+    "https://en.wikisource.org/wiki/The_Forth_Bridge/General_Description_of_the_Structure",
+    "https://en.wikisource.org/wiki/The_Forth_Bridge/The_Members_forming_the_Cantilevers",
+    "https://en.wikisource.org/wiki/The_Forth_Bridge/The_Circular_Granite_Piers",
+    "https://en.wikisource.org/wiki/The_Forth_Bridge/South_Approach_Viaduct_Piers",
+    "https://en.wikisource.org/wiki/The_Forth_Bridge/Raising_of_the_Approach_Viaduct_Girders_and_Underbuilding_of_the_Piers",
+    "https://en.wikisource.org/wiki/The_Forth_Bridge/Painting",
+    "https://commons.wikimedia.org/wiki/File:The_Southern_Approach_Viaduct_-_geograph.org.uk_-_4582538.jpg",
+    "https://commons.wikimedia.org/wiki/File:%2B2015_wurde_die_Forth_Bridge_in_die_Liste_des_Welterbes_eingetragen._02.jpg",
+    "https://commons.wikimedia.org/wiki/File:%2B2015_wurde_die_Forth_Bridge_in_die_Liste_des_Welterbes_eingetragen._01.jpg",
+    "https://commons.wikimedia.org/wiki/File:%2B2015_wurde_die_Forth_Bridge_in_die_Liste_des_Welterbes_eingetragen._04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Forth_Bridge_-_General_view_from_back_of_Newhalls_Inn,_South_Queensferry.jpg",
+    "https://commons.wikimedia.org/wiki/File:Forth_Bridge_-_Queensferry_cantilever_and_eight_spans_of_approach_viaduct.jpg"
   ],
   "geographicProposal": {
     "id": "c13-forth-bridge-scotland",
@@ -71,36 +82,24 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184376162990,
-        35184376426730,
         35184376162996,
         35184376426738
       ],
       "deckProfile": [
         [
           -300.760827,
-          42,
+          47.64,
           -1132.241687
         ],
         [
-          -217.87472880294013,
-          46,
-          -823.1625794471481
-        ],
-        [
-          240.64641166562382,
-          46,
-          886.6453132250947
-        ],
-        [
           328.71289099999996,
-          42,
+          47.64,
           1215.041865
         ]
       ],
       "deckHeights": [
-        42,
-        42
+        47.64,
+        47.64
       ],
       "deckEndpoints": [
         [
@@ -115,7 +114,7 @@
       "includeConnectedApproaches": true
     },
     "source": "https://www.openstreetmap.org/relation/10070597",
-    "note": "The three span groups and two approach viaducts follow the mapped rail axis. Native archive IDs replace the coincident procedural track only within the modeled span. Retained double tracks join the model deck at each end.",
+    "note": "The cantilever towers stand on the widened parts of the mapped bridge outline, relation 10070597, and the approach piers on the mapped piers. The track lies at one level, 157 ft (47.85 m) above high water as published, and both mapped tracks join it at that height at each end. The mapped tracks are replaced only along the model; roads and paths beneath the approach spans stay.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:6ec132848e3bc563563479f29cdb029483ba5f2b931416e799a3edf96f3d1220"
   },
@@ -334,38 +333,54 @@
         708.7107473616736
       ],
       "fov": 47
+    },
+    {
+      "name": "inchgarvie-side-on",
+      "position": [
+        -690.6,
+        45,
+        116.3
+      ],
+      "lookAt": [
+        -14.5,
+        54,
+        -65
+      ],
+      "fov": 38
     }
   ],
   "limitations": [
-    "The twelve footing centers sit at the ends of the three widened tower sections of the mapped OSM bridge outline, and the twin tracks follow the Protomaps rail alignment. Tower sections and masonry details are interpreted from photos.",
-    "Rail heads meet the retained procedural approaches within 8 mm in the fixture. Further north the unmodeled Fife Circle Line follows the host heightfield, which dips below the viaduct grade near the station throat."
+    "The ends of the bays and the kinks of the bottom member are measured on one distant photograph; expect errors of about 2 m along the bridge.",
+    "Shape and top of the two end piers are measured on photographs of the south one; the north one is taken to be the same above its mapped foot.",
+    "The model ends at the first masonry arches north of the abutment and at the south end of the steel girders. The order of the three northern arches is not known, and the four masonry arches at the south end are not modeled.",
+    "Rivets, plate joints, inspection gangways, lamps and overhead signs are left out; lattice members are drawn with fewer bars than built."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -306.9468688964844,
+      -305.7352294921875,
       -2.4000000953674316,
-      -1133.39794921875
+      -1133.24365234375
     ],
     "max": [
-      332.9654846191406,
-      110.96778869628906,
-      1216.7098388671875
+      333.33062744140625,
+      110.23400115966797,
+      1221.081298828125
     ]
   },
   "size": [
-    639.912353515625,
-    113.3677887916565,
-    2350.1077880859375
+    639.0658569335938,
+    112.6340012550354,
+    2354.324951171875
   ],
   "mesh": {
-    "triangles": 38778,
-    "vertices": 74460,
+    "triangles": 54482,
+    "vertices": 108736,
     "materials": 5,
-    "bytes": 3149304,
-    "sha256": "sha256:91b3377d9407c3cbe9d2bc06bc41ac967dbea7851d8341761988eb6922fb0f17"
+    "bytes": 4571696,
+    "sha256": "sha256:bf4a05a5e13b39ba08b7eb9ce81678f749a268f78a9489d3276667674c6cd53b"
   },
   "sharedSurfaces": [
     {

@@ -22,6 +22,13 @@ const plan = read('plan-controls'),
 const polygons = read('map-frame').geometry.polygons;
 const white = 'palette:#ffffff',
   up = [0, 1, 0];
+/** Depth of the walls under the ground of the site grade, in metres; the porch road lowers it by 1.3 m. */
+const FOOTING = 1.6;
+const wingNamed = (name) => plan.section.wings.find((wing) => wing.name === name);
+const roofOf = (name, z = 0) => {
+  const wing = wingNamed(name);
+  return wing.ground + (wing.fall ?? 0) * z + wing.height;
+};
 
 const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
@@ -262,8 +269,15 @@ function buildWing(out, ring, wing, lod) {
       b = ring[(i + 1) % ring.length];
     const wall = wallFrame(a, b, floorAt),
       { length, at } = wall;
-    const baseA = Math.min(floorAt(...a) - 0.3, ground(...a) - 0.41);
-    const baseB = Math.min(floorAt(...b) - 0.3, ground(...b) - 0.41);
+    // The foundation follows the lowest ground along the whole wall, not only at its corners.
+    let drop = 0.3;
+    for (let k = 0, n = Math.ceil(length / 4); k <= n; k++) {
+      const x = a[0] + ((b[0] - a[0]) * k) / n,
+        z = a[1] + ((b[1] - a[1]) * k) / n;
+      drop = Math.max(drop, floorAt(x, z) - ground(x, z) + FOOTING);
+    }
+    const baseA = floorAt(...a) - drop,
+      baseB = floorAt(...b) - drop;
     face(
       out,
       wing.curtain ? 'panel' : 'concrete',
@@ -295,10 +309,9 @@ function buildWing(out, ring, wing, lod) {
 
 function plantRooms(out, lod) {
   const rooms = [
-    [-58.1, 246.4, 75.6, 24.7, 16.7, 3.2],
-    [-58.2, 194.7, 32.6, 9.0, 8.0, 4.7],
-    [-33.0, 107.5, 38.62, 10.0, 8.0, 5.4],
-    [-29.0, -43.5, 23.1, 19.7, 10.0, 5.8],
+    [-58.1, 246.4, roofOf('tower'), 24.7, 16.7, 3.2],
+    [-58.2, 194.7, roofOf('building-3'), 9.0, 8.0, 4.7],
+    [-33.0, 107.5, roofOf('building-4'), 10.0, 8.0, 5.4],
   ];
   for (const [x, z, y, w, d, h] of rooms) {
     box(out, 'concrete', x, y - 0.12, z, w, h, d, color.pale);
@@ -307,12 +320,18 @@ function plantRooms(out, lod) {
       box(out, 'steel', x + w * 0.24, y + h + 0.12, z, w * 0.31, 1.12, d * 0.44, color.seam);
     }
   }
+  // The room on the long wing lies along its oblique middle stretch.
+  const y = roofOf('building-6', -43.5) - 0.28,
+    along = (t, height) => [-16.8 + 0.485 * t, y + height, -43.5 - 0.8745 * t];
+  beam(out, 'concrete', along(-9.85, 2.78), along(9.85, 2.78), 10.0, 5.8, color.pale);
+  if (lod > 0) beam(out, 'roof', along(-10.03, 5.79), along(10.03, 5.79), 10.35, 0.33, color.roof);
+  if (lod > 1) beam(out, 'steel', along(1.7, 6.48), along(7.8, 6.48), 4.4, 1.12, color.seam);
 }
 
 function southConnector(out, lod) {
   const start = [-61.0, 218.0],
     end = [-56.8, 229.5];
-  beam(out, 'concrete', [start[0], 2.25, start[1]], [end[0], 2.25, end[1]], 11.6, 4.2, color.cream);
+  beam(out, 'concrete', [start[0], 1.8, start[1]], [end[0], 1.8, end[1]], 11.6, 5.1, color.cream);
   if (lod > 0) {
     beam(out, 'roof', [start[0], 4.45, start[1]], [end[0], 4.45, end[1]], 12.4, 0.36, color.roof);
   }
@@ -324,7 +343,9 @@ function arrivalCanopy(out, lod) {
     end = -221,
     front = 89.5,
     back = 71.0,
-    base = -11.83;
+    floor = wingNamed('day-trip-centre').ground,
+    base = floor + 5.77,
+    foot = floor - 1.1;
   const curve = (i) => {
     const t = i / segments;
     return [start + (end - start) * t, base + 3.22 * 4 * t * (1 - t)];
@@ -348,8 +369,8 @@ function arrivalCanopy(out, lod) {
       out,
       'glass',
       [
-        [front - 1.15, -17.08, z0],
-        [front - 1.15, -17.08, z],
+        [front - 1.15, foot, z0],
+        [front - 1.15, foot, z],
         [front - 1.15, y - 0.24, z],
         [front - 1.15, y0 - 0.24, z0],
       ],
@@ -361,21 +382,21 @@ function arrivalCanopy(out, lod) {
   if (lod > 0) {
     for (let i = 0; i <= segments; i += lod === 1 ? 2 : 1) {
       const [z, y] = curve(i);
-      beam(out, 'steel', [front - 1.09, -17.1, z], [front - 1.09, y, z], 0.16, 0.22, color.steel);
+      beam(out, 'steel', [front - 1.09, foot, z], [front - 1.09, y, z], 0.16, 0.22, color.steel);
     }
     beam(
       out,
       'steel',
-      [front - 1.08, -14.6, start],
-      [front - 1.08, -14.6, end],
+      [front - 1.08, floor + 3, start],
+      [front - 1.08, floor + 3, end],
       0.12,
       0.17,
       color.steel,
     );
   }
   if (lod > 1) {
-    box(out, 'steel', front + 1.4, -16.93, -237.2, 5.6, 0.4, 28.4, color.gray);
-    box(out, 'steel', front - 0.75, -11.56, -238.5, 0.33, 0.69, 7.1, color.accent);
+    box(out, 'steel', front + 1.4, foot, -237.2, 5.6, 1.4, 28.4, color.gray);
+    box(out, 'steel', front - 0.75, floor + 6.04, -238.5, 0.33, 0.69, 7.1, color.accent);
   }
 }
 
@@ -437,7 +458,7 @@ export const resortModel = {
   qaCameras: [
     { name: 'southern-tower-and-ski-front', position: [-244, 111, 341], lookAt: [-54, 31, 169] },
     { name: 'long-hotel-wing-and-snowfront', position: [-297, 116, -112], lookAt: [3, 11, -47] },
-    { name: 'curved-glazed-arrival-hall', position: [164, 20, -260], lookAt: [76, -9, -231] },
+    { name: 'curved-glazed-arrival-hall', position: [164, 27, -260], lookAt: [76, -2, -231] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `whole-naeba-resort-${reviewLod}`,

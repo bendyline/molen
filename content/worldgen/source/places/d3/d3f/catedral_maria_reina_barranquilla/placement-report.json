@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.catedral_maria_reina_barranquilla",
+  "inputHash": "sha256:94cacaa751046b648eef0dc9d6de50e9e1b7cfad30877817803a248ac57b613b",
+  "sourceHash": "sha256:5964762b91fd2e81b82407c7f91936c957da7700a0df92b9c1fade1bf93fbe61",
+  "runtimeHash": "sha256:114de66d219ad2b39a06cb457db0c33eda7e3dccd83377745b32f444fbc87dc8",
+  "placementHash": "sha256:0f21e0d1a68147f9969be95fdedcd165023f43291b68494cb7c645d49b50d076",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "catedral.maria.reina.barranquilla",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "catedral.maria.reina.barranquilla",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 75.1,
+    "baseElevation": 35.25,
+    "groundAtAnchor": 40.02,
+    "siteGrades": [],
+    "planM2": 4026,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.97,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/111067420",
+          "id": 35184483156252,
+          "areaM2": 3903,
+          "covered": 1
+        },
+        {
+          "osm": "way/111067424",
+          "id": 35184483156256,
+          "areaM2": 785,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.29,
+      "gapP95": -1.17,
+      "gapMax": -0.36,
+      "zeroMin": -5.91,
+      "zeroP50": -1.64,
+      "zeroMax": 2.04,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 35.25,
+      "groundAtAnchor": 40.91,
+      "gapP50": -6.49,
+      "gapMax": -0.34,
+      "zeroMin": -6.13,
+      "zeroP50": -2.84,
+      "zeroMax": 2.16,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped outline of way 111067420 with an overlap of 0.97; only the new flight of steps reaches past it, onto the open forecourt. The front faces the plaza to the east. No street crosses the model and the two annexes stay mapped. The foundation is below the ground along the whole rim. The terrain rises about eight meters from the steps to the apse, so the rear walls stand partly in the slope."
+}

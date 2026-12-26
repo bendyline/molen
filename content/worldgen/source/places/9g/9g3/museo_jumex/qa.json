@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.museo_jumex",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:5530d2bcdc13ad1603474d5c0131de8cfad8bf76b45937706a553ccdc575bb11",
+  "sourceHash": "sha256:0200fb3ded5777009af080a844afb6ec03d2c7e890374d9e7fc5cf28d1f89dc8",
+  "runtimeHash": "sha256:3cb0fbd65c4d2aba8a40dc09146ebcb4d8cdc16b001567b9efa24497d38df446",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ddabc57fb0c1372774401c5baef0150780af4321f8528b2423bf253dab9282c0",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-plaza.png",
+      "shots/northwest-skylights.png",
+      "shots/columned-undercroft.png",
+      "shots/roof-and-triangular-court.png"
+    ],
+    "notes": "The museum was one smooth prism with its roof teeth the wrong way round. It now shows three travertine volumes stepping out over each other with a shadow line between them, open joints between the slabs, and teeth that rise from the west and drop sheer on the east, as on the corner photographs. The west wall is plain stone up to the edge and the loggia opens six slabs wide. Columns are short and thick. The turntable has no gaps at the steps or the notches."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:cdff7d8aee476ccbb67689eace3c68313283306747f60e79dbb5cd5288193f11",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-plaza.png",
+      "shots/shared/northwest-skylights.png",
+      "shots/shared/columned-undercroft.png",
+      "shots/shared/roof-and-triangular-court.png"
+    ],
+    "notes": "With the shared travertine the slabs differ only slightly and the joints stay thin and brownish, close to the photographs in shade; in full sun the stone is a little paler and pinker than the real one. Glass slopes, white columns and gray plaza separate clearly."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b5ebf162d7b6b2b6c56505bd5bd67fff380ee50fdd2aeaa36764035dd149009b",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-plaza.png",
+      "medium-fi/northwest-skylights.png",
+      "medium-fi/columned-undercroft.png",
+      "medium-fi/roof-and-triangular-court.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The joints go at block distance while the three steps, the loggia band and the saw roof remain. The skyline level still shows four teeth over a pale block. Without shadows the steps are harder to see, but the outline at the corners keeps them. The transitions do not change height or roof shape."
+  },
+  "captureReportHash": "sha256:ddabc57fb0c1372774401c5baef0150780af4321f8528b2423bf253dab9282c0",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Museum pavilion with three stone volumes, four roof teeth, loggia, columns and raised plaza",
+    "notes": "Slab counts, courses, openings of the west and north sides, steps and roof profile were read from two open photographs fitted to the mapped outline. Total height is an estimate from that fit. The east side and the far ends of the side loggias are assumed."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three Commons photographs (CC BY 2.0 and CC BY 4.0), OpenStreetMap way 885052520 for the outline, the architect's published text for columns, stone and rooflight direction."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b044e440198bb47b33a292269ab260d69de75a274977d8b0d2baf7862ac7792d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:91fb2f9f9bb0f860e973d0f13c8a76c83b2364b077b6be08dcce3cc89792e2cc",
+        "bytes": 56600,
+        "gzipBytes": 14762,
+        "triangles": 758,
+        "cpuBytes": 55164,
+        "gpuBytes": 55164,
+        "errorMeters": 1.9,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:3f3265c9709a9175b53fe55fce7c329a0055ef12f55f276924a4daeeb523591e",
+        "bytes": 93792,
+        "gzipBytes": 29171,
+        "triangles": 1174,
+        "cpuBytes": 87612,
+        "gpuBytes": 87612,
+        "errorMeters": 0.9,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d931088d0dacfaad3264e1803428cd1f1350484baf6e256b4bbb5b821354d06b",
+        "bytes": 667784,
+        "gzipBytes": 125724,
+        "triangles": 7850,
+        "cpuBytes": 664728,
+        "gpuBytes": 664728,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d931088d0dacfaad3264e1803428cd1f1350484baf6e256b4bbb5b821354d06b",
+        "bytes": 667784,
+        "gzipBytes": 125724,
+        "triangles": 7850,
+        "cpuBytes": 664728,
+        "gpuBytes": 664728,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/northwest-skylights.png, medium-fi/west-plaza.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The plan of the plaza and the places of the columns come from the architect's published plan; no open source shows them.",
+    "The east side, the far ends of the side openings and the ground floor are assumed.",
+    "native-placement-review.json and geometry-review.md describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:5530d2bcdc13ad1603474d5c0131de8cfad8bf76b45937706a553ccdc575bb11",
+    "sourceHash": "sha256:0200fb3ded5777009af080a844afb6ec03d2c7e890374d9e7fc5cf28d1f89dc8",
+    "runtimeHash": "sha256:3cb0fbd65c4d2aba8a40dc09146ebcb4d8cdc16b001567b9efa24497d38df446",
+    "placementHash": "sha256:987d1bc36c5eec7aab3cd231bec08d13acda78ac1306a86865ef7d6db62e00ae",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "museo.jumex",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1f5328f7010fdbca7a9ff9cc4ffc1eecf80cdc2a591f5ddb1357b1f0a4473f03",
+    "notes": "The top volume lies on the mapped roof outline of way 885052520, which it replaces. The overlap of 0.53 is low because the raised plaza, not mapped as a building, reaches to the west and north. No street or path runs through it. The plaza stands about one meter above the ground, as photographed; the north stair, which had hung up to 1.4 m over the regional terrain, now goes down into it on both terrains."
+  }
+}

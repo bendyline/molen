@@ -9,34 +9,34 @@
     "longitude": -98.24602514505386,
     "latitude": 19.018736135621666
   },
-  "visualBrief": "White curved concrete wings at different heights form a sculptural silhouette beside open water and surround a deeply cut court. A long white canopy shelters the southeast entrance.",
+  "visualBrief": "White concrete walls of 12 to 19 meters curve in plan and lean at their ends, with tops that sag in the middle and climb to a point. Two of them, bent toward each other like horns, frame the glass entrance on the north-northwest side. A flat gray canopy on thin posts leads there across the plaza. Behind the walls lie flat roofs and a large open court.",
   "size": [
-    125.66877365112305,
-    24.22000026702881,
-    136.53836822509766
+    120.91473770141602,
+    22.900383710861206,
+    142.02261352539062
   ],
   "actualBounds": {
     "min": [
-      -93.61580657958984,
-      -4.699999809265137,
-      -78.14836883544922
+      -93.24492645263672,
+      -3.400383710861206,
+      -98
     ],
     "max": [
-      32.0529670715332,
-      19.520000457763672,
-      58.38999938964844
+      27.669811248779297,
+      19.5,
+      44.022613525390625
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the southeast arrival plaza.",
+    "front": "Local -Z faces the entrance plaza to the north-northwest.",
     "origin": "The retained named museum point."
   },
   "sourceFacts": [
     "Toyo Ito’s 2016 museum has two above-ground levels and a documented exterior height of 19.52 metres.",
     "The exterior is an ensemble of inclined and pleated white concrete walls around the roughly 1,800 square metre open court.",
-    "The southeast public approach reaches a glass entrance under a white canopy. The original rocky terrain and adjacent water remain visible in the outdoor setting.",
-    "The interior courtyard fountain and the adjacent larger reflecting pools are kept open to the sky."
+    "The public entrance lies on the north-northwest side, between two horned walls, under a dark roof and a gray steel canopy that reaches out into a gray stone plaza between two reflecting pools.",
+    "The court with its round fountain, and the pools outside the walls, are open to the sky."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -53,11 +53,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -85,37 +80,66 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior folds, glazing divisions and parapet heights are medium-fi approximations of the published building.",
-    "The mapped museum shell and immediate entrance are modeled. The ponds, public paths and terrain are drawn by World Explorer."
+    "The walls on the entrance side and the north and east walls of the court follow open photographs. The other walls repeat their form with estimated heights.",
+    "The ponds, the fountain, the paving and the terrain are drawn by World Explorer.",
+    "Behind the walls only flat roofs are modeled; the raised roof fields and skylights are estimates."
   ],
   "qaCameras": [
     {
-      "name": "Southeast museum approach",
+      "name": "entrance-plaza",
       "position": [
-        70,
-        38,
-        137
+        -14.5,
+        2.2,
+        -115
       ],
       "lookAt": [
-        -27,
-        7,
-        -5
+        -24.5,
+        11,
+        -70
       ],
-      "fov": 44
+      "fov": 46
     },
     {
-      "name": "Western terraces and water court",
+      "name": "north-overview",
       "position": [
-        -154,
-        57,
-        -25
+        -88,
+        46,
+        -168
       ],
       "lookAt": [
-        -37,
-        7,
-        -10
+        -30,
+        5,
+        -28
       ],
-      "fov": 44
+      "fov": 42
+    },
+    {
+      "name": "open-court",
+      "position": [
+        -58,
+        1.8,
+        10
+      ],
+      "lookAt": [
+        -36,
+        7,
+        -12.5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "court-from-above",
+      "position": [
+        -92,
+        60,
+        64
+      ],
+      "lookAt": [
+        -40,
+        3,
+        -14
+      ],
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -222,10 +246,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7764,
-    "vertices": 17428,
-    "materials": 5,
-    "bytes": 723852,
-    "sha256": "sha256:1ca808dc8d9edd4747ed1c5231849771073cc4dd6379180bea99af4c1714474f"
+    "triangles": 7202,
+    "vertices": 19416,
+    "materials": 4,
+    "bytes": 788184,
+    "sha256": "sha256:a795a84522ad9cd9974053b609e358d547deb2a7e1253dd01de0452e762ea0ef"
   }
 }

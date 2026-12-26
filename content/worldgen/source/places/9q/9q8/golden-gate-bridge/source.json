@@ -4,19 +4,37 @@
   "kind": "static-structure",
   "title": "Golden Gate Bridge suspension section",
   "files": {
-    "definitions": ["spec.json", "scene.json"],
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
     "models": [
       {
         "path": "models/source.glb",
         "assetId": "molen.worldgen.structure.golden_gate_bridge",
         "output": "assets/places/9q/9q8/golden-gate-bridge/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:b7074055e2408702b2d7f4010868fb518cd6e9876c528dd37ac32ce94b3bce49"
+        "sha256": "sha256:c09c11683609ef691d80d4f9793854167ed9f6fff0f64bcc99c658d6fff0f6d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golden-gate-bridge-detail-levels",
+        "path": "models/runtime-lods.mjs"
       }
     ],
     "scripts": [],
     "textures": [],
     "sounds": [],
-    "documents": ["README.md", "preview.png"]
+    "documents": [
+      "README.md",
+      "preview.png",
+      "reference-observations.json",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json"
+    ]
   }
 }

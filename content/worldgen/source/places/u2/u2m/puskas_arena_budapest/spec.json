@@ -9,7 +9,7 @@
     "longitude": 19.0979296714,
     "latitude": 47.5030357269
   },
-  "visualBrief": "2019 Hungarian national stadium with an open oval canopy, projecting concrete pylons, stacked silver screening and a red seating bowl.",
+  "visualBrief": "2019 Hungarian national stadium: a closed oval roof disc with a pale rounded edge and a lighter ring round the opening, an open gap with paired concrete fins, a curved taupe metal mesh leaning outwards, tall concrete wedges with ring lattices in front of it, open stairs between them, and three red tiers round the marked pitch.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -36,7 +36,7 @@
     ],
     "canopyConstruction": "Continuous cantilever with transparent inner cladding."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model. Plan from the mapped stadium, roof opening and pitch outlines; heights, skin curve, pylons, stairs and roof edge measured by resection from open photographs, scaled to the published height of 52 m (reference-rights/open-review.md).",
   "referencePages": [
     "https://www.kozti.hu/en/munkak/puskas-arena/",
     "https://nsu.hu/letesitmeny/puskas-arena/",
@@ -62,11 +62,11 @@
     "level": "skyline",
     "module": "content/worldgen/source/places/u2/u2m/puskas_arena_budapest/models/puskas-arena.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.6,
         "surfaces": {
           "footing": {
             "slot": "foundation",
@@ -75,29 +75,80 @@
           },
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_boardformed",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
-          "panel": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.82
-          },
-          "membrane": {
+          "mesh": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.24,
-            "roughness": 0.72
+            "metallic": 0.08,
+            "roughness": 0.78
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.2,
+            "roughness": 0.7
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.68
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.36
+            "roughness": 0.4
+          },
+          "turf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          },
+          "seat": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "mesh": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.78
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.2,
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.66
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
           },
           "turf": {
             "slot": "wall",
@@ -116,7 +167,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative exterior with the visible stands and marked pitch beneath the opening. Individual seats, fixtures and back-of-house spaces are simplified. The independent historic museum and park sculptures remain in the base map."
+    "Representative exterior with the visible stands and marked pitch beneath the opening. The mesh is closed, although it is a fine see-through grille; the lattice rings are drawn as dark diamonds; stands behind the front rows, the steelwork under the roof and the ground floor under the skin are simplified. The approach ramps at the north and south ends and the old east tower remain in the base map.",
+    "The pitch stands 3.55 m above the plaza so that it clears the terrain of the viewer; its true level was not found in an open source."
   ],
   "qaCameras": [
     {
@@ -124,7 +176,7 @@
       "position": [
         -280,
         107,
-        292
+        -150
       ],
       "lookAt": [
         0,
@@ -150,51 +202,46 @@
     {
       "name": "east-approach",
       "position": [
-        -178,
-        5.3,
-        -32
+        -168,
+        3.2,
+        -78
       ],
       "lookAt": [
-        -106,
-        16,
-        -5
+        -112,
+        17,
+        -38
       ],
-      "fov": 57
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    259.45975494384766,
-    57.40000009536743,
-    316.1772003173828
+    258.77911376953125,
+    58.003963470458984,
+    315.5754089355469
   ],
   "actualBounds": {
     "min": [
-      -127.79907989501953,
-      -5.400000095367432,
-      -155.92849731445312
+      -127.59144592285156,
+      -6,
+      -155.3614501953125
     ],
     "max": [
-      131.66067504882812,
-      52,
-      160.2487030029297
+      131.1876678466797,
+      52.003963470458984,
+      160.21395874023438
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -210,10 +257,10 @@
     }
   ],
   "mesh": {
-    "triangles": 14099,
-    "vertices": 28729,
-    "materials": 7,
-    "bytes": 1207548,
-    "sha256": "sha256:55d05ae936840c4bb27a78b5627908335d9710b832fa1ba75853ba3ad48eb323"
+    "triangles": 62538,
+    "vertices": 126048,
+    "materials": 6,
+    "bytes": 5291824,
+    "sha256": "sha256:d67f13e1348aad23c1f62c42d39e1486feba35bdd54820b0b374f99367f2ddd3"
   }
 }

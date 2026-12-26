@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.larco_museum",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-17",
   "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:9bcdca72675a1169f8b74f059400d9dd1b48d1e8a0b0ba64c0f90643ca429047",
@@ -304,156 +304,19 @@
     "notes": "The ODbL mansion perimeter and divided curved portal are retained. The exact close courtyard original supports the plaster, timber, coping and four compact inscription lines. The creator’s wider CC0 panorama establishes the three recessed garden-facing openings. The inscription is represented by short tonal strokes. The rear rooms and hidden wing details are estimates."
   },
   "geographicReview": {
-    "status": "pending",
     "inputHash": "sha256:9bcdca72675a1169f8b74f059400d9dd1b48d1e8a0b0ba64c0f90643ca429047",
-    "placementHash": "sha256:1080269e9c47f5398ab54bc4043a1a3ba9b31e2f31415ac2fc5185f8960163a4",
-    "mapGeometryHash": "sha256:c389b0a338948522d7754f441cbb236276bc9b0868ea1ccece2ae67ed5aa5ca1",
+    "sourceHash": "sha256:7c5d11bbcc55c12801089f9e12937b712a5525ba308fcd586723f67fa8da0fb9",
+    "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+    "placementHash": "sha256:9c2e3d5d1261da917674d6f9f7f9c34f5dd66434c2afc7ecb209deb68b9e1f1a",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "larco-museum",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "groundContactVerified": false,
-    "notes": "The current flat terrain visual witness uses the exact retained mansion pose. The current open data shows the separate public building, the named mansion and the mapped visitor path. The approach overlaps the separate building in plan and elevated clearance remains unverified, so the geographic preview remains pending.",
-    "footprintReview": {
-      "status": "passed",
-      "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-77.0730,-12.0752,-77.0687,-12.0707",
-      "license": "ODbL 1.0",
-      "notes": "The 14-point open mansion outline reprojects to the unchanged pose. The adjacent public building remains an independent footprint."
-    },
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c9497635002b4278057d6b93e78b0ef93f9b96bb2bf36167981447448f2afd7a",
-      "descriptorHash": "sha256:fff34119e46ca0c3079142d3d4214751f7aada21894ddba59a247feb737595e7",
-      "heightfieldHash": "sha256:e0221120c5c326c543fbfd9454f9817d9f2ea8506b39ad6e9c61d14791305747",
-      "frozenBeforeGeometry": true,
-      "independentSamples": 16641,
-      "rawSources": [
-        {
-          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9368/17490.png",
-          "sha256": "sha256:e74758b5c166962fa7629daca97a00edd0349e7dbebb8af4d9e3c1b24c9d71a1",
-          "zoom": 15,
-          "x": 9368,
-          "y": 17490,
-          "path": "terrain-sources/terrarium-15-9368-17490.png"
-        },
-        {
-          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9368/17491.png",
-          "sha256": "sha256:c31edc8b64ff152ecd441f7a89bdab72805de54e513a36437bae559a4c2b99cf",
-          "zoom": 15,
-          "x": 9368,
-          "y": 17491,
-          "path": "terrain-sources/terrarium-15-9368-17491.png"
-        }
-      ],
-      "sourceGradeReview": {
-        "status": "pending",
-        "contactDocument": "site-review.json",
-        "contactDocumentHash": "sha256:4d5cec7f13e6cd0b1092880dad05054e209f931c0efc5610ce4832fbb3b8b4fd",
-        "notes": "Both frozen openly licensed elevation sources support contact around the main plinth. The raw Terrarium tiles reproduce all 16,641 field values, and independent GEDTM30 stays above the plinth bottom at each checked perimeter point. The public ramp surface and its rise toward the neighboring building remain unmeasured.",
-        "inspectedCaptureReportHash": "sha256:95a303d32ca71a73633c1f4c2417585711ae5b6be52e08dbc2ddf500b458ac88",
-        "inspectedFrames": [
-          {
-            "path": "matched-before-neutral-facade.png",
-            "hash": "sha256:7d7c83f80b434f03ac005f2909de50399aabae5500a11900b9a2933c041e491b",
-            "version": "before",
-            "camera": {
-              "position": [
-                0,
-                5.8,
-                35
-              ],
-              "lookAt": [
-                4.6,
-                5,
-                18.86
-              ]
-            }
-          },
-          {
-            "path": "matched-after-neutral-facade.png",
-            "hash": "sha256:699346ff3ccb82752c27a6d2ec3cc0ef1d40e8640c880204e830e58d8f9ba305",
-            "version": "after",
-            "camera": {
-              "position": [
-                0,
-                5.8,
-                35
-              ],
-              "lookAt": [
-                4.6,
-                5,
-                18.86
-              ]
-            }
-          },
-          {
-            "path": "photo-angle-representative-garden-approach.png",
-            "hash": "sha256:55d5e4b27d2fbc8ff60b29612c61a9598da0d4994991cf00f989d947d6b67714",
-            "version": "after",
-            "camera": {
-              "position": [
-                15,
-                3.4,
-                50
-              ],
-              "lookAt": [
-                0,
-                4.9,
-                21
-              ]
-            }
-          },
-          {
-            "path": "panorama-facade-and-three-openings.png",
-            "hash": "sha256:4d802558e4205a202067b550c2593e5a3814ae8ee63264ba72f4c9fcb96f9192",
-            "version": "after",
-            "camera": {
-              "position": [
-                2,
-                5.7,
-                75
-              ],
-              "lookAt": [
-                0,
-                4.75,
-                19
-              ]
-            }
-          },
-          {
-            "path": "retained-side-ramp-and-terrain.png",
-            "hash": "sha256:47cd0efd2558d766f0e82d033f118b81f53a3628296cf10349cd93e06bc19977",
-            "version": "after",
-            "camera": {
-              "position": [
-                -26,
-                4.9,
-                39
-              ],
-              "lookAt": [
-                1,
-                2.3,
-                24
-              ]
-            }
-          },
-          {
-            "path": "retained-house-plan-and-grade.png",
-            "hash": "sha256:798983921fe93188e4f7aab5566092db2a5844cf1d1a3e24aad3f53335a1686f",
-            "version": "after",
-            "camera": {
-              "position": [
-                43,
-                45,
-                -37
-              ],
-              "lookAt": [
-                1,
-                3.8,
-                0
-              ]
-            }
-          }
-        ]
-      }
-    }
+    "report": "placement-report.json",
+    "reportHash": "sha256:0d500474af033c453eb35a7dba8a5cb4f81b85fd647e32a57a1d7265ecdfb61a",
+    "notes": "The mansion covers way 387071625 with an overlap of 0.924 and a centre offset of 1.0 m, and its entrance front faces north-north-east to the garden. The part outside is the entrance ramp and the small planted beds before it; the mapped footway 128366548 runs up that ramp for 17 m, as it should. The map draws forecourt and west strip as one building (way 454554135). The new cutout frees the forecourt, so no generic block hides the ramp any more; the strip along the west side still stands as one. The ground stays within 0.7 m of the forecourt level. Nearly all of the rim ends 0.24 m or more below it, and one spot lies 0.03 m above it."
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",

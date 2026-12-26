@@ -7,11 +7,11 @@ operator section put the largest canopy over the east end and a smaller set of
 folded sails over the western galleries. White concrete gallery walls and light
 wells remain visible in the gaps. [Gehry Partners](https://www.archdaily.com/555694/fondation-louis-vuitton-gehry-partners) · [Operator plan](https://sites.fondationlouisvuitton.fr/digital/ressources/EXE_BIENVENUE-NUM-ACCESS_GF-EN.pdf)
 
-The twelve individual sail shapes follow IGN plan controls and the daylight
-silhouettes. Their glazing uses two pale silver-blue opacities with warm
+The three roof sails, the light wells and the middle terrace follow the IGN LiDAR HD
+surface model; the nine lower sails follow its edges where the roof leaves them open. Their glazing uses two pale silver-blue opacities with warm
 glulam edges and pale steel ties. The concrete is warm off-white, and the
 two dark lobby glazings use a separate opaque material. The east sail reaches
-46.19 m above the local model datum, within the engineering source’s 46 m height.
+47.18 m above the local model datum, as the laser survey does; the engineering source gives 46 m.
 [Setec](https://www.setec.fr/en/blog/projets/louis-vuitton-foundation-paris/) · [TESS](https://www.tess.fr/en/projet/fondation-louis-vuitton) · [Bauwelt engineering and daylight photographs](https://www.bauwelt.de/dl/956892/50_bis_55_Praxis_Louis_Vuitton.pdf)
 
 The venue includes a recessed west basin, the lower grotto edge and the eastern

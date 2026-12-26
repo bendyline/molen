@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bali_mandara_toll_road_southern_lanes",
-  "inputHash": "sha256:dae8f90b41765d5c9a277e01233cc136a47594b66471b935fb2fe5f3a58ec080",
-  "placementHash": "sha256:5cb7b8a17e31a1ec93cc807aa75f2a8cde4938b21eaa8ad465ab875fc14e7a33",
+  "inputHash": "sha256:13e271b957c35282c46b63b75a7eb84c2f468ffaf6c157dd3bfbade43b271d81",
+  "sourceHash": "sha256:ee86e9ab39665603bdf7d0e83cf0e3ac7302ad8f30d3fe02d0289e5530047bcd",
+  "runtimeHash": "sha256:eff53764c02b9825faeefd986bba000605c2db2d174067ab8c7e71a350409ed3",
+  "placementHash": "sha256:4fe8b04f211aab13d95c08e79a82b975ffa27b320f535df28ea83610cd580047",
   "entry": {
     "id": "bali.mandara.toll.road.southern.lanes",
     "title": "Bali Mandara Toll Road · Southern diverging lanes",
@@ -19,12 +21,12 @@
       "wikidata": "Q15071570",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "bounds": [
-      115.20751620533828,
-      -8.781389751511622,
-      115.21195540925717,
-      -8.777275609860459
+      115.20750345318082,
+      -8.781435291984703,
+      115.21197190683908,
+      -8.777221941469648
     ],
     "replaceRoads": {
       "length": 469.8793,
@@ -1176,7 +1178,45 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184614871500
+        35184614871505,
+        35184614871506,
+        35184614871596,
+        35184614871598,
+        35184614871599,
+        35184614871601,
+        35184614871602,
+        35184614871603,
+        35184614871605,
+        35184614871606,
+        35184614871608,
+        35184614872084,
+        35184614872086,
+        35184614872087,
+        35184614872089,
+        35184654526922,
+        35184654526923,
+        35184654526924,
+        35184681181902,
+        35184681182625,
+        35184776281597,
+        35184776281598,
+        35184776281599,
+        35184776281600,
+        35184776281756,
+        35184776283431,
+        35184950491196,
+        35184950491200,
+        35184950491205,
+        35184950491209,
+        35185491904402,
+        35185491904403,
+        35185491904404,
+        35185492764386,
+        35185594362438,
+        35185930025391,
+        35185930025392,
+        35185930025393,
+        35185930025394
       ]
     },
     "minLevel": 12,
@@ -1184,5 +1224,74 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "Each section follows its mapped road lines. Lane widths, pier stations, and absolute deck elevations are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bali.mandara.toll.road.southern.lanes",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bali.mandara.toll.road.southern.lanes",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 0,
+    "groundAtAnchor": -0.08,
+    "siteGrades": [],
+    "planM2": 20288,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.034,
+      "modelOutsideMapped": 0.97,
+      "centroidOffsetM": 157,
+      "buildings": [
+        {
+          "osm": "way/404200880",
+          "id": 35184776289712,
+          "areaM2": 692,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184665883503,
+        "osm": "way/293794671",
+        "kind": "service",
+        "level": "bridge",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 4.55,
+      "gapP95": 4.87,
+      "gapMax": 4.87,
+      "zeroMin": -0.08,
+      "zeroP50": 0.05,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.65
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 4.47,
+      "gapMax": 4.79,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.65
+    }
+  },
+  "notes": "The whole section stands in open water; the piles reach below sea level and nothing touches land. All decks are level at 5.45 m above the sea and meet the southern bay and the Nusa Dua viaduct without a step. The mapped bridges are no longer drawn inside the plan. The plain block that the map would put on the roof of the toll gate, way 404200880, is removed, and the model has its own gate there."
 }

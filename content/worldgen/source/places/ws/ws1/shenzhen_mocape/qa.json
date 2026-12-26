@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.shenzhen_mocape",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:915b68a7c7709ccbfeb9ea4dbfe2cad2d6a439d05f8558af73facf10cde60037",
+  "sourceHash": "sha256:ef4268743809fec6452d8649d78e5c8a4b650c60a651ed3a6268cb497db8e293",
+  "runtimeHash": "sha256:acb7dc84eda13c18502254b62ce59923c2d0d92a5245151b31daa18f8eb03504",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6abffb5abd7ba2cbbfde2ae886ed64e01a550ce22283c2f1dbac0b8d73f06380",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-front.png",
+      "shots/west-plaza.png",
+      "shots/southwest-corner.png",
+      "shots/roof-and-glass.png"
+    ],
+    "notes": "The old model had its entrance on the south side and a separate glass wing that no open photograph shows. It was drawn anew. The renders now show the leaning slab with its slanted foot, the canopy that swells out of the slab edge and lands on one foot, broad stairs beside a pale frame, and the hollow wall under the southwest corner. The turntable shows no holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:108c23d3262138ec5899e0c91a376d4f50f84d7c34184b9aa16555ae04f0e5bf",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-front.png",
+      "shots/shared/west-plaza.png",
+      "shots/shared/southwest-corner.png",
+      "shots/shared/roof-and-glass.png"
+    ],
+    "notes": "With shared materials the skin is an even pale grey with thin triangular joints; the shaded slab is darker than the sunlit canopy, as in the photographs taken in the afternoon. The underside of the canopy and the glass behind the stairs stay dark enough to read the opening from the plaza."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b579882bc80dcc612ddfe806dd82065368537de922944229ea2a3c6c7b7d4f52",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-front.png",
+      "medium-fi/west-plaza.png",
+      "medium-fi/southwest-corner.png",
+      "medium-fi/roof-and-glass.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The overhanging corner, the notch in the east side and the stone band above dark glass can be told apart at street, block and skyline distance. The joints go away at the district level while the panels keep their tone. High mode adds the shadow under the overhang; Economy still separates stone from glass by tone."
+  },
+  "captureReportHash": "sha256:6abffb5abd7ba2cbbfde2ae886ed64e01a550ce22283c2f1dbac0b8d73f06380",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "MOCAPE exterior: stone skin, leaning slab, entrance canopy and stairs, lattice glass, glazed roof field",
+    "notes": "Slab, canopy, stairs and southwest corner follow open photographs of 2017, 2023 and 2026; the plan follows the map and the 40 m are published. The heights along the roof edge are judged by eye. The other three sides and the size of the glazed roof field are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven open exterior photographs (CC BY 4.0, CC BY-SA 4.0, CC0) and four CC0 views of the hall, published text for the height and the public level, OpenStreetMap for the outline and the main entrance."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f50c7bba9fcc73da03356b97041f1f1802bb18b006b885c17677b658bf5963e1",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:481eaafcc96212441fa53a8007f6af345c21fe0baa10fe58356f66a23a9d9d0b",
+        "bytes": 31124,
+        "gzipBytes": 7349,
+        "triangles": 302,
+        "cpuBytes": 29748,
+        "gpuBytes": 29748,
+        "errorMeters": 2.8,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:741fdb790aebbe32c631b0d0754c50d4f9a29c10bbe17c07187a774dc9b8b7e2",
+        "bytes": 75292,
+        "gzipBytes": 25796,
+        "triangles": 715,
+        "cpuBytes": 69308,
+        "gpuBytes": 69308,
+        "errorMeters": 0.9,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:231ffaa1fccd74b5c77d1a00526e7e8a515ba4518b1133adb7846c5b36871130",
+        "bytes": 635772,
+        "gzipBytes": 280336,
+        "triangles": 8612,
+        "cpuBytes": 629728,
+        "gpuBytes": 629728,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:57f764f54a9c55c8b709475cde2fc684afb93ca47dfd1cae51409c7c5b011bd3",
+        "bytes": 941424,
+        "gzipBytes": 417587,
+        "triangles": 12867,
+        "cpuBytes": 935376,
+        "gpuBytes": 935376,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-front.png, shots/shared/west-plaza.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph shows the north, east or south side as a whole; they are an estimate.",
+    "The glazed roof field is estimated from photographs taken inside.",
+    "Terrain tiles are noisy here, so the paved edge of the entrance stands up to about 4 m above the ground in the southwest.",
+    "Panels are larger than the real ones; plaza, pool, sculptures and the mirrored Cloud are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:915b68a7c7709ccbfeb9ea4dbfe2cad2d6a439d05f8558af73facf10cde60037",
+    "sourceHash": "sha256:ef4268743809fec6452d8649d78e5c8a4b650c60a651ed3a6268cb497db8e293",
+    "runtimeHash": "sha256:acb7dc84eda13c18502254b62ce59923c2d0d92a5245151b31daa18f8eb03504",
+    "placementHash": "sha256:b68ead027c65799190019bc119108c9924610aad03a102a9226be92ac62bc97b",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "shenzhen.mocape",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:12fd68f53721d2a0434cac9a8302e67b95913c29227df217d3bf98a3740ecb74",
+    "notes": "Roof and canopy cover the mapped outline of way 456331569 with an overlap of 0.972, and the canopy opens to the west where the map has the main entrance. Two thirds of the rim count as floating because the stone overhangs the glass by 7 to 18 m; the glass and the walls below reach 8 m under the datum, and the lowest sampled ground is 5 m under it. No road crosses the model."
+  }
+}

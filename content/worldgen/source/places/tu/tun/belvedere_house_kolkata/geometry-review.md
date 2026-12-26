@@ -1,16 +1,9 @@
 # Belvedere House geometry and placement review
 
-Reviewed December 10, 2026. The retained Kolkata map locates the historic house and its connected wings; both stairs follow the mapped central range axis and end at the mapped estate drives. The original single oblong was refitted as a stepped Italianate house with a distinct raised central portico and east range. The south approach reproduces the two rows of six classical columns, five lower arched doors, warm timber shutters, cornice bands and broad grey-brown stair. Pale plaster, ashlar joints and green shutters distinguish the attached ranges. [CPWD restoration report](https://cpwd-qa.cpwdcld.net/documents/126193/620b23c9-2531-f363-dd8c-d84fb9ebd0de#page=31) · [South entrance photograph](https://www.telegraphindia.com/my-kolkata/news/yesterdate-this-day-from-kolkatas-past-march-21-1836/cid/2008243) · [Historic wing photograph](https://www.thestatesman.com/opinion/oddity-at-belvedere-1502724829.html)
+Reviewed December 24, 2026. The model was rebuilt from openly licensed photographs; the [open review](reference-rights/open-review.md) lists them and the estimates. The outline of OpenStreetMap way 143609614 fixes the walls. Three photographs of April 2026 give the present south front: six arches on either side of a four-column portico, one lower arched bay beyond the west end, brown shutters, dark railings, bare stone steps and the gilded lion capital. Two photographs of the north-west corner, of 2011 and 2018, give the columned pavilion, its neck, the one-storey corner, the terrace over the carriage openings and the two full storeys of the west wing. An earlier version of this page described two tiers of six columns on the south side; those columns belong to the north pavilion.
 
-The north and south stair toes register to unaltered retained elevations near 12.2 m. The north stair meets the lower terrace behind its own colonnade. A small authored-stone surface under the south steps removes a generated tree from the stair, which the cited lawn and stair photograph shows clear. The adjacent drive and landscaped parts of the estate remain. The two native tiles replace only the original connected building and preserve 51 distinct adjacent mapped buildings, including separate library buildings. [2025 lawn and stair photograph](https://indianexpress.com/article/research/capturing-history-thats-off-limits-for-public-anirban-mitra-on-his-latest-photo-collection-of-bengals-colonial-mansions-9960283/) · [Municipal conservation records](https://www.kmcgov.in/KMCPortal/downloads/HCC89_27_08_2022.pdf#page=1)
+Both stairs sit on the axis of the mapped central range and stop 2 m short of the mapped estate drives (south toe 58.7 m, north toe 38.7 m from the anchor). In the photograph of 2011 the northern stair reaches about 5 m further out than the mapped drive allows, so the model shows both of its flights shorter and steeper.
 
-The north stair, side openings and lesser wing heights are medium-fi estimates. Fine carved features and the exhibition rooms are simplified. The digital map’s campus landscaping away from the stair remains generic. The placement report records three matched final angles, with the roof-context angle tied to its earlier model and placement hashes. [Native placement review](native-placement-review.json)
+The drawn ground varies by several metres across the site while every photograph shows level lawns and paving. The site needs a grade; until then parts of the walls stand too deep or show their foundation.
 
-| Runtime detail level | Triangles |
-| --- | ---: |
-| Skyline | 700 |
-| District | 3,902 |
-| Street | 13,026 |
-| Closeup | 13,026 |
-
-Commercial imagery references were removed on 2026-12-15. Both stairs moved onto the mapped central range axis (x -0.85 m) and their toes onto the mapped estate drives (south 59.7 m, north 39 m).
+Earlier note: commercial imagery references were removed on 2026-12-15.

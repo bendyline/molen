@@ -1,5 +1,7 @@
 # Fisher Building
 
-Albert Kahn designed this office tower in New Center, Detroit. The exterior model depicts albert Kahn setback Art Deco tower, limestone and marble high-rise facade, distinguishable central roof crown.
+Albert Kahn's Art Deco tower of 1928 in New Center, Detroit. The model shows the whole block-corner complex: the 28-storey marble tower with its four setbacks and green tile roof, the two eleven-storey wings, the granite base with shop arches, the buttressed boulevard portal, and behind them the low arcade and the theatre.
 
-The measured height and L-plan organize the mesh. Window bay spacing, wing depths and minor crest ornament are estimated from exterior photographs. The unbuilt additional towers and arcade interiors are outside the exterior model.
+The plan follows OpenStreetMap and all heights follow USGS lidar. Openly licensed photographs give bays, arches, portal and colors. See `reference-rights/open-review.md`.
+
+Run `node models/generate.mjs` to rebuild and add `--check` to verify.

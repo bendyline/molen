@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:2df48b9b2550acef19101b1869f090657231c78d472bdb2c98c34ab5a9e176b9",
   "geographicReview": {
+    "inputHash": "sha256:6b18b50de5b1153a7b8402c4c1c14d4671b5756697fe4909a303b2178b4bea9e",
+    "sourceHash": "sha256:32c1d7d5e04b55c3846437f0602d0d47acde7955b4fcaf316f96ab1c532fec55",
+    "runtimeHash": "sha256:51f82295db993b6050a84426da451589e53287c59e034a6f9d94a2dca3ba3926",
+    "placementHash": "sha256:cc0436f2726ee861870dd9698d712cecb5ca943cc71ece2c4c038d1fa7bd6365",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:08a28cfcf21ea0abb4b875fd89c6e78022b14ec84a38170b4296ca49c99492b1",
-    "mapGeometryHash": "sha256:d0ea5c7612a6f65f7ebe453b6dfc185163c831eabb1c7848f5e80d00091be62c",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:82d8c78d1d94cfe15289dbdb212b6ab5fbd434cdd2dd9b77a64b3ece0912eacf",
-      "descriptorHash": "sha256:cfba64d0dcff329fecf8ef30570464889fb3759d48dc08a9c6f17e0cd3a3267d",
-      "heightfieldHash": "sha256:48d4e90d895e9c8ef910bd5e9d55f66562b8a8d864aed9b5784f87013efe5846",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 400.0409,
-      "absoluteHeightRangeMeters": [
-        338.5506,
-        405.6024
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.0005284806251211194,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Whole upper and lower wall bands, round panels, southern widened return and full roof remain visible. Coarse source ground covers small foundation edges; no main roof or whole-storey burial. Original field/frame/datum/floor0.25m and mainsections unchanged. No masks, flattening, cutout, fitted heights/pose or relocation.2023grade/vertical registration unsurveyed."
-    },
-    "groundContactVerified": false,
+    "placementId": "mubarak-mandi-eastern-courtyard-hall",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Whole original Google Open Buildings record8J4PPVQF+MVR6/GERS e66a7b2e-dce8-4d4b-be3a-566c2341e7bc, all six original full-precision corners retained at original centroid/longest-edge facing. This is the eastern court-side building, not the separate park detector. Exact historic name/ArmyHQ/MarbleHall identity unverified.22of69original2023height-data points pass the unchanged0.7presence rank and positive-height filters; source8to12m/median11m is a learned relative-height estimate, not survey/whole-roof evidence. Remaining47points do not establish absence or damage. All uniform sections, roof, storeys, facade/census/finish and2023condition are explicit original estimates. Primary2024study supports complex-wide masonry/deodar/iron and arch vocabulary only. Nominal10m horizontal/4m height-component/10degree facing allowances are authoring estimates, not measured bounds. Whole palace unfinished. Whole upper and lower wall bands, round panels, southern widened return and full roof remain visible. Coarse source ground covers small foundation edges; no main roof or whole-storey burial. Original field/frame/datum/floor0.25m and mainsections unchanged. No masks, flattening, cutout, fitted heights/pose or relocation.2023grade/vertical registration unsurveyed."
+    "report": "placement-report.json",
+    "reportHash": "sha256:7d65f7f236d415fd7be38bd10a2d44dc45c764de73bcddddd1e826e32ee896dc",
+    "notes": "The map release holds no building here, so the plan is checked against its neighbours: the long L-shaped hall runs along the eastern side of the outer court, parallel to the court road, which keeps about 16 m from its front. It stands about 0.7 m clear of the northern hall's corner, clear of the pink hall to the south, and crosses no road. The floor is tied to the court in front of its own door, and on the graded court the ground lies 0 to 0.5 m above that level along the 89 m of the front. Behind, on the step to the inner court, it stands 0.7 to 1.4 m above the floor along the long wall and up to 2.6 m behind the wing in the south. Nothing floats: the foundation ends at least 3.07 m inside the ground on both terrains, also as drawn. The height is now fixed at 399.12 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -2.42 to -0.07 m, largest gap -3.07 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -216,5 +200,204 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:6b18b50de5b1153a7b8402c4c1c14d4671b5756697fe4909a303b2178b4bea9e",
+    "sourceHash": "sha256:32c1d7d5e04b55c3846437f0602d0d47acde7955b4fcaf316f96ab1c532fec55",
+    "runtimeHash": "sha256:51f82295db993b6050a84426da451589e53287c59e034a6f9d94a2dca3ba3926",
+    "modelCheck": "88e1d7e75462da2c",
+    "replacedKnownFault": "9b50a2f39019af3d flicker",
+    "scope": "Four-centimetre inset of the concealed plaster roof cap below the existing limestone coping. The original building outline, external coping, shared materials, floors, dated scope and terrain remain as previously reviewed.",
+    "inspections": "Personally inspected seven portable, six shared-material and 23 medium-fi frames. The open reference photographs establish complex-wide pale lime, stone, muted brick and dark openings; the exact facade remains an authored estimate. Long court facade, broadened southern return and both rows of round-headed dark panels remain continuous at all four detail levels. The ivory cap follows the complete L.",
+    "captures": {
+      "portable": {
+        "reportHash": "sha256:ff87651d6f06de33cafd2117edf2f00e4c516b9605ae835d7068520d03c4a238",
+        "frames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:9f30077b87caaff327e4c3b1e22525fd3699ac5ddc5482843702e44418a26c5c"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:9833a48de896212cc669ceddbc3edcec9766fb3bc3b12c08cb44ec10c6dea5c8"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:4bf44cd5f0717c8be96c4178e2edd05cea005bfa53416b0a52dd8b01b4b876a2"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:9e05e0ddc6b3017c5910b2c9615560e545bc16535ae94f3eef778e5264b04a75"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:8de670d6c3f3208412cc6f75ab4a2593fc7f1816053860e7b0106d2488dcf422"
+          },
+          {
+            "path": "shots/whole-eastern-l-court-face.png",
+            "hash": "sha256:9f30077b87caaff327e4c3b1e22525fd3699ac5ddc5482843702e44418a26c5c"
+          },
+          {
+            "path": "shots/whole-eastern-l-rear-and-roof.png",
+            "hash": "sha256:921be93c3ca4d8c97654f9d2bd038ff13a37c61ac92f963b698012256ac7b59f"
+          }
+        ]
+      },
+      "shared": {
+        "reportHash": "sha256:ffb177a4548ab848971d0c7a4b7cca9b977e4e77977a5463b2676e0adcd7ec80",
+        "frames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:dc7d0def48fe76ce2a974dc3b590ec7ad4b5ae5d6ea85302834d7a7c7837e372"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:1c068a30159d7d416c4f6fd0239d75356ae85cd0c72b4947583c6d99c1a37f12"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:bf6fc978989bf0ed70a8cd5a40c94fe23296780e1b15c26150628b7234d7130b"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:e8c014ce7c690f1b6da367428a2e4d1af91fd9825e84a4045f355c0a5a4464cf"
+          },
+          {
+            "path": "shots/shared/whole-eastern-l-court-face.png",
+            "hash": "sha256:46f9ed0c6b731c49d3ab03cd82eda96006a85da39f904439b5c2776de5c50b3f"
+          },
+          {
+            "path": "shots/shared/whole-eastern-l-rear-and-roof.png",
+            "hash": "sha256:aa09164fa937d2df39d747b6b67c6d03f19cb66d466061d8ebd49900f9950784"
+          }
+        ]
+      },
+      "medium": {
+        "reportHash": "sha256:3d0b37f14147beaf3d3cdec4a457fb3632e86ea39ad40469bff6ca9be96ba237",
+        "frames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:433f524cd54669a85a95c151b21e8d346409cff984aae190cf6d1181de137271"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:30825f97dca4b65f24f48e74f69afe059a01c05682aae5116a072131ef0f2c87"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:4d858285d957e0105463af9fa377ead6ebba3c953f0c0f5226c7614304e511c0"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:f0c24f63c3724f8f6e7c10ea855f60aa54e588c5d71e9369c49260f1d7fd88e3"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:f21262e3ba41b2f81d040c21e1bff1aee73e2cb7dbb3dd7881bf38753a59422a"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:40880343354bec5481e195deb9b78472dbd8091c000f9995a6d67e6f80800300"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:6702fed0a57dd87a4395c994941cf750a37b4cbe0c7ac9d881bf2a54ba5b31b1"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:9cbf78b93884c8ebb7d90048288ecccfd68cca12a2719a318289177c63350719"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:f0eff3f2892c244e780fedbf3368418d692ad62fe221f3473bc4522a865ca4fd"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:27c25bee1471579e7426405c4fff5b502e6a1c1e9b0c13c2aeca2ab67547a948"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:fd1198af4bc223943e778c757d0e25917f9c10942ca23eea536073fffeff7bb6"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:1990633d4965a56a1bde5730f940beffcb09dfb518567b7130c3f49a46ac0ffb"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:ae7b4b92213d807c541183863b550cb3429fa296f59384309d2053478fddbce8"
+          },
+          {
+            "path": "medium-fi/whole-eastern-l-court-face.png",
+            "hash": "sha256:9b970b06d61352af76b5e8ed17c4507a7ce9f39fdabeb6f01a1b07b2b583465f"
+          },
+          {
+            "path": "medium-fi/whole-eastern-l-rear-and-roof.png",
+            "hash": "sha256:0c1088acab094eb33681b40fb7c73e8ec801ce23fb362773f849a5c5bde6625d"
+          },
+          {
+            "path": "medium-fi/whole-eastern-l-hall-skyline.png",
+            "hash": "sha256:87d3dba2b0665ba6767305022e88449e07b7a98b1c312aae8fcc0e5ee5c5f603"
+          },
+          {
+            "path": "medium-fi/whole-eastern-l-hall-district.png",
+            "hash": "sha256:263341c70182e8cc628445f6704908ebf168454daffd251fbe45089f2b9054b1"
+          },
+          {
+            "path": "medium-fi/whole-eastern-l-hall-street.png",
+            "hash": "sha256:f71126c64c24b0c0a1386857641243ac1aed88e4c7632f326a096ee02e4eb87a"
+          },
+          {
+            "path": "medium-fi/whole-eastern-l-hall-closeup.png",
+            "hash": "sha256:9b970b06d61352af76b5e8ed17c4507a7ce9f39fdabeb6f01a1b07b2b583465f"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:b62548faaf4bc7ca1131d49431e6ac6257acad51c84fc538deda1de6b308eba9"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:40880343354bec5481e195deb9b78472dbd8091c000f9995a6d67e6f80800300"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:4198f84933510339aa81f9ec54de0bc0e61864c43bbcc11f8d8b79f4550a9163"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:a35024b5854327eee1a6a6104b8bc15906c37ec30d7186623b737ac4ccff503d"
+          }
+        ]
+      }
+    },
+    "openReferences": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mubarak_Mandi_Complex%2C_Jammu.jpg",
+        "creator": "Pragyana Mehrotra",
+        "title": "Mubarak Mandi Complex, Jammu.jpg",
+        "date": "2008-03-03",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mubarak_Mandi_Palace_Jammu_01.jpg",
+        "creator": "J P Dutt",
+        "title": "Mubarak Mandi Palace Jammu 01.jpg",
+        "date": "2022-03-26",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jammu_-_Mubarak_Mandi.jpg",
+        "creator": "KaranKapoor1314",
+        "title": "Jammu - Mubarak Mandi.jpg",
+        "date": "2010-12-29",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
+  }
 }

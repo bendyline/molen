@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.chateau_de_hautefort",
-  "inputHash": "sha256:24a1eff6fa0c99899b8bec188c776ed6452c00e957fa26c2a8ad8ffecfbf9939",
-  "sourceHash": "sha256:618b88f2877e2f7959e8f48dafa7bd86d99dbbb52d27ef6b3cc2653460df0570",
-  "runtimeHash": "sha256:f006948ba8486f1c5f21f256fc28ad216144080b7ab5270701569f2226897a9d",
+  "inputHash": "sha256:23a44791c5ca619f2072ff5e7f64756427d3c9bebeea431f8f878bc11fc75240",
+  "sourceHash": "sha256:74e0aff68628261995740ad5ce80bceea1bc8d02e2c70c0111e2e9f1da40c764",
+  "runtimeHash": "sha256:858f86db2c7cb4f5bc48e2df9345a1c852de055597096bdf3a4587636ccfb82a",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:f28ee05f714d13b27890656f4ecfa891731bd966e665ad1243f740666a969cbd",
@@ -11,8 +11,7 @@
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:5cbb6af2bb7e2676a3a7eacdaacb06db2571744deeb6cc80dd1e9221258c0d47",
+  "placementHash": "sha256:b6301115dbbc250e6db9657943f612d6fbd1c65759253c2fab67ec75a697854d",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_limestone": {
       "path": "materials/stone_limestone.matgraph.json",
@@ -30,6 +29,10 @@
       "path": "materials/metal_copper.matgraph.json",
       "hash": "sha256:696ddbc9a7c4391a93130d01528aac9ca91945d00a02b7551b915f0bdaab1935"
     },
+    "matgraph:molen.worldgen.material.gravel": {
+      "path": "materials/gravel.matgraph.json",
+      "hash": "sha256:0783a09d97d73a088d929b62693d03bfb218162391774a0c0e19dd37556fe1ec"
+    },
     "matgraph:molen.worldgen.material.wood_plain": {
       "path": "materials/wood_plain.matgraph.json",
       "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
@@ -38,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:ebeb5523f3c109a184af3d6e0f5e7c33b238a13ff497ab789051a433fa9bb331",
+      "hash": "sha256:e1cadd24cc7a1d440e13b88267a7ee4bba123f814a8ca3836b06cc4d6745495c",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -48,44 +51,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -96,41 +100,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b524188184092b4f835d28b8d5e8165d4374aec6f01720353899000804dbeebf",
+      "hash": "sha256:42aa3ddb068fc27a93a3648a1dd3116620f31d0128b33d7e6fdf1e50cdb10d35",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -140,44 +131,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -188,41 +180,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:cf95e72cf70e0b4635cfa55087658a1e632462562654db62e3444e37765574f8",
+      "hash": "sha256:18bde027079ada1c8553d371aff195498f0b22a6af80985353aeb2651967bf29",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -232,44 +211,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -280,41 +260,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:b3833f1afa46d73048c642ed164a7eeab1f7c7ba5383bfa0533d9f4dad43eab0",
+      "hash": "sha256:8df4f1c1dbe2916c45059969cc3863d9be31c10c5a38c8c0c664f80f0592ee38",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -324,44 +291,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -372,41 +340,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/drawbridge-bretagne-tower-and-pavilion.png",
-      "hash": "sha256:19d677e8ab2e3a40288ef88ba1bf46f033049cc5be658afd21fe5f088ede7af4",
+      "hash": "sha256:4c0674ae79ab3a2039b311934ff0f829567b74db8da5ca7f004ed2d6a4fdb899",
       "camera": {
         "name": "drawbridge-bretagne-tower-and-pavilion",
         "position": [
@@ -425,44 +380,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -473,41 +429,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/open-court-balustrade-and-two-round-towers.png",
-      "hash": "sha256:1d0e8e0c59a6802f768c043fffde0cf2c11634cb75ea8ff57fb75d664535d43f",
+      "hash": "sha256:217e45a8dcbb7f3d80c788028237ba98ce0d04df06e4088c9fdc48689d88cd4a",
       "camera": {
         "name": "open-court-balustrade-and-two-round-towers",
         "position": [
@@ -526,44 +469,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -574,41 +518,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/rear-pavilions-and-slate-roofline.png",
-      "hash": "sha256:e066e956c8ccbbb3cf2ee063f70f136a888b17026abf14168e892270c09434f0",
+      "hash": "sha256:cadd2923a15e973cb944b742b437974c1492556bc923a871b2869b88badd0925",
       "camera": {
         "name": "rear-pavilions-and-slate-roofline",
         "position": [
@@ -627,44 +558,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -675,41 +607,28 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 41074
+        "draws": 8,
+        "renderedTriangles": 36164
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:74b88de20d70ca01fbaef6fbb513605b1b7c587b65e2b3cb38f36ebd3b4d8084",
+      "hash": "sha256:e2355e8695bc66cc20f980c56096f800300ceac1d91073ff7f9e0927941bc045",
       "camera": {
         "name": "placement",
         "placement": true
@@ -719,44 +638,45 @@
         "mode": "geographic-flat-terrain",
         "placementId": "chateau-de-hautefort",
         "position": [
-          -56.951950103233685,
           0,
-          -75.35634148819372
+          236.24,
+          0
         ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 41072,
+        "heading": -2.1409176021877663,
+        "meshes": 7,
+        "triangles": 36146,
         "bounds": {
           "min": [
-            -37.625412017296185,
-            -3.0077292919158936,
-            -56.29857362015173
+            -37.62541192608895,
+            223.8959705734253,
+            -56.2985736481986
           ],
           "max": [
-            56.25547787528194,
-            27.420000076293945,
-            32.6628769566305
+            56.25547674079077,
+            263.66000007629395,
+            32.662873905043824
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -37.62541192608895,
-            -3.0077292919158936,
+            223.8959705734253,
             -56.2985736481986
           ],
           "max": [
             56.25547674079077,
-            27.420000076293945,
+            263.66000007629395,
             32.662873905043824
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "cc4a4300-0b2a-4657-a34d-4cb58ebd2060",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "71076fe3-5851-4f48-a6af-071bd7fc7070",
-          "worldgen:matgraph:molen.worldgen.material.slate": "41132140-7ddd-4d11-a3c9-b7ed48c9eb1d",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "0d005a61-881f-40ff-a199-0f951e35d99a",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "6e971925-1128-49d9-8ddb-317992f4c696"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4f6b1411-025b-4e5a-92c4-8c714bf79d98",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bac33484-04c2-475f-bc73-c2bc3fd24c63",
+          "worldgen:matgraph:molen.worldgen.material.slate": "ca9074fd-f5ab-4d2d-b395-2fa69769a87d",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6f0fcd34-3493-422e-84ec-0ec2cf9146f1",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "551bf6b0-000b-4d70-b08a-30d48ef284e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "709829e9-802a-44e8-8dbc-4cb6fa44fa0c"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_hautefort"
@@ -767,36 +687,23 @@
           1.1458565595708834,
           45.26023512349781
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-de-hautefort",
-            "coordinate": [
-              1.144550760869955,
-              45.259836686646146
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-de-hautefort"
         ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 2,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 8,
-        "renderedTriangles": 41074
+        "draws": 9,
+        "renderedTriangles": 36164
       }
     }
   ],
@@ -806,8 +713,11 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": false,
-    "unchanged": true
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": true,
+    "visibleCapped": false,
+    "unchanged": false
   },
   "errors": [],
   "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."

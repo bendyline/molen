@@ -1,0 +1,103 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.the_anthem_washington_dc",
+  "inputHash": "sha256:bead38db63730d0089bc0d7fee093dd41c00699ebeacd5a359fea7664504f16b",
+  "sourceHash": "sha256:4d59a2080947d609039f2e379a864f0661fe8007640f539aff1fef6bf79cad2b",
+  "runtimeHash": "sha256:f44a6106c724d5f23c6643f630814b03273770b8a853b9347e853634b3bd7f01",
+  "placementHash": "sha256:9811bf493d0eb2cf1e6a8e94d11dff0a1dfa796651e6c23e2fa1d024f2d6993f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "the.anthem.washington.dc",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "the.anthem.washington.dc",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -48.1,
+    "baseElevation": 3.8,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 3.12,
+    "siteGrades": [],
+    "planM2": 8329,
+    "footprint": {
+      "mappedIdentity": "way/532065755",
+      "overlapIoU": 0.923,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/532065755",
+          "id": 35184904154587,
+          "areaM2": 7566,
+          "covered": 1
+        },
+        {
+          "osm": "way/532861085",
+          "id": 35184904949917,
+          "areaM2": 2315,
+          "covered": 1
+        },
+        {
+          "osm": "way/532861082",
+          "id": 35184904949914,
+          "areaM2": 1642,
+          "covered": 1
+        },
+        {
+          "osm": "way/1190613995",
+          "id": 35185562702827,
+          "areaM2": 124,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184667827614,
+        "osm": "way/295738782",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184412427752,
+        "osm": "way/40338920",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.23,
+      "gapP95": -2.06,
+      "gapMax": 5.01,
+      "zeroMin": -0.75,
+      "zeroP50": -0.23,
+      "zeroMax": 1.33,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.92,
+      "groundAtAnchor": 2.99,
+      "gapP50": -3.21,
+      "gapMax": 4.84,
+      "zeroMin": -0.71,
+      "zeroP50": -0.21,
+      "zeroMax": 1.18,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The model covers the mapped block (way 532065755) with an overlap of 0.92 and replaces all four mapped parts; nothing generic is left inside. Walls stand on the ground on all sides; only the marquee and the awnings hang free. The open terrain falls off a little early toward the channel, by up to 0.75 m, and the footing covers it. The sidewalks under the awnings stay."
+}

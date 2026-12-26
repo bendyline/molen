@@ -1,3 +1,7 @@
 # Aga Khan Museum
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. Maki's pale granite gallery building with deep angular openings, a folded auditorium cap and a fully open, glazed central court. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z faces the southwestern Aga Khan Park entrance and the Ismaili Centre beyond.
+Museum by Maki and Associates in the Aga Khan Park, Toronto, opened in 2014. The model shows the folded white granite walls, the wedge cut in front of the hexagonal auditorium cap, the roof notches, the porch with its canopy and the open court.
+
+The plan follows OpenStreetMap and the open 1 m surface model of 2023. Folds and openings come from six openly licensed photographs solved together. See `reference-rights/open-review.md`.
+
+Run `node models/generate.mjs` to rebuild and add `--check` to verify.

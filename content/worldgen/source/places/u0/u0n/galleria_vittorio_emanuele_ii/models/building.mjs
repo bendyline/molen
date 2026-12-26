@@ -441,6 +441,13 @@ const OUTER = [
   [-32.5, -82.3, 'street'],
   [-47.8, -94.9, 'plain'],
 ];
+/** Depth of the porticoes on the square; the mapped walk runs 4 to 5 m behind their front. */
+const PORTICO = 7.4;
+/** The two streets that reach the square under the wings, as x ranges, and the height of those passages. */
+const STREETS = [[-62.4, -53.4], [54.4, 63.4]],
+  PASS = 6.2;
+/** Where a front crosses one of these streets, along the front. */
+const crossing = (F, x) => STREETS.map(([a, b]) => [a - x, b - x].map((d) => d * F.along[0]).sort((p, q) => p - q)).find(([a, b]) => a > 0 && b < F.length);
 const COURTS = [
   [-37.8, 47.8, -20.4, 60.4],
   [-38.3, 24.4, -20.2, 36.7],
@@ -678,7 +685,7 @@ function eaves(out, F, y, d, detail) {
 }
 
 /** The arcaded wings on the square: end pavilions with twin windows and `n` bays of pink stone between. */
-function piazza(out, F, detail) {
+function piazza(out, F, detail, x) {
   const L = F.length,
     e = 7.6,
     n = Math.round((L - 2 * e) / 4.35),
@@ -726,11 +733,24 @@ function piazza(out, F, detail) {
   if (detail > 1) {
     // Behind the arches: the back wall with its shops, floor and ceiling of the portico.
     const p = (u, y, d) => P(u, y, d);
-    flat(out, 'stucco', F, 0, L, 0, 9, -4.6, STREET);
-    for (const u of bays) flat(out, 'glass', F, u - 1.5, u + 1.5, 0.35, 4.6, -4.5, DARK);
-    face(out, 'trim', [p(0, Y.floor, -4.6), p(L, Y.floor, -4.6), p(L, Y.floor, 0), p(0, Y.floor, 0)], UP, FLOOR);
-    face(out, 'stucco', [p(0, 8.2, -4.6), p(L, 8.2, -4.6), p(L, 8.2, 0), p(0, 8.2, 0)], DOWN, CREAM);
-    for (const u of [0, L]) face(out, 'stucco', [p(u, 0, -4.6), p(u, 0, 0), p(u, 8.2, 0), p(u, 8.2, -4.6)], [(u ? -1 : 1) * F.along[0], 0, (u ? -1 : 1) * F.along[1]], STREET);
+    const [g0, g1] = crossing(F, x);
+    flat(out, 'stucco', F, 0, g0, 0, 9, -PORTICO, STREET);
+    flat(out, 'stucco', F, g1, L, 0, 9, -PORTICO, STREET);
+    flat(out, 'stucco', F, g0, g1, PASS, 9, -PORTICO, STREET);
+    for (const u of bays) if (u + 1.7 < g0 || u - 1.7 > g1) flat(out, 'glass', F, u - 1.5, u + 1.5, 0.35, 4.6, 0.1 - PORTICO, DARK);
+    face(out, 'trim', [p(0, Y.floor, -PORTICO), p(L, Y.floor, -PORTICO), p(L, Y.floor, 0), p(0, Y.floor, 0)], UP, FLOOR);
+    face(out, 'stucco', [p(0, 8.2, -PORTICO), p(L, 8.2, -PORTICO), p(L, 8.2, 0), p(0, 8.2, 0)], DOWN, CREAM);
+    // Closed at the far end; at the near end the walk goes on into the link, past the step between the two fronts.
+    for (const u of [0, L]) {
+      const deep = (u === 0) === x < 0 ? PORTICO : x < 0 ? 0.7 : 1.5;
+      face(out, 'stucco', [p(u, 0, -deep), p(u, 0, 0), p(u, 8.2, 0), p(u, 8.2, -deep)], [(u ? -1 : 1) * F.along[0], 0, (u ? -1 : 1) * F.along[1]], STREET);
+    }
+    // The street passage behind it, from the portico to the wing's back.
+    const w0 = PORTICO,
+      w1 = F.P(0, 0, 0)[2] - 81.2;
+    for (const [u, k] of [[g0, 1], [g1, -1]]) face(out, 'stucco', [p(u, 0, -w1), p(u, 0, -w0), p(u, PASS, -w0), p(u, PASS, -w1)], [k * F.along[0], 0, k * F.along[1]], STREET);
+    face(out, 'stucco', [p(g0, PASS, -w1), p(g1, PASS, -w1), p(g1, PASS, -w0), p(g0, PASS, -w0)], DOWN, CREAM);
+    face(out, 'trim', [p(g0, Y.floor, -w1), p(g1, Y.floor, -w1), p(g1, Y.floor, -w0), p(g0, Y.floor, -w0)], UP, FLOOR);
     flat(out, 'stone', F, 0, L, -1.2, Y.floor, 0.02, SHADOW);
     for (const u of edges.slice(1, -1)) column(out, [p(u, 0, 0.12)[0], p(u, 0, 0.12)[2]], 0.46, 0, 5.4, 2, { color: PALE, tip: STONE, cap: 0.95, sides: detail > 2 ? 8 : 5 });
     flat(out, 'trim', F, e, L - e, 23, 25.8, 0.08, STONE);
@@ -767,10 +787,18 @@ function attic(out, F, detail, parts) {
 }
 
 /** An ordinary side front: shop arches below, four rows of windows over them. */
-function street(out, F, detail, shops = true) {
+function street(out, F, detail, shops = true, gate = undefined) {
   const n = Math.max(1, Math.round(F.length / 4.4)),
     w = F.length / n;
-  flat(out, 'stone', F, 0, F.length, -1.2, 7, 0, STONE);
+  if (gate && detail > 1) {
+    flat(out, 'stone', F, 0, gate[0], -1.2, 7, 0, STONE);
+    flat(out, 'stone', F, gate[1], F.length, -1.2, 7, 0, STONE);
+    flat(out, 'stone', F, ...gate, -1.2, Y.floor, 0, STONE);
+    flat(out, 'stone', F, ...gate, PASS, 7, 0, STONE);
+  } else {
+    flat(out, 'stone', F, 0, F.length, -1.2, 7, 0, STONE);
+    if (gate) flat(out, 'glass', F, ...gate, 0, PASS, 0.12, DARK);
+  }
   flat(out, 'stucco', F, 0, F.length, 7, Y.wall, 0, STREET);
   stud(out, 'trim', F, 0, F.length, 27.2, Y.wall, 0, 0.9, STONE, { bottom: true });
   if (detail < 2) {
@@ -786,7 +814,7 @@ function street(out, F, detail, shops = true) {
     if (shops) {
       const hole = arch(u, 1.45, 0, 4, 1.45, detail > 2 ? 4 : 2);
       pane(out, 'glass', F, hole, 0.06, DARK);
-    } else flat(out, 'glass', F, u - 0.9, u + 0.9, 1.6, 4.4, 0.12, DARK);
+    } else if (!gate) flat(out, 'glass', F, u - 0.9, u + 0.9, 1.6, 4.4, 0.12, DARK);
     for (const [y, Z, half] of [[8.8, 12, 0.72], [14.5, 17.3, 0.7], [19.2, 21.6, 0.65], [24.2, 25.8, 0.6]].slice(0, detail > 2 ? 4 : 3)) {
       if (detail > 2) flat(out, 'trim', F, u - half - 0.28, u + half + 0.28, y - 0.3, Z + 0.28, 0.06, PALE);
       flat(out, 'glass', F, u - half, u + half, y, Z, 0.12, WINDOW);
@@ -871,9 +899,11 @@ function scala(out, F, detail) {
     WARM = rgb('d9b98f');
   for (const i of range(5)) {
     const [a, b] = [plan[i], plan[i + 1]];
-    const G = wallFace(b, a);
+    const G = wallFace(a, b);
+    // The middle of the arch into the gallery; band and cornice stop at its frame.
+    const c = G.length / 2 + (0.65 - (plan[2][0] + plan[3][0]) / 2) * G.along[0];
+    const beside = (half) => (i === 2 ? [[0, c - half], [c + half, G.length]] : [[0, G.length]]);
     if (i === 2) {
-      const c = G.length / 2 + (0.65 - (plan[2][0] + plan[3][0]) / 2) * G.along[0];
       const gate = mouth(4.7, 0, 12.2, 4.7, 8).map(([u, y]) => [u + c, y]);
       pierced(out, 'stucco', G, 0, G.length, 0, spring, gate, 0, WARM);
       reveal(out, 'trim', G, mouth(5.2, 0, 12.2, 5.2, 8).map(([u, y]) => [u + c, y]), gate, 0.12, 0.12, PALE);
@@ -882,8 +912,8 @@ function scala(out, F, detail) {
       const u = G.length / 2;
       if (i === 1 || i === 3) pane(out, 'glass', G, arch(u, Math.min(2.6, G.length * 0.36), Y.floor, 8, Math.min(2.6, G.length * 0.36), 4), 0.08, rgb('6b5846'));
     }
-    flat(out, 'lining', G, 0, G.length, 14.2, 15.6, 0.1, PORPHYRY);
-    stud(out, 'lining', G, 0, G.length, 16, spring, 0, 0.6, PALE, { bottom: true });
+    for (const [u, v] of beside(4.85)) flat(out, 'lining', G, u, v, 14.2, 15.6, 0.1, PORPHYRY);
+    for (const [u, v] of beside(3.55)) stud(out, 'lining', G, u, v, 16, spring, 0, 0.6, PALE, { bottom: true });
   }
   const top = [mid[0], 24.2, mid[1]];
   const rim = [...plan.map(([x, z]) => [x, spring, z]), ...hole.slice(1, -1).reverse().map(([u, y]) => F.P(u, y, 0)).slice(0)];
@@ -910,7 +940,7 @@ function triumph(out, detail) {
     pane(out, 'glass', F, hole, B - mid + 0.2, rgb('8c806c'));
     if (detail) face(out, 'trim', [[-6.2, 0, B], [6.2, 0, B], [6.2, 0, mid], [-6.2, 0, mid]], UP, FLOOR);
   } else {
-    reveal(out, 'stone', F, hole, hole, 0, B - mid, STONE);
+    reveal(out, 'stone', F, hole.slice(1, -1), hole.slice(1, -1), 0, B - mid, STONE);
     face(out, 'trim', [[-6.2, Y.floor, B], [6.2, Y.floor, B], [6.2, Y.floor, mid], [-6.2, Y.floor, mid]], UP, FLOOR);
     flat(out, 'trim', F, -6.2, 6.2, -1.2, Y.floor, 0, STONE);
     for (const s of [-1, 1]) {
@@ -918,7 +948,9 @@ function triumph(out, detail) {
       flat(out, 'trim', K, 0, K.length, 14.7, 19.2, 0.12, CREAM);
       if (detail > 2) relief(out, placedFace(K, 0.14), 0.4, K.length - 0.4, 16.2, 17.4, detail, { color: STONE, dark: SHADOW, light: PALE, step: 0.9 });
       stud(out, 'trim', K, 0, K.length, 18.6, 19.3, 0, 0.7, PALE, { bottom: true });
-      pane(out, 'glass', K, arch(K.length / 2, 2.2, Y.floor, 8, 2.2, 4), 0.1, DARK);
+      const side = arch(K.length / 2, 2.2, Y.floor, 8, 2.2, 4);
+      pierced(out, 'stone', K, 0, K.length, Y.floor, open.spring, side, 0, STONE);
+      reveal(out, 'stone', K, side, side, 0, -0.6, STONE);
       for (const u of [1, K.length - 1]) stud(out, 'trim', K, u - 0.6, u + 0.6, Y.floor, 14.7, 0, 0.25, PALE);
     }
     // Coffers of its vault.
@@ -978,11 +1010,24 @@ function pier(out, detail, { B, W, mid }) {
   }
   const gate = arch(c, 2.43, Y.floor, 8.7, 2.43, detail > 2 ? 6 : 3);
   pierced(out, 'stone', F, x0, x1, -1.2, 14.7, gate, 0, CREAM);
-  reveal(out, 'stone', F, gate, gate, 0, -4, STONE);
-  pane(out, 'glass', F, gate, -4, DARK);
-  face(out, 'trim', [[c - 2.43, Y.floor, z - 4], [c + 2.43, Y.floor, z - 4], [c + 2.43, Y.floor, z], [c - 2.43, Y.floor, z]], UP, FLOOR);
+  // The room inside the pier, where the walk along the square crosses the way in from the front.
+  const room = { x0: 6.8, x1: x1 - 0.6, z0: 89.5, z1: 94.3, top: 11.7 },
+    door = arch(z - 91.9, 2.2, Y.floor, 5.8, 2.2, 4);
+  reveal(out, 'stone', F, gate, gate, 0, room.z1 - z, STONE);
+  face(out, 'trim', [[c - 2.43, Y.floor, room.z1], [c + 2.43, Y.floor, room.z1], [c + 2.43, Y.floor, z], [c - 2.43, Y.floor, z]], UP, FLOOR);
+  face(out, 'trim', [[6.2, Y.floor, room.z0], [x1 + 0.2, Y.floor, room.z0], [x1 + 0.2, Y.floor, room.z1], [6.2, Y.floor, room.z1]], UP, FLOOR);
+  face(out, 'stucco', [[room.x0, room.top, room.z0], [room.x1, room.top, room.z0], [room.x1, room.top, room.z1], [room.x0, room.top, room.z1]], DOWN, CREAM);
+  pierced(out, 'stucco', F, room.x0, room.x1, Y.floor, room.top, gate, room.z1 - z, STREET, true);
+  flat(out, 'stucco', facade([room.x0, room.z0], [1, 0]), 0, room.x1 - room.x0, Y.floor, room.top, 0, STREET);
+  const inner = wallFace([room.x0, room.z1], [room.x0, room.z0]),
+    outer = wallFace([room.x1, room.z0], [room.x1, room.z1]);
+  pierced(out, 'stucco', inner, 0, inner.length, Y.floor, room.top, arch(room.z1 - 91.9, 2.2, Y.floor, 8, 2.2, 4), 0, STREET);
+  pierced(out, 'stucco', outer, 0, outer.length, Y.floor, room.top, arch(91.9 - room.z0, 2.2, Y.floor, 5.8, 2.2, 4), 0, STREET);
   flat(out, 'stone', F, x0, x1, 14.7, 36, 0, CREAM);
-  for (const K of [S, I]) flat(out, 'stone', K, 0, K.length, -1.2, 36, 0, CREAM);
+  flat(out, 'stone', I, 0, I.length, -1.2, 36, 0, CREAM);
+  pierced(out, 'stone', S, 0, S.length, -1.2, 14.7, door, 0, CREAM);
+  flat(out, 'stone', S, 0, S.length, 14.7, 36, 0, CREAM);
+  reveal(out, 'stone', S, door, door, 0, -0.6, STONE);
   if (detail > 2) {
     reveal(out, 'trim', F, arch(c, 2.95, 8.7, 8.7, 2.95, 6), arch(c, 2.43, 8.7, 8.7, 2.43, 6), 0.2, 0.2, PALE);
     relief(out, F, c - 2.6, c + 2.6, 12.4, 14, detail, { color: STONE, dark: SHADOW, light: PALE });
@@ -1017,7 +1062,6 @@ function pier(out, detail, { B, W, mid }) {
     oculus(out, K, u, 27.7, 0.62, 0.62, detail, { color: PALE, glass: SHADOW, rim: 0.3 });
     if (detail > 2) relief(out, K, u - 3.1, u + 3.1, 29.7, 30.8, detail, { color: STONE, dark: SHADOW, light: PALE, step: 0.7 });
   }
-  if (detail > 2) win(out, S, S.length / 2, 1.2, 3, 8, detail, { head: 'round', color: PALE, glass: WINDOW, bar: SHADOW, frame: 0.4, bars: [1, 3], sill: false });
   // Upper entablature over the columns.
   const upper = [[W - 0.1, B], [W - 0.1, 98.4], [x0, 98.4], [x0, mid]].reverse();
   sweep(out, 'trim', upper, [[-1.1, 31.3], [0, 31.3], [0, 32.6], [0.12, 32.6], [0.12, 35.3]], CREAM, { closed: false });
@@ -1040,6 +1084,12 @@ function link(out, x0, x1, front, inner, detail) {
   const [a, b] = inner > 0 ? [Math.min(C[0] + h, x0), x1] : [x0, Math.max(C[0] - h, x1)];
   flat(out, 'stone', U, 0, L, 9.4, 24.6, 0, CREAM);
   cap(out, 'trim', rect(a, 81.9, b, 87), 24, DECK);
+  // The outer side of the gallery's wall where it rises over this terrace, up to the foot of the glass.
+  const side = inner > 0 ? 1 : -1,
+    e = C[0] + side * h,
+    foot = e - side * 0.95;
+  face(out, 'stone', [[e, 23.9, 81.9], [e, 23.9, 87], [e, Y.deck, 87], [e, Y.deck, 81.9]], [side, 0, 0], CREAM);
+  face(out, 'trim', [[e, Y.deck, 81.9], [foot, Y.deck, 81.9], [foot, Y.deck, 87], [e, Y.deck, 87]], UP, DECK);
   stud(out, 'trim', U, 0, L, 23, 24.8, -0.5, 0.35, PALE, { bottom: true });
   face(out, 'trim', [[x0, 24, 86.5], [x1, 24, 86.5], [x1, 24.8, 86.5], [x0, 24.8, 86.5]], [0, 0, -1], PALE);
   cap(out, 'trim', rect(x0, 86.9, x1, front), 9.6, DECK);
@@ -1053,7 +1103,8 @@ function link(out, x0, x1, front, inner, detail) {
     return stud(out, 'trim', F, 0, L, 9.6, 10.8, -0.4, 0, PALE);
   }
   balustrade(out, [[x0, front], [x1, front]], 9.7, 1.1, detail, { color: PALE, dark: SHADOW, thick: 0.35 });
-  const half = w / 2 - 0.55;
+  const half = w / 2 - 0.55,
+    deep = PORTICO - 0.4;
   for (const i of range(n)) {
     const u = (i + 0.5) * w,
       hole = arch(u, half, 0, 5.3, half, detail > 2 ? 6 : 3);
@@ -1061,15 +1112,14 @@ function link(out, x0, x1, front, inner, detail) {
     reveal(out, 'stone', F, hole, hole, 0, -0.9, STONE);
     pane(out, 'trim', F, arch(u, half - 0.02, 3, 5.3, half, detail > 2 ? 6 : 3), -0.5, inner < 0 ? BLIND : WHITE);
     if (i) column(out, [x0 + i * w, front + 0.1], 0.45, 0, 5.3, 2, { color: PALE, tip: STONE, cap: 0.95, sides: detail > 2 ? 8 : 5 });
-    flat(out, 'glass', F, u - 1.5, u + 1.5, 0.35, 4.6, -4.5, DARK);
+    flat(out, 'glass', F, u - 1.5, u + 1.5, 0.35, 4.6, 0.1 - deep, DARK);
     win(out, U, u, 10.4, 2.6, 5.4, detail, { head: 'round', color: PALE, glass: WINDOW, bar: SHADOW, frame: 0.4, bars: [1, 1], sill: false });
     for (const s of [-1, 1]) win(out, U, u + s * w * 0.24, 17.8, 1.5, 4, detail, { head: 'round', color: PALE, glass: WINDOW, bar: SHADOW, frame: 0.24, bars: [1, 1], sill: false });
   }
   flat(out, 'stone', F, 0, L, -1.2, Y.floor, 0.02, SHADOW);
-  flat(out, 'stucco', F, 0, L, 0, 9.4, -4.6, STREET);
-  face(out, 'trim', [[x0, Y.floor, front - 4.6], [x1, Y.floor, front - 4.6], [x1, Y.floor, front], [x0, Y.floor, front]], UP, FLOOR);
-  face(out, 'stucco', [[x0, 8.6, front - 4.6], [x1, 8.6, front - 4.6], [x1, 8.6, front], [x0, 8.6, front]], DOWN, CREAM);
-  for (const [x, s] of [[x0, 1], [x1, -1]]) face(out, 'stucco', [[x, 0, front - 4.6], [x, 0, front], [x, 8.6, front], [x, 8.6, front - 4.6]], [s, 0, 0], STREET);
+  flat(out, 'stucco', F, 0, L, 0, 9.4, -deep, STREET);
+  face(out, 'trim', [[x0, Y.floor, front - deep], [x1, Y.floor, front - deep], [x1, Y.floor, front], [x0, Y.floor, front]], UP, FLOOR);
+  face(out, 'stucco', [[x0, 8.6, front - deep], [x1, 8.6, front - deep], [x1, 8.6, front], [x0, 8.6, front]], DOWN, CREAM);
   stud(out, 'trim', U, 0, L, 16.6, 17, 0, 0.3, PALE, { bottom: true });
 }
 
@@ -1091,8 +1141,8 @@ function build(out, detail) {
     const [X, Z] = OUTER[(i + 1) % OUTER.length];
     const F = wallFace([x, z], [X, Z]);
     if (kind === 'street') street(out, F, detail);
-    if (kind === 'plain') street(out, F, Math.min(detail, F.length > 9 ? 3 : 1), false);
-    if (kind === 'piazza') piazza(out, F, detail);
+    if (kind === 'plain') street(out, F, Math.min(detail, F.length > 9 ? 3 : 1), false, z === 81.2 ? crossing(F, x) : undefined);
+    if (kind === 'piazza') piazza(out, F, detail, x);
     if (kind === 'scala') scala(out, F, detail);
     if (kind === 'none')
       for (const [a, b] of [[x, C[0] - h], [C[0] + h, X]]) {
@@ -1102,9 +1152,14 @@ function build(out, detail) {
         face(out, 'trim', [[a, Y.wall, z - 0.5], [b, Y.wall, z - 0.5], [b, Y.wall, z], [a, Y.wall, z]], UP, STONE);
       }
     if (kind === 'side') {
-      const [a, b] = x < 0 ? [0, 4.6] : [F.length - 4.6, F.length];
+      const [a, b] = x < 0 ? [0, PORTICO] : [F.length - PORTICO, F.length];
       for (const [y, top] of [[8.2, Y.deck], [Y.deck, Y.wall]]) flat(out, 'stone', F, 0, F.length, y, top, 0, CREAM);
-      flat(out, 'stone', F, a, b, -1.2, 8.2, 0, CREAM);
+      if (detail < 2) flat(out, 'stone', F, a, b, -1.2, 8.2, 0, CREAM);
+      else {
+        const [p, q] = x < 0 ? [0, 0.7] : [F.length - 1.5, F.length];
+        flat(out, 'stone', F, p, q, -1.2, 8.2, 0, CREAM);
+        flat(out, 'stone', F, a ? a : q, a ? p : b, -1.2, Y.floor, 0, CREAM);
+      }
       flat(out, 'stone', F, a ? 0 : b, a || F.length, -1.2, 8.2, 0, CREAM);
       eaves(out, F, Y.wall, 1.7, detail);
       const u = x < 0 ? 3.8 : F.length - 3.8;

@@ -1,0 +1,128 @@
+{
+  "format": "molen/las-vegas-north-strip-terrain-update@1",
+  "upstream": {
+    "descriptorUrl": "https://molen.dev/play/world-explorer/terrain/las-vegas/terrain-package.json",
+    "descriptorHash": "sha256:53d04c8e81264b3731eae858fb599c4e2a14d1a6fcc866b572c637d44522f2ae",
+    "archiveHash": "sha256:81908aa23887d744ad89038472824e7ebe121f6b917863a6b063b0fc70c1e4a4",
+    "providerUrl": "https://build.protomaps.com/20261208.pmtiles",
+    "repositoryCommit": "119f5eae09803de6e2e08ee14ab6397bb2b3025d",
+    "repositoryDirectory": "examples/world-explorer/public/terrain/las-vegas"
+  },
+  "license": {
+    "name": "ODbL-1.0",
+    "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "credit": "© OpenStreetMap contributors via Protomaps"
+  },
+  "fontainebleau": {
+    "OSM": [
+      {
+        "id": 1232331978,
+        "version": 8,
+        "points": [[-115.1574186, 36.1370509], [-115.1574163, 36.1380557]],
+        "tags": {
+          "access": "private",
+          "covered": "yes",
+          "highway": "unclassified",
+          "lanes": "2",
+          "name": "Avenue Fontainebleau",
+          "name:signed": "yes",
+          "surface": "asphalt"
+        }
+      },
+      {
+        "id": 1418135382,
+        "version": 6,
+        "points": [
+          [-115.1574388, 36.1362463],
+          [-115.157435, 36.1363092],
+          [-115.1574288, 36.1364138],
+          [-115.1574175, 36.1364793],
+          [-115.1574186, 36.1370509]
+        ],
+        "tags": {
+          "access": "private",
+          "covered": "no",
+          "highway": "unclassified",
+          "lanes": "2",
+          "name": "Avenue Fontainebleau",
+          "name:signed": "yes",
+          "surface": "asphalt"
+        }
+      }
+    ],
+    "roof": {
+      "id": 1418135381,
+      "version": 1,
+      "tags": {
+        "building": "roof",
+        "layer": "1"
+      },
+      "points": [
+        [-115.1574727, 36.1370501],
+        [-115.1574186, 36.1370509],
+        [-115.1573684, 36.1370501],
+        [-115.1573635, 36.1380544],
+        [-115.1574163, 36.1380557],
+        [-115.1574599, 36.138056],
+        [-115.1574727, 36.1370501]
+      ]
+    },
+    "nominalClearance": {
+      "upper": 4.85,
+      "under": 4.45,
+      "rule": "Conventional 14.5 ft nominal clearance approximation for the separately mapped two-lane covered corridor, plus 0.4 m shallow fascia. Plan is versioned ODbL roof way 1418135381 v1. No survey of clearance or construction thickness is known."
+    },
+    "overrideFile": "vector-tile-overrides.pmtiles",
+    "overrideHash": "sha256:fab33f0a992f9f8adc1919067729304b4d197aa7c1c8fe42a475b88a93986b5a",
+    "resultHash": "sha256:03ab3ed362b2433e15b7484cc8ffd0818bff4944fc9faa75f875aa2d4adb57ad",
+    "changedTiles": [
+      {
+        "z": 14,
+        "x": 2951,
+        "y": 6425,
+        "before": "sha256:dd40cfc9ecac45c76bb8873bc899f5e476d7238306f529e309890bd0780f93ca",
+        "after": "sha256:aa3a60bb5b7d738e619be4bea1d7510c006b248ebffb72d72f2f0d6bb937ffac"
+      },
+      {
+        "z": 14,
+        "x": 2951,
+        "y": 6426,
+        "before": "sha256:e4e96bb0c944ea22a45da63cb86021840b58b7b69d0bfd9e691b817e0a72539a",
+        "after": "sha256:cd327ed2373c1d894f5016755ca00031254be7f01f34443c5634a94845c91317"
+      },
+      {
+        "z": 15,
+        "x": 5902,
+        "y": 12851,
+        "before": "sha256:e956bcd3b546b48532ea9a0cfaf6c684d178deebedcce4b37f5f101cc34f4497",
+        "after": "sha256:f52a594e7f8b6ace232454326cd53103379337b5972c95e260cf741541593394"
+      },
+      {
+        "z": 15,
+        "x": 5902,
+        "y": 12852,
+        "before": "sha256:508314a65e6203ada98dc151d134c1f3b9b56bf78e7a7401006eb23ed35963f4",
+        "after": "sha256:e578ea5e1d0d40c3a676ef50c64ee4f0f1c8da8c028cd873818989b1a684abb5"
+      }
+    ]
+  },
+  "encore": {
+    "level": 15,
+    "children": [[5900, 12852], [5900, 12853], [5901, 12852], [5901, 12853]],
+    "parentAt14": [2950, 6426],
+    "sourceWays": [
+      {
+        "id": 27910891,
+        "version": 22
+      },
+      {
+        "id": 135291730,
+        "version": 19
+      }
+    ],
+    "source": "Retain exact upstream building and place layers from four unmodified Protomaps z15 payloads",
+    "outputBounds": [-115.1806640625, 36.12012758978146, -115.15869140625001, 36.13787471840729],
+    "outputHash": "sha256:2e6cc6642e8c0733669260ccf0d406b2b18fa4fba1184d9428ecae8051c99158",
+    "outputName": "encore-one-parent-z15.pmtiles"
+  }
+}

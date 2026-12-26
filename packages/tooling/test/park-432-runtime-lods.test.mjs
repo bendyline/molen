@@ -79,7 +79,6 @@ it('retains the reproducible detailed source master and independently mapped sig
     N = Math.sin(frame.heading);
   expect(E).toBeGreaterThan(0);
   expect(N).toBeGreaterThan(0);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.mapGeometrySource).toBe('map-frame.json');
 });
 it('preserves all five genuinely open wind levels, cylindrical cores, grounded podium and complete flat roof at every browser level', async () => {

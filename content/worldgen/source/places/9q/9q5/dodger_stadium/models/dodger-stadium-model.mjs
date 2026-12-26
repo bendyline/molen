@@ -59,6 +59,8 @@ const xyz = ([x, z], y) => [x, y, z];
 const length = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const mean = (ring) => [0, 1].map((i) => ring.reduce((sum, p) => sum + p[i], 0) / ring.length);
 const yField = 0.3;
+// Fence, track edge and the front of the stand reach this far down, below the ground beside the field.
+const footing = -0.6;
 
 function ground(x, z) {
   const u = (x - field.origin[0]) / field.stepMeters;
@@ -196,6 +198,16 @@ function playingField(out, lod) {
   const [x, z] = mean(turf);
   const track = turf.map(([u, v]) => [mix(x, u, 1.073), mix(z, v, 1.073)]);
   fill(out, 'field', track, yField - 0.03, colors.track, [turf]);
+  for (const [i, a] of lod > 1 ? track.entries() : []) {
+    const b = track[(i + 1) % track.length];
+    ribbon(
+      out,
+      'field',
+      [xyz(a, footing), xyz(b, footing), xyz(b, yField - 0.03), xyz(a, yField - 0.03)],
+      [(a[0] + b[0]) / 2 - x, 0, (a[1] + b[1]) / 2 - z],
+      colors.track,
+    );
+  }
   if (lod === 0) fill(out, 'field', turf, yField, colors.grass);
   else {
     const stripeWidth = lod > 1 ? 8.25 : 14.1;
@@ -264,14 +276,14 @@ function playingField(out, lod) {
     ribbon(
       out,
       'metal',
-      [xyz(a, yField - 0.08), xyz(b, yField - 0.08), xyz(b, yField + h), xyz(a, yField + h)],
+      [xyz(a, footing), xyz(b, footing), xyz(b, yField + h), xyz(a, yField + h)],
       toField,
       colors.rail,
     );
     ribbon(
       out,
       'metal',
-      [xyz(b, yField - 0.08), xyz(a, yField - 0.08), xyz(a, yField + h), xyz(b, yField + h)],
+      [xyz(b, footing), xyz(a, footing), xyz(a, yField + h), xyz(b, yField + h)],
       toField.map((v) => -v),
       colors.wallBlue,
     );
@@ -399,7 +411,17 @@ function tier(out, a, b, definition, lod, aisle) {
   );
 }
 
-function standWall(out, a, b, height, lod) {
+const bandHeights = [6.8, 14.8, 23.1, 31.5, 40.8];
+/** The heights at which the outer wall of a section carries a horizontal band. */
+function bandsOf({ a, b, rows }) {
+  const height = rows.at(-1).top + 0.19;
+  const top = Math.min(tierHeight(a, height, 1), tierHeight(b, height, 1));
+  const base = Math.min(ground(...a.high), ground(...b.high)) - 0.75;
+  return bandHeights.filter((h) => h <= top + 0.06 && h >= base + 0.18);
+}
+
+function standWall(out, slice, neighbors, height, lod) {
+  const { a, b } = slice;
   const [x, z] = a.high,
     [u, v] = b.high;
   const baseA = ground(x, z) - 0.75,
@@ -419,15 +441,47 @@ function standWall(out, a, b, height, lod) {
   const façade = (p) => [p[0] + (normal[0] * 0.36) / n, p[1] + (normal[2] * 0.36) / n];
   const ap = façade(a.high),
     bp = façade(b.high);
-  for (const h of [6.8, 14.8, 23.1, 31.5, 40.8]) {
-    if (h > Math.min(topA, topB) + 0.06 || h < Math.min(baseA, baseB) + 0.18) continue;
+  const beside = neighbors.map((other) => (other ? bandsOf(other) : []));
+  for (const h of bandsOf(slice)) {
+    const color = h > 36 ? colors.roof : colors.wallBlue;
+    // The topmost band ends level with the wall that carries it.
+    const [riseA, riseB] = [Math.min(h + 0.42, topA), Math.min(h + 0.42, topB)];
     ribbon(
       out,
       'metal',
-      [xyz(ap, h - 0.47), xyz(bp, h - 0.47), xyz(bp, h + 0.42), xyz(ap, h + 0.42)],
+      [xyz(ap, h - 0.47), xyz(bp, h - 0.47), xyz(bp, riseB), xyz(ap, riseA)],
       normal,
-      h > 36 ? colors.roof : colors.wallBlue,
+      color,
     );
+    if (lod < 2) continue;
+    for (const [yA, yB, side] of [
+      [h - 0.47, h - 0.47, -1],
+      [riseA, riseB, 1],
+    ])
+      ribbon(
+        out,
+        'metal',
+        [xyz(ap, yA), xyz(bp, yB), xyz(b.high, yB), xyz(a.high, yA)],
+        [0, side, 0],
+        color,
+      );
+    for (const [k, inner, outer, rise, sign] of [
+      [0, a.high, ap, riseA, -1],
+      [1, b.high, bp, riseB, 1],
+    ])
+      if (!beside[k].includes(h))
+        ribbon(
+          out,
+          'metal',
+          [
+            xyz(inner, h - 0.47),
+            xyz(outer, h - 0.47),
+            xyz(outer, rise),
+            xyz(inner, rise),
+          ],
+          [sign * (b.high[0] - a.high[0]), 0, sign * (b.high[1] - a.high[1])],
+          color,
+        );
   }
   if (lod < 2) return;
   const wide = length(a.high, b.high);
@@ -442,7 +496,7 @@ function standWall(out, a, b, height, lod) {
   box(local, 'concrete', [-pier, lo - 0.6, 0.21], [pier, hi - 0.22, 0.86], colors.riser);
 }
 
-function upperCanopy(out, a, b, lod, index) {
+function upperCanopy(out, a, b, lod, index, open) {
   const yA = tierHeight(a, 41.88, 1) + 4.27,
     yB = tierHeight(b, 41.88, 1) + 4.27;
   const points = (s, y) => [
@@ -462,6 +516,25 @@ function upperCanopy(out, a, b, lod, index) {
     colors.steel,
   );
   ribbon(out, 'roof', [dip(bf), dip(af), dip(ar), dip(br)], [0, -1, 0], colors.roof);
+  ribbon(
+    out,
+    'roof',
+    [dip(ar), dip(br), br, ar],
+    [ar[0] - bowlCenter[0], 0, ar[2] - bowlCenter[1]],
+    colors.steel,
+  );
+  for (const [k, front, rear, sign] of [
+    [0, af, ar, -1],
+    [1, bf, br, 1],
+  ])
+    if (open[k])
+      ribbon(
+        out,
+        'roof',
+        [dip(front), dip(rear), rear, front],
+        [sign * (br[0] - ar[0]), 0, sign * (br[2] - ar[2])],
+        colors.steel,
+      );
   if (index % (lod === 3 ? 4 : 2) === 0) {
     const [x, z] = blend(a.low, a.high, 0.99);
     box(
@@ -490,6 +563,19 @@ function enclosedSection(out, a, b, rows, lod) {
     up,
     colors.concrete,
   );
+  if (lod > 1)
+    ribbon(
+      out,
+      'concrete',
+      [
+        standPoint(a, apron, footing),
+        standPoint(b, apron, footing),
+        standPoint(b, apron, 0.42),
+        standPoint(a, apron, 0.42),
+      ],
+      n,
+      colors.concrete,
+    );
   for (let i = 1; i < rows.length; i++) {
     const lower = rows[i - 1];
     const upper = rows[i];
@@ -551,15 +637,26 @@ function enclosedSection(out, a, b, rows, lod) {
   }
 }
 
-function tierEnds(out, a, b, rows, lastRows, nextRows) {
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
-    for (const [station, limit, sign] of [
-      [a, lastRows, -1],
-      [b, nextRows, 1],
-    ]) {
-      if (i < limit) continue;
-      const outward = [sign * (b.high[0] - a.high[0]), 0, sign * (b.high[1] - a.high[1])];
+/** A plain end wall from a straight edge of the stand down into the hillside, which sags below that edge. */
+function hillsideWall(out, from, to, outward, lod) {
+  const cuts = lod ? 4 : 1;
+  const top = (s) => from.map((v, axis) => mix(v, to[axis], s));
+  const foot = ([x, y, z]) => [x, Math.min(y - 0.1, ground(x, z) - 1), z];
+  for (let k = 0; k < cuts; k++) {
+    const p = top(k / cuts),
+      q = top((k + 1) / cuts);
+    ribbon(out, 'concrete', [p, q, foot(q), foot(p)], outward, colors.concrete);
+  }
+}
+
+function tierEnds(out, a, b, rows, lastRows, nextRows, lod) {
+  for (const [station, limit, sign] of [
+    [a, lastRows, -1],
+    [b, nextRows, 1],
+  ]) {
+    const outward = [sign * (b.high[0] - a.high[0]), 0, sign * (b.high[1] - a.high[1])];
+    for (let i = limit; i < rows.length; i++) {
+      const row = rows[i];
       const lower = rows[i - 1];
       const outside = [
         standPoint(station, row.front, row.bottom),
@@ -567,9 +664,74 @@ function tierEnds(out, a, b, rows, lastRows, nextRows) {
         standPoint(station, row.back, lower ? lower.top : ground(...station.high)),
         standPoint(station, row.front, lower ? lower.bottom : 0.48),
       ];
-      ribbon(out, 'concrete', outside, outward, colors.concrete);
+      const steps = lod > 1 ? row.counts[lod] : 1;
+      const at = (k, h) =>
+        standPoint(
+          station,
+          mix(row.front, row.back, k / steps),
+          mix(row.bottom, row.top, h / steps),
+        );
+      const under = (k) => outside[3].map((v, axis) => mix(v, outside[2][axis], k / steps));
+      for (let k = 0; k < steps; k++) {
+        ribbon(
+          out,
+          'concrete',
+          [at(k, k), at(k + 1, k + 1), under(k + 1), under(k)],
+          outward,
+          colors.concrete,
+        );
+        if (lod < 2) continue;
+        const step = [at(k, k), at(k, k + 1), at(k + 1, k + 1)];
+        const n = normalFor(...step);
+        const dot = n[0] * outward[0] + n[2] * outward[2];
+        polygon(out, 'concrete', step, dot < 0 ? n.map((v) => -v) : n, colors.concrete);
+      }
+      if (!lower) hillsideWall(out, outside[3], outside[2], outward, lod);
     }
+    const last = rows.at(-1);
+    if (limit > 0 && limit < rows.length && last.back < 1) {
+      const deck = rows[limit - 1].top - 0.35;
+      ribbon(
+        out,
+        'concrete',
+        [
+          standPoint(station, last.back, last.top - 0.05),
+          standPoint(station, 1, last.top + 0.19),
+          standPoint(station, 1, deck),
+          standPoint(station, last.back, deck),
+        ],
+        outward,
+        colors.concrete,
+      );
+    }
+    if (limit === 0 && last.back < 1)
+      hillsideWall(
+        out,
+        standPoint(station, last.back, last.top - 0.05),
+        standPoint(station, 1, last.top + 0.19),
+        outward,
+        lod,
+      );
   }
+}
+
+/** Closes the stand from below, just under the hillside it stands on. */
+function underside(out, a, b, lod) {
+  const parts = lod > 1 ? 10 : 4;
+  const drop = lod > 1 ? 1.1 : 1.6;
+  const under = (station, i) => {
+    const t = mix(-0.048, 1, i / parts);
+    const p = blend(station.low, station.high, t);
+    return xyz(p, Math.min(ground(...p), tierHeight(station, 0, t)) - drop);
+  };
+  for (let i = 0; i < parts; i++)
+    ribbon(
+      out,
+      'concrete',
+      [under(a, i), under(b, i), under(b, i + 1), under(a, i + 1)],
+      [0, -1, 0],
+      colors.concrete,
+    );
 }
 
 function seatBowl(out, lod) {
@@ -584,10 +746,13 @@ function seatBowl(out, lod) {
     const aisle = lod > 1 && i % (lod === 3 ? 7 : 6) === 0;
     for (const row of rows) tier(out, a, b, row, lod, aisle);
     enclosedSection(out, a, b, rows, lod);
-    tierEnds(out, a, b, rows, slices[i - 1]?.rows.length ?? 0, slices[i + 1]?.rows.length ?? 0);
+    if (lod > 0) underside(out, a, b, lod);
+    tierEnds(out, a, b, rows, slices[i - 1]?.rows.length ?? 0, slices[i + 1]?.rows.length ?? 0, lod);
     const topY = rows.at(-1).top + 0.19;
-    standWall(out, a, b, topY, lod);
-    if (angle < 63) upperCanopy(out, a, b, lod, i);
+    standWall(out, slices[i], [slices[i - 1], slices[i + 1]], topY, lod);
+    const covered = (slice) => slice !== undefined && slice.angle < 63;
+    if (angle < 63)
+      upperCanopy(out, a, b, lod, i, [!covered(slices[i - 1]), !covered(slices[i + 1])]);
     if (lod > 0 && angle < 20) {
       const f = 0.78;
       const n = [bowlCenter[0] - a.low[0], 0, bowlCenter[1] - a.low[1]];
@@ -620,6 +785,17 @@ function pavilion(out, id, outward, lod) {
   const rowCount = [1, 4, 8, 15][lod];
   const top = 7.6;
   fill(out, 'concrete', ring, yField + 0.46, colors.concrete);
+  // The floor slab stands on a plain foundation wall that reaches below the lowest ground around it.
+  for (const [i, a] of lod ? ring.entries() : []) {
+    const b = ring[(i + 1) % ring.length];
+    ribbon(
+      out,
+      'concrete',
+      [xyz(a, -0.8), xyz(b, -0.8), xyz(b, yField + 0.46), xyz(a, yField + 0.46)],
+      [(a[0] + b[0]) / 2 - origin[0], 0, (a[1] + b[1]) / 2 - origin[1]],
+      colors.concrete,
+    );
+  }
   for (let i = 0; i < rowCount; i++) {
     const z0 = mix(near, far, i / rowCount);
     const z1 = mix(near, far, (i + 1) / rowCount);
@@ -651,6 +827,41 @@ function pavilion(out, id, outward, lod) {
         [0, 0, -1],
         colors.riser,
       );
+    if (lod < 1) continue;
+    const nextInset = 2.4 * Math.abs((i + 1) / rowCount - 0.5);
+    const floor = yField + 0.4;
+    for (const [edge, side] of [
+      [left, -1],
+      [right, 1],
+    ]) {
+      const x = edge - side * inset;
+      const next = edge - side * nextInset;
+      ribbon(
+        local,
+        'concrete',
+        [
+          [x, floor, z0],
+          [x, floor, z1],
+          [x, y1, z1],
+          [x, y1, z0],
+        ],
+        [side, 0, 0],
+        colors.riser,
+      );
+      if (lod > 1 && i + 1 < rowCount)
+        ribbon(
+          local,
+          'concrete',
+          [
+            [x, floor, z1],
+            [next, floor, z1],
+            [next, y1, z1],
+            [x, y1, z1],
+          ],
+          [0, 0, (next - x) * side > 0 ? -1 : 1],
+          colors.riser,
+        );
+    }
   }
   box(
     local,
@@ -678,6 +889,17 @@ function pavilion(out, id, outward, lod) {
         [0, -1, 0],
         colors.roof,
       );
+      const edges = [
+        [0, [0, 0, -1]],
+        [1, [1, 0, 0]],
+        [2, [0, 0, 1]],
+        [3, [-1, 0, 0]],
+      ];
+      for (const [k, n] of lod > 1 ? edges : []) {
+        const [q, r] = [p[k], p[(k + 1) % 4]];
+        const under = ([x, y, z]) => [x, y - 0.17, z];
+        ribbon(local, 'roof', [under(q), under(r), r, q], n, colors.steel);
+      }
       box(local, 'metal', [a + 0.3, 7.64, far - 0.65], [a + 0.61, 11.0, far - 0.18], colors.steel);
     }
   }
@@ -716,7 +938,7 @@ function scoreboard(out, point, facing, lod) {
     box(local, 'concrete', [x - 0.34, 2.3, -0.7], [x + 0.34, 17.63, 0.35], colors.steel);
   if (lod > 0) {
     box(local, 'color', [-8.9, 19.35, 1.18], [1.0, 22.72, 1.205], colors.scoreBlue);
-    for (let i = 0; i < 4; i++)
+    for (let i = 0; i < (lod > 1 ? 4 : 2); i++)
       box(
         local,
         'color',
@@ -745,7 +967,7 @@ function floodlight(out, position, facing, mastTop, lod) {
   );
   if (lod === 0) return;
   const rows = lod === 1 ? 2 : 3,
-    count = [0, 11, 18, 26][lod];
+    count = [0, 4, 18, 26][lod];
   for (let row = 0; row < rows; row++) {
     const y = mastTop - 4.04 + row * 1.33;
     for (let i = 0; i < count; i++) {
@@ -783,14 +1005,14 @@ function outfield(out, lod) {
   if (lod > 0) box(plaza, 'metal', [-10.4, 7.4, 0.25], [10.4, 8.27, 4.85], colors.navy);
 }
 
-function dugouts(out) {
+function dugouts(out, lod) {
   for (const side of [-1, 1]) {
     const p = fieldPoint(42.1 * side, 26);
     const facing = [bowlCenter[0] - p[0], bowlCenter[1] - p[1]];
     const local = oriented(out, frame(p, facing));
     box(local, 'concrete', [-11.0, 0.12, -2.0], [11.0, 0.86, 2.6], colors.concrete);
     box(local, 'roof', [-11.8, 1.71, -2.15], [11.8, 2.25, 2.4], colors.wallBlue);
-    for (const x of [-11.5, -3.7, 3.7, 11.5])
+    for (const x of lod > 1 ? [-11.5, -3.7, 3.7, 11.5] : [])
       box(local, 'metal', [x - 0.13, 0.8, 2.0], [x + 0.13, 1.8, 2.25], colors.steel);
   }
 }
@@ -798,7 +1020,7 @@ function dugouts(out) {
 function draw(out, lod) {
   playingField(out, lod);
   seatBowl(out, lod);
-  if (lod > 0) dugouts(out);
+  if (lod > 0) dugouts(out, lod);
   outfield(out, lod);
   for (const [point, height] of [
     [[-101, -24], 60.5],

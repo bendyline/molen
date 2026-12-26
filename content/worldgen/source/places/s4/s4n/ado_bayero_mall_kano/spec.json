@@ -6,35 +6,36 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 8.53421,
-    "latitude": 11.97778
+    "longitude": 8.5348712,
+    "latitude": 11.9780331
   },
-  "visualBrief": "Low tan broad-span double-anchor shopping complex. Raised pale portico over glazed central doors. Shallow industrial roofs and side retail frontage.",
+  "visualBrief": "Three joined, low shopping halls in a broken line, with shop fronts on the parking side, a tall glazed entrance on the bowed middle and rows of solar panels on the north roof.",
   "size": [
-    205,
-    14.319999605417252,
-    124.99999618530273
+    331.89776611328125,
+    21.199999809265137,
+    125.72253799438477
   ],
   "actualBounds": {
     "min": [
-      -102.5,
-      -0.41999998688697815,
-      -65.55999755859375
+      -166.59776306152344,
+      -8,
+      -67.95916748046875
     ],
     "max": [
-      102.5,
-      13.899999618530273,
-      59.439998626708984
+      165.3000030517578,
+      13.199999809265137,
+      57.763370513916016
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal main approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the parking side, east",
+    "origin": "Center of the middle building at entrance level"
   },
   "sourceFacts": [
-    "KOA identifies SVA as architect and completion in 2014. The operator describes shopping and entertainment across two floors and a 31,600 m² retail and event offering.",
-    "The retained OSM way is a commercial parcel that includes parking. Its reported center is provisional and does not establish an occupied building footprint."
+    "OpenStreetMap maps three joined buildings of about 27,200 square meters together, and two fields of solar panels on the north roof.",
+    "Construction Review gives a gross built area of 31,000 square meters, so most of the mall has one tall storey.",
+    "English Wikipedia gives March 20, 2014 as the opening day."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,7 +45,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -60,72 +61,84 @@
     }
   ],
   "referencePages": [
-    "https://koaconsultants.com/project/ado-bayero-mall-kano-nigeria/",
-    "https://abmkano.com/",
-    "https://koaconsultants.com/wp-content/uploads/2021/12/Front_AdoBayeromall.jpg",
-    "https://mapcarta.com/W284696175",
-    "https://whc.unesco.org/en/statesparties/ng",
-    "https://whc.unesco.org/en/tentativelists/5171/"
+    "https://www.openstreetmap.org/way/284696175",
+    "https://en.wikipedia.org/wiki/List_of_shopping_malls_in_Nigeria",
+    "https://constructionreviewonline.com/ado-bayero-mall/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      8.53421,
-      11.97778
+      8.5348712,
+      11.9780331
     ],
-    "heading": 1.05,
+    "heading": 1.556,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W284696175",
+    "source": "https://www.openstreetmap.org/way/284696175",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 284696175 is a commercial site polygon. Recover the occupied Shoprite and Game building envelope within the site, cross-check actual roof bearing and entrance grade, and preserve mall forecourt and Zoo Road."
+    "note": "The walls of the middle building, way 844261945, give the axis. Its bowed east side faces the mapped parking of the mall."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Facade width, side wings, depth and absolute height are photo-scaled. Parking, signage art and planned phases are outside the building mesh."
+    "No openly licensed photograph of the mall was found. The heights, the wall pattern, the entrance and the colors are representative.",
+    "Shop signs, parking roofs and the rooftop machinery are not drawn, because no open source describes them."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "parking-side",
       "position": [
-        110.55000000000001,
-        13.622,
-        180.9
+        -70,
+        26,
+        150
       ],
       "lookAt": [
-        0,
-        5.977,
-        0
+        10,
+        4,
+        40
       ],
-      "fov": 53
+      "fov": 54
     },
     {
-      "name": "facade-detail",
+      "name": "main-entrance",
       "position": [
-        -56.28000000000001,
-        9.174000000000001,
-        138.69
+        34,
+        4,
+        92
       ],
       "lookAt": [
-        0,
-        5.838,
-        0
+        8,
+        6,
+        52
       ],
-      "fov": 52
+      "fov": 56
     },
     {
-      "name": "rear-and-roof",
+      "name": "rear-and-solar-roof",
       "position": [
-        -134.67000000000002,
-        21.267,
-        -186.93
+        190,
+        64,
+        -150
       ],
       "lookAt": [
-        0,
-        5.421,
+        60,
+        5,
+        -10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-corner",
+      "position": [
+        -190,
+        20,
+        70
+      ],
+      "lookAt": [
+        -100,
+        4,
         0
       ],
-      "fov": 52
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -137,28 +150,30 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.88
+        "roughness": 0.92
       },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.86
+        "roughness": 0.88
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.75
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.85
+        "graph": "concrete_plain",
+        "roughness": 0.9
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6e8385",
-        "name": "Mall entrance glazing",
-        "roughness": 0.55
+        "localRef": "palette:#ffffff",
+        "name": "Glazing",
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -168,28 +183,30 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.92
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.85
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8385",
-            "name": "Mall entrance glazing",
-            "roughness": 0.55
+            "localRef": "palette:#ffffff",
+            "name": "Glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -200,28 +217,30 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.92
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.85
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8385",
-            "name": "Mall entrance glazing",
-            "roughness": 0.55
+            "localRef": "palette:#ffffff",
+            "name": "Glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -232,10 +251,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1024,
-    "vertices": 2012,
+    "triangles": 3568,
+    "vertices": 7166,
     "materials": 5,
-    "bytes": 87952,
-    "sha256": "sha256:73c44b2965e55549135e26e8a55166b8f7735ab208cff1ad4d789e579383943e"
+    "bytes": 304016,
+    "sha256": "sha256:5ea18a4d0dd9ac83ab2b1a26aa83c07c4e5177c26033c57832adc169a59a8c96"
   }
 }

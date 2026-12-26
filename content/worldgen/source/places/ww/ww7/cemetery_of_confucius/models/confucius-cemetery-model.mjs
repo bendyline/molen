@@ -150,7 +150,7 @@ function grave(out, mesh, g, index, level) {
     ],
   ].entries()) {
     const f = wallFace([x + a[0], z + a[1]], [x + b[0], z + b[1]]);
-    fbox(out, 'wall', f, 0, f.length, y - 0.35, y + 0.78, -0.29, 0.29, i === 2 ? dark : ash);
+    fbox(out, 'wall', f, 0, f.length, y - 0.95, y + 0.78, -0.29, 0.29, i === 2 ? dark : ash);
     fbox(out, 'stone', f, -0.09, f.length + 0.09, y + 0.71, y + 0.9, -0.35, 0.35, trim);
   }
   const altar = [threshold + 2.24, z];
@@ -384,7 +384,7 @@ function entry(out, mesh, level) {
         side,
         u - width,
         u + width,
-        y - 0.32,
+        y - 1.1,
         y + (i % 4 === 0 ? 1.33 : 0.97),
         -0.12,
         0.12,
@@ -393,7 +393,7 @@ function entry(out, mesh, level) {
     }
     fbox(out, 'stone', side, 0, side.length, y + 0.95, y + 1.11, -0.16, 0.16, ash);
     const [x, , z] = p(s * 4.65, 0, d * 1.4);
-    abox(out, 'stone', [x - 0.5, y - 0.3, z - 0.49], [x + 0.5, y + 1.01, z + 0.49], ash);
+    abox(out, 'stone', [x - 0.5, y - 0.9, z - 0.49], [x + 0.5, y + 1.01, z + 0.49], ash);
     lathe(
       out,
       'relief',

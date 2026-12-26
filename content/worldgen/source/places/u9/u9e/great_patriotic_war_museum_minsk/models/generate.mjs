@@ -110,6 +110,8 @@ await emit('spec.json', {
   fidelityStatus: 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
+  // The flat test ground lies at the park entrance, the lowest side of the building.
+  mediumFiContext: { groundY: -2.55 },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,

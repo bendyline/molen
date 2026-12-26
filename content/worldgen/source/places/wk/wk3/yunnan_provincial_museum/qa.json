@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.yunnan_provincial_museum",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:7e3b68a61abe813153b7a62bcaba20060cbac2ddea9142a1a30ea8532159f775",
+  "sourceHash": "sha256:822e94a753ef3e558a4d2214d41df0fef61f4c41c28b4d9bc257192e9f11cecd",
+  "runtimeHash": "sha256:cb99b2bb9a377826275a13c5a66a60a0f172ffe4d8598e93ccf883e0d8e6b5aa",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7e68df00c8a0bded329dad67368116ef3c16bac2c0074b5ced4f033da8acb15b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-from-the-plaza.png",
+      "shots/entrance-slot.png",
+      "shots/exit-side-and-roof.png"
+    ],
+    "notes": "The front shows the leaning, folded panels with their thin joints, the ledge at two thirds of the height, the glazed notch above and the deep entrance slot with the upright name board, in the same order and widths as the open photo taken from the plaza. No faces fight or are turned inside out; one gap of a third of a square metre behind a slot can only be found by measuring."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:123d9cb998ff0276686ee4027af0793772c498baa5922ade9b7cb20d9682ff57",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-from-the-plaza.png",
+      "shots/shared/entrance-slot.png",
+      "shots/shared/exit-side-and-roof.png"
+    ],
+    "notes": "In the shared viewer the screens keep their matte red-brown colour, the ledge and the slot sides stay darker, and the glass in the notch stays readable from all angles."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:af097ee5a2442b4f38964a7415e070acd138de2d3df44ac25c887e61d39d1c88",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-from-the-plaza.png",
+      "medium-fi/entrance-slot.png",
+      "medium-fi/exit-side-and-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Block, street and skyline frames keep folds, slots and ledge in the same colours, and the roof of the far level carries the mean colour of the near roof. In the late sun with shadows some panels show faint hatch marks; the same view without shadows does not, so they belong to the shadows and not to the model."
+  },
+  "captureReportHash": "sha256:7e68df00c8a0bded329dad67368116ef3c16bac2c0074b5ced4f033da8acb15b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole exterior: the four folded red-brown screens with their upright slots, the ledge, the entrance with its name board, the exit side, the sunk roof with its rooflight, and the stairs to both doors.",
+    "notes": "The edges of panels and slots follow one square-on photo of the front, with the mapped outline as the scale and the published height of 34.2 metres. The exit side repeats the pattern, as a second photo shows. Joints are fewer than in reality."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four open photos on Wikimedia Commons under CC BY-SA 4.0, the published height, and OpenStreetMap for the plan; all are listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:3081eb8149746111f721b875747efe80f687fa05d867f965411729a8dca941d2",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d27f10ffdc44e4878dea1ab7473460add268bd91c47b70bbf028f96545a38222",
+        "bytes": 80040,
+        "gzipBytes": 18875,
+        "triangles": 969,
+        "cpuBytes": 78608,
+        "gpuBytes": 78608,
+        "errorMeters": 4,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:eefaddbe7f68fe5ae1806de82a00a0e9db355af509f1341337ba32426fdf33ee",
+        "bytes": 154492,
+        "gzipBytes": 52309,
+        "triangles": 1841,
+        "cpuBytes": 148316,
+        "gpuBytes": 148316,
+        "errorMeters": 1.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:f3261b706841bbc9a3aef2f5c01f9baaf3b2296ab7b43e6c28cc4e7c663aa93a",
+        "bytes": 963336,
+        "gzipBytes": 291375,
+        "triangles": 9172,
+        "cpuBytes": 960312,
+        "gpuBytes": 960312,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:f3261b706841bbc9a3aef2f5c01f9baaf3b2296ab7b43e6c28cc4e7c663aa93a",
+        "bytes": 963336,
+        "gzipBytes": 291375,
+        "triangles": 9172,
+        "cpuBytes": 960312,
+        "gpuBytes": 960312,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-from-the-plaza.png, medium-fi/exit-side-and-roof.png, medium-fi/street-late-high.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The southwest and northeast sides have no open photo; they repeat the pattern of the front without a door.",
+    "The colour of the roof and the size of the rooflight are estimates.",
+    "The planted slopes and ramps around the building are not modelled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:7e3b68a61abe813153b7a62bcaba20060cbac2ddea9142a1a30ea8532159f775",
+    "sourceHash": "sha256:822e94a753ef3e558a4d2214d41df0fef61f4c41c28b4d9bc257192e9f11cecd",
+    "runtimeHash": "sha256:cb99b2bb9a377826275a13c5a66a60a0f172ffe4d8598e93ccf883e0d8e6b5aa",
+    "placementHash": "sha256:747f86f3a0b1fa511614e6b9f391b3db07b6af5d33e81b7363e9fd0ed1423b69",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "yunnan.provincial.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:fedecb76acc5746c633ee77d9a02607b60649239fd3c08af798fe76602050d1f",
+    "notes": "The plan covers the mapped outline with an overlap of 0.99 and an offset of 0.1 metre, and the detailed and the far test of the viewer remove that one mapped building. The base reaches at least 2.4 metres below the ground along the whole rim. A mapped footway ends 3 metres inside the model, at the door."
+  }
+}

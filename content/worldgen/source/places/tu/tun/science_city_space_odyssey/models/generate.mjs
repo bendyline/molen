@@ -66,8 +66,10 @@ spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.referenceCoordinate = { longitude: site.anchor[0], latitude: site.anchor[1] };
 spec.referencePages = rights.references.map(({ url }) => url);
-spec.visualBrief = 'A smooth buff theatre dome with tilted terracotta bands, a low angular pavilion and an open orange canopy rising above the north garden.';
-spec.geometrySource = 'Original, meter-scale exterior based on the mapped roof and footprint outlines and the contractor’s daylight photograph.';
+spec.visualBrief =
+  'A smooth buff dome with two tilted dark bands, a cream pavilion whose roof swings up beside the dome, and a tall red parabolic arch on slanting struts in the north garden.';
+spec.geometrySource =
+  'Original, meter-scale exterior from the mapped dome and pavilion outline and from cameras solved on openly licensed photographs.';
 spec.nativeAxes = { up: '+Y', front: site.axes, origin: 'Model datum beneath the mapped dome centre' };
 spec.geographicProposal = {
   status: site.reviewState, anchor: site.anchor, heading: site.heading, groundModelY: 0,
@@ -76,9 +78,12 @@ spec.geographicProposal = {
 };
 spec.fidelityStatus = site.reviewState === 'preview' ? 'reviewed-medium-fi' : 'pending';
 spec.limitations = [
-  'The 23 m dimension describes the internal projection surface. The outer dome follows the approximately 31 m mapped ring. The exterior band widths and canopy height are estimated from photographs.',
-  'The authored model covers the Space Theatre and north pavilion. The shared footprint south of the roof break remains native.',
+  'The 23 m of the published text is the inner projection surface; the outer dome follows the mapped circle of about 31 m.',
+  'The east side repeats the west side, which the photographs show. Doors behind the porch are generic.',
+  'Colors follow a photograph of 2015. Openly licensed photographs of 2017 and 2022 show only the arch.',
+  'The model covers the Space Theatre with its pavilion and porch. The Dynamotion Hall to the south stays a generic building.',
 ];
+spec.mediumFiContext = { groundY: 0, scale: 1.2 };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );

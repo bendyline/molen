@@ -1,16 +1,7 @@
 # Atakule geometry review
 
-Reviewed December 1, 2026. Inspected seven offline views. The pale tapered shaft and layered glazed crown remain readable at skyline distance. The close frame shows a separate open rail and the small marked antenna. The crown ledges and entry are exterior approximations. The draft covers the tower and its base connection, using the northwestern street-side viewpoint as yaw control.
+2026-12-25. The former model had a round, thin shaft and a stack of plain rings, and no shopping centre. The site was built again from open photographs.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 840 |
-| District | 1,760 |
-| Street | 3,952 |
-| Closeup | 6,248 |
+The tower now has the six-sided shaft with flaring corner ribs, slots with transoms in three faces (the one toward the west-south-west with an open stair), the plain collar, two twelve-sided decks with railings and a window band, the round bowl with its parapet and outer fence, the glazed dome behind a lattice of 24 bays, the pale faceted cap and the mast. Its proportions come from a camera fit to three photographs with 1.2 pixels mean error.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The named tower way W72079962 establishes the draft center. Yaw faces the west-northwest streetside camera position. Only the tower and immediate tower-base connection are included. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:051cec9358c6c82fa5fdc0fbde5bb5eca2eb9bd027695cd03c00b4482091c245`.
+The shopping centre follows its mapped outline: ribbed metal walls with window fields over dark glass, the prow with screen, soffit and two bronze columns, and the rounded garden corner with perforated balustrades. The lower roof terrace around the tower is an estimate.

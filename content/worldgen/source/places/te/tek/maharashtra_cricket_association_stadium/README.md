@@ -1,5 +1,7 @@
 # Maharashtra Cricket Association Stadium
 
-An open cricket oval with blue terraces, a prominent covered pavilion and a smaller media canopy opposite.
+The cricket ground at Gahunje near Pune: an oval bowl of blue seats sunk into a slope and one tall south stand under five white membrane canopies between six twin masts.
 
-Run `node content/worldgen/source/places/te/tek/maharashtra_cricket_association_stadium/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+Plan and position follow OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/te/tek/maharashtra_cricket_association_stadium/models/generate.mjs`.

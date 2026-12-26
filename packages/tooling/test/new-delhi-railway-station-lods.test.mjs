@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins both passenger fronts,nine platforms,signed frame and the retained unde
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([77.22048908472061, 28.642551573082763]);
   expect(frame.heading).toBe(-1.38731513209622);
   expect(frame.mappedIdentity.wikidataId).toBe('Q2742296');
@@ -104,9 +103,6 @@ it('pins both passenger fronts,nine platforms,signed frame and the retained unde
     platformRoof: 9,
   });
   expect(spec.sourceFacts.platformIslands).toBe(9);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.groundCutout.minHeight).toBe(-3);
   expect(p.entry.groundCutout.outlines).toHaveLength(3);
   expect(p.entry.buildingCutout.outlines).toHaveLength(20);

@@ -1,14 +1,24 @@
 # Thomas M. Menino Convention & Exhibition Center geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. Both full views show the long silver roof tapering away from the upper entrance. Close views show the Summer Street glazed lobby, inclined canopy columns and roof surface divisions. The slab meets local Y=0.
+Reviewed 2026-12-24 against the open sources in `reference-rights/open-review.md`.
 
-| Level | Triangles | Observed detail |
+| Level | Triangles | Detail |
 | --- | ---: | --- |
-| Skyline | 528 | Main roof form, wings and open north portico |
-| District | 1,580 | Finer roof slope, glazing and columns |
-| Street | 4,680 | Canopy and rib articulation, more framing divisions |
-| Closeup | 8,072 | Full authored roof paneling, exposed north supports and side wings |
+| Skyline | 890 | Curved roof, canopy, main column pairs, wings and their roof plant |
+| District | 1,996 | Finer roof curve, all front columns, window bands |
+| Street | 5,970 | Roof seams and kerb, mullions, stair blocks |
+| Closeup | 10,298 | Full set of seams, ribs, mullions and stone joints |
 
-The master regenerates byte-for-byte. The master and four levels passed import and hash verification. The isolated scene validates and runs for 30 ticks. Painted metal, stainless steel, concrete and granite reference shared graphs. Browser material evaluation remains open.
+Shape:
 
-The long dimension uses the architect's 610 m figure and the exterior height is estimated. The named outline and north lobby address support the draft heading. The exact exterior polygon and upper street versus lower exhibition datum remain unverified.
+- The roof is 469.7 m long and 95.4 m wide. Its crown rises from 26.2 m at the south end to 35.2 m at the canopy, and its long edges lie 3.9 to 6.8 m lower.
+- The canopy ends in an arc and reaches 53 m past the lower glass.
+- The raised foyer floor lies between 17.5 and 19.9 m. The white middle bay above it leans outward.
+
+Heights are above the model base, which lies 3 m above sea level.
+
+Known simplifications:
+
+- The entrance plaza at Summer Street is a structure 3 to 4 m above the open terrain. Lobby glass and columns therefore reach down to the terrain.
+- The ring road on columns, the truck docks under it and the plaza are not modelled.
+- The side walls behind the ring road are plain.

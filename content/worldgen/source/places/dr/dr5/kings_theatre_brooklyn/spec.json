@@ -10,7 +10,7 @@
     "longitude": -73.95742,
     "latitude": 40.64602
   },
-  "visualBrief": "Warm brick theatre mass and narrow glazed-terracotta entrance with three window arches, pilasters, an ornamental parapet and a deep red marquee.",
+  "visualBrief": "Brick theater mass behind a narrow cream terra-cotta front: a tall arched picture of orange relief on a dark ground, carved pilasters, a broken curved pediment with a cartouche, urns on the corner piers, and the curved brown and black marquee with golden letters.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -50,7 +50,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The terracotta ornament, marquee and service doors use representative exterior detail. Stagehouse height follows the city project section. The site uses retained Mapzen relief at its available source resolution."
+    "The relief of the arched picture and the carving on the pilasters are simplified to raised shapes in the same places.",
+    "The marquee projects 5.3 m; two fitted photographs suggest about 6 to 7 m, but the shorter one stays clear of the mapped roadway.",
+    "The stagehouse height follows the city project section. Side and rear walls are plain brick on the mapped outline."
   ],
   "qaCameras": [
     {
@@ -70,16 +72,30 @@
     {
       "name": "street-frontage",
       "position": [
-        -9,
-        7,
-        79
+        20,
+        1.8,
+        66
       ],
       "lookAt": [
-        -2,
-        9,
-        47
+        9.4,
+        9.6,
+        43.7
       ],
-      "fov": 60
+      "fov": 66
+    },
+    {
+      "name": "front-and-marquee",
+      "position": [
+        9,
+        8,
+        71
+      ],
+      "lookAt": [
+        9,
+        11,
+        44
+      ],
+      "fov": 50
     },
     {
       "name": "auditorium-roof",
@@ -114,27 +130,21 @@
           },
           "glazed": {
             "slot": "wall",
-            "graph": "terracotta_screen",
+            "graph": "stone_limestone_raw",
             "roughness": 0.75,
-            "metallic": 0
-          },
-          "stone": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.88,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.9,
-            "metallic": 0.14
+            "graph": "membrane",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "metal": {
+          "paint": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.69,
-            "metallic": 0.32
+            "localRef": "palette:#ffffff",
+            "name": "Marquee paint",
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
@@ -152,18 +162,18 @@
   "size": [
     68.96548843383789,
     30.548000812530518,
-    91.96807861328125
+    93.60129928588867
   ],
   "actualBounds": {
     "min": [
       -33.694801330566406,
       -0.9800000190734863,
-      -44.33983612060547
+      -44.39983367919922
     ],
     "max": [
       35.270687103271484,
       29.56800079345703,
-      47.62824249267578
+      49.20146560668945
     ]
   },
   "sharedSurfaces": [
@@ -173,31 +183,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.terracotta_screen",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1654,
-    "vertices": 3376,
-    "materials": 6,
-    "bytes": 145104,
-    "sha256": "sha256:0ff8e8e15ef6ed4261d92adeeb1866b4adf595935347a6a69513a7f66c71a006"
+    "triangles": 8229,
+    "vertices": 17969,
+    "materials": 5,
+    "bytes": 748768,
+    "sha256": "sha256:158a77e446234602c573cb168ca7a4e3046dcff9f37117bd240e2fc215d224b2"
   }
 }

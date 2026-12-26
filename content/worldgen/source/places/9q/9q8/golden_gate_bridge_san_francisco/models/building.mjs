@@ -818,7 +818,7 @@ function viaducts(out, detail) {
   if (detail === 0) return;
   // Towers: along the road, feet, and how deep the footings go under the map's ground.
   for (const [a, b, foot, ground] of [
-    [1146.6, 1161.8, 23.8, 11],
+    [1146.6, 1161.8, 23.8, 9.5],
     [1215.4, 1230.8, 25.6, 9],
     [1281.5, 1297.3, 29.6, 14],
     [1348.5, 1364, 50.4, 30],
@@ -831,7 +831,7 @@ function viaducts(out, detail) {
 
 /** The concrete blocks at both ends of the suspended spans, and the abutments of the viaducts. */
 function anchorages(out, detail) {
-  const s1 = { base: 2, tops: [72.2, 74.2, 75.9] },
+  const s1 = { base: 0, tops: [72.2, 74.2, 75.9] },
     s2 = { base: 1, tops: [69, 70.9, 72.6], wall: 53.8 },
     n1 = { base: 24, tops: [72.2, 74.1, 75.6], wall: 56 },
     n2 = { base: 14, tops: [72.7, 74.8, 76.2], wide: 5.7, wall: 57 };
@@ -841,7 +841,7 @@ function anchorages(out, detail) {
   if (detail > 0) pylons(out, 1084.8, 1093.9, n2, detail);
   // San Francisco: the anchorage block beside the fort, with a parapet.
   const block = (y, w, e, s, n) => [[s, w], [s, e], [n, e], [n, w]].map(([x, z]) => [x, y, z]);
-  loft(out, 'concrete', [block(4, -27, 20, -1209, -1103), block(27.8, -21.6, 18.2, -1204, -1103)], PYLON);
+  loft(out, 'concrete', [block(0, -27, 20, -1209, -1103), block(27.8, -21.6, 18.2, -1204, -1103)], PYLON);
   // Marin: the housing the cables run into.
   const h = deck(1048);
   loft(

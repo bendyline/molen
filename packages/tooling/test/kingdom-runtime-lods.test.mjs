@@ -77,7 +77,6 @@ it('reproduces preserved Kingdom master and independent signed map registration'
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineGlobal.find((p) => p.id === 'kingdom_centre').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(5);
   for (const id of [264745917, 264745922])
     expect(m.elements.find((p) => p.id === id).tags.wikidata).toBe('Q656743');
@@ -85,7 +84,6 @@ it('reproduces preserved Kingdom master and independent signed map registration'
   expect(m.orientationControl.bridgeWay).toBe(984443070);
   expect(m.heading).toBeCloseTo(0.439272294515, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps closed elliptical shaft, true open arch, independently curved crossbridge and both raised podium roofs', async () => {
   const asset = await read(`${runtime}/asset.json`);

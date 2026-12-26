@@ -1,5 +1,9 @@
 # Grande Bibliothèque
 
-Patkau Architects, Croft-Pelletier and Gilles Guité designed this library in Quartier latin, Montréal. The exterior model depicts deep rectilinear library volume, pale glazed screen and visible interior volumes, distinct entrance frontage on Berri Street.
+![Molen preview](preview.png)
 
-Glass panel opacity and visible interior timber are reduced to a stylized screen. The service wing and deep overhangs follow reference photos. Exact footprint points and the nearby Berri approach height are pending a retained complete site source.
+The main public building of Bibliothèque et Archives nationales du Québec in Montréal's Quartier latin (2005, Patkau Architects, Croft-Pelletier and Gilles Guité): a long wedge clad in mint glass slats with dark mullions and violet window bands, a tall porch cut into the corner of boulevard De Maisonneuve and rue Berri, and the booksellers' canopy along avenue Savoie.
+
+The plan and position come from OpenStreetMap. The look comes from openly licensed photographs. The wooden rooms inside are not modelled: the slats hide them by day. The art garden stays with the map. [Sources and estimates](reference-rights/open-review.md) · [Placement review](placement-report.json) · [Model review](qa.json)
+
+Rebuild with `node models/generate.mjs` from this folder; add `--check` to verify the bytes.

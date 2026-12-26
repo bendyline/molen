@@ -123,11 +123,19 @@
     "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629"
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:93b6086903f120c20aa843cd7cd04fb7a92d3b89d4b7aa98a98dff468c4a1f5e",
-    "mapFrameHash": "sha256:3fffd483cbc764bdc1b0bcaee289fab33e32f416250a4bda61ab6988722d228d",
-    "notes": "Fresh2026-10-10 OSM API retains four independent ways253081850(south residential),253081914(north hotel),253082095(west office),687226634(shared podium), exactly matching independent original source-local geometries. HOK supplies tower-use compass identities; contradictory raw OSM hotel/commercial labels remain evidence and do not swap the towers. Cardinal heading0 gives+X east/+Z south; outward crown axes follow each mapped wing separately. Podium area centroid [49.82657160078091,40.359642187881434] remains the common anchor. Original projection uses40.3598latitude; projected mapped ring nodes agree within3mm. Towers rise from reconstructed commonY0 despite real hillside entrance offsets. Accept2m ground-envelope/1degree reconstruction allowance, excluding canopy/pavilions reconstructed from engineer aerial; no automatic footprint replacement. Unequal182/165/161m CVU heights differ from engineer140/160/170m local above-ground approximations. Terrain grading, LED media and interiors excluded. Actually inspected north-up placement overlay and signed turntables. All four independently saved original map geometries remain exact; maximum node-projection residual is0.000066758m. The three tower feet remain distinct around the common podium, and the native north hotel canopy faces east. The canopy, pool, cinema and pavilion sizes/positions remain engineer-photo reconstructions.",
-    "inputHash": "sha256:c40eea9012316336c9351f9be36f6936ea6eb87bbe8bf4afdad3e98749c951ce"
+    "inputHash": "sha256:c40eea9012316336c9351f9be36f6936ea6eb87bbe8bf4afdad3e98749c951ce",
+    "sourceHash": "sha256:4200e30ee275e35afd8be5323c59170309f88f3df0d7dc50916d22e84eec2c22",
+    "runtimeHash": "sha256:850490c62d30360fc2f08391a588925c58eed92b87da2dd01e767a54cfe3c1bc",
+    "placementHash": "sha256:4eb5d5f4d49e3b10c04b3d6b4fd832e4c810ac31629e4aca7f66ec87df0646bf",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "flame.towers",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:01956c4e9372fc959a3876b1bc498d3436e580a05d70aa629d820c6b8e60ff4c",
+    "notes": "The three mapped towers (ways 253081850, 253081914 and 253082095) and their shared podium (way 687226634, 15,257 m2) go by a cutout on their outlines. The small separate building at the east edge of the podium (way 687226633, 222 m2) is not in the model and stays; the model's entrance canopy crosses about a quarter of it. Podium and towers lie on their outlines, overlap 0.96, centers 1.3 m apart; two streets touch the edge for 10 and 13 m. The hill is the fault: the base is one flat plane at 81.0 m, while the slope lies at 97 to 100 m along the south-west side and at 71 to 75 m along the east side. So the podium is buried up to 19 m in the south-west and hangs 6 to 10 m in the air along the east and north (73% of the rim); the regional terrain shows the same. The podium needs walls that go about 10 m down on the north and east, and the entrances on the upper side need their own level."
   },
   "fidelityReview": {
     "target": "medium-fi",

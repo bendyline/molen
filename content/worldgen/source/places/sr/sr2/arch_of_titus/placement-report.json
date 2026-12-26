@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.arch_of_titus",
   "inputHash": "sha256:a42681e2ccad03eb5e6d6d297e1688914f016e6b2c4053321cf434c148430092",
+  "sourceHash": "sha256:a61d9776080a7c8723c4934263a0cf8cf66e49b4ce6c5b14fb9662d9a16bb467",
+  "runtimeHash": "sha256:ebd7d8225b455f87e3845c28223a281bf97ef716d64a4ec49def1647490660d2",
   "placementHash": "sha256:19cf1472fb17aeba5c07cc07a1cea40e909a2a9f03a24a22eb0951e8bee2fc83",
   "entry": {
     "id": "arch.of.titus",
@@ -56,5 +58,75 @@
     "source": "https://www.openstreetmap.org",
     "note": "Origin in the middle of the arch, +Z along the Via Sacra to the Colosseum, -Z to the Forum. The Temple of Venus and Roma's cutouts begin 75 m away. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "arch.of.titus",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arch.of.titus",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 67.6,
+    "baseElevation": 35.5,
+    "groundAtAnchor": 35.5,
+    "siteGrades": [
+      "arch_of_titus_via_sacra"
+    ],
+    "planM2": 89,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.925,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/23913953",
+          "id": 35184396002785,
+          "areaM2": 97,
+          "covered": 0.92
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184404441784,
+        "osm": "way/32352952",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.4,
+      "gapP95": -1.4,
+      "gapMax": -1.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 35.5,
+      "groundAtAnchor": 35.5,
+      "gapP50": -1.4,
+      "gapMax": -1.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped footings of way 23913953 with an overlap of 0.93 and no centre offset; the long side runs with the map. The Via Sacra (way 32352952) runs through the archway, 6 m of it under the vault, and the record names it as a passage, so it stays. The footings go 1.4 m into the level authored ground on both terrains. The paths that go round the arch stay outside it."
 }

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.guardian_building_detroit",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:8dc3b41cfeb971ec7317e55e3c46da755e54449bee94b92f0c4c14cf18ee5fa9",
+  "sourceHash": "sha256:44eca59b603b9e96005d31327f654417248b4f87dee16e213788cbf45cc64a42",
+  "runtimeHash": "sha256:5855021284736f528ff1e34ba237440cfacf60650087d268b3196d59c13d766b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e133c344144aba4f2e4c34d80ab8795e4c8dbc455f3c294a7bcbf39826774e4a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/congress-street-tower-and-crown.png",
+      "shots/griswold-street-side.png",
+      "shots/tiled-crown.png",
+      "shots/larned-corner-tile-bands.png"
+    ],
+    "notes": "Orange brick shaft over a buff stone base, the higher Congress Street tower stepping in to an octagonal crown with black, yellow and white tile, the lower Larned Street tower, notched parapets with white chevrons and the green and white tile band above the base agree with the open photographs. Tall pointed windows and the entrance arch stand on Griswold Street."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b2732924f8a3c41bdc85a2cd72d35bc6739d75a2cf7722f7c61726fd7031435e",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/congress-street-tower-and-crown.png",
+      "shots/shared/griswold-street-side.png",
+      "shots/shared/tiled-crown.png",
+      "shots/shared/larned-corner-tile-bands.png"
+    ],
+    "notes": "With the shared materials the brick stays orange red, the base buff and coursed, the tile bands bright. No flicker, gap or floating part in the eight shared views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e016e1b02a6252a372ee403d038db182e99db9ba6a12d50b0a79763a728b3300",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/congress-street-tower-and-crown.png",
+      "medium-fi/griswold-street-side.png",
+      "medium-fi/tiled-crown.png",
+      "medium-fi/larned-corner-tile-bands.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames keep outline and colors at street, block and skyline distance. The skyline level turns window columns into dark strips and keeps the crown band, without a visible jump in mass."
+  },
+  "captureReportHash": "sha256:e133c344144aba4f2e4c34d80ab8795e4c8dbc455f3c294a7bcbf39826774e4a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole mapped building with both end towers, the middle block and the high bridge over the alley to One Woodward Avenue. The interior and the neighboring tower are left out.",
+    "notes": "Heights of the towers, the middle block and the crown follow the lidar of 2017. The storey height of 3.8 m and the window columns were fitted to photographs. Aztec patterns are simplified to crosses, lozenges and chevrons."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap plan and bridge way, USGS lidar of 2017, NAIP and openly licensed photographs, listed with their licences in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f05a2448b3ff2ff915fd0b427b251e9902cee16d7e55aa1f2a91c007814b0811",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:b518b1a38329782e7004c539159b3d9b2693f48493d83e277f911019963a6e7d",
+        "bytes": 65312,
+        "gzipBytes": 10697,
+        "triangles": 812,
+        "cpuBytes": 63876,
+        "gpuBytes": 63876,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:5291ef4826423bc5d82f3fb0a36697057304b180cd5f5b7d6202e9603d6ca292",
+        "bytes": 262072,
+        "gzipBytes": 54137,
+        "triangles": 3423,
+        "cpuBytes": 254828,
+        "gpuBytes": 254828,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ce55b1ece822094838a21980aa304ee0c0d3291494e04674f9327dc58bf8e69f",
+        "bytes": 576700,
+        "gzipBytes": 120438,
+        "triangles": 10670,
+        "cpuBytes": 569532,
+        "gpuBytes": 569532,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ce55b1ece822094838a21980aa304ee0c0d3291494e04674f9327dc58bf8e69f",
+        "bytes": 576700,
+        "gzipBytes": 120438,
+        "triangles": 10670,
+        "cpuBytes": 569532,
+        "gpuBytes": 569532,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/tiled-crown.png, shots/shared/larned-corner-tile-bands.png, medium-fi/griswold-street-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The alley side has no full open photograph; its bays repeat the Griswold side.",
+    "Sculpture and tile pictures over the entrance are left out.",
+    "Window columns in the middle block are an estimate of 15 on each side."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:8dc3b41cfeb971ec7317e55e3c46da755e54449bee94b92f0c4c14cf18ee5fa9",
+    "sourceHash": "sha256:44eca59b603b9e96005d31327f654417248b4f87dee16e213788cbf45cc64a42",
+    "runtimeHash": "sha256:5855021284736f528ff1e34ba237440cfacf60650087d268b3196d59c13d766b",
+    "placementHash": "sha256:86b989c31834a1105e53cf9a487dddf09f63efea2b0f5a19880e93956cb92c03",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "guardian.building.detroit",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2656773b2b20b82a474b9812c97a045490ff0dfbf5b4d839e9af6daaaf3a870e",
+    "notes": "Plan overlap with the mapped building is 0.90 and the long side lies along Griswold Street. Model zero is within 1.3 m of the open terrain on the whole rim and the foundation reaches below it everywhere. The only part without ground contact is the high bridge, which ends at the mapped wall of One Woodward Avenue. The mapped building and the mapped bridge way are replaced."
+  }
+}

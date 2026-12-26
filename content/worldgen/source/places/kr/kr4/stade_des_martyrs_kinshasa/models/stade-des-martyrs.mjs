@@ -35,6 +35,10 @@ const grass = rgb('69906b');
 const line = rgb('dce1cf');
 const shadow = rgb('525658');
 const roof = rgb('c7c5b4');
+const cream = rgb('d9c9a0');
+const ochre = rgb('d3a63c');
+const bench = rgb('8f8d86');
+const recess = rgb('2c3033');
 
 function row(out, slot, inner, outer, tint) {
   for (let i = 0; i < inner.length; i++) {
@@ -70,7 +74,7 @@ function athletics(out, detail) {
   const outer = oval(0.13, 47.3, 47.3, n, 42.195);
   row(out, 'surface', inner, outer, track);
   row(out, 'surface', outer, oval(0.13, 52.2, 52.2, n, 42.195), plinth);
-  row(out, 'base', oval(0.14, 52.16, 52.16, n, 42.195), oval(0.14, 54.1, 54.1, n, 42.195), grass);
+  if (detail.rows > 3) row(out, 'base', oval(0.14, 52.16, 52.16, n, 42.195), oval(0.14, 54.1, 54.1, n, 42.195), grass);
   box(out, 'surface', [-34.2, 0.121, -52.65], [34.2, 0.15, 52.65], green);
   if (detail.rows < 7) return;
   for (let k = 0; k < 8; k += detail.lanes) {
@@ -116,26 +120,28 @@ function bowl(out, detail) {
   row(out, 'base', ground, s, plinth);
   const open = oval(0.3, 54.05, 54.05, n, 42.195);
   row(out, 'wall', open, shell(0.4, 58.0, 96.9, n, 42.195), pale);
-  for (let i = 1; i <= detail.rows; i++) {
-    const t0 = (i - 1) / detail.rows,
-      t1 = i / detail.rows;
-    const get = (t, y) => shell(y, 58 + 47.4 * t, 96.9 + 40.3 * t, n, 42.195 - 27.195 * t);
-    const low = 0.44 + 24.35 * t0 + (t0 > 0.53 ? 1.3 : 0);
-    const high = 0.44 + 24.35 * t1 + (t1 > 0.53 ? 1.3 : 0);
-    const first = get(t0, low);
-    const upper = get(t1, high);
-    const riser = get(t0, high);
-    const tint = (k) => {
-      const sector = Math.floor((k * 12) / n) % 12;
-      if (detail.rows > 5 && k % Math.floor(n / 12) === 0) return pale;
-      if (i === Math.floor(detail.rows * 0.57)) return pale;
-      if (t1 > 0.68) return [gold, blue, blue, orange, blue, blue][sector % 6];
-      if (t1 > 0.37) return [blue, blueStrong, gold, blue, orange, blueStrong][sector % 6];
-      return [orange, gold, blue, blue, blueStrong, orange][sector % 6];
-    };
-    row(out, 'surface', first, riser, (k) => tint(k).map((value) => value * 0.8));
-    row(out, 'surface', riser, upper, tint);
-  }
+  // Two tiers, as the interior photographs show them: colored seats below, bare concrete benches
+  // above, and between them the cream front of the upper tier over a deep dark gap.
+  const get = (t, y) => shell(y, 58 + 47.4 * t, 96.9 + 40.3 * t, n, 42.195 - 27.195 * t);
+  const SPLIT = 0.5;
+  const tier = (t0, t1, y0, y1, count, tint) => {
+    for (let i = 0; i < count; i++) {
+      const [a, b] = [i / count, (i + 1) / count].map((u) => t0 + (t1 - t0) * u);
+      const [low, high] = [i / count, (i + 1) / count].map((u) => y0 + (y1 - y0) * u);
+      const [first, riser, upper] = [get(a, low), get(a, high), get(b, high)];
+      row(out, 'surface', first, riser, (k) => tint(k).map((value) => value * 0.8));
+      row(out, 'surface', riser, upper, tint);
+    }
+  };
+  const aisle = (k) => detail.rows > 5 && k % Math.floor(n / 12) === 0;
+  const seats = [blue, blueStrong, gold, blue, blue, orange];
+  const lower = Math.ceil(detail.rows / 2);
+  tier(0, SPLIT, 0.44, 10.2, lower, (k) => (aisle(k) ? pale : seats[Math.floor((k * 12) / n) % 6]));
+  tier(SPLIT, 1, 14, 26.09, detail.rows - lower, (k) => (aisle(k) ? pale : bench));
+  row(out, 'surface', get(SPLIT, 10.2), get(SPLIT, 12.9), recess);
+  row(out, 'surface', [...get(0.45, 12.9)].reverse(), [...get(SPLIT, 12.9)].reverse(), recess);
+  row(out, 'wall', get(0.45, 12.9), get(0.45, 15), cream);
+  row(out, 'wall', get(0.45, 15), get(SPLIT, 14), cream);
   row(out, 'wall', shell(26.09, 105.4, 137.2, n), shell(27.35, 110.9, 142.6, n), pale);
   loft(out, 'trim', [shell(25.91, 111, 142.71, n), shell(27.37, 111, 142.71, n)], fascia, {
     cap: false,
@@ -191,18 +197,36 @@ function canopy(out, detail) {
   const n = detail.canopy;
   const edge = shell(0, 112.7, 146.8, n, 13.5);
   const outer = edge.map(([x, , z]) => [x, 32.8 + 1.65 * (x / 112.7) ** 2, z]);
-  const inner = edge.map(([x, , z]) => {
-    const lateral = Math.abs(x) / 112.7;
-    const depth = 0.15 + 0.145 * lateral;
-    return [x * (1 - depth), 31.8 + 1.62 * lateral * lateral, z * (1 - 0.142 - 0.044 * lateral)];
-  });
+  // The roof covers the back half of the upper tier. Its front edge rises and falls in facets.
+  const inner = shell(0, 93, 126.7, n, 22).map(([x, , z], i) => [
+    x,
+    31.4 + 0.9 * (x / 93) ** 2 + (detail.rows > 3 && i % 2 ? 1.5 : 0),
+    z,
+  ]);
   const lower = (ring) => ring.map(([x, y, z]) => [x, y - 0.49, z]);
   const panelTint = (i) => roof.map((v) => v * (0.92 + 0.021 * (i % 6)));
   row(out, 'cap', inner, outer, panelTint);
   loft(out, 'trim', [lower(outer), outer], fascia, { cap: false });
   if (detail.rows > 3) {
-    row(out, 'cap', [...lower(inner)].reverse(), [...lower(outer)].reverse(), concrete);
-    loft(out, 'trim', [inner, lower(inner)], fascia, { cap: false });
+    // The panels are not flat, so the underside splits along the same diagonal as the top.
+    const [near, far] = [lower(inner), lower(outer)];
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const points = [near[j], far[j], far[i], near[i]];
+      quad(out, 'cap', points, normalFor(...points.slice(0, 3)), concrete);
+    }
+  }
+  // Ochre front edge and the cream columns that carry it from the upper tier.
+  const drop = inner.map(([x, y, z]) => [x, y - 1.9, z]);
+  row(out, 'trim', drop, inner, ochre);
+  if (detail.rows > 3) {
+    const behind = drop.map(([x, y, z]) => [x * 1.006, y, z * 1.006]);
+    row(out, 'trim', inner.map(([x, y, z]) => [x * 1.006, y - 0.2, z * 1.006]), behind, ochre);
+    for (let i = 0; i < n; i++) {
+      const [x, y, z] = drop[i];
+      const [px, pz] = [x * 1.02, z * 1.02];
+      beam(out, 'wall', [px, 19.8, pz], [px, y + 0.9, pz], 0.7, 0.8, cream);
+    }
   }
   for (let i = 0; i < n; i += detail.canopyStep) {
     const [x, y, z] = outer[i];
@@ -235,7 +259,7 @@ function build(out, detail) {
   canopy(out, detail);
 }
 export const buildSkyline = (out) =>
-  build(out, { ring: 16, rows: 3, ribs: 10, canopy: 16, canopyStep: 4, lanes: 6 });
+  build(out, { ring: 16, rows: 3, ribs: 8, canopy: 16, canopyStep: 8, lanes: 6 });
 export const buildDistrict = (out) =>
   build(out, { ring: 28, rows: 7, ribs: 28, canopy: 28, canopyStep: 4, lanes: 3 });
 export const buildStreet = (out) =>

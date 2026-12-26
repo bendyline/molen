@@ -72,11 +72,11 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   end-of-input, and the build waits on an idle Biome forever; the helper gives Biome a file, with a
   timeout and one retry. Three scripts still pipe because editing them is expensive:
   `packages/worldgen/scripts/format-json.mjs` reruns some 3,300 asset jobs and stales their
-  captures, `scripts/build-assets.mjs` re-imports every model, and `generate-site-structures.mjs`
+  captures, `scripts/import-asset.mjs` re-imports every model, and `generate-site-structures.mjs`
   moves the bundle key. Switch each when it next changes for another reason.
 - Place model scripts (`content/worldgen/source/places/**/*.mjs`) and the shared recipes listed in
-  `authoring-index.json` feed `modelInputHash`, which capture and placement reports pin. A
-  lint-only edit to one of them stales its captures and reviews. Biome therefore does not report
+  `authoring-index.json` feed `modelInputHash`, which capture and placement reports record. A
+  lint-only edit to one of them outdates its captures and reviews. Biome therefore does not report
   unused bindings, `let`-for-`const`, string concatenation or `flatMap`/`continue`/`Math.pow`
   nits there, and does not format place scripts, sort their imports or flag a `forEach` arrow that
   returns a value (330 place scripts arrived unformatted on 2026-12-02; reformatting them would
@@ -101,6 +101,10 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   `packages/tooling/test/fixtures/runtime-lod-fixture.mjs` before regenerating landmark LODs.
   Tests must leave installed GLBs and sidecars untouched, including while a build reads them.
   The root `test:unit` post-hook checks the installed bundle again to catch persistent changes.
+- **Tests do not repeat content.** A test may check that a placement agrees with the model or the
+  terrain. It must not restate a value of a content file (a datum, an elevation, whether a footprint
+  is replaced) or compare a review's `inputHash`: a review changes those on purpose, and the only
+  thing such a test can find is that nobody edited the test too.
 - CI runs only plain `pnpm` scripts: `pnpm lint`, `pnpm typecheck`, `pnpm source:check`,
   `pnpm test:unit`, `pnpm test:lods`, `pnpm audit:prod`, `pnpm docs:check`, `pnpm smoke:packed`,
   `pnpm docs:site:check`, `pnpm test:golden`. Local green must equal CI green.
@@ -152,8 +156,9 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   Keep DOM overlays out of a captured frame (world-explorer's `hud=0`): text metrics differ between
   platforms, and a frame that includes them is a font test wearing a render test's clothes.
 - **GLBs are generated, never committed.** Every model comes from a generator listed in
-  `asset-build.json` (or one of its few declared `masters`). The bundle is named after those
-  inputs, not its bytes, and there is no lock file. A model change is a source change plus
+  `asset-build.json` (or one of its few declared `masters`), and so does the `asset.json` sidecar
+  beside each runtime model. An asset build writes nothing else into the checkout.
+  The bundle is named after its inputs, not its bytes, and there is no lock file. A model change is a source change plus
   `pnpm assets:build` and `pnpm assets:check`; CI builds a bundle whose inputs are unpublished and
   publishes the release that `pnpm assets:fetch` downloads from `main`. Generators must be
   byte-deterministic on every OS and CPU: no clocks, unseeded randomness or locale formatting, no
@@ -167,9 +172,7 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   date, in dependency order: the GLB bundle (`assets:fetch`, which builds what is unpublished), the
   entity metadata measured from models (collision, lamps, flight and driving profiles), aircraft
   liveries, the type catalogs, the livery preview sheets, the structure indexes, the ecology,
-  wildlife and atlas catalogs, and the sign fonts. When the bundle build reports that generators
-  would change committed metadata (an edit to a structure's model script changes its `spec.json`
-  pins), it regenerates them, as CI's build would see them. Each step records the repository files
+  wildlife and atlas catalogs, and the sign fonts. Each step records the repository files
   it read and wrote (`.artifacts/content/`) and is skipped while they are unchanged, so a run with
   nothing to do costs about half a minute. `pnpm all` runs it first; `pnpm content:check` names the
   stale steps without writing. The package builds and `verify` still run each step's `--check`; a

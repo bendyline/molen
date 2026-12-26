@@ -1,17 +1,19 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.irpin_bridge_hostomel",
   "inputHash": "sha256:5bc94115dcafcd1d6d5f6d74d5bcb9b5c055f13c53e85059672f7dbe37f696e5",
-  "placementHash": "sha256:916551e298fb4de7ef52357f9d6ef3f685cec0e05e6f3a831c30de3b0fe1f9a9",
+  "sourceHash": "sha256:88b2ca3f8c841d36ce818ef86f983fbc6b8503e482a2110efcd63427714fb1ef",
+  "runtimeHash": "sha256:592683a23a196833d7905310e9f3aa66fd3c1f45e72acc3ef12fbd081f0757fb",
+  "placementHash": "sha256:cc79874f4069047a2b79dee955e9d61f6bad974df0fdcf70d0f5e1d66b77e5ad",
   "entry": {
     "id": "irpin.bridge.hostomel",
     "title": "Irpin Bridge (Hostomel)",
     "asset": "molen.worldgen.structure.irpin_bridge_hostomel",
     "anchor": [
-      30.28444444,
-      50.55325
+      30.28448336,
+      50.55333139
     ],
-    "heading": 0.1372609257785694,
+    "heading": 0.14756719149887548,
     "datum": "sea-level",
     "elevation": 105.75,
     "orientation": "fixed",
@@ -21,10 +23,10 @@
     },
     "replaceFootprint": false,
     "bounds": [
-      30.283739851603592,
-      50.5529714691638,
-      30.28599508317383,
-      50.55368439554411
+      30.28378028274153,
+      50.553049198788614,
+      30.28603293601959,
+      50.55377473219002
     ],
     "replaceRoads": {
       "width": 2.96,
@@ -32,11 +34,11 @@
       "outline": [
         [
           -35.96311,
-          -19.61281
+          -21.6
         ],
         [
           100.31925,
-          -18.74129
+          -20.8
         ],
         [
           100.31925,
@@ -150,7 +152,7 @@
       ],
       "includeConnectedApproaches": true,
       "bridgeFeatureIds": [
-        35185420083960,
+        35185420083963,
         35184735597040
       ],
       "additionalDecks": [
@@ -407,7 +409,7 @@
           "includeConnectedApproaches": true,
           "bridgeFeatureIds": [
             35185497893702,
-            35185497893700
+            35184478178847
           ]
         },
         {
@@ -416,11 +418,11 @@
           "outline": [
             [
               -41.02892,
-              4.59356
+              3.4
             ],
             [
               102.68005,
-              4.36434
+              3.4
             ],
             [
               102.68005,
@@ -534,7 +536,7 @@
           ],
           "includeConnectedApproaches": true,
           "bridgeFeatureIds": [
-            35185420083960,
+            35185420083963,
             35184735597040
           ]
         }
@@ -543,7 +545,72 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "The model depicts the rebuilt M-07 crossing near Hostomel. The Romanivka Bridge of Life is a separate site. The deck centerlines, sidewalk edges, and connections follow OpenStreetMap via Protomaps. Pier positions, the grade crest, and their elevations are exterior reconstructions. The generator models both separated decks, retaining wings, transverse pier caps, blue-gray sidewalk fencing, galvanized barriers, and light poles. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The model depicts the rebuilt M-07 crossing near Hostomel. The Romanivka Bridge of Life is a separate site. The deck centerlines, sidewalk edges, and connections follow OpenStreetMap via Protomaps. Pier positions, the grade crest, and their elevations are exterior reconstructions. The generator models both separated decks, retaining wings, transverse pier caps, blue-gray sidewalk fencing, galvanized barriers, and light poles. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Placed 9.5 m north of the generated position (anchor 30.28444444, 50.55325, heading 0.1372609257785694) to stand on the crossing as the published map tiles draw it: those hold OpenStreetMap as of 12 January 2026, and OpenStreetMap moved this crossing south on 4 February 2026 (changeset 178085327), which the model's own evidence follows. Return it to the generated position when the published map tiles are refreshed past that date."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "irpin.bridge.hostomel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "irpin.bridge.hostomel",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 8.5,
+    "baseElevation": 105.75,
+    "groundAtAnchor": 106.01,
+    "siteGrades": [],
+    "planM2": 3414,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184688261220,
+        "osm": "way/316172388",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184735597050,
+        "osm": "way/363508218",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 54
+      },
+      {
+        "id": 35185420083960,
+        "osm": "way/1047995128",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 130
+      }
+    ],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 3.97,
+      "gapP95": 5.93,
+      "gapMax": 6.45,
+      "zeroMin": -2.25,
+      "zeroP50": -0.64,
+      "zeroMax": 0.69,
+      "floatingRimShare": 0.61
+    }
+  },
+  "notes": "The two decks run along the mapped crossing between Irpin and Hostomel and both ends meet the road. On the newest map tiles the crossing lies about 9 m south of the model, because it was redrawn in OpenStreetMap in 2026. The record was placed on purpose on the published planet tiles, as its note says. Checked against those, both carriageways lie within 0.8 m of the modeled decks and both listed road numbers name them. The dots, up to 6.45 m, are the open spans over the river. The track 316172388 and the path 363508218 pass below the bridge. The record must move south when the published tiles are renewed."
 }

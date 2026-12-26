@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
@@ -52,7 +53,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] < 0 && min[1] >= -0.63, 'The plinth footing must overlap authored grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -68,6 +69,9 @@ spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+if (spec.geographicProposal?.mapGeometrySource === 'map-frame.json') {
+  spec.geographicProposal.mapGeometryHash = hashEvidenceText(await read('map-frame.json'));
+}
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,

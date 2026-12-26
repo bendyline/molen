@@ -98,7 +98,6 @@ it('reconstitutes the original per-cell master and signs the north entrance inde
   buildMetlife(a.wrap(b), baseline);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.heading).toBeCloseTo(1.062997418385, 12);
   expect(m.geometry.outline).toEqual(baseline.geometry.outline);
   expect(m.elements).toHaveLength(8);

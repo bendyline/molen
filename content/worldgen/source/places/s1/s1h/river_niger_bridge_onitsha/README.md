@@ -1,3 +1,5 @@
 # River Niger Bridge
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. A long two-lane through-truss bridge with repeating triangular steel sides, open overhead braces and slender concrete piers across the Niger. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +X runs from Asaba toward the Onitsha Headbridge.
+The bridge of 1965 between Asaba and Onitsha. Twelve grey steel lattice trusses stand on twin concrete legs; the road runs inside them.
+
+Run `node models/generate.mjs` from this folder to write the source model again. Geometry uses metres with +Y up. +X points to Onitsha, and Y = 0 is the drawn level of the river.

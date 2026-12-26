@@ -1,16 +1,16 @@
-# Old Tampa City Hall geometry review
+# Old Tampa City Hall exterior and placement review
 
-Reviewed December 2, 2026. Both shared-material WebGL views resolve the broad terracotta-trimmed three-storey podium, narrower office shaft, public clock faces, green copper cupola and pole. Frontage arches and window columns stay legible at the chosen scale. The 158-foot roof and 27-foot pole use the city renovation criteria; a municipal historical account gives a different total roof height. Current paving, annex separation and exact street-grid alignment await native review.
+The pale stone frame and dark green doors at the north entrance follow [Bbphotos’ 2020 photograph](https://commons.wikimedia.org/wiki/File:Tampa_City_Hall_Door.jpg). The paired louvers, smaller clock stage, urns and dark copper dome follow [BRoys’ 2018 elevated photograph](https://commons.wikimedia.org/wiki/File:Tampa_City_Hall_from_the_Madison_Building.jpg). DanTD’s [north and east details](https://commons.wikimedia.org/wiki/File:Old_Tampa_City_Hall_from_Florida_Avenue_and_JFK_Boulevard.JPG) and [south and east view](https://commons.wikimedia.org/wiki/File:Old_Tampa_City_Hall_from_Jackson_Street_and_Florida_Avenue.JPG) support the tan brick, pale terracotta trim, dark green frames and upper arched bays. The city’s stated 158 ft roof height and 27 ft pole set the vertical scope. Published heights differ, and the mesh simplifies sculptural details and lettering.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 948 |
-| District | 2,436 |
-| Street | 4,260 |
-| Closeup | 5,124 |
+The [OpenStreetMap hall footprint](https://www.openstreetmap.org/way/146191766/history/8) places the building 53.57 m from its old draft position. The 93 ft square foundation fits inside the six-vertex ring at the measured heading. East Kennedy Boulevard and North Florida Avenue centerlines are about 28.24 m and 25.55 m from the center. The building mask follows the independently named hall footprint with zero overlap into the [City Hall Annex](https://www.openstreetmap.org/way/146191771/history/5).
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The 5.24 m sea-level entrance datum follows checks on open z13 and z15 terrain and [a public USGS point](https://epqs.nationalmap.gov/v1/json?x=-82.45729463&y=27.94778738&wkid=4326&units=Meters&includeDate=true) beside the north portal. The west ground trends about a tenth of a meter lower. The stock bounded capture verifies position and orientation on a flat review plane. The grade is an approximation based on open terrain samples.
 
-University of North Florida coordinates locate the historic hall on the southwest corner of Kennedy Boulevard and Florida Avenue. Municipal renovation records establish the north front. Draft requires native footprint and curb verification. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
+| Runtime level | Triangles | Draws |
+| --- | ---: | ---: |
+| Skyline | 972 | 6 |
+| District | 3,004 | 6 |
+| Street | 10,248 | 6 |
+| Closeup | 10,824 | 6 |
 
-Master hash `sha256:a0c55fbdd1d8d7d547a2c2c45e413cd67551a1b27233aeefdbb5e34983d78afb`.
+[Current review evidence](qa.json) · [Open source and attribution records](reference-rights/sources.json)

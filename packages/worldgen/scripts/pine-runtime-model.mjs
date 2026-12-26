@@ -333,6 +333,15 @@ export const pineParts = evidence
     top: Number(p.tags.height),
   }));
 const base = clean(localOutline(map));
+/**
+ * The site slopes down to Pearl Street, where the building has a full basement (LPC report LP-2441).
+ * The first floor is zero; the granite base goes on under it, and under each projecting portal.
+ */
+const footing = -1.8,
+  granite = [0.35, 0.31, 0.27];
+function portalBase(out, at, p) {
+  reliefBox(out, at, p.c, footing / 2, p.big ? 11.2 : 8.7, -footing, 0.72, granite, 'foundation');
+}
 export const pinePortalEdges = edges(base).map((e) => ({
   ...e,
   portals:
@@ -402,7 +411,7 @@ function casing(out, e, c, level) {
   }
 }
 function baseDetailed(out) {
-  mappedSolid(out, 'foundation', base, 0, 0.16, [0.35, 0.31, 0.27]);
+  mappedSolid(out, 'foundation', base, footing, 0.16, granite);
   for (const e of pinePortalEdges) {
     const { a, b, n, len, portals } = e,
       at = frame(a, b, n);
@@ -433,6 +442,7 @@ function baseDetailed(out) {
       }
     }
     for (const p of portals) {
+      portalBase(out, at, p);
       portal(out, at, p.c, p.big);
       if (!p.big) casing(out, e, p.c, 'closeup');
     }
@@ -706,9 +716,9 @@ function baseSimple(out, level) {
     out,
     'foundation',
     base,
-    0,
+    footing,
     0.16,
-    level === 'skyline' ? average([0.35, 0.31, 0.27], 'stone_granite', 0) : [0.35, 0.31, 0.27],
+    level === 'skyline' ? average(granite, 'stone_granite', 0) : granite,
   );
   for (const e of pinePortalEdges) {
     const at = frame(e.a, e.b, e.n);
@@ -740,7 +750,10 @@ function baseSimple(out, level) {
       );
       pane(out, at, l, r, 0, 2.2, 'stone', [0.15, 0.095, 0.08], 0.04);
     }
-    for (const p of e.portals) simplePortal(out, e, p, level);
+    for (const p of e.portals) {
+      portalBase(out, at, p);
+      simplePortal(out, e, p, level);
+    }
   }
   mappedCap(
     out,

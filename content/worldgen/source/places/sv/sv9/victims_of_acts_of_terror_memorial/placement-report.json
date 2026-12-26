@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.victims_of_acts_of_terror_memorial",
   "inputHash": "sha256:e30491bda17d679a319601281ba7497455b6d1c94bdd5d7edd732b5b232c29d8",
+  "sourceHash": "sha256:fd97036047a53118738165c74858397c2a3d4066f81f54db9b80dfa4a322f61a",
+  "runtimeHash": "sha256:88969811cb07d29e55bec85a5aa020244b96be4a769fac0ee47c261c0cde98c3",
   "placementHash": "sha256:e58d6d5355b529d3272615450588c45d1a694f4a8221cb7183c6ff3ae6e7b858",
   "entry": {
     "id": "victims.of.acts.of.terror.memorial",
@@ -184,5 +186,47 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "The model depicts the outdoor civilian memorial terrace at Mount Herzl. Adjacent cemetery buildings, burial plots and paths are native map features. Wall heights, the tower profile and the bronze flame reproduce the visible exterior from photographs. Dark plaques have abstract engraving at close range. Individual names and records are omitted. The court grade and path transitions use standard Terrarium elevation. Heights and paving alignment are reconstructions. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "victims.of.acts.of.terror.memorial",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "victims.of.acts.of.terror.memorial",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 29.1,
+    "baseElevation": 824.88,
+    "groundAtAnchor": 824.68,
+    "siteGrades": [],
+    "planM2": 43,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.81,
+      "gapP95": -0.27,
+      "gapMax": -0.18,
+      "zeroMin": -0.41,
+      "zeroP50": 5.67,
+      "zeroMax": 8.99,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stands on the mapped memorial point (node 9580458531), and the court fills the mapped pedestrian area (way 1040505628) between the service road and the path in the south-west, where its paving meets the mapped footway way 245189802. The service road way 245189804 stays 0.95 m clear. The court is dug into the slope: open terrain falls 9.3 m across it, the walls hold the upper side, and the edge of the opening stands at least 0.18 m above the ground. No foot is above the terrain."
 }

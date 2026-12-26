@@ -9,54 +9,60 @@
     "longitude": -80.18632,
     "latitude": 25.78603
   },
-  "visualBrief": "An open raised podium carries concrete gallery boxes between glazed levels beneath a wide timber-and-concrete canopy with hanging tropical garden columns.",
+  "visualBrief": "Museum by the bay: a wide canopy of thin concrete beams and timber slats in fields of two heights stands on slender columns over concrete gallery boxes and glazed floors on a raised platform, with planted columns hanging along the verandas and a wide stair down to the bay.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the park and south stair. Local +X is the Bayside Stair and east Baywalk.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Level of the drive on the north side, under the middle of the museum",
+    "note": "+Z faces the park in the southeast; +X faces the bay in the northeast."
   },
   "sourceFacts": {
     "architects": "Herzog & de Meuron",
     "opened": 2013,
     "publishedLengthMeters": 117,
     "publishedWidthMeters": 73,
-    "architecturalHeightMeters": 21,
-    "publicStoreysAboveGarage": 3,
-    "publishedFootprintAreaSquareMeters": 8598,
+    "publishedHeightMeters": 21,
     "publishedGardenCount": 67,
-    "plantingDesign": "Patrick Blanc in cooperation with Herzog & de Meuron"
+    "mappedCanopyMeters": [
+      114.6,
+      72.2
+    ],
+    "mappedLevels": 4
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://www.pamm.org/en/about-the-building/",
-    "https://www.pamm.org/wp-content/uploads/2025/12/web_map_2025.pdf#page=1",
-    "https://www.designboom.com/architecture/herzog-de-meuron-completes-perez-art-museum-miami-12-04-2013/",
-    "https://www.verticalgardenpatrickblanc.com/realisations/miami/perez-art-museum-miami",
+    "https://www.openstreetmap.org/way/484587327",
+    "https://commons.wikimedia.org/wiki/File:PAMM_MRD_21.jpg",
+    "https://commons.wikimedia.org/wiki/File:PAMM_MRD_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:PAMM_MRD_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Perez_Museum,_Maimi,_Florida,_USA_(51019280686).jpg",
+    "https://commons.wikimedia.org/wiki/File:PAMM_MRD_30.jpg",
+    "https://commons.wikimedia.org/wiki/File:Perez_Museum_(51042729733).jpg",
+    "https://commons.wikimedia.org/wiki/File:PAMM_MRD_05.jpg",
     "https://www.pamm.org/en/frequently-asked-questions/",
-    "https://mapcarta.com/W484587327",
-    "https://whc.unesco.org/en/list/76/maps/"
+    "https://www.designboom.com/architecture/herzog-de-meuron-completes-perez-art-museum-miami-12-04-2013/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -80.18632,
       25.78603
     ],
-    "heading": 0,
+    "heading": 0.4328,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W484587327",
+    "source": "https://www.openstreetmap.org/way/484587327",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W484587327 identifies the current Museum Park building. The museum’s own floor plan labels the bay stairs and Baywalk to the east and the public park and main ramp to the south. This defines a nominal south heading. The final bearing and floor contact need review against live waterfront geometry."
+    "note": "Canopy, museum and platform stand on their mapped outlines, whose long sides run 24.8 degrees north of east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dh/dhw/perez_art_museum_miami/models/pamm-museum.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 2.6,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1,
         "surfaces": {
           "stone": {
             "graph": "concrete_plain",
@@ -101,85 +107,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the museum enclosure, open lower floor, raised veranda, canopy, representative planted columns and two arrival stairs. Outdoor art, larger park and waterfront remain context.",
-    "The garden groups are original simplified geometry. Exact canopy openings, façade windows and sampled exterior level remain approximate."
+    "Mapped: plan of canopy, platform, museum and the line of both stairs. The heights come from a camera fitted to three mapped corners of the canopy in one photograph.",
+    "The division of the canopy into nine fields is seen on the west and north sides and repeated on the other sides. The gallery boxes on the south side and the planting beds are estimates.",
+    "The entrance court over the garage ends at the line toward the science museum."
   ],
   "qaCameras": [
     {
-      "name": "park-and-bay-walk",
+      "name": "drive-and-garage",
+      "position": [
+        -94,
+        2.4,
+        -51
+      ],
+      "lookAt": [
+        -50,
+        8.5,
+        -22
+      ],
+      "fov": 56
+    },
+    {
+      "name": "west-veranda",
+      "position": [
+        -46,
+        6.5,
+        3
+      ],
+      "lookAt": [
+        -20,
+        10.4,
+        18
+      ],
+      "fov": 64
+    },
+    {
+      "name": "stair-to-the-bay",
       "position": [
         96,
-        41,
-        110
+        4,
+        46
+      ],
+      "lookAt": [
+        30,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "park-side",
+      "position": [
+        34,
+        4,
+        84
+      ],
+      "lookAt": [
+        -4,
+        9,
+        18
+      ],
+      "fov": 54
+    },
+    {
+      "name": "canopy-from-above",
+      "position": [
+        -96,
+        74,
+        92
       ],
       "lookAt": [
         0,
-        9,
-        0
+        6,
+        2
       ],
-      "fov": 49
-    },
-    {
-      "name": "hanging-garden-veranda",
-      "position": [
-        37,
-        6.7,
-        45
-      ],
-      "lookAt": [
-        18,
-        13,
-        17
-      ],
-      "fov": 63
-    },
-    {
-      "name": "roof-canopy",
-      "position": [
-        -61,
-        106,
-        67
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 52
-    },
-    {
-      "name": "open-garage-and-stairs",
-      "position": [
-        76,
-        4.9,
-        16
-      ],
-      "lookAt": [
-        23,
-        9,
-        0
-      ],
-      "fov": 61
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    117,
-    21,
-    73.58000183105469
+    172.6999969482422,
+    21.399999618530273,
+    80.2400016784668
   ],
   "actualBounds": {
     "min": [
-      -58.5,
-      0,
-      -36.790000915527344
+      -107.69999694824219,
+      -1.5,
+      -32.84000015258789
     ],
     "max": [
-      58.5,
-      21,
-      36.790000915527344
+      65,
+      19.899999618530273,
+      47.400001525878906
     ]
   },
   "sharedSurfaces": [
@@ -205,10 +226,14 @@
     }
   ],
   "mesh": {
-    "triangles": 6916,
-    "vertices": 13832,
+    "triangles": 15395,
+    "vertices": 31063,
     "materials": 6,
-    "bytes": 584528,
-    "sha256": "sha256:728917fa5412f23ca955084dfe568f4b8267fe737f3b43c46a0a430e5050fb26"
+    "bytes": 1306632,
+    "sha256": "sha256:1d0a4dce218f73e865b73ee0743c21129da3ea073412ef3736201cfcff639ad1"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7
   }
 }

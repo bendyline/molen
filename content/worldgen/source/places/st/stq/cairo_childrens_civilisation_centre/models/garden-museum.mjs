@@ -76,13 +76,14 @@ function stair(out, steps, rails) {
       s = point(b, -width, y);
     const lo = y - 4.81 / steps;
     face(out, 'paving', [p, s, r, q], [0, 1, 0], tint(pale, 0.9 + 0.04 * (i % 3)));
-    face(out, 'paving', [p, q, point(a, width, lo), point(a, -width, lo)], [0, 0, 1], sand);
+    const low = i ? lo : -0.6;
+    face(out, 'paving', [p, q, point(a, width, low), point(a, -width, low)], [0, 0, 1], sand);
     for (const side of [-1, 1]) {
       const x = side * width;
       face(
         out,
         'paving',
-        [point(a, x, 0), point(b, x, 0), point(b, x, y), point(a, x, y)],
+        [point(a, x, -0.6), point(b, x, -0.6), point(b, x, y), point(a, x, y)],
         [side, 0, 0],
         sand,
       );
@@ -141,6 +142,8 @@ const podium = [
   [-15.97, -22.2],
 ];
 const terrace = 4.86;
+// The ground falls by up to 6.4 m along the north and east walls; they reach below it.
+const FOOT = -6.8;
 const foyerEdges = new Set([3, 4]);
 function wallBand(out, key, a, b, s0, s1, y0, y1, color, offset = 0.03) {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -153,7 +156,7 @@ function forecourtFacade(out, detail) {
   for (const [i, a] of podium.entries()) {
     const b = podium[(i + 1) % podium.length];
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    wallBand(out, 'stone', a, b, 0, length, -2.2, terrace, cream, 0);
+    wallBand(out, 'stone', a, b, 0, length, FOOT, terrace, cream, 0);
     if (foyerEdges.has(i)) {
       // Stop the foyer glass at the south side of the stair (axis x -7.99, half-width 3 m).
       const end = i === 4 ? (a[0] + 4.49) / (a[0] - b[0]) * length : length;
@@ -264,6 +267,6 @@ function build(out, sides, rows, mode) {
   }
   stair(out, details ? 17 : 5, details);
 }
-export const buildSkyline = outward((out) => build(out, 20, 6, 'skyline'), { ground: ['paving'], grade: -4 });
-export const buildDistrict = outward((out) => build(out, 37, 9, 'district'), { ground: ['paving'], grade: -4 });
-export const buildMaster = outward((out) => build(out, 64, 15, 'master'), { ground: ['paving'], grade: -4 });
+export const buildSkyline = outward((out) => build(out, 20, 6, 'skyline'), { ground: ['paving'], grade: -6.8 });
+export const buildDistrict = outward((out) => build(out, 37, 9, 'district'), { ground: ['paving'], grade: -6.8 });
+export const buildMaster = outward((out) => build(out, 64, 15, 'master'), { ground: ['paving'], grade: -6.8 });

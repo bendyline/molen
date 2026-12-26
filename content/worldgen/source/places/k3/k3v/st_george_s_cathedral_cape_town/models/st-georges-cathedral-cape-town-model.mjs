@@ -19,6 +19,11 @@ const at = (u, y, v) => [u0 * u + u1 * v, y, u1 * u - u0 * v];
 const architectural = ([x, z]) => [u0 * x + u1 * z, u1 * x - u0 * z];
 const north = [u1, 0, -u0];
 const east = [u0, 0, u1];
+const porchPlane = 19.2;
+const porchReveal = 1.82;
+const porchHalfWidth = 5.85;
+const porchCenter = (q.northGable[0] + q.northGable[1]) / 2;
+const porchBack = porchPlane - porchReveal - 0.06;
 const invert = (v) => v.map((x) => -x);
 const up = [0, 1, 0];
 const span = (x, a, b) => a + (b - a) * x;
@@ -211,12 +216,37 @@ function prism(out, u, v, width, depth, base, top, slot, color) {
   );
 }
 
+/** Foot of a wall that reaches the ground, in nave coordinates. */
+function footing(u, v) {
+  const [x, , z] = at(u, 0, v);
+  return Math.min(-1.6, grade([x, z]) - 0.97);
+}
+
+const mappedPlan = outline.map(architectural);
+/** Whether a point lies on the mapped base; what stands beside it needs its own foot. */
+function onBase(u, v) {
+  let inside = false;
+  mappedPlan.forEach(([a, b], i) => {
+    const [c, d] = mappedPlan[(i + 1) % mappedPlan.length];
+    if (b > v !== d > v && u < a + ((v - b) * (c - a)) / (d - b)) inside = !inside;
+  });
+  return inside;
+}
+
 function mappedAisles(out) {
-  const ql = outline.map(architectural);
-  for (let i = 0; i < outline.length; i++) {
-    const j = (i + 1) % outline.length;
-    const a = outline[i],
-      b = outline[j];
+  // The mapped outline includes the entrance porch. Its modeled walls and arch reveals
+  // supply the street front, so keep the overlapping background shell behind the recesses.
+  const aisleOutline = outline.map((point) => {
+    const [u, v] = architectural(point);
+    if (Math.abs(u - porchCenter) >= porchHalfWidth || v <= porchBack) return point;
+    const [x, , z] = at(u, 0, porchBack);
+    return [x, z];
+  });
+  const ql = aisleOutline.map(architectural);
+  for (let i = 0; i < aisleOutline.length; i++) {
+    const j = (i + 1) % aisleOutline.length;
+    const a = aisleOutline[i],
+      b = aisleOutline[j];
     const [u, v] = ql[i],
       [t, w] = ql[j];
     panel(
@@ -228,7 +258,7 @@ function mappedAisles(out) {
         at(t, q.aisleHeight, w),
         at(u, q.aisleHeight, v),
       ],
-      [a[2] - b[2], 0, b[0] - a[0]],
+      [a[1] - b[1], 0, b[0] - a[0]],
       i % 5 === 0 ? tint.courtStone : tint.stone,
     );
   }
@@ -275,8 +305,8 @@ function nave(out, lod) {
       [13.7, 27.2],
     ]) {
       const shell = [
-        [a, 5.2],
-        [b, 5.2],
+        [a, footing(a, s * 7.8)],
+        [b, footing(b, s * 7.8)],
         [b, 20.0],
         [a, 20.0],
       ];
@@ -296,7 +326,9 @@ function nave(out, lod) {
         if (lod >= 1) tracery(out, wall, windowPositions[i], -0.38, 10.4, 17.75, 2.5, normal, lod);
       });
       for (const x of [-31, -24.3, -16.4, -8.9, 14.1, 19.05, 25.0].filter((u) => u >= a && u < b)) {
-        prism(out, x, s * 8.7, 1.24, 2.0, 7.25, 14.0, 'stone', tint.stone);
+        const beside = [-0.62, 0.62].some((d) => !onBase(x + d, s * 7.9) || !onBase(x + d, s * 9.7));
+        const foot = beside ? footing(x, s * 8.7) : 7.25;
+        prism(out, x, s * 8.7, 1.24, 2.0, foot, 14.0, 'stone', tint.stone);
         if (lod > 0) prism(out, x, s * 8.27, 0.95, 1.18, 13.8, 19.98, 'stone', tint.rim);
       }
     }
@@ -320,8 +352,8 @@ function nave(out, lod) {
     'stone',
     westFace,
     [
-      [-7.8, 5.2],
-      [7.8, 5.2],
+      [-7.8, footing(-31.5, -7.8)],
+      [7.8, footing(-31.5, 7.8)],
       [7.8, 20.0],
       [0, 27.7],
       [-7.8, 20.0],
@@ -417,19 +449,19 @@ function northFront(out, lod) {
 }
 
 function porch(out, lod, middle) {
-  const v = 19.2;
+  const v = porchPlane;
   const point = (u, y, d) => at(u, y, v + d);
   const outer = [
-    [middle - 5.85, 0.95],
-    [middle + 5.85, 0.95],
-    [middle + 5.85, 7.95],
-    [middle - 5.85, 7.95],
+    [middle - porchHalfWidth, 0.95],
+    [middle + porchHalfWidth, 0.95],
+    [middle + porchHalfWidth, 7.95],
+    [middle - porchHalfWidth, 7.95],
   ];
   const holes = [-2.52, 2.52].map((x) => arch(middle + x, 3.88, 1.07, 4.8, 6.72, lod < 2 ? 8 : 14));
   area(out, 'stone', point, outer, 0, north, tint.stone, holes);
   for (const hole of holes) {
-    reveal(out, point, hole, 1.82, tint.darkStone);
-    area(out, 'timber', point, hole, -1.82, north, tint.wood);
+    reveal(out, point, hole, porchReveal, tint.darkStone);
+    area(out, 'timber', point, hole, -porchReveal, north, tint.wood);
     rim(out, point, hole, 0.45, 0.092, north);
   }
   for (const offset of [-5.53, 5.53]) {
@@ -482,8 +514,8 @@ function crossAndChancel(out, lod) {
       'stone',
       side,
       [
-        [-14, 5.3],
-        [q.northWall, 5.3],
+        [-14, footing(u, -14)],
+        [q.northWall, footing(u, q.northWall)],
         [q.northWall, q.northEaves],
         [-14, q.northEaves],
       ],
@@ -499,8 +531,8 @@ function crossAndChancel(out, lod) {
     'stone',
     southFace,
     [
-      [left, 5.3],
-      [right, 5.3],
+      [left, footing(left, -14)],
+      [right, footing(right, -14)],
       [right, q.northEaves],
       [middle, q.northRidge],
       [left, q.northEaves],
@@ -559,9 +591,12 @@ function crossAndChancel(out, lod) {
       0,
       normal,
       tint.stone,
-      [window],
+      lod === 0 ? [] : [window],
     );
-    if (lod > 0) {
+    if (lod === 0) {
+      // From afar the glass lies on a closed wall, as in the nave.
+      area(out, 'glass', wall, window, 0.05, normal, tint.glass);
+    } else {
       reveal(out, wall, window, 0.24, tint.darkStone);
       area(out, 'glass', wall, window, -0.24, normal, tint.glass);
     }

@@ -7,13 +7,8 @@
   "representedDate": "2016-11-08",
   "validFrom": "2016-01-01",
   "validUntil": "2017-01-01",
-  "geometryBasis": "The public Pakistan Air Force Museum site in November 2016, including the Archive Gallery and its shallow glazed gable, the public entrance, Martyrs’ Monument, and the mapped visitor and service buildings within the museum park.",
-  "sectionBasis": "The native public museum park and named Archive Gallery, five exact cleared Qualla photos, the museum’s public attraction and building descriptions, and the frozen original local terrain.",
-  "terrainFrozenBeforeGeometry": {
-    "terrain-grid.json": "sha256:eb3a828090847f2dc07fb1423b27cf6f404cb436e38cd5bbb0bac2ec75885390",
-    "terrain-review.terrain.json": "sha256:892b32d61316c00b1488f87861443ceb314e982c1a1dda7106f1b1f720552adb",
-    "terrain-review.height.png": "sha256:653c4e8b8a72f9efe10050117925565615e552e1b5246e0c750e1c32d86bcd40"
-  },
+  "geometryBasis": "The public Pakistan Air Force Museum site in November 2016, including the Archive Gallery with its closed ribbed front, pillared canopy and lattice gable, the stepped public gate with two propeller aircraft, the open ring of the Martyrs’ Monument, and the mapped visitor and service buildings within the museum park.",
+  "sectionBasis": "The mapped public museum park and the named Archive Gallery, five open Qualla photos, open Commons photographs of 2008 to 2017, and the museum’s own descriptions of its attractions and buildings. The ground is the park site grade.",
   "requiredSourceDocuments": [
     "native-map/museum-controls.json",
     "reference-rights/commons-museum-originals.json",
@@ -30,20 +25,52 @@
   "section": {
     "entrance": {
       "heading": 0.745,
-      "width": 29.5,
-      "depth": 5.74,
-      "wallHeight": 5.22
+      "width": 19.2,
+      "depth": 3.4,
+      "wallHeight": 4.5
     },
     "monument": {
-      "heading": 0,
-      "width": 32.2,
-      "depth": 9.3,
-      "crown": 9.65
+      "heading": -0.92,
+      "pillars": 10,
+      "radius": 9.6,
+      "spread": 1.344,
+      "wallHeight": 5.6,
+      "crown": 7.65,
+      "steps": 4,
+      "platformRadius": 12.4
+    },
+    "shop": {
+      "eave": 6.7,
+      "ridge": 8.8,
+      "corners": [
+        [
+          -185.3,
+          9
+        ],
+        [
+          -170.6,
+          11.8
+        ],
+        [
+          -173.4,
+          30.9
+        ],
+        [
+          -188.2,
+          28.7
+        ]
+      ]
     }
   },
   "limitations": [
-    "The model depicts the public museum’s November 2016 exterior. The Archive Gallery and visitor buildings follow mapped outlines. Roof sections, glazing, colors after accounting for nighttime illumination and the gallery vestibule depth are estimated.",
-    "The public entrance and memorial positions are approximate. The native mapped roads and plaza establish the local context and the cleared photographs establish form.",
-    "Original terrain remains unchanged. Foundations and visitor path grades are estimated. Exact memorial inscriptions, aircraft displays and material inside the main exhibit room are outside the modeled scope."
-  ]
+    "The model depicts the public museum’s November 2016 exterior. The Archive Gallery and visitor buildings follow mapped outlines. Heights are measured in open photographs against the mapped widths or against people, and may be off by half a metre or more. The canopy depth and the colors after accounting for night lighting are estimated.",
+    "The Martyrs’ Monument is not mapped. Its place on the paved plaza beside the mapped shop is worked out from a photograph of 8 November 2016 and the camera position stored in a photograph of 10 December 2017, and may be off by several metres. The place of the public gate is an estimate from nearby roads and paths.",
+    "The park ground is a smooth estimate: the shape of GEDTM30, raised by 1.9 m to the open streets around, and not a survey. Floors and visitor paths follow it. Exact memorial inscriptions, aircraft displays and material inside the main exhibit room are outside the modeled scope."
+  ],
+  "ground": {
+    "siteGrade": "Pakistan Air Force Museum, level park around the halls",
+    "plinthM": 0.15,
+    "basis": "Open photographs show level lawns, a level gate road and a level forecourt with a few steps at the Archive Gallery. The floors stand 0.15 m above the highest ground at their walls. The older model followed false hills of the open terrain, which lay between about 4 and 25 m.",
+    "read": "2026-12-24"
+  }
 }

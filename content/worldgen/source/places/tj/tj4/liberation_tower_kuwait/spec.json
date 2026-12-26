@@ -9,37 +9,42 @@
     "longitude": 47.97501,
     "latitude": 29.36824
   },
-  "visualBrief": "A very tall pale geometric tile shaft, a flared observation pod carried on exposed radial supports, an upper equipment pod, and a tapering antenna reaching 372 meters.",
+  "visualBrief": "A telecommunications tower, 372 m high. The slightly tapering shaft has four curved pale piers with a narrow recessed strip of dark glass between each two. At 150 m four pairs of white struts carry a wide disc with a dark cone below, a dark teal window band and a ribbed white roof. Above a white neck twelve white ribs open in front of a second dark cone under three dark ring platforms with dishes. A tall bronze cylinder with two rows of small windows stands on them, then a smaller drum, three round plates and a white mast that narrows in four steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named OSM way ties the axis to the tower shaft. The rotationally symmetric shaft and two platforms have north-aligned local axes for the draft. Native review must align the base edges, adjacent ministry buildings and contact elevation."
+    "front": "+Z faces the south-southeast, along the street grid; the tower repeats every 90 degrees",
+    "origin": "Axis of the shaft at ground level"
   },
   "sourceFacts": {
+    "modelTopMeters": 372,
     "architecturalHeightMeters": 372,
-    "ctbuhObservatoryMeters": 165,
     "publicDeckReportedMeters": 150,
-    "completed": 1996
+    "completed": 1996,
+    "heightNote": "Published height of 372 m to the tip of the mast. With that scale the window band of the disc in the photographs lies at 145 to 151 m, which agrees with the reported deck height of 150 m.",
+    "strutPairs": 4,
+    "coneRibs": 12
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.moc.gov.kw/en/about-moc",
-    "https://www.skyscrapercenter.com/building/liberation-tower/9396",
-    "https://kuwaittimes.com/liberation-towers-observation-deck-opens-from-feb-6/",
-    "https://mapcarta.com/W1456434409"
+    "https://commons.wikimedia.org/wiki/File:LiberationTower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Liberationtower_kuwait.jpg",
+    "https://commons.wikimedia.org/wiki/File:Photos_of_kuwait_city_buildings_from_masjid_round_by_irvin_calicut_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Photos_of_kuwait_city_buildings_from_masjid_round_by_irvin_calicut_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kuwait_city_cityscape.jpg",
+    "https://www.openstreetmap.org/way/1456434409",
+    "https://en.wikipedia.org/wiki/Liberation_Tower_(Kuwait)"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       47.97501,
       29.36824
     ],
-    "heading": 0,
+    "heading": 0.436332,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1456434409",
+    "source": "https://www.openstreetmap.org/way/1456434409",
     "sourceDocument": "site-reference.json",
-    "note": "The named OSM way ties the axis to the tower shaft. The rotationally symmetric shaft and two platforms have north-aligned local axes for the draft. Native review must align the base edges, adjacent ministry buildings and contact elevation. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Position from OpenStreetMap way 1456434409. The street grid beside the tower gives the turn of the four sides, which no photograph confirms."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -47,73 +52,74 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "cladding": {
-        "graph": "tile_ceramic",
+      "wall": {
+        "graph": "concrete_plain",
         "slot": "wall",
-        "metallic": 0,
-        "roughness": 0.79
+        "roughness": 0.7,
+        "metallic": 0
       },
-      "foundation": {
-        "graph": "stone_limestone",
-        "slot": "foundation",
-        "metallic": 0,
-        "roughness": 0.93
-      },
-      "steel": {
-        "graph": "metal_stainless",
-        "slot": "trim",
-        "metallic": 0.39,
-        "roughness": 0.55
-      },
-      "painted": {
+      "metal": {
         "graph": "metal_painted",
-        "slot": "roof",
-        "metallic": 0.19,
-        "roughness": 0.63
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.15
       },
       "glass": {
         "localRef": "palette:#ffffff",
-        "name": "blue-gray observation glazing",
         "slot": "window",
-        "metallic": 0.13,
-        "roughness": 0.32
+        "roughness": 0.28,
+        "metallic": 0.12,
+        "name": "Dark window glass"
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 2.2,
         "surfaces": {
-          "cladding": {
-            "graph": "tile_ceramic",
+          "wall": {
+            "graph": "concrete_plain",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.79
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "foundation": {
-            "graph": "stone_limestone",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.93
-          },
-          "steel": {
-            "graph": "metal_stainless",
-            "slot": "trim",
-            "metallic": 0.39,
-            "roughness": 0.55
-          },
-          "painted": {
+          "metal": {
             "graph": "metal_painted",
-            "slot": "roof",
-            "metallic": 0.19,
-            "roughness": 0.63
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "blue-gray observation glazing",
             "slot": "window",
-            "metallic": 0.13,
-            "roughness": 0.32
+            "roughness": 0.28,
+            "metallic": 0.12,
+            "name": "Dark window glass"
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.12,
+            "name": "Dark window glass"
           }
         }
       }
@@ -122,97 +128,116 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "No open photograph shows the foot of the tower. It is a plain round base of the mapped size; the entrance and the joined office buildings are left out.",
+    "The turn of the four glass strips about the axis is not known. They are set along the street grid, up to 45 degrees uncertain.",
+    "Dishes, railings and aerials are representative in number and place."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "whole-tower",
       "position": [
-        340,
-        214,
-        435
+        330,
+        30,
+        420
       ],
       "lookAt": [
         0,
-        183,
+        186,
         0
       ],
-      "fov": 45
+      "fov": 40
     },
     {
-      "name": "reverse-overview",
+      "name": "pods-from-below",
       "position": [
-        -366,
-        213,
-        -420
+        150,
+        20,
+        150
       ],
       "lookAt": [
         0,
-        183,
+        184,
         0
       ],
-      "fov": 45
+      "fov": 26
     },
     {
-      "name": "close-detail",
+      "name": "disc-struts",
       "position": [
-        79,
-        129,
-        105
+        52,
+        118,
+        30
       ],
       "lookAt": [
         0,
-        169,
+        147,
         0
       ],
-      "fov": 45
+      "fov": 52
+    },
+    {
+      "name": "ring-platforms",
+      "position": [
+        62,
+        196,
+        52
+      ],
+      "lookAt": [
+        0,
+        190,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "foot",
+      "position": [
+        38,
+        3,
+        46
+      ],
+      "lookAt": [
+        0,
+        30,
+        0
+      ],
+      "fov": 62
     }
   ],
   "size": [
-    42,
-    372,
-    42
+    43.773319244384766,
+    376,
+    43.79999923706055
   ],
   "actualBounds": {
     "min": [
-      -21,
-      0,
-      -21
+      -21.886659622192383,
+      -4,
+      -21.899999618530273
     ],
     "max": [
-      21,
+      21.886659622192383,
       372,
-      21
+      21.899999618530273
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3632,
-    "vertices": 7044,
-    "materials": 5,
-    "bytes": 300348,
-    "sha256": "sha256:8887d1c6f46127f6eb42daa54806d9629394db9e52fbeff11883ae5a0a4982fe"
+    "triangles": 12172,
+    "vertices": 36516,
+    "materials": 3,
+    "bytes": 1462956,
+    "sha256": "sha256:97a5f6e7115942bf332dc195ba6bf55fe6ff0edb4b8b7efeafd02c1acf0eba55"
   }
 }

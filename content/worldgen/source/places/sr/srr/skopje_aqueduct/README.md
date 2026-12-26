@@ -19,7 +19,7 @@ Published dimensions and reconstruction assumptions are separated in spec.json. 
 
 ## Source
 
-17090 triangles; 2052808 bytes; 2 material groups. SHA256: sha256:37f35f02a87299e6a6f02c0c21ee3771275587ea40e2bf76dde9ce2c340ebf10.
+17478 triangles; 2099368 bytes; 2 material groups. SHA256: sha256:84f2aceeaf6f46f30ffa0a8c94d4ca55d30f72cd0659c04e9b0506fa988a9ce8.
 
 Shared surfaces (stone_limestone_raw, clay_fired) are loaded through the central library; any transparent materials use local PBR parameters. Axis and provisional vertical datum are in spec.json.
 
@@ -30,4 +30,4 @@ Regenerate with node packages/worldgen/scripts/generate-researched-bridges.mjs -
 - Picture and standard viewer PMTiles approximate exterior/placement scope; no bespoke surveys, conservation-plan research or local-data campaigns.
 - Detailed original master is preserved by its unchanged recipe/map inputs and exact reproduced hash. Compact medium-fi source replaces individual rubble/brick geometry with the shared raw limestone and fired-clay graphs.
 - Skyline retains all54 main openings with angular vaults, merges reliefs and channel rims; closer models restore42 upper openings, rounded vaults, arch ribbons and open trough. Exact broken cap courses, stone/brick patchwork, graffiti and repairs are simplified.
-- Mapped350.7703m channel and385.8m overall reconstruction remain distinct; ramp lengths and relief stations are retained assumptions. PMTiles field/contact blending and narrow ground opening are approximate, not per-pier survey. Footprint replacement off; physical-device timing remains pending.
+- The mapped channel (350.8 m) and the overall reconstruction (385.8 m) remain distinct; ramp lengths and relief stations are retained assumptions. The ground is the open elevation data, not a survey of each pier; the footings below the piers are an estimate. No mapped building stands at the arcade, so footprint replacement removes nothing. Physical-device timing remains pending.

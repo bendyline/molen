@@ -9,11 +9,11 @@
     "longitude": -38.5081217,
     "latitude": -12.9237536
   },
-  "visualBrief": "White tiled church frontage with twin bell towers. Curved central pediment, stone trim and broad steps. Arcaded pilgrimage galleries beneath a red tile nave roof.",
+  "visualBrief": "White colonial church on a broad flight of steps. The tiled front is about 17 metres wide between four brown stone pilasters, with five arched windows above and three doors below. A dark scrolled stone gable with a cross stands between two towers, one with a clock, both under yellow-tiled bulb domes. Low arcaded porches with clay roofs flank the nave, and the railing before the doors is covered in coloured ribbons.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the southwest tiled frontage toward Largo do Bonfim.",
-    "origin": "Local apron grade above the hill-fitting retaining skirt."
+    "origin": "Level of the square at the foot of the front steps; the church floor stands 1.2 m above it."
   },
   "sourceFacts": {
     "mappedWidthMeters": 26.32393999254591,
@@ -37,8 +37,8 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/116714419",
-    "note": "The ashlar footing follows the native slope. The existing broad front steps meet a shallow stone apron at the documented plaza approach.",
-    "elevationMeters": 23.42519
+    "note": "Plan position and heading follow the mapped church outline. The steps and terrace stand level with the square at 26.5 m.",
+    "elevationMeters": 26.5
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -74,16 +74,10 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "metal": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.72,
-            "metallic": 0.1
-          },
           "tile": {
             "graph": "tile_glazed",
             "slot": "wall",
-            "roughness": 0.66,
+            "roughness": 0.6,
             "metallic": 0
           },
           "inset": {
@@ -99,36 +93,38 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Exterior proportions, tile motifs and the forecourt grade use medium-fi approximations."
+    "Heights are scaled from people in open front photographs, to about half a metre.",
+    "No open photograph shows the sides or the rear closely: the porch arches are counted by rhythm, and the nave side and rear windows are estimates.",
+    "The gable carving, window hoods and ribbons are simplified to a few strong shapes."
   ],
   "qaCameras": [
     {
       "name": "front-quarter",
       "position": [
-        43,
         27,
-        55
+        13,
+        52
       ],
       "lookAt": [
         0,
-        11,
-        0
+        9.5,
+        6
       ],
       "fov": 44
     },
     {
       "name": "street-front",
       "position": [
-        0,
-        8,
-        51
+        -5,
+        3.5,
+        56
       ],
       "lookAt": [
         0,
-        11,
-        0
+        11.5,
+        18
       ],
-      "fov": 44
+      "fov": 42
     },
     {
       "name": "rear-quarter",
@@ -139,7 +135,7 @@
       ],
       "lookAt": [
         0,
-        11,
+        9,
         0
       ],
       "fov": 44
@@ -148,13 +144,13 @@
       "name": "roof-and-plan",
       "position": [
         8,
-        85,
-        5
+        70,
+        8
       ],
       "lookAt": [
         0,
-        11,
-        0
+        6,
+        3
       ],
       "fov": 44
     }
@@ -163,20 +159,20 @@
     "optimize": false
   },
   "size": [
-    26.5,
-    25.12815022468567,
-    51.540000915527344
+    26.399999618530273,
+    28.200000286102295,
+    48.34000015258789
   ],
   "actualBounds": {
     "min": [
-      -13.25,
-      -1.868149995803833,
-      -21.040000915527344
+      -13.199999809265137,
+      -3.5999999046325684,
+      -21
     ],
     "max": [
-      13.25,
-      23.260000228881836,
-      30.5
+      13.199999809265137,
+      24.600000381469727,
+      27.34000015258789
     ]
   },
   "sharedSurfaces": [
@@ -196,11 +192,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
@@ -212,10 +203,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1787,
-    "vertices": 3753,
-    "materials": 7,
-    "bytes": 160692,
-    "sha256": "sha256:ce7dcc0f2ec245ae5203b1957033cddf84b89c56519be0e1c6cbe8a6a29ceb11"
+    "triangles": 7329,
+    "vertices": 14265,
+    "materials": 6,
+    "bytes": 605200,
+    "sha256": "sha256:69b064c997760f4b45cb6cda8bb7fbc5b0a7de86994fd7e385b2de7948a7f31f"
   }
 }

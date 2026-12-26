@@ -109,7 +109,44 @@ function pavilion(out, x, z, detail) {
     rim(14.13,1.13),rim(14.34,.41),rim(14.56,.09)],stone);
 }
 
+function gateway(out,detail){
+ const edge=portalZ;
+ const panel=(z,w,y,h,x,d,tint)=>box(out,'lime',[x,y,z-w/2],[x+d,y+h,z+w/2],tint);
+ const pink=rgb('dfaa90'),cream=rgb('e3cbb6'),green=rgb('486148');
+ for(const s of [-1,1]){
+  const z=edge+s*2.59;
+  panel(z,1.8,-.94,7.92,24.135,.38,pink);
+  panel(z,.32,7.43,4.94,24.14,.37,cream);
+  panel(z,.61,11.78,.21,24.03,.59,stone);
+  if(detail){
+   panel(z,.93,4.25,1.51,24.48,.118,green);
+   for(const y of [4.16,5.77])panel(z,1.12,y,.15,24.5,.18,cream);
+   recess(out,[24.543,z],[0,1],.99,.64,2.21,6,brick);
+   const cap=(y,r)=>radialRing(y,r,r,6,[24.32,z]);
+   loft(out,'roof',[cap(11.96,.36),cap(12.29,.13),cap(12.51,.046)],deep);
+  }
+ }
+ panel(edge,6.15,7.28,3.19,24.116,.23,pink);
+ panel(edge,7.72,6.94,.26,24.078,1.04,brick);
+ panel(edge,6.46,10.32,.26,24.101,.56,buff);
+ if(!detail)return;
+ for(let i=-2;i<=2;i++){
+  const z=edge+i*.967;
+  panel(z,.64,7.66,1.56,24.31,.16,green);
+  recess(out,[24.385,z],[0,1],.72,9.25,.69,6,cream);
+  if(detail>1)for(let j=0;j<5;j++)panel(z,.62,7.82+j*.26,.043,24.46,.061,deep);
+ }
+ // Faceted, scalloped plaster surround follows the existing through arch.
+ for(let i=0;i<36;i++){
+  const q=(k,h)=>{
+   const t=k/18-1;
+   return [24.21,1.98+1.05*(1-Math.pow(Math.abs(t),1.58))+.105*Math.abs(Math.sin(t*6*Math.PI))+h,edge+t*1.75];
+  };
+  quad(out,'lime',[q(i,0),q(i,.23),q(i+1,.23),q(i+1,0)],[1,0,0],cream);
+ }
+}
 function build(out, detail) {
+ gateway(out,detail);
   slab(out,'plinth',outline,[],-4.75,-.3,plinth);
   slab(out,'brick',entrance,[courts[0]],-.34,3.68,red);
   entranceArch(out,detail);
@@ -118,8 +155,21 @@ function build(out, detail) {
   slab(out,'roof',outline,courts,10.53,10.68,stone);
   slab(out,'roof',courts[0],[],2.44,2.67,stone);
   slab(out,'roof',courts[1],[],.65,.9,stone);
-  for (const [inner, outer, height] of [[24.05,24.8,.24],[24.8,25.37,.15],[25.37,25.91,.06]]) {
+  for (const [inner, outer, height] of [[24.05,24.8,.24],[24.8,25.37,.24]]) {
     box(out,'plinth',[inner,-1.4,portalZ-1.83],[outer,height,portalZ+1.83],stone);
+  }
+
+  // Split the last riser across the fall of the forecourt.
+  for(const [a,b,low,high] of [[1.63,3.46,.052,-.234],[3.46,5.29,-.234,-.415]]){
+   const point=(z,t,y)=>[25.91-.54*t,y,z];
+   for(let j=0;j<3;j++){
+    const t=j/3,u=(j+1)/3,level=y=>y+(.24-y)*u;
+    const l=point(a,t,level(low)),r=point(b,t,level(high));
+    quad(out,'plinth',[l,r,point(b,u,level(high)),point(a,u,level(low))],[0,1,0],stone);
+    quad(out,'plinth',[point(a,t,-1.4),point(b,t,-1.4),r,l],[1,0,0],plinth);
+    if(a===1.63)quad(out,'plinth',[point(a,t,-1.4),l,point(a,u,level(low)),point(a,u,-1.4)],[0,0,-1],plinth);
+    if(b===5.29)quad(out,'plinth',[point(b,t,-1.4),r,point(b,u,level(high)),point(b,u,-1.4)],[0,0,1],plinth);
+   }
   }
   for (const [inner, outer, height] of [[22.15,24.05,.24],[20.75,22.15,.39],
     [19.27,20.75,.54],[17.98,19.27,.70],[17.26,17.98,.90]]) {

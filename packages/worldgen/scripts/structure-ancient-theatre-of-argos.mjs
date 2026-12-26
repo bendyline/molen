@@ -116,18 +116,19 @@ function rowStart(i) {
     P.landingsAfterRows.filter((n) => n <= i).length * P.landingWidth
   );
 }
-function bedY(q) {
-  if (q[1] <= cz) return 0.02;
+/** The rock goes this far below the orchestra floor, into the ground beside the theatre. */
+const FOOT = -1.5;
+/** Rows drawn as one step, by level of detail. */
+const GROUP = [7, 3, 1, 1];
+/** Height of the step at q: the edge of the rock ends there, so that no gap stays under the rows. */
+function rimY(q, d) {
   const R = Math.hypot(q[0] - cx, q[1] - cz);
-  for (let i = 0; i < P.seatRows; i++) {
-    const a = rowStart(i),
-      b = a + P.rowRun;
-    if (R <= b)
-      return Math.max(0.02, i * P.rowRise + (Math.max(0, R - a) / P.rowRun) * P.rowRise - 0.055);
-    if (P.landingsAfterRows.includes(i + 1) && R < b + P.landingWidth)
-      return (i + 1) * P.rowRise - 0.055;
+  if (q[1] <= cz || R < rowStart(0)) return 0.02;
+  for (let i = 0; i < P.seatRows; i += GROUP[d]) {
+    const last = Math.min(i + GROUP[d], P.seatRows);
+    if (R < rowStart(last)) return last * P.rowRise;
   }
-  return P.seatRows * P.rowRise + Math.max(0, R - rowStart(P.seatRows)) * 0.08 - 0.055;
+  return P.seatRows * P.rowRise + 0.015;
 }
 function substrate(o, d) {
   const n = [16, 24, 40, 56][d],
@@ -168,24 +169,31 @@ function substrate(o, d) {
   bands(o, rowStart(83), 76, 83 * P.rowRise, 83 * P.rowRise + 0.015, d, 83, true);
   // Hidden carved-substrate closure is approximate geology, not an altered host terrain field.
   for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      n = [b[1] - a[1], 0, a[0] - b[0]],
-      h = bedY(a),
-      k = bedY(b);
-    Q(
-      o,
-      'rock',
-      [
-        [a[0], 0, a[1]],
-        [b[0], 0, b[1]],
-        [b[0], k, b[1]],
-        [a[0], h, a[1]],
-      ],
-      n,
-    );
+    const A = r[i],
+      B = r[(i + 1) % r.length],
+      n = [B[1] - A[1], 0, A[0] - B[0]],
+      flat = A[1] <= cz && B[1] <= cz,
+      parts = flat
+        ? 1
+        : Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]) / [7, 2.4, 1.6, P.rowRun][d]),
+      at = (t) => A.map((v, k) => v + ((B[k] - v) * t) / parts);
+    for (let j = 0; j < parts; j++) {
+      const a = at(j),
+        b = at(j + 1);
+      Q(
+        o,
+        'rock',
+        [
+          [a[0], FOOT, a[1]],
+          [b[0], FOOT, b[1]],
+          [b[0], rimY(b, d), b[1]],
+          [a[0], rimY(a, d), a[1]],
+        ],
+        n,
+      );
+    }
   }
-  cap(o, 'rock', r, 0, false);
+  cap(o, 'rock', r, FOOT, false);
   const circle = Array.from({ length: n }, (_, i) => [
     cx + Math.sin((i * Math.PI * 2) / n) * 13,
     cz + Math.cos((i * Math.PI * 2) / n) * 13,
@@ -193,7 +201,7 @@ function substrate(o, d) {
   cap(o, 'earth', circle, 0.015);
 }
 function angles(R, d, stairs = true) {
-  const n = [10, 20, 40, 72][d],
+  const n = [10, 20, 32, 72][d],
     a = Array.from({ length: n + 1 }, (_, i) => -Math.PI / 2 + (i * Math.PI) / n);
   if (stairs)
     for (const t of P.radialStairAngles)
@@ -228,9 +236,15 @@ function bands(o, lo, hi, y0, y1, d, index, landing = false) {
   for (let j = 0; j < aa.length - 1; j++) {
     const a = aa[j],
       b = aa[j + 1],
-      mid = (a + b) / 2,
-      at = polar(mid, (lo + hi) / 2, 0);
-    if (!inside(at[0], at[2])) continue;
+      mid = (a + b) / 2;
+    // A step that crosses the edge of the rock is drawn too: its outer corners move onto the edge.
+    const some = [a, mid, b].some((t) =>
+      [lo, (lo + hi) / 2, hi].some((R) => {
+        const at = polar(t, R, 0);
+        return inside(at[0], at[2]);
+      }),
+    );
+    if (!some) continue;
     if (!landing && P.radialStairAngles.some((t) => Math.abs(t - mid) < P.stairWidth / (lo + hi)))
       continue;
     const lost = !landing && d > 1 && index > 53 && seed(index, j) % 41 === 0,
@@ -253,12 +267,19 @@ function bands(o, lo, hi, y0, y1, d, index, landing = false) {
   }
 }
 function cavea(o, d) {
-  const group = [7, 3, 1, 1][d];
-  for (let i = 0; i < P.seatRows; i += group) {
-    const last = Math.min(i + group, P.seatRows),
+  for (let i = 0; i < P.seatRows; i += GROUP[d]) {
+    const last = Math.min(i + GROUP[d], P.seatRows),
       lo = rowStart(i),
       hi = rowStart(last - 1) + P.rowRun;
     bands(o, lo, hi, i * P.rowRise, last * P.rowRise, d, i);
+    // The ends of the lower rows above the orchestra floor, on both wings.
+    for (const side of [-1, 1]) {
+      if (!inside(cx + side * lo, cz)) continue;
+      const [a, b] = [lo, rowStart(last)].map((R) => confined([cx + side * R, 0.02, cz]));
+      if (Math.abs(b[0] - a[0]) < 0.01) continue;
+      const up = (v) => [v[0], last * P.rowRise, v[2]];
+      Q(o, 'stone', [a, b, up(b), up(a)], [0, 0, -1]);
+    }
   }
   for (const after of P.landingsAfterRows) {
     const lo = rowStart(after - 1) + P.rowRun;
@@ -492,7 +513,7 @@ export const ancientTheatreOfArgosModel = {
     },
     {
       name: 'down-cavea-surviving-curved-wings-and-restored-low-proscenium',
-      position: [-4, 36, 71],
+      position: [-4, 43, 71],
       lookAt: [-4, 0, -9],
     },
   ],
@@ -501,7 +522,7 @@ export const ancientTheatreOfArgosModel = {
   geographicStatus: 'proposal',
   groundContactBasis:
     p.geometryBasis +
-    ' Independent256m129-square2m hillside field frozen before geometry, not fitted/flattened to seating. Intrinsic cut-rock substrate closure/row rise are approximate geology/architecture; host contact unverified.',
+    ' The orchestra lies at 18.4 m by laser ground of ICESat-2; two site grades hold the ground under the seats. The closed rock under the rows is approximate.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-ancient-theatre-of-argos.mjs',
     level: 'skyline',
@@ -518,7 +539,7 @@ export const ancientTheatreOfArgosModel = {
     p.geometryBasis,
     'Whole surviving excavated ruin, not an ideal ancient-complete semicircular theatre. All17native control vertices preserved;83 row positions and two landings represented at street/closeup, aggregated far away. Surviving central strip tapers uphill within native outline; lower curved wings/3radial stairs/4cunei/26morchestra/partial low guide ring and fragmentary scene/portico remains retained. Individual chips/lost courses, surviving wing/landing exact limits/row rise and bedrock foundation depth are approximate. Intrinsic carved substrate closure is not a claimed geological survey.',
     'Nine cleared published CC0 files individually inspected:3exact original-byte matches and6existing1920px Qualla renditions, kept distinct. Pitched rock seat surfaces irregular/stylized, not photogrammetry. Current photographed low proscenium/capping/deck and foundation fragments remain low; original tall Roman scene/colonnades/velarium are not reconstructed. Native37.71mstage scope and official historical24.4x2.5mproscenium/24x5.6mportico constrain estimated surviving stage scale; precise modern deck/foundation fragment/drum placement unmeasured.',
-    'Independent256m129-square2mfield/all16641values/4originalTerrariumtiles/PNG frozen before geometry unchanged. Provider-relative orchestra datum33.5554m/sourcepixel3.78341m/absolute16.0497–90.1412m, not survey accuracy. Seat rise and substrate are not terrain fits; actual host grade contact unverified. Flat render fixtures are separate from real hillside; ordinary preview/replaceFootprintfalse.',
+    'Independent256m129-square2mfield/all16641values/4originalTerrariumtiles/PNG frozen before geometry unchanged. Its orchestra datum of 33.5554 m (absolute 16.0497–90.1412 m) is about 15 m too high. The model stands at 18.4 m: laser ground of ICESat-2 on the orchestra. The mean rise of a row, 0.42 m with the landings, follows laser ground on the seats and on the hillside at the top row; two site grades carry the ground. Flat render fixtures are separate from the real hillside. The mapped theatre is replaced by the model.',
     'Separate Roman baths/odeon/nymphaeum/citadel/city and general surrounding hill/trees/grass/fences/lights/visitors/interiors excluded. No protected source photos/plans/unknown hero image/generated bitmap or photo textures adopted.',
   ],
 };

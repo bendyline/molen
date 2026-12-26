@@ -291,12 +291,19 @@
     "initialBytes": 236156
   },
   "geographicReview": {
-    "status": "passed",
     "inputHash": "sha256:bfcc58e2e1e951e8323a47802ff3383d4b50a2cf545fea05376d5e9638095c56",
+    "sourceHash": "sha256:49f469bcc4c1694424271a369ddb12598f8fe9070a751e9b63c312ed1554663e",
+    "runtimeHash": "sha256:8b7e9bfea19dc151c6b5881221f7f74128b167365d0f0317177dd4421c6b568f",
+    "placementHash": "sha256:b1b3bb69a042d8f8e691b9377587db010e092a39e7faa41c97c3f8e970c15d87",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
     "placementId": "pyramid-of-menkaure",
-    "placementHash": "sha256:e158757c37ccaab82ba45b7cad9b6e7efd8dd440245f99fb3a17d612b97dd6e4",
-    "reportHash": "sha256:4809552010ad14b904e0b592ce403d7db14d368377823ee89866d64b64deb580",
-    "notes": "The named PMTiles polygon fixes the four corners and headings. Only that polygon reaches the suppression threshold. The setting uses an approximate elevation sampled from the surrounding Terrarium terrain."
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:77dda0376fb32cf42154eb94ec6b989b4f932a6bd8625ceb46c373607ca9b7a3",
+    "notes": "The model fills the mapped pyramid way/4420398 (9,429 m2) with an outline agreement of 0.974, middle 0.1 m off, sides to the four compass points. The queens' pyramids on the south and the building on the north stay outside it, and the record replaces the mapped block, so no plain building is left inside. Ground: with the base at 75 m the rim lay between 3 m under and 4.5 m over the ground. The base moves to 73.1 m: Perring's levelling of 1837, printed by Vyse in 1840, puts it 41 ft 7 in above the base of the Great Pyramid, and Cole's levelling of 1925 gives 60.4 m for that one. A new site grade holds the base and a strip about 10 m wide round it at that height. Now the ground meets the model's ground line within 0.1 m all along the rim on both terrains, and the footing reaches 6.9 m into it. Beyond the strip the grade follows the mean of the two terrains: 40 m from the base the plan reads 70 to 77 m on the west, 71 to 72 m on the north, 72 to 73 m on the east and 69 m on the south. No open source gives the level of the ground beside this pyramid more closely than ICESat-2, whose points within 100 m lie at 72.5 to 76.3 m."
   },
   "geometryValidation": {
     "status": "passed",
@@ -360,7 +367,7 @@
   },
   "limitations": [
     "The PMTiles plan and reference photo control the major shapes. Course positions, casing losses and individual masonry blocks are authored estimates.",
-    "The base elevation and footing contact are approximate and depend on the host terrain source.",
+    "The base elevation of 73.1 m joins two published levellings, of 1837 and 1925. The ground beside the base comes from a site grade; beyond about 10 m from the base it is the mean of two coarse terrain sources.",
     "The three queens’ pyramids and their temples remain separate mapped structures."
   ]
 }

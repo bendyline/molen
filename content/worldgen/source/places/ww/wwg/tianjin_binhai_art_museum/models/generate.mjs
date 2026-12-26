@@ -31,12 +31,6 @@ const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
-const review = await read('native-placement-review.json')
-  .then(JSON.parse)
-  .catch((error) => {
-    if (error.code !== 'ENOENT') throw error;
-    return undefined;
-  });
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
@@ -75,15 +69,6 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
-const reviewed =
-  review?.status === 'approved-preview' &&
-  review.asset === spec.assetId &&
-  review.sourceHash === sha256;
-spec.geographicProposal.status = reviewed ? 'preview' : 'draft';
-spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
-if (reviewed && !source.files.documents.includes('native-placement-review.json')) {
-  source.files.documents.push('native-placement-review.json');
-}
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

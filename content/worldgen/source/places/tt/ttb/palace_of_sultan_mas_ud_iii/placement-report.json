@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palace_of_sultan_mas_ud_iii",
+  "inputHash": "sha256:ba9a892cd175513e64402c4d7c4cf5b8cae75afe154eac106fd9811b1e4e3108",
+  "sourceHash": "sha256:2a6f51c8968ab119265f6497d5ab98ed55d3098e8377daa3872dd2da9d47351e",
+  "runtimeHash": "sha256:720e8b360f40f2a3d1c3db64d717996ea4d74cc23727277d19c57e1fcf87ba78",
+  "placementHash": "sha256:c24523ecfd453bab4000c9fcaea4a81af5b221c26f405e1999f61219ebe6c4a3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "palace-of-sultan-mas-ud-iii",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "palace-of-sultan-mas-ud-iii",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 34.3,
+    "baseElevation": 2212.03,
+    "groundAtAnchor": 2212.03,
+    "siteGrades": [],
+    "planM2": 149,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/1148141858",
+          "id": 35185520230690,
+          "areaM2": 3047,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.35,
+      "gapP95": -0.03,
+      "gapMax": 0.13,
+      "zeroMin": -2.23,
+      "zeroP50": 0.93,
+      "zeroMax": 2.18,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2212.57,
+      "groundAtAnchor": 2212.57,
+      "gapP50": -0.33,
+      "gapMax": -0.04,
+      "zeroMin": -2.14,
+      "zeroP50": 0.84,
+      "zeroMax": 2.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The low walls and the small domed shrine lie inside the two mapped outlines of the ruin, ways 1148141859 (site) and 1148141858 (excavated fabric, building=ruins, 3,047 m2). The model covers only 3 percent of the second outline, because it is broken walls round an open court and not a closed building; an overlap of 0 is right here. The heading of 34.3 degrees follows the south-eastern edge of the outline (34.2 degrees); its long western edge runs at 25 degrees, so the turn is approximate. The map would draw way 1148141858 as a solid block over the shrine and most of the walls. The record now removes it whole with a building cutout on its six corners. No road or water touches the model. Ground: on the planet terrain nearly all of the rim is sunk (median 0.35 m); the highest gap is 0.13 m, 0.15 m as drawn, under one rubble wall about 24 m east and 32 m south of the centre, on 2 percent of the rim. On Terrarium z14 nothing floats (highest -0.04 m)."
+}

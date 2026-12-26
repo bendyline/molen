@@ -68,34 +68,17 @@
   "captureReportHash": "sha256:c32465cb1cba4da611f3a1c5ac8b7643782352cb7ce7277bad632a74270cd8ea",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:3a2fe0d1849ea75ba5464b37a648ad521aa44f0ec1096a412dcccf4b364e5af8",
-    "mapGeometryHash": "sha256:8f9f13e91df5dd1833ed87e2b3c0f4c5c86209c7b4b7e945c21afcb3032b025d",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:7336d5902eff9c834fd4661669556b082990e990bc08a9edce5f66f149dd4a9c",
-      "descriptorHash": "sha256:5accb2e949428f036a076360b6f2ead0d2ece167f2bf2ca1c7aa1b18c1452b51",
-      "heightfieldHash": "sha256:e3d90e2498da0c56cd34a3d3f9c96256e06d60da654d55038d726848a4bfb443",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 12.8228,
-      "absoluteHeightRangeMeters": [
-        6,
-        19.5201
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00012254180908222168,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Personally inspected this whole body on its own original unmasked field. Coarse original grade leaves the concrete band visible along most near long wall and covers part of the darker service-end base. A narrow triangular light/contact sliver remains at the near corner. Whole roof, upper louvers and both closed entry faces remain visible. Exact threshold/vertical tie unverified; field/frame/floor/main sections unchanged."
-    },
-    "groundContactVerified": false,
+    "placementHash": "sha256:9b1922aab3249cc2e738d66aec98015329b64a48682c399e97b79b39da1f96ca",
+    "inputHash": "sha256:1628d41e2fd6adca8a47cd9e7d20caf20695b65582ce3a21ff7b819fe135e2dd",
+    "sourceHash": "sha256:a8121fe564ebd19bf26b8703b504911750cac116854e7729e042e54b38d686cc",
+    "runtimeHash": "sha256:004c8a7f650046eb7079736b58798451117c1d408acdaf7eb94c38e2bdf2603b",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
     "approximateGeographicPreview": true,
-    "notes": "Whole original Overture/Google Open Buildings record 8a678b0b-d44d-43fe-b882-96f391530cf9 within original named Planta UPM factory way119015899. All 4 full-precision roof controls retained at [-58.2569871,-33.111869999999996], heading 0.25830615280847313radians. Own256m129x129/16641height field and 1raw tiles frozen before floor .25m/foundation-1.2m and main sections. Original automated footprint has5m horizontal uncertainty; source heights and exact historic continuity are estimates. Personally inspected this whole body on its own original unmasked field. Coarse original grade leaves the concrete band visible along most near long wall and covers part of the darker service-end base. A narrow triangular light/contact sliver remains at the near corner. Whole roof, upper louvers and both closed entry faces remain visible. Exact threshold/vertical tie unverified; field/frame/floor/main sections unchanged."
+    "groundContactVerified": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:928a4084d7e20c859abeaf93fa34dc2067c50e9cb760b612357709d4c0b64664",
+    "notes": "The distinct low gray roof is visible beside Northeast Hall. The translated original outline improves alignment from 0.509 to 0.857. The 17,388 supported roof samples give 7.80 m P95 against the original 7.82 m peak. The local gray apron and compact closed-door stairs reach the visible hardstand. Terrain and adjacent facilities are independently sampled. The service transitions use generic dimensions consistent with the photographed clear yard."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -212,5 +195,19 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Approximate 2023 closed service building with independently measured roof alignment and local footing and thresholds.",
+    "inputHash": "sha256:1628d41e2fd6adca8a47cd9e7d20caf20695b65582ce3a21ff7b819fe135e2dd",
+    "sourceHash": "sha256:a8121fe564ebd19bf26b8703b504911750cac116854e7729e042e54b38d686cc",
+    "runtimeHash": "sha256:004c8a7f650046eb7079736b58798451117c1d408acdaf7eb94c38e2bdf2603b",
+    "modelCheck": "c199fd0774c7efe3",
+    "firstModelCheck": "2e0d8dad6b112469",
+    "captureReportHash": "sha256:3c7f066f0fe15080028e00d21bd3753f89a919a50a0d28180063fe8b857c19f9",
+    "report": "placement-report.json",
+    "reportHash": "sha256:928a4084d7e20c859abeaf93fa34dc2067c50e9cb760b612357709d4c0b64664"
+  }
 }

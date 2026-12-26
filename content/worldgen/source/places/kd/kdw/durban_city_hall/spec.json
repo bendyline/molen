@@ -6,39 +6,41 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 31.0262,
-    "latitude": -29.8586
+    "longitude": 31.0264394,
+    "latitude": -29.8585232
   },
-  "visualBrief": "Edwardian Neo-Baroque city hall in honey-colored masonry with a ribbed copper dome, pedimented portico, deep classical cornice and symmetrical civic wings.",
+  "visualBrief": "Edwardian Baroque city hall in grey-white stone, a near copy of Belfast's: a ribbed verdigris dome on a colonnaded drum behind the pedimented portico and carriage porch on Farewell Square, four domed corner turrets, long street fronts with projecting pavilions, and green and grey metal roofs over three blocks.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The municipality’s public works locality plan supplies the precinct coordinate. Local positive Z faces west toward Farewell Square. The hall’s inner courts, occupied polygon and entrance steps require native verification."
+    "origin": "Middle of the mapped outline, at pavement level",
+    "note": "Local +Z looks west to Farewell Square and +X south to Anton Lembede Street. The plan follows OpenStreetMap way 25636797, made symmetrical."
   },
   "sourceFacts": {
     "completed": 1910,
     "nationalMonumentDeclared": 1975,
-    "documentedBlocks": 3
+    "documentedBlocks": 3,
+    "mappedOutline": "OpenStreetMap way 25636797, version 10"
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/25636797",
+    "https://commons.wikimedia.org/wiki/Category:Durban_Town_Hall",
     "https://saiakzn.org.za/building/city-hall/",
     "https://artefacts.co.za/main/Buildings/bldgframes.php?bldgid=2344",
-    "https://www.durban.gov.za/uploads/0000/12/2025/10/01/3v31855.pdf#page=154",
     "https://sahistory.org.za/place/city-hall-and-francis-farewell-gardens-durban"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      31.0262,
-      -29.8586
+      31.0264394,
+      -29.8585232
     ],
-    "heading": -1.57,
+    "heading": -1.3811,
     "groundModelY": 0,
-    "source": "https://artefacts.co.za/main/Buildings/bldgframes.php?bldgid=2344",
+    "source": "https://www.openstreetmap.org/way/25636797",
     "sourceDocument": "site-reference.json",
-    "note": "The municipality’s public works locality plan supplies the precinct coordinate. Local positive Z faces west toward Farewell Square. The hall’s inner courts, occupied polygon and entrance steps require native verification. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 25636797 (Durban City Hall) fixes the position and the heading. Local +Z is the front with the portico, which faces west to Farewell Square. Heights are estimates from open photographs."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,36 +48,42 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "sandstone": {
-        "graph": "stone_limestone_weathered",
+      "stone": {
+        "graph": "stone_limestone",
         "slot": "wall",
-        "roughness": 0.87,
+        "roughness": 0.88,
         "metallic": 0
       },
       "trim": {
-        "graph": "stone_limestone",
+        "graph": "plaster_lime",
         "slot": "trim",
-        "roughness": 0.85,
+        "roughness": 0.86,
         "metallic": 0
       },
       "base": {
         "graph": "stone_ashlar",
         "slot": "foundation",
-        "roughness": 0.93,
+        "roughness": 0.92,
         "metallic": 0
       },
       "copper": {
-        "graph": "metal_copper",
+        "graph": "metal_painted",
         "slot": "roof",
-        "roughness": 0.67,
-        "metallic": 0.2
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "sheet": {
+        "graph": "metal_corrugated",
+        "slot": "roof",
+        "roughness": 0.72,
+        "metallic": 0.1
       },
       "glass": {
         "localRef": "palette:#ffffff",
-        "name": "dark Victorian timber and glazing",
+        "name": "dark timber windows",
         "slot": "window",
-        "roughness": 0.58,
-        "metallic": 0.06
+        "roughness": 0.5,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -83,36 +91,42 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "sandstone": {
-            "graph": "stone_limestone_weathered",
+          "stone": {
+            "graph": "stone_limestone",
             "slot": "wall",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "trim": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.85,
+            "roughness": 0.86,
             "metallic": 0
           },
           "base": {
             "graph": "stone_ashlar",
             "slot": "foundation",
-            "roughness": 0.93,
+            "roughness": 0.92,
             "metallic": 0
           },
           "copper": {
-            "graph": "metal_copper",
+            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.67,
-            "metallic": 0.2
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "sheet": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.1
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "dark Victorian timber and glazing",
+            "name": "dark timber windows",
             "slot": "window",
-            "roughness": 0.58,
-            "metallic": 0.06
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         }
       }
@@ -121,83 +135,103 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Heights are estimates read from open photographs; none is published for the building.",
+    "The plan is the mapped outline made symmetrical; the courts between the three blocks and the plant on the roofs are simplified.",
+    "Statues and carved groups are plain forms."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front-square",
       "position": [
-        116,
-        56,
-        112
+        -38,
+        34,
+        142
       ],
       "lookAt": [
         0,
-        18,
+        17,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-street",
+      "position": [
+        128,
+        46,
+        96
+      ],
+      "lookAt": [
+        0,
+        14,
         0
       ],
       "fov": 45
     },
     {
-      "name": "reverse-overview",
+      "name": "rear-street",
       "position": [
-        -119,
-        66,
-        -113
+        -112,
+        52,
+        -128
       ],
       "lookAt": [
         0,
-        18,
-        0
+        14,
+        -6
       ],
       "fov": 45
     },
     {
-      "name": "close-detail",
+      "name": "portico-detail",
       "position": [
-        27,
-        11,
-        64
+        20,
+        9,
+        98
       ],
       "lookAt": [
-        3,
-        15,
-        33
+        1,
+        20,
+        44
       ],
-      "fov": 45
+      "fov": 50
     }
   ],
   "size": [
-    105.19999694824219,
-    44.83000183105469,
-    67.83000183105469
+    75.66000366210938,
+    55.400001525878906,
+    122.38999938964844
   ],
   "actualBounds": {
     "min": [
-      -52.599998474121094,
-      0,
-      -28.700000762939453
+      -37.83000183105469,
+      -5.5,
+      -62.130001068115234
     ],
     "max": [
-      52.599998474121094,
-      44.83000183105469,
-      39.130001068115234
+      37.83000183105469,
+      49.900001525878906,
+      60.2599983215332
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -208,10 +242,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5113,
-    "vertices": 11783,
-    "materials": 5,
-    "bytes": 488828,
-    "sha256": "sha256:e94964cb8e29aea6db62518a937d2702c8616572344ef250823557b601f15ed1"
+    "triangles": 14265,
+    "vertices": 27705,
+    "materials": 6,
+    "bytes": 1172280,
+    "sha256": "sha256:c22ae371822ea4f4bde404457f5116a3cde771826032a478dcacdf4665eaf8dd"
   }
 }

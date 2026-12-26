@@ -1,16 +1,5 @@
 # Pasupati Bridge geometry review
 
-Reviewed December 1, 2026. Both oblique views frame the full 303 m unit and four east-side and western receivers. The low view confirms the single octagonal pylon, paired west harp, east fan attachments and box-girder underside. All levels retain span asymmetry. The ground plane is a nominal review surface and leaves all native pier footing elevations pending.
+2026-12-24: rebuilt from street-level photographs with an open licence. The first draft had the right spans, but a plain tapered pylon, gray cables without sleeves and rails, and an axis that did not lie on the road. The pylon now has its eight-sided shaft with a painted foot, the two red-brown clad blades with the open slot that holds the cables, and the lightning rod. The eastern cables are thick white tubes with red-brown sleeves, the western ones thinner parallel pairs. The deck has gray-green barriers with a rail, a median trough and three lanes on each side.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 840 |
-| District | 1,812 |
-| Street | 2,376 |
-| Closeup | 2,496 |
-
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral water plane.
-
-Public bridge reference and independent engineering corridor coordinate give a draft axis. Pylon-foot grade, exact pylon GPS, receivers and road joins remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:f71a921acbe2b201cdecae8ad21cd1e7dd8ecf62770c73978a1328c75c725d03`.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

@@ -318,10 +318,7 @@ for (const model of authoredPlaceModels.filter(
     camera: { mode: 'fixed', ...camera },
     ...(usePortableTerrain
       ? {
-          terrain: {
-            descriptor: 'terrain-review.terrain.json',
-            heightmap: 'terrain-review.height.png',
-          },
+          terrain: model.mediumFiContext.terrain,
         }
       : {}),
     physics: { engine: 'none' },
@@ -373,7 +370,13 @@ for (const model of authoredPlaceModels.filter(
           'native-map/national-rail-museum-controls.json',
           'reference-rights/commons-historical-trains-exact-originals.json',
           ...(hasTerrain
-            ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
+            ? [
+                'terrain-grid.json',
+                'terrain-review.terrain.json',
+                'terrain-review.height.png',
+                'terrain-yard.terrain.json',
+                'terrain-yard.height.png',
+              ]
             : []),
           ...terrainSourcePaths,
           'preview.png',

@@ -139,12 +139,11 @@ export function buildHouse(o, _frame, lod = 3) {
       }
     };
     const openings = [];
-    if (i === P.entryEdge) {
-      const narrow = L < 12,
-        doorMid = L * (narrow ? 0.32 : 0.46),
-        doorHalf = narrow ? L * 0.25 : 2.4,
-        personMid = L * (narrow ? 0.8 : 0.75),
-        personHalf = narrow ? L * 0.08 : 0.6;
+    if (i === P.approachLayout.edge) {
+      const doorMid = P.approachLayout.serviceStationM,
+        doorHalf = 2.4,
+        personMid = P.approachLayout.personnelStationM,
+        personHalf = 0.6;
       openings.push(
         {
           x0: doorMid - doorHalf,
@@ -161,7 +160,8 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'door',
         },
       );
-    } else if (L >= 12) {
+    }
+    if (i !== P.entryEdge && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);
@@ -174,6 +174,7 @@ export function buildHouse(o, _frame, lod = 3) {
         });
       }
     }
+    openings.sort((a, b) => a.x0 - b.x0);
     if (lod < 2) {
       patch(0, L, P.floor, P.plinthTop);
       patch(0, L, P.plinthTop, 100);

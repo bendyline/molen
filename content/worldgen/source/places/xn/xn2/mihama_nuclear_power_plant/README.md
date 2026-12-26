@@ -14,11 +14,11 @@ DOE photographs are exact cleared original early1970s/undated Units1/2 views. Ac
 
 Native overlapping buildingrings nearUnit3 can describe parts of one connected complex; preserve originalrings as provenance and resolve roof profiles in geometry without duplicating the plantparcel or changing field/frame. No interiors, reactor machinery, operating simulation, decommissioning equipment or site-security details reconstructed.
 
-Independent original full sourcefield must be fixed before floors/roofs/mainsections and preserved unchanged. Coarse DEM can include buildings/canopy and coastalwater artifacts; grades/foundation contacts are approximate, not surveyed.
+The ground comes from a 5 m laser survey, not from plans of the station. Floor levels and foundation depths are approximate.
 
 All71 nativefootprints retained at close/street/district. Skyline may omit tiny tanks/huts and simplify minor outlines, while retaining allthree distinct shield/dome silhouettes, both mainunitcomplexes/commonrange and majorservice volumes. No repeated one-unit proxy for entireplant.
 
-Original independent field spans absolute-453.9774..61.7139m at4m yarddatum. Deep coastalnegative values and canopy/buildingrelief remain unchanged. Mainplantfloors0/4m and auxiliarygrades are fixed approximations selected after fieldacquisition, not a surveyed bathymetry/foundation model. Shorecliffs can intersect lowshells; no masking, fillplane, cutout or source refit.
+Earlier floors followed false hills in the coarse open terrain, 3 to 17 m too high for some sheds and tanks; they were set to the survey on 24 December 2026, together with a site grade. The review ground now shows that grade.
 
 Nativecircle fits locate actualthree reactor-shield forms, radius about19.58m. Heights48/51/58m, recessed metaldomes/courses/windows/rooftop details, currentNorthernUnit3 section and auxiliaryfunctions/roof types are explicit architectural estimates. Publishedphotos do not prove currentUnit3 or all71exterior finishes.
 

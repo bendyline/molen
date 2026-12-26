@@ -1,9 +1,12 @@
 # Phillip and Patricia Frost Museum of Science
 
-A white planetarium sphere and raised droplet-shaped aquarium sit in an outdoor courtyard between the faceted north and west wings.
+The science museum on the bay side of Biscayne Boulevard in Miami, opened in 2017. A cream planetarium sphere with fine meridian
+seams stands before four floors of white gallery bands, which bend round it from the north wing to the west wing. Both wings wear
+pale relief tiles with small dark windows. Behind a glazed strip roof lies the white, drip-shaped aquarium building with an open top
+level, and five folded membrane ridges shelter its tank.
 
-The model covers the museum’s four buildings, their immediate plaza and circulation. Surrounding museums, artworks and highway context are separate.
+The outlines are the OpenStreetMap rings of the building parts, so the model needs no turn: x points east, z south. Model height 0
+is the open parking level, 2.9 m above the sea.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/dh/dhw/frost_museum_of_science_miami/models/generate.mjs`
+See [the open review](reference-rights/open-review.md) for sources and estimates and [site-reference.json](site-reference.json)
+for the position.

@@ -1,6 +1,6 @@
 # Roskilde Cathedral
 
-Roskilde Cathedral’s Gothic brick nave, paired west spires, smaller Margrete spire, rounded apse and separately roofed royal chapels.
+Roskilde Cathedral’s brick nave between two west towers with flared spires, the slender Margrete spire over the crossing, a two-storey ambulatory around the apse, and royal chapels with stepped, scrolled and domed roofs.
 
 ![Molen preview](preview.png)
 
@@ -8,10 +8,12 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Roskilde Cathedral](https://qualla.com/roskilde-cathedral/)
 
-The July 2019 exterior model covers the cathedral, attached chapels and the separately mapped open memorial enclosure. Interior details and neighboring buildings are outside scope.
+The model shows the exterior with all attached chapels and the open memorial octagon. The interior, the Absalon Arch and the neighboring buildings are outside its scope.
 
-The released photos document the east end and side. The opposite elevations, some chapel roof junctions and fine tracery are estimates based on the mapped envelope and heritage descriptions.
+Only the 75.5 m of the west spires is a published height. All other heights were measured in photographs and may be off by one to two metres, most of all at the crossing spire.
 
-The west spires use the cathedral’s current visitor guide measurement of 75.5 metres. An older source provides a different figure. Other section heights and grade details are approximate.
+The walls behind the chapels, the west side of the southeast wing and the east side of the banded chapel appear in no open photograph used here; their openings are estimates.
 
-Build: `node content/worldgen/source/places/u3/u3b/roskilde_cathedral/models/generate-roskilde-cathedral.mjs`. Add `--check` to verify exact regeneration. 16853 triangles; 5 materials; no embedded photographs.
+Window tracery, the statues on the scrolled gable, the portal carving and the roof hatches are simplified or left out.
+
+Build: `node content/worldgen/source/places/u3/u3b/roskilde_cathedral/models/generate-roskilde-cathedral.mjs`. Add `--check` to verify exact regeneration. 15588 triangles; 5 materials; no embedded photographs.

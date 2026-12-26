@@ -15,7 +15,7 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './lima-convention.mjs';
+import { buildDistrict, buildMaster, buildSkyline, ROOF, surfaces } from './lima-convention.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/6m/6mc/lima_convention_center';
@@ -53,8 +53,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
 assert(min[1] >= -2 && min[1] <= 0, 'Ground plinth must span the local terrain datum');
-if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
+assert.equal(ROOF, spec.sourceFacts.architecturalHeightMeters);
+assert(max[1] > ROOF && max[1] < ROOF + 4, 'Only low equipment stands above the glazed hall');
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });

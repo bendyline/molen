@@ -6,41 +6,37 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.084408,
-    "latitude": 31.419039
+    "longitude": 73.084394,
+    "latitude": 31.4190175
   },
-  "visualBrief": "Red and white octagonal pavilion with eight open arches, paired Tuscan columns, a central fountain and a broad dome.",
+  "visualBrief": "Open eight-sided pavilion of white rusticated masonry with pairs of red Tuscan columns at the corners, a frieze of red triglyphs and rings under a wide eight-sided cornice, a rose drum and a pale dome, on a fenced round island.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z opens approximately west along the approach to the separate Kaiseri Gate."
+    "front": "+Z looks west along Rail Bazaar to Qaiseri Gate.",
+    "origin": "Middle of the mapped roundabout, roadway at zero"
   },
   "sourceFacts": {
     "archedBays": 8,
-    "radialColumnCount": 16
+    "columns": 16
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://fda.gov.pk/uploads/fmp2141/F_Master%20Plan%20Report_260123.pdf#page=91",
-    "https://www.wikidata.org/wiki/Q10510771",
-    "https://faisalabad.punjab.gov.pk/important-places",
-    "https://flypakistan.pk/attractions-details.php?attractionname=Gumti+Fountain&hid=196",
-    "https://tribune.com.pk/story/696112/restoration-the-lost-grandeur-of-gumti",
-    "https://scispace.com/pdf/establishing-significance-of-old-central-hub-faisalabad-4idlzpmatd.pdf#page=7",
-    "https://whc.unesco.org/en/statesparties/pk/"
+    "https://www.openstreetmap.org/way/243417492",
+    "https://commons.wikimedia.org/wiki/File:Gumti.jpg",
+    "https://commons.wikimedia.org/wiki/File:Faisalabad.jpg",
+    "https://www.wikidata.org/wiki/Q10510771"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.084408,
-      31.419039
+      73.084394,
+      31.4190175
     ],
-    "heading": -1.598,
+    "heading": -1.42549,
     "groundModelY": 0,
-    "source": "https://scispace.com/pdf/establishing-significance-of-old-central-hub-faisalabad-4idlzpmatd.pdf#page=7",
+    "source": "https://www.openstreetmap.org/way/243417492",
     "sourceDocument": "site-reference.json",
-    "note": "The 2024 field report identifies the target as the pavilion in front of Kaiseri Gate, including map coordinates 31°25’8.54″N, 73°5’3.87″E. OpenStreetMap maps the surrounding Gumti roundabout (way 243417492), whose centre lies about 2 m from the draft anchor; the Wikidata monument point differs by about 5–6 m. The pavilion precedes the gate along the street, giving an approximate signed orientation. A building-specific OSM feature and exact curb fit remain open."
+    "note": "The pavilion stands in the middle of the ring that OpenStreetMap maps as the roundabout \"Gumti\". One arch faces the mapped Qaiseri Gate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,114 +48,122 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.87
-          },
           "wall": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "localRef": "palette:#fefefe",
+            "name": "Red painted columns, joints and frieze",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "graph": "concrete_plain",
             "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.75
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "rails": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.44,
-            "roughness": 0.58
+            "roughness": 0.6,
+            "metallic": 0.15
           },
           "water": {
             "localRef": "palette:#ffffff",
-            "name": "muted fountain basin surface",
+            "name": "Still water of the small basin",
             "slot": "foundation",
-            "metallic": 0.17,
-            "roughness": 0.26
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Two open photographs show the outside; the sides that they do not show repeat the ones they do.",
+    "Sizes are read from the photographs and may be off by about half a meter.",
+    "The basin inside is a plain estimate; no open photograph shows it."
   ],
   "qaCameras": [
     {
-      "name": "gumti-dome-and-eight-arches",
+      "name": "dome-and-arches",
       "position": [
-        15,
-        8,
-        21
-      ],
-      "lookAt": [
-        0,
-        4.2,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "paired-columns-and-fountain",
-      "position": [
-        7,
-        3,
-        12
-      ],
-      "lookAt": [
-        0,
-        3.6,
-        0
-      ],
-      "fov": 50
-    },
-    {
-      "name": "octagonal-chowk-pavilion",
-      "position": [
-        -14,
-        16,
-        -18
+        -6,
+        2.2,
+        16
       ],
       "lookAt": [
         0,
         4.1,
         0
       ],
-      "fov": 46
+      "fov": 42
+    },
+    {
+      "name": "columns-and-frieze",
+      "position": [
+        4,
+        1.9,
+        8.6
+      ],
+      "lookAt": [
+        0,
+        3.6,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roundabout-from-above",
+      "position": [
+        12,
+        10,
+        -14
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        0
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    13.4399995803833,
-    9.34000015258789,
-    13.4399995803833
+    10.779999732971191,
+    9.220000445842743,
+    10.779999732971191
   ],
   "actualBounds": {
     "min": [
-      -6.71999979019165,
-      0,
-      -6.71999979019165
+      -5.389999866485596,
+      -0.699999988079071,
+      -5.389999866485596
     ],
     "max": [
-      6.71999979019165,
-      9.34000015258789,
-      6.71999979019165
+      5.389999866485596,
+      8.520000457763672,
+      5.389999866485596
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -180,10 +184,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6736,
-    "vertices": 13052,
-    "materials": 5,
-    "bytes": 553960,
-    "sha256": "sha256:39e4f27c04ba51f69cd979e445cd31bd1fc9555f1922f925914ac2546bd718cf"
+    "triangles": 12448,
+    "vertices": 37344,
+    "materials": 6,
+    "bytes": 1497412,
+    "sha256": "sha256:41ccfc3905eac9a310b48a58c1a5dfcdcf3452db33ff3afea459d286fc183ff2"
   }
 }

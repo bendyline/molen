@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.afsluitdijk",
   "inputHash": "sha256:43393e5ea304b90bd7592c058d5d36cef87210dea4949c367650e97e1a842e81",
-  "placementHash": "sha256:21ff4912691d3535128f8c2e84af772224ec6ddfe1119cdd9b1bdbd449ef6195",
+  "sourceHash": "sha256:2205911572a4059239008b82303ce8b1ceb31fe01ed8fb62749b1e91f2f0900a",
+  "runtimeHash": "sha256:cac1e122d0eb0cfa240d90c6900fbca3da6ce3ebb4914d8bfceec2856fd975f1",
+  "placementHash": "sha256:fba3be12fc8d544e9095f431166f1d66533af5d58baba389598014a195bb5045",
   "entry": {
     "id": "afsluitdijk",
     "title": "Afsluitdijk",
@@ -1952,7 +1954,7 @@
       5.033279473920379,
       52.92899178247093,
       5.395599286109368,
-      53.10874318783509
+      53.10886218
     ],
     "replaceRoads": {
       "length": 31728.943466900793,
@@ -2147,12 +2149,12 @@
           355.64877
         ],
         [
-          9257.75996,
-          410.3037
+          9259.3423,
+          407.1818
         ],
         [
-          9480.83839,
-          523.37002
+          9482.4207,
+          520.2481
         ],
         [
           9730.9741,
@@ -2387,12 +2389,12 @@
           707.05262
         ],
         [
-          9480.80835,
-          573.40445
+          9479.226,
+          576.5263
         ],
         [
-          9257.73023,
-          460.33777
+          9256.1479,
+          463.4597
         ],
         [
           9176.65717,
@@ -2994,32 +2996,58 @@
         -0.54
       ],
       "bridgeFeatureIds": [
-        35184378658810,
-        35184513865070,
-        35184480890890,
+        35184378658818,
+        35184513865074,
+        35184513865076,
+        35184480890898,
         35184480891214,
-        35184794485150,
-        35184947620580
+        35184794485152,
+        35184794485153,
+        35184794485154,
+        35184794485155,
+        35184794485159,
+        35184947620580,
+        35184513864717,
+        35184480891151
       ],
       "approachFeatureIds": [
-        35184378658800,
+        35184378658801,
         35184378658820,
-        35184378658790,
-        35184394808620,
-        35184455157860,
-        35184423795960,
-        35184513864710,
-        35184455158390,
-        35184378655940,
-        35184513864720,
-        35184489514650,
-        35184541230700,
-        35184378656160,
-        35184378656170,
-        35184378655920,
-        35184378656050,
+        35184378658798,
+        35184378658799,
+        35184394808626,
+        35184394808629,
+        35184455157864,
+        35184455157865,
+        35184423795966,
+        35184423795967,
+        35184513864715,
+        35184455158393,
+        35184455158394,
+        35184455158395,
+        35184378655943,
+        35184513864722,
+        35184513864726,
+        35184513864727,
+        35184489514656,
+        35184489514657,
+        35184489514658,
+        35184489514659,
+        35184541230706,
+        35184541230707,
+        35184541230708,
+        35184541230709,
+        35184378656161,
+        35184378656163,
+        35184378656173,
+        35184378656177,
+        35184378655921,
+        35184378655925,
+        35184378655928,
+        35184378656054,
+        35184378656058,
         35184378656100,
-        35184834485130
+        35184834485139
       ]
     },
     "minLevel": 13,
@@ -3027,5 +3055,249 @@
     "source": "https://build.protomaps.com/20261031.pmtiles",
     "note": "Full mapped causeway, legacy Stevin and Lorentz sluices, three navigation lock chambers, fish passage, and the visible concrete fronts of the newer Den Oever works. Model elevations and proportions are approximate. The standard PMTiles supplies the road and structure locations. Photographs supply the exterior profiles. Exact tides, gate motion, interior works and future bridge replacements are outside this static model. The road is +4.9 m across the waterworks, with lowered and narrowed approaches at the western and eastern map tie-ins. Heights at the tie-ins follow the retained standard terrain. The model uses a fixed sea-level datum. Housing footprints, ramps, service roads, harbors and shorelines remain native. Replacement trims only the identified A7/A31/N31 surfaces within the authored road corridor."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "afsluitdijk",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "afsluitdijk",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 41.1,
+    "baseElevation": 0,
+    "groundAtAnchor": -1.6,
+    "siteGrades": [],
+    "planM2": 3703833,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.004,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": 278.5,
+      "buildings": [
+        {
+          "osm": "way/271019627",
+          "id": 35184643108459,
+          "areaM2": 2494,
+          "covered": 1
+        },
+        {
+          "osm": "way/996047969",
+          "id": 35185368136801,
+          "areaM2": 2494,
+          "covered": 1
+        },
+        {
+          "osm": "way/416722192",
+          "id": 35184788811024,
+          "areaM2": 2494,
+          "covered": 1
+        },
+        {
+          "osm": "way/998822405",
+          "id": 35185370911237,
+          "areaM2": 2494,
+          "covered": 1
+        },
+        {
+          "osm": "way/302775116",
+          "id": 35184674863948,
+          "areaM2": 2494,
+          "covered": 1
+        },
+        {
+          "osm": "way/337464721",
+          "id": 35184709553553,
+          "areaM2": 2494,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/271019627",
+        "areaM2": 2494,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/416722192",
+        "areaM2": 2494,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/998822405",
+        "areaM2": 2494,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/337464721",
+        "areaM2": 2494,
+        "coveredByModel": 1
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/271019627",
+        "areaM2": 2494,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/996047969",
+        "areaM2": 2494,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/416722192",
+        "areaM2": 2494,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/998822405",
+        "areaM2": 2494,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/302775116",
+        "areaM2": 2494,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/337464721",
+        "areaM2": 2494,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184378658748,
+        "osm": "way/6569916",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 185
+      },
+      {
+        "id": 35184877489758,
+        "osm": "way/505400926",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 60
+      },
+      {
+        "id": 35185092047632,
+        "osm": "way/719958800",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184378658524,
+        "osm": "way/6569692",
+        "kind": "cycleway",
+        "level": "tunnel",
+        "insideM": 42
+      },
+      {
+        "id": 35184378658546,
+        "osm": "way/6569714",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 91
+      },
+      {
+        "id": 35184378658675,
+        "osm": "way/6569843",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 121
+      },
+      {
+        "id": 35184516189171,
+        "osm": "way/144100339",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 45
+      },
+      {
+        "id": 35184748607056,
+        "osm": "way/376518224",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184378658585,
+        "osm": "way/6569753",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 43
+      },
+      {
+        "id": 35184748607052,
+        "osm": "way/376518220",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 214
+      },
+      {
+        "id": 35185431782001,
+        "osm": "way/1059693169",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 18
+      },
+      {
+        "id": 35184378658823,
+        "osm": "way/6569991",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 66
+      },
+      {
+        "id": 35184794483314,
+        "osm": "way/422394482",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184794483315,
+        "osm": "way/422394483",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 58
+      }
+    ],
+    "roadsReplaced": 84,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.17,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -12.58,
+      "gapP95": -9.94,
+      "gapMax": -1.38,
+      "zeroMin": -5.85,
+      "zeroP50": -0.62,
+      "zeroMax": 3.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": -12.55,
+      "gapMax": -1.61,
+      "zeroMin": -5.79,
+      "zeroP50": -0.58,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The dike follows the mapped causeway for its 30 km. Both ends meet the mapped road: 4.6 m over ground at 3.9 to 4.1 m in the west, -0.5 m level with the ground in the east. At the junction near Zurich six site grades from the open Dutch height model AHN (CC0) replace ground at -3 to 2.8 m. The A7 (way 6567096) now leaves the dike at 4.9 m, stands at 6.2 m on its first viaduct 6 to 10 m farther on, runs at 6.3 to 7.5 m to the second one and falls with its real bank to the polder. The A31 lane 6567093 and the slip roads 6567268 and 6567226 come down from 4.8 m on banks of 3 to 6%; the real roads lie at about 1 m there, because the deck of the model stands higher than the real A31. The A31 passes under the A7 in a cut. The sea and the lake keep their level of 2.15 m. Service house 271019627 stays between the lanes at the Stevin locks, as mapped. Where slip roads 141775894 and 6567329 leave on the sea side, the joins at 4.9 m lie inside the crest of the model (8.2 m)."
 }

@@ -14,7 +14,13 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildMaster, surfaces } from './landmark.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  buildStreet,
+  surfaces,
+} from './kaneo-church.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const specPath = resolve(dir, '../spec.json');
@@ -24,11 +30,21 @@ const [spec, source] = await Promise.all([
   readOptionalJson(specPath),
   readOptionalJson(sourcePath),
 ]);
-const author = createArchitecturalSurfaceAuthoring(surfaces);
-const builder = new MeshBufferBuilder();
-buildMaster(author.wrap(builder));
-const mesh = builder.finalize();
-validateAuthoredMesh(mesh, spec.assetId);
+const meshFor = (build, limit) => {
+  const author = createArchitecturalSurfaceAuthoring(surfaces);
+  const builder = new MeshBufferBuilder();
+  build(author.wrap(builder));
+  const mesh = builder.finalize();
+  validateAuthoredMesh(mesh, spec.assetId);
+  assert(mesh.triangleCount <= limit, `${mesh.triangleCount} triangles, at most ${limit}`);
+  return { author, mesh };
+};
+const { author, mesh } = meshFor(buildMaster, 64000);
+const levels = [
+  [buildStreet, 16000],
+  [buildDistrict, 4000],
+  [buildSkyline, 1000],
+].map(([build, limit]) => meshFor(build, limit).mesh.triangleCount);
 const materials = author.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, 'Molen Saint John at Kaneo master'));
 const sha256 = hashBytes(bytes);
@@ -67,4 +83,6 @@ if (process.argv.includes('--check')) {
   )
     await save(specPath, { ...spec, ...metrics });
 }
-console.log(`${spec.id}: ${mesh.triangleCount} triangles, ${bytes.length} bytes, ${sha256}`);
+console.log(
+  `${spec.id}: ${mesh.triangleCount} master, ${levels.join(', ')} triangles in the far levels, ${bytes.length} bytes, ${sha256}`,
+);

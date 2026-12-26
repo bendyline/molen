@@ -22,7 +22,7 @@ The cathedral of Santa Maria Assunta on the top of Siena, in white and dark gree
 
 ## Limitations
 
-- Heights above the west front are estimated from photographs scaled to the mapped plan. Two photographs disagree by up to 3 m on nave, dome and campanile; the campanile is drawn to 55 m at its parapet, 63 m at the spire and 70.6 m at the vane, against the published 77 m which may be counted from lower ground.
+- Heights above the west front are estimated from photographs scaled to the mapped plan. Two photographs disagree by up to 3 m on nave, dome and campanile; the campanile is drawn to 55 m at its parapet, 63 m at the top of the spire, 66 m at the finial and 69.6 m at the vane, against the published 77 m which may be counted from lower ground.
 - The hill is levelled in two steps: the cathedral square and the Duomo Nuovo at 352 m, Piazza San Giovanni before the baptistery at 342.5 m. The real squares slope, and the stairs between them on the south side are omitted.
 - Statues, busts, prophets and mosaics are plain faceted figures and patches of color in the right places. Portal carving, inlay and most tracery finer than 0.2 m are omitted.
 - The north side is drawn like the south; the Archbishop's Palace standing against it stays a mapped building. The low block east of the south transept is a plain mass of assumed height.

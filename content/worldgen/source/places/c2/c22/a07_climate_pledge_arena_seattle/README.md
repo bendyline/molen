@@ -5,7 +5,7 @@ The 1962 Washington State Coliseum roof preserved over the 2021 arena: a 400 ft 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c22/a07_climate_pledge_arena_seattle/models/generate-climate-pledge-arena.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 6488 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 5922 triangles,
 6 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a07_climate_pledge_arena_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 

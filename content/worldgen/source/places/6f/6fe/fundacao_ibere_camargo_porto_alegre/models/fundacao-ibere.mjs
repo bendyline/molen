@@ -21,10 +21,13 @@ export const surfaces = {
     metallic: 0.06,
   },
 };
-const white = [0.87, 0.858, 0.8];
+/** Underside of the platform's edge walls, below the lowest open terrain along the avenue. */
+const FOOT = -2.6;
+const white = [0.84, 0.825, 0.775];
+const stained = [0.61, 0.6, 0.57];
 const warm = [0.76, 0.755, 0.7];
 const dull = [0.64, 0.65, 0.61];
-const dark = [0.28, 0.32, 0.31];
+const dark = [0.05, 0.055, 0.06];
 const glass = [0.29, 0.39, 0.4];
 
 function q(out, slot, p, tint) {
@@ -52,155 +55,143 @@ function stonePlatform(out, outer, holes = []) {
   for (const ring of polygon) {
     for (let i = 0; i < ring.length; i++) {
       const a = ring[i], b = ring[(i + 1) % ring.length];
-      q(out, 'base', [[b[0], -0.81, b[1]], [a[0], -0.81, a[1]],
+      q(out, 'base', [[b[0], FOOT, b[1]], [a[0], FOOT, a[1]],
         [a[0], 0, a[1]], [b[0], 0, b[1]]], warm);
-    }
-  }
-}
-
-function quarryRetainingWalls(out) {
-  for (const wall of site.bankWalls) {
-    for (const [i, a] of wall.slice(0, -1).entries()) {
-      const b = wall[i + 1];
-      const dx = b[0] - a[0], dz = b[1] - a[1];
-      const distance = Math.hypot(dx, dz);
-      const inset = [-(dz / distance) * 0.25, (dx / distance) * 0.25];
-      const bottom = ([x, z], offset = [0, 0]) => [x + offset[0], -0.80, z + offset[1]];
-      const top = ([x, z, y], offset = [0, 0]) => [x + offset[0], y, z + offset[1]];
-      q(out, 'base', [bottom(a, inset), bottom(b, inset), top(b, inset), top(a, inset)], warm);
-      q(out, 'base', [bottom(b), bottom(a), top(a), top(b)], warm);
-      q(out, 'base', [top(a), top(a, inset), top(b, inset), top(b)], warm);
     }
   }
 }
 
 function publicApproach(out) {
   stonePlatform(out, site.outer, [site.courtyard]);
-  quarryRetainingWalls(out);
   stonePlatform(out, site.apron);
   const [innerLeft, innerRight, outerRight, outerLeft] = site.approach;
   const lip = ([x, z], y) => [x, y, z];
   const floor = -site.rise;
   q(out, 'base',[lip(outerLeft, floor), lip(outerRight, floor),
     lip(innerRight, 0), lip(innerLeft, 0)], white);
-  q(out, 'base',[lip(innerLeft, -0.80), lip(outerLeft, -0.80),
+  q(out, 'base',[lip(innerLeft, FOOT), lip(outerLeft, FOOT),
     lip(outerLeft, floor), lip(innerLeft, 0)], warm);
-  q(out, 'base',[lip(outerRight, -0.80), lip(innerRight, -0.80),
+  q(out, 'base',[lip(outerRight, FOOT), lip(innerRight, FOOT),
     lip(innerRight, 0), lip(outerRight, floor)], warm);
 }
 
-function mass(out, level) {
-  const curve =
-    level === 'skyline'
-      ? [
-          [-17, -13],
-          [12.4, -13],
-          [15, -7],
-          [16.6, 4],
-          [11.4, 9],
-          [-13, 8],
-          [-17, 3],
-        ]
-      : [
-          [-17, -13],
-          [12.4, -13],
-          [14.05, -10],
-          [15.18, -6],
-          [16.3, -2],
-          [16.7, 2.5],
-          [16.1, 5.7],
-          [13.7, 8.4],
-          [11.4, 9],
-          [-13, 8],
-          [-17, 3],
-        ];
-  const ring = (y, k) => [...curve].reverse().map(([x, z]) => [x * k, y, z * k]);
-  loft(out, 'wall', [ring(2.35, 1.0), ring(23.2, 1.0), ring(26.35, 0.99)], white);
-  block(out, 'base', [-10.85, 0, -8.9], [16.1, 2.37, 2.96], warm);
-  block(out, 'glass', [-8.7, 0.06, 2.91], [9.5, 2.40, 3.06], glass);
-  block(out, 'glass', [-8.1, 0.05, 3.06], [-4.3, 2.27, 3.12], dark);
-  block(out, 'wall', [-16.6, 2.4, 3.2], [13.4, 3.45, 8.5], white);
-  block(out, 'roof', [-12.0, 26.31, -12.4], [10.1, 26.57, -0.8], dull);
-  for (const [a, b, y0, y1] of [
-    [-8.6, -4.6, 10.25, 11.7],
-    [5.2, 9.4, 16.2, 18.25],
-    [-12.1, -6.6, 21.9, 23.25],
-  ]) {
-    block(out, 'glass', [a, y0, 8.26], [b, y1, 8.36], glass);
-  }
+/** Parapet height above the platform, from the photographs over the mapped plan. */
+const TOP = 21.4;
+/** The S-shaped wall behind the void: concave beside the corner pier, then swelling to the avenue. */
+const curve = [
+  [-19.62, -4.9],
+  [-15.9, -5.3],
+  [-14.3, -4.1],
+  [-12.8, -1.6],
+  [-11.3, 1.0],
+  [-9.3, 3.8],
+  [-6.3, 6.3],
+  [-2, 8.4],
+  [3, 9.9],
+  [8.2, 10.69],
+];
+const straight = [
+  [20.5987, 10.68793],
+  [18.8553, -10.68793],
+  [4.21616, -9.05674],
+  [-20.5987, -9.11907],
+];
+/** Rounds a run of points by cutting its corners once. */
+function smooth(points) {
+  return points.flatMap((p, i) => {
+    if (i === 0 || i === points.length - 1) return [p];
+    const mix = (q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    return [mix(points[i - 1], 0.25), mix(points[i + 1], 0.25)];
+  });
 }
-function ramp(out, section, width, height, level) {
-  const slices = section.map(([x, y, z]) => [
-    [x, y, z - width / 2],
-    [x, y + height, z - width / 2],
-    [x, y + height, z + width / 2],
-    [x, y, z + width / 2],
-  ]);
+
+function mass(out, level) {
+  const wall =
+    level === 'skyline' ? curve.filter((_, i) => i !== 4 && i !== 6) : smooth(curve);
+  const ring = [...wall, ...straight];
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    q(out, 'wall', [[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], TOP, b[1]], [a[0], TOP, a[1]]], white);
+  }
+  const indices = earcut(ring.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const face = indices.slice(i, i + 3).map((k) => [ring[k][0], TOP, ring[k][1]]);
+    if (normalFor(...face)[1] < 0) face.reverse();
+    out.addTriangle('wall', 'palette:#ffffff', face, [0, 1, 0], [[0, 0], [1, 0], [0, 1]], white);
+  }
+  block(out, 'roof', [-7.6, TOP - 0.1, -8], [17.6, TOP + 0.32, 4.6], dull);
+}
+
+/** The glazed ground floor under the curved wall, seen from the terrace through the void. */
+function entrance(out, level) {
+  const [a, b] = [curve[3], curve[5]];
+  const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  const length = Math.hypot(dx, dz);
+  const n = [-dz / length, dx / length];
+  // Far enough out to clear the swelling of the wall between its two ends.
+  const at = (t, y, off) => [a[0] + dx * t + n[0] * off, y, a[1] + dz * t + n[1] * off];
+  const pane = (t0, t1, y0, y1, off, tint) => {
+    q(out, 'glass', [at(t0, y0, off), at(t1, y0, off), at(t1, y1, off), at(t0, y1, off)], tint);
+  };
+  pane(-0.1, 1.05, 0.05, 2.7, 0.5, glass);
+  for (const [t, u] of [[-0.1, -0.1], [1.05, 1.05]])
+    q(out, 'wall', [at(t, 0, 0.5), at(u, 0, -0.6), at(u, 3.1, -0.6), at(t, 3.1, 0.5)], white);
+  q(out, 'wall', [at(-0.1, 2.7, 0.53), at(1.05, 2.7, 0.53), at(1.05, 3.1, 0.53), at(-0.1, 3.1, 0.53)], white);
+  q(out, 'wall', [at(-0.1, 3.1, 0.53), at(1.05, 3.1, 0.53), at(1.05, 3.1, -0.6), at(-0.1, 3.1, -0.6)], white);
+  if (level === 'skyline' || level === 'district') return;
+  for (const t of [0.14, 0.38, 0.62, 0.84]) pane(t, t + 0.012, 0.05, 2.7, 0.55, dark);
+}
+
+/** Plan of the ramps: the mapped outer edge and the edge of the mapped void. */
+const stations = [
+  { outer: [-19.68, -5.2], inner: [-15.72, -5.2] },
+  { outer: [-17.78, 3.15], inner: [-15.69, 1.16] },
+  { outer: [-11.5, 10.63], inner: [-10.43, 7.42] },
+  { outer: [7.4, 10.72], inner: [0.6, 7.62] },
+];
+function ramp(out, levels, opening, level) {
+  const slices = stations.map(({ outer, inner }, i) => {
+    const [y0, y1] = levels[i];
+    return [
+      [outer[0], y0, outer[1]],
+      [outer[0], y1, outer[1]],
+      [inner[0], y1, inner[1]],
+      [inner[0], y0, inner[1]],
+    ];
+  });
+  const tints = [stained, white, stained, warm];
   for (let i = 0; i < slices.length - 1; i++) {
-    const a = slices[i],
-      b = slices[i + 1];
+    const [a, b] = [slices[i], slices[i + 1]];
     for (let j = 0; j < 4; j++) {
       const n = (j + 1) % 4;
-      q(out, 'wall', [a[j], a[n], b[n], b[j]], j === 3 ? white : warm);
+      // Two triangles: roof and soffit of a rising, narrowing ramp are not flat.
+      for (const face of [
+        [a[j], b[j], b[n]],
+        [a[j], b[n], a[n]],
+      ])
+        out.addTriangle('wall', 'palette:#ffffff', face, normalFor(...face), [[0, 0], [1, 0], [0, 1]], tints[j]);
     }
   }
-  const e = slices.at(-1);
-  q(out, 'wall', [e[0], e[3], e[2], e[1]], white);
-  if (level === 'skyline' || level === 'district') return;
-  const [a, b, c] = section;
-  const between = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-  const p = between(a, b, 0.32),
-    r = between(a, b, 0.55);
-  const face = ([x, y, z], dy) => [x, y + dy, z + width / 2 + 0.017];
-  q(out, 'glass', [face(p, 0.5), face(r, 0.5), face(r, 1.34), face(p, 1.34)], glass);
+  if (!opening || level === 'skyline') return;
+  const { span, from, to, drop } = opening;
+  const [a, b] = [slices[span], slices[span + 1]];
+  const [dx, dz] = [b[0][0] - a[0][0], b[0][2] - a[0][2]];
+  const length = Math.hypot(dx, dz);
+  const point = (t, d) => [
+    a[1][0] + dx * t - (dz / length) * 0.05,
+    a[1][1] + (b[1][1] - a[1][1]) * t - d,
+    a[1][2] + dz * t + (dx / length) * 0.05,
+  ];
+  q(out, 'glass', [point(from, drop + 0.5), point(to, drop + 0.5), point(to, drop), point(from, drop)], dark);
 }
 function build(out, level) {
   publicApproach(out);
   mass(out, level);
-  ramp(
-    out,
-    [
-      [-13.3, 6.8, 7.6],
-      [-23.0, 7.4, 10.2],
-      [-12.4, 9.3, 15.4],
-      [4.1, 10.3, 14.4],
-      [5.8, 10.3, 7.9],
-    ],
-    3.1,
-    2.75,
-    level,
-  );
-  ramp(
-    out,
-    [
-      [-10.6, 14.2, 7.7],
-      [-17.5, 14.3, 14.9],
-      [-7.4, 15.6, 19.4],
-      [9.8, 17.3, 16.5],
-      [12.6, 17.3, 7.9],
-    ],
-    3.0,
-    2.73,
-    level,
-  );
-  ramp(
-    out,
-    [
-      [-12.7, 20.9, 7.3],
-      [-21.1, 21.1, 12.25],
-      [-13, 22.45, 16.6],
-      [4.4, 23.1, 13.4],
-      [4.7, 23.1, 8.2],
-    ],
-    2.8,
-    2.54,
-    level,
-  );
-  block(out, 'frame', [-6.23, 0.04, 3.07], [-6.11, 2.33, 3.14], dark);
-  if (level === 'master') {
-    for (const x of [-8.45, -4.2, 0.48, 5.04, 9.17])
-      block(out, 'frame', [x, 0.06, 3.04], [x + 0.045, 2.36, 3.13], dark);
-  }
+  entrance(out, level);
+  // Bottom and top at the corner pier, the two mapped bends and the avenue wall.
+  ramp(out, [[5.1, 7.9], [3.9, 6.7], [2.7, 5.6], [2.2, 5.1]], { span: 0, from: 0.72, to: 0.86, drop: 0.45 }, level);
+  ramp(out, [[6.8, 9.6], [7.9, 10.8], [8.4, 11.3], [8.8, 11.7]], undefined, level);
+  ramp(out, [[14.1, 16.8], [14.7, 17.4], [14.1, 16.9], [13.7, 16.5]], { span: 1, from: 0.62, to: 0.76, drop: 0.7 }, level);
 }
 export const buildMaster = outward((out) => build(out, 'master'));
 export const buildStreet = outward((out) => build(out, 'street'));

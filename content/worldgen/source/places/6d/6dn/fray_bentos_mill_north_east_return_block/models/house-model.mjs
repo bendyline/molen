@@ -18,15 +18,21 @@ export const surfaces = {
 };
 const colors = {
   wall: rgb('d5d9d8'),
-  roof: rgb('a8b4b6'),
+  roof: rgb('555b5c'),
   foundation: rgb('a9aaa4'),
   trim: rgb('7a8d96'),
   door: rgb('9aaeb4'),
   window: rgb('38474b'),
 };
 export const componentEvidence = [];
-export const roofY = ([, z]) =>
-  P.roofTop - (P.roofRise * Math.abs(z - P.roofMidZ)) / P.roofHalfWidth;
+export function roofY([, z]) {
+  for (let i = 1; i < P.roofSegments.length; i++) {
+    const [low, floor] = P.roofSegments[i - 1];
+    const [high, ceiling] = P.roofSegments[i];
+    if (z <= high) return floor + (ceiling - floor) * (Math.max(low, z) - low) / (high - low);
+  }
+  return P.roofSegments.at(-1)[1];
+}
 function face(o, k, p, n) {
   let normal = normalFor(...p);
   if (n && normal.reduce((s, v, i) => s + v * n[i], 0) < 0) {
@@ -49,21 +55,6 @@ function cap(o, k, r, height, up) {
       ),
       [0, up, 0],
     );
-}
-function clip(r, sign) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      v = (a[1] - P.roofMidZ) * sign,
-      w = (b[1] - P.roofMidZ) * sign;
-    if (v >= -1e-8) out.push(a);
-    if (v * w < 0) {
-      const t = v / (v - w);
-      out.push([a[0] + t * (b[0] - a[0]), P.roofMidZ]);
-    }
-  }
-  return out;
 }
 function solid(o, k, r, y0, y1) {
   const sg = Math.sign(
@@ -101,8 +92,12 @@ export function buildHouse(o, _frame, lod = 3) {
     );
   solid(o, 'foundation', R, P.foundationBottom, P.floor);
   cap(o, 'wall', R, () => P.floor, -1);
-  for (const sign of [-1, 1]) {
-    const r = clip(R, sign);
+  for (let i = 1; i < P.roofSegments.length; i++) {
+    const right = R[0][0];
+    const left = P.roofSegments[i - 1][0] < R[2][1] ? R[1][0] : R[3][0];
+    const low = P.roofSegments[i - 1][0];
+    const high = P.roofSegments[i][0];
+    const r = [[right, low], [left, low], [left, high], [right, high]];
     cap(o, 'roof', r, roofY, 1);
     cap(o, 'roof', r, (p) => roofY(p) - 0.15, -1);
   }
@@ -123,10 +118,13 @@ export function buildHouse(o, _frame, lod = 3) {
         const q = at(t, 0);
         return roofY([q[0], q[2]]) - 0.15;
       },
-      ridgeT = ((P.roofMidZ - a[1]) / (b[1] - a[1])) * L;
+      roofStations = P.roofSegments.slice(1, -1)
+        .map(([z]) => ((z - a[1]) / (b[1] - a[1])) * L)
+        .filter((t) => t > 1e-5 && t < L - 1e-5)
+        .sort((a, b) => a - b);
     const patch = (x0, x1, y0, y1) => {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) return;
-      const cuts = [x0, ...(ridgeT > x0 + 1e-5 && ridgeT < x1 - 1e-5 ? [ridgeT] : []), x1];
+      const cuts = [x0, ...roofStations.filter((t) => t > x0 + 1e-5 && t < x1 - 1e-5), x1];
       for (let j = 1; j < cuts.length; j++) {
         const u = cuts[j - 1],
           v = cuts[j];
@@ -156,13 +154,11 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'door',
         },
       );
-    } else if (L >= 12) {
-      const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
-      for (let j = 0; j < count; j++) {
-        const mid = ((j + 1) * L) / (count + 1);
+    } else if (i === 5) {
+      for (const mid of [2.6, 5.0]) {
         openings.push({
-          x0: mid - 1.9,
-          x1: mid + 1.9,
+          x0: mid - .9,
+          x1: mid + .9,
           y0: P.louverBottom,
           y1: P.louverTop,
           kind: 'window',
@@ -232,7 +228,7 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
     }
-    const stations = [0, ...(ridgeT > 1e-5 && ridgeT < L - 1e-5 ? [ridgeT] : []), L];
+    const stations = [0, ...roofStations, L];
     for (let j = 1; j < stations.length; j++) {
       const u = stations[j - 1],
         v = stations[j];
@@ -242,7 +238,7 @@ export function buildHouse(o, _frame, lod = 3) {
         [at(u, top(u)), at(v, top(v)), at(v, top(v) + 0.15), at(u, top(u) + 0.15)],
         n,
       );
-      if (lod > 0)
+      if (lod > 0 && Math.abs(top(u) - top(v)) < 1)
         beam(
           o,
           'trim',
@@ -280,19 +276,6 @@ export function buildHouse(o, _frame, lod = 3) {
           );
     }
   }
-  const ridge = clip(R, 1)
-    .filter((p) => Math.abs(p[1] - P.roofMidZ) < 1e-7)
-    .sort((a, b) => a[0] - b[0]);
-  if (lod > 0 && ridge.length >= 2)
-    beam(
-      o,
-      'trim',
-      [ridge[0][0], P.roofTop + 0.025, P.roofMidZ],
-      [ridge.at(-1)[0], P.roofTop + 0.025, P.roofMidZ],
-      0.16,
-      0.08,
-      colors.trim,
-    );
   componentEvidence.push({
     lod,
     wholeIndependentHall: true,
@@ -357,6 +340,11 @@ export const houseModel = {
       name: 'opposite-complete-service-entries-and-concrete-base',
       position: [-camera[0], camera[1] * 0.8, -camera[2]],
       lookAt: look,
+    },
+    {
+      name: 'dated-main-roof-and-lower-return',
+      position: [16, 19, -19],
+      lookAt: [-3, 7, -1],
     },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({

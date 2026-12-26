@@ -202,6 +202,10 @@ function portalHoles(lod) {
       axis: h.axis,
       normal: h.normal,
       depth: h.depth,
+      // Where the mapped gatehouse begins and ends along the way in.
+      faces: [Math.min, Math.max].map((pick) =>
+        pick(...ring(id).map((q) => dot(sub(q, center), h.normal))),
+      ),
     });
     return h;
   });
@@ -420,7 +424,7 @@ function tiers(o, lod) {
         return [Math.cos(a) * R, Math.sin(a) * R];
       });
     fairSlope(o, inner, simple, A.frontRow, A.upperRim, 24, C.blue);
-    wall(o, 'concrete', ring(180768146), 0.5, A.upperRim);
+    wall(o, 'concrete', ring(180768146), A.wallBottom, A.upperRim);
     // From afar the outer wall stands as high as the stands: one flat ring closes the space between.
     cap(o, 'concrete', ring(180768146), [pieces(simple, 24)], A.upperRim);
     return;
@@ -570,14 +574,14 @@ function towers(o, lod) {
       r = lod === 0 ? circle(c, radiusValue, 8) : native,
       outer = ring(oid);
     if (lod > 0) {
-      solid(o, 'wall', outer, 0.5, A.towerShoulder, C.wall, lod <= 2 ? [] : [native]);
+      solid(o, 'wall', outer, A.wallBottom, A.towerShoulder, C.wall, lod <= 2 ? [] : [native]);
       record(oid, A.towerShoulder);
     }
     wall(
       o,
       lod === 0 ? 'metal' : 'glass',
       r,
-      lod <= 2 ? A.towerShoulder : 0.5,
+      lod <= 2 ? A.towerShoulder : A.wallBottom,
       A.towerDrumTop,
       lod === 0 ? C.blue : C.glass,
     );
@@ -621,7 +625,7 @@ function towers(o, lod) {
       if (lod >= 2)
         for (let i = 0; i < r.length; i += lod === 2 ? 2 : 1) {
           const q = r[i];
-          B(o, 'metal', [q[0], 0.5, q[1]], [q[0], 36, q[1]], 0.16, 0.16, C.metal);
+          B(o, 'metal', [q[0], A.wallBottom, q[1]], [q[0], 36, q[1]], 0.16, 0.16, C.metal);
         }
     }
     towerEvidence.push({ id, center: c, domeTop: 38 });
@@ -629,7 +633,7 @@ function towers(o, lod) {
 }
 function facade(o, lod, holes, revealOutput) {
   if (lod === 0) return;
-  wall(o, 'wall', ring(1245929760), 0.5, A.facadeCornices[2]);
+  wall(o, 'wall', ring(1245929760), A.wallBottom, A.facadeCornices[2]);
   record(1245929760, A.facadeCornices[2]);
   const towerIds = new Set([...towerOuter.keys(), ...towerOuter.values()]),
     skip = new Set([
@@ -648,7 +652,7 @@ function facade(o, lod, holes, revealOutput) {
     if (skip.has(id) || !f.properties['building:part']) continue;
     const rr = ring(id),
       height = Number(f.properties.height);
-    solid(o, 'wall', rr, 0.5, height, C.wall, [], lod !== 1);
+    solid(o, 'wall', rr, A.wallBottom, height, C.wall, [], lod !== 1);
     record(id, height);
     if (towerPairs.some((x) => x[2] === id)) {
       openingReveals(
@@ -659,7 +663,7 @@ function facade(o, lod, holes, revealOutput) {
           },
         },
         rr,
-        () => F + 0.5,
+        () => F + A.wallBottom,
         () => F + height,
         holes,
         C.wall,
@@ -682,12 +686,12 @@ function portalFrames(o, lod) {
       n = h.normal,
       span = h.width / 2,
       P = (x, y, z = 0) => [c[0] + axis[0] * x + n[0] * z, y, c[1] + axis[1] * x + n[1] * z];
-    for (const z of [-8, 8]) {
+    for (const z of h.faces) {
       for (const s of [-1, 1])
         B(
           o,
           'metal',
-          P(s * span, A.portalBottom, z),
+          P(s * span, A.plazaTop - 0.4, z),
           P(s * span, A.portalSpring, z),
           0.5,
           0.5,
@@ -706,6 +710,39 @@ function portalFrames(o, lod) {
         prev = q;
       }
     }
+  }
+}
+/**
+ * The terrace outside the southwest gate with its three flights of stairs. The laser survey shows
+ * it, the elevation data of the map does not, so the gate would open 3 m above the ground.
+ */
+function southwestTerrace(o, lod) {
+  if (lod === 0) return;
+  const h = portalEvidence.find((e) => e.nativeConnector === 1306253446),
+    out = dot(h.normal, h.center) > 0 ? 1 : -1,
+    front = Math.max(...h.faces.map((s) => s * out)),
+    foot = 1.8,
+    P = (t, s) => h.center.map((v, k) => v + h.axis[k] * t + h.normal[k] * out * s),
+    slab = (t, T, s, S, y) =>
+      solid(o, 'concrete', [P(t, s), P(T, s), P(T, S), P(t, S)], A.wallBottom, y, C.concrete),
+    flight = (t, T, s, S) => {
+      const n = [0, 4, 12, 24][lod];
+      for (let j = 0; j < n; j++)
+        slab(
+          t,
+          T,
+          mix(s, S, j / n),
+          mix(s, S, (j + 1) / n),
+          mix(A.plazaTop, foot, (j + 1) / n),
+        );
+    };
+  slab(-27, 27, front - 0.4, 11.5, A.plazaTop);
+  flight(-10, 10, 11.5, 21.5);
+  for (const side of [-1, 1]) {
+    const [near, mid, far] = [10, 17, 27].map((t) => t * side);
+    slab(near, mid, 11.5, 19.5, A.plazaTop);
+    slab(mid, far, 11.5, 14, A.plazaTop);
+    flight(mid, far, 14, 24);
   }
 }
 function boardsAndLights(o, lod) {
@@ -824,8 +861,8 @@ export function buildBankOfAmericaStadium(target, _frame, lod = 3) {
       partEvidence.push({ name, triangles: count - start });
     };
   part('whole-native-envelope-and-open-field', () => {
-    wall(o, 'concrete', ring(180768146), A.foundationBottom, 0.5);
-    record(180768146, 0.5);
+    wall(o, 'concrete', ring(180768146), A.foundationBottom, A.wallBottom);
+    record(180768146, A.wallBottom);
     field(o, lod);
   });
   part('complete-open-tiered-bowl-and-suite-bands', () => tiers(o, lod));
@@ -833,12 +870,13 @@ export function buildBankOfAmericaStadium(target, _frame, lod = 3) {
   part('six-native-domed-entry-towers', () => towers(counted, lod));
   part('actual-native-surrounding-facade-components', () => facade(o, lod, holes, counted));
   part('three-open-monumental-entrance-arches', () => portalFrames(counted, lod));
+  part('southwest-gate-terrace-and-stairs', () => southwestTerrace(counted, lod));
   part('two-video-structures-and-four-floodlight-banks', () => boardsAndLights(o, lod));
 }
-export const bankOfAmericaStadiumSkyline = layered(outward((o) => buildBankOfAmericaStadium(o, null, 0), { grade: -6, maxTriangles: 1000 })),
-  bankOfAmericaStadiumDistrict = layered(outward((o) => buildBankOfAmericaStadium(o, null, 1), { grade: -6, maxTriangles: 4000 })),
-  bankOfAmericaStadiumStreet = layered(outward((o) => buildBankOfAmericaStadium(o, null, 2), { grade: -6, maxTriangles: 16000 })),
-  bankOfAmericaStadiumCloseup = layered(outward((o) => buildBankOfAmericaStadium(o, null, 3), { grade: -6, maxTriangles: 64000 }));
+export const bankOfAmericaStadiumSkyline = layered(outward((o) => buildBankOfAmericaStadium(o, null, 0), { grade: -3, maxTriangles: 1000 })),
+  bankOfAmericaStadiumDistrict = layered(outward((o) => buildBankOfAmericaStadium(o, null, 1), { grade: -3, maxTriangles: 4000 })),
+  bankOfAmericaStadiumStreet = layered(outward((o) => buildBankOfAmericaStadium(o, null, 2), { grade: -3, maxTriangles: 16000 })),
+  bankOfAmericaStadiumCloseup = layered(outward((o) => buildBankOfAmericaStadium(o, null, 3), { grade: -3, maxTriangles: 64000 }));
 export const bankOfAmericaStadiumModel = {
   id: 'bank_of_america_stadium',
   key: 'bank_of_america_stadium',
@@ -850,7 +888,7 @@ export const bankOfAmericaStadiumModel = {
   recipeDependencies: ['authored-wall-openings.mjs'],
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: layered(outward(buildBankOfAmericaStadium, { grade: -6 })),
+  build: layered(outward(buildBankOfAmericaStadium, { grade: -3 })),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
@@ -861,7 +899,7 @@ export const bankOfAmericaStadiumModel = {
   camera: [340, F + 240, 340],
   lookAt: [0, F + 17, 0],
   portableGroundY: F + A.fieldY - 0.3,
-  mediumFiContext: { scale: '1.2', groundY: F - 0.15, cameraYaw: Math.PI / 4 },
+  mediumFiContext: { scale: '2.8', groundY: F - 0.15, cameraYaw: Math.PI / 4 },
   embeddedCanonicalGraphs: ['stone_granite', 'concrete_plain', 'metal_painted'],
   groundCutout: {
     outline: ring(1306253434),
@@ -912,6 +950,6 @@ export const bankOfAmericaStadiumModel = {
     p.nativePlanInterpretation,
     p.sectionBasis,
     'Two exact published public-domain/CC0 originals first/only; no questionable sources or metadata repair. Native plan and enduring shell represented, no speculative future renovation. Row counts/individual seats/aisles/hidden support and rear details are original simplified estimates. Blank screens/field omit protected branding/ads/art, no surrounding city/practice facilities/parking/sculptures copied.',
-    'Original independent512mfield/two raw tiles preserved. Below-grade field offset inferred from native fixture height/primary field-to-scoreboard dimension, not survey. Intrinsic native bowl ground opening for preview; portable low ground/context neighbors are fixtures; exact plaza/foundation/field contacts unverified, replacementfalse.',
+    'Original independent512mfield/two raw tiles preserved. Field, concourse, gate and deck levels follow the public-domain USGS 3DEP laser survey of 2016. Intrinsic native bowl ground opening; portable low ground/context neighbors are fixtures, which stand at field level, about 5 m under the gates. The terrace and stairs outside the southwest gate follow the same survey; stairs, ramps and walls elsewhere around the stadium are not modeled. The placement record replaces the mapped stadium and its parts.',
   ],
 };

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_02",
-  "inputHash": "sha256:589607baebe557c81193e7169697bcdd8e616c7711d3a8339c0a9f4e913febc8",
-  "placementHash": "sha256:eea096e386828cec803598a484c41712128571e4650cc27e2870d2172b2c6953",
+  "inputHash": "sha256:1fa7ad26bcc0afb93129e9c751dc36e3addf39150a7e0181c6801cae9092cf09",
+  "sourceHash": "sha256:6c160f251fd94ae2ded4c43b9c0247eea0e3ca4f38522c2f1aa7bf2e9e8c4d01",
+  "runtimeHash": "sha256:ff5d2fb1f3be6a680ff43ad83466574273b50d735c02723e91ae598df2381306",
+  "placementHash": "sha256:77de8858bdbac70a659baa38f7289ff61988af1bcb43c330a25e1ddfc18a39d2",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.02",
     "title": "Sheikh Jaber Causeway · Main Link viaduct 02",
@@ -456,12 +458,20 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184844573950,
-        35185059492620,
-        35185059492600,
-        35185059492640,
-        35185059492610,
-        35185059492630
+        35184844573953,
+        35185059492625,
+        35185059492627,
+        35185059492628,
+        35185059492606,
+        35185059492608,
+        35185059492648,
+        35185059492617,
+        35185059492619,
+        35185059492631,
+        35185059492632,
+        35185059492633,
+        35185059492634,
+        35185010864857
       ],
       "additionalDecks": [
         {
@@ -910,12 +920,19 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35184844573950,
-            35185059492620,
-            35185059492600,
-            35185059492640,
-            35185059492610,
-            35185059492630
+            35184844573953,
+            35185059492626,
+            35185059492627,
+            35185059492606,
+            35185059492608,
+            35185059492648,
+            35185059492617,
+            35185059492619,
+            35185059492631,
+            35185059492632,
+            35185059492633,
+            35185059492634,
+            35185010864857
           ]
         }
       ]
@@ -925,5 +942,111 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.02",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.02",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 110.3,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.96,
+    "siteGrades": [
+      "Sheikh Jaber Causeway Main Link viaduct 01 northern underdeck ground"
+    ],
+    "planM2": 51187,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185010864840,
+        "osm": "way/638776008",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 511
+      },
+      {
+        "id": 35185010864846,
+        "osm": "way/638776014",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 73
+      },
+      {
+        "id": 35185010864849,
+        "osm": "way/638776017",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 74
+      },
+      {
+        "id": 35185063909914,
+        "osm": "way/691821082",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 71
+      },
+      {
+        "id": 35184526817028,
+        "osm": "way/154728196",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 39
+      },
+      {
+        "id": 35184526817183,
+        "osm": "way/154728351",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 37
+      },
+      {
+        "id": 35184526817042,
+        "osm": "way/154728210",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 5,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.21,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 5.72,
+      "gapP95": 6.95,
+      "gapMax": 7.31,
+      "zeroMin": -6,
+      "zeroP50": -1.32,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.98
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 1.06,
+      "gapP50": 5.66,
+      "gapMax": 7.23,
+      "zeroMin": -5.88,
+      "zeroP50": -1.31,
+      "zeroMax": 0,
+      "floatingRimShare": 0.98
+    }
+  },
+  "notes": "Plan opened: the viaduct crosses the shore and the interchange on ways 472485121 and 687403795, within 1.7 m. It meets main_01 at 12.14 m with a step of 0.02 m and main_03 at 9.95 m with none. Every road below keeps 5.6 m or more. The three piers that stood in the secondary road 691821082, the motorway 638776014 and the slip road 638776017 were moved, and none is now within 1.5 m of a road line. The six link bridges ramp_04, 06, 07, 09, 10 and 11 join from both sides through the parapet openings; as the mapped lines do, they end in the middle of a deck."
 }

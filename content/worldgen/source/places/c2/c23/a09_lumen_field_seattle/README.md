@@ -5,8 +5,8 @@ U-shaped football and soccer stadium on its SoDo site: a ring of grey-blue seat 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a09_lumen_field_seattle/models/generate-lumen-field.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 19344 triangles,
-10 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a09_lumen_field_seattle`; its runtime
+`packages/worldgen/scripts/place-master-emitter.mjs`: 19710 triangles,
+8 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a09_lumen_field_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 
 ## Frame
@@ -18,6 +18,7 @@ ground there (5.19 m). The placement in
 
 ## Dimensions
 
+- Northern entry covers on the three separate gate footprints. USGS King County 2021 bare earth gives relative grades of 0.22, 0.76 and 0.54 m north, northwest and northeast. Allow 3.35 m to the roof soffit before steelwork. The column grid and blue trim are estimates. (footprint.json)
 - Plan: mapped OSM bowl 52776560439079 (outer edge and pitch hole), roofs 35184830296938/39 (= buildings 35185007241382/83), Hawks' Nest part 35184830296935 and north tower 35184830296944 (60 m) (footprint.json)
 - Roof covers about 70% of the seats and leaves the field open; 720 ft span between concrete pylons at the north and south ends; two arches rise about 200 ft over the field; painted blue in 2010 (https://en.wikipedia.org/wiki/Lumen_Field)
 - Tied-arch roof: a lower tri-chord truss and a steel arch of 16 A-frame components acting together, on friction-pendulum bearings in the pylons (https://www.bdcnetwork.com/nurturing-community)

@@ -6,40 +6,44 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 27.48933,
-    "latitude": -11.67837
+    "longitude": 27.4893323,
+    "latitude": -11.6783673
   },
-  "visualBrief": "The Kamalondo football stadium is a rectangular open bowl with a blue grandstand roof, a black-and-white seating rhythm, and a regulation green field.",
+  "visualBrief": "A low single-tier bowl close to a synthetic football pitch, with rounded outer corners, a deeper main stand on the west-southwest side and four lamp masts of more than 40 m.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local pitch long axis is X and covered stand is on the rear -Z side. Heading is a provisional coarse fit."
+    "front": "Local -X is the main stand, west-southwest. Local Z is the long axis of the pitch.",
+    "origin": "Center of the mapped outer oval at the level of the yards outside"
   },
   "sourceFacts": {
-    "pitchLengthMeters": 105,
-    "pitchWidthMeters": 68,
-    "publishedSeatingCapacity": 18500
+    "publishedSeatingCapacity": 18000,
+    "firstMatch": "2012-07-12",
+    "publishedGates": 12,
+    "publishedBoxes": 15,
+    "publishedMasts": 4,
+    "publishedMastHeightOverMeters": 40,
+    "mappedLengthMeters": 156,
+    "mappedWidthMeters": 116
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from OpenStreetMap outlines and published text.",
   "referencePages": [
     "https://www.tpmazembe.com/fr/stade",
-    "https://www.tpmazembe.com/fr/actualite/12990/lundi-1-et-mardi-2-place-a-la-visite-medicale",
-    "https://www.radiookapi.net/2022/05/05/actualite/sport/caf-c2-seuls-5-000-spectateurs-autorises-assister-au-match-mazembe-rsb",
-    "https://mapcarta.com/W267725057",
-    "https://whc.unesco.org/en/statesparties/cd/"
+    "https://www.openstreetmap.org/relation/3591454",
+    "https://www.openstreetmap.org/way/267725057",
+    "https://en.wikipedia.org/wiki/Stade_TP_Mazembe",
+    "https://www.wikidata.org/wiki/Q7596207"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      27.48933,
-      -11.67837
+      27.4893323,
+      -11.6783673
     ],
-    "heading": 0.29,
+    "heading": 0.4632,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/267725057",
+    "source": "https://www.openstreetmap.org/relation/3591454",
     "sourceDocument": "site-reference.json",
-    "note": "Use the named Kamalondo stadium way rather than older clubs' grounds. Survey the pitch major axis and covered stand side. Match stand supports, hardscape basin and adjoining streets before placement."
+    "note": "The outlines of OpenStreetMap relation 3591454 fix the place and the direction: a bowl of 116 m by 156 m round the mapped pitch, with a deeper stand on the west-southwest side (local -X). Local Z is the long axis of the pitch. The elevation of 1240.5 m is the middle value of both open terrain sets on the yards and streets just outside the walls. The record stays a draft because no openly licensed photograph shows the stands."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,35 +55,42 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
+          "concrete": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.89
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.83
+            "graph": "plaster_lime",
+            "roughness": 0.84
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.77
+            "metallic": 0.1,
+            "roughness": 0.6
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_corrugated",
-            "roughness": 0.76
+            "metallic": 0.1,
+            "roughness": 0.66
           },
-          "pitch": {
+          "turf": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
-            "roughness": 0.87
+            "roughness": 0.96
           },
-          "seats": {
+          "seat": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.7
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
           }
         }
       }
@@ -88,76 +99,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No openly licensed photograph of the stadium is known. Outer wall, gates, roof, seat pattern and all heights are generic.",
+    "The four masts are published; their place in the corners is an assumption.",
+    "The boxes are published; their windows above the main stand are an assumption.",
+    "The cantilever roof over the main stand is an assumption."
   ],
   "qaCameras": [
     {
-      "name": "pitch-and-covered-stand",
+      "name": "bowl-from-the-southeast",
       "position": [
-        101,
-        119,
-        129
+        150,
+        90,
+        170
       ],
       "lookAt": [
         0,
-        8,
+        4,
         0
       ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "outer-stand-and-roof",
+      "name": "main-stand-from-outside",
       "position": [
-        -101,
-        95,
-        -133
+        -170,
+        50,
+        110
       ],
       "lookAt": [
         0,
-        8,
+        4,
         0
       ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "canopy-and-seating",
+      "name": "pitch-and-main-stand",
       "position": [
-        37,
-        17,
-        23
+        22,
+        6,
+        44
       ],
       "lookAt": [
-        0,
-        12,
-        -34
+        -30,
+        6,
+        -20
       ],
-      "fov": 53
+      "fov": 62
+    },
+    {
+      "name": "outer-wall-and-gates",
+      "position": [
+        118,
+        9,
+        66
+      ],
+      "lookAt": [
+        40,
+        6,
+        0
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    144,
-    24.360000610351562,
-    111.45999908447266
+    131.19245529174805,
+    47.20312213897705,
+    162.27276611328125
   ],
   "actualBounds": {
     "min": [
-      -72,
-      0,
-      -55.72999954223633
+      -69.19999694824219,
+      -3.603123664855957,
+      -81.13638305664062
     ],
     "max": [
-      72,
-      24.360000610351562,
-      55.72999954223633
+      61.99245834350586,
+      43.599998474121094,
+      81.13638305664062
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -172,16 +199,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4300,
-    "vertices": 8600,
-    "materials": 6,
-    "bytes": 364780,
-    "sha256": "sha256:faddb6997882e2d0fe7cc4112200b7491549ee39467a8cc08383c10950dea646"
+    "triangles": 7924,
+    "vertices": 15848,
+    "materials": 7,
+    "bytes": 669612,
+    "sha256": "sha256:d87e41ff6ce2d5be27bbf5335a2068551f229277347df68c13e05e097cf36bd1"
   }
 }

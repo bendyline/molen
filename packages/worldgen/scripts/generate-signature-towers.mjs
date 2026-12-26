@@ -644,7 +644,10 @@ for (let study of signatureTowers.filter(
             'This bundle contains source geometry, not a claim of maximum-fidelity completion.',
             'This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately.',
           )
-        : geographicReadme) +
+        : geographicReadme
+      )
+        // For wording in a map frame that captures pin, but that has since changed.
+        .replace(...(study.readmeCorrection ?? ['', ''])) +
         (study.dataAttribution
           ? `\n## Additional geographic data\n\n${study.dataAttribution}\n`
           : ''),

@@ -313,47 +313,58 @@
   },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:b0147d2129e2625a5029dac2cec754f4fe5ca26530b8facb6331c3ccb1cdda2e",
-    "mapGeometryHash": "sha256:83a9eafae0e00bb4ac8314867145a99a116d6cb7a5251f44ef8fb2ccad06c9df",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c84c1f8996790914df8eb3bfe6b634231c5bd2ae10d58f511e01d08d4bf9456c",
-      "descriptorHash": "sha256:b01f9d7ac6c7a17945d23d69cedfe8ef832c7e008bffccab69d114440f87fc84",
-      "heightfieldHash": "sha256:acf250f4a5e4bb12da18527c80c857de565be55e8ad14c3a53cd2cf46db457f2",
-      "modelDatumElevationMeters": 3.096586513895495,
-      "sourcePixelGroundSpacing": {
-        "eastWestMeters": 23.469106120742588,
-        "northSouthMeters": 30.92222222222222
-      },
-      "sourceResolutionArcSeconds": 1,
-      "originalRangeFilesVerified": 3,
-      "fullTiffOrArchiveChecksumVerified": false,
-      "independentlyDecodedOriginalPixels": 262144,
-      "bitwisePredictorAgreement": true,
-      "reviewValuesVerified": 1089,
-      "maxPngEncodingErrorMeters": 0.000022887665236392962,
-      "sourceHeightsUnchanged": true,
-      "frozenBeforeGeometry": false,
-      "acquisitionPhase": "post-existing-geometry-independent-replacement;geometry-frame-dry-reference-unchanged",
-      "footprintRelativeRangeMeters": [
-        -0.3972944799419409,
-        0.07964764826720305
-      ],
-      "terrainProbes": 728,
-      "reviewExtentMeters": 32,
-      "acceptedForPlacement": true,
-      "currentImportedTerrainContact": {
-        "probes": 728,
-        "relativeGroundRange": [
+    "reviewedOn": "2026-12-22",
+    "placementHash": "sha256:61aa4199acd261381fead1cd7c1473cf9568eccff3e6c81918d6992330237b01",
+    "inputHash": "sha256:e299cd7902edb46f363d11c69aa7bc6947d29b41a2c5cf21391879e70973fbb4",
+    "mapGeometryHash": "sha256:4cb5050648c89a5fe2bcc85765a7239a94b67268c6b24ab5bf55a248e1ade80a",
+    "reportHash": "sha256:05781b77a19b5967bf9e91b24e3d3712a5d60900a6928f509f761f89fd93450e",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "notes": "Passed approximate geographic fit in the inspected native preview at z13–15. The entrance is aligned to the current paved OpenStreetMap footway and meets the corrected dry grade. The existing tower geometry retains its footing and daylight material appearance. The site correction uses DeltaDTM relative ground and a representative native apron height. The mapped building mask removes the duplicate tower while retaining the distant polygon merged into its generalized feature. The coastal survey is too coarse to verify an exact threshold, and the fixed 7.5 m value describes this approximate host placement.",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:b0147d2129e2625a5029dac2cec754f4fe5ca26530b8facb6331c3ccb1cdda2e",
+      "mapGeometryHash": "sha256:83a9eafae0e00bb4ac8314867145a99a116d6cb7a5251f44ef8fb2ccad06c9df",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:c84c1f8996790914df8eb3bfe6b634231c5bd2ae10d58f511e01d08d4bf9456c",
+        "descriptorHash": "sha256:b01f9d7ac6c7a17945d23d69cedfe8ef832c7e008bffccab69d114440f87fc84",
+        "heightfieldHash": "sha256:acf250f4a5e4bb12da18527c80c857de565be55e8ad14c3a53cd2cf46db457f2",
+        "modelDatumElevationMeters": 3.096586513895495,
+        "sourcePixelGroundSpacing": {
+          "eastWestMeters": 23.469106120742588,
+          "northSouthMeters": 30.92222222222222
+        },
+        "sourceResolutionArcSeconds": 1,
+        "originalRangeFilesVerified": 3,
+        "fullTiffOrArchiveChecksumVerified": false,
+        "independentlyDecodedOriginalPixels": 262144,
+        "bitwisePredictorAgreement": true,
+        "reviewValuesVerified": 1089,
+        "maxPngEncodingErrorMeters": 0.000022887665236392962,
+        "sourceHeightsUnchanged": true,
+        "frozenBeforeGeometry": false,
+        "acquisitionPhase": "post-existing-geometry-independent-replacement;geometry-frame-dry-reference-unchanged",
+        "footprintRelativeRangeMeters": [
           -0.3972944799419409,
           0.07964764826720305
         ],
-        "source": "Original DeltaDTM v1.1.1 one arcsecond pixels; bounded32m land review",
-        "sourceGridHash": "sha256:c84c1f8996790914df8eb3bfe6b634231c5bd2ae10d58f511e01d08d4bf9456c",
-        "originalFootingMapAndGroundUnchanged": true
-      }
-    },
-    "notes": "Original anchor[22.948382198810577,40.626329681399405],heading2.24,+X southeast/+Z east-northeast toward own entrance retained. All23original map/ground/provider/source files exact, including original DeltaDTM range inputs/derivation and rejected Terrarium. Original dry approach[0,13] gives3.0965865m EGM2008 datum. Source one arcsecond, about23.47x30.92m native spacing;1m review grid is interpolation, not source accuracy. All728actual polygonal footing probes and imported wall rays pass across four levels, relative ground-.397294..+.079648m within unchanged footing[-.65,.12]. Bounded32m land preview; sea/square excluded. No terrain filling/flattening/footprint replacement or architecture fitting. Another host ground field needs contact review. Commercial imagery references were removed on 2026-12-15; heading turned from 2.24 to 2.51 so the entrance faces OSM footway 1232262897, and terrain-grid.json still samples the 2.24 frame (the circular footing covers the same ground; the dry approach [0,13] moved 15.7 degrees round onto the footway)."
+        "terrainProbes": 728,
+        "reviewExtentMeters": 32,
+        "acceptedForPlacement": true,
+        "currentImportedTerrainContact": {
+          "probes": 728,
+          "relativeGroundRange": [
+            -0.3972944799419409,
+            0.07964764826720305
+          ],
+          "source": "Original DeltaDTM v1.1.1 one arcsecond pixels; bounded32m land review",
+          "sourceGridHash": "sha256:c84c1f8996790914df8eb3bfe6b634231c5bd2ae10d58f511e01d08d4bf9456c",
+          "originalFootingMapAndGroundUnchanged": true
+        }
+      },
+      "notes": "Original anchor[22.948382198810577,40.626329681399405],heading2.24,+X southeast/+Z east-northeast toward own entrance retained. All23original map/ground/provider/source files exact, including original DeltaDTM range inputs/derivation and rejected Terrarium. Original dry approach[0,13] gives3.0965865m EGM2008 datum. Source one arcsecond, about23.47x30.92m native spacing;1m review grid is interpolation, not source accuracy. All728actual polygonal footing probes and imported wall rays pass across four levels, relative ground-.397294..+.079648m within unchanged footing[-.65,.12]. Bounded32m land preview; sea/square excluded. No terrain filling/flattening/footprint replacement or architecture fitting. Another host ground field needs contact review. Commercial imagery references were removed on 2026-12-15; heading turned from 2.24 to 2.51 so the entrance faces OSM footway 1232262897, and terrain-grid.json still samples the 2.24 frame (the circular footing covers the same ground; the dry approach [0,13] moved 15.7 degrees round onto the footway)."
+    }
   },
   "validation": {
     "status": "passed",

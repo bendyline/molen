@@ -1,0 +1,60 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.teda_football_stadium",
+  "inputHash": "sha256:cb04d4487948370ae860e3c4b1a95f3187272111946332989ba52d73ba15770b",
+  "sourceHash": "sha256:990d13fc7a329894e8cfff9f3b9d33505bb032e44a9c3754212d4d65544e566c",
+  "runtimeHash": "sha256:56f6118e31870477485aec11ed9bd37cd56e9cf1d8a14de4d0ce7d4738c10334",
+  "placementHash": "sha256:bcab4ffde35f1a098f61fd2558c6a95e99eb65eec63d909fa77a8f930cd896c4",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "teda.football.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "teda.football.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 79.8,
+    "baseElevation": 3.9,
+    "groundAtAnchor": 3.9,
+    "siteGrades": [
+      "TEDA existing pitch and concourses"
+    ],
+    "planM2": 40127,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.937,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "relation/9073797",
+          "id": 52776567207045,
+          "areaM2": 40813,
+          "covered": 0.96
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.8,
+      "gapP95": -1.76,
+      "gapMax": 4.87,
+      "zeroMin": -0.48,
+      "zeroP50": -0.31,
+      "zeroMax": 3.67,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The model covers 96 percent of mapped relation 9073797, overlap 0.94, with the centres 0.7 m apart and the pitch on mapped pitch way 365404953. No mapped road runs through it and no plain building is left inside. The few red dots along the long sides are the trusses and the shell where they lean out past their piers; the lowest part there is at most 4.9 m above the ground. The corner blocks now reach 3.8 m below the datum because the open terrain falls 3.4 m at the south-east corner, where they had hung in the air."
+}

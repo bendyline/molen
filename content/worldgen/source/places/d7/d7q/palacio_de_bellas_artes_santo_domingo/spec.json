@@ -9,7 +9,7 @@
     "longitude": -69.90773,
     "latitude": 18.46202
   },
-  "visualBrief": "Symmetrical cream arts palace with a tall triangular portico, rounded silver dome on a windowed drum, narrower flanking wings and a formal raised approach.",
+  "visualBrief": "Long, low cream palace with two storeys of small windows between tall Doric half columns. A flat cornice over a frieze of relief panels runs around the whole building, stepped square attics stand on the four corner blocks, and a low pale dome rises on rings over the middle. Recessed porches open at the centre of every side.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -63,16 +63,16 @@
         "metallic": 0
       },
       "dome": {
-        "graph": "metal_stainless_beadblasted",
-        "slot": "roof",
-        "roughness": 0.61,
-        "metallic": 0.29
-      },
-      "paint": {
         "graph": "metal_painted",
         "slot": "roof",
-        "roughness": 0.76,
+        "roughness": 0.66,
         "metallic": 0.1
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.88,
+        "metallic": 0
       },
       "windows": {
         "localRef": "palette:#ffffff",
@@ -106,16 +106,16 @@
             "metallic": 0
           },
           "dome": {
-            "graph": "metal_stainless_beadblasted",
-            "slot": "roof",
-            "roughness": 0.61,
-            "metallic": 0.29
-          },
-          "paint": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.76,
+            "roughness": 0.66,
             "metallic": 0.1
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "windows": {
             "localRef": "palette:#ffffff",
@@ -131,8 +131,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The order, the cornice, the attics and the dome follow one public-domain photograph of 1955; the plan follows the mapped outline. The cream colour is an estimate, because no open colour photograph was found.",
+    "The middle porches of the two long sides repeat the porch of the short side in the photograph, with five openings to fit the mapped blocks."
   ],
   "qaCameras": [
     {
@@ -179,20 +179,20 @@
     }
   ],
   "size": [
-    124.29999923706055,
-    25.170000553131104,
-    44.10000038146973
+    124.60000228881836,
+    26.40000009536743,
+    45.30000114440918
   ],
   "actualBounds": {
     "min": [
-      -62.20000076293945,
+      -61.400001525878906,
       -4.650000095367432,
       -22.100000381469727
     ],
     "max": [
-      62.099998474121094,
-      20.520000457763672,
-      22
+      63.20000076293945,
+      21.75,
+      23.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -202,12 +202,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -223,10 +223,10 @@
     }
   ],
   "mesh": {
-    "triangles": 10232,
-    "vertices": 18992,
+    "triangles": 13308,
+    "vertices": 25200,
     "materials": 6,
-    "bytes": 810248,
-    "sha256": "sha256:2fa78d6e243aa125d246e18e4b0f4680b4b23f82a47bd240c73dc78d7a364855"
+    "bytes": 1070612,
+    "sha256": "sha256:5bb2f9cd8fef2b47c567296d7e4b7afa938fcf7f3c6d5c8100cca60556d0a17c"
   }
 }

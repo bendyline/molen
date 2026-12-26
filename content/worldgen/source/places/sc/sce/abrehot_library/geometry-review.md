@@ -1,19 +1,24 @@
 # Abrehot Library geometry review
 
-The approach and eye-height views check the seven columns, roof cantilever, glazed entry and warm side wall. The west side and roof views show the mapped rectangular mass and grade-reaching plinth. The entrance apron follows the retained terrain for the short distance from the stair toe to the forecourt.
+Reviewed December 24, 2026.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+The building was redrawn in this review from an open photograph of its south-east corner. The earlier model had the ochre block at the wrong end, columns of 12 m, a canopy over the front half only and a stair on the wrong side.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 3,878 triangles. Byte-exact regeneration passed. `sha256:b8db307b229586f0bec7c4dcaec15e4e609651b1c5ff1ca38f55d5c0ba585f52`. |
-| Imported model | Molen hash verification passed. `sha256:51b0536357e4ebbbd8ef55e8e028b1225dd15456b0b90013cface6d306de4141`. |
-| Skyline | 624 triangles. File hash and budget verified. `sha256:5c1f5a1b26f21887a949adbedfb1def30cfa98bb4ca7347c574e54d404ae4f00`. |
-| District | 2,572 triangles. File hash and budget verified. `sha256:22186165d1acbf0b07fe16dced7f517663f0f3652ebf565f0a94d808088ccedb`. |
-| Street | 3,878 triangles. File hash and budget verified. `sha256:6592c9cffe39b0d18c0e5e713fcdc6ff38270dfa0fdb308075817ea36d309723`. |
-| Closeup | 3,878 triangles. File hash and budget verified. `sha256:6592c9cffe39b0d18c0e5e713fcdc6ff38270dfa0fdb308075817ea36d309723`. |
-| LOD recipe | `sha256:512544782597cc657fd1794035e03fbe46bf116cb841ec4b94d23f8d53021ed0`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. `sha256:7cce2eecd0850d8aedbe08d7ffaeba6655dbc2fe5b9fc830c1f1858a38cb5d88`. |
-| [Preview](preview.png) | CPU review view. `sha256:4cddbc40eb302a15f3e93cffab3a960f7f18984eda833f33284c582446eaed8e`. |
+The camera of the photograph was found from the mapped outline, the corners of the roof and the head and foot of all seven columns. These 22 points fit within 1.5 pixels, about 0.3 m at the building.
 
-The named OSM outline is 66.46 × 64.44 m. The east entrance opens toward the mapped pedestrian forecourt. Original Terrarium samples account for the change in grade from the rear footing to the broad entrance stair. The adjusted footing and the short contoured apron were inspected in World Explorer. The [native placement review](native-placement-review.json) binds the exact scene captures, placement, four runtime tiers and retained basemap and elevation archives to their hashes.
+With Y 0 at the foot of the west wall and +Z to the east. Heights in the table count from the entrance platform:
+
+| Part | Size | Basis |
+| --- | --- | --- |
+| Building | 66.6 m along the front and 64.6 m deep | map |
+| Entrance platform | 5.5 m above the foot of the west wall | photograph and terrain |
+| Roof edge | 23.2 m | photograph |
+| Underside of the roof | 19.8 m, set back 1.3 m from the edge | photograph |
+| End walls, west and north | 7.3 m wide | photograph |
+| Colonnade | seven square columns of 1.3 m, 8.2 m apart | photograph |
+| Ochre block | 11.4 m along the front, twelve openings east and eight south | photograph |
+| Stone box, south | 38 m long, 6.7 to 17.2 m high, fourteen slits | photograph |
+| Stair | 17 steps of 0.15 m along 36 m of the street side | map and photograph, number of steps estimated |
+| North and west sides, roof top | rows of plain windows, flat roof | estimate |
+
+Sources and estimates are in [the open review](reference-rights/open-review.md).

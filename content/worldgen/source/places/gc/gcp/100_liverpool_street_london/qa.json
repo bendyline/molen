@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.100_liverpool_street_london",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:42241808dae15789373b96ec5173b20d670a60352fff5f2a8590b867ca8f1504",
+  "sourceHash": "sha256:bd9deafcf4e34355a2a348a7698c772a3e9c962c86a36dcdd71720d621bc2080",
+  "runtimeHash": "sha256:cdeaf6fbabc126f8b567260646d4a518089cbb649fd2edd3721aa97289678af2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:36eb0241e16754ffe5efb74f2b7b58ac38fb138c135424683876d2a4169e7f4c",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/broadgate-south.png",
+      "shots/southwest-nose.png",
+      "shots/octagon-front.png",
+      "shots/terrace-levels.png"
+    ],
+    "notes": "The curved south-west corner, the wavy south and west fronts and the terraces that step back over the Broadgate side now read at once. Upright dark blades, a ledge and a grey band mark every floor, and round pale columns carry the upper floors over a dark glass ground floor. No holes, loose parts or crossing floors in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3c66e80997ee7bdc7eae8397e234d6a148ff6be20f8c30a8277b098ded8cfc8a",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/broadgate-south.png",
+      "shots/shared/southwest-nose.png",
+      "shots/shared/octagon-front.png",
+      "shots/shared/terrace-levels.png"
+    ],
+    "notes": "With shared materials the metal is a dark graphite, the glass a pale blue-grey, the columns a warm pale concrete and the balustrades a light grey line, close to the open photograph of February 2026. Shrubs on the terraces are small and plain green."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7b3aa73395492fb8ac0d2208c44b8ec6561dc5835bb27362a35659e275850f7f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/broadgate-south.png",
+      "medium-fi/southwest-nose.png",
+      "medium-fi/octagon-front.png",
+      "medium-fi/terrace-levels.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Curves, terraces and columns hold at street and block distance, at noon and late, in both modes. The district level has wider windows and fewer columns; the skyline level shows dark and pale bands with all steps of the roof. The outline stays the same, only the window pattern changes at a distance."
+  },
+  "captureReportHash": "sha256:36eb0241e16754ffe5efb74f2b7b58ac38fb138c135424683876d2a4169e7f4c",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "100 Liverpool Street exterior: curved office floors, stepped terraces, recessed ground floor on columns, balustrades, planting and roof plant",
+    "notes": "The terraces follow the mapped building parts; their heights are lidar roofs rounded to storey lines, within 0.6 m. Storey rows, blades, ledges, bands, columns and shrubs of the south-west corner match one open photograph; the other fronts repeat them."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One open CC0 photograph of 2026 was looked at for form and colors, OpenStreetMap parts give the plan, and 77 point readings of the open lidar surface model give roof heights and the position."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:ff0557eef23e9ea2be59ce3de933dc550c76625d0e1b835c6b716071acabd6ad",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e871abed661a45de94786a51a5718aa0dd8211f06f8934e80111ec5cae81f0cd",
+        "bytes": 61032,
+        "gzipBytes": 11836,
+        "triangles": 725,
+        "cpuBytes": 59612,
+        "gpuBytes": 59612,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:6b259467a08a2831db42e580de048920f94cb63c9f77d7bac5931d2a1a637cd5",
+        "bytes": 281840,
+        "gzipBytes": 79808,
+        "triangles": 3680,
+        "cpuBytes": 276888,
+        "gpuBytes": 276888,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d28f954a54983c898d7e8a4e0e4cce4ef8ea05ebf29cd5555d954d93ce51735e",
+        "bytes": 1362704,
+        "gzipBytes": 341612,
+        "triangles": 15463,
+        "cpuBytes": 1360056,
+        "gpuBytes": 1360056,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d28f954a54983c898d7e8a4e0e4cce4ef8ea05ebf29cd5555d954d93ce51735e",
+        "bytes": 1362704,
+        "gzipBytes": 341612,
+        "triangles": 15463,
+        "cpuBytes": 1360056,
+        "gpuBytes": 1360056,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/southwest-nose.png, shots/terrace-levels.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Only the south-west corner was seen in an open photograph; the other fronts repeat its pattern.",
+    "Entrances, shop fronts and the public way through the ground floor are not modelled.",
+    "Heights of the storeys below the terraces are estimates."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:42241808dae15789373b96ec5173b20d670a60352fff5f2a8590b867ca8f1504",
+    "sourceHash": "sha256:bd9deafcf4e34355a2a348a7698c772a3e9c962c86a36dcdd71720d621bc2080",
+    "runtimeHash": "sha256:cdeaf6fbabc126f8b567260646d4a518089cbb649fd2edd3721aa97289678af2",
+    "placementHash": "sha256:7d7d2574dabe5e454e656f5e68781f8d6bf7ad22a8c2ec9801c383dda0cd1228",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "100.liverpool.street.london",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:5116c0c4021e71beeac97b650d187314224752606cd4ee56d2117a95cab36f6b",
+    "notes": "The anchor was moved 7.9 m north and 1.8 m west, where 77 lidar roof readings fit the terraces best; the south and west edges now lie on the mapped outline, the north edge some metres beyond the simplified outline. No generic mapped block is left inside and the whole rim reaches below the ground on both terrains. The mapped public ways between Broadgate and the station and one service road run inside the plan, through the ground floor of the building. The nose faces south-west."
+  }
+}

@@ -355,6 +355,39 @@ function bowlSlab(out, bands, subdivisions) {
   }
 }
 
+/** A concrete edge under the bowl's rim: the planet terrain runs up to 1.2 m below the finer field. */
+function bowlEdge(out, bands) {
+  const rim = [
+    ...bands[0],
+    ...bands.slice(1, -1).map((band) => band.at(-1)),
+    ...[...bands.at(-1)].reverse(),
+    ...bands
+      .slice(1, -1)
+      .reverse()
+      .map((band) => band[0]),
+  ];
+  const deep = 1.6;
+  for (let i = 0; i < rim.length; i++) {
+    const a = rim[i],
+      b = rim[(i + 1) % rim.length];
+    const steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8));
+    for (let k = 0; k < steps; k++) {
+      const p = pointMix(a, b, k / steps),
+        q = pointMix(a, b, (k + 1) / steps);
+      const [top, end] = [p, q].map((point) => grade(point) + 0.055);
+      quad4(
+        out,
+        'concrete',
+        atHeight(q, end),
+        atHeight(p, top),
+        atHeight(p, top - deep),
+        atHeight(q, end - deep),
+        colors.paving,
+      );
+    }
+  }
+}
+
 function seats(out, level) {
   const front = [
     [-21, -9],
@@ -366,6 +399,7 @@ function seats(out, level) {
   const bands = [front, ...site.auditoriumBands];
   const rows = [2, 4, 8, 12][level];
   bowlSlab(out, bands, rows);
+  bowlEdge(out, bands);
   const pitch = [8, 5, 1.35, 0.85][level];
   for (let band = 0; band < bands.length - 1; band++) {
     for (let row = 0; row < rows; row++) {

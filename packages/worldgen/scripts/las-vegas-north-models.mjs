@@ -197,8 +197,36 @@ function trumpInternational(out, detail) {
         [a[2], b[2]],
         openingY,
         frontage ? 'glass' : 'stone',
-        frontage ? '#a9a090' : '#d0c2ac',
+        frontage ? '#627479' : '#d0c2ac',
       );
+
+      // Group the arrival doors under the porte-cochere, with a transom
+      // above each pair. Keep the drive and the canopy posts clear.
+      if (detail && a[1] === 61 && b[1] === 61) {
+        const pane = (left, right, bottom, top, d, tint, slot = 'trim') => {
+          const z = 61 + d;
+          quad(
+            out,
+            slot,
+            [
+              [left, bottom, z],
+              [right, bottom, z],
+              [right, top, z],
+              [left, top, z],
+            ],
+            [0, 0, 1],
+            color(tint),
+          );
+        };
+        for (let j = 0; j < 15; j++) {
+          const x = -34.6 + j * 4;
+          pane(x - 1.84, x + 1.84, -0.75, 4.38, 0.05, '#42555b', 'glass');
+          pane(x - 0.067, x + 0.067, -0.74, 4.39, 0.082, '#cbba96');
+          pane(x - 1.98, x - 1.79, -0.74, 7.22, 0.084, '#d6caae');
+        }
+        pane(-36.62, 23.6, 4.33, 4.61, 0.113, '#d8c6a4');
+        pane(-36.62, 23.6, 6.78, 7.23, 0.119, '#d2c7af');
+      }
     }
   }
   for (const plan of trumpPodium) {
@@ -244,11 +272,11 @@ function trumpInternational(out, detail) {
     if (detail) trumpBays(out, a, b, n, podiumTop, 173.4);
     trumpWall(out, a, b, [173.4, 173.4], 175, 'trim', '#c9ac72');
     trumpWall(out, penthouse[i], penthouse[next], [175, 175], 183.2, 'glass', '#8b744d');
-    trumpWall(out, crown[i], crown[next], [183.2, 183.2], 189.6, 'trim', '#c3a66c');
+    trumpWall(out, crown[i], crown[next], [183.2, 183.2], 189.6, 'trim', '#dddcd4');
   }
   trumpCap(out, tower, 175, '#a59066');
   trumpCap(out, penthouse, 183.2, '#a78d5d');
-  trumpCap(out, crown, 189.6, '#b9a06c');
+  trumpCap(out, crown, 189.6, '#cbc9c0');
 }
 
 // Retained W180584255 mall, W1421449927 attached retail and R19447588 Cloud in the signed model frame.
@@ -497,6 +525,8 @@ function fashionShow(out, detail) {
   const entranceGlass = color('#566f7a');
   const steel = color('#acb9bc');
   const silverRoof = color('#c1cacc');
+  const soffit = color('#ece6d9');
+  const metalRim = color('#929898');
 
   function facing(slot, points, aim, tint) {
     if (normalFor(...points.slice(0, 3)).reduce((sum, n, i) => sum + n * aim[i], 0) < 0)
@@ -577,8 +607,317 @@ function fashionShow(out, detail) {
 
   // The warehouse-like west retail body carries a shallow roof. The narrower, higher east
   // gallery wraps its retained frontage. The ground plaza remains outside both low structures.
-  shell(fashionShowMall, -2.8, 13.8, wall, roof, false);
+  shell(fashionShowMall, -2.8, 13.8, wall, roof, true);
   shell(fashionShowRetail, 11.6, 21.0, entranceMetal, silverRoof, true);
+  // The open plaza's stair centerlines follow current ODbL mapping. The July–August
+  // 2022 USGS returns measure approximately 5.6 m of relief to the connecting walk.
+  if (detail) {
+    const stairSeat = -0.04;
+    const plazaDeck = 5.54;
+    const flights = [
+      {
+        points: [
+          [-104.69061, 226.09605],
+          [-93.08064, 232.3268],
+        ],
+        width: 1.32,
+        metal: true,
+        count: 27,
+      },
+      {
+        points: [
+          [-104.21196, 224.6575],
+          [-92.47955, 230.95118],
+        ],
+        width: 1.39,
+        metal: false,
+        count: 33,
+      },
+      {
+        points: [
+          [-103.31032, 223.3628],
+          [-91.72262, 229.6385],
+        ],
+        width: 1.32,
+        metal: true,
+        count: 27,
+      },
+      {
+        points: [
+          [-100.70003, 288.51365],
+          [-111.19997, 283.74951],
+        ],
+        width: 2.65,
+        metal: false,
+        count: 32,
+      },
+    ];
+    const decks = [
+      [
+        [-117.11837, 281.16136],
+        [-115.8455, 278.79493],
+        [-111.57788, 271.15157],
+        [-88.5998, 235.35371],
+        [-93.50814, 232.91844],
+        [-92.86813, 231.62849],
+        [-90.80279, 232.65321],
+        [-92.92931, 231.56936],
+        [-92.24362, 230.22402],
+        [-90.10801, 231.3125],
+        [-92.1666, 230.21788],
+        [-91.49054, 228.94645],
+        [-86.31244, 231.69982],
+        [-85.99286, 231.18872],
+        [-83.70356, 232.62018],
+        [-84.35383, 233.66015],
+        [-85.08819, 234.84646],
+        [-85.8554, 236.07654],
+        [-109.29084, 272.58665],
+        [-113.483, 280.10207],
+        [-113.98299, 281.03177],
+        [-110.52501, 282.60075],
+        [-111.61995, 285.01396],
+        [-116.51913, 282.79106],
+        [-116.04229, 281.74012],
+      ],
+    ];
+    const publicWalk = [
+      [-84.94364, 232.05707],
+      [-85.5002, 232.94717],
+      [-86.23487, 234.13398],
+      [-86.9918, 235.34777],
+      [-110.43436, 271.86911],
+      [-114.66425, 279.4485],
+      [-115.84417, 281.6423],
+    ];
+    const concrete = color('#c7c3b8');
+    for (const {
+      points: [a, b],
+      metal,
+      width,
+      count,
+    } of flights) {
+      const dx = b[0] - a[0];
+      const dz = b[1] - a[1];
+      const length = Math.hypot(dx, dz);
+      const ux = dx / length;
+      const uz = dz / length;
+      const point = (station, height, side) => [
+        a[0] + ux * station - uz * side,
+        height,
+        a[1] + uz * station + ux * side,
+      ];
+      const rise = (plazaDeck - stairSeat) / count;
+      const run = length / count;
+      const half = width / 2;
+      const body = metal ? color('#a3a69f') : concrete;
+      const profile = [
+        [0, stairSeat - 0.35],
+        [length, plazaDeck - 0.35],
+        [length, plazaDeck],
+      ];
+      for (let i = count - 1; i >= 0; i--) {
+        const lower = stairSeat + i * rise;
+        const toe = 0.045;
+        const easing = Math.min(run * 0.74, (rise - toe) / 0.64);
+        profile.push([i * run + easing, lower + rise], [i * run, lower + toe], [i * run, lower]);
+      }
+      for (let i = 0; i < profile.length; i++) {
+        const [x0, y0] = profile[i];
+        const [x1, y1] = profile[(i + 1) % profile.length];
+        const d = Math.hypot(x1 - x0, y1 - y0);
+        if (d < 1e-7) continue;
+        const normal = [(ux * (y1 - y0)) / d, (x0 - x1) / d, (uz * (y1 - y0)) / d];
+        facing(
+          'wall',
+          [point(x0, y0, -half), point(x1, y1, -half), point(x1, y1, half), point(x0, y0, half)],
+          normal,
+          body,
+        );
+      }
+      const sideTriangles = earcut(profile.flat());
+      for (const side of [-half, half]) {
+        const normal = side < 0 ? [uz, 0, -ux] : [-uz, 0, ux];
+        for (let i = 0; i < sideTriangles.length; i += 3) {
+          const triangle = sideTriangles.slice(i, i + 3).map((j) => point(...profile[j], side));
+          if (normalFor(...triangle).reduce((sum, n, axis) => sum + n * normal[axis], 0) < 0)
+            triangle.reverse();
+          out.addTriangle(
+            'wall',
+            'palette:#ffffff',
+            triangle,
+            normal,
+            triangle.map(([x, y, z]) => [x + z, y]),
+            body,
+          );
+        }
+        const rail = side * 0.93;
+        beam(
+          out,
+          'trim',
+          point(0.24, stairSeat + 1.02, rail),
+          point(length - 0.24, plazaDeck + 0.94, rail),
+          0.085,
+          0.1,
+          steel,
+        );
+        for (const t of [0.03, 0.27, 0.51, 0.75, 0.97]) {
+          const y = stairSeat + (plazaDeck - stairSeat) * t;
+          beam(
+            out,
+            'trim',
+            point(length * t, y - 0.08, rail),
+            point(length * t, y + 0.98, rail),
+            0.065,
+            0.065,
+            steel,
+          );
+        }
+      }
+    }
+    for (const ring of decks) {
+      cap('wall', ring, () => plazaDeck, concrete);
+      cap('wall', ring, () => plazaDeck - 0.24, concrete, -1);
+      for (let i = 0; i < ring.length; i++) {
+        const [x0, z0] = ring[i];
+        const [x1, z1] = ring[(i + 1) % ring.length];
+        const d = Math.hypot(x1 - x0, z1 - z0);
+        if (d < 1e-7) continue;
+        facing(
+          'wall',
+          [
+            [x0, plazaDeck - 0.24, z0],
+            [x1, plazaDeck - 0.24, z1],
+            [x1, plazaDeck, z1],
+            [x0, plazaDeck, z0],
+          ],
+          [(z1 - z0) / d, 0, (x0 - x1) / d],
+          concrete,
+        );
+      }
+    }
+    // The east-side descent is the mapped 32-step public stair. The entrance
+    // level and far landing follow the USGS surface returns where the deck is visible.
+    const streetLanding = [
+      [-101.2475, 289.72026],
+      [-96.19945, 292.01071],
+      [-95.10451, 289.59749],
+      [-100.15256, 287.30704],
+    ];
+    cap('wall', streetLanding, () => stairSeat, concrete);
+    cap('wall', streetLanding, () => stairSeat - 0.14, concrete, -1);
+    for (let i = 0; i < streetLanding.length; i++) {
+      const [x0, z0] = streetLanding[i];
+      const [x1, z1] = streetLanding[(i + 1) % streetLanding.length];
+      const d = Math.hypot(x1 - x0, z1 - z0);
+      facing(
+        'wall',
+        [
+          [x0, stairSeat - 0.14, z0],
+          [x1, stairSeat - 0.14, z1],
+          [x1, stairSeat, z1],
+          [x0, stairSeat, z0],
+        ],
+        [(z1 - z0) / d, 0, (x0 - x1) / d],
+        concrete,
+      );
+    }
+    // The covered branch is visible in lidar at both joints. Its intermediate
+    // grade is a straight interpolation because the Cloud masks those returns.
+    const [start, end] = [
+      [-84.94364, 232.05707],
+      [-70.07216, 205.15607],
+    ];
+    const branchWide = 2.45;
+    const branchElev = 6.1;
+    const dxBranch = end[0] - start[0];
+    const dzBranch = end[1] - start[1];
+    const lenBranch = Math.hypot(dxBranch, dzBranch);
+    const deckPoint = (t, delta, side) => [
+      start[0] + t * dxBranch - (side * dzBranch) / lenBranch,
+      plazaDeck + t * (branchElev - plazaDeck) + delta,
+      start[1] + t * dzBranch + (side * dxBranch) / lenBranch,
+    ];
+    const halfBranch = branchWide / 2;
+    facing(
+      'wall',
+      [
+        deckPoint(0, 0, -halfBranch),
+        deckPoint(1, 0, -halfBranch),
+        deckPoint(1, 0, halfBranch),
+        deckPoint(0, 0, halfBranch),
+      ],
+      [0, 1, 0],
+      concrete,
+    );
+    facing(
+      'wall',
+      [
+        deckPoint(0, -0.24, -halfBranch),
+        deckPoint(1, -0.24, -halfBranch),
+        deckPoint(1, -0.24, halfBranch),
+        deckPoint(0, -0.24, halfBranch),
+      ],
+      [0, -1, 0],
+      concrete,
+    );
+    for (const dir of [-1, 1]) {
+      const side = dir * halfBranch;
+      facing(
+        'wall',
+        [
+          deckPoint(0, -0.24, side),
+          deckPoint(1, -0.24, side),
+          deckPoint(1, 0, side),
+          deckPoint(0, 0, side),
+        ],
+        [(-dir * dzBranch) / lenBranch, 0, (dir * dxBranch) / lenBranch],
+        concrete,
+      );
+      beam(
+        out,
+        'trim',
+        deckPoint(0.06, 0.94, side),
+        deckPoint(0.94, 0.94, side),
+        0.075,
+        0.075,
+        steel,
+      );
+      for (const t of [0.06, 0.2, 0.35, 0.5, 0.65, 0.8, 0.94])
+        beam(out, 'trim', deckPoint(t, -0.03, side), deckPoint(t, 0.96, side), 0.065, 0.065, steel);
+    }
+
+    // Continuous parapets start beyond the three stair junctions.
+    const [a, b] = publicWalk.slice(3, 5);
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const d = Math.hypot(dx, dz);
+    for (const side of [-1.23, 1.23]) {
+      const track = (t, y) => [a[0] + dx * t - (side * dz) / d, y, a[1] + dz * t + (side * dx) / d];
+      beam(
+        out,
+        'trim',
+        track(0.06, plazaDeck + 0.94),
+        track(1, plazaDeck + 0.94),
+        0.1,
+        0.08,
+        steel,
+      );
+      for (let i = 1; i <= 9; i++) {
+        const t = i / 9;
+        beam(
+          out,
+          'trim',
+          track(t, plazaDeck - 0.04),
+          track(t, plazaDeck + 0.94),
+          0.065,
+          0.065,
+          steel,
+        );
+      }
+    }
+  }
+
   if (detail) {
     for (const [x, z, w, d] of [
       [86, -165, 12, 2.1],
@@ -625,22 +964,22 @@ function fashionShow(out, detail) {
         'roof',
         [lower[i], lower[next], upper[next], upper[i]],
         [x - fashionShowCloudCenter[0], 0, z - fashionShowCloudCenter[1]],
-        silverRoof,
+        j === 1 ? soffit : j === 2 ? metalRim : silverRoof,
       );
     }
   }
-  cap('roof', scaled(0.68), (p) => tilted(p) - 2.65, silverRoof, -1);
+  cap('trim', scaled(0.68), (p) => tilted(p) - 2.65, soffit, -1);
   cap('roof', scaled(0.68), (p) => tilted(p) + 2.61, silverRoof);
 
   for (const [x, z] of fashionShowColumns) {
     const slices = detail ? 16 : 8;
     const top = tilted([x, z]) + 1.8;
     const pier = [
-      [-0.95, 1.54],
-      [0.41, 1.61],
-      [1.13, 1.48],
-      [top - 1.38, 1.37],
-      [top, 1.51],
+      [-0.95, 3.42],
+      [0.41, 3.55],
+      [1.13, 3.45],
+      [top - 1.38, 3.36],
+      [top, 3.45],
     ];
     loft(
       out,
@@ -648,6 +987,23 @@ function fashionShow(out, detail) {
       pier.map(([y, r]) => radialRing(y, r, r, slices, [x, z])),
       steel,
     );
+    const mastTop = top + 5.1;
+    const mastRadius = 1.62;
+    const mastPoints = [
+      [x - mastRadius, z - mastRadius],
+      [x + mastRadius, z - mastRadius],
+      [x + mastRadius, z + mastRadius],
+      [x - mastRadius, z + mastRadius],
+    ];
+    if (!detail) block(out, x, z, 2.8, 2.8, top - 0.22, mastTop, '#a4aead', { slot: 'trim' });
+    if (detail)
+      for (let i = 0; i < mastPoints.length; i++) {
+        const [ax, az] = mastPoints[i];
+        const [bx, bz] = mastPoints[(i + 1) % mastPoints.length];
+        beam(out, 'trim', [ax, top - 0.25, az], [ax, mastTop, az], 0.31, 0.31, steel);
+        beam(out, 'trim', [ax, mastTop, az], [bx, mastTop, bz], 0.29, 0.29, steel);
+        beam(out, 'trim', [ax, top + 0.27, az], [bx, mastTop - 0.3, bz], 0.12, 0.12, steel);
+      }
     if (detail) {
       for (const y of [4.25, 8.4, 12.55, 16.7, 20.85, 25]) {
         if (y > top - 2) continue;
@@ -655,8 +1011,8 @@ function fashionShow(out, detail) {
           out,
           'trim',
           [
-            [y - 0.09, 1.455],
-            [y + 0.09, 1.455],
+            [y - 0.12, 3.61],
+            [y + 0.12, 3.61],
           ].map(([h, r]) => radialRing(h, r, r, slices, [x, z])),
           base,
         );
@@ -788,11 +1144,10 @@ function resortsWorldCap(out, ring, y, normal, tint) {
   }
 }
 
-function resortsWorldGlazing(out, a, b, normal, top, westWing, detail) {
+function resortsWorldGlazing(out, a, b, normal, top, westWing, detail, isEnd) {
   const width = Math.hypot(a[0] - b[0], a[1] - b[1]);
-  const edge = Math.min(3.7 / width, 0.16);
-  const bottom = 26.1;
-  const high = top - 5.1;
+  const bottom = 25.4;
+  const high = top - 5.4;
   const at = (fraction, y, relief) => {
     const p = a.map((value, i) => value + (b[i] - value) * fraction);
     const [x, , z] = resortsWorldLocal(p, y);
@@ -813,20 +1168,36 @@ function resortsWorldGlazing(out, a, b, normal, top, westWing, detail) {
     );
   }
 
-  if (width < 8) return;
+  if (isEnd) {
+    if (!westWing && Math.min(a[0], b[0]) > 68 && width > 9) {
+      panel('glass', 0.15, 0.85, 67, high - 8, 0.058, '#36363d');
+    }
+    return;
+  }
+
+  const inset = Math.min(0.19 / width, 0.04);
+  const horizontalColor = westWing ? '#55545e' : '#645259';
+  const mullionColor = westWing ? '#51535e' : '#624d56';
   const runs = Math.max(2, Math.round(width / 4.6));
-  panel('glass', edge, 1 - edge, bottom, high, 0.028, westWing ? '#7c5453' : '#736065');
   for (let floor = 1; floor < 50; floor += detail ? 2 : 10) {
     const y = bottom + ((high - bottom) * floor) / 50;
-    panel('trim', edge, 1 - edge, y - 0.31, y + 0.32, 0.045, '#98716d');
+    panel('trim', inset, 1 - inset, y - 0.18, y + 0.18, 0.036, horizontalColor);
   }
   for (let bay = 1; bay < runs; bay += detail ? 1 : 3) {
-    const x = edge + ((1 - 2 * edge) * bay) / runs;
-    const half = (bay % 4 === 0 ? 0.23 : 0.11) / width;
-    panel('trim', x - half, x + half, bottom, high, 0.052, '#995753');
+    const x = inset + ((1 - 2 * inset) * bay) / runs;
+    const half = 0.1 / width;
+    panel('trim', x - half, x + half, bottom, high, 0.052, mullionColor);
   }
-  if (westWing && b[0] > a[0] + width * 0.72 && Math.max(a[0], b[0]) < -80) {
-    panel('trim', 0.11, 0.89, 56, top - 22, 0.072, '#57484b');
+
+  // The inactive display reads as a dark rectangular field across the south face.
+  if (westWing && b[0] > a[0] + width * 0.8 && Math.max(a[1], b[1]) > -190) {
+    panel('glass', inset, 1 - inset, 48, top - 37, 0.08, '#555862');
+    if (detail) {
+      for (let band = 1; band < 11; band++) {
+        const y = 48 + ((top - 85) * band) / 11;
+        panel('trim', inset, 1 - inset, y - 0.1, y + 0.1, 0.098, '#454752');
+      }
+    }
   }
 }
 
@@ -835,29 +1206,85 @@ function resortsWorld(out, detail) {
     const ring = outline.toReversed();
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
+      const east = (a[0] + b[0]) / 2;
+      const south = (a[1] + b[1]) / 2;
+      const eastReturn = east > 66 && south > -107;
+      const darkerArrival = east > 32 && south > -138;
       resortsWorldWall(out, a, b, a[2], b[2], 3.5, 'foundation', '#ada69c');
-      resortsWorldWall(out, a, b, 3.5, 3.5, resortsWorldSoffit, 'wall', '#b9aba4');
+      resortsWorldWall(
+        out,
+        a,
+        b,
+        3.5,
+        3.5,
+        resortsWorldSoffit,
+        'wall',
+        eastReturn ? '#514243' : darkerArrival ? '#3c3c41' : '#b0a59d',
+      );
     }
   }
 
   const upper = resortsWorldUpper.toReversed();
   for (const [i, a] of upper.entries()) {
     const b = upper[(i + 1) % upper.length];
-    resortsWorldWall(out, a, b, resortsWorldSoffit, resortsWorldSoffit, 24.2, 'wall', '#945a54');
+    const east = (a[0] + b[0]) / 2;
+    const south = (a[1] + b[1]) / 2;
+    const streetEnd = east > 32 && south > -138;
+    resortsWorldWall(
+      out,
+      a,
+      b,
+      resortsWorldSoffit,
+      resortsWorldSoffit,
+      21.8,
+      'wall',
+      streetEnd ? '#39383e' : '#a79e97',
+    );
+    resortsWorldWall(out, a, b, 21.8, 21.8, 24.2, 'trim', streetEnd ? '#a39686' : '#af9c8f');
   }
   resortsWorldCap(out, upper, resortsWorldSoffit, [0, -1, 0], '#a1978e');
-  resortsWorldCap(out, upper, 24.2, [0, 1, 0], '#824d48');
+  resortsWorldCap(out, upper, 24.2, [0, 1, 0], '#827475');
 
   for (const [wing, outline] of resortsWorldWings.entries()) {
+    const westWing = wing === 0;
     const ring = outline.toReversed();
-    const top = wing === 0 ? 205.4 : 201.8;
+    const top = westWing ? 205.4 : 201.8;
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
-      const n = resortsWorldWall(out, a, b, 24.2, 24.2, top - 4.4, 'trim', '#a74341');
-      resortsWorldGlazing(out, a, b, n, top, wing === 0, detail);
-      resortsWorldWall(out, a, b, top - 4.4, top - 4.4, top, 'trim', '#ae4b44');
+      const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+      const longAxisAlignment =
+        Math.abs(westWing ? dx : dx * 0.765 + dz * 0.644) / Math.hypot(dx, dz);
+      const isEnd = longAxisAlignment < (westWing ? 0.8 : 0.7);
+      const tint = isEnd ? '#b92f3e' : westWing ? '#777682' : '#a48a98';
+      if (detail) {
+        const n = resortsWorldWall(
+          out,
+          a,
+          b,
+          24.2,
+          24.2,
+          top - 4.4,
+          isEnd ? 'trim' : 'glass',
+          tint,
+        );
+        resortsWorldGlazing(out, a, b, n, top, westWing, detail, isEnd);
+      } else {
+        const topOfGlass = top - 4.4;
+        const showsWideScreen =
+          !isEnd && westWing && dx > Math.hypot(dx, dz) * 0.8 && Math.max(a[1], b[1]) > -190;
+        const bands = showsWideScreen
+          ? [
+              [24.2, 48, tint],
+              [48, top - 37, '#555862'],
+              [top - 37, topOfGlass, tint],
+            ]
+          : [[24.2, topOfGlass, tint]];
+        for (const [low, high, finish] of bands)
+          resortsWorldWall(out, a, b, low, low, high, isEnd ? 'trim' : 'glass', finish);
+      }
+      resortsWorldWall(out, a, b, top - 4.4, top - 4.4, top, 'trim', isEnd ? '#b63844' : '#322b35');
     }
-    resortsWorldCap(out, ring, top, [0, 1, 0], '#9e807b');
+    resortsWorldCap(out, ring, top, [0, 1, 0], '#83767c');
   }
 }
 
@@ -1020,7 +1447,7 @@ const adventuredomeLobes = [
       [-230.1749, -30.1706],
     ],
     center: [-171.4, -53.6],
-    height: 50.72,
+    height: 39.4,
   },
   {
     outline: [
@@ -1056,11 +1483,11 @@ const adventuredomeLobes = [
       [-137.5536, -9.0284],
     ],
     center: [-130, -50],
-    height: 40.2,
+    height: 50.2,
   },
 ];
 const adventuredomeDeck = 10.5;
-const adventuredomeEave = 13.2;
+const adventuredomeEave = 21.4;
 
 function adventuredomeLocal([eastMetres, southMetres], y) {
   return [-southMetres, y, eastMetres];
@@ -1112,16 +1539,27 @@ function adventuredomeRoof(out, { outline, center, height }, detail) {
     const join = Math.abs(e - (-147.1 + 0.233 * (s + 50))) < 0.002;
     return adventuredomeEave + (join ? 9.4 * Math.sin(Math.PI * u) : 0);
   };
-  const at = (p, t) =>
-    adventuredomeLocal(
-      p.map((v, k) => v + (center[k] - v) * t),
-      edgeHeight(p) + (height - edgeHeight(p)) * Math.pow(Math.sin((t * Math.PI) / 2), 0.82),
+  const at = (p, t) => {
+    const [east, south] = p.map((v, k) => v + (center[k] - v) * t);
+    // The survey locates the small roof crest east of its geometric center. A broad
+    // height correction leaves both original plan edges and the shared saddle seated.
+    const lift =
+      center[0] > -140
+        ? 9.5 *
+          t *
+          (1 - t) *
+          Math.exp(-Math.pow((east + 116.5) / 16, 2) - Math.pow((south + 49.5) / 18, 2))
+        : 0;
+    return adventuredomeLocal(
+      [east, south],
+      edgeHeight(p) + (height - edgeHeight(p)) * Math.pow(Math.sin((t * Math.PI) / 2), 0.82) + lift,
     );
+  };
   const stations = detail
     ? [0, 0.16, 0.32, 0.49, 0.66, 0.81, 0.92, 0.98]
     : [0, 0.33, 0.63, 0.86, 0.98];
   const crest = adventuredomeLocal(center, height);
-  const roofTint = ['#cf8da4', '#d293a8', '#c888a0', '#d297ac'];
+  const roofTint = ['#a7455f', '#aa4860', '#af4d65', '#af4d65'];
   for (const [i, a] of boundary.entries()) {
     const b = boundary[(i + 1) % boundary.length];
     for (let s = 1; s < stations.length; s++) {
@@ -1129,7 +1567,17 @@ function adventuredomeRoof(out, { outline, center, height }, detail) {
         high = stations[s];
       const points = [at(a, low), at(b, low), at(b, high), at(a, high)];
       if (normalFor(...points)[1] < 0) points.reverse();
-      quad(out, 'glass', points, normalFor(...points), color(roofTint[(i + s) % roofTint.length]));
+      quad(
+        out,
+        'glass',
+        points,
+        normalFor(...points),
+        color(
+          roofTint[
+            Math.min(roofTint.length - 1, Math.floor((s * roofTint.length) / stations.length))
+          ],
+        ),
+      );
     }
     const peak = [at(a, 0.98), at(b, 0.98), crest];
     if (normalFor(...peak)[1] < 0) peak.reverse();
@@ -1139,13 +1587,13 @@ function adventuredomeRoof(out, { outline, center, height }, detail) {
       peak,
       normalFor(...peak),
       peak.map(([x, , z]) => [x, z]),
-      color('#cf91a6'),
+      color('#af4d65'),
     );
     if (detail && i % 2 === 0) {
       const rib = [0.04, ...stations.slice(1, -2), 0.87].map((t) =>
         at(a, t).map((v, k) => (k === 1 ? v + 0.185 : v)),
       );
-      beamPath(out, 'trim', rib, 0.23, 0.13, color('#8b7886'));
+      beamPath(out, 'trim', rib, 0.23, 0.13, color('#865160'));
     }
   }
 }
@@ -1168,8 +1616,8 @@ function circusCircus(out, detail) {
       adventuredomeDeck,
       adventuredomeDeck,
       adventuredomeEave,
-      'trim',
-      '#b9909d',
+      'glass',
+      '#8d4357',
     );
   }
   adventuredomeDeckCap(out, outer);
@@ -1177,6 +1625,13 @@ function circusCircus(out, detail) {
 }
 
 // Retained Fontainebleau tower, podium and operator-owned parking garage.
+// Two recorded lower volumes share this boundary. Keep the exterior sliver and the continuing wall.
+const fontainebleauLowerWall = {
+  corner: [-72.00666105229325, -122.00916554530326],
+  join: [-67.92681430025274, -135.19820096287629],
+  end: [-58.42246041111166, -165.9231932686128],
+};
+
 const fontainebleauSite = {
   podium: [
     [
@@ -1544,8 +1999,8 @@ const fontainebleauSite = {
       [
         [
           [-72.0960509051418, -122.02972451257067],
-          [-67.92681430025274, -135.19820096287629],
-          [-72.00666105229325, -122.00916554530326],
+          fontainebleauLowerWall.join,
+          fontainebleauLowerWall.corner,
         ],
       ],
     ],
@@ -1718,8 +2173,8 @@ const fontainebleauSite = {
       ],
       [
         [
-          [-72.00666105229325, -122.00916554530329],
-          [-58.42246041111166, -165.9231932686128],
+          fontainebleauLowerWall.corner,
+          fontainebleauLowerWall.end,
           [-50.27327537060796, -163.40235493080854],
           [-51.7703141273005, -158.56283560974038],
           [-53.16456197752446, -154.64185002415383],
@@ -2097,14 +2552,17 @@ const fontainebleauSite = {
 };
 
 function fontainebleau(out, detail) {
-  const pale = color('#d6d8d2');
-  const wall = color('#c0c2bb');
+  const pale = color('#d2d0c6');
+  const wall = color('#a6a9a8');
   const deck = color('#a9aaa3');
   const shadow = color('#747e79');
   const stone = color('#b0b4b1');
-  const darkBlue = color('#4d7187');
-  const lightBlue = color('#7898a7');
-  const silver = color('#b9cacb');
+  const curtain = color('#234664');
+  const blueGlass = color('#285473');
+  const mullion = color('#49677e');
+  const lobbyGlass = color('#233e47');
+  const silver = color('#c2c8c7');
+  const cladding = color('#c4c5be');
 
   function face(slot, points, direction, tint) {
     if (normalFor(...points.slice(0, 3)).reduce((sum, v, i) => sum + v * direction[i], 0) < 0)
@@ -2139,56 +2597,78 @@ function fontainebleau(out, detail) {
   }
 
   function envelope(rings, bottom, top, slot, tint, type) {
+    const { corner, join, end } = fontainebleauLowerWall;
     for (const ring of rings)
       for (const [i, a] of ring.entries()) {
         const b = ring[(i + 1) % ring.length],
           dx = b[0] - a[0],
           dz = b[1] - a[1],
           length = Math.hypot(dx, dz);
-        if (length < 0.001) continue;
+        if (length < 0.001 || (a === join && b === corner)) continue;
+        const wallStart =
+          a === corner && b === end ? Math.hypot(join[0] - a[0], join[1] - a[1]) / length : 0;
         const n = [dz / length, 0, -dx / length];
         const point = (t, y, s) => [a[0] + dx * t + n[0] * s, y, a[1] + dz * t + n[2] * s];
-        const panel = (ref, left, right, from, to, offset, tone) =>
+        const panel = (ref, left, right, from, to, offset, tone) => {
+          const visibleLeft = Math.max(left, wallStart);
+          if (visibleLeft >= right || from >= to) return;
           face(
             ref,
             [
-              point(left, from, offset),
+              point(visibleLeft, from, offset),
               point(right, from, offset),
               point(right, to, offset),
-              point(left, to, offset),
+              point(visibleLeft, to, offset),
             ],
             n,
             tone,
           );
+        };
         panel(slot, 0, 1, bottom, top, 0, tint);
         if (!detail || !type || length < 3.6) continue;
         if (type === 'tower') {
-          const parts = Math.max(1, Math.round(length / 7.8));
-          for (let col = 0; col < parts; col++) {
-            const mid = (col + 0.48) / parts;
-            panel(
+          const beltBottom = 114.5;
+          const beltTop = 115.9;
+          const parts = Math.max(1, Math.round(length / 9.6));
+          const belowAndAboveBelt = (surface, left, right, from, to, offset, tone) => {
+            if (from < beltBottom) {
+              panel(surface, left, right, from, Math.min(to, beltBottom - 0.03), offset, tone);
+            }
+            if (to > beltTop) {
+              panel(surface, left, right, Math.max(from, beltTop + 0.03), to, offset, tone);
+            }
+          };
+          panel('trim', 0.001, 0.999, beltBottom, beltTop, 0.074, silver);
+          // A separate district shell keeps the broad glazing and belt continuous under reduction.
+          if (detail === 'district') {
+            for (let at = bottom + 1.15; at + 9.48 < top; at += 9.9)
+              belowAndAboveBelt('glass', 0.01, 0.99, at, at + 9.48, 0.034, blueGlass);
+            continue;
+          }
+          for (let col = 1; col < parts; col++) {
+            const u = col / parts;
+            belowAndAboveBelt(
               'trim',
-              mid - 0.019 / parts,
-              mid + 0.019 / parts,
+              u - 0.009 / parts,
+              u + 0.009 / parts,
               bottom + 0.4,
               top - 0.5,
-              0.058,
-              silver,
+              0.059,
+              mullion,
             );
           }
           const rows = Math.floor((top - bottom - 3) / 3.3);
           for (let row = 0; row < rows; row++) {
-            const at = bottom + 1.78 + row * 3.3;
-            const tintLevel = row % 5 === 0 ? lightBlue : darkBlue;
+            const at = bottom + 1.15 + row * 3.3;
             for (let col = 0; col < parts; col++) {
-              panel(
+              belowAndAboveBelt(
                 'glass',
-                (col + 0.08) / parts,
-                (col + 0.91) / parts,
+                (col + 0.02) / parts,
+                (col + 0.98) / parts,
                 at,
-                at + 1.31,
-                0.025,
-                tintLevel,
+                at + 2.98,
+                0.034,
+                blueGlass,
               );
             }
           }
@@ -2199,25 +2679,25 @@ function fontainebleau(out, detail) {
             panel('trim', 0.018, 0.982, at, at + 1.55, 0.026, shadow);
             panel('stone', 0.02, 0.98, at + 1.66, at + 2.03, 0.044, pale);
           }
-        } else {
-          const parts = Math.max(1, Math.round(length / 7.6));
-          panel('stone', 0.006, 0.994, top - 1.4, top - 0.35, 0.03, pale);
-          const rows = Math.max(1, Math.floor((top - bottom - 2) / 8.3));
-          for (let row = 0; row < rows; row++) {
-            const at = bottom + 2.2 + row * 8.3;
-            const finish = Math.min(top - 1.25, at + 5.05);
-            if (finish <= at) continue;
-            for (let col = 0; col < parts; col++)
-              panel(
-                'glass',
-                (col + 0.17) / parts,
-                (col + 0.86) / parts,
-                at,
-                finish,
-                0.023,
-                row === 0 ? lightBlue : darkBlue,
-              );
+        } else if (type === 'arrival') {
+          const stripFront = n[2] > 0.35 && (a[1] + b[1]) / 2 > 20;
+          const southReturn = n[0] > 0.4 && (a[0] + b[0]) / 2 > 20 && (a[1] + b[1]) / 2 > 28;
+          if (stripFront || southReturn) {
+            panel('glass', 0.025, 0.975, 0.45, 4.35, 0.034, lobbyGlass);
+            panel('trim', 0.008, 0.992, top - 1.55, top - 0.55, 0.082, pale);
+            const bays = Math.max(1, Math.round(length / 5.5));
+            for (let bay = 1; bay < bays; bay++) {
+              const u = bay / bays;
+              panel('trim', u - 0.011 / bays, u + 0.011 / bays, 0.45, 4.35, 0.072, mullion);
+            }
           }
+        } else {
+          // Broad horizontal cladding reads as a continuous podium above the lower storefront.
+          if (length < 6.4) continue;
+          panel('stone', 0.006, 0.994, bottom + 3.1, bottom + 10.65, 0.038, cladding);
+          panel('stone', 0.006, 0.994, bottom + 10.92, bottom + 17.9, 0.038, pale);
+          panel('stone', 0.006, 0.994, bottom + 18.17, top - 1.5, 0.038, cladding);
+          panel('trim', 0.004, 0.996, top - 1.34, top - 0.42, 0.078, pale);
         }
       }
   }
@@ -2233,7 +2713,7 @@ function fontainebleau(out, detail) {
         clearanceY,
         'wall',
         index === 0 ? wall : stone,
-        detail ? 'gallery' : undefined,
+        detail && index === 0 ? 'arrival' : undefined,
       );
   for (const rings of podium) {
     envelope(rings, clearanceY, podiumTop, 'wall', pale, 'gallery');
@@ -2247,8 +2727,8 @@ function fontainebleau(out, detail) {
   for (const rings of garageRoof) cap(rings, garageTop, 'roof', deck);
 
   for (const rings of tower) {
-    envelope(rings, 34.95, 216.1, 'glass', lightBlue, 'tower');
-    envelope(rings, 216.1, 221.65, 'glass', color('#89a8b4'));
+    envelope(rings, 34.95, 216.1, 'glass', curtain, 'tower');
+    envelope(rings, 216.1, 221.65, 'glass', color('#7998aa'));
     envelope(rings, 221.65, 225.25, 'glass', silver);
     cap(rings, 225.25, 'roof', silver);
   }
@@ -2283,11 +2763,7 @@ function alexandriaWall(out, a, b, lowA, lowB, top, slot, tint) {
 
 function alexandriaPanels(out, a, b, normal, detail) {
   const length = Math.hypot(a[0] - b[0], a[1] - b[1]);
-  const columns = Math.round(length / 4.2);
-  const edge = 0.065;
-  const lower = 13.7,
-    upper = 69.4,
-    floors = 19;
+  const frontsStrip = length > 40 && (a[0] + b[0]) / 2 < 40;
   const at = (u, y, relief) => {
     const [x, , z] = alexandriaLocal([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], y);
     return [x + normal[0] * relief, y, z + normal[2] * relief];
@@ -2300,15 +2776,42 @@ function alexandriaPanels(out, a, b, normal, detail) {
       normal,
       color(tint),
     );
-  panel(edge, 1 - edge, lower, upper, 0.026, 'glass', '#748c9c');
-  for (let i = 1; i < floors; i += detail ? 1 : 4) {
-    const y = lower + ((upper - lower) * i) / floors;
-    panel(edge, 1 - edge, y - 0.35, y + 0.36, 0.055, 'trim', '#c0b7aa');
+  const floors = detail ? 19 : 7;
+  const columns = Math.max(1, Math.round(length / (detail ? 4.3 : 7.3)));
+  const base = 12.5;
+  const pitch = (67.9 - base) / floors;
+  for (let floor = 0; floor < floors; floor++) {
+    const sill = base + floor * pitch;
+    for (let bay = 0; bay < columns; bay++) {
+      const edge = frontsStrip ? 0.11 : length > 40 ? 0.2 : 0.31;
+      const lo = (bay + edge) / columns;
+      const hi = (bay + 1 - edge) / columns;
+      panel(
+        lo,
+        hi,
+        sill + pitch * 0.18,
+        sill + pitch * 0.74,
+        0.033,
+        'glass',
+        frontsStrip ? '#718baf' : '#697b8a',
+      );
+      if (detail && length > 40)
+        panel(
+          lo - 0.004,
+          hi + 0.004,
+          sill + pitch * 0.105,
+          sill + pitch * 0.165,
+          0.12,
+          'trim',
+          '#dbd5ca',
+        );
+    }
   }
-  for (let i = 1; i < columns; i += detail ? 1 : 2) {
-    const f = edge + ((1 - 2 * edge) * i) / columns;
-    const w = (i % 3 === 0 ? 0.33 : 0.13) / length;
-    panel(f - w, f + w, lower, upper, 0.071, 'wall', '#d1c8b9');
+  if (length > 40) {
+    for (const t of [0.058, 0.5, 0.942]) {
+      const half = (t === 0.5 && frontsStrip ? 1.24 : 0.72) / length;
+      panel(t - half, t + half, 8.6, 69.0, 0.162, 'stone', '#e0ddd5');
+    }
   }
 }
 
@@ -2325,12 +2828,12 @@ function sahara(out, detail) {
   for (const [i, a] of ring.entries()) {
     const j = (i + 1) % ring.length,
       b = ring[j];
-    alexandriaWall(out, a, b, a[2], b[2], 3.8, 'foundation', '#9e968b');
-    alexandriaWall(out, a, b, 3.8, 3.8, 11.9, 'wall', '#c9bdaf');
-    const n = alexandriaWall(out, a, b, 11.9, 11.9, 70.95, 'wall', '#d1c7b8');
+    alexandriaWall(out, a, b, a[2], b[2], 3.8, 'foundation', '#a8a5a0');
+    alexandriaWall(out, a, b, 3.8, 3.8, 11.9, 'wall', '#d3cec6');
+    const n = alexandriaWall(out, a, b, 11.9, 11.9, 70.95, 'wall', '#dcd6c9');
     alexandriaPanels(out, a, b, n, detail);
-    alexandriaWall(out, a, b, 70.95, 70.95, 74, 'trim', '#c2b5a6');
-    alexandriaWall(out, penthouse[i], penthouse[j], 74, 74, 77.42, 'wall', '#b9ad9d');
+    alexandriaWall(out, a, b, 70.95, 70.95, 74, 'trim', '#b6b2ae');
+    alexandriaWall(out, penthouse[i], penthouse[j], 74, 74, 77.42, 'wall', '#b5b1a7');
   }
   for (const [outline, y] of [
     [ring, 74],
@@ -2574,18 +3077,21 @@ function westgateGlazing(out, a, b, normal, low, high, detail) {
       normal,
       color(hex),
     );
-  panel(left, right, low, high, 0.035, 'glass', '#798b93');
-  const floors = 30;
-  for (let i = 1; i < floors; i += detail ? 1 : 5) {
-    const y = low + ((high - low) * i) / floors;
-    panel(left, right, y, y + 0.44, 0.047, 'trim', '#e6e2d9');
+  const bays = Math.max(1, Math.round(length / (detail ? 4.38 : 6.1)));
+  for (let i = 0; i < bays; i++) {
+    const l = left + ((right - left) * (i + 0.14)) / bays;
+    const r = left + ((right - left) * (i + 0.86)) / bays;
+    panel(l, r, low, high, 0.032, 'glass', '#657f91');
   }
-  if (!detail) return;
-  const bays = Math.max(1, Math.round(length / 4.6));
+  const floors = 30;
+  for (let i = 1; i < floors; i += detail ? 1 : 6) {
+    const y = low + ((high - low) * i) / floors;
+    panel(left, right, y, y + 0.24, 0.062, 'trim', '#c7c9c8');
+  }
   for (let i = 1; i < bays; i++) {
-    const t = left + ((right - left) * i) / bays,
-      w = 0.115 / length;
-    panel(t - w, t + w, low, high, 0.058, 'trim', '#d9d9d0');
+    const t = left + ((right - left) * i) / bays;
+    const w = 0.58 / length;
+    panel(t - w, t + w, low - 1.15, high + 0.8, 0.101, 'stone', '#f1eee8');
   }
 }
 function westgate(out, detail) {
@@ -2596,6 +3102,52 @@ function westgate(out, detail) {
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
       const facade = (a[0] + b[0]) / 2 < -74 && (a[1] + b[1]) / 2 < 67;
+      if (a[0] === -51.4 && b[0] === -52.107) {
+        // The mapped door is on the projecting canopy edge. The glazed terminal sits
+        // directly behind it at the existing inner ground wall, inside the covered route.
+        const at = (t) => a.map((v, k) => v + (b[k] - v) * t);
+        const l = 0.13,
+          r = 0.55,
+          y = 0.94,
+          top = 4.1;
+        const left = at(l),
+          right = at(r);
+        westgateWall(out, a, left, [a[2], left[2]], lintel, 'stone', '#e1dfd8');
+        westgateWall(out, right, b, [right[2], b[2]], lintel, 'stone', '#e1dfd8');
+        westgateWall(out, left, right, [left[2], right[2]], y, 'stone', '#b5b2aa');
+        const normal = westgateWall(out, left, right, [top, top], lintel, 'stone', '#e1dfd8');
+        const put = (t, height, depth = 0) =>
+          westgateLocal(at(t), height).map((v, k) => (k === 1 ? v : v + normal[k] * depth));
+        const door = (u, v, low, high, depth, slot, paint) =>
+          quad(
+            out,
+            slot,
+            [put(u, low, depth), put(v, low, depth), put(v, high, depth), put(u, high, depth)],
+            normal,
+            color(paint),
+          );
+        door(l, r, y, top, -0.18, 'glass', '#5f746f');
+        for (const [t, side] of [
+          [l, 1],
+          [r, -1],
+        ]) {
+          const jamb = [put(t, y), put(t, y, -0.18), put(t, top, -0.18), put(t, top)];
+          const n = normalFor(...jamb.slice(0, 3));
+          if (side < 0) jamb.reverse();
+          quad(out, 'stone', jamb, side < 0 ? n.map((v) => -v) : n, color('#e1dfd8'));
+        }
+        const sill = [put(l, y), put(r, y), put(r, y, -0.18), put(l, y, -0.18)];
+        if (normalFor(...sill.slice(0, 3))[1] < 0) sill.reverse();
+        quad(out, 'stone', sill, [0, 1, 0], color('#d4d0c7'));
+        const head = [put(l, top), put(r, top), put(r, top, -0.18), put(l, top, -0.18)];
+        if (normalFor(...head.slice(0, 3))[1] > 0) head.reverse();
+        quad(out, 'stone', head, [0, -1, 0], color('#d4d0c7'));
+        if (detail) {
+          door(0.325, 0.355, y, top, -0.14, 'trim', '#b3b9ac');
+          door(l, r, 2.26, 2.32, -0.14, 'trim', '#b3b9ac');
+        }
+        continue;
+      }
       westgateWall(
         out,
         a,
@@ -2603,7 +3155,7 @@ function westgate(out, detail) {
         [a[2], b[2]],
         lintel,
         facade ? 'glass' : 'stone',
-        facade ? '#8a9a98' : '#d4cfc4',
+        facade ? '#8a9a98' : '#e1dfd8',
       );
     }
   }
@@ -2611,7 +3163,7 @@ function westgate(out, detail) {
     const ring = plan.toReversed();
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
-      westgateWall(out, a, b, [lintel, lintel], podiumTop, 'trim', '#c8c4b8');
+      westgateWall(out, a, b, [lintel, lintel], podiumTop, 'trim', '#dedbd2');
     }
     westgateCap(out, ring, podiumTop, '#b7b6aa');
     if (detail) westgateCap(out, ring, lintel, '#b7b4a9', true);
@@ -2619,9 +3171,9 @@ function westgate(out, detail) {
   const tower = westgateTower.toReversed();
   for (const [i, a] of tower.entries()) {
     const b = tower[(i + 1) % tower.length];
-    const n = westgateWall(out, a, b, [podiumTop, podiumTop], 109.5, 'stone', '#e0dbcf');
+    const n = westgateWall(out, a, b, [podiumTop, podiumTop], 109.5, 'stone', '#ebe8e1');
     westgateGlazing(out, a, b, n, podiumTop + 2.2, 107.1, detail);
-    westgateWall(out, a, b, [109.5, 109.5], 114.3, 'trim', '#dcd7ca');
+    westgateWall(out, a, b, [109.5, 109.5], 114.3, 'trim', '#eeeae2');
   }
   westgateCap(out, tower, 114.3, '#c3c1b6');
 }
@@ -3128,15 +3680,37 @@ function conventionCenterWestHall(out, detail) {
       for (const [i, a] of ring.entries()) {
         const b = ring[(i + 1) % ring.length],
           glazed = frontage(a, b);
-        westHallWall(
+        const n = westHallWall(
           out,
           a,
           b,
           (p) => p[2],
           level,
           glazed ? 'glass' : 'stone',
-          glazed ? '#728b96' : '#d1d3cc',
+          glazed ? '#536e79' : '#d1d3cc',
         );
+
+        // Group the entrance pairs along the long panes under the wave.
+        const span = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (detail && glazed && a[1] > 109 && b[1] > 109 && a[1] < 113 && b[1] < 113 && span > 10) {
+          const panes = Math.round(span / 3.4);
+          function pane(u, v, bottom, top, d, tint, slot = 'trim') {
+            const p = (f, y) => [
+              a[0] + f * (b[0] - a[0]) + d * n[0],
+              y,
+              a[1] + f * (b[1] - a[1]) + d * n[2],
+            ];
+            quad(out, slot, [p(u, bottom), p(v, bottom), p(v, top), p(u, top)], n, color(tint));
+          }
+          for (let k = 0; k < panes; k++) {
+            const f = (k + 0.5) / panes;
+            pane(f - 0.46 / panes, f + 0.46 / panes, -0.97, 3.1, 0.057, '#405762', 'glass');
+            pane(f - 0.019 / panes, f + 0.019 / panes, -0.96, 3.1, 0.084, '#adbec0');
+            pane(k / panes, (k + 0.058) / panes, -0.98, 8.77, 0.093, '#d3ddda');
+          }
+          pane(0.001, 0.999, 3.05, 3.36, 0.121, '#dee3df');
+          pane(0.001, 0.999, 6.35, 6.53, 0.12, '#c8d4d2');
+        }
       }
   for (const plan of westHallExhibits) {
     const rings = plan.map((r) => r.toReversed());
@@ -3151,7 +3725,7 @@ function conventionCenterWestHall(out, detail) {
           level,
           westHallMainHeight,
           glazed ? 'glass' : 'stone',
-          glazed ? '#79939e' : '#d9dad3',
+          glazed ? '#5c818c' : '#d9dad3',
         );
         if (detail && glazed) westHallWindows(out, a, b, n, opening + 0.2, 24.4);
       }
@@ -3240,12 +3814,12 @@ const hiltonSite = {
 };
 
 function hiltonGrandVacations(out, detail) {
-  const cream = color('#d8bb9a');
-  const stucco = color('#c3a17f');
-  const light = color('#dfc8ab');
-  const bronze = color('#aa8772');
-  const glass = color('#6d827e');
-  const roof = color('#a18f7d');
+  const cream = color('#ded2c1');
+  const stucco = color('#d2c4b0');
+  const light = color('#e6daca');
+  const bronze = color('#b4a38f');
+  const glass = color('#8295a0');
+  const roof = color('#a7a39d');
   const cement = color('#a89c8c');
 
   function face(slot, points, direction, tint) {
@@ -3277,7 +3851,7 @@ function hiltonGrandVacations(out, detail) {
     }
   }
 
-  function shell(rings, low, high, tint, residential, storeys = 0) {
+  function shell(rings, low, high, tint, residential, storeys = 0, opening) {
     for (const ring of rings)
       for (const [i, a] of ring.entries()) {
         const b = ring[(i + 1) % ring.length],
@@ -3303,36 +3877,92 @@ function hiltonGrandVacations(out, detail) {
             normal,
             tone,
           );
-        band('wall', 0, 1, low, high, 0, tint);
-        if (!residential || length < 4.3) continue;
-        band('stone', 0.025, 0.975, high - 2.8, high - 0.58, 0.025, light);
-        const bays = Math.max(1, Math.round(length / (detail ? 4.65 : 14.8)));
-        if (detail) {
-          for (const t of [0.09, 0.91])
-            band('stone', t - 0.018, t + 0.018, low + 0.45, high - 2.5, 0.047, cream);
-        }
-        const steps = detail ? storeys : 4;
-        const pitch = (high - low - 4.45) / storeys;
-        for (let floor = 0; floor < steps; floor++) {
-          const y = low + 0.85 + (detail ? floor : floor * Math.ceil(storeys / 5)) * pitch;
-          for (let bay = 0; bay < bays; bay++) {
-            band(
-              'glass',
-              (bay + 0.15) / bays,
-              (bay + 0.85) / bays,
-              y,
-              y + pitch * 0.57,
-              0.028,
-              glass,
+        const bayPoint = opening
+          ? ((opening[0] - a[0]) * dx + (opening[1] - a[1]) * dz) / (length * length)
+          : 0;
+        const aligns =
+          opening &&
+          low < 4.1 &&
+          high > 6.55 &&
+          bayPoint > 0.09 &&
+          bayPoint < 0.91 &&
+          Math.hypot(...[0, 1].map((i) => a[i] + (b[i] - a[i]) * bayPoint - opening[i])) < 0.15;
+        if (aligns) {
+          const half = 1.22 / length;
+          const l = bayPoint - half;
+          const r = bayPoint + half;
+          // Neighboring public USGS ground returns place the east walkway at 629.4 m.
+          const floor = 4.1;
+          const top = 6.55;
+          band('wall', 0, l, low, high, 0, tint);
+          band('wall', r, 1, low, high, 0, tint);
+          band('wall', l, r, low, floor, 0, tint);
+          band('wall', l, r, top, high, 0, tint);
+          band('glass', l, r, floor, top, -0.22, glass);
+          for (const [t, factor] of [
+            [l, 1],
+            [r, -1],
+          ]) {
+            face(
+              'stone',
+              [point(t, floor), point(t, floor, -0.22), point(t, top, -0.22), point(t, top)],
+              [(factor * dx) / length, 0, (factor * dz) / length],
+              cream,
             );
-            if (detail)
+          }
+          face(
+            'stone',
+            [point(l, top), point(r, top), point(r, top, -0.22), point(l, top, -0.22)],
+            [0, -1, 0],
+            cream,
+          );
+          face(
+            'stone',
+            [point(l, floor), point(r, floor), point(r, floor, -0.22), point(l, floor, -0.22)],
+            [0, 1, 0],
+            cement,
+          );
+        } else band('wall', 0, 1, low, high, 0, tint);
+        if (!residential || length < 4.3) continue;
+        const head = storeys > 10 ? 11.6 : 2.6;
+        band('stone', 0.017, 0.983, high - 1.65, high - 0.54, 0.047, light);
+        const bays = Math.max(1, Math.round(length / (detail === 2 ? 6.7 : detail ? 4.9 : 11.8)));
+        if (storeys > 10) {
+          for (let bay = 0; bay <= bays; bay++) {
+            const t = 0.028 + (0.944 * bay) / bays;
+            const half = Math.min(0.39 / length, 0.022);
+            band(
+              'stone',
+              t - half,
+              t + half,
+              low + 0.54,
+              high - 0.49,
+              0.132,
+              bay % 3 === 0 ? light : cream,
+            );
+            if (bay !== bays) {
+              const a = t + 0.23 / bays,
+                b = t + 0.7 / bays;
+              band('glass', a, b, high - head, high - 2.0, 0.05, glass);
+            }
+          }
+        }
+        const steps = detail === 2 ? Math.min(storeys, 13) : detail ? storeys : 5;
+        const pitch = (high - low - head - 1.8) / steps;
+        for (let floor = 0; floor < steps; floor++) {
+          const y = low + 0.85 + floor * pitch;
+          for (let bay = 0; bay < bays; bay++) {
+            const l = (bay + 0.24) / bays;
+            const r = (bay + 0.76) / bays;
+            band('glass', l, r, y + pitch * 0.1, y + pitch * 0.65, 0.029, glass);
+            if (detail === true && storeys > 10 && floor % 2 === 0)
               band(
                 'trim',
-                (bay + 0.11) / bays,
-                (bay + 0.89) / bays,
-                y - 0.21,
-                y + 0.04,
-                0.058,
+                l - 0.041 / bays,
+                r + 0.041 / bays,
+                y + pitch * 0.05,
+                y + pitch * 0.095,
+                0.062,
                 bronze,
               );
           }
@@ -3342,10 +3972,10 @@ function hiltonGrandVacations(out, detail) {
   }
   const { wings, hub, links, heights, residentialFloors, under } = hiltonSite;
   for (const [index, wing] of wings.entries()) {
-    shell(wing, under, 6.05, cement, false);
-    shell(wing, 6.05, heights[index], stucco, true, residentialFloors[index]);
+    shell(wing, under, 6.8, cement, false, 0, index === 0 ? [-55.9955, 16.4476] : undefined);
+    shell(wing, 6.8, heights[index], stucco, true, residentialFloors[index]);
   }
-  shell(hub, under, 12.4, cream, true, 3);
+  shell(hub, under, 12.4, cream, true, 3, [-23.8915, 15.0445]);
   for (const outline of links) {
     const rings = [outline];
     shell(rings, 3.0, 8.6, cream, true, 2);
@@ -3491,11 +4121,24 @@ function skyBands(out, a, b, normal, detail) {
       }
   }
   const bays = long ? 13 : 5;
-  if (detail)
+  if (detail) {
+    for (let floor = 1; width >= 9 && floor < floorCount; floor++) {
+      const y = base + ((top - base) * floor) / floorCount + 0.15;
+      if (y > top - 0.3) break;
+      const ledge = (from, to) => {
+        const mid = (from + to) * 0.5;
+        const start = skyBandPoint(a, b, normal, mid, y, 0.13);
+        const end = skyBandPoint(a, b, normal, mid, y, 1.2);
+        beam(out, 'trim', start, end, width * (to - from), 0.19, color('#e7e8dd'));
+      };
+      ledge(0.06, 0.3);
+      if (width > 25) ledge(0.69, 0.93);
+    }
     for (let bay = 1; bay < bays; bay++) {
       const t = bay / bays;
       face(t - 0.042 / width, t + 0.042 / width, base, top, 0.063, '#adc8cf');
     }
+  }
   const bladeWidth = 0.53 / width;
   for (const t of [0.033, 0.945]) face(t - bladeWidth, t + bladeWidth, base, top, 0.08, '#eff0e7');
 }
@@ -3630,17 +4273,31 @@ export const northModels = [
         'https://www.bharathgowda.in/pdf/IASS%20Cloud%20paper.pdf',
         'Engineers report a 478 by 160 foot canopy, 4 and 12 degree slopes, and supports about 250 feet apart.',
       ),
-      commercial(
-        'https://www.ggp.com/en/our-properties/fashion-show-las-vegas-277/',
-        'Property imagery shows the Cloud over the stepped shopping frontage.',
-      ),
+      {
+        url: 'https://www.sciencebase.gov/catalog/item/648f0e9dd34ef77fcaffbe52',
+        license: 'USGS public domain',
+        facts:
+          'July–August 2022 USGS QL1 lidar gives roughly 5.6 m of stair rise from the open south plaza to the upper pedestrian bridge.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Cloud_and_plaza_at_Fashion_Show_Mall_(2014).jpg',
+        license: 'CC BY 2.0',
+        facts:
+          'Daniel Ramirez, 2014-06-19. A light warm gray aluminum soffit, dark edge seam, rounded clad column above the open plaza and two glazed levels behind it.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Fashion_show_mall.jpg',
+        license: 'CC0 1.0',
+        facts:
+          'Ypsilon from Finland, 2013-04-08. The broad elliptical Cloud rises distinctly beyond the main retail mass.',
+      },
     ],
     mappedFootprint:
       'Retained main mall, Strip gallery and the Cloud with its two column openings.',
     terrainElevation: 634.4,
     terrainBasis:
       'Retained Protomaps and original effective zoom 13 elevation under standard World Explorer fitting.',
-    streetCamera: { position: [128, 19, 350], lookAt: [-23, 19, 238], fov: 52 },
+    streetCamera: { position: [-96.8, 1.7, 205.2], lookAt: [-37.9, 17.2, 236.4], fov: 68 },
     limitations:
       'Representative façade, roof details and column casing. The Cloud uses the inventoried outline and published slopes. Public footways and bridges remain native.',
     build: layered(outward(fashionShow)),
@@ -3651,35 +4308,43 @@ export const northModels = [
     anchor: [-115.166008, 36.133353],
     heading: east - 0.3,
     identity: [
-      'Two swept bronze-glass slabs',
-      'Strong red end fins and roof lips',
-      'Red frame and west-wing display face',
+      'Swept charcoal and smoked plum-glass tower wings',
+      'Bright red end fins and dark parapet ribbons',
+      'Dark west-wing LED field and layered hotel frontage',
     ],
     references: [
       encyclopedia(
         coordinateTable,
         'Published anchor and approximately 205 m maximum tower height.',
       ),
-      commercial(
-        'https://www.rwlasvegas.com/press/gallery/',
-        'Operator exterior photographs show curved towers, bright red edge treatment, and podium massing.',
-      ),
-      commercial(
-        'https://www.genting.com/wp-content/uploads/2026/04/GENTING-BERHAD_IAR2025.pdf#page=82',
-        'Genting report confirms three hotel brands within one tall resort mass, and shows tower/podium organization and rim colors.',
-      ),
       osm(
         'https://www.openstreetmap.org/way/316303708',
         'Joined hotel footprint of both 57-storey wings, independently mapped over the casino podium.',
       ),
-      commercial(
-        'https://www.rwlasvegas.com/map/',
-        'Ground and upper level property plans distinguish the separate hotel arrivals, District corridor, casino and theatre.',
-      ),
-      commercial(
-        'https://www.mjdeanconstruction.com/project/resorts-world-las-vegas/',
-        'Concrete contractor aerial shows the red panel end treatment, bronze windows and curved massing.',
-      ),
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Resorts_World_Las_Vegas_May_2022.jpg',
+        license: 'CC BY-SA 4.0',
+        facts:
+          'Logan Frick, May 2022: daylight tower glass, end fins, dark parapet and layered street frontage.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Resorts_World_Las_Vegas_exterior_and_LED_screen.jpg',
+        license: 'CC BY-SA 2.0',
+        facts:
+          'Ken Lund, September 2021: the south face of the western tower carries a broad LED field. Graphics are omitted.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Resorts_World_Las_Vegas_2025a.jpg',
+        license: 'CC BY-SA 4.0',
+        facts:
+          'Antony-22, October 2025: the same faces shift toward bronze in reflected late-day light.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Resorts_World_Las_Vegas_(Sep_2021).jpg',
+        license: 'CC BY-SA 2.0',
+        facts:
+          'Tomás Del Coro, September 2021: southwest view corroborates the red end fins and continuous reflective glazing.',
+      },
     ],
     streetCamera: { position: [50, 12, 230], lookAt: [137, 75, 18], fov: 51 },
     mappedFootprint:
@@ -3687,7 +4352,7 @@ export const northModels = [
     terrainElevation: 631.23,
     terrainBasis: 'Standard World Explorer grade supported by native effective zoom-13 relief.',
     limitations:
-      'Medium-fi hotel exteriors only. Façade proportions and display surface are approximate. The retained casino, theatre and approach network stay in the base map.',
+      'Medium-fi hotel exteriors. Façade divisions, reflective color and the inactive display field are approximate. The separate casino, theatre and approach network use native Earth geometry.',
     build: resortsWorld,
   },
   {
@@ -3701,38 +4366,57 @@ export const northModels = [
       'Rose glazing with low deck band and structural ribs',
     ],
     references: [
-      commercial(
-        'https://special.library.unlv.edu/skyline/survey',
-        'Circus Circus site point; model uses a shifted working origin to include the west-side dome.',
-      ),
-      encyclopedia(
-        'https://en.wikipedia.org/wiki/Adventuredome',
-        'Dome position relative to the hotel and reference photo of the pink enclosure.',
-      ),
-      commercial(
-        'https://www.circuscircus.com/attractions/adventuredome/',
-        'Operator describes five acres of indoor amusement beneath the pink dome.',
-      ),
-      commercial(
-        'https://lasvegassun.com/news/1968/oct/18/15-million-circus-circus-opens-tonight/',
-        'Opening report describes a roughly 27 m circus big top above the casino.',
-      ),
-      osm(
-        'https://www.openstreetmap.org/way/135448016',
-        'Exact named Adventuredome exterior plan and its nested W135448011 roof part.',
-      ),
-      commercial(
-        'https://www.over-view.com/overviews/adventuredome',
-        'Overhead reference shows asymmetrical pink glazing and broad western shell.',
-      ),
-      commercial(
-        'https://www.reviewjournal.com/rj-magazine/how-sports-redrew-the-city-2779633/',
-        'Published approximate 150 ft dome height.',
-      ),
-      commercial(
-        'https://www.vegasunzipped.com/wp-content/uploads/2023/04/circus-circus-map.pdf',
-        'Property map separates dome, valet, casino, hotel towers and parking.',
-      ),
+      {
+        url: 'https://www.openstreetmap.org/way/135448016/history/12',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 12,
+        facts: 'Owned upper Adventuredome exterior plan.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/135448011/history/3',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 3,
+        facts: 'Nested dome roof part.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/135332959/history/36',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 36,
+        facts: 'Separately mapped casino podium and exterior service site.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Circus_Circus_Las_Vegas_20080322.jpg',
+        license: 'Public domain',
+        licenseUrl: 'https://commons.wikimedia.org/wiki/File:Circus_Circus_Las_Vegas_20080322.jpg',
+        attribution: 'ZooFari',
+        capturedOn: '2008-03-22',
+        facts:
+          'Public west approach establishes exposed ruby-pink upper skin and relative tower/dome height.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Circus_Circus_Hotel_%26_Casino_LAS_09_2017_4915.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+        attribution: 'Mariordo (Mario Roberto Durán Ortiz)',
+        capturedOn: '2017-09-22 18:38:17',
+        facts:
+          '2017 daytime view establishes tinted radial glass, low wider west shell and higher compact east crown.',
+      },
+      {
+        url: 'https://www.sciencebase.gov/catalog/item/648f0e9dd34ef77fcaffbe52',
+        license: 'USGS public domain',
+        licenseUrl: 'https://www.usgs.gov/3d-elevation-program',
+        attribution: 'U.S. Geological Survey 3D Elevation Program, NV Clark County 2022, Block 2',
+        capturedOn: 'July 8–August 1 2022',
+        facts:
+          'The east crest reaches 679.85 m at the measured sample section and the west shell slopes east toward the saddle. The medium-fi model approximates these broad profiles with generically spaced facets.',
+      },
     ],
     streetCamera: { position: [-5, 12, -360], lookAt: [46, 18, -144], fov: 50 },
     mappedFootprint: 'Adventuredome W135448016 shell and nested roof W135448011 only.',
@@ -3754,6 +4438,18 @@ export const northModels = [
       'Expansive pale resort podium',
     ],
     references: [
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Fontainebleau_Las_Vegas_exterior.jpg',
+        license: 'CC BY 4.0 (Dialh, January 2024)',
+        facts:
+          'Street approach shows the layered pale canopy fascia and continuous lower glazing. The night sky and lighting do not supply a daylight tint.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:South_end_of_Fontainebleau_Las_Vegas_(2024).png',
+        license: 'CC BY-SA 2.0 (Ron Mader, July 2024)',
+        facts:
+          'Daylight south exterior supports the continuous dark blue curtain wall, a narrow metallic intermediate belt, pale crown and broad horizontal podium cladding.',
+      },
       osm('https://www.openstreetmap.org/way/134068317', 'Retained resort podium outline.'),
       osm('https://www.openstreetmap.org/way/134068318', 'Retained tower plan.'),
       osm(
@@ -3779,6 +4475,7 @@ export const northModels = [
         'Operator ground-level exterior view shows tall blue curtain glass and light entrance canopy.',
       ),
     ],
+    streetCamera: { position: [77.3, 2.6, 306.1], lookAt: [18, 92, 23], fov: 57 },
     mappedFootprint:
       'Retained W134068317 resort podium, W134068318 tower and W543641007 independently reconstructed resort garage.',
     terrainElevation: 625.25,
@@ -3786,6 +4483,7 @@ export const northModels = [
       'Standard World Explorer grade over the retained effective level-13 elevation and Protomaps vector data.',
     limitations:
       'Podium and garage façades, covered arrivals, and tower cladding use representative architectural detail on the mapped envelopes.',
+    runtimeDetailLevels: { district: { detail: "'district'", errorMeters: 1.5 } },
     build: fontainebleau,
   },
   {
@@ -3799,27 +4497,66 @@ export const northModels = [
       'Low stepped rooftop enclosure',
     ],
     references: [
-      osm('https://mapcarta.com/25303466', 'Property reference point in the north Strip.'),
-      commercial(
-        'https://cdn.saharalasvegas.com/wp-content/uploads/2026/05/20260513-SAHARA-Property-Map.pdf',
-        '2026 property plan names Alexandria, Blanca and Marra and places the driveway and casino podium between towers.',
-      ),
-      commercial(
-        'https://www.saharalasvegas.com/hotel/rooms/wi-fi-internet-access-2022',
-        'Operator entrance photograph shows the broad porte-cochère and reflective lower façade.',
-      ),
-      osm(
-        'https://www.openstreetmap.org/way/276426484',
-        'Independent Alexandria tower outline recorded at 74 m in the retained map.',
-      ),
-      commercial(
-        'https://skyscraperpage.com/b32048/las-vegas/sahara-las-vegas-alexandria-tower',
-        'Historic original elevation drawings give 254 ft to the architectural roof.',
-      ),
-      osm(
-        'https://www.openstreetmap.org/way/135453935',
-        'Separate casino footprint remains native with Blanca and Marra towers.',
-      ),
+      {
+        url: 'https://www.openstreetmap.org/way/276426484/history/4',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 4,
+        facts: 'Alexandria independently mapped tower.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/135453935/history/21',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 21,
+        facts: 'The adjoining resort/casino and separate circulation.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/node/14090810895/history/1',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 1,
+        facts: 'Separate podium entrance reached by mapped sidewalk W1549239358.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:SLS_Las_Vegas_hotel_towers.jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+        attribution: 'Jeff Hitchcock',
+        capturedOn: '2018-04-08',
+        facts:
+          'Rear hotel tower forms and gray-white wall and balcony palette. Flickr CC BY 2.0 grant independently confirmed by Wikimedia on 2020-01-10; EXIF records an earlier noncommercial grant.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Sahara_Las_Vegas_2026-09-26_1.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+        attribution: 'Yelderberry (talk)',
+        capturedOn: '2026-09-26 22:08:59',
+        facts:
+          '2026 resort approach and identity of the independently mapped portico. Night image establishes the canopy form.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:SLS_Las_Vegas_2018.jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+        attribution: 'Jeff Hitchcock',
+        capturedOn: '2018-04-08',
+        facts:
+          '2018 daylight western frontage, pale wall bands and blue glazing. Flickr CC BY 2.0 grant independently confirmed 2019-07-05.',
+      },
+      {
+        url: 'https://www.sciencebase.gov/catalog/item/648f0e9dd34ef77fcaffbe52',
+        license: 'USGS public domain',
+        licenseUrl: 'https://www.usgs.gov/3d-elevation-program',
+        attribution: 'U.S. Geological Survey 3D Elevation Program, NV Clark County 2022, Block 2',
+        capturedOn: 'July 8–August 1 2022',
+        facts:
+          'Public 2022 survey retains a broad roof field near 692.25 m and smaller upper enclosure near 699 m NAVD88. Generic window bay spacing within the mapped tower envelope.',
+      },
     ],
     mappedFootprint:
       'Retained Alexandria Tower W276426484 only. The larger casino, all other towers, two arrival areas and the monorail remain native.',
@@ -3841,31 +4578,66 @@ export const northModels = [
       'Sprawling low convention and casino base',
     ],
     references: [
-      osm('https://mapcarta.com/W134691921', 'Approximate Westgate building point.'),
-      commercial(
-        'https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/faq/floor-count/',
-        'Operator gives a 114 m height and 30 floors.',
-      ),
-      commercial(
-        'https://www.vegasmeansbusiness.com/listing/westgate-las-vegas-resort-%26-casino/30361/',
-        'LVCVA exterior reference for pale walls, dark window rhythm, and low forecourt approach.',
-      ),
-      osm(
-        'https://www.openstreetmap.org/way/134691921',
-        'Named hotel and casino footprint, separate from nearby convention and station structures.',
-      ),
-      osm(
-        'https://www.openstreetmap.org/way/85402000',
-        'Retained three-wing tower footprint, separate from the podium.',
-      ),
-      commercial(
-        'https://www.skyscrapercenter.com/building/las-vegas-hilton/14138',
-        'CTBUH lists 114.3 m architectural height and 30 floors.',
-      ),
-      commercial(
-        'https://westgatecdn.com/2023/09/PropertyMap_Mini_4x6_June2023_compA_v001.pdf',
-        'Operator plan locates the monorail, arrival and theater at the resort.',
-      ),
+      {
+        url: 'https://www.openstreetmap.org/way/134691921/history/12',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 12,
+        facts:
+          'Named casino base footprint independently mapped from the monorail and convention halls.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/85402000/history/11',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 11,
+        facts: 'Distinct three-wing, 30-level, approximately 114 m hotel tower.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/node/1480485105/history/5',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 5,
+        facts: 'Recorded main door at the end of the covered sidewalk.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/1183910831/history/3',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 3,
+        facts: 'Independent map canopy along the main pedestrian route.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Westgate_Las_Vegas.jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+        attribution: 'Jeff Hitchcock',
+        capturedOn: '2018-04-08 17:09:15',
+        facts:
+          'Pale tower concrete, dark blue window recesses and independent monorail alignment in daylight.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:West_gate_hotel_Las_Vegas_Nevada_2022_-_52074015973.jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+        attribution: 'jasonwoodhead23',
+        capturedOn: '2022-05-11 10:08:23',
+        facts:
+          'Street-level Westgate façade shows white vertical fins, dark narrow glazed strips, and the covered drive and main entrance below the wing.',
+      },
+      {
+        url: 'https://www.sciencebase.gov/catalog/item/648f0e9dd34ef77fcaffbe52',
+        license: 'USGS public domain',
+        licenseUrl: 'https://www.usgs.gov/3d-elevation-program',
+        attribution: 'U.S. Geological Survey 3D Elevation Program, NV Clark County 2022, Block 2',
+        capturedOn: 'July 8–August 1 2022',
+        facts:
+          'The survey establishes distinct podium roof planes and central tower roof mass. Pale fin spacing is a generic architectural approximation.',
+      },
     ],
     mappedFootprint:
       'Retained W134691921 podium and W85402000 three-wing tower. Separate monorail and station geometry stays native.',
@@ -3932,39 +4704,64 @@ export const northModels = [
       'Vertical pale corner piers',
     ],
     references: [
-      osm(
-        'https://www.openstreetmap.org/relation/6138877',
-        'Retained compound floorplates and observation point.',
-      ),
-      commercial(
-        'https://www.skydb.net/building/986944784/hilton-grand-vacations-club,-tower-1-las-vegas/',
-        'Published Tower I control point in the southern plan.',
-      ),
-      commercial(
-        'https://www.skydb.net/building/578384275/hilton-grand-vacations-club-tower-2/',
-        'Published Tower II control point in the northeastern plan.',
-      ),
-      commercial(
-        'https://www.skyscrapercenter.com/building/hilton-grand-vacations-club-i/30411',
-        'Tower I height 89.9 m and 26 floors.',
-      ),
-      commercial(
-        'https://www.skyscrapercenter.com/building/hilton-grand-vacations-club-ii/12708',
-        'Tower II height 123.4 m and 38 floors.',
-      ),
-      commercial(
-        'https://cdn.ces.tech/ces/media/pdfs/ces-2019_hotel-quick-guide_final.pdf#page=17',
-        'Signed lobby floor plan, separate tower elevator cores and east-side taxi access.',
-      ),
-
-      encyclopedia(
-        'https://en.wikipedia.org/wiki/Hilton_Grand_Vacations_Club',
-        'Published site point and photograph of the 38- and 28-story towers.',
-      ),
-      commercial(
-        'https://www.hilton.com/en/hotels/lasvsgv-hilton-grand-vacations-club-on-the-las-vegas-strip/hotel-location/',
-        'Operator confirms the north Strip location at 2650 Las Vegas Boulevard South.',
-      ),
+      {
+        url: 'https://www.openstreetmap.org/relation/6138877/history/5',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 5,
+        facts: 'Two separately mapped tower wings and lobby.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/node/13205118386/history/1',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 1,
+        facts: 'Southern east-side entrance on mapped exterior sidewalk W1436725265.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/node/13205118396/history/1',
+        license: 'ODbL-1.0',
+        licenseUrl: 'https://www.openstreetmap.org/copyright',
+        attribution: '© OpenStreetMap contributors',
+        verifiedVersion: 1,
+        facts: 'East lobby entrance on mapped exterior sidewalk W1436725266.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Hilton_Vacations_1.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+        attribution: 'AJFU',
+        capturedOn: '2011-03-22 14:10:01',
+        facts:
+          'Beige piers and recessed gray-blue hotel glazing along the two residential façades.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Hilton_Vacations_3.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+        attribution: 'AJFU',
+        capturedOn: '2011-05-31 11:41:45',
+        facts: 'Both towers’ stepped side piers and grouped vertical roof-level openings.',
+      },
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Hilton_Vacations_4.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+        attribution: 'AJFU',
+        capturedOn: '2011-05-31 11:42:07',
+        facts: 'West-facing tower facade and pale vertical corner proportions.',
+      },
+      {
+        url: 'https://www.sciencebase.gov/catalog/item/648f0e9dd34ef77fcaffbe52',
+        license: 'USGS public domain',
+        licenseUrl: 'https://www.usgs.gov/3d-elevation-program',
+        attribution: 'U.S. Geological Survey 3D Elevation Program, NV Clark County 2022, Block 2',
+        capturedOn: 'July 8–August 1 2022',
+        facts:
+          'The survey shows robust crown elevations near 713 m and 746 m NAVD88, and a common lobby below the stepped towers. Pale vertical panels use a repeated generic bay spacing.',
+      },
     ],
     mappedFootprint:
       'The two high-rise components and low connecting lobby in retained R6138877. Independently mapped surrounding buildings remain native.',
@@ -3973,6 +4770,7 @@ export const northModels = [
       'Standard World Explorer grade over the retained effective level-13 elevation and Protomaps.',
     limitations:
       'Balcony rhythm, the lower lobby levels and interpolated link widths are medium-fi approximations.',
+    runtimeDetailLevels: { district: { detail: 2, errorMeters: 2.1 } },
     build: hiltonGrandVacations,
   },
   {
@@ -3986,10 +4784,12 @@ export const northModels = [
       'Integrated low glazed podium and separate street approaches',
     ],
     references: [
-      encyclopedia(
-        'https://en.wikipedia.org/wiki/Sky_Las_Vegas',
-        'Published site point and photo of the 45-story condominium.',
-      ),
+      {
+        url: 'https://commons.wikimedia.org/wiki/File:Sky_Las_Vegas_condo_tower_(2020).jpg',
+        license: 'CC BY-SA 4.0',
+        facts:
+          'AJFU, 2020-04-26. Deep pale balcony stacks project from the blue-glazed residential tower, with continuous narrow banding and a straight skyline.',
+      },
       commercial(
         'https://www.skyscrapercenter.com/las-vegas/sky-las-vegas/3825',
         'CTBUH reports 152.4 m architectural height.',

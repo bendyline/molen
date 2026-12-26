@@ -9,11 +9,11 @@
     "longitude": 74.18536956613772,
     "latitude": 31.368079465728034
   },
-  "visualBrief": "A circular terracotta-brick prayer hall on a raised platform, four square minarets, one large dome among smaller domes, and a north-northwest arcaded Charbagh with three gates and a fountain.",
+  "visualBrief": "A round red-brick prayer hall under one great dome and a ring of twenty smaller ones, four square minarets with sunk tiled panels, groups of four tall pointed portals, and an arcaded garden court with a high porch, three square gates and a basin.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z points north-northwest along the main hall and Charbagh approach.",
-    "origin": "The round hall center at the reviewed model foundation datum."
+    "origin": "Middle of the round hall at the level of the street plaza."
   },
   "sourceFacts": {
     "architect": "Nayyar Ali Dada & Associates",
@@ -22,21 +22,20 @@
     "minarets": 4,
     "reportedMinaretHeightFeet": 165,
     "architecturalHeightMeters": 50.29199981689453,
-    "mappedOuterHallRadiusMeters": 39.29,
+    "mappedOuterHallRadiusMeters": 39.3,
     "publishedGrandDomeSpreadMeters": 15.2,
-    "publishedGrandDomeRiseMeters": 12.1
+    "publishedGrandDomeRiseMeters": 12.1,
+    "mappedTerraceRadiusMeters": 47
   },
-  "geometrySource": "Original meter-scale geometry from the contractor exterior, published architectural references, map footprints and the published grand dome dimensions.",
+  "geometrySource": "Original geometry from the open map, published dimensions and measurements on openly licensed photographs.",
   "referencePages": [
-    "https://hrlhousing.com/projects/buildings/grand-jamia-mosque-bahria-town-lahore/",
-    "https://alfozanaward.org/wp-content/uploads/2026/04/AFAMA5_ENGLISH_compressed.pdf#page=142",
-    "https://alfozanaward.org/wp-content/uploads/2019/01/Mosques-around-the-world.pdf#page=12",
-    "https://journals.umt.edu.pk/index.php/JAABE/article/download/555/418#page=12",
-    "https://commons.wikimedia.org/wiki/File:Grand_Jamia_Mosque_Bahria_Town_Lahore.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grand_Jamia_Masjid_Bahria_Town_Lahore.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grand_Jamia_Masjid_Bahria_Town_Lahore_Pakistan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Town_Mosque_(Inside).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Town_Mosque.jpg",
+    "https://en.wikipedia.org/wiki/Grand_Jamia_Mosque,_Lahore",
     "https://www.openstreetmap.org/way/788417487",
-    "https://maps.protomaps.com/builds/",
-    "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md",
-    "https://en.wikipedia.org/wiki/Grand_Jamia_Mosque,_Lahore"
+    "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -48,7 +47,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/788417487",
     "sourceDocument": "site-reference.json",
-    "note": "The two round hall polygons locate the prayer hall center and terrace. The surveyed garden edge and three gate polygons locate the north-northwest courtyard axis. The mapped minaret polygons and the contractor exterior set the four square minarets; the mapped compound outline sets the galleries, garden circulation and entrance corridor."
+    "note": "The two mapped hall outlines give the middle and radius of the hall and its terrace, the mapped towers the places of the minarets, the mapped gates, walks and court outline the galleries."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,36 +59,41 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "brick": {
-            "graph": "brick_flemish",
-            "slot": "wall",
-            "roughness": 0.87
-          },
-          "tile": {
-            "graph": "clay_fired",
-            "slot": "roof",
-            "roughness": 0.77
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.92
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.82
+            "roughness": 0.86
           },
-          "stone": {
-            "graph": "stone_travertine",
-            "slot": "foundation",
-            "roughness": 0.89
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "tile": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.84
+          },
+          "panel": {
+            "graph": "tile_ceramic",
+            "slot": "trim",
+            "roughness": 0.7
           },
           "trim": {
-            "graph": "brick_glazed",
+            "graph": "tile_glazed",
             "slot": "trim",
-            "roughness": 0.65
+            "roughness": 0.5
           },
           "glass": {
-            "localRef": "palette:#566469",
+            "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.48,
-            "metallic": 0.09
+            "roughness": 0.75,
+            "metallic": 0
           }
         }
       }
@@ -99,89 +103,91 @@
   "fidelityStatus": "pending",
   "limitations": [
     "This is the 2014 Bahria Town Lahore mosque. The Karachi and Lahore city-center mosques with similar names are separate sites.",
-    "The model represents the circular hall and immediate stairs. Lower terraces, small dome spacing, tile and arch proportions are visual estimates. The landscaped precinct and interiors are outside the model."
+    "The south side of the hall is not on the open photographs; it is drawn like the west side, with windows only.",
+    "Heights are read from photographs against the published height of the minarets and are good to about a meter. Tile patterns are plain colored panels.",
+    "The ground model falls about five meters from the garden to the south side, so the terrace wall shows more there than in the photographs, and the street stairs climb higher."
   ],
   "qaCameras": [
     {
       "name": "prayer-hall-and-charbagh",
       "position": [
-        121,
-        99,
-        221
+        150,
+        62,
+        190
       ],
       "lookAt": [
-        -9,
-        16,
-        67
+        -6,
+        12,
+        52
       ],
-      "fov": 49
+      "fov": 46
+    },
+    {
+      "name": "street-portals",
+      "position": [
+        -112,
+        20,
+        -14
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "garden-porch",
+      "position": [
+        -12,
+        13,
+        131
+      ],
+      "lookAt": [
+        -4,
+        13,
+        20
+      ],
+      "fov": 56
     },
     {
       "name": "domes-and-square-minarets",
       "position": [
         82,
-        110,
-        -94
+        78,
+        -100
       ],
       "lookAt": [
         0,
-        20,
-        13
+        18,
+        8
       ],
       "fov": 47
-    },
-    {
-      "name": "prayer-approach-and-arched-gallery",
-      "position": [
-        -11,
-        5.4,
-        103
-      ],
-      "lookAt": [
-        -5,
-        11,
-        47
-      ],
-      "fov": 62
-    },
-    {
-      "name": "north-gate-and-terrace",
-      "position": [
-        -19,
-        6.4,
-        190
-      ],
-      "lookAt": [
-        -16,
-        4.4,
-        156
-      ],
-      "fov": 49
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    114.06900024414062,
-    54.342000007629395,
-    225.54143905639648
+    114.25526809692383,
+    54.69199991226196,
+    221.00526809692383
   ],
   "actualBounds": {
     "min": [
-      -67.31900024414062,
-      -4.050000190734863,
-      -46.68143844604492
+      -67.30000305175781,
+      -4.400000095367432,
+      -46.955265045166016
     ],
     "max": [
-      46.75,
+      46.955265045166016,
       50.29199981689453,
-      178.86000061035156
+      174.0500030517578
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -196,21 +202,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.brick_glazed",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14887,
-    "vertices": 30261,
-    "materials": 6,
-    "bytes": 1271772,
-    "sha256": "sha256:4bc22fecce58c520a1d428d4ab1426d6995f9c6339aa17698a310a0ebe107b5f"
+    "triangles": 16000,
+    "vertices": 31086,
+    "materials": 7,
+    "bytes": 1315276,
+    "sha256": "sha256:ef6920f56d1b036337a98b32d90dc31da19d87bf51a681016e9b80ad268c127b"
   }
 }

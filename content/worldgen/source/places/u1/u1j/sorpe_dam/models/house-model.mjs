@@ -185,17 +185,7 @@ function embankment(o, lod) {
         ],
         [a.normal[0] * side, 0, a.normal[1] * side],
       );
-    face(
-      o,
-      'concrete',
-      [
-        offset(a, -0.45, a.foundationY),
-        offset(b, -0.45, b.foundationY),
-        offset(b, 0.45, b.foundationY),
-        offset(a, 0.45, a.foundationY),
-      ],
-      [0, -1, 0],
-    );
+    // The outer shell supplies the underside. An internal coplanar cap would flicker.
   }
   componentEvidence.push('whole-buried-concrete-core');
 }

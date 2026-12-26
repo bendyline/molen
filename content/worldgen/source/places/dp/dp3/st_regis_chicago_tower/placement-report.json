@@ -1,0 +1,121 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.st_regis_chicago_tower",
+  "inputHash": "sha256:3764b55153f0526800b565255b8fbdc7e22467e26d1d38be4235299d7c42d819",
+  "sourceHash": "sha256:c03f384e46d464de874bc4295453df321abc71cb9270a9c067f75f4cccd93193",
+  "runtimeHash": "sha256:951b3614e1205e38b1cbe6c6f0289745dd64ab7e4b81fdb6051501563b33347a",
+  "placementHash": "sha256:5daf34336ee0405264f325ecd93b859c35ac98668c3a0773e05830c0d3694b63",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st.regis.chicago.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st.regis.chicago.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -179.3,
+    "baseElevation": 176.85,
+    "groundAtAnchor": 176.93,
+    "siteGrades": [],
+    "planM2": 2512,
+    "footprint": {
+      "mappedIdentity": "way/464802811",
+      "overlapIoU": 0.726,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 14,
+      "buildings": [
+        {
+          "osm": "way/464802811",
+          "id": 35184836891643,
+          "areaM2": 3279,
+          "covered": 0.74
+        },
+        {
+          "osm": "way/465242989",
+          "id": 35184837331821,
+          "areaM2": 734,
+          "covered": 1
+        },
+        {
+          "osm": "way/465242992",
+          "id": 35184837331824,
+          "areaM2": 731,
+          "covered": 1
+        },
+        {
+          "osm": "way/465242991",
+          "id": 35184837331823,
+          "areaM2": 723,
+          "covered": 1
+        },
+        {
+          "osm": "way/465242990",
+          "id": 35184837331822,
+          "areaM2": 857,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/1178481551",
+          "id": 35185550570383,
+          "areaM2": 267,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395977443,
+        "osm": "way/23888611",
+        "kind": "residential",
+        "level": "tunnel",
+        "insideM": 38
+      },
+      {
+        "id": 35185550570400,
+        "osm": "way/1178481568",
+        "kind": "unclassified",
+        "level": "tunnel",
+        "insideM": 75
+      },
+      {
+        "id": 35185123272879,
+        "osm": "way/751184047",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 66
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.03,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.08,
+      "gapP95": 18.92,
+      "gapMax": 18.92,
+      "zeroMin": -0.22,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.14
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 176.85,
+      "groundAtAnchor": 176.96,
+      "gapP50": -0.07,
+      "gapMax": 18.94,
+      "zeroMin": -0.17,
+      "zeroP50": -0.09,
+      "zeroMax": -0.06,
+      "floatingRimShare": 0.14
+    }
+  },
+  "notes": "The three mapped tower parts are covered completely. The low eastern annex, way 465242990, is not part of the model and stays a mapped building, which is why the overlap is only 0.73. North Field Boulevard crosses as a tunnel under the middle tower, and the gap below the model there is this passage. The bases stand 6 to 22 cm in the ground, which is little but closed on all sides."
+}

@@ -54,7 +54,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
 }
 assert(min[1] <= 0 && min[1] >= -4, 'Source footing must overlap authored grade');
 if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
+  assert.equal(max[1], Math.fround(spec.sourceFacts.mastTopMeters ?? spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });

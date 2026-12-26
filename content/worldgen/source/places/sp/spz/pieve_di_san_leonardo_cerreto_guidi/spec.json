@@ -12,7 +12,7 @@
     "longitude": 10.879200650000001,
     "latitude": 43.758903700000005
   },
-  "visualBrief": "The standing Pieve di San Leonardo beside the Cerreto Guidi villa, with a warm ochre five-bay portico, gray stone steps, round upper window and the independent brick bell tower.",
+  "visualBrief": "The ochre parish church of San Leonardo beside the Medici villa at Cerreto Guidi: a long plain front with a five-arched portico, grey steps, small windows and clay spouts, the gabled nave with its round window behind it, the side door on the lane, and the free-standing brick bell tower with a pierced parapet and a white clock.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sp/spz/pieve_di_san_leonardo_cerreto_guidi/models/san-leonardo-exterior.mjs",
     "export": "buildMaster"
@@ -37,117 +37,125 @@
     "heading": 0,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 121.27200609925134,
+    "elevation": 117.5,
     "bounds": [
-      10.879165092866254,
-      43.75879691178358,
-      10.879756649573016,
-      43.759020755083355
+      10.87917556,
+      43.75880356,
+      10.87975014,
+      43.75902139
     ],
     "minLevel": 15,
-    "status": "source-map-preview",
-    "replaceFootprint": true,
+    "status": "preview",
+    "replaceFootprint": false,
     "mapIdentity": {
+      "osmFeature": "way/182821055",
       "wikidata": "Q3904641",
       "names": [
         "Pieve di San Leonardo in Cerreto Guidi",
         "Pieve di San Leonardo",
         "Parish Church of San Leonardo in Cerreto Guidi",
         "San Leonardo, Cerreto Guidi"
-      ],
-      "maxDistance": 38
+      ]
     },
     "buildingCutout": {
       "outline": [
         [
-          -0.858837111529268,
-          -9.952356713552337
+          16.143,
+          -10.988
         ],
         [
-          35.58650139308098,
-          -11.030621165158998
+          36.173,
+          -11.584
         ],
         [
-          35.8021542836408,
-          4.712039844971235
+          36.407,
+          5.324
         ],
         [
-          9.708154525902104,
-          5.574651406665717
+          10.361,
+          6.19
         ],
         [
-          9.923807416461926,
-          9.240750549493116
+          10.681,
+          9.847
         ],
         [
-          0.8663860129493233,
-          9.88770921667245
+          0.318,
+          10.526
+        ],
+        [
+          -1.417,
+          -9.307
         ]
       ],
       "outlines": [
         [
           [
-            -0.858837111529268,
-            -9.952356713552337
+            16.143,
+            -10.988
           ],
           [
-            35.58650139308098,
-            -11.030621165158998
+            36.173,
+            -11.584
           ],
           [
-            35.8021542836408,
-            4.712039844971235
+            36.407,
+            5.324
           ],
           [
-            9.708154525902104,
-            5.574651406665717
+            10.361,
+            6.19
           ],
           [
-            9.923807416461926,
-            9.240750549493116
+            10.681,
+            9.847
           ],
           [
-            0.8663860129493233,
-            9.88770921667245
+            0.318,
+            10.526
+          ],
+          [
+            -1.417,
+            -9.307
           ]
         ],
         [
           [
-            40.762170766516746,
-            -1.9731997607182048
+            41.109,
+            -2.787
           ],
           [
-            42.703046781555166,
-            2.7711638306472097
+            43.58,
+            3.028
           ],
           [
-            38.17433607979886,
-            4.712039844971235
+            37.83,
+            5.476
           ],
           [
-            36.23346006476044,
-            -0.03232374690562037
+            35.349,
+            -0.339
           ]
         ]
       ],
-      "minimumCoverage": 0.985,
-      "basis": "The two separate masks match the archived Pieve di San Leonardo shell and the mapped bell tower. The adjacent villa, rectory and garden remain separate."
+      "minimumCoverage": 0.9,
+      "basis": "Outlines of OpenStreetMap ways 182821055 (church) and 182821053 (bell tower), grown by 0.6 m; the rectory and the villa keep their own shapes."
     },
     "source": "https://www.openstreetmap.org/way/182821055",
-    "note": "Terrain-held candidate at the connected upper terrace grade. Holds the exact parish church and bell tower positions. Release requires a verified joined piazzale and vehicle hairpin with independent roads retained.",
+    "note": "OpenStreetMap ways 182821055 (church) and 182821053 (bell tower) fix position and heading. The paved square stands 0.3 m below the villa's lawn, as in photographs, so both records share one ground (117.5 and 117.8 m). The site needs a site grade: the open terrain falls about 2 m across the square that is nearly level in reality and lies about 3.5 m too low at the foot of the tower.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:945802aad20f1c54a5ef62b845c54e510793cd2982b571210621dc93ccf24ffc"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
     "surfaces": {
-      "plaster": {
+      "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
         "roughness": 0.94,
         "metallic": 0
       },
-      "stone": {
+      "ashlar": {
         "slot": "foundation",
         "graph": "stone_sandstone_raw",
         "roughness": 0.96,
@@ -165,7 +173,7 @@
         "roughness": 0.93,
         "metallic": 0
       },
-      "glass": {
+      "window": {
         "slot": "window",
         "graph": "window_grid",
         "roughness": 0.7,
@@ -177,10 +185,16 @@
         "roughness": 0.87,
         "metallic": 0
       },
-      "metal": {
+      "iron": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.85,
+        "metallic": 0
+      },
+      "clock": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8,
         "metallic": 0
       }
     },
@@ -191,13 +205,13 @@
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "plaster": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
             "roughness": 0.94,
             "metallic": 0
           },
-          "stone": {
+          "ashlar": {
             "slot": "foundation",
             "graph": "stone_sandstone_raw",
             "roughness": 0.96,
@@ -215,7 +229,7 @@
             "roughness": 0.93,
             "metallic": 0
           },
-          "glass": {
+          "window": {
             "slot": "window",
             "graph": "window_grid",
             "roughness": 0.7,
@@ -227,10 +241,16 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "metal": {
+          "iron": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.85,
+            "metallic": 0
+          },
+          "clock": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8,
             "metallic": 0
           }
         },
@@ -239,13 +259,13 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "plaster": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
             "roughness": 0.94,
             "metallic": 0
           },
-          "stone": {
+          "ashlar": {
             "slot": "foundation",
             "graph": "stone_sandstone_raw",
             "roughness": 0.96,
@@ -263,7 +283,7 @@
             "roughness": 0.93,
             "metallic": 0
           },
-          "glass": {
+          "window": {
             "slot": "window",
             "graph": "window_grid",
             "roughness": 0.7,
@@ -275,10 +295,16 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "metal": {
+          "iron": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.85,
+            "metallic": 0
+          },
+          "clock": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8,
             "metallic": 0
           }
         },
@@ -287,13 +313,13 @@
       "closeup": {
         "export": "buildCloseup",
         "surfaces": {
-          "plaster": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
             "roughness": 0.94,
             "metallic": 0
           },
-          "stone": {
+          "ashlar": {
             "slot": "foundation",
             "graph": "stone_sandstone_raw",
             "roughness": 0.96,
@@ -311,7 +337,7 @@
             "roughness": 0.93,
             "metallic": 0
           },
-          "glass": {
+          "window": {
             "slot": "window",
             "graph": "window_grid",
             "roughness": 0.7,
@@ -323,10 +349,16 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "metal": {
+          "iron": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.85,
+            "metallic": 0
+          },
+          "clock": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8,
             "metallic": 0
           }
         },
@@ -351,93 +383,93 @@
   },
   "qaCameras": [
     {
-      "name": "ochre-portico-and-paved-approach",
+      "name": "portico-and-gable-from-the-square",
       "position": [
-        -20.985399911388573,
-        3.78,
-        2.2322613106651885
+        -24.5,
+        1.5,
+        0.5
       ],
       "lookAt": [
-        1.2950811582525414,
-        5.13,
-        -0.1129813858087075
+        1,
+        6.1,
+        -0.2
       ],
       "fov": 52
     },
     {
-      "name": "nave-and-medieval-bell-tower",
+      "name": "side-door-on-the-lane",
       "position": [
-        13.517518519222794,
-        13.8,
-        27.228233381592517
+        25.5,
+        1.9,
+        -24
       ],
       "lookAt": [
-        24.212724378986117,
-        12.9,
-        -0.9077324205135935
+        24,
+        4.6,
+        -10.5
+      ],
+      "fov": 66
+    },
+    {
+      "name": "bell-tower-with-clock",
+      "position": [
+        47,
+        4.5,
+        -24
+      ],
+      "lookAt": [
+        38.4,
+        13.2,
+        0
       ],
       "fov": 58
     },
     {
-      "name": "church-and-owned-tower-footprints",
+      "name": "church-and-tower-from-above",
       "position": [
-        -20.69356655626063,
-        52,
-        38.945812395963856
+        -30,
+        34,
+        -42
       ],
       "lookAt": [
-        19.02773086355657,
-        7.7,
-        -1.6599572838048564
+        20,
+        5,
+        -1
       ],
-      "fov": 53
-    },
-    {
-      "name": "portico-side-fittings-and-stair",
-      "position": [
-        -9.444591539946373,
-        2.45,
-        -7.0056898763486135
-      ],
-      "lookAt": [
-        2.6660682488686387,
-        4.3,
-        4.786405759270155
-      ],
-      "fov": 58
+      "fov": 44
     }
   ],
   "limitations": [
-    "This asset covers the mapped church and its bell tower. The villa, rectory, public piazzale, road, and garden have separate ownership.",
-    "Daylight references show the villa terrace, church forecourt and upper entrance at a common visible grade. The height is inherited from the visual control in the neighboring villa recipe. This is an approximate local upper datum. Stock elevation pulls the upper gate and road several metres below the authored deck, and runtime streaming is held pending a connected grade.",
-    "Fine weathering, belfry, clock face, stair dimensions and door panels are photo-scaled. This source covers exterior and visible portico only."
+    "The model covers the church and its bell tower. The rectory, the square and the villa are separate.",
+    "Heights are measured in photographs and may be off by about 0.6 m. The garden side of the nave, the roofs and the choir bay are drawn plainly.",
+    "The open terrain falls about 2 m across the nearly level square and lies too low at the foot of the tower."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -1.016819715499878,
-      -6.124792575836182,
-      -11.998918533325195
+      -1.2071785926818848,
+      -3,
+      -12.476492881774902
     ],
     "max": [
-      42.92243576049805,
-      25.950000762939453,
-      10.069034576416016
+      42.957183837890625,
+      22.020000457763672,
+      9.916131019592285
     ]
   },
   "size": [
-    43.939255475997925,
-    32.074793338775635,
-    22.06795310974121
+    44.16436243057251,
+    25.020000457763672,
+    22.392623901367188
   ],
   "mesh": {
-    "triangles": 3539,
-    "vertices": 7049,
-    "materials": 7,
-    "bytes": 300536,
-    "sha256": "sha256:f676acadcd80802f0c4997a305fc268c5b4955b8db43c59324593de5329503cd"
+    "triangles": 5626,
+    "vertices": 13474,
+    "materials": 8,
+    "bytes": 557232,
+    "sha256": "sha256:e498158752a664d4d43b8e2b767d0920831241785255e2eadf03b227eb8198a1"
   },
   "sharedSurfaces": [
     {

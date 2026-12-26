@@ -1,16 +1,9 @@
 # Geometry review
 
-The two retained W24062815 fragments unite into the exact shell of the 1908 Neue Fabrik, which houses the Museum der Arbeit exhibitions. The four red-brick storeys, industrial arched windows, modern glazed rooftop enclosure and courtyard vestibule follow the operator’s exterior references. The worn stone ramp meets the retained visitor courtyard. The independent Alte Fabrik, Torhaus, low annex, chimney and TRUDE retain their separate map geometry and approach.
+The plan is way 24062815: a long block of 54 m by 17 m, a south-west corner that steps 2 m to the south, an entrance front that steps 2.6 m to the west, and a stair tower in the middle of the north front.
 
-Roof height (20.43 m), window infill and apron details are medium-fi visual estimates. The entrance apron projects 0.51 m onto the courtyard paving. Level-13 elevation parents blended within the retained terrain approximate local grades at the public approach.
+The earlier shape had four equal rows of round-arched windows, a flat roof with a low glass box and a glass porch on the north side. Open photographs show three brick floors, a glazed attic behind pale block panels on leaning steel posts, two low roof slopes with an arched roof between them, and a brick stair tower in place of the porch. The model now follows them.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 251 |
-| district | 1706 |
-| street | 7353 |
-| closeup | 21713 |
+The chimney replaces two mapped shapes, a round column of 36 m and a square base. Photographs show one square brick shaft of about 17 m in a steel frame.
 
-Source sha256:f6d6b56276ae28adf2c00788f8be25e5c364949d2d643895c88d1c4154e6ffec. Runtime sha256:a7c06757677f3a342cd938f3b9f264cc4e4114b87efe54eeeb5f6146edf55f87.
-
-[Native geographic placement review](native-placement-review.json)
+Far levels keep the brick block, the pale band of the attic, the three roofs, the corner tower with its lift head and the chimney. Their windows lie as panes on plain walls.

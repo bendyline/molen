@@ -6,41 +6,48 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.2114,
-    "latitude": -6.86371
+    "longitude": 39.2104323,
+    "latitude": -6.8641282
   },
-  "visualBrief": "Long white rising and falling roof, repeating glazed bays, shaded curb and a simpler apron elevation.",
+  "visualBrief": "Long white airport terminal. A deep white eave shades a tall glass front, and the roof behind it is a row of tilted sails with skylights between them. A narrow glazed pier 540 m long runs along the apron and carries eight pairs of boarding bridges.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the northwest landside entrance. Local +X follows the long terminal edge."
+    "origin": "Ground level in the middle of the main hall",
+    "note": "+Z faces the public road in the northwest. +X points southwest along the terminal."
   },
   "sourceFacts": {
     "grossTerminalAreaSquareMeters": 60000,
     "commissioned": 2019,
-    "plannedAnnualPassengers": 6000000
+    "plannedAnnualPassengers": 6000000,
+    "mappedPierLengthMeters": 540,
+    "mappedHallMeters": [
+      214,
+      94
+    ],
+    "publishedAirfieldHeightMeters": 55
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.ipatanzania.com/projects/terminal-3-jnia-airpot",
+    "https://www.openstreetmap.org/way/597787841",
+    "https://commons.wikimedia.org/wiki/File:JNIA_Terminal_III.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aeropuerto_de_Dar_Es_Salam_20251214_141318.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aeropuerto_de_Dar_Es_Salam_20251129_122455.jpg",
+    "https://www.designcurial.com/news/bam-to-design-new-terminal-3-complex-at-tanzania-airport",
     "https://www.bam.com/en/press/press-releases/2015/10/bam-wins-second-phase-over-eu100-million-for-extension-international",
-    "https://www.bam.com/sites/bamc/files/2022-05/bam-2019-08-22-q2-2019-en-presentation.pdf#page=18",
-    "https://www.taa.go.tz/news/julius-nyerere-international-airport-main-gateway-to-tanzania-interview-with-airport-director-rehema-myeya",
-    "https://mapcarta.com/W597787841",
-    "https://whc.unesco.org/en/statesparties/tz/"
+    "https://en.wikipedia.org/wiki/Julius_Nyerere_International_Airport"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      39.2114,
-      -6.86371
+      39.2104323,
+      -6.8641282
     ],
-    "heading": -2.33,
+    "heading": -2.35803,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/597787841",
     "sourceDocument": "site-reference.json",
-    "note": "The separate mapped Terminal 3 building is distinct from Terminal 2 Domestic to the southwest. Airport chart context and the Nyerere Road approach suggest the approximate northwest public frontage. The retained proposal covers the terminal building and curb canopies."
+    "note": "Position, heading and plan come from the current OpenStreetMap outline of Terminal 3 (way 597787841, version 14) and its mapped boarding bridges. The +Z side is the glass front and faces the public road in the northwest; the pier and the bridges face the apron in the southeast. The floor stands at 55 m above sea level, the published height of the airfield and the median of the open ground along the outline. The model replaces the mapped boarding bridges."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,13 +62,13 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.35,
+            "metallic": 0.1,
             "roughness": 0.59
           },
           "edge": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.34,
+            "metallic": 0.2,
             "roughness": 0.61
           },
           "grade": {
@@ -90,71 +97,72 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No openly licensed daylight photograph of the outside was found. The roof sails are read from two interior photographs and from the published design idea of sailing boats.",
+    "Heights are estimates from people in the photographs. The apron side, the pier facade and the number of roof sails are approximate.",
+    "Telescopic boarding arms stand where the map draws them."
   ],
   "qaCameras": [
     {
-      "name": "curved-terminal",
+      "name": "road-front-and-sails",
       "position": [
-        379,
-        111,
-        333
+        165,
+        62,
+        205
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -10,
+        6,
+        5
       ],
-      "fov": 49
+      "fov": 52
     },
     {
-      "name": "shaded-arrivals",
+      "name": "pavement-under-the-eave",
       "position": [
-        88,
-        8,
-        169
+        72,
+        2.2,
+        45
       ],
       "lookAt": [
-        0,
-        12,
-        34
+        -30,
+        6,
+        38
       ],
-      "fov": 56
+      "fov": 66
     },
     {
-      "name": "roof-and-apron",
+      "name": "pier-and-boarding-bridges",
       "position": [
-        -336,
-        143,
-        -233
+        -330,
+        85,
+        -290
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        -95,
+        4,
+        -45
       ],
-      "fov": 53
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    419,
-    36.51784133911133,
-    133.5
+    541.5,
+    24.949999809265137,
+    178.64987182617188
   ],
   "actualBounds": {
     "min": [
-      -209,
-      0,
-      -62
+      -392,
+      -9.5,
+      -130.64987182617188
     ],
     "max": [
-      210,
-      36.51784133911133,
-      71.5
+      149.5,
+      15.449999809265137,
+      48
     ]
   },
   "sharedSurfaces": [
@@ -180,10 +188,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7370,
-    "vertices": 14740,
+    "triangles": 4808,
+    "vertices": 9784,
     "materials": 5,
-    "bytes": 622320,
-    "sha256": "sha256:e4bd4b1f5d56d5703292e43b23e1f5e2495fcf1116ae6333f0aa17494c79c8b1"
+    "bytes": 413172,
+    "sha256": "sha256:22d1478cd3d96ebedfef903c27f7ace8db3d12932fcc2a13c022694e129ebc70"
   }
 }

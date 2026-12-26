@@ -1,16 +1,16 @@
 # Geometry review
 
-The two W23458583 fragments reunite into one 19-point theatre mask. The cream Neoclassical exterior includes eight columns, broad stairs, layered pediments and a 42 m stage house. The main stair is registered to its mapped approach and the transverse sidewalk remains clear. Maximilianstraße’s trams and traffic keep their original alignment. The Residenztheater, adjacent corridor and square retain independent map geometry.
+The two W23458583 fragments reunite into one 19-point theatre mask. The roof and all heights follow the Bavarian LoD2 building model (building DEBY_LOD2_4957813) and the state orthophoto: cornice at 17.6 m above the porch floor, porch ridge at 23.4 m, one long gabled block over auditorium and stage with eaves at 28.9 m and ridge at 35.6 m, a hipped copper roof around it and a small gable at the rear. An earlier version had a separate 42 m stage house and a wide upper gable flush with the front; neither exists.
 
-The model gives a medium-fi exterior interpretation of ornament, roof divisions and doors. The stone front stair projects up to 5.56 m into the original approach. Regional level-13 elevations support approximate terrain fit at the three approaches, and the side and rear doorway locations use visual estimates.
+The front follows two daylight photographs: eight smooth columns 4.3 m apart, seven doors under seven arched windows, wing windows in two storeys with dark attic slots, stone cheeks with candelabra beside the stair, a flagpole on the upper gable. Relief, mosaic and inscription are simplified. The steps come down 1.95 m to a level pavement, as the ground survey and both photographs show; a separate kerb block before them, which no photograph shows, was removed.
+
+The long sides and the rear have no open photograph. They repeat the bays of the front wings. The two street doors are estimates. The portal on Maximilianstraße starts 2.4 m below the porch floor, at the level of the state's 1 m ground survey. The rear door starts 4.8 m below the porch floor, where the survey puts the ground, and stands in the stone base under the lower windows. The base wall reaches 5.9 m below the porch floor. Both doors need the site grade "national-theatre-apron-inset" in its form of 2026-12-24, which carries the surveyed shape of the ground. The Residenztheater, the adjacent corridor and the square retain independent map geometry.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 540 |
-| district | 2772 |
-| street | 11784 |
-| closeup | 15112 |
+| skyline | 642 |
+| district | 3397 |
+| street | 13698 |
+| closeup | 18322 |
 
-Source sha256:a0b33b7a90705c23f38a248cf7a73cbecc8e1df951c4d91ff9902586722a1c83. Runtime sha256:b69913ea5073c74d4f94f1e4aee0b81a0da0881e9d51c8f9764abdf7fa95c70e.
-
-[Native geographic placement review](native-placement-review.json)
+The [native geographic placement review](native-placement-review.json) describes the model before this change.

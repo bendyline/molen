@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.rizal_memorial_library_cebu",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1996781babcd9e7b8579b6eb2347f3abde58869d6740f5f9fcc2b76b8edec83a",
+  "sourceHash": "sha256:5671ad36d27ddf8ca53deb897f63d4f775479f529343d56a489c892316d08871",
+  "runtimeHash": "sha256:11aa0aae79e3936350ab5648eac3ed3ca687c59b056bbfa914b3025f42ea9308",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:87025fb2196d91faf74eb28ff78838b5a0264e839b8537708047e14500cdf28b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/blvd-front.png",
+      "shots/rear.png",
+      "shots/court.png",
+      "shots/stair-and-wing.png",
+      "shots/wing-balcony.png"
+    ],
+    "notes": "The old model was 3 m too low, its stairs ran the wrong way and it had plain rectangular windows in the court. The rebuilt one shows what the photographs show: five green arched windows under a frieze of cartouches and scrolls, the name on the parapet, a bracketed cornice, the balustraded terrace with urns and the seated Rizal group over an arched door, red stairs that start beside the door and turn at a landing, and wing fronts with an iron balcony and broken pediment. No holes or torn faces in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ec1da754be8235c3db04aaaab613a4698f449f1ecb482a4dd650c3e68c81ed27",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/blvd-front.png",
+      "shots/shared/rear.png",
+      "shots/shared/court.png",
+      "shots/shared/stair-and-wing.png",
+      "shots/shared/wing-balcony.png"
+    ],
+    "notes": "With the shared materials the walls are matt cream, the balusters and cornices lighter, the stairs brick red and the urns black with green plants. Window bars, brackets and balcony rails read clearly in the near frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6482b5023fe5628759b7f46e51a7feaf5d4b06c3f9319e18c6a498cc8d704645",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/blvd-front.png",
+      "medium-fi/rear.png",
+      "medium-fi/court.png",
+      "medium-fi/stair-and-wing.png",
+      "medium-fi/wing-balcony.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Court, green arches, red stairs and the two wing fronts stay visible at street and block distance, at noon and late, in both modes; the skyline level keeps the open court. The four transitions keep the outline and the colors."
+  },
+  "captureReportHash": "sha256:87025fb2196d91faf74eb28ff78838b5a0264e839b8537708047e14500cdf28b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the Rizal Memorial Library and Museum: court with terrace and double stairs, two wing fronts, outer sides, rear and roof",
+    "notes": "The court was fitted to three open photographs with its mapped width as scale; two persons at the door come out at the right size. Heights carry about five percent of error. Outer sides, rear and roof are not shown by any open photograph and repeat the windows of the court sides."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs from Wikimedia Commons for shape and color, OpenStreetMap for the outline of house and terrace."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f31b8da364051f54ab8410e0053f22c780341f6f6165aeb2139d4980c649aff3",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:262f47273ce0cbb96f2ae45418664775d600364fd22a1ec3aa672b86db0c6d87",
+        "bytes": 73424,
+        "gzipBytes": 11774,
+        "triangles": 838,
+        "cpuBytes": 71988,
+        "gpuBytes": 71988,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:61f0fbc4710b999843614d54658abd189b642dfc986e001301062fe98b290d45",
+        "bytes": 314424,
+        "gzipBytes": 66004,
+        "triangles": 3767,
+        "cpuBytes": 305816,
+        "gpuBytes": 305816,
+        "errorMeters": 3,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c0b3b9811fc8e529024643d6fc52eb91106500185d08494811a91adb24445d37",
+        "bytes": 1135160,
+        "gzipBytes": 246985,
+        "triangles": 12379,
+        "cpuBytes": 1131312,
+        "gpuBytes": 1131312,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:c0b3b9811fc8e529024643d6fc52eb91106500185d08494811a91adb24445d37",
+        "bytes": 1135160,
+        "gzipBytes": 246985,
+        "triangles": 12379,
+        "cpuBytes": 1131312,
+        "gpuBytes": 1131312,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/blvd-front.png, medium-fi/court.png, medium-fi/wing-balcony.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "Heights carry about five percent of error; no published height was found.",
+    "Outer sides, rear and roof are estimated; no open photograph shows them.",
+    "The scrolls of the frieze and the seated group are simplified; the left wing front mirrors the right one."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1996781babcd9e7b8579b6eb2347f3abde58869d6740f5f9fcc2b76b8edec83a",
+    "sourceHash": "sha256:5671ad36d27ddf8ca53deb897f63d4f775479f529343d56a489c892316d08871",
+    "runtimeHash": "sha256:11aa0aae79e3936350ab5648eac3ed3ca687c59b056bbfa914b3025f42ea9308",
+    "placementHash": "sha256:39ebc038c3beae772616e84248ac502ff02bd78e5e603fa83aa156ac38e8983d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "rizal.memorial.library.cebu",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:27638b1ceb0a1ccf9c6641b3dffa1a637085c2e496ba5ab264287eb20528fdbb",
+    "notes": "The model covers the mapped house and the mapped terrace with its stairs completely, faces Osmena Boulevard, crosses no road and leaves no generic building inside. Nothing floats on either terrain; the foundation reaches at least 1.5 m below the lowest ground at the rim. The two terrains differ from the door level by 1 to 1.3 m at most places, 2.8 m at one rear corner of the regional one."
+  }
+}

@@ -483,7 +483,7 @@ function gable(out, F, half, d0, d1, detail, y = EAVE, Y = RIDGE + 0.9) {
     const cope = [F.P(...p, d1 + 0.2), F.P(...q, d1 + 0.2), F.P(...q, d0 - 0.1), F.P(...p, d0 - 0.1)],
       face = [F.P(p[0], p[1] - 0.45, d1 + 0.2), F.P(q[0], q[1] - 0.45, d1 + 0.2), F.P(...q, d1 + 0.2), F.P(...p, d1 + 0.2)],
       under = [F.P(p[0], p[1] - 0.45, d1), F.P(q[0], q[1] - 0.45, d1), F.P(q[0], q[1] - 0.45, d1 + 0.2), F.P(p[0], p[1] - 0.45, d1 + 0.2)];
-    for (const [k, l] of [[cope, PALE], [face, PALE], [under, WARM]].slice(0, detail > 1 ? 3 : 2)) quad4(out, 'trim', ...(s > 0 ? k : k.slice().reverse()), l);
+    for (const [k, l] of [[cope, PALE], [face, PALE], [under, WARM]].slice(0, detail > 1 ? 3 : 2)) quad4(out, 'trim', ...(s > 0 ? k.slice().reverse() : k), l);
     quad4(out, 'stone', ...(s > 0 ? [F.P(half, y, d1), F.P(half, y, d0), F.P(half, slope(half), d0), F.P(half, slope(half), d1)] : [F.P(-half, y, d0), F.P(-half, y, d1), F.P(-half, slope(half), d1), F.P(-half, slope(half), d0)]), STONE);
     if (detail === 3)
       for (let i = 0; i < 11; i++) {

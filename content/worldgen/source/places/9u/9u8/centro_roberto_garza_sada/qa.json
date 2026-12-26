@@ -1,0 +1,164 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.centro_roberto_garza_sada",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b1f43319af6c5668e7d2ad61a1b83feb440c32e8af50993616a2e38498f3ce06",
+  "sourceHash": "sha256:7d796f42b2f9df0869c434c0fb47e68bbacb56ceabe8cd3328fbf859dd9782e6",
+  "runtimeHash": "sha256:50258bd5d5c363ebb250318f800743a26ac531ae3eb7f64e899170861442893b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c776184f3a0d4aa39fb65caa9413c08de828263b66638be9cd1d3b60fc3ace0e",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/plaza-side.png",
+      "shots/under-the-gate.png",
+      "shots/south-side.png",
+      "shots/west-end.png",
+      "shots/underside-steps.png"
+    ],
+    "notes": "The long block stands on two end supports. The cut on the plaza side is high at the east end, the cut on the south side is high at the west end, and the underside twists between them. The way under the building is open from both sides. The turntable shows no torn or missing faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e2b9b876311614cd6055ffc418e5d3233bb1534dd0b63244abdb82cff5712b96",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/plaza-side.png",
+      "shots/shared/under-the-gate.png",
+      "shots/shared/south-side.png",
+      "shots/shared/west-end.png",
+      "shots/shared/underside-steps.png"
+    ],
+    "notes": "With the shared materials the walls read as pale concrete with panel joints. The steps of the underside show as fine lines that fan out toward both cuts."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:17f1dd1f97834000bfda2a764a74f899a67cfff3d4ef492093c8ad5f11efbff4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/plaza-side.png",
+      "medium-fi/under-the-gate.png",
+      "medium-fi/south-side.png",
+      "medium-fi/west-end.png",
+      "medium-fi/underside-steps.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Both cuts and the open way are clear at street, block and skyline distance, at noon and late, in both modes. The far levels drop the steps, joints and slits; the four transitions keep the outline."
+  },
+  "captureReportHash": "sha256:c776184f3a0d4aa39fb65caa9413c08de828263b66638be9cd1d3b60fc3ace0e",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Centro Roberto Garza Sada exterior: concrete block, the two opposite cuts, the twisted stepped underside, window slits and end walls",
+    "notes": "The camera of an openly licensed photograph from the plaza was solved from the mapped length. The model seen from that point agrees with it in the cut, the slits, the end wall and the height. The south side follows a photograph taken during construction. In the plaza photograph a planted bank meets the cut about 23 m before the west corner; the model leaves that bank to the terrain, so there the cut stays open farther west. The west end and the roof are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three openly licensed photographs and a sketch by the architect for the appearance, the university magazine for published facts, OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f9439d255adea9cc28e2a0035afe3fec24b7d394759d0571afb583e1daed56c4",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:73cc9a4c77b062b486fe1231b747ce9e50f616b064f0ac940011038ea6ba044a",
+        "bytes": 6732,
+        "gzipBytes": 1900,
+        "triangles": 34,
+        "cpuBytes": 3012,
+        "gpuBytes": 3012,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:7c1caaeed74c9f63d62f3dd614fae8e349553a7fbd8f48e00e2ae37e91cadd64",
+        "bytes": 17792,
+        "gzipBytes": 4617,
+        "triangles": 162,
+        "cpuBytes": 12924,
+        "gpuBytes": 12924,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7b2db493bb2589910335c647756746f372c31c8dfc5a13225623ef5d3adcb4a4",
+        "bytes": 92244,
+        "gzipBytes": 21356,
+        "triangles": 1040,
+        "cpuBytes": 87312,
+        "gpuBytes": 87312,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:70f800d31e4f7c665642ba751b9dcd00ec626d38492e4bd2bd38d0267799a8fa",
+        "bytes": 137768,
+        "gzipBytes": 32877,
+        "triangles": 1424,
+        "cpuBytes": 135168,
+        "gpuBytes": 135168,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/plaza-side.png, shots/shared/under-the-gate.png, medium-fi/south-side.png, medium-fi/west-end.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "No open photograph shows the west end or the roof. The west end repeats the east end.",
+    "Heights are read from two photographs and are uncertain by about 1 m.",
+    "The entrances under the building, the interior stairs and the planted bank are left out.",
+    "Ground heights come from open terrain tiles, not a survey."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b1f43319af6c5668e7d2ad61a1b83feb440c32e8af50993616a2e38498f3ce06",
+    "sourceHash": "sha256:7d796f42b2f9df0869c434c0fb47e68bbacb56ceabe8cd3328fbf859dd9782e6",
+    "runtimeHash": "sha256:50258bd5d5c363ebb250318f800743a26ac531ae3eb7f64e899170861442893b",
+    "placementHash": "sha256:344bb80dda449515b5e649bdca8b4766d83e747450ae3a69b59c5fb225263dee",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "centro.roberto.garza.sada",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:8f520d843ea77e8a1fcaa137a2798656704ff5ca71a5eef80ad9556973f4c444",
+    "notes": "The plan follows the current outline of way 359672427 and replaces that building. The outline in the planet release lies about 1.6 m farther north-northwest, hence an overlap of 0.88. No mapped road runs through it. The front faces the plaza to the north-northwest, where the photograph shows it. The ground rises toward the southwest by about 7 m along the building, as the photographs show; both supports reach into the ground on both open terrains. At the northeast corner up to 1.8 m of plain wall shows below the plaza level of the model. The red dots along both sides are the open cuts."
+  }
+}

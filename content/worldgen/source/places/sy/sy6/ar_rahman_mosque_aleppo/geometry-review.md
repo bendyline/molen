@@ -1,9 +1,7 @@
 # Ar-Rahman Mosque geometry review
 
-The model preserves two square tall minarets, four smaller towers and a broad stepped metal dome. Bracketed crowns, detailed relief panels and the pale stone entry colonnade resolve closer.
+2026-12-25. The former model placed a dome in the middle of a square hall with a tower at each corner. The photographs show another building, so it was made again.
 
-All four tiers retain the paired minaret silhouette and contrasting dome profile. The near view separates doorway glazing from the warm stone walls and tall posts.
+The dome now stands over the eight-sided corner of a low arcade. The slab beside it has three bays of tiled balconies on each long side and two plain white walls with dark ornamental bands on the street end. Four small minarets stand on the slab and two tall ones at its far end. Steps and a row of eight small canopies lie along the main street.
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:95c537d1b2cf14f2bcfffcd6907eb2dca60845ab148100b041a4d54211e4cc4f`.
-
-The proposed placement remains a draft. Trace the hall and site limits around the published worship node. Check whether the mapped arterial-side entrance stair and six tower locations match the native terrain and current surroundings.
+The viewpoints of the photographs of 2008 and 2022 were calculated together with the main dimensions; most of the measured corners agree within 10 pixels in pictures 1,280 pixels wide. Foundations reach 3.4 m below the street because the ground falls to the south.

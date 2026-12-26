@@ -18,4 +18,4 @@ Approximate285m crest absolute level is a visualization estimate, informed by lo
 
 Full physical dam and connected spillway retained. Detached powerhouse/service buildings, distant foredam and reservoir/forest landscape are separate structures excluded. Surface finish, submerged profile, minor fittings, basin partition lengths, abutment taper and section variation are explicitly estimated; no photographs/figures/drawings used and no photographic fidelity claimed.
 
-Build: `node content/worldgen/source/places/u1/u1j/sorpe_dam/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 8044 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u1j/sorpe_dam/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 8008 triangles; 6 materials; no embedded photographs.

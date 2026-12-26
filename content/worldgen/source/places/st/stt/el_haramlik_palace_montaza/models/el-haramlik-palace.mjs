@@ -1,295 +1,909 @@
-/** Coastal Montaza palace with contrasting masonry, stacked loggias and a main campanile. */
-import {
-  beam,
-  sphere,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * Al-Haramlik Palace at Montaza: a square block of cream stone and red brick with three open
+ * loggia sides, a tall watch tower at one front corner, a belvedere at the other and two
+ * tiled pavilions at the back corners.
+ * +Z is the front with the long loggia, seen from the straight drive; +X is to its right.
+ */
 import {
   abox,
   facade,
   fbox,
-  gableRoof,
   opening,
+  pointedArch,
   quad4,
   rgb,
   roundArch,
   tri,
-  wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'stone_limestone', roughness: 0.88, metallic: 0 },
-  brick: { slot: 'wall', graph: 'brick_stack', roughness: 0.87, metallic: 0 },
-  roof: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.84, metallic: 0 },
-  marble: { slot: 'foundation', graph: 'stone_marble', roughness: 0.86, metallic: 0 },
-  paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.73, metallic: 0.12 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.37, metallic: 0.1 },
+  wall: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.88, metallic: 0 },
+  trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.86, metallic: 0 },
+  brick: { slot: 'wall', graph: 'brick', roughness: 0.88, metallic: 0 },
+  tile: { slot: 'wall', graph: 'tile_glazed', roughness: 0.5, metallic: 0 },
+  glass: { slot: 'trim', graph: 'metal_painted', roughness: 0.4, metallic: 0.12 },
+  clay: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.84, metallic: 0 },
+  roof: { slot: 'roof', graph: 'membrane', roughness: 0.86, metallic: 0 },
+  iron: { slot: 'trim', graph: 'metal_painted', roughness: 0.6, metallic: 0.15 },
 };
 
-const pale = rgb('d6c9ac');
-const warm = rgb('bcaf92');
-const trim = rgb('cfc2a7');
-const edge = rgb('e0d4bb');
-const brown = rgb('a27764');
-const darker = rgb('966c5a');
-const clay = rgb('ad755c');
-const tile = rgb('9d715d');
-const dark = rgb('56594d');
-const iron = rgb('596359');
-const marble = rgb('d5cdb8');
-const paving = rgb('a19d8a');
+const cream = rgb('e4dcc4');
+const pale = rgb('eee8d6');
+const shade = rgb('cfc5a9');
+const deep = rgb('b9ab8c');
+const red = rgb('a7685b');
+const redDark = rgb('8d5143');
+const clay = rgb('b5684a');
+const eaves = rgb('7d4436');
+const pane = rgb('3d454a');
+const gloom = rgb('5a5347');
+const green = rgb('8ca07b');
+const yellow = rgb('dfd6a6');
+const slate = rgb('8b959a');
+const deck = rgb('c2b9a1');
+const iron = rgb('474b4c');
 
-const levels = {
-  skyline: { bays: 3, arches: 2, bands: 0, stair: 4, lion: 0, fine: false },
-  district: { bays: 5, arches: 6, bands: 2, stair: 7, lion: 0, fine: false },
-  street: { bays: 7, arches: 10, bands: 4, stair: 10, lion: 8, fine: true },
-  closeup: { bays: 9, arches: 14, bands: 6, stair: 13, lion: 12, fine: true },
-};
+const HALF = [23.5, 25];
+const FOOT = -6.6;
+const FLOOR = { first: 4.3, second: 8, cornice: 12.1 };
+const PARAPET = 12.9;
 
-function elevation(out, F, width, height, options) {
-  const count = Math.max(2, Math.round((width * options.bays) / 32));
-  const bay = width / count;
-  for (let i = 0; i < count; i++) {
-    const u = (i + 0.5) * bay;
-    for (const y of [6.09, 13.2]) {
-      if (y + 3.2 >= height) continue;
-      opening(out, F, u, y, Math.min(2.29, bay * 0.45), 3.68, {
-        head: options.bays >= 9 ? 'round' : 'flat',
-        glassSlot: 'glass',
-        frameSlot: 'wall',
-        glass: dark,
-        frame: edge,
-        frameWidth: options.fine ? 0.18 : 0,
-        frameDepth: 0.21,
-        d: 0.05,
-        mullions: options.bays >= 9 ? 1 : 0,
-      });
-    }
-  }
-  for (let i = 0; i < options.bands; i++) {
-    const y = 5.1 + i * 2.83;
-    if (y + 0.32 > height) continue;
-    fbox(out, 'brick', F, 0, width, y, y + 0.29, 0.02, 0.067, brown);
-  }
-}
+const up = (out, slot, x0, x1, z0, z1, y, color) =>
+  quad4(out, slot, [x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], color);
 
-function palaceWing(out, volume, options) {
-  const [x0, x1, z0, z1, eaves, peak, tint] = volume;
-  abox(out, 'wall', [x0, 1.09, z0], [x1, eaves, z1], tint);
-  abox(
-    out,
-    'wall',
-    [x0 - 0.35, eaves - 0.33, z0 - 0.32],
-    [x1 + 0.35, eaves + 0.32, z1 + 0.32],
-    pale,
-  );
-  gableRoof(
-    out,
-    'roof',
-    [(x0 + x1) / 2, z0],
-    [(x0 + x1) / 2, z1],
-    x1 - x0,
-    eaves + 0.3,
-    peak,
-    clay,
-    {
-      overhang: 0.4,
-      endSlot: 'wall',
-      endColor: pale,
-    },
-  );
-  const walls = [
-    [facade([x0, z1], [1, 0]), x1 - x0],
-    [facade([x1, z1], [0, -1]), z1 - z0],
-    [facade([x1, z0], [-1, 0]), x1 - x0],
-    [facade([x0, z0], [0, 1]), z1 - z0],
+/** Square hipped roof with a thin eaves board under it and a mast on top. */
+function hip(out, x, z, half, y, rise, mast, lv, base) {
+  const c = [
+    [x - half, y, z + half],
+    [x + half, y, z + half],
+    [x + half, y, z - half],
+    [x - half, y, z - half],
   ];
-  for (const [F, run] of walls) elevation(out, F, run, eaves, options);
+  const top = [x, y + rise, z];
+  for (let i = 0; i < 4; i++) tri(out, 'clay', c[i], c[(i + 1) % 4], top, clay);
+  quad4(out, 'trim', c[3], c[2], c[1], c[0], eaves);
+  if (lv > 1) {
+    for (let i = 0; i < 4; i++) beam(out, 'trim', c[i], c[(i + 1) % 4], 0.16, 0.16, eaves);
+    // Raking struts between the wall and the eaves.
+    const n = lv > 2 ? 5 : 3;
+    for (const [ax, az] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ])
+      for (let k = 0; k < n && base; k++) {
+        const s = base * (-0.85 + (1.7 * k) / (n - 1));
+        const at = (r, h) => [x + ax * r + az * s, y + h, z + az * r + ax * s];
+        beam(out, 'trim', at(base, -0.7), at(half - 0.15, -0.06), 0.14, 0.14, redDark);
+      }
+  }
+  if (mast)
+    beam(
+      out,
+      'iron',
+      [x, y + rise - 0.1, z],
+      [x, y + rise + mast, z],
+      lv > 1 ? 0.1 : 0.16,
+      lv > 1 ? 0.1 : 0.16,
+      iron,
+    );
 }
 
-function portalArch(out, F, u, half, spring, wallTop, depth, color, options, archTrim = true) {
-  const arc = roundArch(half, options.arches);
-  for (let i = 0; i < arc.length - 1; i++) {
-    const [x0, y0] = arc[i];
-    const [x1, y1] = arc[i + 1];
-    quad4(
+/** Crenellated wall top along a facade frame. */
+function battlement(out, F, u0, u1, y, height, lv, color = pale, proud = 0.12) {
+  fbox(out, 'trim', F, u0, u1, y, y + height * 0.5, -0.35, proud, color);
+  if (lv < 1) return;
+  const pitch = lv > 2 ? 1.05 : lv > 1 ? 1.45 : 2.4;
+  const n = Math.max(2, Math.round((u1 - u0) / pitch));
+  const w = (u1 - u0) / n;
+  for (let k = 0; k < n; k++)
+    fbox(
       out,
-      'wall',
-      F.P(u + x0, spring + y0),
-      F.P(u + x1, spring + y1),
-      F.P(u + x1, wallTop),
-      F.P(u + x0, wallTop),
+      'trim',
+      F,
+      u0 + (k + 0.2) * w,
+      u0 + (k + 0.8) * w,
+      y + height * 0.45,
+      y + height,
+      -0.3,
+      proud - 0.04,
       color,
     );
-    if (options.fine) {
+}
+
+/** Row of small corbel arches under a projecting edge. */
+function corbels(out, F, u0, u1, y0, y1, proud, lv, color = cream) {
+  if (lv < 2) return;
+  const n = Math.max(3, Math.round((u1 - u0) / (lv > 2 ? 0.62 : 1.3)));
+  const w = (u1 - u0) / n;
+  for (let k = 0; k <= n; k++)
+    fbox(out, 'trim', F, u0 + k * w - 0.13, u0 + k * w + 0.13, y0, y1, -0.05, proud, color, {
+      bottom: true,
+    });
+}
+
+function band(out, F, u0, u1, y, height, proud, color = pale, slot = 'trim') {
+  fbox(out, slot, F, u0, u1, y, y + height, -0.05, proud, color, { bottom: true });
+}
+
+function patch(out, slot, F, u0, u1, y0, y1, d, color) {
+  quad4(out, slot, F.P(u0, y0, d), F.P(u1, y0, d), F.P(u1, y1, d), F.P(u0, y1, d), color);
+}
+
+function window(out, F, u, y, w, h, lv, options = {}) {
+  opening(out, F, u, y, w, h, {
+    glass: pane,
+    frame: pale,
+    frameWidth: lv > 1 ? 0.2 : 0,
+    frameDepth: 0.12,
+    sill: lv > 1,
+    d: options.d ?? 0.05,
+    ...options,
+  });
+}
+
+/** Two slim lights below one arch, with a column between them. */
+function twin(out, F, u, y, w, h, lv, head, d = 0) {
+  if (lv < 2) {
+    window(out, F, u, y, w * 0.8, h * 0.8, lv, { d: d + 0.06 });
+    return;
+  }
+  opening(out, F, u, y - 0.2, w + 0.5, h + 0.75, {
+    head,
+    rise: head === 'pointed' ? (w + 0.5) * 0.62 : undefined,
+    glassSlot: 'trim',
+    glass: pale,
+    frame: cream,
+    frameWidth: 0.24,
+    frameDepth: d + 0.2,
+    d: d + 0.05,
+  });
+  for (const s of [-1, 1])
+    opening(out, F, u + s * w * 0.25, y, w * 0.4, h * 0.82, {
+      head,
+      glass: pane,
+      frameWidth: 0,
+      d: d + 0.1,
+    });
+}
+
+/** Wall with arched openings: front, back, jambs and soffits. Openings: [u, half, sill, spring, head]. */
+function archedWall(out, F, length, y0, y1, thick, openings, color) {
+  const both = (points) => {
+    quad4(out, 'wall', ...points.map(([u, y]) => F.P(u, y, 0)), color);
+    quad4(out, 'wall', ...points.map(([u, y]) => F.P(u, y, -thick)).reverse(), shade);
+  };
+  let from = 0;
+  for (const [u, half, sill, spring, head] of openings) {
+    both([
+      [from, y0],
+      [u - half, y0],
+      [u - half, y1],
+      [from, y1],
+    ]);
+    if (sill > y0)
+      both([
+        [u - half, y0],
+        [u + half, y0],
+        [u + half, sill],
+        [u - half, sill],
+      ]);
+    for (let i = 0; i + 1 < head.length; i++) {
+      const [a, b] = [head[i], head[i + 1]];
+      both([
+        [u + a[0], spring + a[1]],
+        [u + b[0], spring + b[1]],
+        [u + b[0], y1],
+        [u + a[0], y1],
+      ]);
       quad4(
         out,
         'wall',
-        F.P(u + x0, spring + y0, -depth),
-        F.P(u + x1, spring + y1, -depth),
-        F.P(u + x1, spring + y1),
-        F.P(u + x0, spring + y0),
-        warm,
+        F.P(u + a[0], spring + a[1], -thick),
+        F.P(u + b[0], spring + b[1], -thick),
+        F.P(u + b[0], spring + b[1], 0),
+        F.P(u + a[0], spring + a[1], 0),
+        shade,
       );
-      if (archTrim)
-        quad4(
-          out,
-          'wall',
-          F.P(u + x0, spring + y0, 0.08),
-          F.P(u + x1, spring + y1, 0.08),
-          F.P(u + 1.12 * x1, spring + 1.12 * y1, 0.08),
-          F.P(u + 1.12 * x0, spring + 1.12 * y0, 0.08),
-          edge,
-        );
     }
+    for (const s of [-1, 1]) {
+      const q = [
+        F.P(u + s * half, sill, 0),
+        F.P(u + s * half, sill, -thick),
+        F.P(u + s * half, spring, -thick),
+        F.P(u + s * half, spring, 0),
+      ];
+      quad4(out, 'wall', ...(s < 0 ? q : q.reverse()), shade);
+    }
+    from = u + half;
   }
+  both([
+    [from, y0],
+    [length, y0],
+    [length, y1],
+    [from, y1],
+  ]);
 }
 
-function loggias(out, options) {
-  const F = facade([0, 27.43], [1, 0]);
-  const start = -16.9;
-  const end = 18.26;
-  const count = options.bays > 6 ? 7 : 5;
-  const pitch = (end - start) / count;
-  const half = pitch * 0.427;
-  fbox(out, 'marble', F, start - 0.75, end + 0.65, 0.0, 4.13, -4.35, 2.43, warm);
-  for (const [base, spring, top] of [
-    [4.09, 9.1, 12.91],
-    [13.26, 17.35, 20.91],
-  ]) {
-    for (let i = 0; i < count; i++) {
-      const u = start + (i + 0.5) * pitch;
-      const slot = base > 10 ? 'brick' : 'wall';
-      const color = base > 10 ? brown : pale;
-      const first = u - pitch / 2;
-      const last = u + pitch / 2;
-      fbox(out, 'wall', F, first + 0.012, u - half, base, top, -0.88, 0.24, pale);
-      fbox(out, 'wall', F, u + half, last - 0.012, base, top, -0.88, 0.24, pale);
-      portalArch(out, F, u, half, spring, top, 0.88, color, options);
-      if (options.fine && base > 10) {
-        fbox(out, slot, F, u - half, u + half, base + 0.12, base + 0.62, -1.4, -0.13, color);
-        for (let j = 0; j < 5; j++) {
-          const x = u - half + ((j + 0.5) * 2 * half) / 5;
-          fbox(out, 'trim', F, x - 0.041, x + 0.041, base + 0.62, base + 1.66, -0.05, 0.018, iron);
-        }
-        fbox(out, 'trim', F, u - half, u + half, base + 1.65, base + 1.73, -0.06, 0.03, iron);
-      }
-    }
-    fbox(out, 'wall', F, start - 0.25, end + 0.23, top - 0.32, top + 0.48, -4.3, 0.49, edge);
-  }
-  for (let i = 0; i < options.stair; i++) {
-    const t = i / options.stair;
-    const z = 29.56 + t * 9.84;
-    const h = 4.1 - t * 3.71;
-    abox(
+function rail(out, F, u0, u1, y, lv, d = -0.08) {
+  fbox(out, 'trim', F, u0, u1, y + 0.78, y + 0.92, d - 0.12, d + 0.12, pale, { bottom: true });
+  const n = Math.max(2, Math.round((u1 - u0) / (lv > 2 ? 0.42 : 1.3)));
+  for (let k = 0; k <= n; k++) {
+    const u = u0 + ((u1 - u0) * k) / n;
+    fbox(
       out,
-      'marble',
-      [-6.8 - t * 0.91, 0, z],
-      [7.0 + t * 0.72, h, z + 9.91 / options.stair],
-      marble,
+      'trim',
+      F,
+      Math.max(u0, u - 0.09),
+      Math.min(u1, u + 0.09),
+      y,
+      y + 0.8,
+      d - 0.08,
+      d + 0.08,
+      cream,
     );
   }
 }
 
-function pyramid(out, x, z, radius, base, top, color) {
-  const ring = [
-    [x - radius, base, z + radius],
-    [x + radius, base, z + radius],
-    [x + radius, base, z - radius],
-    [x - radius, base, z - radius],
-  ];
-  for (let i = 0; i < ring.length; i++)
-    tri(out, 'roof', ring[i], ring[(i + 1) % ring.length], [x, top, z], color);
+/**
+ * One loggia side: `F` runs along its outer face, `bays` arches on the ground, a colonnade above
+ * and, on the top floor, wide round arches at both ends with a tiled pent roof between them.
+ */
+function loggia(out, F, length, bays, ends, lv) {
+  const w = length / bays;
+  const { first, second, cornice } = FLOOR;
+  const back = -3.2;
+  const inner = [ends * w, (bays - ends) * w];
+  if (lv < 2) {
+    patch(out, 'wall', F, 0, length, FOOT, cornice, 0, cream);
+    if (!lv) {
+      patch(out, 'glass', F, 0.6, length - 0.6, 0.6, 3.4, 0.08, gloom);
+      patch(out, 'glass', F, 0.6, length - 0.6, 5.2, 7.4, 0.08, gloom);
+      patch(out, 'glass', F, 0.8, length - 0.8, 8.8, 11, 0.08, gloom);
+    } else
+      for (let k = 0; k < bays; k++) {
+        const u = (k + 0.5) * w;
+        patch(out, 'glass', F, u - w * 0.34, u + w * 0.34, 0.2, 3.3, 0.06, gloom);
+        patch(out, 'glass', F, u - w * 0.4, u + w * 0.4, 5.2, 7.3, 0.06, gloom);
+        patch(out, 'glass', F, u - w * 0.36, u + w * 0.36, 8.8, 11, 0.06, gloom);
+      }
+  } else {
+    const steps = lv > 2 ? 8 : 5;
+    const half = w * 0.36;
+    archedWall(
+      out,
+      F,
+      length,
+      -0.3,
+      first,
+      0.55,
+      Array.from({ length: bays }, (_, k) => [
+        (k + 0.5) * w,
+        half,
+        -0.3,
+        1.75,
+        pointedArch(half, half * 1.15, steps),
+      ]),
+      cream,
+    );
+    // Floors, back wall with doors, and the ceiling of the top floor.
+    const back0 = F.P(0, 0, back);
+    const B = facade([back0[0], back0[2]], F.along);
+    patch(out, 'wall', B, 0, length, -0.3, cornice, 0, shade);
+    for (let k = 0; k < bays; k++)
+      for (const y of [0, first + 0.3, second + 0.3])
+        patch(out, 'glass', B, (k + 0.5) * w - 0.6, (k + 0.5) * w + 0.6, y, y + 2.6, 0.06, pane);
+    for (const y of [first, second])
+      fbox(out, 'trim', F, 0, length, y - 0.12, y + 0.24, back, 0.16, pale, { bottom: true });
+    fbox(out, 'trim', F, 0, length, cornice - 0.2, cornice, back, 0.05, shade, { bottom: true });
+    // First floor: slim columns in pairs, lintel and balustrade.
+    fbox(out, 'trim', F, 0, length, second - 0.62, second - 0.12, -0.5, 0, cream, { bottom: true });
+    for (let k = 0; k <= bays; k++)
+      for (const s of k === 0 || k === bays ? [0] : [-0.24, 0.24]) {
+        const u = Math.min(length - 0.2, Math.max(0.2, k * w + s));
+        fbox(out, 'trim', F, u - 0.12, u + 0.12, first + 0.2, second - 0.6, -0.38, -0.12, pale);
+        if (lv > 2)
+          fbox(
+            out,
+            'trim',
+            F,
+            u - 0.19,
+            u + 0.19,
+            second - 0.86,
+            second - 0.6,
+            -0.44,
+            -0.05,
+            cream,
+            { bottom: true },
+          );
+      }
+    rail(out, F, 0, length, first + 0.24, lv);
+    rail(out, F, 0, length, second + 0.24, lv);
+    // Top floor: wide round arches at the ends.
+    const r = w * 0.4;
+    for (const [a, n] of [
+      [0, ends],
+      [inner[1], ends],
+    ]) {
+      const p = F.P(a, 0, 0);
+      const E = facade([p[0], p[2]], F.along);
+      archedWall(
+        out,
+        E,
+        n * w,
+        second + 0.2,
+        cornice,
+        0.5,
+        Array.from({ length: n }, (_, k) => [
+          (k + 0.5) * w,
+          r,
+          second + 0.2,
+          9.5,
+          roundArch(r, steps),
+        ]),
+        cream,
+      );
+      if (lv > 2)
+        for (let k = 0; k < n; k++)
+          opening(out, E, (k + 0.5) * w, 9.4, 2 * r + 0.1, r + 0.15, {
+            head: 'round',
+            glass: gloom,
+            d: -3.1,
+            frame: red,
+            frameWidth: 0.2,
+            frameDepth: 0.07,
+            sill: false,
+          });
+    }
+    // Middle: columns below a tiled pent roof, brick wall above it.
+    for (let k = ends; k <= bays - ends; k++)
+      fbox(out, 'trim', F, k * w - 0.14, k * w + 0.14, second + 0.2, 10.5, -0.4, -0.12, pale);
+    const [a, b] = inner;
+    quad4(
+      out,
+      'clay',
+      F.P(a, 10.35, 0.75),
+      F.P(b, 10.35, 0.75),
+      F.P(b, 11.15, -0.9),
+      F.P(a, 11.15, -0.9),
+      clay,
+    );
+    quad4(
+      out,
+      'trim',
+      F.P(b, 10.25, 0.75),
+      F.P(a, 10.25, 0.75),
+      F.P(a, 11, -0.9),
+      F.P(b, 11, -0.9),
+      eaves,
+    );
+    patch(out, 'trim', F, a, b, 10.25, 10.35, 0.75, eaves);
+    patch(out, 'brick', F, a, b, 10.9, cornice, -0.88, red);
+    fbox(out, 'trim', F, a, b, cornice - 0.2, cornice, -0.95, 0, pale, { bottom: true });
+  }
+  if (lv === 1)
+    fbox(out, 'clay', F, inner[0], inner[1], 10.4, 10.8, 0, 0.8, clay, { bottom: true });
+  // Brick frieze and battlement above the ends.
+  if (lv)
+    for (const [a, b] of [
+      [0, inner[0]],
+      [inner[1], length],
+    ])
+      patch(out, 'brick', F, a + 0.2, b - 0.2, cornice - 0.62, cornice - 0.08, 0.05, red);
+  battlement(out, F, 0, length, cornice, PARAPET - cornice + 0.25, lv);
+  // Small tiled turrets where the pent roof ends.
+  for (const u of inner) {
+    const [x, , z] = F.P(u, 0, -0.75);
+    const y1 = 14;
+    abox(out, 'wall', [x - 0.95, lv > 1 ? 10.6 : 11, z - 0.95], [x + 0.95, y1, z + 0.95], cream, {
+      bottom: true,
+    });
+    if (lv > 1) {
+      for (const G of around(x, z, 0.95)) {
+        patch(out, 'brick', G, 0.25, 1.65, 12.3, 13.7, 0.04, red);
+        window(out, G, 0.95, 12.5, 0.55, 0.95, 1, { d: 0.08 });
+      }
+    }
+    hip(out, x, z, 1.55, y1, 0.75, lv ? 2.6 : 0, Math.min(lv, 1), 0);
+  }
 }
 
-function campanile(out, x, z, half, y, options, principal) {
-  const ring = [
-    [x - half, z + half],
-    [x + half, z + half],
-    [x + half, z - half],
-    [x - half, z - half],
+/** The four facade frames round a square, each seen from outside: front, right, back, left. */
+function around(x, z, hx, hz = hx) {
+  return [
+    facade([x - hx, z + hz], [1, 0]),
+    facade([x + hx, z + hz], [0, -1]),
+    facade([x + hx, z - hz], [-1, 0]),
+    facade([x - hx, z - hz], [0, 1]),
   ];
-  const shaft = y - 10.36;
-  abox(out, 'brick', [x - half, 1.02, z - half], [x + half, shaft, z + half], brown);
-  for (const height of options.bands
-    ? [6.1, shaft - 12.8, shaft - 6.5, shaft - 0.35]
-    : [shaft - 6.5, shaft - 0.35]) {
-    abox(
-      out,
-      'wall',
-      [x - half - 0.31, height, z - half - 0.31],
-      [x + half + 0.31, height + 0.63, z + half + 0.31],
-      pale,
-    );
-  }
-  const bay = half * 0.626;
-  for (let i = 0; i < ring.length; i++) {
-    const F = wallFace(ring[i], ring[(i + 1) % ring.length]);
-    const w = F.length;
-    if (options.fine) {
-      for (const u of [0.56, w - 0.59]) {
-        fbox(out, 'wall', F, u - 0.15, u + 0.15, 2.35, shaft - 0.82, 0.025, 0.31, trim);
-      }
-      for (const floor of [13.2, shaft - 10.77]) {
-        opening(out, F, w / 2, floor, 2.25, 4.89, {
+}
+
+/** Watch tower with its corner block at the left end of the front. */
+function watchTower(out, lv) {
+  const [x0, x1, z0, z1] = [-HALF[0], -14.4, 15.6, HALF[1]];
+  const [cx, cz] = [(x0 + x1) / 2, (z0 + z1) / 2];
+  const [hx, hz] = [(x1 - x0) / 2, (z1 - z0) / 2];
+  abox(out, 'wall', [x0, FOOT, z0], [x1, 14.7, z1], cream, { bottom: false });
+  const sides = around(cx, cz, hx, hz);
+  sides.forEach((F, i) => {
+    const length = i % 2 ? 2 * hz : 2 * hx;
+    const outer = i === 0 || i === 3;
+    if (lv) {
+      band(out, F, 0, length, FLOOR.first - 0.1, 0.25, 0.14);
+      if (lv > 1) band(out, F, 0, length, FLOOR.second - 0.1, 0.2, 0.12);
+    }
+    if (outer && lv) {
+      const m = length / 2;
+      opening(out, F, m, 0.1, lv > 1 ? 2.3 : 2, 3.4, {
+        head: 'pointed',
+        rise: 1.4,
+        glass: pane,
+        frame: pale,
+        frameWidth: lv > 1 ? 0.3 : 0,
+        sill: false,
+        d: 0.05,
+      });
+      for (const s of [-1.3, 1.3]) window(out, F, m + s, 5.1, 1.2, 2.2, lv);
+      for (const s of [-1.2, 0, 1.2]) window(out, F, m + s, 8.7, 0.8, 1.9, lv);
+      // Pent roof on brackets over the triple window, then an open gallery of two arches.
+      quad4(
+        out,
+        'clay',
+        F.P(m - 2.3, 10.95, 0.95),
+        F.P(m + 2.3, 10.95, 0.95),
+        F.P(m + 2.3, 11.45, 0),
+        F.P(m - 2.3, 11.45, 0),
+        clay,
+      );
+      quad4(
+        out,
+        'trim',
+        F.P(m + 2.3, 10.9, 0.95),
+        F.P(m - 2.3, 10.9, 0.95),
+        F.P(m - 2.3, 11.1, 0),
+        F.P(m + 2.3, 11.1, 0),
+        eaves,
+      );
+      const side = i === 0 ? 1.6 : -1.6;
+      for (const s of [-1.05, 1.05])
+        opening(out, F, m + side + s, 11.9, 1.6, 2.1, {
           head: 'round',
-          glassSlot: 'glass',
-          frameSlot: 'wall',
-          glass: dark,
-          frame: edge,
-          frameWidth: 0.17,
-          frameDepth: 0.33,
-          d: 0.058,
+          glass: gloom,
+          frame: pale,
+          frameWidth: lv > 1 ? 0.22 : 0,
+          d: 0.05,
+          sill: false,
         });
-      }
+      if (lv > 1) rail(out, F, m + side - 2.1, m + side + 2.1, 11.6, lv, 0.3);
+    } else if (outer) {
+      patch(out, 'glass', F, length * 0.3, length * 0.7, 0.4, 3.2, 0.08, pane);
+      patch(out, 'glass', F, length * 0.3, length * 0.7, 5.2, 7.2, 0.08, pane);
+      patch(out, 'glass', F, length * 0.3, length * 0.7, 8.8, 10.6, 0.08, pane);
     }
-    const spring = shaft + 3.32;
-    const top = y - 3.79;
-    fbox(out, 'wall', F, 0.005, w / 2 - bay, shaft - 0.05, top, -0.9, 0.04, pale);
-    fbox(out, 'wall', F, w / 2 + bay, w - 0.005, shaft - 0.05, top, -0.9, 0.04, pale);
-    portalArch(out, F, w / 2, bay, spring, top, 0.73, pale, options, false);
+  });
+  // Tiled eaves round the inner corner and the terrace with its balustrade.
+  const e = 1.25;
+  const roofRing = [
+    [x0 + 5.4, z1 + e],
+    [x1 + e, z1 + e],
+    [x1 + e, z0 - e],
+    [x0 + 3, z0 - e],
+  ];
+  const innerRing = [
+    [x0 + 5.4, z1 - 0.2],
+    [x1 - 0.2, z1 - 0.2],
+    [x1 - 0.2, z0 + 0.2],
+    [x0 + 3, z0 + 0.2],
+  ];
+  for (let i = 0; i < 3; i++) {
+    const [a, b, c, d] = [roofRing[i], roofRing[i + 1], innerRing[i + 1], innerRing[i]];
+    quad4(
+      out,
+      'clay',
+      [a[0], 14.5, a[1]],
+      [b[0], 14.5, b[1]],
+      [c[0], 15.25, c[1]],
+      [d[0], 15.25, d[1]],
+      clay,
+    );
+    quad4(
+      out,
+      'trim',
+      [b[0], 14.42, b[1]],
+      [a[0], 14.42, a[1]],
+      [d[0], 14.6, d[1]],
+      [c[0], 14.6, c[1]],
+      eaves,
+    );
   }
+  abox(out, 'wall', [x0 + 0.1, 14.6, z0 + 0.1], [x1 - 0.1, 15.5, z1 - 0.1], cream, {
+    bottom: false,
+  });
+  if (lv > 1)
+    for (const [i, F] of sides.entries()) {
+      const length = i % 2 ? 2 * hz : 2 * hx;
+      if (i === 0) rail(out, F, 5.4, length - 0.1, 15.5, lv, -0.25);
+      else if (i === 3) rail(out, F, 0.1, length - 5.5, 15.5, lv, -0.25);
+      else rail(out, F, 0.1, length - 0.1, 15.5, lv, -0.25);
+    }
+  // Stepped corbel gallery that carries the shaft over the corner.
+  const [tx, tz, r] = [x0 + 2.55, z1 - 2.55, 2.65];
+  if (lv)
+    for (const [k, [dy, d]] of [
+      [13.2, 0.25],
+      [13.9, 0.45],
+      [14.6, 0.6],
+    ].entries()) {
+      const s = r + d;
+      abox(out, 'trim', [tx - s, dy, tz - s], [tx + s, dy + 0.75, tz + s], k % 2 ? pale : cream, {
+        bottom: true,
+      });
+    }
+  // Shaft.
+  abox(out, 'wall', [tx - r, 14, tz - r], [tx + r, 26, tz + r], cream, { bottom: false });
+  const shaft = around(tx, tz, r);
+  for (const F of shaft) {
+    if (lv) {
+      band(out, F, 0, 2 * r, 21.3, 0.5, 0.05, slate, 'tile');
+      for (const y of lv > 1 ? [17, 19.6, 22.6] : [19, 22.6])
+        for (const s of [-0.38, 0.38])
+          window(out, F, r + s, y, 0.42, 1.25, Math.min(lv, 1), {
+            head: lv > 1 ? 'round' : 'flat',
+          });
+      if (lv > 1) band(out, F, 0, 2 * r, 16.2, 0.22, 0.12);
+    }
+    corbels(out, F, 0, 2 * r, 25.3, 26.7, 0.55, lv);
+  }
+  const g = r + 0.6;
+  abox(out, 'trim', [tx - g, 26.6, tz - g], [tx + g, 27.5, tz + g], pale);
+  for (const F of around(tx, tz, g)) {
+    battlement(out, F, 0, 2 * g, 27.5, 0.95, lv, pale, 0);
+    if (lv > 1) corbels(out, F, 0.1, 2 * g - 0.1, 26.75, 27.4, 0.12, lv, shade);
+  }
+  // Belvedere stage with tall arched windows, brick piers and half canopies.
+  const b = 2.0;
+  abox(out, 'wall', [tx - b, 27.4, tz - b], [tx + b, 33, tz + b], cream, { bottom: false });
+  for (const F of around(tx, tz, b)) {
+    if (lv) {
+      for (const u of [0.05, 2 * b - 0.75])
+        patch(out, 'brick', F, u, u + 0.7, 28, 31.2, 0.045, red);
+      opening(out, F, b, 28.2, 1.9, 3.1, {
+        head: 'round',
+        glass: rgb('6f8791'),
+        frame: pale,
+        frameWidth: lv > 1 ? 0.22 : 0,
+        d: 0.05,
+        mullions: lv > 1 ? 2 : 0,
+        sill: false,
+      });
+    }
+    if (lv > 1) {
+      quad4(
+        out,
+        'clay',
+        F.P(0.2, 30.9, 0.75),
+        F.P(2 * b - 0.2, 30.9, 0.75),
+        F.P(2 * b - 0.5, 31.75, 0),
+        F.P(0.5, 31.75, 0),
+        clay,
+      );
+      quad4(
+        out,
+        'trim',
+        F.P(2 * b - 0.2, 30.85, 0.75),
+        F.P(0.2, 30.85, 0.75),
+        F.P(0.5, 31.1, 0),
+        F.P(2 * b - 0.5, 31.1, 0),
+        eaves,
+      );
+      corbels(out, F, 0, 2 * b, 32.2, 33.1, 0.3, lv);
+    }
+  }
+  const t = 2.4;
+  abox(out, 'trim', [tx - t, 33, tz - t], [tx + t, 34.7, tz + t], pale);
+  for (const F of around(tx, tz, t)) battlement(out, F, 0, 2 * t, 34.7, 1, lv, pale, 0.05);
+  // Iron crown and mast.
+  const w = lv > 1 ? 0.12 : 0.2;
+  beam(out, 'iron', [tx, 34.6, tz], [tx, 41.3, tz], w, w, iron);
+  if (lv > 1)
+    for (const [ax, az] of [
+      [1, 1],
+      [-1, 1],
+      [1, -1],
+      [-1, -1],
+    ]) {
+      const at = (q, y) => [tx + ax * q, y, tz + az * q];
+      beam(out, 'iron', at(2.1, 34.7), at(1.9, 36.6), 0.09, 0.09, iron);
+      beam(out, 'iron', at(1.9, 36.5), at(0.15, 37.7), 0.08, 0.08, iron);
+      beam(out, 'iron', at(2.3, 35.4), at(2.6, 37.1), 0.1, 0.1, iron);
+    }
+}
+
+/** Belvedere block at the right end of the front. */
+function belvedere(out, lv) {
+  const [x0, x1, z0, z1] = [13.9, HALF[0], 10.6, HALF[1]];
+  const top = 16.6;
+  abox(out, 'wall', [x0, FOOT, z0], [x1, top, z1], cream, { bottom: false });
+  const [cx, cz, hx, hz] = [(x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2];
+  around(cx, cz, hx, hz).forEach((F, i) => {
+    const length = i % 2 ? 2 * hz : 2 * hx;
+    const outer = i < 2;
+    if (lv && outer) {
+      for (const y of [FLOOR.first, FLOOR.second, FLOOR.cornice])
+        band(out, F, 0, length, y - 0.1, 0.22, 0.13);
+      const bays = i ? [2.7, 7, 11.6] : [2.4, 6.9];
+      for (const [k, u] of bays.entries()) {
+        opening(out, F, u, 0.2, lv > 1 ? 1.9 : 1.6, 3.2, {
+          head: 'pointed',
+          rise: 1.2,
+          glass: pane,
+          frame: pale,
+          frameWidth: lv > 1 ? 0.26 : 0,
+          sill: false,
+          d: 0.05,
+        });
+        for (const s of lv > 1 ? [-0.7, 0.7] : [0])
+          window(out, F, u + s, 5.1, lv > 1 ? 0.95 : 1.8, 2.1, lv);
+        if (k === bays.length - 1 && i) {
+          // Brick field with a tall round-headed window beside the side loggia.
+          patch(out, 'brick', F, u - 2.1, u + 2.1, 8.3, 11.9, 0.04, red);
+          twin(out, F, u, 8.8, 1.5, 2.2, lv, 'round', 0.04);
+        } else
+          for (const s of lv > 1 ? [-0.85, 0, 0.85] : [0])
+            window(out, F, u + s, 8.7, lv > 1 ? 0.6 : 1.8, 1.9, lv);
+      }
+      // Tiled pent roofs on both sides of the corner.
+      const [p, q] = i ? [0.2, 5] : [length - 5, length - 0.2];
+      quad4(
+        out,
+        'clay',
+        F.P(p, 10.95, 1),
+        F.P(q, 10.95, 1),
+        F.P(q, 11.5, 0),
+        F.P(p, 11.5, 0),
+        clay,
+      );
+      quad4(
+        out,
+        'trim',
+        F.P(q, 10.88, 1),
+        F.P(p, 10.88, 1),
+        F.P(p, 11.1, 0),
+        F.P(q, 11.1, 0),
+        eaves,
+      );
+      // Upper floor: large round window in the tower, balcony window beside it.
+      const tower = i ? 2.9 : length - 2.9;
+      const other = i ? 9.5 : 2.6;
+      opening(out, F, tower, 12.8, 2.7, 2.6, {
+        head: 'round',
+        glass: pane,
+        frame: pale,
+        frameWidth: lv > 1 ? 0.3 : 0,
+        d: 0.05,
+      });
+      for (const s of [-0.6, 0.6]) window(out, F, other + s, 12.9, 0.85, 1.9, lv);
+      if (lv > 1) {
+        rail(out, F, other - 1.6, other + 1.6, 12.2, lv, 0.45);
+        fbox(out, 'trim', F, other - 1.6, other + 1.6, 12, 12.22, 0, 0.6, pale, { bottom: true });
+        for (const u of [0.05, length * (i ? 0.62 : 0.42)])
+          patch(out, 'brick', F, u, u + 0.9, 14.9, 16.4, 0.045, red);
+      }
+    } else if (outer) {
+      for (const y of [0.4, 5.1, 8.7, 12.9])
+        patch(out, 'glass', F, length * 0.22, length * 0.78, y, y + 1.9, 0.08, pane);
+    }
+    battlement(out, F, 0, length, top, 1, lv);
+  });
+  // Open belvedere: tiled frieze, columns, hipped roof.
+  const [tx, tz, r] = [x1 - 2.9, z1 - 2.9, 2.95];
+  abox(out, 'wall', [tx - r, top, tz - r], [tx + r, 18.4, tz + r], cream, { bottom: false });
+  for (const F of around(tx, tz, r)) {
+    if (lv) band(out, F, 0, 2 * r, 17.5, 0.55, 0.04, green, 'tile');
+    if (lv > 1) {
+      rail(out, F, 0.15, 2 * r - 0.15, 18.4, lv, -0.2);
+      const n = 4;
+      for (let k = 0; k < n; k++) {
+        const u = 0.35 + (k * (2 * r - 0.7)) / n;
+        fbox(out, 'trim', F, u - 0.15, u + 0.15, 18.4, 20.6, -0.5, -0.2, pale);
+      }
+      fbox(out, 'trim', F, 0.1, 2 * r - 0.1, 20.5, 21.3, -0.6, -0.1, cream, { bottom: true });
+    } else if (lv)
+      for (const u of [0.35, 2 * r - 0.35])
+        fbox(out, 'trim', F, u - 0.25, u + 0.25, 18.4, 21.2, -0.5, 0, pale);
+  }
+  if (!lv)
+    abox(out, 'wall', [tx - 1.7, 18.4, tz - 1.7], [tx + 1.7, 21.3, tz + 1.7], gloom, {
+      bottom: false,
+    });
+  hip(out, tx, tz, 4.05, 21.3, 1.6, 4.4, lv, r - 0.2);
+}
+
+/** Tiled pavilion at a back corner; `side` is -1 or 1 along X. */
+function pavilion(out, side, lv) {
+  const [cx, cz, h] = [side * (HALF[0] - 4.5), -HALF[1] + 4.5, 4.5];
+  abox(out, 'wall', [cx - h, FOOT, cz - h], [cx + h, FLOOR.first + 0.4, cz + h], cream, {
+    bottom: false,
+  });
+  abox(out, 'brick', [cx - h, FLOOR.first + 0.4, cz - h], [cx + h, 12.7, cz + h], red, {
+    bottom: false,
+  });
   abox(
     out,
-    'wall',
-    [x - half - 0.51, y - 3.89, z - half - 0.51],
-    [x + half + 0.51, y - 3.19, z + half + 0.51],
-    pale,
+    'tile',
+    [cx - h - 0.05, 12.7, cz - h - 0.05],
+    [cx + h + 0.05, 13.6, cz + h + 0.05],
+    green,
   );
-  pyramid(out, x, z, half + 0.61, y - 3.24, y - 0.29, principal ? clay : tile);
-  abox(out, 'trim', [x - 0.11, y - 0.61, z - 0.11], [x + 0.11, y, z + 0.11], iron);
+  abox(out, 'tile', [cx - h, 13.6, cz - h], [cx + h, 15, cz + h], yellow, { bottom: false });
+  abox(out, 'wall', [cx - h, 15, cz - h], [cx + h, 16.7, cz + h], cream, { bottom: false });
+  around(cx, cz, h).forEach((F, i) => {
+    const outer = i === 2 || i === (side > 0 ? 1 : 3);
+    if (!outer && i !== 0) return;
+    if (lv) {
+      band(out, F, 0, 2 * h, FLOOR.first + 0.25, 0.3, 0.15);
+      if (outer) {
+        opening(out, F, h, 0.3, lv > 1 ? 2.2 : 1.8, 3.2, {
+          head: 'round',
+          glass: lv > 1 ? pale : pane,
+          glassSlot: lv > 1 ? 'trim' : 'glass',
+          frame: cream,
+          frameWidth: lv > 1 ? 0.3 : 0,
+          d: 0.05,
+          sill: false,
+        });
+        if (lv > 1)
+          for (const s of [-0.5, 0.5]) window(out, F, h + s, 0.4, 0.75, 2.1, 1, { d: 0.12 });
+      }
+      twin(out, F, h, 5.4, 2.1, 2.3, lv, 'round');
+      twin(out, F, h, 9.2, 2.1, 2.3, lv, 'pointed');
+    } else {
+      patch(out, 'glass', F, h - 1, h + 1, 5.4, 7.4, 0.08, pane);
+      patch(out, 'glass', F, h - 1, h + 1, 9.2, 11.4, 0.08, pane);
+    }
+    if (lv > 1) {
+      // Stone quoins, small attic windows in two rows.
+      for (let k = 0; k < 12; k++)
+        for (const s of [0, 1]) {
+          const l = k % 2 ? 0.75 : 0.45;
+          const u = s ? 2 * h - l : 0;
+          patch(out, 'trim', F, u, u + l, 4.75 + k * 0.66, 5.41 + k * 0.66, 0.04, cream);
+        }
+      for (const s of [-2, 0, 2]) window(out, F, h + s, 13.75, 0.6, 1.05, 1, { d: 0.06 });
+      for (const s of [-3, -1.5, 0, 1.5, 3])
+        window(out, F, h + s, 15.25, 0.5, 1.15, 1, { d: 0.06 });
+    } else if (lv) patch(out, 'glass', F, 1.2, 2 * h - 1.2, 15.4, 16.2, 0.06, pane);
+  });
+  hip(out, cx, cz, h + 1.55, 16.7, 1.75, 4, lv, h);
 }
 
-function lions(out, options) {
-  for (const side of [-1, 1]) {
-    const x = 9.18 * side;
-    abox(out, 'marble', [x - 0.74, 0, 32.89], [x + 0.74, 3.34, 36.34], marble);
-    if (options.lion) {
-      sphere(out, 'marble', [x, 3.62, 34.39], [0.53, 0.52, 1.22], marble, options.lion, 6);
-      sphere(out, 'marble', [x, 4.02, 35.21], [0.61, 0.58, 0.54], pale, options.lion, 6);
-      sphere(out, 'marble', [x, 3.91, 35.65], [0.31, 0.28, 0.41], marble, options.lion, 4);
-      for (const dx of [-0.28, 0.28]) {
-        beam(out, 'marble', [x + dx, 3.43, 34.72], [x + dx, 3.43, 36.05], 0.28, 0.36, marble);
+/** Closed back: stone ground floor, two brick floors, a raised attic with a machicolated balcony. */
+function backRange(out, lv) {
+  const [x0, x1] = [-14.5, 14.5];
+  const F = facade([x1, -HALF[1] + 0.5], [-1, 0]);
+  const length = x1 - x0;
+  patch(out, 'wall', F, 0, length, FOOT, FLOOR.first + 0.4, 0, cream);
+  patch(out, 'brick', F, 0, length, FLOOR.first + 0.4, FLOOR.cornice, 0, red);
+  const mid = [5.6, length - 5.6];
+  const bays = [
+    1.6,
+    4.2,
+    ...Array.from({ length: 5 }, (_, k) => mid[0] + ((k + 0.5) * (mid[1] - mid[0])) / 5),
+    length - 4.2,
+    length - 1.6,
+  ];
+  if (lv) {
+    for (const u of bays)
+      for (const y of [1, 5.3, 9]) {
+        if (lv > 1 && y > 2)
+          patch(out, 'trim', F, u - 0.95, u + 0.95, y - 0.55, y + 2.45, 0.035, cream);
+        window(out, F, u, y, 1.05, 2, lv, { d: 0.07, sill: false, frameWidth: 0 });
+        if (lv > 2 && y > 2)
+          for (const s of [-1, 1])
+            fbox(
+              out,
+              'trim',
+              F,
+              u + s * 0.66 - 0.1,
+              u + s * 0.66 + 0.1,
+              y - 0.1,
+              y + 2.15,
+              0,
+              0.12,
+              pale,
+            );
       }
-    } else {
-      abox(out, 'marble', [x - 0.43, 3.31, 33.11], [x + 0.43, 3.82, 35.53], marble);
-      abox(out, 'wall', [x - 0.41, 3.61, 34.89], [x + 0.41, 4.27, 36.0], pale);
-    }
+    band(out, F, 0, length, FLOOR.first + 0.25, 0.3, 0.15);
+    band(out, F, 0, length, FLOOR.cornice - 0.5, 0.18, 0.06, slate, 'tile');
+    if (lv > 1)
+      for (const u of [0, mid[0] - 0.4, mid[1] - 0.4, length - 0.8])
+        for (let k = 0; k < 11; k++)
+          patch(out, 'trim', F, u, u + 0.8, 4.75 + k * 0.66, 5.1 + k * 0.66, 0.04, cream);
+  } else
+    for (const y of [1, 5.3, 9])
+      patch(out, 'glass', F, 1, length - 1, y + 0.3, y + 1.5, 0.08, gloom);
+  band(out, F, 0, length, FLOOR.cornice, 0.8, 0.2, cream, 'wall');
+  battlement(out, F, 0, mid[0], PARAPET, 0.95, lv);
+  battlement(out, F, mid[1], length, PARAPET, 0.95, lv);
+  // Raised middle with its small windows, brick parapet, balcony and two corner turrets.
+  const back = -9;
+  const raised = (u0, u1, y0, y1, slot, color, d = 0.1) =>
+    fbox(out, slot, F, u0, u1, y0, y1, back, d, color);
+  raised(mid[0], mid[1], 12.4, 14.6, 'wall', cream);
+  raised(mid[0], mid[1], 14.6, 16.6, 'brick', red);
+  battlement(out, F, mid[0], mid[1], 16.6, 0.85, lv);
+  raised(mid[1] - 4.4, mid[1], 16.4, 18.6, 'brick', red, 0.2);
+  battlement(out, F, mid[1] - 4.4, mid[1], 18.6, 1, lv, pale, 0.3);
+  raised(mid[0], mid[0] + 3, 16.4, 17.4, 'brick', red, 0.2);
+  battlement(out, F, mid[0], mid[0] + 3, 17.4, 0.9, lv, pale, 0.3);
+  if (lv) {
+    for (let k = 0; k < 5; k++) window(out, F, bays[2 + k], 13.1, 0.6, 1, 1, { d: 0.16 });
+    fbox(out, 'trim', F, mid[0] + 3.4, mid[1] - 4.2, 14.9, 15.35, 0, 1.05, pale, { bottom: true });
+    corbels(out, F, mid[0] + 3.5, mid[1] - 4.3, 14.3, 14.95, 0.9, lv);
+    if (lv > 1)
+      for (const u of [mid[1] - 3.6, mid[1] - 2.2, mid[1] - 0.8])
+        for (const y of [16.9, 17.9])
+          patch(out, 'tile', F, u - 0.22, u + 0.22, y - 0.22, y + 0.22, 0.24, yellow);
   }
 }
 
-function build(out, options) {
-  abox(out, 'paving', [-40.5, 0, -32.8], [39.4, 1.11, 32.1], paving);
-  palaceWing(out, [-24.3, 22.5, -25.8, 24.6, 21.4, 27.8, pale], options);
-  palaceWing(out, [-38.1, -21.9, -19.6, 18.9, 17.72, 23.4, warm], options);
-  palaceWing(out, [20.46, 37.8, -15.1, 20.7, 18.64, 23.35, pale], options);
-  loggias(out, options);
-  campanile(out, -25.34, 6.94, 4.84, 49.3, options, true);
-  campanile(out, 27.61, 4.59, 3.65, 34.2, options, false);
-  lions(out, options);
+function build(out, lv) {
+  const [X, Z] = HALF;
+  // Solid middle behind the loggias, with the flat roof.
+  abox(out, 'wall', [-X + 4.4, FOOT, -Z + 0.9], [X - 4.4, FLOOR.cornice, Z - 4.8], shade, {
+    bottom: false,
+  });
+  up(out, 'roof', -X + 1.4, X - 1.4, -Z + 0.8, Z - 1.6, FLOOR.cornice + 0.05, deck);
+  const front = facade([-14.4, Z - 1.4], [1, 0]);
+  loggia(out, front, 28.3, 9, 2, lv);
+  const right = facade([X - 1.2, 10.6], [0, -1]);
+  loggia(out, right, 26.6, 8, 2, lv);
+  const left = facade([-X + 1.2, -Z + 9], [0, 1]);
+  loggia(out, left, 31.6, 9, 2, lv);
+  watchTower(out, lv);
+  belvedere(out, lv);
+  for (const side of [-1, 1]) pavilion(out, side, lv);
+  backRange(out, lv);
+  // Raised hall with a tiled lantern behind the middle of the front.
+  abox(out, 'wall', [-6.4, 12, 8.6], [6.4, 14.4, 17.4], cream, { bottom: false });
+  around(0, 13, 6.4, 4.4).forEach((F, i) => {
+    const length = i % 2 ? 8.8 : 12.8;
+    if (lv) patch(out, 'brick', F, 0.3, length - 0.3, 12.7, 13.7, 0.04, red);
+    battlement(out, F, 0, length, 14.4, 0.85, lv);
+  });
+  abox(out, 'wall', [-2.6, 14.3, 10.6], [2.6, 15.6, 15.4], cream, { bottom: false });
+  hip(out, 0, 13, 3.3, 15.6, 1.5, 4, Math.min(lv, 1), 0);
+  // Terrace round the palace with low walls and flights of steps on the front and the right side.
+  abox(out, 'wall', [-X - 2.2, FOOT, -Z - 1.8], [X + 4.6, -0.25, Z + 4.6], shade, {
+    bottom: false,
+  });
+  if (lv > 1) {
+    const walls = [
+      [facade([-X - 2.2, Z + 4.6], [1, 0]), 2 * X + 6.8, (2 * X + 6.8) / 2 - 1.2],
+      [facade([X + 4.6, Z + 4.6], [0, -1]), 2 * Z + 6.4, (2 * Z + 6.4) / 2 + 0.6],
+    ];
+    for (const [F, length, m] of walls) {
+      for (const [a, b] of [
+        [0, m - 4],
+        [m + 4, length],
+      ])
+        fbox(out, 'wall', F, a, b, -0.4, 0.45, -0.35, 0.05, pale);
+      for (let k = 0; k < 7; k++)
+        fbox(out, 'trim', F, m - 4, m + 4, FOOT, -0.25 - (k + 1) * 0.17, 0, 0.36 * (k + 1), deep);
+      for (const s of [-4, 4])
+        fbox(out, 'wall', F, m + s - 0.35, m + s + 0.35, FOOT, 0.55, -0.4, 2.8, pale);
+    }
+    const R = facade([X + 4.6, -Z - 1.8], [-1, 0]);
+    fbox(out, 'wall', R, 0, 2 * X + 6.8, -0.4, 0.45, -0.35, 0.05, pale);
+    const L = facade([-X - 2.2, -Z - 1.8], [0, 1]);
+    fbox(out, 'wall', L, 0, 2 * Z + 6.4, -0.4, 0.45, -0.35, 0.05, pale);
+  }
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { maxTriangles: 64000 });

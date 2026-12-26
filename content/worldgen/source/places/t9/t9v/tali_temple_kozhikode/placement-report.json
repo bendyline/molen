@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tali_temple_kozhikode",
+  "inputHash": "sha256:93478dc6271b47af00b3adada9109296907b69005dfc2d2de676254b70181162",
+  "sourceHash": "sha256:1032e6ae6aecabf70c2fa18ca012916b5b029d847ad93c5874e66f4d53a2b3bf",
+  "runtimeHash": "sha256:e94d4878abd09c1ae8bc65b8f7ecbcbbdae06cb6ad7329786042bca92d8f8326",
+  "placementHash": "sha256:3ce168a27a1d65b52a16a1c8ddd9d0ea3d6310e9bd67a357281e4c19d009b5cf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tali.temple.kozhikode",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tali.temple.kozhikode",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 90.6,
+    "baseElevation": 12.5,
+    "groundAtAnchor": 12.4,
+    "siteGrades": [
+      "Tali Temple, precinct and the streets around it, Kozhikode"
+    ],
+    "planM2": 2552,
+    "footprint": {
+      "mappedIdentity": "way/799277151",
+      "overlapIoU": 0.401,
+      "modelOutsideMapped": 0.51,
+      "centroidOffsetM": 11.2,
+      "buildings": [
+        {
+          "osm": "way/799277151",
+          "id": 35185171365983,
+          "areaM2": 1846,
+          "covered": 0.68
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.4,
+      "gapP95": -2.4,
+      "gapMax": -2.4,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.5,
+      "groundAtAnchor": 12.4,
+      "gapP50": -2.4,
+      "gapMax": -2.4,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The inner range lies on its mapped outline and the wall on the edge of the mapped precinct; the overlap is only 0.40 because the map holds the inner range as the one building. The gate faces the street in the east. The generic building is removed and no road lies inside. The model stands at 12.5 m on its site grade, 0.1 m above level ground at 12.4 m on both terrains, and no part of its rim floats. In the explorer the precinct is dry and level, the steps of the gate reach the ground, the streets run along the walls, and the pond in the north lies about 3 m below the street with a bank all along it. The whole quarter is drawn about 9 m above its true height."
+}

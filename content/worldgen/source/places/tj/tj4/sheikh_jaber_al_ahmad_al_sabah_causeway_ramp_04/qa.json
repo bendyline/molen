@@ -1,207 +1,99 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04",
-  "reviewedOn": "2026-11-10",
-  "inputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
-  "sourceHash": "sha256:c35315e7e73d7ec7967a6d4c691a2fe4ccbc0f972ef3d1508855086cc5cb6b2e",
-  "runtimeHash": "sha256:c0056eab7fed1d6e9eb607883a521193dde74ede13c60392acf4efb43bfba679",
-  "fixtureHash": "sha256:e008e4e474b8fc5fd4bc10afdcdfae882166c3b6e5cbb2ddf02d89e3a72954b5",
-  "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. Commercial imagery references were removed on 2026-12-15. The curved profile follows the photographed pylon.",
-  "captureReportHash": "sha256:92649488a0b9206086cf16362508958490413a8a44963159d952d2d8dd6976a4",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:927f3fb2d8b65c05dc34dcbcbfd9508b1d52ddb48124aea170eb7220e0f0bd8a",
+  "sourceHash": "sha256:efb54a887f716ec845ad937c930f47b63f2277beff2a8db0be23c2abe1381f50",
+  "runtimeHash": "sha256:efe37f5858897cce247a08cc4e68ee63861ef3348000dd49abaffdb33ae60682",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
+    "captureReportHash": "sha256:cbb880c78b42e4fc29ca4e4599c9f29b2160904425926f2a67f4f3635da23a85",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "preview.png",
-        "hash": "sha256:599b65b1199802ca2bc1a1cecdf4671a79ac25bf6174d5f6ac430c992139b9bd"
-      }
-    ],
-    "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges."
+    "notes": "A narrow deck that turns through about two thirds of a circle and then runs straight. It climbs with 7.5 percent in the first 40 m, stays nearly level through the bend and rises again toward the main bridge. The bend is made of straight pieces, and their corners show from near. The far parapet ends where the ramp comes beside the main deck; the near one goes on with its rail. Light poles stand on the parapet of the inner side of the bend, and none is left where that parapet is open. In the foreground of the bend one center dash is cut short, the next one is missing and the edge line breaks off."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
-    "captureReportHash": "sha256:0ae216fcb46a5f271fd4a2527d33a389dd2aeb07e706b98c1861019daf86b6f7",
-    "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      }
-    },
+    "captureReportHash": "sha256:d712c77a0e706de5f06d791348d814885244edbe165e952e1e72f9db7205205c",
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:c9eb9b96a1356b1b3b3550db8c4f4ea615a87c6a35c0d1f77fd9108bc36ee0f6"
-      }
-    ],
-    "notes": "The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
-    "placementHash": "sha256:79221f5a926455fb5b2df83c555a34afa6da75be3ba74c0657498df37375927d",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
-    "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The source master retains the individual road decks and support profiles. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
+    "notes": "The near view has dark asphalt, pale board-marked concrete and thin steel poles with a bent arm. Enlarged, the left edge line and one dash in the foreground dissolve into specks: there the paint lies up to 1 cm under the asphalt. In the four corner views the loop is one unbroken band on short piers, longer toward the high end, and nothing hangs in the air."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
-    "captureReportHash": "sha256:f123ed6449db3f99c0bb0cfe22278accc3c5e8d5d3064300be7c3a57c7fd295f",
+    "captureReportHash": "sha256:a8ea2b1416867222eb24183c38c63dec203bd503c63949a6c433830d184aec48",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
       "medium-fi/block-noon-economy.png",
       "medium-fi/block-noon-high.png",
       "medium-fi/block-late-economy.png",
       "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:dd940dcbceae22b3fcd394533b5162e35b38e284138ca17502f8c9148ecf0713"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:41421c0fa7ccd0d3a85984dea040926d79d74136042e1ec2992152593238cb2e"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:dd940dcbceae22b3fcd394533b5162e35b38e284138ca17502f8c9148ecf0713"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:3b7193292c200215b8eba6101af0a5127680c467153e269270b2a15c20e2dd5c"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:c3d335cc2d830522321572c656aea20f06eff777afa2ac7fa2a76fe9fa861ecb"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:988a9df0a0f203832c34b9c0d666c0c8ed061fe1d2b59a1ee257ebb25caa6210"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:11df8708a8a15a01c266023b307eab82ae5d05ff9246dfde895eb504575e8f2e"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:62c978c102a13492b24065708573e68e1a6e834515cda7ad68a4b373fc62a2fb"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:988a9df0a0f203832c34b9c0d666c0c8ed061fe1d2b59a1ee257ebb25caa6210"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:efae24cc1e268e446bde070a27b6d2f2eef4b978e7ad8b464745a1d9ed7be3ce"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:ec9be35f517c9086ddc2624e3eb07ccc5e3747fc3a115d804b7e41d39a4b5adf"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:4845521dc42a6fbce064cac75db52f246a897707f5f28afe1193da32f0661aa8"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:c9eb9b96a1356b1b3b3550db8c4f4ea615a87c6a35c0d1f77fd9108bc36ee0f6"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:0dd9a3d6fe3a0652eea3f21d7046761b6b21e29061ac8f07748ab5f50f692058"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:c9eb9b96a1356b1b3b3550db8c4f4ea615a87c6a35c0d1f77fd9108bc36ee0f6"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:cb1918c6174e1174add51fd11dbd0f4d332e1fcb40f0079416ab70eb673fba67"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:2363277c2da3eb76b4b99dbe81c301448f8e50bab661705d2a901c36676985e8"
-      }
-    ]
+    "notes": "From the street the girder has a light edge and a dark underside, and each pier carries it with a flared head; the shadow follows the whole bend. Two test houses stand in the way of the deck; they belong to the test scene and not to the model. At block distance the loop keeps both parapets, on the skyline a thin dark ring with a straight tail. Poles go first, then rails; the outline stays the same in both modes."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04/models/source.glb",
-        "hash": "sha256:c35315e7e73d7ec7967a6d4c691a2fe4ccbc0f972ef3d1508855086cc5cb6b2e",
-        "bytes": 579072
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04/model.glb",
-        "hash": "sha256:c0056eab7fed1d6e9eb607883a521193dde74ede13c60392acf4efb43bfba679",
-        "bytes": 578696
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04/model.skyline.glb",
-        "hash": "sha256:8bd62a07aa3a77a18aec320bea55d2f40f2827a0dae265e57f171388f558c0a7",
-        "bytes": 51612
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04/model.district.glb",
-        "hash": "sha256:bd35cf55c3a9a4c2a3f709ac721819628afb16d95a066d379ce66d8f8d08a83c",
-        "bytes": 76036
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04/model.street.glb",
-        "hash": "sha256:6ebedd22820b89f3527454f2ac546892f83341929abcefd69aee305925655e17",
-        "bytes": 209608
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_04/model.closeup.glb",
-        "hash": "sha256:36b48dd73561ad029f5644887f0121c760fad81cf227be170ef80988434be55b",
-        "bytes": 438280
-      }
-    ]
+  "captureReportHash": "sha256:cbb880c78b42e4fc29ca4e4599c9f29b2160904425926f2a67f4f3635da23a85",
+  "geographicReview": {
+    "inputHash": "sha256:927f3fb2d8b65c05dc34dcbcbfd9508b1d52ddb48124aea170eb7220e0f0bd8a",
+    "sourceHash": "sha256:efb54a887f716ec845ad937c930f47b63f2277beff2a8db0be23c2abe1381f50",
+    "runtimeHash": "sha256:efe37f5858897cce247a08cc4e68ee63861ef3348000dd49abaffdb33ae60682",
+    "placementHash": "sha256:79221f5a926455fb5b2df83c555a34afa6da75be3ba74c0657498df37375927d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.04",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:12c758835589cb59322ccb597231898455b8567e1cb738b104df63912fe5a052",
+    "notes": "Plan opened: the loop starts in shallow water beside the shore at 0.23 m, 0.15 m over the ground, turns through two thirds of a circle over the bay and runs along the main bridge to main_02 at 10.19 m, 0.01 m from its deck and without a gap. It keeps within 0.45 m of way 638776008. It passes 6.3 m or more over the mapped slip road 638776017 and 7 m over the motorway 638776014. The red rim is its free edge; the 14 piers reach into ground or sea bed. Ramp_08 begins at its low end with a step of 0.04 m; over the first 21 m the two roadways now lie side by side without a parapet or a pole between them."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The 511 m long two-lane loop from the shore over the bay and along the main bridge to the southbound deck of viaduct 02, with 14 piers. Ramp 08, which starts at the same place, the roads below and the merging deck are models or map data of their own.",
+    "notes": "The course is the mapped one, within half a metre. No open photograph shows this ramp: the one from the space station has the lights of the interchange, too coarse for a single ramp. Girder, round piers with flared heads and poles are taken from the open photograph of the main viaducts at a smaller size. That photograph has two dark bearings on each pier, which the model repeats, and close ribs under the cantilever, which cannot be seen in the model."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap way 638776008 for the loop, 638776017 and 638776014 for the roads below; GEDTM30 and the planet terrain for shore and sea level; the CC BY-SA photographs of the main viaducts by Dss98 and Diego Delso for the general form only."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:15b6d4d774da455d164a6550137b7d737f947fb864c8e938131adaad5a37664b",
+    "recipeHash": "sha256:ca90ed8444b6e9939afa82e1c7712c4a76dc54906435c4fcdfd88e48f188904e",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:8bd62a07aa3a77a18aec320bea55d2f40f2827a0dae265e57f171388f558c0a7",
+        "hash": "sha256:9a436f7fa488e72897f445ae58353d1c2199bb5d3f7918cf2d2383a79db15ad3",
         "bytes": 51612,
-        "gzipBytes": 20874,
+        "gzipBytes": 20857,
         "triangles": 454,
         "cpuBytes": 48876,
         "gpuBytes": 48876,
@@ -211,50 +103,50 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:bd35cf55c3a9a4c2a3f709ac721819628afb16d95a066d379ce66d8f8d08a83c",
-        "bytes": 76036,
-        "gzipBytes": 29374,
-        "triangles": 702,
-        "cpuBytes": 73296,
-        "gpuBytes": 73296,
+        "hash": "sha256:7a2a705ce80af706e65999a823b7bc894b68bb4079d962567cc1faaaf69fae40",
+        "bytes": 75496,
+        "gzipBytes": 29145,
+        "triangles": 696,
+        "cpuBytes": 72756,
+        "gpuBytes": 72756,
         "errorMeters": 0.45,
         "drawCalls": 2
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:6ebedd22820b89f3527454f2ac546892f83341929abcefd69aee305925655e17",
-        "bytes": 209608,
-        "gzipBytes": 66358,
-        "triangles": 2158,
-        "cpuBytes": 205656,
-        "gpuBytes": 205656,
+        "hash": "sha256:d7c74d3a6aa6e3ebf03b08d479d59fe2220f4c55dc1df8333db3826ef81ae969",
+        "bytes": 205872,
+        "gzipBytes": 65128,
+        "triangles": 2112,
+        "cpuBytes": 201924,
+        "gpuBytes": 201924,
         "errorMeters": 0.27,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:36b48dd73561ad029f5644887f0121c760fad81cf227be170ef80988434be55b",
-        "bytes": 438280,
-        "gzipBytes": 132013,
-        "triangles": 4660,
-        "cpuBytes": 434328,
-        "gpuBytes": 434328,
+        "hash": "sha256:841f6521fcae445f66a3b15ca34b575b28a96896cb8b9e2fecdae8fc6959df39",
+        "bytes": 453620,
+        "gzipBytes": 136689,
+        "triangles": 4804,
+        "cpuBytes": 449664,
+        "gpuBytes": 449664,
         "errorMeters": 0,
         "drawCalls": 3
       }
     ]
   },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:1a5f498d746a2b7c43c54ddee2c00276668b90683ce2836b763b9985a2bef14c",
-      "inputHash": "sha256:312d30a6e747a173eb0a840e6a3fbffdfb20af3d1aeeb312f7edea3fabf2b5b5",
-      "sourceHash": "sha256:c35315e7e73d7ec7967a6d4c691a2fe4ccbc0f972ef3d1508855086cc5cb6b2e",
-      "runtimeHash": "sha256:c0056eab7fed1d6e9eb607883a521193dde74ede13c60392acf4efb43bfba679",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: preview.png, shots/shared/section.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "Between about 200 and 225 m from the shore the painted lines lie up to 1 cm under the asphalt and break off.",
+    "Over its last 182 m the ramp and the southbound deck of viaduct 02 come together in plan with a difference in height; a real bridge has one widened slab.",
+    "Parapet ends have no end face; the opening of about 0.3 by 0.7 m shows only from near.",
+    "Rise, pier places and light poles are estimates; no open photo of the ramp was found."
   ]
 }

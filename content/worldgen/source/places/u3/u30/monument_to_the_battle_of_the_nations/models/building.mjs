@@ -287,6 +287,8 @@ function stairGroup(out, F, detail, seed) {
     if (detail > 1) fbox(out, 'smooth', F, e, f, 17, 24.6, 16.4, 21.5, SMOOTH_B);
   });
   fbox(out, 'rock', F, -3.5, 3.5, 17, 25.8, 19.6, 22.6, ROCK_B);
+  // Floor of the well between the cheek walls, down into the mass of the terrace.
+  fbox(out, 'smooth', F, -1.5, 1.5, 13, 17.74, 22.5, 28.6, TOP);
   fbox(out, 'rock', F, -4.1, 4.1, 17, 29.2, 14.8, 19.6, ROCK);
   if (detail < 2) return;
   flat(out, 'dark', F, [[-1.25, 17.8], [1.25, 17.8], [1.25, 21.4], [-1.25, 21.4]], 22.68, VOID);

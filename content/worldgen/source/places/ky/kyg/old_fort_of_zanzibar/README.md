@@ -1,6 +1,6 @@
 # Old Fort of Zanzibar
 
-Ngome Kongwe, the coral-stone waterfront fort of Stone Town, with rounded bastions, stepped battlements, two open courts and the open-air theatre.
+Ngome Kongwe, the coral-stone fort on the waterfront of Stone Town: four round towers, rounded battlements, a two-storey gate block, two level courts, a row of shops and the open-air theatre.
 
 ![Molen preview](preview.png)
 
@@ -8,10 +8,12 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Old Fort of Zanzibar](https://qualla.com/old-fort-of-zanzibar/)
 
-The model depicts the standing fort in July 2004, including the two open courts and the documented open-air theatre.
+The model shows the fort as it stood in July 2004, with both open courts and the open-air theatre. Later photographs of the same parts help with the shape.
 
-The native outer and inner rings constrain the masonry envelope and courtyards. The original photograph informs the waterfront wall color, cornice, two tiers of openings and rounded crenellations. Unseen elevations, the roof walks and theatre seating profiles are reconstructed estimates.
+The mapped rings fix the walls, courts and towers. Heights come from three photographs and may be off by about a metre. The outer sides in the south and the east were not seen from the street, and their openings are estimates.
 
-Original terrain is preserved. The inland field rises toward the rear towers and may include roof or canopy elevations. Wall contact and historical terrace levels are approximate.
+The ground is level at the open terrain height west of the fort. The low grass bank at the south wall of the west court, the old foundations, the trees, the cafe and the stage house are left out.
 
-Build: `node content/worldgen/source/places/ky/kyg/old_fort_of_zanzibar/models/generate-zanzibar-old-fort.mjs`. Add `--check` to verify exact regeneration. 15320 triangles; 5 materials; no embedded photographs.
+The bowl of the theatre is shown about 0.8 m less deep than it is, because the model cannot dig into the drawn ground.
+
+Build: `node content/worldgen/source/places/ky/kyg/old_fort_of_zanzibar/models/generate-zanzibar-old-fort.mjs`. Add `--check` to verify exact regeneration. 18153 triangles; 6 materials; no embedded photographs.

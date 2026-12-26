@@ -1,63 +1,63 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "paina_hanga_tee",
   "assetId": "molen.worldgen.structure.paina_hanga_tee",
-  "reviewedOn": "2026-12-17",
-  "status": "pending",
-  "inputHash": "sha256:303a1422f9464dfd94222e83b0381c96365babe47dbbc5a225feef80edeca5e0",
-  "sourceHash": "sha256:e9a24f3eab61e321b443241df6e20946e749a7aa21d0ab569a82a5ef405666f1",
-  "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+  "inputHash": "sha256:ae2de130b8d0d288918a49bf2866f64e03100194869c4cc6b8b443306b994305",
+  "sourceHash": "sha256:54e3e66d5903aebb97908f569bbe2d83dda3890fe01ba2771a9c176bb823e9b8",
+  "runtimeHash": "sha256:107a391a632518a6f63abefc86d7411767a8afd849b5ff1102ea3009a797d0cf",
+  "placementHash": "sha256:f37430c3b699ca1affaf8f8daac37f7299afeee25fc96f553a3d11e190211dce",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "paina-hanga-tee",
-  "placementHash": "sha256:48955e246c665911f4bfc6266a533cf1e13b7f17ced1b0c97e59e29fdfc62ce3",
-  "mapGeometryHash": "sha256:59703ccf47fcc3623dd5e00892e4d2f57c32a22018029dac3c9b602c07705b5e",
-  "anchor": [
-    -109.362,
-    -27.166
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 4.086894,
-  "identity": "operator-documented-extant-structure",
-  "positionReference": {
-    "source": "https://mauhenuarapanui.com/producto/vaihu/",
-    "basis": "Withdrawn on 2026-12-15: OpenStreetMap does not map this feature, and its earlier position was registered from commercial satellite imagery whose terms do not allow map data to be derived from it. The anchor is reduced to an approximate locality (rounded to 0.001°) and the placement is a draft until it is re-sourced from open data."
-  },
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 6429,
-      "y": 18954,
-      "hash": "sha256:5501b5e6d503527839717451c1698277efc3ce7114accb6b88c52a88c4f3806d"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "paina-hanga-tee",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 4.38,
+    "groundAtAnchor": 4.38,
+    "siteGrades": [],
+    "planM2": 0,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": null,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "zoom": 15,
-      "x": 6429,
-      "y": 18955,
-      "hash": "sha256:d51d86f9e00cd8978d7847a1f14dbad1398f08cbd84311d8560d64d37e5fb11e"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "terrainZoom": 11,
+      "gapP50": -0.56,
+      "gapP95": -0.51,
+      "gapMax": -0.5,
+      "zeroMin": -0.15,
+      "zeroP50": 0,
+      "zeroMax": 0.14,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.29,
+      "groundAtAnchor": 5.29,
+      "gapP50": -0.52,
+      "gapMax": -0.22,
+      "zeroMin": -0.29,
+      "zeroP50": 0,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0
     }
-  ],
-  "selectedBuildingFeatures": [],
-  "context": {
-    "terrainFixture": {
-      "descriptor": {
-        "path": "terrain-review.terrain.json",
-        "hash": "sha256:da670c082d4b9f86fda9e9133a8c8910522c45af3b5245f31926ac1cb29cab24"
-      },
-      "heightmap": {
-        "path": "terrain-review.height.png",
-        "hash": "sha256:5cdb7617b368f3aae59e2d26e148f2b18b329f3f22835a4098f6051b730898d1"
-      }
-    },
-    "waterFixture": {
-      "path": "native-water.json",
-      "hash": "sha256:6b4e9da2a9658327310019b06b3533fc2a81f1e2e156fedc3f73d8c834b6ecc0"
-    },
-    "captureReportHash": "sha256:56bbebf8181854b36411990f9a1263843da0ba5fea48f98da52adfbb4342c617",
-    "localTerrainPoints": 10201,
-    "terrainControlPoints": 625,
-    "maxGradeControlErrorMeters": 0.00000776
   },
-  "visualFixture": "Local preview of the generic ring at the rounded locality. The shared-material fixture uses a standalone model because the runtime placement query suppresses drafts.",
-  "notes": "Ma’u Henua documents the Paina in front of Ahu Hanga Te’e and gives its approximate diameter. Versioned OpenStreetMap records identify the adjacent platform and larger walls. The open coastal survey covers a different slipway. The Paina center and orientation still need an eligible position source. The catalog retains its existing draft and runtime queries suppress it."
+  "notes": "The map does not hold the ring. One open photograph shows it in front of the eight mapped moai; they and the lens data put the camera beside the mapped road, and bearing and published diameter place the ring 28 m north of the mapped point of the platform, good to about 7 m. The head of the cove and a headland fall where the map has them. The stones go 0.5 m into the ground and none floats on either open terrain. No road, building or water lies inside."
 }

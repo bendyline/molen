@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pont_du_15_aout_1960",
+  "inputHash": "sha256:18d7d5caa4043b6e8f001b5bbe3817e8160ad94078033dfc2cbbd890d3fbbc83",
+  "sourceHash": "sha256:8fb72c8707b65a05a122cfd757afd863f421e2acd049e66bb52d6cede88357dc",
+  "runtimeHash": "sha256:505306c10d58d6c7f4969da997a879dd6fc094a3aa470adac6db2da20dc4edce",
+  "placementHash": "sha256:eddf71f67f77d909217485e08a1600b00f802e30260985fa0e4ad29ce5f808bc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "pont.du.15.aout.1960",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pont.du.15.aout.1960",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 53.4,
+    "baseElevation": 275.21,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 274.8,
+    "siteGrades": [],
+    "planM2": 22343,
+    "footprint": {
+      "mappedIdentity": "way/1204712576",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184420658716,
+        "osm": "way/48569884",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 26
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.74,
+      "gapP95": 19.15,
+      "gapMax": 21,
+      "zeroMin": -23.75,
+      "zeroP50": -0.47,
+      "zeroMax": 3.22,
+      "floatingRimShare": 0.78
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 276.2,
+      "groundAtAnchor": 276.85,
+      "gapP50": 7.68,
+      "gapMax": 21.54,
+      "zeroMin": -23.39,
+      "zeroP50": -1.39,
+      "zeroMax": 3.61,
+      "floatingRimShare": 0.76
+    }
+  },
+  "notes": "The model lies on the two mapped bridge roads, OpenStreetMap ways 448547804 and 618529860, which it replaces and carries. Its roadway is 0.9 m above the open terrain at the middle of the south-west end and 0.8 m above it at the north-east end; only the outer 1 to 2 m of the landward walkway touch the slope on the first 3 m. Red dots in the plan are the free spans. The pylon blocks and all columns reach 2 m or more below the ground, the ends stand on solid blocks, and one mapped service road passes under the main bridge with 12 m of clearance. No mapped building stands inside. The record no longer takes a mapped building away: the hut beside the south-western pylon (way 717529534), which vanished before although the model does not stand on it, is back, and it stands free of the pylon and under no part of the deck."
+}

@@ -1,5 +1,7 @@
 # Geometry review
 
+This record describes the earlier model. The model was drawn again on 2026-12-24; see [the open review](reference-rights/open-review.md).
+
 The original three-towered Panteón faces the Foro Libertador, with ochre detail, a central arched entrance and a 48 metre principal tower. The retained W253790141 original footprint matches 99.9984% by intersection over union. Only the original shell receives the replacement, and the modern mausoleum at the rear retains its separate placement. Nine foundations and three stair-base controls meet the sampled grade.
 
 The modern mausoleum and lateral buildings use ordinary World Explorer context. Regional terrain gives an approximate cross-slope and the retaining base is more exposed on its downhill side. The model simplifies the nave, roof and upper ornament.

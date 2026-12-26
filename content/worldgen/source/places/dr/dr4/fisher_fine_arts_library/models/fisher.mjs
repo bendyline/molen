@@ -18,10 +18,11 @@ export const surfaces = {
   copper: { slot: 'trim', graph: 'metal_copper', metallic: 0.36, roughness: 0.68 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.15, roughness: 0.44 },
 };
-const brick = ['8d5248', '995b4f', 'a46353', '925348', 'a06454'].map(rgb);
-const stone = ['ad775e', 'a26554', 'b47e66', '9b6152'].map(rgb);
-const clay = ['785547', '865d50', '704e45', '80564a', '8d6050'].map(rgb);
-const copper = rgb('5e7569');
+const brick = ['9b5b55', 'a56a60', 'ac6c60', '96564d', 'a46659'].map(rgb);
+const stone = ['b27b6c', 'a66c61', 'bd897a', '9f665a'].map(rgb);
+const clay = ['886158', '8b6259', '875f57', '896157', '8b6159'].map(rgb);
+const ashlar = rgb('725e54');
+const copper = rgb('6e8f80');
 const glass = rgb('444f50');
 const mullion = rgb('786559');
 const step = rgb('90685a');
@@ -223,40 +224,73 @@ function masonry(out, ring, low, top, slot, tint, level, sideDoor = false) {
 
 function apse(out, level) {
   const ring = site.apse;
-  masonry(out, ring, 1.42, 17.74, 'brick', brick[1], level);
-  masonry(out, ring, 17.31, 18.15, 'stone', stone[0], 0);
   const center = [-26.18, 0.03];
+  const resize = (scale) =>
+    ring.map(([x, z]) => [
+      center[0] + (x - center[0]) * scale,
+      center[1] + (z - center[1]) * scale,
+    ]);
   const profile = (height, scale) =>
-    [...ring]
+    resize(scale)
       .reverse()
-      .map(([x, z]) => [
-        center[0] + (x - center[0]) * scale,
-        height,
-        center[1] + (z - center[1]) * scale,
-      ]);
-  loft(
-    out,
-    'tile',
-    [profile(18.08, 1.016), profile(18.54, 1.017), profile(25.16, 0.045), profile(25.87, 0.021)],
-    clay[2],
-    { cap: false },
-  );
-  loft(
-    out,
-    'copper',
-    [
-      [25.77, 0.32],
-      [26.09, 0.24],
-      [26.67, 0.07],
-    ].map(([y, r]) => radialRing(y, r, r, 8, center)),
-    copper,
-  );
+      .map(([x, z]) => [x, height, z]);
+  const upper = resize(0.81);
+  masonry(out, ring, 1.42, 6.43, 'stone', ashlar, 0);
+  masonry(out, resize(1.008), 6.43, 6.94, 'stone', stone[0], 0);
+  loft(out, 'tile', [profile(6.94, 1.01), profile(9.46, 0.814)], clay[2], { cap: false });
+  loft(out, 'copper', [profile(6.92, 1.018), profile(7.07, 1.018)], copper, { cap: false });
+  masonry(out, upper, 9.46, 19.39, 'brick', brick[1], 0);
+  masonry(out, resize(0.816), 13.65, 13.89, 'stone', stone[1], 0);
+  loft(out, 'tile', [profile(19.39, 0.817), profile(24.72, 0.11), profile(26.04, 0.023)], clay[2], {
+    cap: false,
+  });
+  for (const [index, a] of upper.entries()) {
+    const b = upper[(index + 1) % upper.length];
+    const span = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (span < 2.15 || Math.min(a[0], b[0]) > center[0] - 0.35) continue;
+    const dx = (b[0] - a[0]) / span,
+      dz = (b[1] - a[1]) / span;
+    const normal = [dz, 0, -dx];
+    const at = (u, y, d) => [
+      (a[0] + b[0]) * 0.5 - u * dx + d * dz,
+      y,
+      (a[1] + b[1]) * 0.5 - u * dz - d * dx,
+    ];
+    const w = span * 0.4;
+    const peak = at(0, 21.64, 0.085);
+    triangle(out, 'brick', [at(-w, 19.39, 0.073), at(w, 19.39, 0.073), peak], brick[2]);
+    const back = at(0, 21.55, -1.46);
+    for (const sign of [-1, 1]) {
+      const eave = at(sign * w, 19.39, 0.084);
+      const rear = at(sign * w, 20.35, -1.46);
+      faceToward(out, 'tile', [eave, rear, back, peak], [0, 1, 0], clay[0]);
+      if (level > 0) beam(out, 'stone', eave, peak, 0.12, 0.18, stone[0]);
+    }
+    if (level > 0) {
+      const pane = (y) => (u, v, d) => at(u, y + v, d + 0.083);
+      const radius = Math.min(1.12, span * 0.22);
+      arch(out, pane(10.04), radius, 1.82, 0.83, Math.min(level, 2));
+      arch(out, pane(16.45), radius * 0.87, 1.42, 0.81, Math.min(level, 2));
+      faceToward(
+        out,
+        'glass',
+        [
+          at(-radius * 0.49, 14.13, 0.082),
+          at(radius * 0.49, 14.13, 0.082),
+          at(radius * 0.49, 15.34, 0.082),
+          at(-radius * 0.49, 15.34, 0.082),
+        ],
+        normal,
+        glass,
+      );
+    }
+  }
 }
 
 function fittedTower(out, level) {
   const sx = 0.94,
     sz = 0.918;
-  const point = ([x, y, z]) => [-10.22 + sx * (x + 9.89), y, 10.98 + sz * (z - 11.15)];
+  const point = ([x, y, z]) => [-10.22 + sx * (x + 9.89), y, 11.86 + sz * (z - 11.15)];
   const normal = ([x, y, z]) => normalize([x / sx, y, z / sz]);
   const transformed = {
     addQuad(slot, ref, points, n, uv, color) {
@@ -303,19 +337,45 @@ function tower(out, level) {
     for (const shift of [-4.82, 0, 4.82]) {
       const xt = x + shift;
       const zt = z + side * 5.17;
-      box(out, 'brick', [xt - 0.66, 30.7, zt - 0.62], [xt + 0.66, 32.37, zt + 0.62], brick[2]);
+      box(out, 'brick', [xt - 0.66, 30.7, zt - 0.62], [xt + 0.66, 31.14, zt + 0.62], brick[2]);
       loft(
         out,
         'stone',
         [
-          [32.31, 0.7],
-          [32.57, 0.61],
-          [33.05, 0.1],
+          [31.09, 0.7],
+          [31.35, 0.61],
+          [31.81, 0.1],
         ].map(([y, radius]) => radialRing(y, radius, radius, 4, [xt, zt], Math.PI / 4)),
         stone[1],
       );
     }
   }
+  const turretX = x - t + 0.58;
+  const turretZ = z + t - 0.78;
+  box(
+    out,
+    'brick',
+    [turretX - 0.69, 20.0, turretZ - 0.68],
+    [turretX + 0.69, 32.28, turretZ + 0.68],
+    brick[2],
+  );
+  box(
+    out,
+    'stone',
+    [turretX - 0.83, 31.9, turretZ - 0.84],
+    [turretX + 0.83, 32.29, turretZ + 0.84],
+    stone[0],
+  );
+  loft(
+    out,
+    'brick',
+    [
+      [32.25, 1.08],
+      [32.82, 1.06],
+      [33.05, 0.89],
+    ].map(([y, r]) => radialRing(y, r, r, 4, [turretX, turretZ], Math.PI / 4)),
+    brick[0],
+  );
   if (level === 0) return;
   frontArch(out, x, 12.78, z + t + 0.055, 2.22, 6.0, 2.45, level, true);
   frontArch(out, x, 4.25, z + t + 0.055, 1.28, 2.48, 1.18, level);
@@ -369,11 +429,11 @@ function porch(out, level) {
   box(out, 'stone', [-4.36, last, 20.55], [1.16, 7.5, 24.48], stone[3]);
   frontArch(out, -1.61, last + 0.155, 24.58, 2.42, 2.73, 2.78, level, true);
   cap(out, 'stone', ring, 9.87, stone[0]);
-  cap(out, 'copper', ring, 9.925, copper);
+  gable(out, -5.52, 2.16, 20.42, 24.96, 9.79, 13.33, level, true);
 }
 
 function build(out, level) {
-  masonry(out, site.outline, site.foundationY, 1.42, 'stone', stone[3], 0, true);
+  masonry(out, site.outline, site.foundationY, 1.42, 'stone', ashlar, 0, true);
   masonry(out, site.main, 1.42, 18.78, 'brick', brick[1], level);
   cap(out, 'tile', site.main, 18.78, clay[2]);
   gable(out, -25.4, 20.58, -10.45, 10.89, 18.78, 27.72, level, false);

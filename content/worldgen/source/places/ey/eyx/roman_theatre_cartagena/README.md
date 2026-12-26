@@ -12,6 +12,6 @@ This is the exposed 2017 site. The partly restored stage wall and seating are re
 
 The lower seating follows published dimensions. The spacing and surviving heights of the upper terraces, stage ruins and column fragments are visual estimates.
 
-The original relief remains unchanged. Exact excavation and exposed floor heights are unavailable, so the visible archaeology and local embedment are approximate.
+The portable view retains its original relief as a historic authoring control. The placed reconstruction registers the exposed orchestra against independent open PNOA terrain. Individual surviving upper treads and the lip of the retaining wall remain photographic approximations.
 
-Build: `node content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/models/generate-cartagena-theatre.mjs`. Add `--check` to verify exact regeneration. 20308 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/models/generate-cartagena-theatre.mjs`. Add `--check` to verify exact regeneration. 20314 triangles; 5 materials; no embedded photographs.

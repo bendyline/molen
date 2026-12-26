@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ho_guom_opera_house",
+  "inputHash": "sha256:c886c271d44d8d25044bcfa2ebea08da08a030e50145f7a214143c86f8a4503a",
+  "sourceHash": "sha256:3a820e1ce4e8b4b82400f2510757610b9c0de50c28b08ff7ba09caab222a9a93",
+  "runtimeHash": "sha256:41f10d594b0172d9fe9d4443bd489f0b48dd4b80619082cc9969b4b9501d30a7",
+  "placementHash": "sha256:bbf3c97ec30aa3281fe87bf04f087f48929ea7c55f2138728892aa574f1f05a7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ho.guom.opera.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ho.guom.opera.house",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 77.2,
+    "baseElevation": 17.03,
+    "groundAtAnchor": 19.11,
+    "siteGrades": [],
+    "planM2": 4448,
+    "footprint": {
+      "mappedIdentity": "way/1189686007",
+      "overlapIoU": 0.986,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1189686007",
+          "id": 35185561774839,
+          "areaM2": 4384,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.17,
+      "gapP95": -1.85,
+      "gapMax": -1.64,
+      "zeroMin": -5.27,
+      "zeroP50": -1.02,
+      "zeroMax": 0.51,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 17.03,
+      "groundAtAnchor": 19.45,
+      "gapP50": -4.1,
+      "gapMax": -2.18,
+      "zeroMin": -5.59,
+      "zeroP50": -1.95,
+      "zeroMax": -0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers way 1189686007 completely with an overlap of 0.986 and no offset, faces the mapped street Hang Bai, and no road, path or generic building is left inside it. Nothing floats on either terrain. At the front the terrain meets the steps within 0.5 m. Along the rear walls the terrain rises 2 to 5 m above model zero, because the radar surface contains the roofs of the dense old blocks; it hides only the foot of the plain rear walls."
+}

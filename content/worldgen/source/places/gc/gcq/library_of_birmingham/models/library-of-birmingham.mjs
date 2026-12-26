@@ -61,7 +61,7 @@ function screen(out, polygon, bottom, top, detail, phase) {
         const lo=bay*F.length/bays + 0.08;
         const hi=(bay+1)*F.length/bays - 0.08;
         quad4(out,'glass',F.P(lo,yl+0.57,0.05),F.P(hi,yl+0.57,0.05),
-          F.P(hi,yu-0.17,0.05),F.P(lo,yu-0.17,0.05),glass[(bay*7+floor*3+side+phase)%glass.length]);
+          F.P(hi,yu-0.17,0.05),F.P(lo,yu-0.17,0.05),phase===2?((bay+floor)%3===0?lightGold:gold):glass[(bay*7+floor*3+side+phase)%glass.length]);
       }
     }
     if (detail === 0) continue;
@@ -70,7 +70,7 @@ function screen(out, polygon, bottom, top, detail, phase) {
       const y=bottom+2.85+row*4.65;
       const offset=row%2===0 ? 0 : 2.7;
       for (let u=3+offset; u<F.length-2.7; u+=5.4) {
-        ring(out,F,u,y,2.7,detail===2 ? 0.15 : 0.24,0.25,ringSides,charcoal);
+        ring(out,F,u,y,2.7,detail===2 ? 0.19 : 0.24,0.25,ringSides,charcoal);
         if (detail===2) {
           ring(out,F,u+1.35,y+1.08,0.9,0.11,0.15,8,grace);
           ring(out,F,u-1.35,y-1.08,0.9,0.11,0.15,8,grace);
@@ -89,9 +89,15 @@ function arrival(out, detail) {
   const right=39.5;
   const near=left-0.15;
   const far=right+0.15;
-  const middle=26.84;
-  const sill=u=>u < middle ? -0.91-0.043*(u-near) : -1.318-0.017*(u-middle);
-  for (const [a,b] of [[near,middle],[middle,far]]) {
+  const edges=[[near,-.40],[21,-.70],[26.84,-1.14],[32,-1.32],[36,-1.32],[far,-1.28]];
+  const sill=u=>{
+     const k=edges.findIndex(([s])=>s>=u);
+     if(k<=0)return k===0?edges[0][1]:edges.at(-1)[1];
+     const [x,y]=edges[k-1],[z,w]=edges[k];
+     return y+(w-y)*(u-x)/(z-x);
+   };
+   for(let j=1;j<edges.length;j++){
+     const a=edges[j-1][0],b=edges[j][0];
     const ring=(depth,y)=>[edge.P(a,y(a),depth),edge.P(b,y(b),depth)];
     loft(out,'base',[
       [...ring(1.5,()=>-2.15),...ring(-0.08,()=>-2.15).reverse()],
@@ -102,10 +108,19 @@ function arrival(out, detail) {
   if(detail===0)return;
   for(let bay=0;bay<8;bay++){
     const start=left+0.15+bay*2.71;
-    quad4(out,'glass',edge.P(start,sill(start)+0.06,0.17),edge.P(start+2.55,sill(start+2.55)+0.06,0.17),
+    quad4(out,'glass',edge.P(start,sill(start)+0.07,0.17),edge.P(start+2.55,sill(start+2.55)+0.07,0.17),
       edge.P(start+2.55,4.79,0.17),edge.P(start,4.79,0.17),glass[(bay+1)%glass.length]);
   }
-  for(const x of [-18,19]) abox(out,'base',[x-0.42,-2.18,25.0],[x+0.42,12.65,25.84],stone);
+  
+   for(let j=2;j<6;j++){
+     const u=left+.15+j*2.71, bottom=sill(u)+.10;
+     const panel=(a,b,l,h,d,col)=>quad4(out,'glass',edge.P(a,l,d),edge.P(b,l,d),edge.P(b,h,d),edge.P(a,h,d),col);
+     panel(u+.03,u+2.52,bottom,bottom+2.63,.209,rgb('253b40'));
+     panel(u+.02,u+2.53,bottom+2.62,bottom+2.72,.242,grace);
+     panel(u+1.23,u+1.32,bottom,bottom+2.65,.243,grace);
+     if(detail===2)for(const shift of [1.06,1.47])fbox(out,'metal',edge,u+shift-.038,u+shift+.038,bottom+.72,bottom+1.37,.19,.31,grace);
+   }
+   for(const x of [-18,19]) abox(out,'base',[x-0.42,-2.18,25.0],[x+0.42,12.65,25.84],stone);
 }
 
 function build(sink,detail) {
@@ -114,7 +129,7 @@ function build(sink,detail) {
   extrude(out,'wall',lower,0.35,12.55,dark);
   extrude(out,'wall',wide,12.45,25.0,charcoal,{bottom:true,topSlot:'roof'});
   extrude(out,'roof',middle,24.9,29.0,parapet);
-  extrude(out,'wall',middle,28.9,44.0,dark,{topSlot:'roof'});
+  extrude(out,'wall',middle,28.9,44.0,gold,{topSlot:'roof'});
   extrude(out,'wall',upper,43.94,52.0,gold,{topSlot:'roof',topColor:lightGold});
   const crown=circle(14.69,2.75,8.12,detail===0 ? 14 : 28);
   extrude(out,'metal',crown,51.92,59.75,gold,{topSlot:'roof',topColor:lightGold});

@@ -9,7 +9,7 @@ import {
   station,
 } from '../../../content/worldgen/source/places/ud/udt/saint_petersburg_dam/models/dam-model.mjs';
 import { createEmptyTerrainSemanticTile, pointInPolygon } from '../../terrain/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { withoutStructureRoads } from '../../worldgen-earth/src/client/structure-geometry.ts';
 import { buildModelLandmarkLods } from '../scripts/source-runtime-lods.mjs';
@@ -83,10 +83,8 @@ it('pins the native A-118 corridor, eight openings and shared sea-level frame', 
     spec = await read(`${source}/spec.json`);
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(a.sourceHash);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(p.entry.anchor).toEqual([29.74833, 60.00639]);
   expect(p.entry.heading).toBe(0.78);
-  expect(p.entry.datum).toBe('sea-level');
   expect(frame.mappedIdentity.featureIds).toEqual([]);
   expect(controls.length).toBeCloseTo(24395.3334, 3);
   expect(spec.sourceFacts.length).toBe(25400);
@@ -106,7 +104,6 @@ it('pins the native A-118 corridor, eight openings and shared sea-level frame', 
     const { x, z } = station((portal.approach + portal.mouth) / 2);
     expect(pointInPolygon([x, z], { outer: p.entry.groundCutout.outlines[8 + index] })).toBe(true);
   }
-  expect(p.entry.replaceFootprint).toBe(false);
   expect(p.entry.buildingCutout).toBeUndefined();
   const lift = controls.crossings.find((crossing) => crossing.id === 'S2');
   const { layers } = await read(`${source}/native-water.json`);

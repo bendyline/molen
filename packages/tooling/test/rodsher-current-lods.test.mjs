@@ -119,8 +119,6 @@ it('preserves arched shaft-window recesses, clear lantern glazing and exact orig
     );
   expect(p.anchor).toEqual([26.67976, 59.968681]);
   expect(p.heading).toBe(-Math.PI / 2);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.orientationControl.evidenceType).toBe('photo-context inference');
   expect(f.orientationControl.uncertaintyDegrees).toBe(22.5);
   expect(f.mappedIdentity.contextOnlyFeatureIds).toBe(true);

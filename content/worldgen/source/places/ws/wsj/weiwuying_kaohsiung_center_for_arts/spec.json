@@ -13,30 +13,31 @@
     "leadArchitect": "Mecanoo",
     "executiveArchitect": "Archasia Design Group",
     "opened": 2018,
-    "modelTopMeters": 37.42,
-    "performanceVenues": 4,
-    "baseMinMeters": -16.474,
+    "publishedHeightMeters": 37.42,
+    "modelTopMeters": 36.996,
+    "facadeTopMeters": 17.4,
+    "baseMinMeters": -3,
     "siteWay": 203360692,
     "openPublicPlaza": "Banyan Plaza",
-    "outdoorTheater": "South side, directly connected to the park"
+    "outdoorTheater": "South side, open to the park"
   },
-  "visualBrief": "Wide wave-like silver canopy over six curved cores and open Banyan Plaza, with a south-facing amphitheatre opening into the park.",
+  "visualBrief": "One white roof wave with four high swellings over an open plaza, on rounded white cores and one leg each in the north and east façades. Glass bands wrap the four corners and taper towards the middle of each side. In the south the roof dips to the ground and holds a theater of grass and pale steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the south park and outdoor theatre. +X follows the building’s long eastward axis.",
-    "origin": "Named mapped theatre feature and sampled regional grade."
+    "front": "Local +Z faces the park and the outdoor theater. +X follows the long side to the east.",
+    "origin": "Middle of the mapped outline at the height of the south plaza."
   },
-  "geometrySource": "Original metre-scale interpretation of the retained W203360692 envelope, the operator’s public-space plans, and the two architects’ reported dimensions and exterior references.",
+  "geometrySource": "Mapped outline; heights of edges, glass bands, plaza and theater rim from a camera solved on an open photograph; waves checked with satellite laser heights.",
   "referencePages": [
-    "https://www.npac-weiwuying.org/architecture?lang=en",
-    "https://membercenter.npac-weiwuying.org/api/files/1a26176876e64b853504c45526085407/local/%E6%A6%95%E6%A8%B9%E5%BB%A3%E5%A0%B4-%E5%B9%B3%E9%9D%A2%E5%9C%96.pdf",
-    "https://membercenter.npac-weiwuying.org/api/files/b0b24eb649ae0b66788fbc87b4be3ebc/local/%E6%88%B6%E5%A4%96%E5%8A%87%E5%A0%B4-%E5%B9%B3%E9%9D%A2%E5%9C%96.pdf",
-    "https://www.mecanoo.nl/Projects/project/54/National-Kaohsiung-Centre-for-the-Arts",
-    "https://www.archasia.asia/en/projects/weiwuying",
-    "https://www.usmodernist.org/AR/AR-2018-12.pdf#page=71",
-    "https://www.npac-weiwuying.org/service/audience/5b73db7e366d5900054707c9?lang=en",
+    "https://commons.wikimedia.org/wiki/File:105%E5%B9%B44%E6%9C%8817%E6%97%A5_%E9%A6%AC%E8%8B%B1%E4%B9%9D%E7%B8%BD%E7%B5%B1%E8%A6%96%E5%AF%9F%E3%80%8C%E8%A1%9B%E6%AD%A6%E7%87%9F%E8%97%9D%E8%A1%93%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83%E8%88%88%E5%BB%BA%E8%A8%88%E7%95%AB%E3%80%8D.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Kaohsiung_Center_for_the_Arts_2018.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Kaohsiung_Center_for_the_Arts_2018-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%A1%9B%E6%AD%A6%E7%87%9F%E5%9C%8B%E5%AE%B6%E8%97%9D%E8%A1%93%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Kaohsiung_Center_for_the_Arts.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E6%88%B6%E5%A4%96%E5%8A%87%E5%A0%B4_Outdoor_Theater_%2846812104541%29.jpg",
     "https://www.openstreetmap.org/way/203360692",
-    "https://twh.boch.gov.tw/taiwan/index.aspx?lang=en_us"
+    "https://doi.org/10.5067/ATLAS/ATL03.007",
+    "https://www.archasia.asia/en/projects/weiwuying"
   ],
   "geographicProposal": {
     "anchor": [
@@ -44,7 +45,7 @@
       22.622919200155053
     ],
     "heading": -0.35379340203902526,
-    "elevation": 7.723689079284668,
+    "elevation": 12,
     "datum": "sea-level",
     "status": "draft",
     "groundModelY": 0,
@@ -63,43 +64,36 @@
         "surfaces": {
           "canopy": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "metallic": 0.22,
-            "roughness": 0.74
-          },
-          "soffit": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.15,
-            "roughness": 0.84
+            "metallic": 0.1,
+            "roughness": 0.72
           },
           "hull": {
             "slot": "wall",
             "graph": "metal_painted",
-            "metallic": 0.19,
-            "roughness": 0.8
+            "metallic": 0.08,
+            "roughness": 0.75
           },
           "stone": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.9
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
           "footing": {
             "slot": "foundation",
-            "graph": "concrete_boardformed",
-            "roughness": 0.92
+            "graph": "concrete_plain",
+            "roughness": 0.94
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.36,
-            "roughness": 0.6
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.38
+            "metallic": 0.12,
+            "roughness": 0.34
           }
         }
       },
@@ -109,43 +103,36 @@
         "surfaces": {
           "canopy": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "metallic": 0.22,
-            "roughness": 0.74
-          },
-          "soffit": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.15,
-            "roughness": 0.84
+            "metallic": 0.1,
+            "roughness": 0.72
           },
           "hull": {
             "slot": "wall",
             "graph": "metal_painted",
-            "metallic": 0.19,
-            "roughness": 0.8
+            "metallic": 0.08,
+            "roughness": 0.75
           },
           "stone": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.9
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
           "footing": {
             "slot": "foundation",
-            "graph": "concrete_boardformed",
-            "roughness": 0.92
+            "graph": "concrete_plain",
+            "roughness": 0.94
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.36,
-            "roughness": 0.6
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.38
+            "metallic": 0.12,
+            "roughness": 0.34
           }
         }
       }
@@ -154,57 +141,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original medium-fi exterior of the shared steel canopy, pavilion cores, open Banyan Plaza and outdoor amphitheatre. Roof curvature, hall entrances and the public floor are simplified.",
-    "The separately mapped park, perimeter drives and public walks remain ordinary world features. Existing coarse regional elevation has a deep local depression at the east wing and gives approximate grades."
+    "The valleys between the roof waves and the plan of the inner cores are estimated: no open photograph shows them from straight above.",
+    "Steps, roof seams, window bars and skylights have an even or estimated spacing.",
+    "The planet terrain falls to 8 m below sea level and rises to 15 m under the building. The model stands on the measured plaza height and needs a site grade there."
   ],
   "qaCameras": [
     {
-      "name": "park-roof",
+      "name": "park-and-theater",
       "position": [
-        -160,
-        82,
-        213
+        -150,
+        62,
+        205
       ],
       "lookAt": [
-        2,
-        16,
-        -2
+        4,
+        12,
+        4
       ],
-      "fov": 49
+      "fov": 46
     },
     {
-      "name": "banyan-circulation",
+      "name": "north-facade",
       "position": [
-        -12,
-        8.5,
-        -74
+        -150,
+        5,
+        -150
       ],
       "lookAt": [
-        1,
-        10.9,
-        43
+        -22,
+        9,
+        -40
+      ],
+      "fov": 46
+    },
+    {
+      "name": "theater-steps",
+      "position": [
+        -14,
+        9,
+        142
+      ],
+      "lookAt": [
+        -12,
+        13,
+        40
       ],
       "fov": 54
+    },
+    {
+      "name": "under-the-roof",
+      "position": [
+        34,
+        2.2,
+        -68
+      ],
+      "lookAt": [
+        42,
+        7,
+        30
+      ],
+      "fov": 64
+    },
+    {
+      "name": "east-facade",
+      "position": [
+        205,
+        9,
+        -120
+      ],
+      "lookAt": [
+        80,
+        9,
+        -8
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    214,
-    53.893999099731445,
-    157.75
+    224.70996856689453,
+    39.99562072753906,
+    159.22914123535156
   ],
   "actualBounds": {
     "min": [
-      -107,
-      -16.474000930786133,
-      -78.4000015258789
+      -113.58596801757812,
+      -3,
+      -79.67314147949219
     ],
     "max": [
-      107,
-      37.41999816894531,
-      79.3499984741211
+      111.1240005493164,
+      36.99562072753906,
+      79.55599975585938
     ]
   },
   "sharedSurfaces": [
@@ -214,36 +244,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14172,
-    "vertices": 38208,
-    "materials": 7,
-    "bytes": 1549792,
-    "sha256": "sha256:70ad67acb9e5d4d082b2a4ed48738cf53c72e24b2800aca218b8fe324b3a0187"
+    "triangles": 12834,
+    "vertices": 38494,
+    "materials": 6,
+    "bytes": 1543452,
+    "sha256": "sha256:24a1f05e1872a41ccb44f3795c7d806baa5927746043898a8383186309a30fb0"
   }
 }

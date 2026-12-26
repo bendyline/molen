@@ -112,7 +112,6 @@ it('reconstitutes the whole individual source, signed peninsula plan and unmodif
     ).toBe(true);
   }
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(9);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(21);

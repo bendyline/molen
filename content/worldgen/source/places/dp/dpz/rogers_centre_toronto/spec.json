@@ -10,50 +10,58 @@
     "longitude": -79.38918181968084,
     "latitude": 43.641610815660805
   },
-  "visualBrief": "Toronto's wide round concrete baseball bowl with four nested white roof segments, roof seams, and the north hotel integrated into its profile.",
+  "visualBrief": "SkyDome with its roof closed: two nested arched panels between a rotating southern and a fixed northern quarter dome, the tall ribbed fascia over the southern dome, a round concrete wall with blue glass bays, straight side walls with red lettering, sloping northern fins with the gilded spectators and the curved glass hotel.",
   "sourceFacts": {
-    "heightMeters": 86,
+    "heightMeters": 87.2,
     "publishedHeightAboveFieldFeet": 282,
+    "sideWallWidthMeters": 218.8,
+    "depthMeters": 222,
+    "drumParapetMeters": 33.5,
+    "sideWallHeadMeters": 41.6,
+    "hotelRoofMeters": 47.6,
     "roofSegments": 4,
     "movingRoofSegments": 3,
-    "retainedOutlineWidthMeters": 219.47,
-    "retainedOutlineDepthMeters": 222.05,
     "openedYear": 1989,
-    "foundationBelowConcourseMeters": 2.1
+    "foundationBelowDatumMeters": 4.2
   },
   "actualBounds": {
     "min": [
-      -109.55000305175781,
-      -2.0999999046325684,
-      -118.91000366210938
+      -113.13999938964844,
+      -4.199999809265137,
+      -121.74278259277344
     ],
     "max": [
-      109.55000305175781,
-      86,
-      103.75
+      113.13999938964844,
+      87.19999694824219,
+      104.54377746582031
     ]
   },
   "size": [
-    219.10000610351562,
-    88.09999990463257,
-    222.66000366210938
+    226.27999877929688,
+    91.39999675750732,
+    226.28656005859375
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the north fixed dome panel and Front Street hotel",
-    "origin": "Lower southern concourse datum, with footing down to Y −2.10 m"
+    "front": "+Z faces the hotel and the railway at a bearing of 344.5 degrees, -X the CN Tower",
+    "origin": "Geographic anchor, 0.8 m above the paving of the southern plaza"
   },
-  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "geometrySource": "Original procedural modeling. Plan from OpenStreetMap, roof and wall heights from the open 1 m surface model of 2023, bays from openly licensed photographs.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -68,20 +76,25 @@
     }
   ],
   "referencePages": [
-    "https://www.mlb.com/bluejays/ballpark/information/history",
-    "https://iibec.org/publication-post/reroofing-an-icon-is-a-moving-target-a-case-study-of-the-reroofing-of-the-rogers-centre/",
-    "https://www.mlb.com/bluejays/ballpark/accessibility",
     "https://www.openstreetmap.org/way/7969701",
-    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9157/11960.png",
-    "https://whc.unesco.org/en/statesparties/ca/",
-    "https://www.mlb.com/bluejays/ballpark/information/accessibility",
-    "https://www.toronto.ca/legdocs/mmis/2022/te/bgrd/backgroundfile-227462.pdf",
-    "https://www.toronto.ca/wp-content/uploads/2017/11/97bf-FINAL_AODA_RDP_ENGSTUDYAPPENDICES_RED.pdf",
-    "https://uwaterloo.ca/lib-geospatial/collections/canadian-geospatial-data-resources/city-toronto-and-greater-toronto-area-gta/city-toronto-lidar-2015",
-    "https://open.canada.ca/data/en/dataset/7c3d7022-2631-45bc-8f6b-f3d51b7779a7"
+    "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/TRCA-GTA_2023-1m",
+    "https://commons.wikimedia.org/wiki/File:Roger_Center_(3)_(23260123816).jpg",
+    "https://commons.wikimedia.org/wiki/File:Roger_Center_(2)_(22918334949).jpg",
+    "https://commons.wikimedia.org/wiki/File:June_2012_Rogers_Centre_(aka_Skydome).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rogers_Center_(4373079457).jpg",
+    "https://commons.wikimedia.org/wiki/File:ON_-_Rogers_Centre_Toronto.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rogers_Centre_(37960132912).jpg",
+    "https://commons.wikimedia.org/wiki/File:Canada_2012_Travel_(31685167).jpeg",
+    "https://commons.wikimedia.org/wiki/File:Rcentretoronto.jpg",
+    "https://commons.wikimedia.org/wiki/File:Downtown_Toronto_monumet.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_to_Rogers_Centre_(7875177234).jpg",
+    "https://www.flickr.com/photos/kenlund/21840097925",
+    "https://www.flickr.com/photos/kenlund/21652480228",
+    "https://www.flickr.com/photos/shankaronline/27864792886",
+    "https://www.mlb.com/bluejays/ballpark/information/history"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -79.38918181968084,
       43.641610815660805
@@ -89,7 +102,7 @@
     "heading": -2.871188792578312,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/7969701",
-    "note": "The centroid of retained 77-node OSM stadium way 7969701 fixes the origin. Eastern footprint nodes 10103560951 and 12831656032 define a 344.507 degree direction toward Front Street. IIBEC identifies the stationary north roof panel, signing the local +Z direction."
+    "note": "The long side walls of OpenStreetMap way 7969701 give the direction; the open 1 m surface model of 2023 shows the same line. Local +Z, the hotel side, points at a bearing of 344.5 degrees, local -X at the CN Tower."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -97,35 +110,47 @@
     "export": "buildSkyline",
     "errorMeters": 2.8,
     "surfaces": {
-      "wall": {
+      "concrete": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.88,
+        "graph": "concrete_boardformed",
+        "roughness": 0.92,
         "metallic": 0
       },
-      "paving": {
+      "plain": {
         "slot": "foundation",
         "graph": "concrete_plain",
         "roughness": 0.92,
         "metallic": 0
       },
+      "louvre": {
+        "slot": "trim",
+        "graph": "metal_corrugated",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
       "roof": {
         "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.79,
-        "metallic": 0.12
+        "graph": "membrane",
+        "roughness": 0.7,
+        "metallic": 0
       },
-      "trim": {
+      "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.7,
+        "roughness": 0.55,
         "metallic": 0.15
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.4,
+        "metallic": 0.5
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.32,
-        "metallic": 0.09
+        "roughness": 0.16,
+        "metallic": 0.2
       }
     },
     "authoredLevels": {
@@ -133,35 +158,47 @@
         "export": "buildDistrict",
         "errorMeters": 0.9,
         "surfaces": {
-          "wall": {
+          "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88,
+            "graph": "concrete_boardformed",
+            "roughness": 0.92,
             "metallic": 0
           },
-          "paving": {
+          "plain": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
+          "louvre": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.79,
-            "metallic": 0.12
+            "graph": "membrane",
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.7,
+            "roughness": 0.55,
             "metallic": 0.15
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.5
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.09
+            "roughness": 0.16,
+            "metallic": 0.2
           }
         }
       },
@@ -169,35 +206,47 @@
         "export": "buildStreet",
         "errorMeters": 0,
         "surfaces": {
-          "wall": {
+          "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88,
+            "graph": "concrete_boardformed",
+            "roughness": 0.92,
             "metallic": 0
           },
-          "paving": {
+          "plain": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
+          "louvre": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.79,
-            "metallic": 0.12
+            "graph": "membrane",
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.7,
+            "roughness": 0.55,
             "metallic": 0.15
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.5
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.09
+            "roughness": 0.16,
+            "metallic": 0.2
           }
         }
       },
@@ -205,35 +254,47 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "wall": {
+          "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88,
+            "graph": "concrete_boardformed",
+            "roughness": 0.92,
             "metallic": 0
           },
-          "paving": {
+          "plain": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
+          "louvre": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.79,
-            "metallic": 0.12
+            "graph": "membrane",
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.7,
+            "roughness": 0.55,
             "metallic": 0.15
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.5
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.09
+            "roughness": 0.16,
+            "metallic": 0.2
           }
         }
       }
@@ -242,76 +303,110 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Modeled with the roof closed, including the fixed north quarter, two middle barrel sections, and the moving south quarter. The field and roof machinery are hidden in this pose.",
-    "Outer concourse recess, fascia heights, height above the lower exterior and cardinal gate positions are photographic approximations. The nearby CN Tower is a separately managed asset.",
-    "A continuous south footing extension follows the observed drop from the lower concourse datum. Streets, bridge decks, and entrance stairs remain outside this model."
+    "The roof is shown closed. Field, stands and roof machinery are hidden in this pose and not modeled.",
+    "The southern half of the west wall is not visible in an open photograph; it repeats the east wall, whose ventilation boxes also stand in the west in the 2023 survey.",
+    "Storey grid of the hotel, plant rooms, the low concrete blocks beside the hotel and the back of the fins follow the survey for shape; their openings are estimates.",
+    "The gilded figures are simplified. Club emblems, hotel lettering, banners and the boards at the street are left out.",
+    "Ramps, plazas, bridges and northern decks belong to the map and the terrain."
   ],
   "qaCameras": [
     {
-      "name": "cn-tower-side-dome-and-bowl",
+      "name": "south-east-with-the-four-panels",
       "position": [
-        -263,
-        171,
-        -177
+        -195,
+        9,
+        -248
       ],
       "lookAt": [
-        0,
-        37,
-        -7
-      ],
-      "fov": 47
-    },
-    {
-      "name": "closed-roof-four-panels",
-      "position": [
-        157,
-        336,
-        -57
-      ],
-      "lookAt": [
-        0,
+        -52,
         30,
-        -5
+        -40
       ],
-      "fov": 45
+      "fov": 33
     },
     {
-      "name": "north-fixed-roof-and-hotel",
+      "name": "east-wall-toward-the-tower",
       "position": [
-        154,
-        70,
-        212
+        -238,
+        6,
+        -62
+      ],
+      "lookAt": [
+        -109,
+        26,
+        10
+      ],
+      "fov": 44
+    },
+    {
+      "name": "south-front",
+      "position": [
+        -8,
+        3,
+        -300
+      ],
+      "lookAt": [
+        -3,
+        38,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "closed-roof-from-the-tower-side",
+      "position": [
+        -215,
+        300,
+        60
       ],
       "lookAt": [
         0,
-        34,
-        26
+        28,
+        0
       ],
-      "fov": 53
+      "fov": 43
     },
     {
-      "name": "layered-south-concourse",
+      "name": "north-east-fin-and-hotel",
       "position": [
-        -80,
-        7.8,
-        -153
+        -150,
+        12,
+        172
       ],
       "lookAt": [
-        15,
-        25,
-        -67
+        -78,
+        27,
+        88
       ],
-      "fov": 65
+      "fov": 48
+    },
+    {
+      "name": "north-west-over-the-railway",
+      "position": [
+        190,
+        30,
+        205
+      ],
+      "lookAt": [
+        40,
+        34,
+        55
+      ],
+      "fov": 46
     }
   ],
+  "mediumFiContext": {
+    "groundY": -0.8,
+    "scale": 2
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 10244,
-    "vertices": 20408,
-    "materials": 5,
-    "bytes": 860880,
-    "sha256": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4"
+    "triangles": 21339,
+    "vertices": 43079,
+    "materials": 6,
+    "bytes": 1810676,
+    "sha256": "sha256:14e2f4bb5f904eacd5227a4fd0a1c0c49a4b00a8bb1bea35e65c655da94ff083"
   }
 }

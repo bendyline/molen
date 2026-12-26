@@ -57,7 +57,7 @@ it.each([
   { id: 'molen.worldgen.structure.kuressaare_castle', height: 38.2 },
   { id: 'molen.worldgen.structure.caernarfon_castle', height: 35 },
   { id: 'molen.worldgen.structure.hermann_castle', height: 51 },
-  { id: 'molen.worldgen.structure.dublin_castle', height: 34 },
+  { id: 'molen.worldgen.structure.dublin_castle', height: 33, minY: Math.fround(-7.3) },
   { id: 'molen.worldgen.structure.miramare_castle', height: 29 },
   { id: 'molen.worldgen.structure.lubarts_castle', height: 28 },
   { id: 'molen.worldgen.structure.kamianets_podilskyi_castle', height: 35 },

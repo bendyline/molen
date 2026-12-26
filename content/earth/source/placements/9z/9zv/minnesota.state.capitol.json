@@ -3,21 +3,38 @@
   "title": "Minnesota State Capitol",
   "asset": "molen.worldgen.structure.minnesota_state_capitol",
   "anchor": [
-    -93.10222,
-    44.9553
+    -93.1022124,
+    44.9551839
   ],
-  "heading": 0,
+  "heading": -0.004,
   "orientation": "fixed",
-  "status": "draft",
+  "status": "preview",
   "datum": "terrain",
-  "replaceFootprint": false,
+  "replaceFootprint": true,
   "mapIdentity": {
+    "osmFeature": "way/927276507",
+    "wikidata": "Q1789816",
     "names": [
       "Minnesota State Capitol",
       "Minnesota Capitol",
       "Minnesota State Capitol Building"
     ]
   },
-  "source": "https://mapcarta.com/26773406",
-  "note": "Published state building identity and WGS84 isolate the main Saint Paul Capitol. Separate offices and the cathedral are outside the source asset."
+  "source": "https://www.openstreetmap.org/way/927276507",
+  "note": "OpenStreetMap way 927276507 names the capitol and gives its plan; the center of the dome in the lidar fixes the anchor. The long wings run east and west within a quarter of a degree. Local +Z is the south front with the gilded horses, towards the mall.",
+  "terrainReference": {
+    "anchor": [
+      -93.1022124,
+      44.9551839
+    ],
+    "modelHeight": 0,
+    "basis": "Model level 0 is 268.4 m in the lidar, the lawn and terrace round the building. The drive at the foot of the south stairs lies about 1.8 m lower; the lower flight and the walls go below level 0 to reach it. The terrain tiles give 269.9 m under the dome, so elevation -1.4 brings level 0 to the measured height."
+  },
+  "bounds": [
+    -93.1032809,
+    44.954785,
+    -93.1011431,
+    44.9557268
+  ],
+  "elevation": -1.4
 }

@@ -1,17 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.cardiff_bay_barrage",
-  "inputHash": "sha256:972dd802a6556b12cf2a062a34c890a5152980c62dde9323ccafe206258b68f0",
-  "sourceHash": "sha256:8e5b54ee1b7c98bbfeff0b646c34b0397c517a6a63c54dc509b1c6c14515665e",
-  "runtimeHash": "sha256:b12999e6f46f94120890aef437f8f7c5f3b55270301a0e14a3a6a1de52ffcc92",
+  "inputHash": "sha256:b7810c831b4f51869f25098e880aafe2d5bf3d297cd74c4a0b98b16040b683f2",
+  "sourceHash": "sha256:d186b88b83d8cb3a7dbc304b08112d774a442405ea47e3df3b33f835ebb87e27",
+  "runtimeHash": "sha256:170600a269ea7caa1d0d0c666b9d0444761a817a0c48ea7c3c8315d88823716c",
   "reviewGroundY": -14,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:864eddf8faf37c7d0ed6b0fe4fdc49ec7259a3a3bba6d05b4ccf04390b906c1b",
   "footprintLabel": "Original barrage component plans, open bridge-support frames, sector-gate lines, curving crest and laid-rock revetments; park/shoreline context excluded from architecture",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "targetOnly": true,
-  "placementHash": "sha256:1a7b295a07b1333286c99336506988d70e4799e042faac755ab56271b417c6d9",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:9a2acebb033985a887c6343c45cd4721f93d6425e973211f40d370ea1c581bcb",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -33,64 +32,47 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:88f6b4a77e5eda4171a083a79a6f7ec5b36f0e1e826d0a39c2eaccac8eb50df5",
+      "hash": "sha256:961d86592f26deab7ad875a92055ad5a5864eea643529fa5b66c30eb79d5d0df",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -101,69 +83,52 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:bcc936ee364054e002354110b6b88a09f7cd14cb132d9c0e6951f6e04cc3001c",
+      "hash": "sha256:64564e9ec98a7f33ae73cdb81e10a45cd2baac58bca9ab090fb8db7099e129aa",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -174,69 +139,52 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:0bca857069f3a78732537ecbd6df01901fd857f0286390423930c3cfb6dd3948",
+      "hash": "sha256:d55cc1d292aee49a78ff6563b536a3ded69b4ce556e684ae4d85ec122a20666b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -247,69 +195,52 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:e1827a55836c3a70b11496411a0a65e9837d5a8f15bbf7b3169c192d9a135a46",
+      "hash": "sha256:e472ab92d2f4a72458648209958f00a453f13cc48100b8e0baf25c4a037979cd",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -320,12 +251,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     },
     {
       "path": "shots/shared/complete-curved-barrage-and-original-engineered-embankment.png",
-      "hash": "sha256:df1c993a9537296bb409e34c85ecef89fad3593d2060e5e3346ef8038d37f475",
+      "hash": "sha256:12251ed2b1c8a4011159d94f6226ca11561c8024a4e2d2bde9f076705a4cfdea",
       "camera": {
         "name": "complete-curved-barrage-and-original-engineered-embankment",
         "position": [
@@ -342,57 +273,40 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -403,12 +317,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     },
     {
       "path": "shots/shared/three-open-lock-chambers-green-bascule-arms-and-control-room.png",
-      "hash": "sha256:e2dd9865b098fed8d2a8d3e7f31b018206cafd643ca161b0b718f6a175a833c2",
+      "hash": "sha256:7ac5c6e6a3314b002d34ee3c91c66c2f4b81216e2d91e2ccf8075e4499382c9c",
       "camera": {
         "name": "three-open-lock-chambers-green-bascule-arms-and-control-room",
         "position": [
@@ -424,57 +338,40 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -485,12 +382,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     },
     {
       "path": "shots/shared/five-sluice-throats-open-gantry-and-separate-fish-pass.png",
-      "hash": "sha256:e3cc56d46f9448b709330ed3423283279c2e829d51751cb375fdab662adfcf45",
+      "hash": "sha256:09c5f387a4e50aa802dc6e98a4ee697fc8e200fab8e0aa2b58c483278acf3838",
       "camera": {
         "name": "five-sluice-throats-open-gantry-and-separate-fish-pass",
         "position": [
@@ -506,57 +403,40 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": 1.0335568164087545,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 34523,
+        "triangles": 35035,
         "bounds": {
           "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
+            -158.4166259765625,
+            -14.199999809265137,
+            -197.7200927734375
           ],
           "max": [
-            630.1480769862934,
+            815.6201171875,
             14.432003021240234,
-            262.8260148561293
+            247.62547302246094
           ]
         },
         "reviewGroundY": -14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "398cddae-0e9b-4bbe-a5bb-4dedf68f63b6",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "eaae7c0f-5e11-4126-a958-ff943038c59f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "033c7e3b-5659-4251-af29-7813f7c4e96d",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ec4ae715-ae88-46bf-b526-9c339372209b"
         },
         "loads": [
           "molen.worldgen.structure.cardiff_bay_barrage"
         ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -567,80 +447,7 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 34525
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:2dcae7f2f3fa058a7df96820409769d4d75c5c3fdd55d128147cd6e98d1c9305",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.cardiff_bay_barrage",
-        "mode": "geographic-flat-terrain",
-        "placementId": "cardiff-bay-barrage",
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": 1.0335568164087545,
-        "meshes": 6,
-        "triangles": 34523,
-        "bounds": {
-          "min": [
-            -250.9385080048409,
-            -12.600000381469727,
-            -801.9058592489107
-          ],
-          "max": [
-            630.1480769862934,
-            14.432003021240234,
-            262.8260148561293
-          ]
-        },
-        "reviewGroundY": -14,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d216360-f180-430b-994a-de511aeb84b1",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "5f14e7c7-5f2d-47b2-a1f2-cc5abd91ef37",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "2cf5c27b-3ac9-48b0-a9d3-683ecd58e06c",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "398c1a5f-5b00-4a9c-9ff5-f6274405a37d"
-        },
-        "loads": [
-          "molen.worldgen.structure.cardiff_bay_barrage"
-        ],
-        "selectionBounds": [
-          -3.168416830042497,
-          51.44535387053041,
-          -3.164726969957503,
-          51.44765355765786
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "cardiff-bay-barrage",
-            "coordinate": [
-              -3.1671445,
-              51.4459439
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "cardiff-bay-barrage"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.gravel": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1
-        },
-        "draws": 8,
-        "renderedTriangles": 34525
+        "renderedTriangles": 35037
       }
     }
   ],

@@ -15,7 +15,13 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './madura-strait-crossing.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  buildStreet,
+  surfaces,
+} from './madura-strait-crossing.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/qw/qw8/suramadu_bridge';
@@ -37,9 +43,10 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 64000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
+meshFor(buildStreet, 16000);
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
@@ -52,7 +59,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] < 0, 'The piers must reach below the water');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {

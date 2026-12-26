@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.us_bank_tower",
   "inputHash": "sha256:dda978b1a9acc08ec88de129f8201b6f080b394200a9af03c24991a974b66660",
-  "placementHash": "sha256:c0e16ba7abff1537ced5ac5564c603671ab72a2c4e6f82442758daeefcbb04c8",
+  "sourceHash": "sha256:c8b0e3c500e25ca582fb537bdea1c1bac96c999156840976c27f15cb4ef4a29a",
+  "runtimeHash": "sha256:d580fa2bbd5f1bf61ed8418a72fe7d82be60b20da2d5161963cb80ca50fa9ded",
+  "placementHash": "sha256:eaadac01c2b322afd30f7093a6e6ba5049a3776f586db2b717e43eeda4ce1a43",
   "entry": {
     "id": "us.bank.tower",
     "title": "U.S. Bank Tower",
@@ -14,27 +16,150 @@
     "heading": 1.086317737338,
     "datum": "terrain",
     "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -118.25454591,
+        34.050809628
+      ],
+      "modelHeight": 0,
+      "basis": "Sidewalk of West Fifth Street in front of the lower lobby entrance, 3 m outside the southwest wall: the level the model calls zero."
+    },
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q57900",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/23973401",
-    "note": "Fresh OSM API on 2026-10-10 confirms unchanged exact Q57900 whole outline 23973401 and eleven independent mapped tower parts. Signed heading 1.086317737338 retained: native +X northeast, +Z southeast. Lower Fifth Street entrance faces southwest on -X toward the library. Different circular and orthogonal setbacks retain their mapped signs; crown is centered on mapped highest part 495115500. Ground Y=0 is lower entry datum. Approximate mapped stages at 195/225/250/280/295 m support the architect isometric setback sequence; they are not surveyed floor sections. Accept 2 m footprint / 1 degree reconstruction allowance, automatic replacement disabled. Hill steps, terrain slope and exact doorway thresholds are unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API on 2026-10-10 confirms unchanged exact Q57900 whole outline 23973401 and eleven independent mapped tower parts. Signed heading 1.086317737338 retained: native +X northeast, +Z southeast. Lower Fifth Street entrance faces southwest on -X toward the library. Different circular and orthogonal setbacks retain their mapped signs; crown is centered on mapped highest part 495115500. Ground Y=0 is lower entry datum. Approximate mapped stages at 195/225/250/280/295 m support the architect isometric setback sequence; they are not surveyed floor sections. Accept 2 m footprint / 1 degree reconstruction allowance. Hill steps, terrain slope and exact doorway thresholds are unmeasured. The height is taken at the West Fifth Street sidewalk in front of the lower entrance (changed on 25 December 2026; before, it was read at the tower center, where the hillside stands about 10 m higher). The tower stands in the slope of Bunker Hill: the uphill side of the lower storeys lies in the ground."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:ca8d3b73b8d5bdc39dd5371e63bd33419c19eed45f2ddf989729a3c302f4c30b",
-    "inputHash": "sha256:dda978b1a9acc08ec88de129f8201b6f080b394200a9af03c24991a974b66660",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 59,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "us.bank.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "us.bank.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 62.2,
+    "baseElevation": 91.03,
+    "groundAtAnchor": 101.93,
+    "siteGrades": [],
+    "planM2": 2429,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.95,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/23973401",
+          "id": 35184396062233,
+          "areaM2": 2304,
+          "covered": 1
+        },
+        {
+          "osm": "way/495115500",
+          "id": 35184867204332,
+          "areaM2": 875,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405056",
+          "id": 35185273493888,
+          "areaM2": 211,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405051",
+          "id": 35185273493883,
+          "areaM2": 203,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405058",
+          "id": 35185273493890,
+          "areaM2": 194,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405059",
+          "id": 35185273493891,
+          "areaM2": 175,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405057",
+          "id": 35185273493889,
+          "areaM2": 173,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405060",
+          "id": 35185273493892,
+          "areaM2": 166,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405054",
+          "id": 35185273493886,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405055",
+          "id": 35185273493887,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405052",
+          "id": 35185273493884,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/901405053",
+          "id": 35185273493885,
+          "areaM2": 75,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.94,
+      "gapP95": -0.11,
+      "gapMax": 0,
+      "zeroMin": -15.2,
+      "zeroP50": -9.94,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 91.52,
+      "groundAtAnchor": 102.9,
+      "gapP50": -9.57,
+      "gapMax": 0,
+      "zeroMin": -14.62,
+      "zeroP50": -9.57,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stood on the height of the hill behind it, so 51 to 56 % of its rim hung up to 11 m above Fifth Street. Its height is now read on the Fifth Street sidewalk in front of the lower lobby, the level the model calls zero (91.0 m on the planet terrain, 91.5 m on the regional one); after that no part of the rim is above the ground on either terrain. Seen in the explorer from Fifth Street: the glazed lobby meets the sidewalk along the whole street front, and Bunker Hill covers up to 15 m of the lowest storeys at the back, as the tower is built into the slope. The plan covers its mapped outline to 95 %; the viewer takes away the twelve mapped tower parts and nothing else. The mapped neighbor to the east touches the round wall. The hill stairs and terraces beside the tower are missing, so the slope is plain ground."
 }

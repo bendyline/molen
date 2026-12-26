@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.grafton_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.grafton_bridge",
-    "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c"
+    "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1"
   },
-  "sourceHash": "sha256:f9b390be68d9f345fa1f1054e856c3ff9abf624cbaca05966c6cdc4a1ac22373",
-  "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:286c185a8748e162a3669a3d577d1b8eaad31648c5d226d1d655c8aec10f10bf",
+  "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
-      "bytes": 87876,
-      "gzipBytes": 19997,
-      "triangles": 988,
-      "cpuBytes": 82968,
-      "gpuBytes": 82968,
+      "hash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
+      "bytes": 85352,
+      "gzipBytes": 19299,
+      "triangles": 964,
+      "cpuBytes": 80448,
+      "gpuBytes": 80448,
       "errorMeters": 1.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:36b33f0092a69ed9c7837de6d54066e3a47c4e7a54af62cf2f2ff9fadb0240b1",
-      "bytes": 362972,
-      "gzipBytes": 77573,
-      "triangles": 3996,
-      "cpuBytes": 356940,
-      "gpuBytes": 356940,
+      "hash": "sha256:8ee3948e19b93044c9819792b50a9bf30fa13fc3c719aa7635dfe6a38a284853",
+      "bytes": 354812,
+      "gzipBytes": 75523,
+      "triangles": 3872,
+      "cpuBytes": 348780,
+      "gpuBytes": 348780,
       "errorMeters": 0.65,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:19389eb795ba847110ddd3336d66bcf95472a4ada20b472554c0fff5591ea644",
-      "bytes": 1434440,
-      "gzipBytes": 316570,
-      "triangles": 15552,
-      "cpuBytes": 1428372,
-      "gpuBytes": 1428372,
+      "hash": "sha256:8fcfc12dbb3a8f9adc045688d3ede7d6842f37e322ac623db23f7105c4950962",
+      "bytes": 1461448,
+      "gzipBytes": 333898,
+      "triangles": 15884,
+      "cpuBytes": 1455384,
+      "gpuBytes": 1455384,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
-      "bytes": 4268820,
-      "gzipBytes": 981612,
-      "triangles": 45492,
-      "cpuBytes": 4262736,
-      "gpuBytes": 4262736,
+      "hash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
+      "bytes": 4378480,
+      "gzipBytes": 1008372,
+      "triangles": 46880,
+      "cpuBytes": 4372404,
+      "gpuBytes": 4372404,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -82,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:d789552a1323d1e6c69b5ddb07cda2997911f6ae1c8f63f23790f07cf4c298ec"
+      "hash": "sha256:d544ba171dde8bb37e650bdc3c31e25f31f8fa889d3e3212cb7847db3631ad0e"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:088b48ed4777417a171fe6c4f14e92ca003a9f8d044a2c6dbbc58f1a8ff218a3"
+      "hash": "sha256:40433165bdca17e03378a26680c7cf742717ad7f69b67f8eed69c5f248874e61"
     }
   },
   "fixtureEntities": [],
@@ -95,30 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dcbef6b11fe8155be701f8915583de6c8319aa35e033486ee81732e2ec5e3d7a",
+      "hash": "sha256:e53bbc54c6e47cceace838e2f7a0882fab6ac5dfb6e931ed600bf955cad99661",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           100.80000000000001,
-          76.7796,
+          85.6406,
           174.3
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -131,36 +140,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7c4bcdd33dbfc73843b97021e64a8430cd63b172230659d41370aa65fcd84853",
+      "hash": "sha256:9eb33b24550172e1a28fa08cbca1e9a2403b669b708ffe646cde0ba2d18b98ed",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           100.80000000000001,
-          76.7796,
+          85.6406,
           174.3
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -173,36 +190,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:be93b0f59a349a960a59b13ea52e860ada223fddd23cffe6b2c0af85926d9e06",
+      "hash": "sha256:eeb7b9c6e70801a76c312da87246d70340364eefdd4f707faded0337684a84a9",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           100.80000000000001,
-          76.7796,
+          85.6406,
           174.3
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -215,36 +240,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7f5253cd07b3de87fcf5ec5273942b2955bb4f9f105609107b3b2f8ae1e20d68",
+      "hash": "sha256:f0f07740ed88de3ca0e929a97ae69e2a7542a314f85b5e49e3650c52736669fa",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           100.80000000000001,
-          76.7796,
+          85.6406,
           174.3
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -257,36 +290,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:22ce6174cc6f583735830f9c5347d8b183b134b63df6f55ea1fc5c2c797a3489",
+      "hash": "sha256:49e69b1f70458aefb46fb2f98b82c2d929b2cc94a15af31730a4b5b9554ffd12",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:36b33f0092a69ed9c7837de6d54066e3a47c4e7a54af62cf2f2ff9fadb0240b1",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:8ee3948e19b93044c9819792b50a9bf30fa13fc3c719aa7635dfe6a38a284853",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43018,
-        "groundY": -11,
+        "triangles": 42894,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -299,36 +340,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fd8e1d1e3a026857878464d542065828f1e19458d94e58aae109271d8df9c1f6",
+      "hash": "sha256:1cb8e9dd8d239c60601a350621df84f2d412aee04a61df7a0be351c2b04f042e",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:36b33f0092a69ed9c7837de6d54066e3a47c4e7a54af62cf2f2ff9fadb0240b1",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:8ee3948e19b93044c9819792b50a9bf30fa13fc3c719aa7635dfe6a38a284853",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43018,
-        "groundY": -11,
+        "triangles": 42894,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -341,36 +390,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ea67ecb4ecf40f9d65ade23778bec9a30a76eea9d71615b47bf7b28e1099a4dc",
+      "hash": "sha256:afc35fbc98b658b7b32fe192403bb97acfa32f6dc927e614881fffb3157568d0",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:36b33f0092a69ed9c7837de6d54066e3a47c4e7a54af62cf2f2ff9fadb0240b1",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:8ee3948e19b93044c9819792b50a9bf30fa13fc3c719aa7635dfe6a38a284853",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43018,
-        "groundY": -11,
+        "triangles": 42894,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -383,36 +440,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:39c907afd8ef93821a9bdbc6841669734100e90da3fa5fd7fa459f736dd8a133",
+      "hash": "sha256:e7d17967a8fec3f7180d832c71a5c5e887a33900d8b62e0690f3e15e491bf450",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:36b33f0092a69ed9c7837de6d54066e3a47c4e7a54af62cf2f2ff9fadb0240b1",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:8ee3948e19b93044c9819792b50a9bf30fa13fc3c719aa7635dfe6a38a284853",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43018,
-        "groundY": -11,
+        "triangles": 42894,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -425,36 +490,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fab25dafd88cc500f0a8ed622152a7689f8a48656fdb513c5b219a1b3d10e9d7",
+      "hash": "sha256:7548043ffebd3d09be0b2696c8aafe2d186e0d6c1ab70ca86a1c7149b512adcf",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40006,
-        "groundY": -11,
+        "triangles": 39982,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           407.40000000000003,
-          232.1796,
+          241.0406,
           705.6
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -467,36 +540,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9d81cf97a799a5da736fbc01124e819ca67b844b9a9322ba6c33a96e1f602366",
+      "hash": "sha256:c29a19793df5bb34758a703d6055f197ab1bbe18f9307b7c8d75a0efac8c4c3b",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40006,
-        "groundY": -11,
+        "triangles": 39982,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           407.40000000000003,
-          232.1796,
+          241.0406,
           705.6
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -509,36 +590,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9d40fa099595290a5cd371045d0510d62b16f9e744bfd988af829727e56cecc3",
+      "hash": "sha256:70a2410c077a65e0fa0ab87b79f2fe9ace9f027670ab9c9e5f1db7547b4c44ea",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40006,
-        "groundY": -11,
+        "triangles": 39982,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           407.40000000000003,
-          232.1796,
+          241.0406,
           705.6
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -551,36 +640,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8c72fc595ced4c0f1709f17120f2057b8857af51777553a283fcd8e9ada14877",
+      "hash": "sha256:13b8fda3f28557d3353612aac472e0bca014fc9a95d6b8acb5c797e01dac4253",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40006,
-        "groundY": -11,
+        "triangles": 39982,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           407.40000000000003,
-          232.1796,
+          241.0406,
           705.6
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -593,36 +690,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9c6468b1b93746c28ac7b0607bc4d6a8578a314c48216ac235aedcf203c72fbf",
+      "hash": "sha256:b9db02f4025319d544fd56edbd133406731d63b9db5f7a54b98eed0f5ee6b276",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33758,
-        "groundY": -11,
+        "triangles": 33734,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           407.40000000000003,
-          232.1796,
+          241.0406,
           705.6
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -635,24 +740,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-296m-bridge-six-west-three-east-approaches-and-twin-mainarches.png",
-      "hash": "sha256:ac7b8222a467ac1cef16b36dadced8f29283ab5e0de2109d6f02db5888e689b2",
+      "hash": "sha256:84c98169c599750994e8c09f696803791eea0b2bb19c62ef0839a8c6b5693e6b",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40006,
-        "groundY": -11,
+        "triangles": 39982,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
@@ -677,37 +790,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/twin-arches-real-open-spandrels-and-transverse-braces.png",
-      "hash": "sha256:4b50525a26b810b2dabb4c4bb6c2bb72a1b2a507bd1681c3f4d81b41c24e0200",
+      "hash": "sha256:7d3542be2c1a946e9f762e1149ce07e1fb28c3e28d6c3a7bc9b5c648c6c9f5df",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           38,
-          13,
-          71
+          17,
+          39
         ],
         "lookAt": [
           0,
           29,
-          53
+          21
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -719,37 +840,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-approach-chamfered-open-portals-and-flared-piercaps.png",
-      "hash": "sha256:c2d20d37666eb9db6863221727d0c9470b4360d35e47283cfc1bd1a00732981f",
+      "hash": "sha256:a8a45fd81abc3516066f475da196b1dd7db32cc967d40184774673d42ec297f5",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
-          18,
-          20,
-          -58
+          22,
+          34,
+          -56
         ],
         "lookAt": [
           0,
-          31,
-          -76
+          38,
+          -80
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -761,24 +890,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kerbed-walkways-baluster-openings-transparent-curved-screens-and-replica-lamps.png",
-      "hash": "sha256:7fee9dd00a928220bbfa2bea424940a4add1b5c407fd09206829b516698b1bf2",
+      "hash": "sha256:aa19540d0b1a924bb0e006c3d13aa16c7820cbe9e06b04e3c9d4e4efda34f918",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
@@ -803,36 +940,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:debb5069cb136de7b6e68329a8861bf5cd0543c35ebfcf3e77be443fc2709c4a",
+      "hash": "sha256:a06b7c85024c513072752f0c1b7d94826f12e744053ab5cfaa92239be36e64d9",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:49699776ac084b1f9b8bd56e273b8cfc7608875420fd8207266ddd277001004e",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:0684762033b2d49e037ae59fcac29049678f3e8230c243e8def3814c6b0f80ba",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40006,
-        "groundY": -11,
+        "triangles": 39982,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -845,36 +990,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fd8e1d1e3a026857878464d542065828f1e19458d94e58aae109271d8df9c1f6",
+      "hash": "sha256:1cb8e9dd8d239c60601a350621df84f2d412aee04a61df7a0be351c2b04f042e",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:36b33f0092a69ed9c7837de6d54066e3a47c4e7a54af62cf2f2ff9fadb0240b1",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:8ee3948e19b93044c9819792b50a9bf30fa13fc3c719aa7635dfe6a38a284853",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43018,
-        "groundY": -11,
+        "triangles": 42894,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -887,36 +1040,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0a8e0141834055b400c113544472693358f788c8d1c2316d4bfe22a7edf778d3",
+      "hash": "sha256:efdd878a8586aa2e7643fb5fcf30043f50e2c0faef3c3d7fd07a07ba58135263",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:19389eb795ba847110ddd3336d66bcf95472a4ada20b472554c0fff5591ea644",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:8fcfc12dbb3a8f9adc045688d3ede7d6842f37e322ac623db23f7105c4950962",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54582,
-        "groundY": -11,
+        "triangles": 54914,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -929,36 +1090,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d91dd594cbf3ccd0aab6e2e3dca14d66b50c99f33b065b10a0c507f3604342e6",
+      "hash": "sha256:79e8aaa41016aaa7fb6a29bba1dfdd26abf54c2d5a73badd4b5e76f78f87486e",
       "state": {
         "assetId": "molen.worldgen.structure.grafton_bridge",
-        "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
-        "lodHash": "sha256:04ee2503f94f7cf481c811b32bd83e7de0a725f28e68b23006ad46d5b2d372b8",
+        "runtimeHash": "sha256:afc289fd5859bd1ead78dc4ce906bfdb06832f04bf1e8e32caec242b02ce78e1",
+        "lodHash": "sha256:6c9b668a8bf31a26ff9ba9f3d81f3168e74c82cc9bc3f0c92120d34796200880",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 84534,
-        "groundY": -11,
+        "triangles": 85922,
+        "groundY": 3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/rc/rck/grafton_bridge/terrain-review.height.png"
         },
         "position": [
           203.70000000000002,
-          152.3796,
+          161.24060000000003,
           352.8
         ],
         "lookAt": [
           0,
-          45.2796,
+          54.140600000000006,
           0
         ],
         "graphReads": {
@@ -971,6 +1140,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
+        "reviewCenter": [
+          0,
+          31.0406,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

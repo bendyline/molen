@@ -9,38 +9,38 @@
     "longitude": 34.78888,
     "latitude": 32.0721
   },
-  "visualBrief": "Two overlapping glazed volumes turn as they rise above a low retail podium. Regular silvery facade courses clarify the twist against the cooler blue-gray glazing.",
+  "visualBrief": "A silvery blue glass tower in two halves that turn together by about 30 degrees on the way up and slide apart along a diagonal. The dark slit between them opens wider toward the roof on the north and the south side, and the eastern half ends one floor higher. Three-storey retail blocks with gray glazed screens and planted decks stand around its foot; the street block and the corner box stand on columns.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z represents the Begin Road retail frontage. The east draft heading remains provisional.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+X is east, the Begin Road side; +Z is south.",
+    "origin": "Street level of Begin Road beneath the mapped middle of the building"
   },
   "sourceFacts": {
     "modeledTopHeightMeters": 238.5,
-    "reportedRetailLevels": 3
+    "reportedRetailLevels": 3,
+    "mappedTopFloorTurnDegrees": 28
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://global.ctbuh.org/resources/papers/1947-Tzur_2014_DiversityandChangeinVerticalUrbanism.pdf#page=6",
-    "https://azrieligroup.com/properties/azrieli-tel-aviv-sarona/",
-    "https://www.usgbc.org/projects/sarona-tower",
+    "https://commons.wikimedia.org/wiki/File:Azrieli_sarona_tower_and_mall.jpg",
     "https://commons.wikimedia.org/wiki/File:Azriely_Sarona2.jpg",
-    "https://whc.unesco.org/en/list/1096/maps/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
-    "https://mapcarta.com/W509799257",
-    "https://www.openstreetmap.org/way/509799257"
+    "https://commons.wikimedia.org/wiki/File:Azriely_Sarona3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Azriely_Sarona4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Azriely_Sarona1.jpg",
+    "https://www.openstreetmap.org/way/509799257",
+    "https://www.usgbc.org/projects/sarona-tower"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       34.78888,
       32.0721
     ],
-    "heading": 1.5707963267948966,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/509799257",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W509799257 maps the named Sarona high-rise, which is a separate development from Azrieli Center. The operator’s Begin Road address identifies the draft street edge. Exact podium alignment and tower-to-podium offset remain pending."
+    "note": "The plan is drawn in the axes of the map: OpenStreetMap way 509799257 for the retail podium and the parts 509799258, 563133431, 509827228, 509827371, 509811736, 509799260 and 563131899 for the turning tower. Heading 0 keeps east and south as mapped."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,102 +55,151 @@
           "glass": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.36,
+            "roughness": 0.34,
             "metallic": 0.14
           },
           "frame": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.58,
-            "metallic": 0.18
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
           },
-          "wall": {
+          "panel": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.84
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.85
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.79
+            "roughness": 0.8,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.34,
+        "metallic": 0.14
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.08
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Model height follows the USGBC project profile. Floor plate dimensions, twist angles and street frontage are medium-fi estimates. The older Azrieli Center complex is separate.",
-    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+    "Height 238.5 m is the published figure. The turn, the slide and the depth of the slit are interpolated between the building parts mapped in OpenStreetMap; the panes are drawn one module wide and one floor high.",
+    "The western half ends 4.5 m below the eastern one, after the mapped parts. Roof plant, deck planting and the shop fronts are generic."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "begin-road-and-south-slit",
       "position": [
-        317,
-        149,
-        325
+        330,
+        150,
+        235
       ],
       "lookAt": [
         0,
-        114,
+        112,
         0
       ],
       "fov": 42
     },
     {
-      "name": "Opposite view",
+      "name": "sarona-park-side",
       "position": [
-        -278,
-        163,
-        -344
+        -265,
+        120,
+        -270
       ],
       "lookAt": [
-        0,
-        114,
+        -4,
+        112,
         0
       ],
-      "fov": 42
+      "fov": 46
     },
     {
-      "name": "Entrance and footing",
+      "name": "street-block-on-columns",
       "position": [
+        112,
         52,
-        35,
-        109
+        78
       ],
       "lookAt": [
-        0,
-        6,
+        14,
+        14,
         6
       ],
-      "fov": 45
+      "fov": 46
+    },
+    {
+      "name": "crown-and-slit",
+      "position": [
+        120,
+        262,
+        215
+      ],
+      "lookAt": [
+        -4,
+        200,
+        0
+      ],
+      "fov": 36
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    74.30000305175781,
-    238.73999999463558,
-    61.28999900817871
+    84.77555847167969,
+    241.70000004768372,
+    101.38000106811523
   ],
   "actualBounds": {
     "min": [
-      -37.150001525878906,
-      -0.23999999463558197,
-      -31.239999771118164
+      -42.189998626708984,
+      -3.200000047683716,
+      -50.4900016784668
     ],
     "max": [
-      37.150001525878906,
+      42.5855598449707,
       238.5,
-      30.049999237060547
+      50.88999938964844
     ]
   },
   "sharedSurfaces": [
@@ -160,7 +209,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -173,18 +222,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
-      "slot": "trim",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 6144,
-    "vertices": 12272,
-    "materials": 5,
-    "bytes": 518884,
-    "sha256": "sha256:7d411fffba6c32ad074f6fdfa552821ad3d84cc455e01aba369d86a04de5257e"
+    "triangles": 9058,
+    "vertices": 18152,
+    "materials": 4,
+    "bytes": 765048,
+    "sha256": "sha256:44762e8ec28558bf178609987558ee14dd3b672dde62cb70844142eada424c3f"
   }
 }

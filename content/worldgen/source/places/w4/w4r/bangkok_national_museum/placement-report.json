@@ -1,0 +1,152 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bangkok_national_museum",
+  "inputHash": "sha256:0b38fd29ef225c989f707b112550eda04f94ae3033a5c07d763ddffdbe68c192",
+  "sourceHash": "sha256:71b60afe687fcf7856b7e793a9c60b5d0aa8e1a0f632f548fb192f0aa8055657",
+  "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+  "placementHash": "sha256:f18067c4aa47ff12428910e55b905c8d61dd5b13baca32b83ab219b548746b96",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bangkok-national-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bangkok-national-museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -23.9,
+    "baseElevation": 5.5,
+    "groundAtAnchor": 5.5,
+    "siteGrades": [
+      "Bangkok National Museum, Front Palace compound"
+    ],
+    "planM2": 16075,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.89,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "relation/2574292",
+          "id": 52776560707540,
+          "areaM2": 5205,
+          "covered": 1
+        },
+        {
+          "osm": "way/234366150",
+          "id": 35184606454982,
+          "areaM2": 1827,
+          "covered": 1
+        },
+        {
+          "osm": "way/234366081",
+          "id": 35184606454913,
+          "areaM2": 1604,
+          "covered": 1
+        },
+        {
+          "osm": "way/83608613",
+          "id": 35184455697445,
+          "areaM2": 1413,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/364438989",
+          "id": 35184736527821,
+          "areaM2": 1081,
+          "covered": 1
+        },
+        {
+          "osm": "way/190739714",
+          "id": 35184562828546,
+          "areaM2": 790,
+          "covered": 1
+        },
+        {
+          "osm": "way/83608614",
+          "id": 35184455697446,
+          "areaM2": 773,
+          "covered": 1
+        },
+        {
+          "osm": "way/234366110",
+          "id": 35184606454942,
+          "areaM2": 512,
+          "covered": 1
+        },
+        {
+          "osm": "way/1191199542",
+          "id": 35185563288374,
+          "areaM2": 286,
+          "covered": 1
+        },
+        {
+          "osm": "way/494616843",
+          "id": 35184866705675,
+          "areaM2": 268,
+          "covered": 1
+        },
+        {
+          "osm": "way/364438981",
+          "id": 35184736527813,
+          "areaM2": 227,
+          "covered": 1
+        },
+        {
+          "osm": "way/1157161865",
+          "id": 35185529250697,
+          "areaM2": 127,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184424870885,
+        "osm": "way/52782053",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 120
+      },
+      {
+        "id": 35184402793546,
+        "osm": "way/30704714",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.9,
+      "gapP95": -0.9,
+      "gapMax": -0.9,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.5,
+      "groundAtAnchor": 5.5,
+      "gapP50": -0.9,
+      "gapMax": -0.9,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position, level and grade are unchanged. The plan shows the halls on their mapped outlines around the forecourt (overlap 0.89, offset 1.4 m), with the throne hall toward the street in the east; the cutout takes the mapped museum buildings away and no generic building is left inside. No red dot is left: every foundation ends 0.9 m below the level court, on the published planet terrain and on the regional one. The site grade carries the compound level at 5.5 m, about the drawn height of the street before the throne hall. The laser heights put the true ground at 2.0 to 3.8 m; the level was chosen to fit the drawn streets. Two mapped footways count as inside the plan for 120 m and 17 m; the plan shows them close along the outer edges of the chapel and of the audience hall, not through a hall."
+}

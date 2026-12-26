@@ -1,4 +1,4 @@
-/** Stacked projecting cornices above the transparent Largo Lumeji base. */
+/** Torre 1º Congresso: 25 storeys of white wavy bands over the glazed base and its round columns. */
 import {
   chamferedRectangle,
   loft,
@@ -6,7 +6,6 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import {
-  box,
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
@@ -19,251 +18,288 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.83 },
 };
 
-const white = rgb('e5e3d8');
-const cream = rgb('d2cdbd');
-const blue = rgb('425a66');
-const publicGlass = rgb('68848a');
-const dark = rgb('6d7674');
-const shade = rgb('bab9ac');
+const white = rgb('e6e5df');
+const ledge = rgb('d6d3c8');
+const underside = rgb('b5b2a8');
+const roofTint = rgb('d3cfc1');
+const officeGlass = rgb('6f828d');
+const publicGlass = rgb('6a8084');
+const recessGlass = rgb('2f3d41');
+const pier = rgb('5f5a55');
+const frame = rgb('39434a');
+const mullion = rgb('a9b4b4');
+const opening = rgb('2c3231');
+const stone = rgb('8f8d86');
 
-function mass(out, slot, width, depth, y0, y1, tint, x = 0, z = 0) {
-  loft(
-    out,
-    slot,
-    [
-      chamferedRectangle(x, y0, z, width, depth, 1.5),
-      chamferedRectangle(x, y1, z, width, depth, 1.5),
-    ],
-    tint,
-  );
+// ---- Tower ------------------------------------------------------------------------------------
+
+const storeys = 25;
+const firstBand = 13.1;
+const height = 110;
+const pitch = (height - firstBand) / storeys;
+/** Half widths: band edge, solid corner, office glass, inner end of a band. */
+const edge = 18.65;
+const cornerEdge = 18.3;
+const glassEdge = 17.2;
+const inner = 16.8;
+const cut = 1.6;
+const wave = 0.55;
+
+/** Band heights read from the street photograph; the storeys above it take the common value. */
+function bandHeight(level) {
+  if (level === storeys) return 0.9;
+  if (level === 0) return 1.75;
+  return level < 6 ? 2.15 : 1.85;
 }
-function course(out, detail, level, y) {
-  const cut = 1.55;
-  const radius = 18.03;
-  const k = detail.corners;
-  const phase = 0.61 * level;
-  const height = level % 6 === 4 ? 1.86 : 1.68;
-  const inner = [],
-    outer = [];
-  const signs = [
-    [0, 1],
-    [1, 0],
-    [0, -1],
-    [-1, 0],
-  ];
-  for (const [nx, nz] of signs) {
-    const px = nz,
-      pz = -nx;
-    for (let j = 0; j < k; j++) {
-      const t = j / (k - 1);
-      const a = (t - 0.5) * 2 * (radius - cut);
-      const bulge =
-        (1 - Math.abs(2 * t - 1)) * (0.42 + 0.55 * Math.cos(phase + (nx + nz) * t * 4.6)) +
-        0.45 * Math.sin(phase + (nx - nz) * Math.PI * t) * Math.sin(Math.PI * t);
-      const r = radius + 0.63 + bulge;
-      outer.push([nx * r + px * a, y, nz * r + pz * a]);
-      const innerA = (a * (radius - 2.33 - cut)) / (radius - cut);
-      inner.push([nx * (radius - 2.33) + px * innerA, y, nz * (radius - 2.33) + pz * innerA]);
+
+const sides = [
+  [0, 1],
+  [1, 0],
+  [0, -1],
+  [-1, 0],
+];
+
+/** Points around the square plan, side by side, with the shallow wave of one band. */
+function ring(level, half, detail, amplitude = 0) {
+  const points = [];
+  const steps = detail.steps;
+  sides.forEach(([nx, nz], side) => {
+    const phase = Math.PI + 0.55 * level + 2.1 * side;
+    for (let j = 0; j <= steps; j++) {
+      const t = j / steps;
+      const along = (2 * t - 1) * (half - cut);
+      const out = half + amplitude * Math.sin(Math.PI * t) * Math.cos(phase);
+      points.push([nx * out + nz * along, nz * out - nx * along]);
+    }
+    for (let j = 1; j <= detail.arc; j++) {
+      const angle = (Math.PI / 2) * (j / (detail.arc + 1));
+      const forward = half - cut + cut * Math.cos(angle);
+      const right = half - cut + cut * Math.sin(angle);
+      points.push([nx * forward + nz * right, nz * forward - nx * right]);
+    }
+  });
+  return points;
+}
+
+const at = ([x, z], y) => [x, y, z];
+
+function band(out, level, detail) {
+  const y0 = level === storeys ? height - bandHeight(level) : firstBand + pitch * level;
+  const y1 = y0 + bandHeight(level);
+  const rim = ring(level, edge, detail, detail.steps > 1 ? wave : 0);
+  const core = ring(level, inner, detail);
+  loft(out, 'concrete', [rim.map((p) => at(p, y0)), rim.map((p) => at(p, y1))], white, {
+    cap: false,
+  });
+  for (let i = 0; i < rim.length; i++) {
+    const j = (i + 1) % rim.length;
+    const top = [rim[i], rim[j], core[j], core[i]].map((p) => at(p, y1));
+    quad(out, 'concrete', top, [0, 1, 0], ledge);
+    if (detail.far) continue;
+    const low = [rim[j], rim[i], core[i], core[j]].map((p) => at(p, y0));
+    quad(out, 'concrete', low, [0, -1, 0], underside);
+  }
+}
+
+/** A flat panel on one side of the tower, `half` meters from the axis. */
+function sidePanel(out, slot, [nx, nz], half, a0, a1, y0, y1, color) {
+  const point = (a, y) => [nx * half + nz * a, y, nz * half - nx * a];
+  const points = [point(a0, y0), point(a1, y0), point(a1, y1), point(a0, y1)];
+  quad(out, slot, points, [nx, 0, nz], color);
+}
+
+const pierCenters = [-13, -7.8, -2.6, 2.6, 7.8, 13];
+
+function shaft(out, detail) {
+  const y0 = firstBand + 0.1;
+  const y1 = height - 0.5;
+  const plan = (y) => chamferedRectangle(0, y, 0, 2 * glassEdge, 2 * glassEdge, 0.1);
+  loft(out, 'glass', [plan(y0), plan(y1)], officeGlass, { cap: false });
+  quad(
+    out,
+    'roof',
+    [
+      [-inner - 0.1, y1, inner + 0.1],
+      [inner + 0.1, y1, inner + 0.1],
+      [inner + 0.1, y1, -inner - 0.1],
+      [-inner - 0.1, y1, -inner - 0.1],
+    ],
+    [0, 1, 0],
+    roofTint,
+  );
+  if (detail.far) return;
+  const rim = ring(storeys, inner, detail);
+  for (let i = 0; i < rim.length; i++) {
+    const [a, b] = [rim[(i + 1) % rim.length], rim[i]];
+    const points = [at(a, y1), at(b, y1), at(b, height), at(a, height)];
+    quad(out, 'concrete', points, normalFor(...points), ledge);
+  }
+  for (const side of sides) {
+    for (const a of pierCenters)
+      sidePanel(out, 'trim', side, glassEdge + 0.07, a - 0.6, a + 0.6, y0, y1, pier);
+    // The corner is solid between the bands: one splayed face with a short return on each side.
+    const [nx, nz] = side;
+    const turn = ([forward, right]) => [nx * forward + nz * right, nz * forward - nx * right];
+    const corner = [
+      [glassEdge - 0.1, 16.6],
+      [cornerEdge, 16.6],
+      [16.6, cornerEdge],
+      [16.6, glassEdge - 0.1],
+    ].map(turn);
+    for (let i = 1; i < corner.length; i++) {
+      const [a, b] = [corner[i - 1], corner[i]];
+      const points = [at(a, y0), at(b, y0), at(b, y1), at(a, y1)];
+      quad(out, 'trim', points, normalFor(...points), pier);
+    }
+    if (!detail.panes) continue;
+    for (const center of [-10.4, -5.2, 0, 5.2, 10.4]) {
+      for (const offset of [-1, 0, 1])
+        sidePanel(
+          out,
+          'trim',
+          side,
+          glassEdge + 0.04,
+          center + offset - 0.045,
+          center + offset + 0.045,
+          y0,
+          y1,
+          frame,
+        );
     }
   }
-  if (detail.simple) {
-    loft(out, 'concrete', [outer, outer.map(([x, y, z]) => [x, y + height, z])], white, {
-      cap: false,
-    });
-    return;
-  }
-  const high = outer.map(([x, y, z]) => [x, y + height, z]);
-  loft(out, 'concrete', [outer, high], white, { cap: false });
-  for (let i = 0; i < outer.length; i++) {
-    const j = (i + 1) % outer.length;
-    const top = [
-      high[i],
-      high[j],
-      [inner[j][0], y + height, inner[j][2]],
-      [inner[i][0], y + height, inner[i][2]],
-    ];
-    const bottom = [outer[j], outer[i], inner[i], inner[j]];
-    quad(out, 'concrete', top, normalFor(...top.slice(0, 3)), cream);
-    quad(out, 'concrete', bottom, normalFor(...bottom.slice(0, 3)), shade);
-  }
 }
 
-export const glazedProfile = [
-  [-16.45, -7.15],
-  [-9.1, 9.75],
-  [6.8, 13.1],
-  [25.75, 24.4],
-];
-const back = -17.15;
-// Ground controls follow the graded pavement from Rua do Cazuno to Largo Lumeji.
-const stations = [-18, -9, 0, 9, 18, 26];
-const grades = [
-  [24.81, 23.95, 23.24, 23.21, 23.45, 23.75],
-  [24.3, 23.5, 22.84, 22.62, 22.8, 23.07],
-  [24.12, 23.32, 22.65, 22.15, 22.42, 22.76],
-  [23.87, 23.13, 22.53, 22.14, 22.15, 22.56],
-  [23.67, 23.01, 22.36, 22.08, 21.91, 22.03],
-  [23.91, 23.13, 22.2, 21.77, 21.56, 21.52],
-];
-function interpolationBracket(p) {
-  const x = Math.max(stations[0], Math.min(stations.at(-1), p));
-  const i = stations.findIndex((s, j) => j < stations.length - 1 && x <= stations[j + 1]);
-  return [i, (x - stations[i]) / (stations[i + 1] - stations[i])];
-}
-export function approachFloor(x, z) {
-  const [i, u] = interpolationBracket(x),
-    [j, v] = interpolationBracket(z);
-  const a = grades[j][i] * (1 - u) + grades[j][i + 1] * u;
-  const b = grades[j + 1][i] * (1 - u) + grades[j + 1][i + 1] * u;
-  return a * (1 - v) + b * v - 22.2;
-}
-const bankTint = rgb('638490');
-const opening = rgb('333a39');
+// ---- Base -------------------------------------------------------------------------------------
 
-function at([x, z], y) {
-  return [x, y, z];
-}
-function interpolation(a, b, t) {
-  return a.map((value, i) => value + (b[i] - value) * t);
-}
-function ledge(out, slot, a, b, y0, y1, color) {
-  const points = [at(a, y0), at(b, y0), at(b, y1), at(a, y1)];
+const deckTop = 12.2;
+const footing = -1.7;
+/** The base outline from the solid west wall round the recessed front to the tip of the wing. */
+const plan = {
+  northWest: [19.85, -17.15],
+  northEnd: [19.85, -9.4],
+  northReturn: [14.2, -9.4],
+  bend: [12.5, 9.75],
+  kink: [-3.4, 13.1],
+  tip: [-22.35, 24.4],
+  southWest: [-22.35, -17.15],
+};
+
+const between = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+/** A vertical panel from `a` to `b`, moved `proud` meters outward; the outside lies to the left. */
+function wall(out, slot, a, b, y0, y1, color, proud = 0) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const normal = [(a[1] - b[1]) / length, (b[0] - a[0]) / length];
+  const move = (p) => [p[0] + normal[0] * proud, p[1] + normal[1] * proud];
+  const [p, q] = [move(a), move(b)];
+  const points = [at(p, y0), at(q, y0), at(q, y1), at(p, y1)];
   quad(out, slot, points, normalFor(...points), color);
 }
-function colorGlazing(out, detail) {
-  for (let i = 1; i < glazedProfile.length; i++) {
-    const a = glazedProfile[i - 1],
-      b = glazedProfile[i];
-    const points = [[a[0], 12.22, back], at(a, 12.22), at(b, 12.22), [b[0], 12.22, back]];
-    quad(out, 'roof', points, [0, 1, 0], shade);
-  }
-  const glassPath = [[-16.45, back], ...glazedProfile, [25.75, back]];
-  for (let i = 1; i < glassPath.length; i++) {
-    const a = glassPath[i - 1],
-      b = glassPath[i];
-    const floorA = approachFloor(...a),
-      floorB = approachFloor(...b);
-    const sill = i === 1 ? 3.95 : Math.min(floorA, floorB) + 0.08;
-    const bottomA = i === 1 ? sill : floorA - 0.22,
-      bottomB = i === 1 ? sill : floorB - 0.22;
-    const pane = [at(a, bottomA), at(b, bottomB), at(b, 12.18), at(a, 12.18)];
-    quad(out, 'glass', pane, normalFor(...pane), i === 1 ? bankTint : publicGlass);
-    const tangent = [b[0] - a[0], b[1] - a[1]];
-    const length = Math.hypot(...tangent);
-    const normal = [-tangent[1] / length, tangent[0] / length];
-    const forward = (p, distance) => p.map((v, k) => v + normal[k] * distance);
-    if (i > 1 && i < glassPath.length - 1) {
-      for (const story of [4.0, 8.11])
-        ledge(out, 'trim', forward(a, 0.025), forward(b, 0.025), story, story + 0.17, shade);
-    }
-    if (!detail.fins) continue;
-    const n = Math.ceil(length / (detail.fins >= 16 ? 1.08 : 1.95));
-    for (let j = 0; j <= n; j++) {
-      const [x, z] = forward(interpolation(a, b, j / n), 0.055);
-      const y = i === 1 ? sill : approachFloor(x, z) + 0.04;
-      box(out, 'trim', [x - 0.037, y, z - 0.037], [x + 0.037, 12.19, z + 0.037], shade);
-    }
-  }
-  const opaqueReturn = [
-    [-16.48, back],
-    [-5.3, back],
-    [8.1, back],
-    [25.76, back],
-  ];
-  for (let i = 1; i < opaqueReturn.length; i++) {
-    const a = opaqueReturn[i],
-      b = opaqueReturn[i - 1];
-    ledge(out, 'concrete', a, b, -1.0, 12.18, shade);
-  }
-  const rearPortal = [
-    [-16.53, -15.8],
-    [-16.53, -8.14],
-  ];
-  ledge(out, 'base', ...rearPortal, -1.25, 3.92, opening);
-  ledge(out, 'concrete', rearPortal[0], rearPortal[1], 3.8, 4.14, shade);
-  for (const z of [-15.95, -8.1]) {
-    box(out, 'concrete', [-16.7, -1.15, z - 0.3], [-16.25, 4.02, z + 0.3], cream);
-  }
-  const vestibule = [
-    [-0.5, 11.66],
-    [4.85, 12.79],
-  ];
-  if (detail.fins) {
-    ledge(out, 'trim', ...vestibule, 2.78, 2.94, shade);
-    for (const t of [0, 0.24, 0.5, 0.76, 1]) {
-      const [x, z] = interpolation(...vestibule, t);
-      box(
-        out,
-        'trim',
-        [x - 0.063, approachFloor(x, z) + 0.03, z - 0.04],
-        [x + 0.063, 2.9, z + 0.1],
-        shade,
-      );
-    }
-  }
-}
-function entrance(out, detail) {
-  colorGlazing(out, detail);
-  mass(out, 'concrete', 37.55, 37.62, 12.12, 13.3, white);
-  for (const [x, z] of [
-    [15.35, -15.3],
-    [15.35, -7.6],
-    [15.35, 0.05],
-    [15.35, 7.65],
-    [15.35, 15.32],
-    [7.68, 15.32],
-    [0.02, 15.32],
-    [-7.63, 15.32],
-    [-15.29, 15.32],
-    [-15.29, 7.65],
-    [-15.29, 0.05],
-    [-15.29, -7.6],
-    [-15.29, -15.3],
-    [-7.63, -15.3],
-    [0.02, -15.3],
-    [7.68, -15.3],
-  ]) {
-    if (detail.simple && Math.abs(x) < 12 && z < 8) continue;
-    tube(
-      out,
-      'concrete',
-      [x, approachFloor(x, z) - 0.24, z],
-      [x, 12.36, z],
-      0.7,
-      white,
-      detail.columns,
-    );
-    if (detail.fins > 15) {
-      tube(out, 'concrete', [x, 12.0, z], [x, 12.35, z], 0.83, cream, detail.columns);
-    }
-  }
-}
-function build(out, detail) {
-  entrance(out, detail);
-  mass(out, 'glass', 31.96, 31.96, 13.0, 109.1, blue);
-  for (let i = 0; i < detail.stories; i++) {
-    const id = Math.round((i * 23) / (detail.stories - 1));
-    const y = 13.1 + 4.134 * id;
-    course(out, detail, id, y);
-  }
-  mass(out, 'roof', 32.03, 32.03, 108.92, 109.35, dark);
-  for (const edge of [-15.88, 15.88]) {
-    box(out, 'trim', [edge - 0.105, 109.3, -15.97], [edge + 0.105, 110, 15.97], shade);
-    box(out, 'trim', [-15.97, 109.3, edge - 0.105], [15.97, 110, edge + 0.105], shade);
-  }
-  if (detail.stories < 8) return;
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < detail.fins; i++) {
-      const a = -14.69 + (29.38 * i) / (detail.fins - 1);
-      const b = side * 16.01;
-      box(out, 'trim', [a - 0.043, 13.87, b - 0.06], [a + 0.043, 107.85, b + 0.06], dark);
-      box(out, 'trim', [b - 0.06, 13.87, a - 0.043], [b + 0.06, 107.85, a + 0.043], dark);
-    }
+
+/** Glass with its stone foot, dark frame, transoms and posts. */
+function glazing(out, a, b, sill, transoms, detail) {
+  wall(out, 'base', a, b, footing, sill, stone, 0.05);
+  wall(out, 'glass', a, b, sill, deckTop, publicGlass);
+  if (detail.far) return;
+  wall(out, 'trim', a, b, sill, sill + 0.3, frame, 0.09);
+  wall(out, 'trim', a, b, deckTop - 0.35, deckTop, frame, 0.09);
+  for (const y of transoms) wall(out, 'trim', a, b, y, y + 0.14, mullion, 0.06);
+  if (!detail.posts) return;
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const count = Math.round(length / detail.posts);
+  for (let i = 1; i < count; i++) {
+    const half = 0.045 / length;
+    const p = between(a, b, i / count - half);
+    const q = between(a, b, i / count + half);
+    wall(out, 'trim', p, q, sill + 0.3, deckTop - 0.35, mullion, 0.12);
   }
 }
 
-export const buildSkyline = (out) =>
-  build(out, { stories: 12, corners: 4, columns: 5, fins: 0, simple: true });
-export const buildDistrict = (out) => build(out, { stories: 12, corners: 6, columns: 8, fins: 8 });
-export const buildStreet = (out) => build(out, { stories: 19, corners: 7, columns: 12, fins: 12 });
-export const buildCloseup = (out) => build(out, { stories: 24, corners: 9, columns: 16, fins: 17 });
+function base(out, detail) {
+  const { northWest, northEnd, northReturn, bend, kink, tip, southWest } = plan;
+  // Traversed with the outside on the left hand: tip, kink, bend, then round the north end.
+  glazing(out, tip, kink, 3.2, [7.7], detail);
+  glazing(out, kink, bend, 0.12, [4, 8.1], detail);
+  glazing(out, bend, northReturn, 0.12, [4, 8.1], detail);
+  wall(out, 'concrete', northReturn, northEnd, footing, deckTop, white);
+  glazing(out, northEnd, northWest, 4, [8.1], detail);
+  wall(out, 'concrete', northWest, southWest, footing, deckTop, white);
+  glazing(out, southWest, tip, 3.2, [7.7], detail);
+
+  const roof = [
+    [southWest, tip, kink, [kink[0], southWest[1]]],
+    [[kink[0], southWest[1]], kink, bend, [bend[0], southWest[1]]],
+    [[bend[0], southWest[1]], bend, northReturn, [northReturn[0], southWest[1]]],
+    [[northReturn[0], southWest[1]], northReturn, northEnd, northWest],
+  ];
+  for (const points of roof)
+    quad(
+      out,
+      'roof',
+      points.map((p) => at(p, deckTop)),
+      [0, 1, 0],
+      roofTint,
+    );
+
+  // Dark neck between the roof of the base and the slab that carries the tower.
+  const neck = [
+    [-17.1, 17.1],
+    [-10.4, 16.95],
+    [-3.45, 12.8],
+    [12.25, 9.5],
+    [13.95, -9.65],
+    [17.1, -9.65],
+    [17.1, -15.9],
+    [-17.1, -15.9],
+  ];
+  for (let i = 0; i < neck.length; i++)
+    wall(out, 'glass', neck[i], neck[(i + 1) % neck.length], deckTop - 0.02, firstBand, recessGlass);
+  // The underside ends where the underside of the first band begins.
+  out.addConvexPolygon(
+    'concrete',
+    'palette:#ffffff',
+    ring(0, inner, { ...detail, steps: 1 })
+      .toReversed()
+      .map((p) => at(p, firstBand)),
+    [0, -1, 0],
+    ([x, , z]) => [x, z],
+    underside,
+  );
+
+  for (const [x, z] of [
+    [15.35, 15.32],
+    [15.35, 7.66],
+    [15.35, 0],
+    [15.35, -7.66],
+    [7.66, 15.32],
+    [0, 15.32],
+  ])
+    tube(out, 'concrete', [x, footing, z], [x, firstBand + 0.05, z], 0.7, white, detail.columns);
+
+  // Garage mouth in the stone foot of the north end.
+  wall(out, 'trim', [19.85, -10.2], [19.85, -16.3], footing, 3.3, opening, 0.12);
+  if (detail.far) return;
+  // Entrance doors under a flat canopy, in the bend that faces the avenue.
+  const door = (t) => between(kink, bend, t);
+  wall(out, 'trim', door(0.12), door(0.46), 0.05, 2.75, opening, 0.17);
+  wall(out, 'trim', door(0.11), door(0.47), 2.75, 3.05, mullion, 0.26);
+  if (!detail.panes) return;
+  for (let i = 0; i <= 5; i++) {
+    const t = 0.12 + (0.34 * i) / 5;
+    wall(out, 'trim', door(t - 0.003), door(t + 0.003), 0.05, 2.75, mullion, 0.22);
+  }
+}
+
+function build(out, detail) {
+  base(out, detail);
+  shaft(out, detail);
+  for (let level = 0; level <= storeys; level++) band(out, level, detail);
+}
+
+export const buildSkyline = (out) => build(out, { steps: 1, arc: 0, columns: 3, far: true });
+export const buildDistrict = (out) => build(out, { steps: 2, arc: 0, columns: 8 });
+export const buildStreet = (out) =>
+  build(out, { steps: 6, arc: 1, columns: 12, posts: 2.3, panes: true });
+export const buildCloseup = (out) =>
+  build(out, { steps: 10, arc: 2, columns: 20, posts: 1.15, panes: true });
+

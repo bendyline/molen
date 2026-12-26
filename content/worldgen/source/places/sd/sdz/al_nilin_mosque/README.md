@@ -1,7 +1,9 @@
 # Al-Nilin Mosque
 
-Circular prayer hall and silver geometric hemispherical dome with a single slender bell-profile minaret on its side.
+The mosque of the two Niles in Omdurman, Sudan, opened in 1984 near the place where the White Nile and the Blue Nile meet: one folded aluminum dome without inner columns on a round drum, and one slender open minaret.
 
-IRCICA records a circular hall and aluminum hemispherical space frame. The exterior uses photograph-based elevations and the complete design profile. Recent reporting documents minaret rehabilitation in 2026. The model provides the architectural silhouette while work details and exact restored fabric remain open.
+The model shows the mosque as openly licensed photographs of 2012 to 2017 show it. The minaret was badly damaged in the war that began in 2023, and its repair was reported in 2026.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Run `node models/generate.mjs` to rebuild and add `--check` to verify.
+
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

@@ -32,7 +32,7 @@ import {
 export const surfaces = {
   earth: { slot: 'foundation', graph: 'earth_rammed', roughness: 1 },
   masonry: { slot: 'wall', graph: 'brick_longformat', roughness: 0.95 },
-  marble: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.88 },
+  marble: { slot: 'wall', graph: 'stone_marble', roughness: 0.85 },
   granite: { slot: 'trim', graph: 'stone_granite', roughness: 0.8 },
   relief: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.9 },
   bronze: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.65, metallic: 0.15 },

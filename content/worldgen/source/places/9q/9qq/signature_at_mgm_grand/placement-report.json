@@ -1,0 +1,295 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.signature_at_mgm_grand",
+  "placementId": "signature.at.mgm.grand",
+  "placementHash": "sha256:7863cdae56c2c4023ed9cdefb33e5bcef0c5055fc01bdf11bf0676da05165baf",
+  "inputHash": "sha256:99e485a4fbecf96735e023e9f88bc3dca579a77a0deeb19409a054a5980afe95",
+  "sourceHash": "sha256:925a3e17bdd0dc3abbcefba4ae5a2d5a35644d000f577058121208befbb34fd6",
+  "runtimeHash": "sha256:1fc74df59a68f197057edd8bb384197fdc2b71a1f902742dea8fef47be581800",
+  "status": "passed",
+  "notes": "The quarter-turn places each of the three 145 m slabs on a separate OSM way. The oblique view separates all three crowns, and the roof and court views confirm three distinct drive loops. Native low lobby boxes meet the stone bases. All 83 grade samples meet the ground in both modes. Existing low lobbies and bridges remain generalized map buildings. The exterior review excludes interior circulation.",
+  "sources": [
+    "https://www.openstreetmap.org/way/95223224 (v14)",
+    "https://www.openstreetmap.org/way/95223232 (v10)",
+    "https://www.openstreetmap.org/way/95223231 (v13)"
+  ],
+  "terrain": {
+    "extent": [
+      -115.177,
+      36.103,
+      -115.163,
+      36.111
+    ],
+    "source": "https://build.protomaps.com/20261223.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 5900,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5900/12855.png",
+        "terrainSha256": "e5c073d8fab73af5036a6fbf448bc25247fc492d200dc6c75e0baad0a38f1eff",
+        "mapSha256": "48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2"
+      },
+      {
+        "z": 15,
+        "x": 5901,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5901/12855.png",
+        "terrainSha256": "9f8900d0c6d9c1180682ec686a4af47afa686958566f1f74779b45eed83baa82",
+        "mapSha256": "38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a"
+      }
+    ]
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 tiles. High and Economy, sunny on 2026-12-24. Contact measures the visible ground minus the corresponding model footing in metres. Positive cover means embedded.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 83,
+      "minimumCover": 0.63207,
+      "maximumCover": 2.04145
+    },
+    {
+      "mode": "economy",
+      "points": 83,
+      "minimumCover": 1.42428,
+      "maximumCover": 1.64882
+    }
+  ],
+  "paths": [],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5901,
+        "removed": [
+          [
+            95223224,
+            1587.65,
+            0.998,
+            145
+          ],
+          [
+            95223231,
+            1500.07,
+            1,
+            145
+          ],
+          [
+            95223232,
+            1496.55,
+            0.995,
+            145
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5901,
+        "removed": [
+          [
+            95223224,
+            1587.65,
+            0.998,
+            145
+          ],
+          [
+            95223231,
+            1500.07,
+            1,
+            145
+          ],
+          [
+            95223232,
+            1496.55,
+            0.995,
+            145
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "notes": "All three owned building polygons removed as whole features. No trims to the adjacent lobbies, bridges or casino buildings. No transportation or water changes."
+  },
+  "frames": [
+    {
+      "name": "signature_at_mgm_grand-approach",
+      "mode": "high",
+      "imageHash": "sha256:0389998b5712d60fe8cbfa6cbb1175c9feadfe37259ed0e0830529c2c37a4c2c",
+      "location": [
+        -115.16575489407127,
+        36.106728134561436,
+        658
+      ],
+      "angles": [
+        -3.047751440965887,
+        0
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-row",
+      "mode": "high",
+      "imageHash": "sha256:5f8b4663f491b6128b17619dd18d96e411c04258adc08e6e1f39057ddc53b4f8",
+      "location": [
+        -115.16513223604761,
+        36.10573997811381,
+        699
+      ],
+      "angles": [
+        -2.444765243944113,
+        -0.10835159419136961
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-low",
+      "mode": "high",
+      "imageHash": "sha256:47f5574d582c225e6b7dd4886845be7dcc528d0f23f7224a070691035a7852dc",
+      "location": [
+        -115.16613293644276,
+        36.1075815323992,
+        646
+      ],
+      "angles": [
+        3.064820762266601,
+        0.07654664214413298
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-oblique",
+      "mode": "high",
+      "imageHash": "sha256:d0937fce2f43c90c3c5df55371a403d7e6c862f320fd88b02f7822285a2e4525",
+      "location": [
+        -115.16916484321226,
+        36.10824892350925,
+        774.3565827178954
+      ],
+      "angles": [
+        0.6247825465031763,
+        -0.21728689539669038
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-roof",
+      "mode": "high",
+      "imageHash": "sha256:cfd38e8378a249b80cc4e829cbae5dae193612cf4e10adb25597821aa92ae12d",
+      "location": [
+        -115.165256503666,
+        36.1060269003127,
+        963.1274465942383
+      ],
+      "angles": [
+        -2.5496218169130334,
+        -1.059120983185514
+      ],
+      "triangles": [
+        2510
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-approach",
+      "mode": "economy",
+      "imageHash": "sha256:fbb5b6ca9b6310cad9d4224558635ff96b6c150079fb9f0f9dbca3b3da1a8a38",
+      "location": [
+        -115.16575489407127,
+        36.106728134561436,
+        658
+      ],
+      "angles": [
+        -3.047751440965887,
+        0
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-row",
+      "mode": "economy",
+      "imageHash": "sha256:44d40e926ac00a9105259d2bc8c77ee688cfd8f5ba8e04c7e824f5de13f50c52",
+      "location": [
+        -115.16513223604761,
+        36.10573997811381,
+        699
+      ],
+      "angles": [
+        -2.444765243944113,
+        -0.10835159419136961
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-low",
+      "mode": "economy",
+      "imageHash": "sha256:99116a57686ec7f2613512ecd8e7d8ab90fc70dac5b3024bd811bf3852cc6a3d",
+      "location": [
+        -115.16613293644276,
+        36.1075815323992,
+        646
+      ],
+      "angles": [
+        3.064820762266601,
+        0.07654664214413298
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:e309492fd9f7d0d8fd9549c1c56db4defc8927e2b198ed83e7c9bc01b17014bc",
+      "location": [
+        -115.16916484321226,
+        36.10824892350925,
+        774.3565827178954
+      ],
+      "angles": [
+        0.6247825465031763,
+        -0.21728689539669038
+      ],
+      "triangles": [
+        9086
+      ]
+    },
+    {
+      "name": "signature_at_mgm_grand-roof",
+      "mode": "economy",
+      "imageHash": "sha256:6341abb73bd40a47a95e43e1b3981a081825c1097f51567380fa54881dc74dc3",
+      "location": [
+        -115.165256503666,
+        36.1060269003127,
+        963.1274465942383
+      ],
+      "angles": [
+        -2.5496218169130334,
+        -1.059120983185514
+      ],
+      "triangles": [
+        2510
+      ]
+    }
+  ]
+}

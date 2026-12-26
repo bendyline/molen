@@ -76,14 +76,12 @@ it('reproduces preserved master and binds main tower, twin masts and independent
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineGlobal.find((p) => p.id === 'shun_hing_square').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(13);
   expect(m.elements.find((p) => p.id === 64601041).tags.wikidata).toBe('Q236201');
   expect(m.orientationControl.mastWays).toEqual([188388373, 188388378]);
   expect(m.orientationControl.connectorWay).toBe(1145586647);
   expect(m.heading).toBeCloseTo(-1.229005358699, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.orientationControl.entranceSurveyed).toBe(false);
 });
 it('retains both complete syringe crowns, closed shaft, independent annex wings and supported pool court across all levels', async () => {

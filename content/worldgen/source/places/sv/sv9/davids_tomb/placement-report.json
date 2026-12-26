@@ -1,0 +1,96 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.davids_tomb",
+  "inputHash": "sha256:8bb536f096230c599fb465e91198b78d9a54d8ce2cb4e925705136a36f5e4350",
+  "sourceHash": "sha256:1c9d5d9ea600fe500877bc19d24a83aa392f02354f60337a89089c7e367678cd",
+  "runtimeHash": "sha256:e92024cbe552de64d902672e4441390a26c0320cf27c5ab570734f5cb53704ed",
+  "placementHash": "sha256:5c0bbf49471d995d9a251193dab555728028d05bb416f61ad714ee183b150448",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "davids-tomb",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "davids-tomb",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 775.9,
+    "groundAtAnchor": 773.47,
+    "siteGrades": [],
+    "planM2": 1382,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.46,
+      "modelOutsideMapped": 0.52,
+      "centroidOffsetM": 16,
+      "buildings": [
+        {
+          "osm": "way/161058945",
+          "id": 35184533147777,
+          "areaM2": 2713,
+          "covered": 0.23
+        },
+        {
+          "osm": "way/256278896",
+          "id": 35184628367728,
+          "areaM2": 373,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/161058978",
+          "id": 35184533147810,
+          "areaM2": 335,
+          "covered": 0.94
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184398594841,
+        "osm": "way/26506009",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184871316649,
+        "osm": "way/499227817",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.59,
+      "gapP95": 8.03,
+      "gapMax": 8.85,
+      "zeroMin": -0.63,
+      "zeroP50": 2.99,
+      "zeroMax": 9.25,
+      "floatingRimShare": 0.79
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 777.57,
+      "groundAtAnchor": 775.2,
+      "gapP50": 2.62,
+      "gapMax": 7.96,
+      "zeroMin": -0.37,
+      "zeroP50": 3.02,
+      "zeroMax": 8.36,
+      "floatingRimShare": 0.8
+    }
+  },
+  "notes": "A cutout of the model's own plan replaces the plain setting. In the planet tiles the outline of the tomb (way/161058945) now takes in the whole complex to the west and south, 2713 m², and the plain setting would have left it standing inside the model. The cutout takes the model's 624 m² out of it, removes the Upper Room (way/256278896) and the northern block (way/161058978) completely, and leaves 2067 m² of the complex that the model does not show. The plan agrees with the mapped walls to about 2 m. The ground is not right: the walls reach only 0.4 m below the floor, and the terrain falls to the south-east. Except on the north-west they end 1 to 8.9 m above it (79 % of the rim, the same on the regional terrain). The walls need deep foundations, or the site a grade near 775.9 m."
+}

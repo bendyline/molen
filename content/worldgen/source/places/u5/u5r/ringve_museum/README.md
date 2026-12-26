@@ -12,4 +12,4 @@ The modern mapped perimeter represents the historic envelope evident in the clea
 
 The original provider terrain is unchanged. Modern relief slopes east to west around the building. The model represents the main manor before the 2015 fire. The detached museum ranges, formal gardens and interiors are outside scope.
 
-Build: `node content/worldgen/source/places/u5/u5r/ringve_museum/models/generate-ringve-manor.mjs`. Add `--check` to verify exact regeneration. 6458 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u5/u5r/ringve_museum/models/generate-ringve-manor.mjs`. Add `--check` to verify exact regeneration. 6462 triangles; 5 materials; no embedded photographs.

@@ -4,18 +4,26 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeGlb, MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
+import {
+  encodeGlb,
+  MeshBufferBuilder,
+} from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
-import { hashBytes, writeIndex } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
+import {
+  hashBytes,
+  writeIndex,
+} from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
 import { buildDistrict, buildMaster, buildSkyline, surfaces } from './cloud-diamonds.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/wt/wtm/shaoxing_baseball_softball_sports_centre';
 const check = process.argv.includes('--check');
 const read = (name) => readFile(resolve(dir, name));
-const [spec, source] = await Promise.all(['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))));
+const [spec, source] = await Promise.all(
+  ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
+);
 const sourceModel = source.files.models[0];
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
@@ -23,7 +31,10 @@ const meshFor = (build, maxTriangles) => {
   build(authoring.wrap(builder));
   const mesh = builder.finalize();
   validateAuthoredMesh(mesh, spec.id);
-  assert(mesh.triangleCount > 0 && mesh.triangleCount <= maxTriangles, `${spec.id}: ${mesh.triangleCount} triangles exceeds ${maxTriangles}`);
+  assert(
+    mesh.triangleCount > 0 && mesh.triangleCount <= maxTriangles,
+    `${spec.id}: ${mesh.triangleCount} triangles exceeds ${maxTriangles}`,
+  );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
 const { mesh, materials } = meshFor(buildMaster, 16000);
@@ -42,7 +53,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
 assert.equal(min[1], 0, 'Source model must touch authored grade');
-if (spec.sourceFacts.architecturalHeightMeters) assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
+if (spec.sourceFacts.architecturalHeightMeters)
+  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -52,17 +64,42 @@ if (oldMaster && sourceModel.sha256) {
 sourceModel.sha256 = sha256;
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
-spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) => sharedSurface ? [sharedSurface] : []);
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
-spec.mesh = { triangles: mesh.triangleCount, vertices: mesh.vertexCount, materials: mesh.groups.length, bytes: master.length, sha256 };
+spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
+  sharedSurface ? [sharedSurface] : [],
+);
+// No openly licensed photograph of the venue exists yet, so the outer form cannot be confirmed.
+spec.fidelityStatus = 'pending';
+spec.runtimeLodOverlay.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels = {
+  district: { export: 'buildDistrict', errorMeters: 2, surfaces },
+  closeup: { export: 'buildMaster', errorMeters: 0, surfaces },
+};
+spec.limitations = [
+  'Exterior of the two existing competition parcels. Park furniture, temporary event branding and stadium interiors are simplified or omitted.',
+  'Four field and three canopy outlines are the mapped OSM pitches and stand buildings; bases, stands, roof crests and supports follow generic rules. Ground heights and canopy profiles are estimates.',
+  'No openly licensed photograph was found, so facades, canopy profiles and the second-floor walkways are not confirmed by a picture.',
+];
+spec.mesh = {
+  triangles: mesh.triangleCount,
+  vertices: mesh.vertexCount,
+  materials: mesh.groups.length,
+  bytes: master.length,
+  sha256,
+};
 
 const outputs = [
   [sourceModel.path, master, oldMaster],
   ['spec.json', Buffer.from(biomeJson(spec, `${sourcePath}/spec.json`)), await read('spec.json')],
-  ['source.json', Buffer.from(biomeJson(source, `${sourcePath}/source.json`)), await read('source.json')],
+  [
+    'source.json',
+    Buffer.from(biomeJson(source, `${sourcePath}/source.json`)),
+    await read('source.json'),
+  ],
 ];
 for (const [name, bytes, old] of outputs) {
   if (check) assert(old?.equals(bytes), `${name} differs from the deterministic build`);
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
-console.log(`${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`);
+console.log(
+  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+);

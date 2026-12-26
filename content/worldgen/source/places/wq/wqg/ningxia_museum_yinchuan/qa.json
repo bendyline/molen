@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ningxia_museum_yinchuan",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:9de65a6fa82e9e2a5421b88a1c5b3056288dd376d501d2f7402ba82a8bd1bd92",
+  "sourceHash": "sha256:e583e0d2f247932155723b53d25789ccf58e172e446246bb075592ffebc2ab3d",
+  "runtimeHash": "sha256:241851e3d19ded609437a9d0d91ce2573b77221e17aace005ef340b2100af70f",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2e989c51c2fd66b90f2f9c98289b06020e95ce4ffc6bf2b1b4d862f861445086",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-front.png",
+      "shots/west-and-south.png",
+      "shots/north-and-east.png"
+    ],
+    "notes": "The old model had flat walls with round arches and a glass band under a slab roof, which the open photograph contradicts, so all four fronts were drawn anew. The renders show four wall panels on each side of a pointed portal, slim piers in the slots, an open frame with short beams above dark windows, carved panels over the doors and white balustrades. The name reads in gold on the south side. All sides are closed in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c27492fc7787bab18d464cb01abf9e9115b59b1b4099412c4ad78c91d77f2c03",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-front.png",
+      "shots/shared/west-and-south.png",
+      "shots/shared/north-and-east.png"
+    ],
+    "notes": "With shared materials the granite keeps a pale red grey on the lit sides and a neutral grey in shade. The carved panels are slightly cooler than the wall, the white stone of the steps stands out, and the joints of the panels are thin dark lines without glitter."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b5288356d1c7b1edcd8fecb0b534fb9dd16b5030fcd69b9193c54c88eb7dc554",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-front.png",
+      "medium-fi/west-and-south.png",
+      "medium-fi/north-and-east.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The dark slots, the shadow under the top frame and the portal can be read at block distance in Economy and High. At the skyline level the slots and portals stay and the tone of roof and walls does not jump. The skylight goes from thirty-six panes to nine and then to one pane."
+  },
+  "captureReportHash": "sha256:2e989c51c2fd66b90f2f9c98289b06020e95ce4ffc6bf2b1b4d862f861445086",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Ningxia Museum exterior: four fronts with portals and steps, top frame, roof and skylights",
+    "notes": "Portal, panels, piers, frame, carving, steps and name follow one open photograph of one front; height and the four doors are published; the square is mapped. The fourth panel beside each portal and the other three fronts are inferred."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two CC0 photographs of 2018 for the front and the hall ceiling, published text for height, floors and doors, OpenStreetMap for the square plan."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2fc06c2f0b0ae8154ffa3312a2edcb0a257a1dc2a61c59d8a2c6176ce7d66b5e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:fe1bed128466ee2911925e894fc4e0535c7aa917c76622f72468ab69b645dbb2",
+        "bytes": 70620,
+        "gzipBytes": 17148,
+        "triangles": 858,
+        "cpuBytes": 63324,
+        "gpuBytes": 63324,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:3ecefff43d4561c74affc781ac6c156df234dfcca0803cef44ce53d4093a88a8",
+        "bytes": 205064,
+        "gzipBytes": 44574,
+        "triangles": 2586,
+        "cpuBytes": 196524,
+        "gpuBytes": 196524,
+        "errorMeters": 2.2,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:049d5308aec921d3c3c01155288e0c99ecf5468bc3346f56eb9f2ace477d7d1b",
+        "bytes": 495088,
+        "gzipBytes": 106977,
+        "triangles": 6304,
+        "cpuBytes": 486528,
+        "gpuBytes": 486528,
+        "errorMeters": 1.2,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:4fd2e662dd8ef796abff9dc2e8c2e9345744c9d70a24463c0436cae3faf326f4",
+        "bytes": 589428,
+        "gzipBytes": 136092,
+        "triangles": 6976,
+        "cpuBytes": 585624,
+        "gpuBytes": 585624,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-front.png, medium-fi/block-noon-high.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Three sides repeat the one photographed front.",
+    "That the photographed front is the south one rests on the time stamp and the direction of the sun.",
+    "Lions, ramps along the wall, parapet heads and fine carving are missing or simplified."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:9de65a6fa82e9e2a5421b88a1c5b3056288dd376d501d2f7402ba82a8bd1bd92",
+    "sourceHash": "sha256:e583e0d2f247932155723b53d25789ccf58e172e446246bb075592ffebc2ab3d",
+    "runtimeHash": "sha256:241851e3d19ded609437a9d0d91ce2573b77221e17aace005ef340b2100af70f",
+    "placementHash": "sha256:454eeafb8f7eeed75c518020ec1928210d2cb48a06780743a3e6f10ec54e7c72",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ningxia.museum.yinchuan",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:02113b075d4d59325fca087bcd73467090741d6d41966b86e75cc44de90707ef",
+    "notes": "The walls match the four mapped edges of way 334447456 with an overlap of 0.986; the rest of the difference is the steps. No road crosses the model and no part of the rim floats. The sampled ground differs by about 4 m between the west and the east side, so the east steps are longer than the west ones. The named front looks south, as the sun in the photograph suggests; the map has no entrance tags to confirm it."
+  }
+}

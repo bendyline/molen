@@ -1,298 +1,384 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.southern_bridge",
-  "inputHash": "sha256:7b3a3e43e87b2810539ac5f111f7fd401080489dcd9eefd26d558d1dad3a4253",
-  "sourceHash": "sha256:dc733dd68e5a095087ccdffa2a0165bd4e5a52ed8a0233d64c095d175f6d2ca9",
-  "runtimeHash": "sha256:b49bafc20c9f458bac7baa2e6bb88f093793a5d00c54c774c9e7fd06252f5e3e",
-  "fixtureHash": "sha256:98ee32402f416fd39e40c2e750c027653924119486a2ac48111ede3975830964",
-  "placementHash": "sha256:0a59d53dfc96fc161e246f93afdaba8b3947bc553da2bd6f2082e663a4741f92",
+  "inputHash": "sha256:441b0007d9ef19521cfac05dde1f1c511d4bea4c113958b969e4314fe0f633f8",
+  "sourceHash": "sha256:8ef28600648d3ed9e9cf9664f430d86a5a7c593a5b2584a037973ef525223b3e",
+  "runtimeHash": "sha256:a44884f4ee60fc2ced73d2d0bedac86150e15821489038ecc33ce6b32b2c3d0a",
+  "reviewGroundY": null,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:d422f083d27608094f0a6f1c2bc2a484cbff6191688bd0051635357b43551e30",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:2a5f57fe625d62b73e7ead3bbb20d962c712aa52210205d411b71ba3a272b54a",
   "materialGraphs": {
-    "molen.worldgen.material.concrete_boardformed": {
+    "matgraph:molen.worldgen.material.concrete_boardformed": {
       "path": "materials/concrete_boardformed.matgraph.json",
       "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.concrete_plain": {
+    "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     }
   },
   "frames": [
     {
-      "id": "southern_bridge",
-      "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a607282de6c80426f1356c9109f0c1f88855dacd5632128e2e95e661fcb77cc7",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:b524f79afd44cf40d462d2c82b4909bde226c1c642928b02f7a6a6e4bf12b0e4",
       "camera": {
-        "name": "street",
-        "position": [
-          -92.01644206469945,
-          21.039254612153723,
-          113.93517626156468
-        ],
-        "lookAt": [
-          21.4901224824972,
-          20.3,
-          -23.720553022374258
-        ],
-        "fov": 59,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.38,
-          1,
-          0.28
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 620215,
-        "visibleMemberDraws": {
-          "southern.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "name": "angle-0",
+        "angle": 0.6
       },
       "state": {
-        "assetId": "molen.worldgen.structure.southern_bridge",
-        "runtimeHash": "sha256:b49bafc20c9f458bac7baa2e6bb88f093793a5d00c54c774c9e7fd06252f5e3e",
-        "lodHash": "sha256:2d95fe230b7bd583db81957e6aaaa91f731c42a868bd839d18ce6d95d503f23b",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "southern.bridge",
-        "visibleDraws": 3
+        "asset": "molen.worldgen.structure.southern_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 117984,
+        "bounds": {
+          "min": [
+            -401.0541076660156,
+            -0.43090999126434326,
+            -17.125
+          ],
+          "max": [
+            401.1372985839844,
+            26.1309814453125,
+            17.125
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "a2d218b4-cf62-4a6d-8621-0b8d73c788c7",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "353c2635-3e6c-4073-9ae9-e31afc1d3646",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7d569b9d-f89f-40e4-b46a-e687447cfea6"
+        },
+        "loads": [
+          "molen.worldgen.structure.southern_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 117986
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:11700c06be2ade5f56744d7ddcf6d690a07ef4243bfbae31a7b18ccdcb827321",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.southern_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 117984,
+        "bounds": {
+          "min": [
+            -401.0541076660156,
+            -0.43090999126434326,
+            -17.125
+          ],
+          "max": [
+            401.1372985839844,
+            26.1309814453125,
+            17.125
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "a2d218b4-cf62-4a6d-8621-0b8d73c788c7",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "353c2635-3e6c-4073-9ae9-e31afc1d3646",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7d569b9d-f89f-40e4-b46a-e687447cfea6"
+        },
+        "loads": [
+          "molen.worldgen.structure.southern_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 117986
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:98a0b9205e30a077627913f65aa8cb1216d1a4b1fe253b6e44b19118b3ac74ee",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.southern_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 117984,
+        "bounds": {
+          "min": [
+            -401.0541076660156,
+            -0.43090999126434326,
+            -17.125
+          ],
+          "max": [
+            401.1372985839844,
+            26.1309814453125,
+            17.125
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "a2d218b4-cf62-4a6d-8621-0b8d73c788c7",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "353c2635-3e6c-4073-9ae9-e31afc1d3646",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7d569b9d-f89f-40e4-b46a-e687447cfea6"
+        },
+        "loads": [
+          "molen.worldgen.structure.southern_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 117986
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:4d5ae23d5b62bc047ac92730a4e10d1f503a346cb2a0f5b38608e2ec9554a6fb",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.southern_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 117984,
+        "bounds": {
+          "min": [
+            -401.0541076660156,
+            -0.43090999126434326,
+            -17.125
+          ],
+          "max": [
+            401.1372985839844,
+            26.1309814453125,
+            17.125
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "a2d218b4-cf62-4a6d-8621-0b8d73c788c7",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "353c2635-3e6c-4073-9ae9-e31afc1d3646",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7d569b9d-f89f-40e4-b46a-e687447cfea6"
+        },
+        "loads": [
+          "molen.worldgen.structure.southern_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 117986
+      }
+    },
+    {
+      "path": "shots/shared/daugava-crossing.png",
+      "hash": "sha256:19dba1ded231bde7c349f800ece87bedc23323ca69a2611494c7a4eac581f0c5",
+      "camera": {
+        "name": "daugava-crossing",
+        "position": [
+          35,
+          122,
+          492
+        ],
+        "lookAt": [
+          0,
+          17,
+          0
+        ],
+        "fov": 61
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.southern_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 117984,
+        "bounds": {
+          "min": [
+            -401.0541076660156,
+            -0.43090999126434326,
+            -17.125
+          ],
+          "max": [
+            401.1372985839844,
+            26.1309814453125,
+            17.125
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "a2d218b4-cf62-4a6d-8621-0b8d73c788c7",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "353c2635-3e6c-4073-9ae9-e31afc1d3646",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7d569b9d-f89f-40e4-b46a-e687447cfea6"
+        },
+        "loads": [
+          "molen.worldgen.structure.southern_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 117986
+      }
+    },
+    {
+      "path": "shots/shared/pylon-and-stays.png",
+      "hash": "sha256:7f3492d28a208ffa5c924b6de637b09d05dae3032a385a420b3b37ddbcdcb3f7",
+      "camera": {
+        "name": "pylon-and-stays",
+        "position": [
+          -305,
+          17.5,
+          -19
+        ],
+        "lookAt": [
+          -272,
+          18.5,
+          0
+        ],
+        "fov": 50
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.southern_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 117984,
+        "bounds": {
+          "min": [
+            -401.0541076660156,
+            -0.43090999126434326,
+            -17.125
+          ],
+          "max": [
+            401.1372985839844,
+            26.1309814453125,
+            17.125
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "a2d218b4-cf62-4a6d-8621-0b8d73c788c7",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "353c2635-3e6c-4073-9ae9-e31afc1d3646",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7d569b9d-f89f-40e4-b46a-e687447cfea6"
+        },
+        "loads": [
+          "molen.worldgen.structure.southern_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 117986
       }
     }
   ],
+  "eviction": {
+    "disposed": true,
+    "liveModelGeometries": 0,
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
+  },
   "errors": [],
-  "placementChecks": [
-    {
-      "level": "skyline",
-      "deckProbes": 28,
-      "approachJoins": 8,
-      "maximumApproachDifferenceMeters": 0.04155442812534993,
-      "unobstructedChannelProbes": 3,
-      "pierFootings": [
-        {
-          "floor": 0.36507,
-          "heelY": 9.49709,
-          "ground": 1.76629353301572
-        },
-        {
-          "floor": 4.04,
-          "heelY": 12.25604,
-          "ground": 5.863322731589554
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.036209999999999,
-          "ground": 5.8365780230119375
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.45026,
-          "ground": 5.831643028689957
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.49821,
-          "ground": 5.83904382634437
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.18004,
-          "ground": 5.854676008963846
-        },
-        {
-          "floor": 2.23089,
-          "heelY": 12.49577,
-          "ground": 4.667356073398658
-        },
-        {
-          "floor": -0.43091,
-          "heelY": 9.80394,
-          "ground": 0.9552669378720337
-        }
-      ],
-      "minimumSouthwestPathClearanceMeters": 5.488383861666591,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "liveGeometries": 0
-      }
-    },
-    {
-      "level": "district",
-      "deckProbes": 28,
-      "approachJoins": 8,
-      "maximumApproachDifferenceMeters": 0.04325564777675872,
-      "unobstructedChannelProbes": 3,
-      "pierFootings": [
-        {
-          "floor": 0.36507,
-          "heelY": 9.49709,
-          "ground": 1.76629353301572
-        },
-        {
-          "floor": 4.04,
-          "heelY": 12.25604,
-          "ground": 5.863322731589554
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.036209999999999,
-          "ground": 5.8365780230119375
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.45026,
-          "ground": 5.831643028689957
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.49821,
-          "ground": 5.83904382634437
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.18004,
-          "ground": 5.854676008963846
-        },
-        {
-          "floor": 2.23089,
-          "heelY": 12.49577,
-          "ground": 4.667356073398658
-        },
-        {
-          "floor": -0.43091,
-          "heelY": 9.80394,
-          "ground": 0.9552669378720337
-        }
-      ],
-      "minimumSouthwestPathClearanceMeters": 5.488383861666591,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "liveGeometries": 0
-      }
-    },
-    {
-      "level": "street",
-      "deckProbes": 28,
-      "approachJoins": 8,
-      "maximumApproachDifferenceMeters": 0.04325564777675872,
-      "unobstructedChannelProbes": 3,
-      "pierFootings": [
-        {
-          "floor": 0.36507,
-          "heelY": 9.49709,
-          "ground": 1.76629353301572
-        },
-        {
-          "floor": 4.04,
-          "heelY": 12.25604,
-          "ground": 5.863322731589554
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.036209999999999,
-          "ground": 5.8365780230119375
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.45026,
-          "ground": 5.831643028689957
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.49821,
-          "ground": 5.83904382634437
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.18004,
-          "ground": 5.854676008963846
-        },
-        {
-          "floor": 2.23089,
-          "heelY": 12.49577,
-          "ground": 4.667356073398658
-        },
-        {
-          "floor": -0.43091,
-          "heelY": 9.80394,
-          "ground": 0.9552669378720337
-        }
-      ],
-      "minimumSouthwestPathClearanceMeters": 5.488383861666591,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "liveGeometries": 0
-      }
-    },
-    {
-      "level": "closeup",
-      "deckProbes": 28,
-      "approachJoins": 8,
-      "maximumApproachDifferenceMeters": 0.04325564777675872,
-      "unobstructedChannelProbes": 3,
-      "pierFootings": [
-        {
-          "floor": 0.36507,
-          "heelY": 9.49709,
-          "ground": 1.76629353301572
-        },
-        {
-          "floor": 4.04,
-          "heelY": 12.25604,
-          "ground": 5.863322731589554
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.036209999999999,
-          "ground": 5.8365780230119375
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.45026,
-          "ground": 5.831643028689957
-        },
-        {
-          "floor": 4.04,
-          "heelY": 16.49821,
-          "ground": 5.83904382634437
-        },
-        {
-          "floor": 4.04,
-          "heelY": 15.18004,
-          "ground": 5.854676008963846
-        },
-        {
-          "floor": 2.23089,
-          "heelY": 12.49577,
-          "ground": 4.667356073398658
-        },
-        {
-          "floor": -0.43091,
-          "heelY": 9.80394,
-          "ground": 0.9552669378720337
-        }
-      ],
-      "minimumSouthwestPathClearanceMeters": 5.488383861666591,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "liveGeometries": 0
-      }
-    }
-  ],
-  "notes": "Three shared material graphs bind the deck, piers and painted steel. Four masks replace the two carriageways and two sidewalks. The elevated continuation and the path under the southwest approach remain."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

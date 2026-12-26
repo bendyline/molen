@@ -4,85 +4,110 @@
   "category": "museum",
   "wikidataId": "Q3152226",
   "anchor": [
-    -71.042857,
-    42.352843
+    -71.0429628,
+    42.3528651
   ],
-  "heading": 3.141592653589793,
-  "mapSource": "https://www.wikidata.org/wiki/Q3152226",
-  "headingBasis": "The ICA public documentation and building enclosure account put the folded gallery and grandstand on the north harbor edge. Draft local +Z north, +X west along the promenade.",
+  "heading": 2.61227,
+  "mapSource": "https://www.openstreetmap.org/way/117888922",
+  "headingBasis": "The mapped building (way 117888922) and the roof edges in the public 2021 lidar survey fix position and heading; the gallery box overhangs the walk on the harbor side, to the north-north-west.",
   "brief": [
-    "Long upper translucent gallery box with deep harbor cantilever",
-    "Wooden seats and folded timber underside",
-    "Recessed transparent podium and hung media room beneath projection"
+    "Long gallery box of pale channel glass with a clear glass front, reaching 23 m out over the harbor walk",
+    "Broad timber steps under the overhang rise to the tall glass of the theater, and a wedge-shaped media room hangs above them",
+    "A timber-faced wing at the east side and an open metal stair along the west side"
   ],
   "facts": {
-    "heightMeters": 21.3106,
+    "heightMeters": 26.5,
+    "heightEstimated": false,
+    "heightBasis": "Top of the roof screen in the public 2021 lidar survey, metres above the walk at 3.5 m above sea level",
+    "galleryRoofMeters": 21.3,
+    "gallerySillMeters": 13.15,
     "floorCount": 4,
     "approxCantileverLengthMeters": 24.384,
     "grossAreaSquareFeet": 65000,
     "openingYear": 2006
   },
   "limits": [
-    "Lateral plan, steel glazing subdivisions and deck details use exterior estimates.",
-    "Opaque and translucent appearance are represented with exterior color proxies. Unfinished browser evaluation is required to review actual material graph response.",
-    "Harbor seawall, approach paths and water remain native context."
+    "The land side and the east side below the box follow a general pattern of windows and panels; open photographs show them only at an angle or not at all.",
+    "Position and size of the media room, the timber wing and the timber steps are read from photographs.",
+    "The harbor walk on its piles, the stone slope and the floating dock are not part of the model."
   ],
+  "nativeAxes": {
+    "up": "+Y up",
+    "front": "+Z north-north-west, to the harbor",
+    "right": "+X west-south-west, side with the outer stair",
+    "origin": "Harbor walk level, 3.5 m above sea level, under the middle of the building"
+  },
+  "groundY": 0,
   "cameras": [
     {
-      "name": "harbor-overhang",
+      "name": "harbor-overhang-from-northeast",
       "position": [
-        78,
-        37,
-        87
+        -42,
+        2.2,
+        58
       ],
       "lookAt": [
-        0,
+        2,
         9,
-        3
+        8
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "landward-and-roof",
+      "name": "west-side-from-the-water",
       "position": [
-        -81,
-        74,
-        -79
+        92,
+        12,
+        78
+      ],
+      "lookAt": [
+        9,
+        9,
+        1
+      ],
+      "fov": 38
+    },
+    {
+      "name": "timber-steps",
+      "position": [
+        6,
+        1.8,
+        40
+      ],
+      "lookAt": [
+        5,
+        7.5,
+        8
+      ],
+      "fov": 64
+    },
+    {
+      "name": "aerial-from-northwest",
+      "position": [
+        62,
+        48,
+        74
       ],
       "lookAt": [
         0,
         8,
         0
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "timber-steps",
+      "name": "land-side",
       "position": [
-        25,
-        5.6,
-        47
+        -58,
+        30,
+        -70
       ],
       "lookAt": [
         0,
-        9.5,
-        11
+        9,
+        -4
       ],
-      "fov": 58
-    },
-    {
-      "name": "media-room",
-      "position": [
-        -25,
-        11,
-        34
-      ],
-      "lookAt": [
-        2,
-        11,
-        18
-      ],
-      "fov": 54
+      "fov": 44
     }
   ]
 }

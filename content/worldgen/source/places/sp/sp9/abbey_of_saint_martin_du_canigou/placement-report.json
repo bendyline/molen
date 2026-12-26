@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.abbey_of_saint_martin_du_canigou",
+  "inputHash": "sha256:04e0fd9c51e3100f0caafe517f7c036dc713fdb8495f61fbc8c0bf473bc015b9",
+  "sourceHash": "sha256:3e848a5f25e76f470c6c6d48954eaf1a9f85c94b85e5a52858d187abba22838c",
+  "runtimeHash": "sha256:b8a6f00329b056020b80dc8d3a456267f5189f8e4c03dd8120e485f7c397400d",
+  "placementHash": "sha256:ed4626bc4a59373dcd8e3a4f3226d62ce0636ffc9aa97c70585ae08eba98309c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "saint-martin-du-canigou-france",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saint-martin-du-canigou-france",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 78.4,
+    "baseElevation": 1024.5,
+    "groundAtAnchor": 1032.92,
+    "siteGrades": [
+      "Saint-Martin-du-Canigou, terrace at the abbey walls"
+    ],
+    "planM2": 1940,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.874,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "relation/2501713",
+          "id": 52776560634961,
+          "areaM2": 1502,
+          "covered": 1
+        },
+        {
+          "osm": "way/169072894",
+          "id": 35184541161726,
+          "areaM2": 194,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184419683327,
+        "osm": "way/47594495",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.52,
+      "gapP95": -3.6,
+      "gapMax": -2.39,
+      "zeroMin": -15.77,
+      "zeroP50": -3.02,
+      "zeroMax": 2.11,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1024.5,
+      "groundAtAnchor": 1032.92,
+      "gapP50": -7.52,
+      "gapMax": -2.39,
+      "zeroMin": -15.77,
+      "zeroP50": -3.02,
+      "zeroMax": 2.11,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The elevation data had cut the abbey's rock off: the terrain fell away under the walls and 84 % of the rim hung in the air, by up to 25 m. Two site grades now follow the French laser terrain model at the terrace and down the gorge, and the model stands at a fixed 1024.5 m, the level of the entrance yard. The walls end between 2.1 and 7.5 m below the drawn ground, nothing floats on either terrain. In the viewer the abbey sits on its rock spur as in the photograph from the viewpoint: cliff below the buttresses, the summit behind the tower, the path arriving at the annex. Mapped buildings relation/2501713 and way/169072894 give way to the model (overlap 87 %); the house to the north-east stays. The foot of the tower and the west end of the church are buried deeper than in reality, because they stand several metres too far up the slope inside the outline."
+}

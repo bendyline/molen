@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ahmad_shahi_pavilion",
+  "inputHash": "sha256:3454b9c3f0d5d9f7148d43e15e23cb287dc7f066b1d8c6799378a32b17be3b4b",
+  "sourceHash": "sha256:e35425214da56df2d4c931adfd7fb8bc091eb8d53e9ba8f6f909287289c8f7e2",
+  "runtimeHash": "sha256:de18f3e35e1b1e57b21e34946fac3c31d1603f8c771aec59613c79f7a199f2ac",
+  "placementHash": "sha256:0629892b22ad74acb836b725a102036e705b9364d7f7aa1d38e9d04f36ebbfd4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ahmad-shahi-pavilion",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ahmad-shahi-pavilion",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1649.22,
+    "groundAtAnchor": 1663.27,
+    "siteGrades": [],
+    "planM2": 438,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.931,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/330356349",
+          "id": 35184702445181,
+          "areaM2": 408,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.92,
+      "gapP95": -1.07,
+      "gapMax": -1,
+      "zeroMin": -15.46,
+      "zeroP50": -13.62,
+      "zeroMax": -12.7,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1650.86,
+      "groundAtAnchor": 1664.02,
+      "gapP50": -0.88,
+      "gapMax": -0.28,
+      "zeroMin": -14.67,
+      "zeroP50": -12.58,
+      "zeroMax": -11.98,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped pavilion, way 330356349 (408 m2), now goes and the model stands on the same outline with its two polygonal corner bays; overlap 0.93, centers 0.4 m apart, and only the entrance steps between the bays reach past it. No other building or road is within 10 m. The floor is set from a reference point about 120 m away, so I compared it with the ground at the walls: at the front, with the steps, the ground lies between 0 and 0.6 m above the top of the platform, and at the rear in the north the garden slope stands 2 to 2.7 m above it. The front is a little low, the rear is a wall in the slope. The base is at least 1.0 m in the ground on the published terrain and 0.28 m on the regional one."
+}

@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.munch_museum",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:dbcd841d6f914b9125592fcd5854a3f83f9c262bb85bacd8a1d527f2a68bd4d2",
+  "sourceHash": "sha256:e439da14a11d7dc23e4fd4dfe440c740d70c945554b84552ae1d6ecc55719fb3",
+  "runtimeHash": "sha256:d52992cea1c09c70e3ab9c5ab68ba9b98bca797d13170e4bd26a2e58fec76bbe",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:79e8fd527bd40fde1f9dadbd03844207cb485c061f781d30d2ad7ec8056b1ace",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/city-corner.png",
+      "shots/fjord-end.png",
+      "shots/entrance-and-sign.png",
+      "shots/water-side.png"
+    ],
+    "notes": "The narrow slab bends towards the city over its low podium and closes on all sides; wave bands run round the corners without gaps, the great window turns both corners, and there are no holes, flicker lines or floating parts."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2eb98564af447344145a4d57ebb617685e6662ced8115987f8e6ac30b97a527a",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/city-corner.png",
+      "shots/shared/fjord-end.png",
+      "shots/shared/entrance-and-sign.png",
+      "shots/shared/water-side.png"
+    ],
+    "notes": "With the shared surfaces the cladding is pale metal in uneven waves with darker patches, the great window a fine grid with lighter upper rows, the podium roof planted green with a rooflight and round vents."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:59c0021ce1b603b437abba4803fb144ca81ee5b08548abef25777b0f777f50a9",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/city-corner.png",
+      "medium-fi/fjord-end.png",
+      "medium-fi/entrance-and-sign.png",
+      "medium-fi/water-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The levels change without a jump: skyline paints the waves as stripes and keeps window and podium recess, district models the bands, street and close views add patches, sign, vents and glazing bars. Noon and late frames stay readable."
+  },
+  "captureReportHash": "sha256:79e8fd527bd40fde1f9dadbd03844207cb485c061f781d30d2ad7ec8056b1ace",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The museum building: podium with glass ground floor and planted roof, slab with the leaning top third, terrace and quay wall. The quay's steps, planters, jetties and neighbouring blocks are outside the model.",
+    "notes": "Compared with the open photographs across the water: proportions of podium and slab, place and height of the great window, start of the bend, sign near the podium's city corner agree. The slab looks about a metre and a half lower than the photograph suggests, within the error of the measurement. The perforation of the sheet is left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Flickr (CC BY) and Commons (CC BY-SA), the museum's published text for height and cladding, OpenStreetMap outline; listed in reference-rights/open-review.md and the README."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:6ec76fff4769110a0ec2b481b599561867537cbeb4b78131598efd9c29371356",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:6bcd499b089922ccd978a364032e7ae44702dac3216af541d73b636ed3e23003",
+        "bytes": 45624,
+        "gzipBytes": 9163,
+        "triangles": 512,
+        "cpuBytes": 39612,
+        "gpuBytes": 39612,
+        "errorMeters": 0.8,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:567270715d5619b31f5e0fb7d41d0a9c128226e009e1e2ef7065013b28941e40",
+        "bytes": 135640,
+        "gzipBytes": 33195,
+        "triangles": 1674,
+        "cpuBytes": 129564,
+        "gpuBytes": 129564,
+        "errorMeters": 0.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:32f249ce2a6becb009a21dff4c3427739dcf5ad84653c25ae37fdc6b56af6ee1",
+        "bytes": 292596,
+        "gzipBytes": 64948,
+        "triangles": 3726,
+        "cpuBytes": 286488,
+        "gpuBytes": 286488,
+        "errorMeters": 0.15,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:36b76133b8055f6a6fcebb62bf84c63e9e14799b00a93ca0afd358851b469b36",
+        "bytes": 539548,
+        "gzipBytes": 118092,
+        "triangles": 6940,
+        "cpuBytes": 533436,
+        "gpuBytes": 533436,
+        "errorMeters": 0.05,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/city-corner.png, medium-fi/water-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The roof stands 55 m over the quay by measurement, while the museum speaks of sixty metres.",
+    "Order and height of the waves are typical, not counted; perforations and the view through the glass are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:dbcd841d6f914b9125592fcd5854a3f83f9c262bb85bacd8a1d527f2a68bd4d2",
+    "sourceHash": "sha256:e439da14a11d7dc23e4fd4dfe440c740d70c945554b84552ae1d6ecc55719fb3",
+    "runtimeHash": "sha256:d52992cea1c09c70e3ab9c5ab68ba9b98bca797d13170e4bd26a2e58fec76bbe",
+    "placementHash": "sha256:7fadc00d2c48d701031da9bc91f083edcde34e82caf1ccb17779116cc3cdbdfd",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "munch.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:46beb107c5f16b16deef8c15b84f113d9e6ab849c549c4d90d0b96a468ae2db4",
+    "notes": "The plan drawing shows podium and slab on their mapped parts (overlap 0.944, centre 0.3 m off) at the edge of the quay with the city front towards the opera. The glass ground floor and the quay wall stand 1.2 m into the authored ground at 0.6 m; the rim marked as raised is the podium's skirt 3.3 m over the set-back glass. No street runs through and no generic mapped building is left inside; the water round it stays at sea level."
+  }
+}

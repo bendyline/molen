@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.red_monastery",
+  "inputHash": "sha256:1e91447696b82c3360112faff29f6e224f76f0b7982fc2d3a19c9fa3e7b4fa06",
+  "sourceHash": "sha256:232cef127655c7d841c658478cad60986bcc149dae60a4b8717b4b8073864a79",
+  "runtimeHash": "sha256:758c2bef925821ff215e2c4c45dcc345ab6414c82cbef7b340d47e7e3ff84998",
+  "placementHash": "sha256:15235c2d14ed4b5bde1d89f7a1558c63e0f5a00f11488d80e55f1bf1cce907d7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "red-monastery",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "red-monastery",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 31.2,
+    "baseElevation": 69.05,
+    "groundAtAnchor": 69.05,
+    "siteGrades": [],
+    "planM2": 517,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.479,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 4.4,
+      "buildings": [
+        {
+          "osm": "way/515100191",
+          "id": 35184887189023,
+          "areaM2": 886,
+          "covered": 0.51
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.52,
+      "gapP95": -0.04,
+      "gapMax": -0.01,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 1.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 68.91,
+      "groundAtAnchor": 68.92,
+      "gapP50": -0.41,
+      "gapMax": -0.1,
+      "zeroMin": -0.28,
+      "zeroP50": 0,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The four outer walls lie on the mapped church outline (OSM way 515100191) along their whole length and the dome is at the east end. The overlap of 0.48 is low only because the open nave has no roof and counts as low ground work. The record's building opening follows the same outline, and no mapped building or road is left inside. The base reaches the ground everywhere on both terrains; the ground falls by up to 1.05 m toward the northwest corner and the wall goes down with it. No grass comes through the nave floor, which lies 0.22 m above the reference level. The keep and the link beside the south wall, 4 to 10 m outside the outline, are not mapped; their place is an estimate."
+}

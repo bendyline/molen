@@ -6,38 +6,43 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.85614,
-    "latitude": 39.88614
+    "longitude": 32.8561365,
+    "latitude": 39.8861346
   },
-  "visualBrief": "Slender faceted pale shaft, a blue-grey circular restaurant wrapped with metal bands, open viewing rim and a slim orange-trimmed antenna.",
+  "visualBrief": "Pale concrete observation tower of 1989 with six faces, a rib on each corner that flares toward the foot and a tall dark glass slot in every second face. Two twelve-sided decks, a round concrete bowl and a glazed dome behind a white triangular lattice carry a pale cap and a slim mast. The new shopping centre wraps the foot: light ribbed metal over dark glass, with a round prow, a large screen and two bronze columns at the entrance, and glazed terraces toward the garden.",
   "size": [
-    23.1200008392334,
-    125.31999999284744,
-    23.1200008392334
+    117.50958633422852,
+    134,
+    102.23777770996094
   ],
   "actualBounds": {
     "min": [
-      -11.5600004196167,
-      -0.3199999928474426,
-      -11.5600004196167
+      -80.52938842773438,
+      -9,
+      -34.983619689941406
     ],
     "max": [
-      11.5600004196167,
+      36.98019790649414,
       125,
-      11.5600004196167
+      67.25415802001953
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the northwestern public viewpoint at Cinnah Avenue",
-    "origin": "Building center at assumed grade"
+    "front": "+Z to the entrance in the south-west",
+    "origin": "Axis of the tower at the ground of the map"
   },
   "sourceFacts": [
-    "Provincial culture directorate dates Ragıp Buluç’s tower to 1989 and reports 125 m overall and a rotating restaurant at 111.8 m.",
-    "Recent exterior photographs show a slim pale shaft, small dark vertical inset, layered glazed pod and industrial guardrail."
+    "OpenStreetMap way 72079962 gives a height of 125 m, the opening year 1989 and the architect Ragıp Buluç; way 681425145 gives the outline of the shopping centre.",
+    "Photographs of 2006 and 2025 show the same shaft, decks and lattice dome; the shopping centre was replaced in between."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
@@ -45,12 +50,12 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
+      "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -60,71 +65,121 @@
     }
   ],
   "referencePages": [
-    "https://ankara.ktb.gov.tr/TR-396152/atakule.html",
-    "https://atakule.com.tr/en/contact/",
-    "https://mapcarta.com/W72079962",
-    "https://commons.wikimedia.org/wiki/File:Ankara_asv2021-10_img15_Atakule.jpg",
-    "https://whc.unesco.org/en/documents/195248"
+    "https://commons.wikimedia.org/wiki/File:Ankara_Atakule_in_2006_24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_Atakule_tower_in_2006_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_Atakule_tower_in_2006_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_Atakule_tower_in_2006_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_by_Jaba1977_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_by_Jaba1977_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_by_Jaba1977_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_by_Jaba1977_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara_by_Jaba1977_10.jpg",
+    "https://www.openstreetmap.org/way/72079962",
+    "https://www.openstreetmap.org/way/681425145"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      32.85614,
-      39.88614
+      32.8561365,
+      39.8861346
     ],
-    "heading": -2.319046,
+    "heading": -0.5585,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W72079962",
+    "source": "https://www.openstreetmap.org/way/72079962",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named tower way W72079962 establishes the draft center. Yaw faces the west-northwest streetside camera position. Only the tower and immediate tower-base connection are included."
+    "note": "Center of the mapped tower, OpenStreetMap way 72079962. +Z runs from the tower to the round entrance of the shopping centre in the south-west (way 681425145). The six faces of the tower were turned to match photographs of 2025 taken beside the Cinnah monument and near the western corner."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Pod diameter, ledge tiers, rails and small ground base are estimated from exterior references. The newer shopping center shell is outside the model."
+    "The state shown is that of November 2025, with the new shopping centre. Photographs of 2006 show the same tower with an older glass shopping centre, which is not shown.",
+    "Heights are fitted to photographs. The open sources do not agree on the size of the head: the mapped circle has a radius of 11.5 m, one photograph with the mapped shopping centre gives about 14 m; the model uses 13 m at the outer fence, which fits the published 125 m to the mast tip. Heights may be off by about 5 m.",
+    "The garden side of the shopping centre is only seen at its western corner. The roof terrace around the tower, the inner walls and the floors toward the garden are estimates. Lettering, advertising, the café and the car park are left out."
   ],
   "qaCameras": [
     {
-      "name": "shaft-restaurant-and-crown",
+      "name": "entrance-prow",
       "position": [
-        104,
-        89,
-        129
+        -6,
+        9,
+        108
+      ],
+      "lookAt": [
+        2,
+        50,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tower-head",
+      "position": [
+        -30,
+        30,
+        96
       ],
       "lookAt": [
         0,
-        63,
+        100,
         0
       ],
-      "fov": 47
+      "fov": 26
     },
     {
-      "name": "tower-to-street",
+      "name": "whole-site",
       "position": [
-        67,
+        95,
+        75,
+        150
+      ],
+      "lookAt": [
+        -8,
+        38,
+        10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "garden-corner",
+      "position": [
+        -140,
+        6,
+        -14
+      ],
+      "lookAt": [
+        -20,
+        42,
+        8
+      ],
+      "fov": 58
+    },
+    {
+      "name": "dome-lattice",
+      "position": [
+        38,
+        122,
+        48
+      ],
+      "lookAt": [
+        0,
+        105,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "street-side",
+      "position": [
+        62,
         8,
-        124
+        66
       ],
       "lookAt": [
-        0,
-        61,
-        0
+        2,
+        38,
+        18
       ],
-      "fov": 47
-    },
-    {
-      "name": "restaurant-and-viewing-rim",
-      "position": [
-        28,
-        121,
-        39
-      ],
-      "lookAt": [
-        0,
-        111,
-        0
-      ],
-      "fov": 47
+      "fov": 64
     }
   ],
   "runtimeLodOverlay": {
@@ -136,28 +191,39 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.87
+        "roughness": 0.87,
+        "metallic": 0
       },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.71
+      "soffit": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.69
+        "roughness": 0.6,
+        "metallic": 0.1
       },
-      "accent": {
-        "slot": "trim",
-        "graph": "metal_bronze_cast",
-        "roughness": 0.67
+      "metal": {
+        "slot": "wall",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6,
+        "metallic": 0.12
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.92,
+        "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#607782",
-        "name": "Glazed observation crown",
-        "roughness": 0.43
+        "localRef": "palette:#ffffff",
+        "name": "dark blue glass",
+        "roughness": 0.3,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -167,28 +233,39 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.87
+            "roughness": 0.87,
+            "metallic": 0
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.71
+          "soffit": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "roughness": 0.6,
+            "metallic": 0.1
           },
-          "accent": {
-            "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.67
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#607782",
-            "name": "Glazed observation crown",
-            "roughness": 0.43
+            "localRef": "palette:#ffffff",
+            "name": "dark blue glass",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -199,28 +276,39 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.87
+            "roughness": 0.87,
+            "metallic": 0
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.71
+          "soffit": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "roughness": 0.6,
+            "metallic": 0.1
           },
-          "accent": {
-            "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.67
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#607782",
-            "name": "Glazed observation crown",
-            "roughness": 0.43
+            "localRef": "palette:#ffffff",
+            "name": "dark blue glass",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -231,10 +319,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6248,
-    "vertices": 11660,
-    "materials": 5,
-    "bytes": 497988,
-    "sha256": "sha256:051cec9358c6c82fa5fdc0fbde5bb5eca2eb9bd027695cd03c00b4482091c245"
+    "triangles": 13461,
+    "vertices": 27235,
+    "materials": 6,
+    "bytes": 1145688,
+    "sha256": "sha256:b02745fe04ada956ed467d514d83443e6c0bd80cd66a4cf07b73720085899811"
   }
 }

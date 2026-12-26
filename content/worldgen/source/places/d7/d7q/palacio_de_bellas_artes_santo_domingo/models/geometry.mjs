@@ -1,21 +1,19 @@
+/** Palacio de Bellas Artes: a two-storey Doric palace with a flat cornice, stepped corner attics and a low dome. */
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   extrude,
+  facade,
   quad4,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import {
-  box,
-  profile,
-  quad,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.87, metallic: 0 },
   trim: { graph: 'stone_marble', slot: 'trim', roughness: 0.78, metallic: 0 },
   base: { graph: 'stone_limestone', slot: 'foundation', roughness: 0.91, metallic: 0 },
-  dome: { graph: 'metal_stainless_beadblasted', slot: 'roof', roughness: 0.61, metallic: 0.29 },
-  paint: { graph: 'metal_painted', slot: 'roof', roughness: 0.76, metallic: 0.1 },
+  dome: { graph: 'metal_painted', slot: 'roof', roughness: 0.66, metallic: 0.1 },
+  roof: { graph: 'membrane', slot: 'roof', roughness: 0.88, metallic: 0 },
   windows: {
     localRef: 'palette:#ffffff',
     name: 'recessed palace glazing',
@@ -24,13 +22,14 @@ export const surfaces = {
     metallic: 0.14,
   },
 };
-const ivory = [0.81, 0.76, 0.65],
-  pale = [0.88, 0.84, 0.72],
+const ivory = [0.79, 0.74, 0.63],
+  pale = [0.87, 0.83, 0.72],
   limestone = [0.64, 0.58, 0.47],
-  body = [0.73, 0.66, 0.54];
-const silver = [0.61, 0.64, 0.62],
-  dark = [0.2, 0.25, 0.247],
-  frieze = [0.64, 0.59, 0.48];
+  frieze = [0.6, 0.545, 0.44],
+  relief = [0.5, 0.45, 0.36],
+  roofing = [0.6, 0.59, 0.55],
+  silver = [0.74, 0.76, 0.74],
+  dark = [0.13, 0.16, 0.165];
 
 function section(out, side) {
   const rotate = ([x, y, z]) =>
@@ -45,27 +44,7 @@ function section(out, side) {
   };
 }
 
-function doric(out, x, z, roof, base, detail) {
-  const radius = 0.63;
-  if (!detail) {
-    box(out, 'trim', [x - radius, base, z - radius], [x + radius, roof, z + radius], pale);
-    return;
-  }
-  box(out, 'trim', [x - 0.61, base, z - 0.61], [x + 0.61, base + 0.34, z + 0.61], pale);
-  profile(
-    out,
-    [
-      [base + 0.34, radius, radius, 'trim', pale],
-      [roof - 0.75, radius * 0.83, radius * 0.83, 'trim', pale],
-      [roof - 0.42, radius * 0.95, radius * 0.95, 'trim', pale],
-    ],
-    detail > 1 ? 12 : 6,
-    [x, z],
-  );
-  box(out, 'trim', [x - 0.63, roof - 0.43, z - 0.63], [x + 0.63, roof, z + 0.63], pale);
-}
-
-// Retained building and structural column centers in the aligned geographic frame.
+// Mapped building outline in the aligned geographic frame; the cornice follows it.
 export const palaceOutline = [
   [-45.1854, 19.5271],
   [-58.9926, 19.3753],
@@ -88,298 +67,280 @@ export const palaceOutline = [
   [-21.8931, 17.7094],
   [-45.1994, 17.6273],
 ];
-const columnCenters = [
-  [-58.2591, 14.7697],
-  [-58.1855, 3.6211],
-  [-58.1785, 7.0349],
-  [-58.1674, -3.7615],
-  [-58.1575, -7.5253],
-  [-58.144, 18.5035],
-  [-58.1426, -15.1673],
-  [-58.1127, 11.0634],
-  [-58.0803, -0.1178],
-  [-58.0795, -11.4946],
-  [-58.0495, -18.9028],
-  [-54.3801, 18.4349],
-  [-54.2623, -18.921],
-  [-50.5805, 18.4069],
-  [-50.5651, -18.7906],
-  [-46.785, 18.5316],
-  [-46.7254, 16.7941],
-  [-46.6711, -18.9036],
-  [-43.095, 16.7252],
-  [-43.0066, -17.2206],
-  [-39.3595, 16.7574],
-  [-39.2291, -17.1639],
-  [-35.8088, 16.771],
-  [-35.7864, -17.147],
-  [-31.97, 16.7068],
-  [-31.9382, -17.1331],
-  [-28.3396, 16.8031],
-  [-28.2281, -17.0337],
-  [-24.6465, 16.7237],
-  [-24.4285, -17.0616],
-  [-20.7963, 18.6302],
-  [-20.7403, 16.5926],
-  [-20.5773, -16.9632],
-  [-20.4051, -18.7818],
-  [-17.2013, 18.4349],
-  [-17.1364, -18.6968],
-  [-13.3521, 18.3644],
-  [-13.2076, -18.7261],
-  [-9.5158, 18.371],
-  [-9.4747, -18.6492],
-  [-5.8321, 18.6258],
-  [-5.8068, -18.7252],
-  [-2.1276, 18.5774],
-  [-1.9584, -18.7255],
-  [1.5235, 18.4415],
-  [1.5452, -18.6035],
-  [5.2431, 18.6225],
-  [5.4155, -18.6742],
-  [9.1666, -18.7439],
-  [9.206, 18.7276],
-  [12.6423, 18.6378],
-  [12.7669, -18.6944],
-  [16.4419, 18.6099],
-  [16.5564, -18.5644],
-  [20.2707, 18.6345],
-  [20.362, 16.6935],
-  [20.4406, -18.5735],
-  [20.5208, -16.5053],
-  [24.0788, 16.6263],
-  [24.1175, -16.5373],
-  [27.834, 16.5478],
-  [27.8445, -16.4941],
-  [31.6441, -16.522],
-  [31.6761, 16.5558],
-  [35.3579, -16.7409],
-  [35.3793, 16.4385],
-  [39.1575, -16.7689],
-  [39.1688, 16.5852],
-  [42.6813, 16.6034],
-  [42.9195, -16.6707],
-  [46.2906, 16.5931],
-  [46.62, 19.0825],
-  [46.6921, -16.5063],
-  [46.8723, -18.3455],
-  [50.2713, 19.0428],
-  [50.3117, -18.3285],
-  [54.0925, -18.2719],
-  [54.1154, 19.0655],
-  [57.8635, 19.0655],
-  [57.9352, -18.1795],
-  [57.9983, 7.6422],
-  [58.0012, -14.9425],
-  [58.0099, 14.969],
-  [58.0292, -11.1428],
-  [58.0323, -3.529],
-  [58.0334, 11.2647],
-  [58.0773, 0.1069],
-  [58.0799, -7.3198],
-  [58.1633, 3.6932],
-];
-const foot = -4.65;
-const deck = 1.1;
+// Heights: terrace, column tops, frieze and cornice. The order is 0.71 of the height to the cornice.
+const foot = -4.65,
+  deck = 1.9,
+  capital = 9.7,
+  friezeLow = 10.95,
+  friezeHigh = 12.2,
+  corniceTop = 13;
 export const entrances = [
-  {
-    side: 0,
-    back: 19.45,
-    front: 22.0,
-    half: 16.4,
-    low: 0.46,
-    mid: -0.21,
-    high: -0.8,
-    landing: deck,
-  },
-  {
-    side: 1,
-    back: 58.82,
-    front: 62.1,
-    half: 13.0,
-    low: -2.23,
-    mid: -1.37,
-    high: -0.34,
-    landing: deck,
-  },
-  {
-    side: 2,
-    back: 19.45,
-    front: 22.1,
-    half: 16.4,
-    low: 0.205,
-    mid: 0.8,
-    high: 1.55,
-    landing: 2.05,
-  },
-  { side: 3, back: 58.8, front: 62.2, half: 13.0, low: 3.016, mid: 2.2, high: 1.1, landing: 3.45 },
+  { side: 0, back: 19.45, front: 23.2, half: 16.4, low: 0.3, mid: -0.5, high: -1.2, landing: deck },
+  { side: 1, back: 58.82, front: 63.2, half: 13, low: -2.6, mid: -1.7, high: -0.6, landing: deck },
+  { side: 2, back: 19.45, front: 22.1, half: 16.4, low: 0.1, mid: 0.7, high: 1.4, landing: deck },
+  { side: 3, back: 58.8, front: 61.4, half: 13, low: 2.9, mid: 2.2, high: 1.1, landing: 3.05 },
 ];
 
-function cap(out, slot, y, color, facingUp = true) {
-  const indices = earcut(palaceOutline.flat());
-  for (let i = 0; i < indices.length; i += 3) {
-    const [a, b, c] = indices.slice(i, i + 3).map((n) => palaceOutline[n]);
-    const up = (b[1] - a[1]) * (c[0] - a[0]) > (b[0] - a[0]) * (c[1] - a[1]);
-    const ring = up === facingUp ? [a, b, c] : [a, c, b];
-    const points = ring.map(([x, z]) => [x, y, z]);
-    tri(out, slot, ...points, color);
-  }
+/** Outline moved inward by d, corner by corner. */
+function inset(d) {
+  const ring = palaceOutline.toReversed();
+  const area = ring.reduce((sum, [x, z], i) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    return sum + x * v - u * z;
+  }, 0);
+  const points = area < 0 ? ring : ring.toReversed();
+  const edges = points.map((a, i) => {
+    const b = points[(i + 1) % points.length],
+      n = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      dir = [(b[0] - a[0]) / n, (b[1] - a[1]) / n];
+    return { p: [a[0] + dir[1] * d, a[1] - dir[0] * d], dir };
+  });
+  return edges.map((e, i) => {
+    const f = edges[(i + edges.length - 1) % edges.length];
+    const cross = f.dir[0] * e.dir[1] - f.dir[1] * e.dir[0];
+    const t = ((e.p[0] - f.p[0]) * e.dir[1] - (e.p[1] - f.p[1]) * e.dir[0]) / cross;
+    return [f.p[0] + f.dir[0] * t, f.p[1] + f.dir[1] * t];
+  });
 }
 
-function platform(out, slot, low, high, color) {
-  extrude(out, slot, palaceOutline, low, high, color, { top: false });
-  cap(out, slot, low, color, false);
-  cap(out, slot, high, color);
+function cap(out, slot, ring, y, color, facingUp = true) {
+  const indices = earcut(ring.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3).map((n) => ring[n]);
+    const up = (b[1] - a[1]) * (c[0] - a[0]) > (b[0] - a[0]) * (c[1] - a[1]);
+    const points = (up === facingUp ? [a, b, c] : [a, c, b]).map(([x, z]) => [x, y, z]);
+    tri(out, slot, ...points, color);
+  }
 }
 
 function stairs(out, detail, entry) {
   const { side, back, front, half, low, mid, high, landing } = entry;
   const shaped = section(out, side);
-  const rows = detail > 1 ? 13 : detail ? 9 : 3;
+  const rows = detail > 1 ? 13 : detail ? 7 : 1;
   const height = (toe, index) => toe + ((landing - toe) * index) / rows;
-  const profile = [
-    [-half, low],
-    [0, mid],
-    [half, high],
-  ];
+  const toes = detail
+    ? [
+        [-half, low],
+        [0, mid],
+        [half, high],
+      ]
+    : [
+        [-half, low],
+        [half, high],
+      ];
+  const strip = (a, b, c, d) => quad4(shaped, 'base', a, b, c, d, limestone);
   for (let i = 0; i < rows; i++) {
-    const z0 = front - ((front - back) * i) / rows;
-    const z1 = front - ((front - back) * (i + 1)) / rows;
-    for (let j = 1; j < profile.length; j++) {
-      const [x0, toe0] = profile[j - 1];
-      const [x1, toe1] = profile[j];
-      const a = [x0, height(toe0, i), z0];
-      const b = [x1, height(toe1, i), z0];
-      const c = [x1, height(toe1, i), z1];
-      const d = [x0, height(toe0, i), z1];
-      quad4(shaped, 'base', a, b, c, d, limestone);
-      quad4(
-        shaped,
-        'base',
-        d,
-        c,
-        [x1, height(toe1, i + 1), z1],
-        [x0, height(toe0, i + 1), z1],
-        limestone,
-      );
+    const z0 = front - ((front - back) * i) / rows,
+      z1 = front - ((front - back) * (i + 1)) / rows;
+    for (let j = 1; j < toes.length; j++) {
+      const [x0, toe0] = toes[j - 1],
+        [x1, toe1] = toes[j];
+      const c = [x1, height(toe1, i), z1],
+        d = [x0, height(toe0, i), z1];
+      strip([x0, height(toe0, i), z0], [x1, height(toe1, i), z0], c, d);
+      strip(d, c, [x1, height(toe1, i + 1), z1], [x0, height(toe0, i + 1), z1]);
     }
-    quad4(
-      shaped,
-      'base',
-      [-half, height(low, i), z0],
-      [-half, height(low, i), z1],
-      [-half, foot, z1],
-      [-half, foot, z0],
-      limestone,
-    );
-    quad4(
-      shaped,
-      'base',
-      [half, height(high, i), z1],
-      [half, height(high, i), z0],
-      [half, foot, z0],
-      [half, foot, z1],
-      limestone,
-    );
+    const [l, r] = [height(low, i), height(high, i)];
+    strip([-half, l, z0], [-half, l, z1], [-half, foot, z1], [-half, foot, z0]);
+    strip([half, r, z1], [half, r, z0], [half, foot, z0], [half, foot, z1]);
   }
-  for (let j = 1; j < profile.length; j++) {
-    const [x0, y0] = profile[j - 1];
-    const [x1, y1] = profile[j];
-    quad4(
-      shaped,
-      'base',
-      [x0, foot, front],
-      [x1, foot, front],
-      [x1, y1, front],
-      [x0, y0, front],
-      limestone,
+  for (let j = 1; j < toes.length; j++) {
+    const [x0, y0] = toes[j - 1],
+      [x1, y1] = toes[j];
+    strip([x0, foot, front], [x1, foot, front], [x1, y1, front], [x0, y0, front]);
+  }
+  if (landing > deck)
+    box(shaped, 'base', [-half, deck, back - 5], [half, landing, back - 0.02], limestone);
+}
+
+/** One wall run: engaged columns, and between them two storeys of windows. */
+function order(out, detail, { from, to, columns, recess }) {
+  const f = facade(from, [to[0] - from[0], to[1] - from[1]]);
+  const depth = 3.8;
+  const flat = (u0, u1, y0, y1, d, slot, color) =>
+    quad4(out, slot, f.P(u0, y0, d), f.P(u1, y0, d), f.P(u1, y1, d), f.P(u0, y1, d), color);
+  const bay = (a, b, d, door) => {
+    const m = (a + b) / 2;
+    const lights = [
+      door ? [deck + 0.05, deck + 3, 0.62] : [deck + 0.85, deck + 2.7, 0.55],
+      [deck + 4.95, deck + 6.75, 0.55],
+    ];
+    for (const [y0, y1, half] of lights) {
+      if (detail > 1) flat(m - half - 0.17, m + half + 0.17, y0 - 0.17, y1 + 0.17, d + 0.04, 'trim', pale);
+      flat(m - half, m + half, y0, y1, d + (detail > 1 ? 0.08 : 0.05), 'windows', dark);
+      if (detail > 1)
+        for (const y of [y0 + (y1 - y0) * 0.5])
+          flat(m - half, m + half, y - 0.035, y + 0.035, d + 0.12, 'trim', frieze);
+    }
+  };
+  const [first, last] = recess ?? [Infinity, -Infinity];
+  const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const wall = (u0, u1, d) => flat(u0, u1, deck, capital, d, 'wall', ivory);
+  if (recess) {
+    const [a, b] = [columns[first] + 0.3, columns[last] - 0.3];
+    wall(0, a, 0);
+    wall(b, length, 0);
+    wall(a, b, -depth);
+    quad4(out, 'wall', f.P(a, deck, 0), f.P(a, deck, -depth), f.P(a, capital, -depth), f.P(a, capital, 0), ivory);
+    quad4(out, 'wall', f.P(b, deck, -depth), f.P(b, deck, 0), f.P(b, capital, 0), f.P(b, capital, -depth), ivory);
+  } else wall(0, length, 0);
+  columns.forEach((u, i) => {
+    if (i + 1 < columns.length) {
+      const inside = i >= first && i < last;
+      if (detail || inside || i % 2 === 0) bay(u, columns[i + 1], inside ? -depth : 0, inside);
+    }
+    const c = 0.28;
+    if (!detail) {
+      flat(u - 0.55, u + 0.55, deck, capital, c + 0.5, 'trim', pale);
+      return;
+    }
+    const [x, , z] = f.P(u, 0, c);
+    if (detail === 1) {
+      const ring = [
+        [-0.5, c + 0.5],
+        [0.5, c + 0.5],
+        [0.5, c - 0.5],
+        [-0.5, c - 0.5],
+      ];
+      const free = i > first && i < last;
+      ring.forEach(([a, d], k) => {
+        const [b, e] = ring[(k + 1) % 4];
+        if (k === 2 && !free) return;
+        quad4(out, 'trim', f.P(u + a, deck, d), f.P(u + b, deck, e), f.P(u + b, capital, e), f.P(u + a, capital, d), pale);
+      });
+      return;
+    }
+    profile(
+      out,
+      [
+        [deck, 0.56, 0.56, 'trim', pale],
+        [deck + 3, 0.54, 0.54, 'trim', pale],
+        [capital - 0.62, 0.44, 0.44, 'trim', pale],
+        [capital - 0.27, 0.66, 0.66, 'trim', pale],
+      ],
+      12,
+      [x, z],
     );
-  }
-  if (landing > deck) {
-    box(shaped, 'base', [-half, deck, back - 4.2], [half, landing, back], limestone);
-  }
-  const wall = side % 2 === 0 ? 13.48 : 54.38;
-  for (const offset of detail ? [-4.7, 0, 4.7] : [0]) {
+    const [p, q] = [f.P(u - 0.72, 0, c + 0.72), f.P(u + 0.72, 0, c - 0.72)];
     box(
-      shaped,
-      'windows',
-      [offset - 1.05, landing, wall],
-      [offset + 1.05, 5.85, wall + 0.16],
-      dark,
+      out,
+      'trim',
+      [Math.min(p[0], q[0]), capital - 0.28, Math.min(p[2], q[2])],
+      [Math.max(p[0], q[0]), capital + 0.02, Math.max(p[2], q[2])],
+      pale,
     );
-  }
+  });
 }
 
-function pediment(out, side) {
-  const shaped = section(out, side);
-  const z = side % 2 === 0 ? 19.54 : 58.7;
-  const back = z - 7.5;
-  const half = side % 2 === 0 ? 21.05 : 18.53;
-  const left = [-half, 9.05, z],
-    right = [half, 9.05, z],
-    peak = [0, 13.9, z];
-  box(shaped, 'trim', [-half, 8.67, back], [half, 9.07, z], pale);
-  tri(shaped, 'wall', left, right, peak, ivory);
-  tri(shaped, 'wall', [half, 9.05, back], [-half, 9.05, back], [0, 13.9, back], ivory);
-  quad4(shaped, 'paint', left, peak, [0, 13.9, back], [-half, 9.05, back], silver);
-  quad4(shaped, 'paint', peak, right, [half, 9.05, back], [0, 13.9, back], silver);
+/** Column positions of each side of the plan, spaced evenly like the mapped columns. */
+function runs() {
+  const body = inset(1.25);
+  const even = (n, length, margin = 0.05) =>
+    Array.from({ length: n }, (_, i) => margin + ((length - 2 * margin) * i) / (n - 1));
+  return body.map((from, i) => {
+    const to = body[(i + 1) % body.length],
+      length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    let columns = [],
+      recess;
+    if (length > 38.5) {
+      columns = even(12, length);
+      recess = [3, 8];
+    } else if (length > 30) {
+      columns = even(10, length);
+      recess = [3, 6];
+    } else if (length > 18) columns = even(6, length, 1.9);
+    else if (length > 8) columns = even(4, length);
+    return { from, to, columns, recess };
+  });
 }
 
-function arts(out, detail) {
-  platform(out, 'base', foot, deck, limestone);
-  box(out, 'wall', [-54.38, deck, -13.48], [54.38, 8.05, 13.48], ivory);
-  box(out, 'wall', [-56.15, deck, -15.75], [-43.4, 8.05, 15.75], ivory);
-  box(out, 'wall', [44.5, deck, -15.75], [56.1, 8.05, 15.75], ivory);
-  platform(out, 'trim', 7.95, 8.7, pale);
-  box(out, 'paint', [-55.5, 8.7, -13.2], [55.5, 10.7, 13.2], silver);
-  profile(
-    out,
-    [
-      [10.65, 11.52, 11.52, 'trim', pale],
-      [11.42, 11.52, 11.52, 'trim', pale],
-      [14.65, 9.51, 9.51, 'wall', ivory],
-      [15.1, 9.51, 9.51, 'trim', pale],
-    ],
-    detail > 1 ? 36 : detail ? 20 : 12,
-  );
-  profile(
-    out,
-    [
-      [15.1, 8.43, 8.43, 'dome', silver],
-      [16.27, 8.27, 8.27, 'dome', silver],
-      [17.72, 7.4, 7.4, 'dome', silver],
-      [18.94, 5.67, 5.67, 'dome', silver],
-      [19.66, 3.33, 3.33, 'dome', silver],
-      [20.03, 1.1, 1.1, 'dome', silver],
-    ],
-    detail > 1 ? 36 : detail ? 22 : 12,
-  );
-  box(out, 'trim', [-0.88, 19.98, -0.88], [0.88, 20.52, 0.88], frieze);
-  for (const entry of entrances) {
-    stairs(out, detail, entry);
-    pediment(out, entry.side);
-  }
-  for (let index = 0; index < columnCenters.length; index++) {
-    const [x, z] = columnCenters[index];
-    if (!detail && index % 6 !== 0) continue;
-    const columnDetail = detail > 1 ? 2 : 0;
-    const bottom =
-      x < -57 && Math.abs(z) < 13
-        ? entrances[3].landing
-        : z < -18 && Math.abs(x) < 16.4
-          ? entrances[2].landing
-          : deck;
-    doric(out, x, z, 8.1, bottom, columnDetail);
-  }
-  if (detail) {
-    for (const side of [0, 2]) {
-      const actor = section(out, side);
-      for (const x of [-52, -44.3, -36.6, -28.9, -21.2, 21.2, 28.9, 36.6, 44.3, 52]) {
-        const wall = Math.abs(x) > 44.5 ? 15.75 : 13.48;
-        box(actor, 'windows', [x - 0.76, 2.3, wall], [x + 0.76, 6.53, wall + 0.11], dark);
+function bands(out, detail) {
+  const ring = inset(0.35);
+  const face = facadeEdges(ring);
+  extrude(out, 'wall', ring, capital, friezeHigh, ivory, { top: false });
+  cap(out, 'wall', ring, capital, ivory, false);
+  for (const { P, length } of face) {
+    if (length < 3) continue;
+    const plate = (u0, u1, y0, y1, d, slot, color) =>
+      quad4(out, slot, P(u0, y0, d), P(u1, y0, d), P(u1, y1, d), P(u0, y1, d), color);
+    plate(0, length, friezeLow, friezeHigh, 0.04, 'wall', detail > 1 ? frieze : relief);
+    if (!detail) continue;
+    plate(-0.06, length + 0.06, friezeLow - 0.16, friezeLow + 0.02, 0.1, 'trim', pale);
+    if (detail < 2) continue;
+    const n = Math.max(2, Math.round(length / 1.87));
+    for (let i = 0; i <= n; i++) {
+      const u = 0.38 + ((length - 0.76) * i) / n;
+      for (const k of [-0.24, 0, 0.24])
+        plate(u + k - 0.085, u + k + 0.085, friezeLow + 0.04, friezeHigh, 0.13, 'trim', pale);
+      if (i < n) {
+        const w = (length - 0.76) / n;
+        plate(u + 0.45, u + w - 0.45, friezeLow + 0.14, friezeHigh - 0.12, 0.085, 'wall', relief);
       }
     }
   }
+}
+function facadeEdges(ring) {
+  return ring.map((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    const f = facade(a, [b[0] - a[0], b[1] - a[1]]);
+    return { P: f.P, length: Math.hypot(b[0] - a[0], b[1] - a[1]) };
+  });
+}
+
+function attic(out, detail) {
+  // Stepped square attics over the four outer corner blocks.
+  for (const [cx, cz] of [
+    [-51.1, 11.6],
+    [-51.1, -11.9],
+    [51.1, 11.9],
+    [51.1, -11.4],
+  ]) {
+    box(out, 'wall', [cx - 5.6, corniceTop, cz - 5.6], [cx + 5.6, corniceTop + 1.15, cz + 5.6], pale);
+    if (detail)
+      box(out, 'trim', [cx - 5.85, corniceTop + 0.9, cz - 5.85], [cx + 5.85, corniceTop + 1.18, cz + 5.85], pale);
+    box(out, 'wall', [cx - 3.2, corniceTop + 1.1, cz - 3.2], [cx + 3.2, corniceTop + 2.6, cz + 3.2], ivory);
+    if (detail)
+      box(out, 'trim', [cx - 3.45, corniceTop + 2.3, cz - 3.45], [cx + 3.45, corniceTop + 2.63, cz + 3.45], pale);
+  }
+  box(out, 'wall', [-18.6, corniceTop, -15.2], [18.3, corniceTop + 0.95, 15.2], pale);
+  const sides = detail > 1 ? 40 : detail ? 24 : 10;
+  const y = corniceTop + 0.9;
+  profile(
+    out,
+    [
+      [y, 12.4, 12.4, 'trim', pale],
+      [y + 0.55, 12.4, 12.4, 'trim', pale],
+      [y + 0.55, 11, 11, 'trim', pale],
+      [y + 1.1, 10.7, 10.7, 'trim', pale],
+    ],
+    sides,
+  );
+  const radius = 8.9,
+    rise = 6.1,
+    rings = detail > 1 ? 9 : detail ? 6 : 3;
+  profile(
+    out,
+    Array.from({ length: rings + 1 }, (_, i) => {
+      const a = ((Math.PI / 2) * i) / rings;
+      const r = Math.max(0.25, radius * Math.cos(a));
+      return [y + 1.08 + rise * Math.sin(a), r, r, 'dome', silver];
+    }),
+    sides,
+  );
+  if (detail)
+    box(out, 'trim', [-0.4, y + rise + 1, -0.4], [0.4, y + rise + 1.75, 0.4], pale);
+}
+
+function arts(out, detail) {
+  extrude(out, 'base', inset(0), foot, deck, limestone, { top: false });
+  cap(out, 'base', palaceOutline, deck, limestone);
+  for (const run of runs()) order(out, detail, run);
+  bands(out, detail);
+  extrude(out, 'trim', inset(0), friezeHigh, corniceTop, pale, { top: false });
+  cap(out, 'trim', palaceOutline, friezeHigh, pale, false);
+  cap(out, 'roof', palaceOutline, corniceTop, roofing);
+  attic(out, detail);
+  for (const entry of entrances) stairs(out, detail, entry);
 }
 
 export const buildSkyline = (out) => arts(out, 0);

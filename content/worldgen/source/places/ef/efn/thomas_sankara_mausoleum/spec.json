@@ -9,35 +9,39 @@
     "longitude": -1.5079,
     "latitude": 12.37688
   },
-  "visualBrief": "The completed laterite mausoleum has a 34 m dome, repeating terracotta masonry bays and paired ochre louvred gates. A modest red entrance pavilion fronts the dome.",
+  "visualBrief": "A low oval drum of red laterite and clay brick, 34 m long and 8 m high. Tall bays with leaning back walls stand between narrow piers under a plain upper band; the west end is solid. A fan of corrugated sheet with colored slats below shades the gate. On the street side stand a winding brick pavilion with an upturned roof and yellow doors, and a wall with a yellow name board.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the east gate, one end of the documented east–west gate axis.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z is south and +X is east; the gate lies on the north side.",
+    "origin": "Center of the mapped oval at the level of its paved terrace"
   },
   "sourceFacts": {
-    "domeDiameterMeters": 34,
-    "projectAreaSquareMeters": 450,
+    "completedYear": 2025,
     "columnCount": 13,
-    "completedYear": 2025
+    "mappedOutlineMeters": [
+      34,
+      21
+    ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, the OpenStreetMap outlines and the published description.",
   "referencePages": [
-    "https://www.kerearchitecture.com/work/building/mausoleum-thomas-sankara",
-    "https://www.archdaily.com/1030302/thomas-sankara-mausoleum-kere-architecture",
-    "https://mapcarta.com/W1389523849"
+    "https://commons.wikimedia.org/wiki/File:Le_Mausol%C3%A9e_Thomas_Sankara.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_du_Mausol%C3%A9e_Thomas_Sankara.jpg",
+    "https://commons.wikimedia.org/wiki/File:Visite_du_Memorial_Thomas_Sankara_%C3%A0_Ouagadougou_le_8_janvier_2026_03.jpg",
+    "https://www.openstreetmap.org/way/1389523849",
+    "https://www.kerearchitecture.com/work/building/mausoleum-thomas-sankara"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -1.5079,
       12.37688
     ],
-    "heading": 1.5707963267948966,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1389523849",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W1389523849 identifies a mapped memorial building. The architect independently gives the east–west alignment of its gates. Confirm the dome centre, ground and the adjacent pavilion against native map and terrain."
+    "note": "OpenStreetMap way 1389523849 (Mémorial Thomas Sankara, building, architect Diébédo Francis Kéré, opened 2025-05-17) fixes place and shape: the drum follows its oval outline of 34 m by 21 m. With heading 0 local +X is east and +Z south. The solved camera of an openly licensed photograph stands on the mapped drive northwest of the drum, which confirms the outline and its direction. The entrance pavilion follows way 1524300536."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,103 +53,193 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "concrete": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.88
-          },
-          "brick": {
+          "masonry": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.85
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "stone": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.82
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "roof": {
+          "dome": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.76
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "metal": {
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.56,
-            "metallic": 0.22
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "slats": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "skylight glass",
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         }
+      }
+    },
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "render": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "sheet": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "slats": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "pane": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "skylight glass",
+        "roughness": 0.25,
+        "metallic": 0.1
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior height, bay openings and the reduced entry pavilion follow visible proportions. The memorial park and future tower are outside this asset."
+    "No open photograph shows the south and east sides or the roof. The bays there follow the thirteen open spaces of the published text, and the dome with its thirteen skylights is drawn low behind the parapet.",
+    "Only the street front of the pavilion is known, from one oblique photograph; its other sides are plain.",
+    "The tower of 100 m is only planned and is not shown. The statue and the older buildings of the site are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "Front and characteristic silhouette",
+      "name": "drum-from-the-drive",
       "position": [
-        39,
-        20,
-        56
+        -23.5,
+        1.4,
+        -25.2
       ],
       "lookAt": [
-        0,
-        5,
-        6
+        -3.6,
+        4.2,
+        -4.2
       ],
-      "fov": 41
+      "fov": 53
     },
     {
-      "name": "Opposite elevated view",
+      "name": "under-the-canopy",
       "position": [
-        -32,
-        43,
-        38
+        -15.5,
+        1.7,
+        -17.5
       ],
       "lookAt": [
-        0,
+        2,
         3,
-        4
+        -10
       ],
-      "fov": 40
+      "fov": 58
     },
     {
-      "name": "Entrance detail",
+      "name": "street-gate-and-pavilion",
       "position": [
-        10,
-        6.5,
-        44
+        -60,
+        2,
+        2
       ],
       "lookAt": [
-        0,
-        3.5,
+        -34,
+        2.2,
         10
       ],
-      "fov": 41
+      "fov": 58
+    },
+    {
+      "name": "memorial-from-above",
+      "position": [
+        -62,
+        34,
+        -38
+      ],
+      "lookAt": [
+        -12,
+        0,
+        8
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    36.29999923706055,
-    11.580000035464764,
-    46.29999923706055
+    65.14772605895996,
+    13.34999942779541,
+    57.440521240234375
   ],
   "actualBounds": {
     "min": [
-      -18.149999618530273,
-      -0.11999999731779099,
-      -18.149999618530273
+      -48.79585266113281,
+      -4.199999809265137,
+      -16.640522003173828
     ],
     "max": [
-      18.149999618530273,
-      11.460000038146973,
-      28.149999618530273
+      16.35187339782715,
+      9.149999618530273,
+      40.79999923706055
     ]
   },
   "sharedSurfaces": [
@@ -155,7 +249,17 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -165,16 +269,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2102,
-    "vertices": 4012,
-    "materials": 4,
-    "bytes": 172540,
-    "sha256": "sha256:34e6f0c29ff074d9287722eb2ed8b3f9088c30b1428e9dcae85bee9861597c6c"
+    "triangles": 3102,
+    "vertices": 6800,
+    "materials": 8,
+    "bytes": 286648,
+    "sha256": "sha256:d8ea23f854025b70edb26aa23074180ab6450036421346c17af71411717f127c"
   }
 }

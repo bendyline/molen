@@ -2,46 +2,51 @@
   "id": "pakistan_parliament_house",
   "assetId": "molen.worldgen.structure.pakistan_parliament_house",
   "title": "Parliament House",
-  "category": "government building",
+  "category": "parliament building",
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.09696,
-    "latitude": 33.73012
+    "longitude": 73.0969743,
+    "latitude": 33.73015
   },
-  "visualBrief": "Low pale rectangular mass with paired recessed colonnades, stepped central ceremonial entry and layered flat roofs.",
+  "visualBrief": "White terraces with long rows of deep-set windows and hanging plants, two upper wings with overhanging parapet bands, and between them a tall blank block that carries a black inscription band and the national flag.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately west-southwest toward the Constitution Avenue parade forecourt."
+    "front": "+Z looks west-southwest over the forecourt to Constitution Avenue.",
+    "origin": "Middle of the mapped outline, forecourt at zero"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 22.9,
+    "publishedHeightMeters": 22.9,
     "reportedStoreys": 5,
-    "opened": 1986
+    "opened": 1986,
+    "architect": "Edward Durell Stone"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://www.na.gov.pk/en/content.php?id=245",
+    "https://www.openstreetmap.org/way/23511096",
     "https://www.pbs.gov.pk/wp-content/uploads/2020/07/District-Census-Report-2023-Islamabad.pdf#page=62",
-    "https://www.na.gov.pk/uploads/documents/1438665390_555.pdf#page=6",
+    "https://www.na.gov.pk/en/content.php?id=245",
+    "https://commons.wikimedia.org/wiki/File:Pakistani_Parliament_House,_Islamabad1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pakistani_Parliament_House,_Islamabad.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pakistani_Parliament_House,_Islamabad2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pakistani_Parliament_House,_Islamabad6.jpg",
     "https://commons.wikimedia.org/wiki/File:Parliament_House,_Islamabad_by_Usman_Ghani.jpg",
-    "https://en.wikipedia.org/wiki/D-Chowk_(Islamabad)",
-    "https://mapcarta.com/31949872",
-    "https://whc.unesco.org/en/list/139/maps/"
+    "https://commons.wikimedia.org/wiki/File:Parliament_House,_Islamabad_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parliament_House_from_gulshana_jinnaj.JPG",
+    "https://commons.wikimedia.org/wiki/File:Parliament_House_from_near_by_govt_flats.JPG",
+    "https://commons.wikimedia.org/wiki/File:Pakistani_Parliament_House,_Islamabad8.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.09696,
-      33.73012
+      73.0969743,
+      33.73015
     ],
-    "heading": -1.347,
+    "heading": -1.025675,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/256192615",
+    "source": "https://www.openstreetmap.org/way/23511096",
     "sourceDocument": "site-reference.json",
-    "note": "The named parliamentary point agrees with published building coordinates. The National Assembly describes the parade ground on the west side and the Presidency to the east. The publicly mapped D-Chowk provides the approximate signed foreground axis. Roof subparts and the exact outline have not been verified against native tiles."
+    "note": "Position, turn and outline come from OpenStreetMap way 23511096. The front is the side toward Constitution Avenue."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,125 +58,122 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "plinth": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.89
-          },
           "wall": {
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.86
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
-            "graph": "concrete_plain",
+            "graph": "membrane",
             "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.78
-          },
-          "trim": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.28,
-            "roughness": 0.58
+            "roughness": 0.92,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "dark recessed parliamentary glazing",
+            "localRef": "palette:#fefefe",
+            "name": "Deep-set tinted windows",
             "slot": "window",
-            "metallic": 0.09,
-            "roughness": 0.45
+            "roughness": 0.35,
+            "metallic": 0.05
+          },
+          "trim": {
+            "localRef": "palette:#ffffff",
+            "name": "Inscription band, flag, planting and roof equipment",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph shows the back; it repeats the rows of windows of the sides.",
+    "The letters of the inscription are left out: the black band carries a plain gray strip.",
+    "Setbacks and heights are solved from ten photographs and may be off by about a meter."
   ],
   "qaCameras": [
     {
-      "name": "constitution-avenue-front",
+      "name": "front-from-constitution-avenue",
       "position": [
-        124,
-        58,
-        154
+        70,
+        5,
+        175
       ],
       "lookAt": [
-        0,
-        10,
-        2
-      ],
-      "fov": 49
-    },
-    {
-      "name": "central-stairs-and-pale-columns",
-      "position": [
-        16,
-        7,
-        83
-      ],
-      "lookAt": [
-        0,
-        10,
-        14
-      ],
-      "fov": 54
-    },
-    {
-      "name": "layered-flat-roof-blocks",
-      "position": [
-        -107,
-        122,
-        -131
-      ],
-      "lookAt": [
-        0,
+        -2,
         9,
+        40
+      ],
+      "fov": 36
+    },
+    {
+      "name": "inscription-and-flag",
+      "position": [
+        30,
+        9,
+        92
+      ],
+      "lookAt": [
+        0,
+        14,
+        44
+      ],
+      "fov": 44
+    },
+    {
+      "name": "north-side-from-above",
+      "position": [
+        -120,
+        58,
+        120
+      ],
+      "lookAt": [
+        0,
+        6,
         0
       ],
-      "fov": 49
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    175.1999969482422,
-    22.899999618530273,
-    103.79999923706055
+    108.5,
+    39.89999961853027,
+    117.77999877929688
   ],
   "actualBounds": {
     "min": [
-      -87.5999984741211,
-      0,
-      -49.099998474121094
+      -54.25,
+      -8,
+      -55.75
     ],
     "max": [
-      87.5999984741211,
-      22.899999618530273,
-      54.70000076293945
+      54.25,
+      31.899999618530273,
+      62.029998779296875
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -181,10 +183,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9636,
-    "vertices": 19272,
+    "triangles": 7186,
+    "vertices": 21558,
     "materials": 5,
-    "bytes": 812696,
-    "sha256": "sha256:1d72198a538e2f93f7882a8b65a24ff9c4ad5fb9f04907a6da9e26d51c82420d"
+    "bytes": 865452,
+    "sha256": "sha256:3cb4116205d8542eacc0303c5a6bd1edc9849bada9c279dd272ee334cde1f944"
   }
 }

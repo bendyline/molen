@@ -21,9 +21,11 @@ const slate = rgb('687982');
 const glass = ['546f76', '608083', '628083', '526a73', '678389'].map(rgb);
 const paving = rgb('a5a69b');
 const green = rgb('73846c');
+/** Published heights and floors; the link is on floor 23. */
+const LINK = 75.2;
 const towers = [
-  { x: -27, z: 2.4, h: 101.3, stories: 30, sign: -1 },
-  { x: 27, z: -2.9, h: 93.3, stories: 28, sign: 1 },
+  { x: -27, z: 2.4, h: 148, stories: 43, sign: -1 },
+  { x: 27, z: -2.9, h: 145, stories: 45, sign: 1 },
 ];
 
 function plan(tower, y, width, depth, inset = 0) {
@@ -66,7 +68,7 @@ function vault(out, detail, t) {
     const b = plan(t, y1 - 0.19, width, depth, shift);
     const tint = glass[(i + (t.sign > 0 ? 2 : 0)) % glass.length];
     loft(out, 'glazing', [wallStart, wallEnd], tint, { cap: false });
-    loft(out, 'wall', [a, b], i % 5 === 0 ? accent : white, { cap: detail.levels !== 8 });
+    loft(out, 'wall', [a, b], i % 5 === 0 ? accent : white, { cap: true });
     if (detail.levels > 15 || detail.levels === 0) {
       loft(
         out,
@@ -130,8 +132,8 @@ function vault(out, detail, t) {
 function podium(out, detail) {
   box(out, 'base', [-51, 0, -16.7], [51, 0.68, 16.9], paving);
   box(out, 'wall', [-48.4, 0.62, -13.7], [48.2, 3.04, 13.6], concrete);
-  const a = [-12.9, 79.25, 2.4];
-  const b = [12.9, 79.25, -2.9];
+  const a = [-12.9, LINK, 2.4];
+  const b = [12.9, LINK, -2.9];
   beam(out, 'wall', a, b, 4.6, 1.1, white);
   for (const side of [-1, 1]) {
     const z = 2.05 * side;
@@ -148,7 +150,7 @@ function podium(out, detail) {
     for (let i = 0; i <= 10; i++) {
       const x = a[0] + ((b[0] - a[0]) * i) / 10;
       const zz = a[2] + ((b[2] - a[2]) * i) / 10 + z;
-      beam(out, 'metal', [x, 79.4, zz], [x, 80.68, zz], 0.081, 0.081, slate);
+      beam(out, 'metal', [x, LINK + 0.15, zz], [x, LINK + 1.43, zz], 0.081, 0.081, slate);
     }
   }
 }
@@ -159,6 +161,6 @@ function build(out, detail) {
 }
 
 export const buildSkyline = (out) => build(out, { levels: 8 });
-export const buildDistrict = (out) => build(out, { levels: 16 });
-export const buildStreet = (out) => build(out, { levels: 23 });
+export const buildDistrict = (out) => build(out, { levels: 25 });
+export const buildStreet = (out) => build(out, { levels: 44 });
 export const buildCloseup = (out) => build(out, { levels: 0 });

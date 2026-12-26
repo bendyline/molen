@@ -1,155 +1,107 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "torre_latinoamericana",
+  "assetId": "molen.worldgen.structure.torre_latinoamericana",
+  "inputHash": "sha256:b90a370374d865e82bd10f45a67cb86b3a6db971a926d3f8925e641583dec6ee",
+  "sourceHash": "sha256:145e0133c1b8cccaf8bd1837d1f948ee2f44909c570e18fabe39e25812560ba0",
+  "runtimeHash": "sha256:95dde421b31ecbe5c19c2ce2958985eab421d198339001a0e0703ddd0dff177e",
+  "placementHash": "sha256:289124cf04ed4a429d8be78975d4e867a1759926128e301dd5cf071cada89ea1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "torre-latinoamericana-mexico-city",
-  "placementHash": "sha256:bc2c35ac31e3acd3b765dd51d5deda35182933592110d47f0de07d27be85b421",
-  "anchor": [
-    -99.1405556,
-    19.4338889
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7359,
-        "y": 14579,
-        "hash": "sha256:3d0509ccc10f5e126b2374f5395e192c36a907d8b1a8cf1f8f8a50c77234f2b1"
-      },
-      "replaced": [],
-      "preserved": 10
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7359,
-        "y": 14580,
-        "hash": "sha256:b9b2a09686c0345607ac4f01d2846c9c8f3222931bea6ad14df126d7975f01d1"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre-latinoamericana-mexico-city",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 2241,
+    "groundAtAnchor": 2241,
+    "siteGrades": [
+      "Torre Latinoamericana, block and crossing"
+    ],
+    "planM2": 1347,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.955,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.4,
+      "buildings": [
         {
-          "id": 528548025,
-          "coverage": 1
+          "osm": "way/1095452896",
+          "id": 35185467541728,
+          "areaM2": 1286,
+          "covered": 1
         },
         {
-          "id": 1095452896,
-          "coverage": 0.997
+          "osm": "relation/19455319",
+          "id": 52776577588567,
+          "areaM2": 563,
+          "covered": 1
         },
         {
-          "id": 19455319,
-          "coverage": 0.9928
+          "osm": "relation/19455322",
+          "id": 52776577588570,
+          "areaM2": 264,
+          "covered": 1
         },
         {
-          "id": 19455320,
-          "coverage": 1
+          "osm": "relation/19455321",
+          "id": 52776577588569,
+          "areaM2": 185,
+          "covered": 1
         },
         {
-          "id": 19455321,
-          "coverage": 1
+          "osm": "relation/19455320",
+          "id": 52776577588568,
+          "areaM2": 170,
+          "covered": 1
         },
         {
-          "id": 19455322,
-          "coverage": 1
+          "osm": "relation/19455323",
+          "id": 52776577588571,
+          "areaM2": 104,
+          "covered": 1
         },
         {
-          "id": 19455323,
-          "coverage": 1
+          "osm": "way/1421923727",
+          "id": 35185794012559,
+          "areaM2": 1600,
+          "covered": 0
         }
-      ],
-      "preserved": 149
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7360,
-        "y": 14579,
-        "hash": "sha256:7fc8a9d4b3a802c9b2ba17e2dfe3ad45f19c1fb10cb986676d09cfc167ffa255"
-      },
-      "replaced": [],
-      "preserved": 34
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7360,
-        "y": 14580,
-        "hash": "sha256:aeeb4365330d5df22d56a0d79b5b335c270f9dc333a83e2b3032efaeca12f249"
-      },
-      "replaced": [
-        {
-          "id": 528548025,
-          "coverage": 1
-        },
-        {
-          "id": 1095452896,
-          "coverage": 0.9971
-        },
-        {
-          "id": 19455319,
-          "coverage": 0.9933
-        },
-        {
-          "id": 19455320,
-          "coverage": 1
-        },
-        {
-          "id": 19455321,
-          "coverage": 1
-        },
-        {
-          "id": 19455322,
-          "coverage": 1
-        },
-        {
-          "id": 19455323,
-          "coverage": 1
-        }
-      ],
-      "preserved": 142
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.35,
+      "gapP95": -3.35,
+      "gapMax": -3.35,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2241,
+      "groundAtAnchor": 2241,
+      "gapP50": -3.35,
+      "gapMax": -3.35,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 6071992,
-  "namedArea": 6071992,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7359,
-        "y": 14579
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7359/14579.png",
-      "sha256": "sha256:cfd276aa3f711c46db0d66f25c202203cb5d87d226058d1366915a89aac66769"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7359,
-        "y": 14580
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7359/14580.png",
-      "sha256": "sha256:bdca1f490f0ad18f2570f5d23888d32bc987130822f1815fa15edbfe5517a008"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7360,
-        "y": 14579
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7360/14579.png",
-      "sha256": "sha256:23a1066abfb1e86386e62a01a9252a98c0b550687ad9142a8d7c165bc89c2ba1"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7360,
-        "y": 14580
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7360/14580.png",
-      "sha256": "sha256:59ecd2c2589bec20e9543eacd7cc5fcf560e7fe3633b5ce105668a3e8b1289b6"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 2245.58,
-  "notes": "The mapped podium and each stepped upper part keep their native outlines and heights. The west storefront faces Eje Central, and the surrounding blocks remain in the host map."
+  },
+  "notes": "The podium and the stepped tower lie on their mapped outlines (overlap 0.955), these are removed, the neighbor to the south stays, and no street enters the plan. The open terrain carried a hill of rooftops that buried the podium and the storefront by up to 12.5 m. INEGI's 5 m terrain model shows a level district, so a site grade now sets the crossing and the blocks beside it at 2,241 m, the height the elevation data have on open ground nearby, and the record went from 2,245.58 to 2,241 m. The ground meets the floor level on every side and the walls go 3.35 m deeper, on both terrains and as drawn. East of the block the false hill begins again."
 }

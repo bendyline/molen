@@ -91,7 +91,8 @@ function towers(out, level) {
 }
 
 function exhibitionBase(out, level) {
-  addBox(out, 'deck', -3.72, -0.31, -2.28, 3.8, 0.145, 2.94, [0.65, 0.64, 0.552]);
+  // The slab's buried edge follows the lowest stock terrain while retaining its deck level and outline.
+  addBox(out, 'deck', -3.72, -0.95, -2.28, 3.8, 0.145, 2.94, [0.65, 0.64, 0.552]);
   addBox(out, 'podium', -3.69, 0.134, -2.26, 3.77, 0.17, 1.89, [0.72, 0.687, 0.58]);
   const foot = 0.51;
   const cap = 1.37;

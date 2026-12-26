@@ -1,0 +1,108 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.centaurus_islamabad",
+  "inputHash": "sha256:32d8a0349114fde3277ce7c31229fb2d0595cc4c0d55b8deef766486efe31f0a",
+  "sourceHash": "sha256:01563c1f5da91eb5169455bd10f36a5023bccced705d7265aefd2beae48c51c7",
+  "runtimeHash": "sha256:1ebaeb4557a9ed4d6bdb493448963d24484a23fbf916b478bc8cee23aa76b7ad",
+  "placementHash": "sha256:c37c2d7bdf5508bd222310dd573cd1022971916fe05687d0635b306545317fb5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "centaurus.islamabad",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "centaurus.islamabad",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 31.9,
+    "baseElevation": 558.4,
+    "groundAtAnchor": 557.49,
+    "siteGrades": [],
+    "planM2": 13232,
+    "footprint": {
+      "mappedIdentity": "way/472380415",
+      "overlapIoU": 0.901,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/472380415",
+          "id": 35184844469247,
+          "areaM2": 13459,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/472383520",
+          "id": 35184844472352,
+          "areaM2": 13459,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/472383521",
+          "id": 35184844472353,
+          "areaM2": 1248,
+          "covered": 1
+        },
+        {
+          "osm": "way/472380420",
+          "id": 35184844469252,
+          "areaM2": 1236,
+          "covered": 1
+        },
+        {
+          "osm": "way/472383522",
+          "id": 35184844472354,
+          "areaM2": 1209,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184844473618,
+        "osm": "way/472384786",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 72
+      },
+      {
+        "id": 35184844473624,
+        "osm": "way/472384792",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 474
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6,
+      "gapP95": 12.32,
+      "gapMax": 15.07,
+      "zeroMin": -4.19,
+      "zeroP50": 0.45,
+      "zeroMax": 4.64,
+      "floatingRimShare": 0.13
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 558.4,
+      "groundAtAnchor": 558.07,
+      "gapP50": -5.87,
+      "gapMax": 14.65,
+      "zeroMin": -4.25,
+      "zeroP50": 0.65,
+      "zeroMax": 3.02,
+      "floatingRimShare": 0.13
+    }
+  },
+  "notes": "The mall covers way 472380415 (overlap 0.90) and replaces the five mapped building shapes of mall and towers. The ground floor is set at 558.4 m, level with the car park at the entrance end. The ground falls 3 to 4 m along Jinnah Avenue; the walls reach down to it, so a taller wall foot shows there. At the northeast end the ground rises and covers up to 4 m of the plain terrace wall, but no door or window. The only free edge is the eave over the entrance, which stands on its struts. A mapped footway of 72 m runs under that eave, as it does in reality."
+}

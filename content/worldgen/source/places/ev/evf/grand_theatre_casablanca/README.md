@@ -1,5 +1,7 @@
 # Grand Théâtre de Casablanca
 
-An elongated group of sculptural white-metal mesh volumes, a deep glazed plaza entrance, warm inner soffits and darker side panels.
+The theatre by Christian de Portzamparc and Rachid Andaloussi on Place Mohammed V in Casablanca: a group of white pavilions with a high public passage between red piers.
 
-Local +Z represents the principal plaza-facing portico. The point identifies the modern CasArts theatre site approximately. Exact building ring, approach direction and paved grade are unverified. Pending native viewer footprint, terrain contact and overlap review.
+The model follows openly licensed street photographs of April 2018 and the outline that OpenStreetMap gives. Sources and estimates: [open-review.md](reference-rights/open-review.md). The placement is explained in [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/ev/evf/grand_theatre_casablanca/models/generate.mjs`

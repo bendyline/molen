@@ -7,15 +7,15 @@ export const surfaces = {
   quarry: { graph: 'stone_ashlar', slot: 'wall', roughness: 0.93, metallic: 0 },
   plinth: { graph: 'stone_sandstone', slot: 'foundation', roughness: 0.9, metallic: 0 },
   coping: { graph: 'stone_limestone', slot: 'trim', roughness: 0.88, metallic: 0 },
-  dome: { graph: 'metal_copper', slot: 'roof', roughness: 0.78, metallic: 0.17 },
+  dome: { graph: 'metal_painted', slot: 'roof', roughness: 0.78, metallic: 0.17 },
   frame: { graph: 'metal_painted', slot: 'trim', roughness: 0.67, metallic: 0.21 },
   glass: { localRef: 'palette:#ffffff', slot: 'trim', roughness: 0.42, metallic: 0.14 },
 };
-const stone = [0.66, 0.58, 0.46];
-const dark = [0.57, 0.54, 0.45];
-const plinth = [0.76, 0.68, 0.54];
-const coping = [0.78, 0.71, 0.61];
-const copper = [0.29, 0.31, 0.26];
+const stone = [0.43, 0.415, 0.397];
+const dark = [0.41, 0.395, 0.37];
+const plinth = [0.5, 0.47, 0.426];
+const coping = [0.59, 0.54, 0.49];
+const copper = [0.185, 0.16, 0.15];
 const glass = [0.22, 0.24, 0.2];
 const metal = [0.38, 0.36, 0.3];
 
@@ -65,45 +65,16 @@ function museum(out, detail) {
   box(out, 'plinth', [-6.09, 0, 8.3], [5.6, 0.64, 21.5], plinth);
   box(out, 'quarry', [-6.09, 0.64, 8.3], [5.6, 3.98, 21.5], dark);
   box(out, 'coping', [-6.16, 3.98, 8.25], [5.64, 4.32, 21.56], coping);
-  const arch = [10, 20, 40][detail];
-  loft(
-    out,
-    'coping',
-    [ring(9.1, 8.98, arch, -6.5), ring(9.36, 8.98, arch, -6.5), ring(9.59, 8.58, arch, -6.5)],
-    coping,
-  );
-  const profile =
-    detail === 0
-      ? [
-          [9.56, 8.59],
-          [12.73, 3.85],
-          [14.12, 1.31],
-        ]
-      : [
-          [9.56, 8.59],
-          [10.12, 8.29],
-          [10.92, 7.25],
-          [12.73, 3.85],
-          [13.7, 1.85],
-          [14.12, 1.31],
-        ];
-  loft(
-    out,
-    'dome',
-    profile.map(([y, r]) => ring(y, r, arch, -6.5)),
-    copper,
-  );
-  loft(out, 'frame', [ring(14.03, 1.35, arch, -6.5), ring(14.32, 1.36, arch, -6.5)], metal);
-
-  for (const [x, y, z] of [
-    [-10.4, 2.5, 8.33],
-    [10.0, 2.5, 8.33],
-    [-7.0, 2.09, -21.51],
-  ]) {
-    box(out, 'coping', [x - 1.62, y - 0.13, z - 0.11], [x + 1.62, y + 3.13, z + 0.11], coping);
-    box(out, 'glass', [x - 1.49, y, z - 0.133], [x + 1.49, y + 3, z + 0.133], glass);
-    if (detail > 0)
-      box(out, 'frame', [x - 0.06, y, z - 0.148], [x + 0.06, y + 3, z + 0.148], metal);
+  const arch = [12, 24, 40][detail];
+  loft(out,'coping',[ring(9.10,6.23,arch,-6.5),ring(9.26,6.14,arch,-6.5)],dark);
+  loft(out,'dome',[ring(9.23,6.03,arch,-6.5),ring(15.14,1.56,arch,-6.5)],copper);
+  loft(out,'frame',[ring(15.10,1.59,arch,-6.5),ring(15.36,1.48,arch,-6.5)],coping);
+  if(detail===2){
+    for(let i=1;i<9;i++){
+      const y=9.23+5.91*i/9,r=6.03-4.47*i/9;
+      loft(out,'dome',[ring(y-.039,r+.08,arch,-6.5),ring(y+.012,r+.034,arch,-6.5)],[.12,.11,.10],{cap:false});
+    }
+    box(out,'frame',[-.047,15.35,-6.55],[.047,17.62,-6.45],metal);
   }
   box(out, 'glass', [-1.54, 0.67, 21.5], [1.23, 3.58, 21.61], glass);
   if (detail > 0) {
@@ -114,26 +85,11 @@ function museum(out, detail) {
     ]) {
       box(out, 'coping', [x - 0.09, y, z], [x + 0.09, 3.68, z + 0.16], coping);
     }
-    for (const side of [-1, 1]) {
-      const x = side * 14.68;
-      const z = side < 0 ? -1.14 : -8.73;
-      box(out, 'glass', [x - 0.055, 2.78, z - 1.5], [x + 0.055, 5.78, z + 1.5], glass);
-      box(out, 'coping', [x - 0.12, 2.62, z - 1.59], [x + 0.12, 2.76, z + 1.59], coping);
-    }
-  }
-  if (detail === 2) {
-    for (const [y, r] of [
-      [10.12, 8.29],
-      [10.92, 7.25],
-      [12.73, 3.85],
-    ]) {
-      loft(
-        out,
-        'dome',
-        [ring(y - 0.04, r + 0.047, arch, -6.5), ring(y + 0.05, r + 0.037, arch, -6.5)],
-        [0.26, 0.28, 0.24],
-        { cap: false },
-      );
+    // Low glazed lights along the otherwise unbroken masonry.
+    for (const side of [-1,1]) for(let i=0;i<5;i++) {
+      const x=side*14.68,z=-11+i*1.91;
+      box(out,'coping',[x-.94,.02,z-.82],[x+.94,.43,z+.82],dark);
+      box(out,'glass',[x-.82,.428,z-.73],[x+.82,.49,z+.73],[.31,.43,.405]);
     }
   }
   box(out, 'plinth', [-3.5, 0, 20.8], [3.14, 0.28, 22.32], plinth);

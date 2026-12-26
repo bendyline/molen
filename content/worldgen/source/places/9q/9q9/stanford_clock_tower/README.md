@@ -8,8 +8,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Stanford Clock Tower](https://qualla.com/stanford-clock-tower/)
 
-The 2009 tower exterior is reconstructed from one exact photograph and georeferenced campus controls. Two off-camera faces use symmetry. Belfry hardware, rail features, pergola arm extents and hand angles are approximate.
+The 2009 facade uses the licensed portrait and public survey. Concealed surfaces, clock hardware, pergola subdivisions and thin posts use symmetric or evenly spaced generic dimensions.
 
-The original terrain is unchanged and the terrace stair fit is approximate. Separate campus structures and the clockwork mechanism are outside the model scope.
+The portable scene keeps its original documentary terrain. World Explorer uses a bounded USGS ground survey. Campus buildings and the clock mechanism are separate.
 
-Build: `node content/worldgen/source/places/9q/9q9/stanford_clock_tower/models/generate-stanford-clock-tower.mjs`. Add `--check` to verify exact regeneration. 1792 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q9/stanford_clock_tower/models/generate-stanford-clock-tower.mjs`. Add `--check` to verify exact regeneration. 1980 triangles; 3 materials; no embedded photographs.

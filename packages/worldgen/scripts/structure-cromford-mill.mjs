@@ -1,4 +1,4 @@
-/** Complete surviving Cromford First Mill and 1785 addition; primary metric scale, published PD references. */
+/** The surviving First Mill at Cromford: eleven bays of 1771 and four of the 1780s. */
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -16,12 +16,21 @@ const p = JSON.parse(
   P = p.parameters,
   ref = 'palette:#ffffff',
   C = {
-    stone: rgb('a49b87'),
-    cut: rgb('b1a78e'),
-    frame: rgb('deded2'),
-    roof: rgb('8f9088'),
-    glass: rgb('4f5c5c'),
-    iron: rgb('424740'),
+    old: rgb('b39f90'),
+    later: rgb('ab9688'),
+    ashlar: rgb('a8938b'),
+    cut: rgb('b8a797'),
+    brick: rgb('9c6553'),
+    band: rgb('cbbfae'),
+    frame: rgb('eeece4'),
+    roof: rgb('a3a19d'),
+    oldRoof: rgb('6d665f'),
+    patch: rgb('b9b7b2'),
+    glass: rgb('4b5557'),
+    iron: rgb('3a3d3c'),
+    boards: rgb('34383a'),
+    gable: rgb('38332f'),
+    door: rgb('3d4a57'),
   },
   surfaces = {
     stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.99, metallic: 0 },
@@ -39,7 +48,7 @@ const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t),
     [x + w / 2, y + h],
     [x - w / 2, y + h],
   ];
-function T(o, s, q, n, col = C[s]) {
+function T(o, s, q, n, col = C[s] ?? C.old) {
   q = q.map((v) => v.map(Math.fround));
   const cr = cross(
     q[1].map((v, k) => v - q[0][k]),
@@ -59,11 +68,11 @@ function T(o, s, q, n, col = C[s]) {
     col,
   );
 }
-function Q(o, s, q, n, col = C[s]) {
+function Q(o, s, q, n, col = C[s] ?? C.old) {
   T(o, s, q.slice(0, 3), n, col);
   T(o, s, [q[0], q[2], q[3]], n, col);
 }
-function cap(o, s, r, y, up = true, col = C[s]) {
+function cap(o, s, r, y, up = true, col = C[s] ?? C.old) {
   const ix = earcut(r.flat());
   for (let i = 0; i < ix.length; i += 3)
     T(
@@ -74,7 +83,7 @@ function cap(o, s, r, y, up = true, col = C[s]) {
       col,
     );
 }
-function B(o, s, x, y, z, w, h, l, col = C[s]) {
+function B(o, s, x, y, z, w, h, l, col = C[s] ?? C.old) {
   const a = [
     [x - w / 2, z - l / 2],
     [x + w / 2, z - l / 2],
@@ -99,7 +108,7 @@ function B(o, s, x, y, z, w, h, l, col = C[s]) {
     );
   }
 }
-function rod(o, s, a, b, w, col = C[s]) {
+function rod(o, s, a, b, w, col = C[s] ?? C.old) {
   const v = b.map((x, k) => x - a[k]),
     len = Math.hypot(...v);
   if (len < 1e-7) return;
@@ -129,407 +138,629 @@ function rod(o, s, a, b, w, col = C[s]) {
     Q(o, s, [A[i], A[j], D[j], D[i]], null, col);
   }
 }
-function arch(cx, invert, spring, crown, r, n) {
-  return [
-    [cx - r, invert],
-    [cx + r, invert],
-    [cx + r, spring],
-    ...Array.from({ length: n + 1 }, (_, i) => {
-      const a = (Math.PI * i) / n;
-      return [cx + r * Math.cos(a), spring + (crown - spring) * Math.sin(a)];
-    }),
-  ];
-}
-function circle(x, y, r, n) {
-  return Array.from({ length: n }, (_, i) => [
+const circle = (x, y, r, n) =>
+  Array.from({ length: n }, (_, i) => [
     x + r * Math.cos((2 * Math.PI * i) / n),
     y + r * Math.sin((2 * Math.PI * i) / n),
   ]);
-}
-/** Outer wall is cut around each opening; panes/boards sit behind real jamb reveals. */
-function wall(o, d, a, b, wins, normal) {
+/** Upright opening with a flat arc on top. */
+const arched = (cx, y0, spring, crown, half, n) => [
+  [cx - half, y0],
+  [cx + half, y0],
+  ...Array.from({ length: n + 1 }, (_, i) => {
+    const t = 1 - (2 * i) / n;
+    return [cx + half * t, spring + (crown - spring) * (1 - t * t)];
+  }),
+];
+const extent = (r) => [
+  Math.min(...r.map((v) => v[0])),
+  Math.max(...r.map((v) => v[0])),
+  Math.min(...r.map((v) => v[1])),
+  Math.max(...r.map((v) => v[1])),
+];
+/** One straight wall. `at` maps (along, height, outward) to the model; openings are cut and get jambs. */
+function frameOf(a, b, normal) {
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
     u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len],
-    N = normal ?? [u[1], 0, -u[0]],
-    point = (x, y, dep = 0) => [a[0] + u[0] * x + N[0] * dep, y, a[1] + u[1] * x + N[2] * dep],
-    quad = (s, x0, x1, y0, y1, dep, col) =>
-      Q(
-        o,
-        s,
-        [point(x0, y0, dep), point(x1, y0, dep), point(x1, y1, dep), point(x0, y1, dep)],
-        N,
-        col,
-      ),
-    R = [
-      [0, 0],
-      [len, 0],
-      [len, P.eave],
-      [0, P.eave],
-    ],
-    holes = wins.filter((w) => d || w.kind !== 'window'),
-    shapes = holes.map((w) => w.shape ?? rect(w.x, w.y, w.w, w.h)),
-    flat = [R, ...shapes].flat(),
-    hs = [];
-  let count = 4;
-  for (const r of shapes) {
-    hs.push(count);
-    count += r.length;
+    at = (x, y, out = 0) => [
+      a[0] + u[0] * x + normal[0] * out,
+      y,
+      a[1] + u[1] * x + normal[2] * out,
+    ];
+  return { len, u, at, N: normal };
+}
+const face = (o, w, s, x0, x1, y0, y1, out, col) =>
+  Q(o, s, [w.at(x0, y0, out), w.at(x1, y0, out), w.at(x1, y1, out), w.at(x0, y1, out)], w.N, col);
+/** Block that stands out from a wall: front, top, bottom and both ends. */
+function ledge(o, w, s, x0, x1, y0, y1, out, col) {
+  const { N, u } = w,
+    U = [u[0], 0, u[1]],
+    side = (x, n) =>
+      Q(o, s, [w.at(x, y0), w.at(x, y0, out), w.at(x, y1, out), w.at(x, y1)], n, col);
+  face(o, w, s, x0, x1, y0, y1, out, col);
+  for (const [y, up] of [
+    [y0, -1],
+    [y1, 1],
+  ])
+    Q(o, s, [w.at(x0, y), w.at(x1, y), w.at(x1, y, out), w.at(x0, y, out)], [0, up, 0], col);
+  side(
+    x0,
+    U.map((v) => -v),
+  );
+  side(x1, U);
+  return N;
+}
+/** Coloured stone courses. `patches` are areas of other stone: corner blocks and the ashlar. */
+function courses(o, w, style, holes, patches) {
+  const { course, block, stone, spread } = style,
+    top = P.eave,
+    rows = Math.ceil((top - P.foot) / course),
+    zones = [...holes.map((r) => ({ r })), ...patches];
+  for (let j = 0; j < rows; j++) {
+    const y0 = P.foot + j * course,
+      y1 = Math.min(top, y0 + course),
+      ys = [
+        ...new Set([
+          y0,
+          y1,
+          ...zones.flatMap((z) => [z.r[2], z.r[3]]).filter((y) => y > y0 && y < y1),
+        ]),
+      ].sort((a, b) => a - b),
+      shift = j % 2 ? block / 2 : 0;
+    for (let k = 1; k < ys.length; k++) {
+      const Y0 = ys[k - 1],
+        Y1 = ys[k],
+        mid = (Y0 + Y1) / 2,
+        here = zones.filter((z) => mid > z.r[2] && mid < z.r[3]),
+        xs = [
+          ...new Set([
+            0,
+            w.len,
+            ...Array.from({ length: Math.ceil(w.len / block) + 1 }, (_, i) => i * block + shift),
+            ...here.flatMap((z) => [z.r[0], z.r[1]]),
+          ]),
+        ]
+          .filter((x) => x >= 0 && x <= w.len)
+          .sort((a, b) => a - b);
+      for (let i = 1; i < xs.length; i++) {
+        const X0 = xs[i - 1],
+          X1 = xs[i],
+          m = (X0 + X1) / 2;
+        if (X1 - X0 < 1e-4) continue;
+        const zone = here.find((z) => m > z.r[0] && m < z.r[1]);
+        if (zone && !zone.color) continue;
+        const n = (j * 11 + Math.floor((m - shift) / block + 9) * 7) % 13;
+        face(
+          o,
+          w,
+          'stone',
+          X0,
+          X1,
+          Y0,
+          Y1,
+          0,
+          vary(zone?.color ?? stone, 1 + ((zone ? 0.35 : 1) * spread * (n - 6)) / 6),
+        );
+      }
+    }
   }
-  const ix = earcut(flat.flat(), hs);
+}
+function sash(o, w, d, h) {
+  const { x, y, w: W, h: H, columns = 4, rows } = h,
+    far = mix(C.glass, C.frame, 0.32),
+    color = d > 1 ? vary(C.glass, 0.94 + ((Math.round(x) * 7) % 5) * 0.012) : far;
+  if (!d) {
+    face(o, w, 'frame', x - W / 2, x + W / 2, y, y + H, 0.05, C.frame);
+    face(o, w, 'glass', x - W / 2 + 0.09, x + W / 2 - 0.09, y + 0.09, y + H - 0.09, 0.09, far);
+    return;
+  }
+  const ix = earcut(h.shape.flat());
   for (let i = 0; i < ix.length; i += 3)
     T(
       o,
-      'stone',
-      ix.slice(i, i + 3).map((k) => point(...flat[k])),
-      N,
+      'glass',
+      ix.slice(i, i + 3).map((k) => w.at(...h.shape[k], -0.2)),
+      w.N,
+      color,
     );
-  const bounds = shapes.map((r) => [
-    Math.min(...r.map((v) => v[0])),
-    Math.max(...r.map((v) => v[0])),
-    Math.min(...r.map((v) => v[1])),
-    Math.max(...r.map((v) => v[1])),
-  ]);
-  if (d > 1) {
-    const course = d === 3 ? 0.3 : 0.6,
-      rows = Math.ceil(P.eave / course);
-    for (let j = 0; j < rows; j++) {
-      const y0 = j * course,
-        y1 = Math.min(P.eave, (j + 1) * course - 0.012),
-        ys = [y0, y1, ...bounds.flatMap((b) => [b[2], b[3]]).filter((y) => y > y0 && y < y1)].sort(
-          (a, b) => a - b,
-        ),
-        block = d === 3 ? 0.8 : 1.3,
-        xs = [
-          0,
-          len,
-          ...Array.from({ length: Math.ceil(len / block) }, (_, i) =>
-            Math.min(len, (i + (j % 2 ? 0.5 : 0)) * block),
-          ),
-          ...bounds.flatMap((b) => [b[0], b[1]]),
-        ]
-          .filter((x) => x >= 0 && x <= len)
-          .sort((a, b) => a - b);
-      for (let k = 1; k < xs.length; k++)
-        for (let l = 1; l < ys.length; l++) {
-          const A = xs[k - 1] + 0.006,
-            E = xs[k] - 0.006,
-            Y = ys[l - 1] + 0.003,
-            V = ys[l] - 0.003;
-          if (
-            E - A < 0.02 ||
-            V - Y < 0.02 ||
-            bounds.some(
-              (b) =>
-                (A + E) / 2 > b[0] &&
-                (A + E) / 2 < b[1] &&
-                (Y + V) / 2 > b[2] &&
-                (Y + V) / 2 < b[3],
-            )
-          )
-            continue;
-          quad('stone', A, E, Y, V, 0.012, vary(C.stone, 0.89 + ((j * 11 + k * 7) % 13) * 0.017));
-        }
-    }
+  const bar = (x0, x1, y0, y1, out, wide) => {
+      if (d === 3) {
+        const upright = x0 === x1;
+        rod(
+          o,
+          'frame',
+          w.at(x0, y0, out),
+          w.at(x1, y1, out),
+          wide,
+          upright ? C.frame : vary(C.frame, 0.98),
+        );
+      } else
+        face(
+          o,
+          w,
+          'frame',
+          x0 - (x0 === x1 ? wide / 2 : 0),
+          x1 + (x0 === x1 ? wide / 2 : 0),
+          y0 - (y0 === y1 ? wide / 2 : 0),
+          y1 + (y0 === y1 ? wide / 2 : 0),
+          out,
+          C.frame,
+        );
+    },
+    edge = 0.09;
+  for (const e of [x - W / 2 + edge / 2, x + W / 2 - edge / 2]) bar(e, e, y, y + H, -0.08, edge);
+  for (const e of [y + edge / 2, y + H - edge / 2]) bar(x - W / 2, x + W / 2, e, e, -0.08, edge);
+  if (d < 2) return;
+  for (let k = 1; k < columns; k++) {
+    const e = x - W / 2 + (W * k) / columns;
+    bar(e, e, y + 0.05, y + H - 0.05, -0.13, 0.034);
   }
-  for (const w of wins) {
-    const shape = w.shape ?? rect(w.x, w.y, w.w, w.h),
-      dep = w.kind === 'open' ? P.culvert.depth : w.kind === 'shaft' ? 0.32 : 0.18;
-    if (!d && w.kind === 'window') {
-      quad('frame', w.x - w.w / 2, w.x + w.w / 2, w.y, w.y + w.h, 0.018, C.frame);
-      quad(
-        'glass',
-        w.x - w.w / 2 + 0.07,
-        w.x + w.w / 2 - 0.07,
-        w.y + 0.07,
-        w.y + w.h - 0.07,
-        0.023,
-        C.glass,
+  for (let k = 1; k < rows; k++) {
+    const e = y + (H * k) / rows;
+    bar(x - W / 2 + 0.05, x + W / 2 - 0.05, e, e, -0.13, k === 2 ? 0.055 : 0.034);
+  }
+}
+/** Flat arch of wedge stones above an opening, wider at the top. */
+function head(o, w, d, h) {
+  const n = d === 3 ? 7 : 1,
+    y = h.y + h.h,
+    rise = 0.34,
+    lo = h.w / 2 + 0.03,
+    hi = h.w / 2 + 0.2;
+  for (let i = 0; i < n; i++) {
+    const s = -1 + (2 * i) / n,
+      e = -1 + (2 * (i + 1)) / n;
+    Q(
+      o,
+      'cut',
+      [
+        w.at(h.x + s * lo, y, 0.035),
+        w.at(h.x + e * lo, y, 0.035),
+        w.at(h.x + e * hi, y + rise, 0.035),
+        w.at(h.x + s * hi, y + rise, 0.035),
+      ],
+      w.N,
+      vary(C.cut, n > 1 ? 0.92 + ((i * 5) % 7) * 0.035 : 1.03),
+    );
+  }
+}
+/** A wall between two corners with its openings; far levels keep the plain surface. */
+function wall(o, d, w, style, openings, patches = []) {
+  const all = openings.map((h) => ({ ...h, shape: h.shape ?? rect(h.x, h.y, h.w, h.h) })),
+    cut = all.filter((h) => d || h.kind !== 'sash'),
+    outer = [
+      [0, P.foot],
+      [w.len, P.foot],
+      [w.len, P.eave],
+      [0, P.eave],
+    ],
+    skin = (ring, holes, out, color) => {
+      const flat = [ring, ...holes].flat(),
+        starts = [];
+      let count = ring.length;
+      for (const r of holes) {
+        starts.push(count);
+        count += r.length;
+      }
+      const ix = earcut(flat.flat(), starts);
+      for (let i = 0; i < ix.length; i += 3)
+        T(
+          o,
+          'stone',
+          ix.slice(i, i + 3).map((k) => w.at(...flat[k], out)),
+          w.N,
+          color,
+        );
+    };
+  if (d < 2) {
+    skin(
+      outer,
+      cut.map((h) => h.shape),
+      0,
+      style.stone,
+    );
+    for (const p of patches) if (p.far) face(o, w, 'stone', ...p.r, 0.05, p.color);
+  } else {
+    skin(
+      outer,
+      cut.map((h) => h.shape),
+      -0.045,
+      vary(style.stone, 0.8),
+    );
+    const rects = cut.map((h) => {
+      const e = extent(h.shape);
+      if (h.shape.length === 4) return e;
+      const r = [e[0] - 0.2, e[1] + 0.2, e[2] - 0.2, e[3] + 0.2];
+      skin(
+        [
+          [r[0], r[2]],
+          [r[1], r[2]],
+          [r[1], r[3]],
+          [r[0], r[3]],
+        ],
+        [h.shape],
+        0,
+        h.around ?? style.stone,
       );
+      return r;
+    });
+    courses(o, w, d === 3 ? style : { ...style, course: 0.65, block: 1.5 }, rects, patches);
+  }
+  for (const h of all) {
+    if (!d && h.kind === 'sash') {
+      sash(o, w, d, h);
       continue;
     }
-    const ring = shape,
-      slot = ['blocked', 'shaft', 'open'].includes(w.kind) ? 'iron' : 'glass';
-    if (w.kind === 'open') {
-      const ind = earcut(ring.flat());
-      for (let i = 0; i < ind.length; i += 3)
-        T(
-          o,
-          'iron',
-          ind.slice(i, i + 3).map((k) => point(...ring[k], -dep)),
-          N,
-          vary(C.iron, 0.45),
-        );
-    } else {
-      const ind = earcut(ring.flat());
-      for (let i = 0; i < ind.length; i += 3)
-        T(
-          o,
-          slot,
-          ind.slice(i, i + 3).map((k) => point(...ring[k], -dep)),
-          N,
-          w.kind === 'window' ? vary(C.glass, 0.94 + ((Math.round(w.x) * 7) % 5) * 0.012) : C.iron,
-        );
-    }
-    for (let k = 0; k < ring.length; k++) {
-      const a = ring[k],
-        b = ring[(k + 1) % ring.length];
-      const dx = b[0] - a[0],
-        dy = b[1] - a[1];
+    const deep = h.deep ?? 0.2,
+      jamb = h.kind === 'dark' ? vary(C.cut, 0.7) : C.cut;
+    for (let k = 0; k < h.shape.length; k++) {
+      const p = h.shape[k],
+        q = h.shape[(k + 1) % h.shape.length],
+        dx = q[0] - p[0],
+        dy = q[1] - p[1];
       Q(
         o,
         'cut',
-        [point(...a), point(...b), point(...b, -dep), point(...a, -dep)],
-        [-dy * u[0], dx, -dy * u[1]],
+        [w.at(...p), w.at(...q), w.at(...q, -deep), w.at(...p, -deep)],
+        [-dy * w.u[0], dx, -dy * w.u[1]],
+        jamb,
       );
     }
-    if (w.kind !== 'window') {
-      if (d > 1 && w.kind === 'blocked')
-        for (let k = 1; k < 6; k++) {
-          const x = w.x - w.w / 2 + (w.w * k) / 6;
-          rod(
+    if (h.kind === 'sash') sash(o, w, d, h);
+    else {
+      const ix = earcut(h.shape.flat());
+      for (let i = 0; i < ix.length; i += 3)
+        T(
+          o,
+          h.fill === 'stone' ? 'stone' : 'iron',
+          ix.slice(i, i + 3).map((k) => w.at(...h.shape[k], -deep)),
+          w.N,
+          h.color,
+        );
+      if (d > 1 && h.leaves)
+        for (let k = 1; k < h.leaves; k++) {
+          const x = h.x - h.w / 2 + (h.w * k) / h.leaves;
+          face(o, w, 'iron', x - 0.02, x + 0.02, h.y, h.y + h.h, 0.035 - deep, vary(h.color, 0.6));
+        }
+    }
+    if (d > 1 && h.head) head(o, w, d, h);
+    if (d > 1 && h.sill)
+      ledge(
+        o,
+        w,
+        'cut',
+        h.x - h.w / 2 - 0.08,
+        h.x + h.w / 2 + 0.08,
+        h.y - 0.13,
+        h.y,
+        0.09,
+        vary(C.cut, 0.78),
+      );
+  }
+}
+const [NW, NE, SE, SW] = p.outline,
+  JOINT = P.joint,
+  laterBay = (j) => JOINT + P.laterBays.first + j * P.laterBays.pitch,
+  oldBay = (i) => JOINT - P.oldBays.first - i * P.oldBays.pitch,
+  F = P.floors,
+  W = P.window;
+const pane = (x, floor, extra = {}) => ({
+  x,
+  y: F[floor],
+  w: W.width,
+  h: floor ? W.height : W.groundHeight,
+  rows: floor ? 4 : 5,
+  kind: 'sash',
+  head: true,
+  ...extra,
+});
+/** Yard side, from the list entry's bay-by-bay text and the photographs. x runs along the mill. */
+function yard(o, d) {
+  const N = [0, 0, 1],
+    later = frameOf([JOINT, NE[1]], NE, N),
+    old = frameOf(SE, [JOINT, SE[1]], N),
+    lx = (x) => x - JOINT,
+    ox = (x) => x - SE[0];
+  const sides = [],
+    A = [];
+  for (let j = 0; j < 4; j++)
+    for (const f of [0, 1, 2]) A.push(pane(lx(laterBay(j)), f, { sill: f === 2 }));
+  const K = P.culvert;
+  A.push({
+    x: lx(K.x),
+    y: K.bottom,
+    w: 2 * K.half,
+    h: K.crown - K.bottom,
+    kind: 'dark',
+    color: vary(C.iron, 0.45),
+    deep: 1.4,
+    shape: arched(lx(K.x), K.bottom, K.spring, K.crown, K.half, [4, 6, 10, 16][d]),
+  });
+  for (let y = 0.1, k = 0; y < P.eave - 0.8; y += 0.46, k++)
+    sides.push({ r: [later.len - (k % 2 ? 0.45 : 0.8), later.len, y, y + 0.46], color: C.cut });
+  wall(o, d, later, STYLE.later, A, sides);
+  const B = [];
+  for (let i = 0; i < 11; i++)
+    for (const f of [0, 1, 2]) if (f || i < 4) B.push(pane(ox(oldBay(i)), f));
+  const S = P.shaft,
+    M = P.wheelOpening;
+  B.push({
+    x: ox(S.x),
+    y: S.y - S.radius,
+    w: 2 * S.radius,
+    h: 2 * S.radius,
+    kind: 'dark',
+    color: vary(C.iron, 0.5),
+    deep: 0.5,
+    around: C.ashlar,
+    shape: circle(ox(S.x), S.y, S.radius, [8, 10, 16, 24][d]),
+  });
+  B.push({
+    x: ox(M.x),
+    y: M.y,
+    w: M.width,
+    h: M.height,
+    kind: 'boards',
+    color: C.boards,
+    leaves: 4,
+    deep: 0.25,
+  });
+  B.push({
+    ...pane(ox(oldBay(8)), 0),
+    kind: 'filled',
+    fill: 'stone',
+    color: C.brick,
+    deep: 0.08,
+  });
+  B.push({ x: ox(P.door.x), y: 0.05, w: 1.1, h: 2.3, kind: 'door', color: C.door, leaves: 2 });
+  const panel = P.ashlar;
+  wall(o, d, old, STYLE.old, B, [
+    { r: [ox(panel.x0), ox(panel.x1), panel.y0, panel.y1], color: C.ashlar },
+  ]);
+  if (d > 1) {
+    // Wedge stones round the wheel shaft hole, the steel joist, the shelf below, the framed door.
+    const n = d === 3 ? 16 : 8;
+    for (let i = 0; i < n; i++) {
+      const q = (r, k) => {
+        const t = (2 * Math.PI * k) / n;
+        return old.at(ox(S.x) + r * Math.cos(t), S.y + r * Math.sin(t), 0.035);
+      };
+      Q(
+        o,
+        'cut',
+        [q(S.radius, i), q(S.radius, i + 1), q(S.ring, i + 1), q(S.ring, i)],
+        N,
+        vary(C.cut, 0.92 + ((i * 5) % 7) * 0.018),
+      );
+    }
+    ledge(
+      o,
+      old,
+      'iron',
+      ox(M.x) - M.width / 2 - 0.3,
+      ox(M.x) + M.width / 2 + 0.3,
+      M.y + M.height,
+      M.y + M.height + 0.2,
+      0.06,
+      C.iron,
+    );
+    ledge(
+      o,
+      old,
+      'cut',
+      ox(panel.x0),
+      ox(panel.x1) + 1.5,
+      panel.y0 - 0.12,
+      panel.y0,
+      0.14,
+      vary(C.cut, 0.7),
+    );
+    const X = ox(P.door.x);
+    for (const s of [-1, 1])
+      for (let k = 0; k < 5; k++) {
+        const wide = k % 2 ? 0.2 : 0.34,
+          e = X + s * 0.55;
+        ledge(
+          o,
+          old,
+          'cut',
+          s < 0 ? e - wide : e,
+          s < 0 ? e : e + wide,
+          0.05 + k * 0.46,
+          0.51 + k * 0.46,
+          0.07,
+        );
+      }
+    ledge(o, old, 'cut', X - 0.9, X + 0.9, 2.35, 2.75, 0.1);
+  }
+  if (d) {
+    ledge(o, later, 'cut', 0, later.len, F[1] - 0.2, F[1] - 0.06, 0.08, vary(C.cut, 0.86));
+    ledge(o, later, 'cut', 0, later.len, F[0] - 0.2, F[0] - 0.06, 0.08, vary(C.cut, 0.94));
+    for (const w of [later, old])
+      ledge(o, w, 'cut', 0, w.len, P.eave - 0.42, P.eave - 0.12, 0.07, C.band);
+  }
+}
+function upperYard(o, d) {
+  const N = [0, 0, -1],
+    later = frameOf([JOINT, NW[1]], NW, N),
+    old = frameOf(SW, [JOINT, SW[1]], N),
+    lx = (x) => x - JOINT,
+    ox = (x) => x - SW[0],
+    A = [],
+    B = [];
+  for (let j = 0; j < 4; j++) {
+    A.push(pane(lx(laterBay(j)), 2));
+    A.push(pane(lx(laterBay(j)), 1, j % 3 ? {} : { w: 0.58, columns: 2 }));
+  }
+  A.push(pane(lx(laterBay(2)), 0, { w: 1.35, h: 1.65, y: 1.6 }));
+  const x = lx(laterBay(1)),
+    big = pane(x, 0, { w: 1.35, h: 1.65, y: 1.6, head: false });
+  big.shape = arched(x, big.y, big.y + big.h - 0.22, big.y + big.h, big.w / 2, [2, 4, 8, 12][d]);
+  A.push(big);
+  A.push({
+    x: lx(laterBay(3)),
+    y: 2.1,
+    w: 0.5,
+    h: 0.6,
+    kind: 'filled',
+    fill: 'stone',
+    color: vary(C.old, 0.8),
+    deep: 0.08,
+  });
+  wall(o, d, later, STYLE.later, A);
+  for (let i = 0; i < 10; i++)
+    for (const f of [0, 1, 2]) if (f || i) B.push(pane(ox(oldBay(i)), f));
+  B.push({ x: ox(oldBay(0)), y: 0.75, w: 1.8, h: 2.1, kind: 'door', color: C.door, leaves: 2 });
+  wall(o, d, old, STYLE.old, B);
+  if (d > 1) ledge(o, old, 'cut', ox(oldBay(0)) - 1.15, ox(oldBay(0)) + 1.15, 2.85, 3.15, 0.05);
+}
+function ends(o, d) {
+  const north = frameOf(NE, NW, [1, 0, 0]),
+    openings = P.gableBays.flatMap((x) => [pane(x, 1, { w: 1 }), pane(x, 2, { w: 1 })]),
+    quoins = [];
+  openings.push({ x: 1.5, y: 0.35, w: 0.95, h: 2.05, kind: 'door', color: C.boards, leaves: 2 });
+  for (let y = 0.1, k = 0; y < P.eave - 0.8; y += 0.46, k++)
+    quoins.push({ r: [0, k % 2 ? 0.8 : 0.45, y, y + 0.46], color: C.cut });
+  wall(o, d, north, STYLE.later, openings, quoins);
+  const l = Math.hypot(SE[0] - SW[0], SE[1] - SW[1]),
+    south = frameOf(SW, SE, [-(SE[1] - SW[1]) / l, 0, (SE[0] - SW[0]) / l]);
+  wall(
+    o,
+    d,
+    south,
+    STYLE.old,
+    [0.9, F[1] - 0.1].map((y) => ({
+      x: l * 0.52,
+      y,
+      w: 1.3,
+      h: 2.05,
+      kind: 'filled',
+      fill: 'stone',
+      color: vary(C.old, 0.82),
+      deep: 0.14,
+      head: true,
+    })),
+  );
+  for (const w of [north, south])
+    T(o, 'iron', [w.at(0, P.eave), w.at(w.len, P.eave), w.at(w.len / 2, P.ridge)], w.N, C.gable);
+}
+/** Sheet roof with a real thickness, open eaves and dark gutters; the older half is darker. */
+function roof(o, d) {
+  const half = NE[1],
+    slope = (P.ridge - P.eave) / half,
+    out = P.overhang,
+    thick = 0.14,
+    south = (z) => SE[0] + ((SW[0] - SE[0]) * (half - z)) / (2 * half) - 0.15,
+    north = NE[0] + out,
+    under = (z) => P.eave + slope * (half - Math.abs(z)),
+    parts = [
+      [south, () => JOINT, C.oldRoof],
+      [() => JOINT, () => north, C.roof],
+    ];
+  for (const s of [1, -1]) {
+    const edge = s * (half + out);
+    for (const [x0, x1, color] of parts) {
+      const cols = d > 1 ? Math.round((x1(0) - x0(0)) / 1.2) : 1,
+        rows = d > 1 ? 2 : 1;
+      for (let i = 0; i < cols; i++)
+        for (let k = 0; k < rows; k++) {
+          const z0 = edge + ((0 - edge) * k) / rows,
+            z1 = edge + ((0 - edge) * (k + 1)) / rows,
+            X = (z, t) => x0(z) + ((x1(z) - x0(z)) * t) / cols,
+            pale =
+              color === C.oldRoof && s > 0 && [9, 10, 14].includes(i) && k === (i === 14 ? 1 : 0);
+          Q(
             o,
-            'iron',
-            point(x, w.y + 0.02, -0.155),
-            point(x, w.y + w.h - 0.02, -0.155),
-            0.025,
-            vary(C.iron, 0.75),
+            'roof',
+            [
+              [X(z0, i), under(z0) + thick, z0],
+              [X(z0, i + 1), under(z0) + thick, z0],
+              [X(z1, i + 1), under(z1) + thick, z1],
+              [X(z1, i), under(z1) + thick, z1],
+            ],
+            [0, 1, 0],
+            pale ? C.patch : vary(color, d > 1 ? 0.95 + ((i * 5 + k * 3) % 7) * 0.016 : 1),
           );
         }
-      continue;
-    }
-    const frame = (x0, x1, y0, y1) => quad('frame', x0, x1, y0, y1, -0.1, C.frame);
-    for (const x of [w.x - w.w / 2 + 0.025, w.x + w.w / 2 - 0.025]) {
-      if (d === 3) rod(o, 'frame', point(x, w.y, -0.1), point(x, w.y + w.h, -0.1), 0.075);
-      else frame(x - 0.04, x + 0.04, w.y, w.y + w.h);
-    }
-    for (const y of [w.y + 0.025, w.y + w.h - 0.025]) {
-      if (d === 3)
-        rod(o, 'frame', point(w.x - w.w / 2, y, -0.1), point(w.x + w.w / 2, y, -0.1), 0.075);
-      else frame(w.x - w.w / 2, w.x + w.w / 2, y - 0.04, y + 0.04);
-    }
-    if (d > 1) {
-      const rows = w.panes === 20 ? 5 : 4;
-      for (let k = 1; k < 4; k++) {
-        const x = w.x - w.w / 2 + (w.w * k) / 4;
-        if (d === 3)
-          rod(o, 'frame', point(x, w.y + 0.04, -0.12), point(x, w.y + w.h - 0.04, -0.12), 0.028);
-        else frame(x - 0.016, x + 0.016, w.y + 0.04, w.y + w.h - 0.04);
-      }
-      for (let k = 1; k < rows; k++) {
-        const y = w.y + (w.h * k) / rows;
-        if (d === 3)
-          rod(
-            o,
-            'frame',
-            point(w.x - w.w / 2 + 0.04, y, -0.12),
-            point(w.x + w.w / 2 - 0.04, y, -0.12),
-            k === 2 ? 0.047 : 0.028,
-          );
-        else frame(w.x - w.w / 2 + 0.04, w.x + w.w / 2 - 0.04, y - 0.016, y + 0.016);
-      }
-    }
-  }
-}
-function windowsFor(a, b, side, d) {
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
-    u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len],
-    global = (x, y, w = 0.92, h = 1.75, kind = 'window', panes = 16, shape = null) => {
-      const t = (x - a[0]) / u[0];
-      return {
-        x: t,
-        y,
-        w,
-        h,
-        kind,
-        panes,
-        shape: shape?.map(([xx, yy]) => [(xx - a[0]) / u[0], yy]),
-      };
-    },
-    windows = [];
-  for (let i = 0; i < 15; i++) {
-    const x = -13.15 + (26.3 * i) / 14;
-    for (let row = 0; row < 3; row++) {
-      if (side === 'east' && row === 0 && i < 7) continue;
-      if (side === 'west' && row === 0 && [10, 11, 13].includes(i)) continue;
-      const w = side === 'west' && row === 1 && [11, 14].includes(i) ? 0.48 : 0.92;
-      if (x - w / 2 <= Math.min(a[0], b[0]) + 0.035 || x + w / 2 >= Math.max(a[0], b[0]) - 0.035)
-        continue;
-      windows.push(global(x, P.mainFloors[row], w, 1.75, 'window', row ? 16 : 20));
-    }
-  }
-  const specials =
-    side === 'east'
-      ? [
-          {
-            x: P.wheelOpening.x,
-            y: P.wheelOpening.y,
-            w: P.wheelOpening.width,
-            h: P.wheelOpening.height,
-            kind: 'blocked',
-          },
-          { x: -12.9, y: 0.55, w: 1.12, h: 2.0, kind: 'blocked' },
-          {
-            x: P.shaftAperture.x,
-            y: P.shaftAperture.y,
-            w: 0.66,
-            h: 0.66,
-            kind: 'shaft',
-            shape: circle(
-              P.shaftAperture.x,
-              P.shaftAperture.y,
-              P.shaftAperture.radius,
-              [8, 12, 20, 32][d],
-            ),
-          },
-          {
-            x: P.culvert.x,
-            y: 0.14,
-            w: 2.6,
-            h: 0.81,
-            kind: 'open',
-            shape: arch(
-              P.culvert.x,
-              P.culvert.invert,
-              P.culvert.spring,
-              P.culvert.crown,
-              P.culvert.halfWidth,
-              [4, 8, 16, 32][d],
-            ),
-          },
-        ]
-      : [{ x: 5.62, y: 0.65, w: 1.4, h: 2.2, kind: 'blocked' }];
-  for (const w of specials)
-    if (w.x - w.w / 2 > Math.min(a[0], b[0]) + 0.02 && w.x + w.w / 2 < Math.max(a[0], b[0]) - 0.02)
-      windows.push(global(w.x, w.y, w.w, w.h, w.kind, 16, w.shape));
-  return windows;
-}
-function routePoint(r, t) {
-  const ds = r.slice(1).map((v, i) => Math.hypot(v[0] - r[i][0], v[1] - r[i][1])),
-    total = ds.reduce((a, b) => a + b, 0);
-  let s = t * total;
-  for (let i = 0; i < ds.length; i++) {
-    if (s <= ds[i] || i === ds.length - 1) return mix(r[i], r[i + 1], Math.min(1, s / ds[i]));
-    s -= ds[i];
-  }
-  return r.at(-1);
-}
-function roof(o, d) {
-  const r = p.outline,
-    east = [r[3], r[2], r[1]],
-    west = [r[4], r[5], r[0]],
-    S = mix(r[3], r[4], 0.5),
-    N = mix(r[0], r[1], 0.5);
-  for (const chain of [east, west]) {
-    const total = chain
-        .slice(1)
-        .reduce((s, v, i) => s + Math.hypot(v[0] - chain[i][0], v[1] - chain[i][1]), 0),
-      split = Math.hypot(chain[1][0] - chain[0][0], chain[1][1] - chain[0][1]) / total,
-      n = [2, 12, 128, 256][d],
-      ts = [
-        ...new Set([0, 1, split, ...Array.from({ length: n - 1 }, (_, i) => (i + 1) / n)]),
-      ].sort((a, b) => a - b),
-      point = (t, high) => {
-        const E = routePoint(chain, t),
-          R = mix(S, N, t),
-          q = high ? [R[0], P.ridge, R[1]] : [E[0], P.eave + 0.06, E[1]],
-          wave = d > 1 ? 0.014 * Math.cos(t * n * Math.PI) : 0;
-        return [q[0], q[1] + wave, q[2]];
-      };
-    for (let i = 1; i < ts.length; i++)
       Q(
         o,
         'roof',
-        [point(ts[i - 1], false), point(ts[i], false), point(ts[i], true), point(ts[i - 1], true)],
-        [0, 1, 0],
-        vary(C.roof, 0.97 + (i % 3) * 0.012),
+        [
+          [x0(edge), under(edge), edge],
+          [x1(edge), under(edge), edge],
+          [x1(0), under(0), 0],
+          [x0(0), under(0), 0],
+        ],
+        [0, -1, 0],
+        vary(color, 0.7),
       );
+      Q(
+        o,
+        'iron',
+        [
+          [x0(edge), under(edge), edge],
+          [x1(edge), under(edge), edge],
+          [x1(edge), under(edge) + thick, edge],
+          [x0(edge), under(edge) + thick, edge],
+        ],
+        [0, 0, s],
+        C.iron,
+      );
+    }
+    for (const [x, n] of [
+      [south, -1],
+      [() => north, 1],
+    ])
+      Q(
+        o,
+        'frame',
+        [
+          [x(edge), under(edge), edge],
+          [x(0), under(0), 0],
+          [x(0), under(0) + thick, 0],
+          [x(edge), under(edge) + thick, edge],
+        ],
+        [n, 0, 0],
+        C.band,
+      );
+    if (d > 1) {
+      const y = under(edge) - 0.02,
+        z = edge + s * 0.06;
+      rod(o, 'iron', [south(edge), y, z], [north, y, z], 0.12);
+    }
   }
-  for (const [a, b, R] of [
-    [r[0], r[1], N],
-    [r[3], r[4], S],
-  ])
-    T(
-      o,
-      'stone',
-      [
-        [a[0], P.eave, a[1]],
-        [b[0], P.eave, b[1]],
-        [R[0], P.ridge, R[1]],
-      ],
-      [a === r[0] ? 1 : -1, 0, 0],
-    );
-  if (d)
-    for (const chain of [east, west])
-      for (let i = 1; i < chain.length; i++)
-        rod(
-          o,
-          'iron',
-          [chain[i - 1][0], P.eave + 0.04, chain[i - 1][1]],
-          [chain[i][0], P.eave + 0.04, chain[i][1]],
-          0.13,
-        );
 }
+function pipes(o) {
+  const z = NE[1] + 0.12,
+    pipe = (...q) => rod(o, 'iron', ...q, 0.1),
+    x = oldBay(6) - P.oldBays.pitch / 2;
+  pipe([JOINT, 0.15, z], [JOINT, P.eave - 0.1, z]);
+  pipe([x, F[1] - 0.6, z], [x, P.eave - 0.1, z]);
+  pipe([x, F[1] - 0.6, z], [x - 0.9, F[1] - 1, z]);
+  pipe([x - 0.9, 0.15, z], [x - 0.9, F[1] - 1, z]);
+  pipe([NE[0] + 0.12, 0.15, NE[1] - 0.35], [NE[0] + 0.12, P.eave, NE[1] - 0.35]);
+}
+/** Short length of the cast-iron aqueduct on the brick wall beside Building 17. */
+function aqueduct(o) {
+  const q = P.aqueduct,
+    z = NE[1],
+    mid = (q.x0 + q.x1) / 2;
+  B(o, 'stone', q.x1 - 0.2, P.foot, z + 0.28, 0.36, q.y - P.foot, 0.55, C.brick);
+  B(o, 'iron', mid, q.y, z + 0.28, q.x1 - q.x0, 0.1, 0.5);
+  for (const s of [-1, 1]) B(o, 'iron', mid, q.y + 0.1, z + 0.28 + s * 0.2, q.x1 - q.x0, 0.6, 0.1);
+}
+const STYLE = {
+  old: { stone: C.old, course: 0.3, block: 0.85, spread: 0.11 },
+  later: { stone: C.later, course: 0.24, block: 0.55, spread: 0.17 },
+};
 function build(o, _f, d = 3) {
-  const r = p.outline;
-  cap(o, 'stone', r, 0, false);
-  cap(o, 'stone', r, P.eave);
-  for (const chain of [
-    [3, 2, 1],
-    [4, 5, 0],
-  ])
-    for (let i = 1; i < chain.length; i++) {
-      const a = r[chain[i - 1]],
-        b = r[chain[i]],
-        side = chain[0] === 3 ? 'east' : 'west';
-      wall(o, d, a, b, windowsFor(a, b, side, d), [0, 0, side === 'east' ? 1 : -1]);
-    }
-  for (const [ia, ib, north] of [
-    [0, 1, true],
-    [3, 4, false],
-  ]) {
-    const a = r[ia],
-      b = r[ib],
-      len = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      wins = [];
-    if (north)
-      for (const row of [0, 1, 2])
-        for (const t of [0.31, 0.7])
-          wins.push({
-            x: len * t,
-            y: P.mainFloors[row],
-            w: 0.9,
-            h: 1.75,
-            kind: 'window',
-            panes: row ? 16 : 20,
-          });
-    else
-      for (const y of [0.6, 4.05]) wins.push({ x: len * 0.52, y, w: 1.3, h: 2.0, kind: 'blocked' });
-    wall(o, d, a, b, wins, [north ? 1 : -1, 0, 0]);
-  }
+  cap(o, 'stone', p.outline, P.foot, false, C.old);
+  yard(o, d);
+  upperYard(o, d);
+  ends(o, d);
   roof(o, d);
-  if (d) {
-    const Aq = P.aqueduct;
-    B(o, 'iron', Aq.x, Aq.y, 4.25, Aq.length, 0.12, Aq.width);
-    for (const z of [3.92, 4.57]) B(o, 'iron', Aq.x, Aq.y + 0.12, z, Aq.length, 0.42, 0.1);
-    for (const x of [Aq.x - Aq.length / 2 + 0.25, Aq.x + Aq.length / 2 - 0.25])
-      B(o, 'cut', x, Aq.y - 0.5, 4.2, 0.3, 0.5, 0.8);
-  }
-  if (d > 1) {
-    for (const x of [-9.1, 1.1, 12.8]) {
-      const chain = [r[3], r[2], r[1]],
-        i = x <= chain[1][0] ? 0 : 1,
-        z =
-          chain[i][1] +
-          ((chain[i + 1][1] - chain[i][1]) * (x - chain[i][0])) / (chain[i + 1][0] - chain[i][0]) +
-          0.1;
-      rod(o, 'iron', [x, 0.2, z], [x, P.eave - 0.1, z], 0.07);
-    }
-    const Aq = P.aqueduct;
-    for (let i = 0; i < 12; i++) {
-      const x = Aq.x - Aq.length / 2 + (Aq.length * i) / 11;
-      B(o, 'iron', x, Aq.y + 0.2, 4.62, 0.045, 0.25, 0.08);
-    }
-  }
+  if (d) aqueduct(o);
+  if (d > 1) pipes(o);
 }
 export const cromfordMillSkyline = (o, f) => build(o, f, 0),
   cromfordMillDistrict = (o, f) => build(o, f, 1),
@@ -546,31 +777,36 @@ export const cromfordMillModel = {
   build,
   surfaces,
   brief: p.authoringDirection,
-  camera: [36, 22, 45],
-  lookAt: [0, 4.6, 0],
+  camera: [44, 20, 38],
+  lookAt: [2, 4.2, 0],
   portableGroundY: -0.16,
-  mediumFiContext: { scale: 1.8, groundY: -0.16 },
+  mediumFiContext: { scale: 1.8, groundY: -0.02 },
   qaCameras: [
     {
       name: 'whole-first-mill-1771-and-1785-extension',
-      position: [33, 20, 47],
-      lookAt: [0, 4.6, 0],
+      position: [42, 17, 38],
+      lookAt: [2, 4.6, 0],
       reviewLod: 'skyline',
     },
     {
       name: 'yard-front-sash-windows-wheelopening-and-culvert',
-      position: [6, 9, 35],
-      lookAt: [0, 4.3, 0],
+      position: [4, 6, 34],
+      lookAt: [2, 5, 0],
     },
     {
       name: 'north-end-and-physical-segmental-culvert-mouth',
-      position: [24, 7, 22],
-      lookAt: [10, 2.8, 2],
+      position: [33, 4, 21],
+      lookAt: [16, 4.6, 2],
     },
     {
       name: 'western-upper-yard-facade-and-low-gray-gable-roof',
-      position: [-26, 19, -39],
-      lookAt: [0, 5, 0],
+      position: [24, 15, -36],
+      lookAt: [2, 5, 0],
+    },
+    {
+      name: 'ashlar-shaft-hole-and-boarded-opening',
+      position: [-1, 3, 17],
+      lookAt: [-5, 3.4, 4],
     },
   ],
   quality: 'medium-fi-exterior',
@@ -591,10 +827,9 @@ export const cromfordMillModel = {
   },
   limitations: [
     p.geometryBasis,
-    'WholeFirstMillBuilding18with1785extension;three-survivingstoreysratherthanlostfive. SeparatelylistedabuttingBuilding17 andothermillcampusstructures/SecondMillruins/modernwaterwheel/wholewaterpowerplant are independentcompanions, excluded/notcountedbuilt. Complete15-bayarchitecturalrhythm includes source-text-identifiedtwoformerlyoccludedbays; exacthiddenfenestration/doorquoins/roofservices unknown. Coursepattern/colorpatches andverticals approximate.',
-    'Threeexactalready-published2009chevinown/PD-selforiginals/nativeSHA1/revisions/itemgrants bound. Native105fileinventorymetadataonly. No additionalarchitecturepixels/questionablerights/otherlicensedphotos/localmediaedits. Primary2024amendedheritagetext supplies metricdimensions/bays/fenestration/conservationstate; operator2026text confirmsongoingsiteuse/otherbuildings. No protectedsitephotos/plans orphoto textures/generatedbitmaps.',
-    'Primary28.3x8mmetricbody declaredbeforefield, original6pointnativeproxy41.37x11.25m keptseparatelyratherthanclaimedexactsurvey. Modelpreservesrelativecoarseoutlineatprimarymetricdimensions. Exactworldfootprint/anchorregistration uncertainty remains; preview/replaceFootprint=false. Three-storey~9.2meaves/10.8mridge/windowheights/foundation/culvert/aqueductremnantposition/source-relativegrades are approximate.',
-    'Actualrecessed16paneupper/20panegroundwindows, realboardedwheelopening/circularshaftpocket andshortsegmentalculvertmouth/soffit; modelonlyvisibleportal/shortdarkvault, notsurveyedundergroundbrookroute. No restoredworkinghistoricwheel orwater/cliff/yard meshes. Stonegrain/paintedframes/roughgraycorrugatedsheetroof useportablepalette plus sharedgraphs, notphoto textures.',
-    'Independent256m129²16641samples/originalTerrariumtiles frozenbeforegeometry unchanged. Providerrelativeapproachdatumnotasurvey, outputpixels/gridmayoversamplecoarseDEM; actualhostgroundcontactunverified. Flatreviewfixtures; no fieldfitting/flattening/reacquisition.',
+    'Building 17 and the other mill buildings, the remains of the second mill, the yard and the channel are not part of this model. The missing two upper storeys, burnt in 1929, and the water wheels are not rebuilt.',
+    'Openings hidden behind Building 17, the brick wall and the western wing follow the text of the list entry; where it is silent, the bays continue evenly. Building 17 is mapped closer to this mill than the photographs show, so the brick wall and the end of the aqueduct stand about one bay further north than in reality.',
+    'The culvert arch is drawn about 1.4 m higher than in the photograph, just above the yard as the viewer draws it, because the terrain does not hold the channel in front of it.',
+    'Stone courses, corner stones, roof sheets and color variation are representative patterns, not a survey. The south end was not seen in an open photograph; its two blocked doors come from the text.',
   ],
 };

@@ -20,4 +20,4 @@ Own original512m129x129/16641height field and two original tiles acquired before
 
 Four complete authored levels retain core, upper housing, four supports, low housing/connector, foundations and upper/mid deck silhouettes. District restores intermediate framework/bracing; street/closeup add rails, connected access stair/ladder, closed service panels and housing divisions. All equipment details are estimates; no transparent machinery interior.
 
-Build: `node content/worldgen/source/places/r4/r49/olympic_dam_northern_middle_shaft_structure/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2556 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r4/r49/olympic_dam_northern_middle_shaft_structure/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2796 triangles; 4 materials; no embedded photographs.

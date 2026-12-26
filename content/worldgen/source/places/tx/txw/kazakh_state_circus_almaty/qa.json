@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kazakh_state_circus_almaty",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:358756d24f51ee377458f0dec006dc3bd92bb549a07de36c2a9572885572004b",
+  "sourceHash": "sha256:0ae0584b2acbb77822e3bf0851b9c4b20b7e0a333f6e9b4b100077184ca3964e",
+  "runtimeHash": "sha256:027ad16ed199088c01a6e1199270f18157205e1d525e68787998f240d4fe110b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5acd58b576e1ec926e0de7d1abdbdb56b96a1d007afd54340724249db049427b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/abay-front.png",
+      "shots/roof-and-rear-wing.png"
+    ],
+    "notes": "The old hall was a low drum with a plain cone. The rebuilt one shows the tall white fascia, twenty bays between leaning columns with three rows of fins, the balcony band, the set-back brown ground floor, the bright mosaic of the entrance, and the hollow tent roof of diamond scales that rises to a ringed neck and a flared crown. The turntable shows a closed hall and wings on all sides, with the two courtyards open."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d1eabed976472284c45c0d3a0455c93c8322712d10007af220cde9d96cd902e4",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/abay-front.png",
+      "shots/shared/roof-and-rear-wing.png"
+    ],
+    "notes": "With the shared materials the scales catch light and shade row by row, the walls stay white and the glass dark blue-green. The underside of the crown takes on some green from the ground. No torn faces or flicker in the four corner views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:84b433b9e9eb9e89cf4599f9bb6a2c669931c8d926744232d947dbc64e1bd564",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/abay-front.png",
+      "medium-fi/roof-and-rear-wing.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance every scale, fin and mosaic tile is readable at noon and late and in both modes. The district level turns the scales into a pale checker and keeps bays and mosaic. The skyline level keeps drum, dark band, tent and crown but drops the mosaic and the columns, and its roof is a little brighter than the nearer level."
+  },
+  "captureReportHash": "sha256:5acd58b576e1ec926e0de7d1abdbdb56b96a1d007afd54340724249db049427b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Kazakh State Circus exterior: round hall with entrance block and terrace, link and rear wings",
+    "notes": "Proportions, bays, fins, scales, neck, crown and mosaic follow two openly licensed photographs, scaled on the mapped radius. The hall is therefore taller than the map tags say (33 m instead of 31 m at the crown, 16 m instead of 12 m at the wall). The rear wings use the mapped outlines and heights with generic windows."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two openly licensed photographs of the front for the appearance, OpenStreetMap for outline and wing heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:1b1b6b02d4500d1a8677225280dcd35d770b0d59c0aa408a794062457c67dc72",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:9ec3eecf8269a4e5e00cb2829dd685d2dfc2ab5c94c13193334e7c3002c3d76c",
+        "bytes": 79408,
+        "gzipBytes": 14284,
+        "triangles": 990,
+        "cpuBytes": 77976,
+        "gpuBytes": 77976,
+        "errorMeters": 2.15,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:b2a24fe4b034eb1667560085a66c6657777d3b7bb4fc1bd546073f158135716c",
+        "bytes": 281104,
+        "gzipBytes": 75551,
+        "triangles": 3900,
+        "cpuBytes": 273672,
+        "gpuBytes": 273672,
+        "errorMeters": 1.26,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:0f88d8210f2c46d1885fa8c61ef17d2951a5be953224370d0efac0670560a65d",
+        "bytes": 1006372,
+        "gzipBytes": 276958,
+        "triangles": 12632,
+        "cpuBytes": 998904,
+        "gpuBytes": 998904,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:3d6d3d4f75df16c0257f1beeb64ab15503af41ab7805a2d1a1b1a51dcba4650b",
+        "bytes": 2117728,
+        "gzipBytes": 564126,
+        "triangles": 21724,
+        "cpuBytes": 2114256,
+        "gpuBytes": 2114256,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/abay-front.png, medium-fi/street-noon-high.png, shots/shared/roof-and-rear-wing.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "The heights of the hall are scaled from photographs and differ from the map tags.",
+    "The rear and side of the hall repeat the front bays; the rear wings have generic window bands.",
+    "The mosaic is a simple pattern of coloured tiles."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:358756d24f51ee377458f0dec006dc3bd92bb549a07de36c2a9572885572004b",
+    "sourceHash": "sha256:0ae0584b2acbb77822e3bf0851b9c4b20b7e0a333f6e9b4b100077184ca3964e",
+    "runtimeHash": "sha256:027ad16ed199088c01a6e1199270f18157205e1d525e68787998f240d4fe110b",
+    "placementHash": "sha256:c3b4e0d028d1ebd0cc58bed6f61dfecfea1510230487e8a09113e445c9bfe30b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "kazakh.state.circus.almaty",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:a17fda510022385b63f89b372ab2aef2b599d2d08fecc6bd9c864da48f42e8fb",
+    "notes": "The hall and wings lie on way 1456279296 and its parts with an overlap of 0.84. The rest are the 3 m high service buildings in the courts, which the model also has but the overlap check counts as ground work. The courts and their service roads stay open. The ground walls reach about 0.9 m or more into the terrain along the rim on the planet terrain and also hold on the regional one. Only the two mapped side canopies hang free, 3 m over the ground and joined to the balcony, as mapped. The forecourt footway ends at the entrance steps and the service roads pass outside the walls. No plain mapped building is left inside."
+  }
+}

@@ -353,7 +353,12 @@ for (const model of authoredPlaceModels.filter(
           'map-frame.json',
           'reference-images.json',
           ...(hasTerrain
-            ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
+            ? [
+                'terrain-grid.json',
+                'terrain-review.terrain.json',
+                'terrain-review.height.png',
+                'native-water.json',
+              ]
             : []),
           'preview.png',
         ]),

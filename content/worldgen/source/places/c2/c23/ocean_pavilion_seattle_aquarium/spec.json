@@ -9,47 +9,46 @@
     "longitude": -122.34281,
     "latitude": 47.60813
   },
-  "visualBrief": "Rounded waterfront pavilion with warm cedar below a pale sweeping roof. Public stairs open to a planted elevated walk.",
+  "visualBrief": "Three-storey aquarium of 2024 whose long curved west side is hung with cedar boards. It leans out over a set-back glass ground floor. A big glass front carries the name, a dark lift tower and an open steel stair stand beside it, and a public walk with planting covers the roof. A curved concrete stair climbs along the boards to the Overlook Walk.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the waterfront. Local -Z faces uphill toward the Overlook Walk connection. Heading is fitted to the long retained eastern wall.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z",
+    "origin": "Anchor inside the pavilion, at the level of the plaza before the entrance",
+    "note": "Local +X faces south-southeast, where the glass front with the letters stands. +Z faces the waterfront, -Z faces Elliott Way, +Y is up."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 15.24,
+    "architecturalHeightMeters": null,
+    "glassFrontTopMeters": 14.1,
+    "liftTowerTopMeters": 18.7,
+    "landSideWallTopMeters": 13.8,
+    "completed": 2024,
     "grossSquareFeet": 50000,
     "publicRoofSquareFeet": 16000,
-    "completed": 2024,
-    "architect": "LMN Architects and Field Operations"
+    "architect": "LMN Architects and Field Operations",
+    "modelScope": "Ocean Pavilion with its roof walk, outer stair, open steel stair, lift tower and the gallery between them"
   },
   "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
   "referencePages": [
-    "https://lmnarchitects.com/project/seattle-aquarium-ocean-pavilion",
-    "https://www.mka.com/projects/seattle-aquarium-ocean-pavilion/",
-    "https://arqa.com/en/architecture/seattle-aquarium-ocean-pavilion.html",
-    "https://www.hydrotechusa.com/projects/seattle-aquarium-expansion-and-ocean-pavilion",
-    "https://mapcarta.com/W1256939021",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/1256939021",
+    "https://commons.wikimedia.org/wiki/File:Seattle_Aquarium_Ocean_Pavilion_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Seattle_Aquarium_Ocean_Pavilion_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Seattle_Aquarium_Ocean_Pavilion_view_from_the_south,_Sept._2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Land_side_of_Seattle_Aquarium_Ocean_Pavilion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Seattle_-_Overlook_Walk_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Seattle_-_Overlook_Walk_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Seattle,_Sept_1,_2024_-_4.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -122.34281,
       47.60813
     ],
     "heading": -1.0096729722787197,
     "groundModelY": 0,
-    "terrainReference": {
-      "anchor": [
-        -122.34281,
-        47.60813
-      ],
-      "modelHeight": 0,
-      "basis": "Proposed grade control against the retained Mapzen/USGS Terrain Tiles z14. Detailed threshold and surrounding contact remain pending native review."
-    },
-    "source": "https://mapcarta.com/W1256939021",
+    "source": "https://www.openstreetmap.org/way/1256939021",
     "sourceDocument": "site-reference.json",
-    "note": "Named place W1256939021 and retained Protomaps building feature 35185629027853. Context realigned from the exact local ring. Verify threshold datum and mapped neighbors in World Explorer."
+    "note": "OpenStreetMap way 1256939021 names the Ocean Pavilion and gives its outline; the model takes that outline in this frame. Local +X faces south-southeast to the entrance plaza and +Z faces the waterfront. The old aquarium on the pier is a different structure."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -62,46 +61,34 @@
         "errorMeters": 2.5,
         "surfaces": {
           "cedar": {
-            "graph": "wood_vertical",
             "slot": "wall",
-            "roughness": 0.88,
-            "metallic": 0
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
           },
-          "brow": {
-            "graph": "concrete_panel",
+          "ribbed": {
             "slot": "wall",
-            "roughness": 0.84,
-            "metallic": 0
+            "graph": "metal_corrugated",
+            "roughness": 0.6
           },
-          "roof": {
-            "graph": "concrete_plain",
-            "slot": "roof",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "rise": {
-            "graph": "stone_granite",
+          "concrete": {
             "slot": "foundation",
-            "roughness": 0.93,
-            "metallic": 0
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
           "trim": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.67,
-            "metallic": 0.31
+            "graph": "metal_painted",
+            "roughness": 0.55
           },
-          "plant": {
-            "localRef": "palette:#ffffff",
+          "deck": {
             "slot": "roof",
-            "roughness": 0.96,
-            "metallic": 0
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
-          "glazing": {
-            "localRef": "palette:#ffffff",
+          "glass": {
             "slot": "window",
-            "roughness": 0.23,
-            "metallic": 0.16
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
           }
         }
       }
@@ -110,94 +97,91 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The newer land-side Ocean Pavilion uses the retained current building outline. Phase-alternative EIS dimensions describe earlier schemes. Piers 59 and 60, the full elevated Overlook Walk and fine visitor features are separate. The rooftop and exterior detail represent the documented construction in simplified form."
+    "The bridge and the broad stairs of the Overlook Walk are separate structures and are left out; the roof walk ends at the edge where the bridge begins.",
+    "The outer stair, the level of the north landing and the slope of the roof walk follow photographs by eye, because no camera could be fitted there.",
+    "Trees, benches, people and the letters on the lift tower are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "entrance-front",
       "position": [
-        62,
-        52,
-        83
+        66,
+        1.8,
+        17
       ],
       "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "street-front",
-      "position": [
-        -24,
-        7,
-        75
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "rear-quarter",
-      "position": [
-        -61,
-        37,
-        -76
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "roof-and-plan",
-      "position": [
         21,
-        84,
-        29
-      ],
-      "lookAt": [
-        0,
         8,
         0
       ],
-      "fov": 49
+      "fov": 48
+    },
+    {
+      "name": "land-side",
+      "position": [
+        -4,
+        17,
+        -50
+      ],
+      "lookAt": [
+        7,
+        8,
+        -10
+      ],
+      "fov": 62
+    },
+    {
+      "name": "stair-and-cedar",
+      "position": [
+        -50,
+        2.5,
+        31
+      ],
+      "lookAt": [
+        -19,
+        6,
+        5
+      ],
+      "fov": 60
+    },
+    {
+      "name": "roof-walk",
+      "position": [
+        -62,
+        44,
+        42
+      ],
+      "lookAt": [
+        1,
+        8,
+        0
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    70.82219696044922,
-    15.239999771118164,
-    34.02500534057617
+    78.7123908996582,
+    24.399999618530273,
+    38.92191028594971
   ],
   "actualBounds": {
     "min": [
-      -35.90964889526367,
-      0,
-      -13.97249984741211
+      -38.84239196777344,
+      -3,
+      -15.59288501739502
     ],
     "max": [
-      34.91254806518555,
-      15.239999771118164,
-      20.052505493164062
+      39.869998931884766,
+      21.399999618530273,
+      23.329025268554688
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -212,16 +196,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1238,
-    "vertices": 2484,
-    "materials": 7,
-    "bytes": 108356,
-    "sha256": "sha256:70fb344a7654824bfcbd4c29c4a1e913e9dd72d491028ea3f70674d54ab1bcbb"
+    "triangles": 10295,
+    "vertices": 20761,
+    "materials": 6,
+    "bytes": 874576,
+    "sha256": "sha256:00c4292f30ae9a604d81a5414810a9f8cb1489e3ffe48be0e34d8a5e2ea3d10d"
   }
 }

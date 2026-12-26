@@ -1,79 +1,87 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "daphni_monastery",
+  "assetId": "molen.worldgen.structure.daphni_monastery",
+  "inputHash": "sha256:f846ac95b133b674ce574c63b8eeba22b78cbe2dd07c3fdc45b7aad50dceab7f",
+  "sourceHash": "sha256:36405c5c05ac822092a1e8d423d50e7d1aa64a8309589c953ac0ca6667ed70ec",
+  "runtimeHash": "sha256:9148d509fceae6bf24fdde978a4742ee1df7712d3a62b44d779a604f3a944586",
+  "placementHash": "sha256:c72623a0d9fe258705e5258240f17298afc31fa985baa5fe44a6badc6c252cda",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "daphni-monastery",
-  "placementHash": "sha256:25da3c964137ceba022539c15c55a019deb37da0b408348847783147742d3cce",
-  "anchor": [
-    23.6358333,
-    38.0130556
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18535,
-        "y": 12637,
-        "hash": "sha256:27f492797e55c40a49545cf5fde0880eba683c0116b0b56e0988d06d2b227f47"
-      },
-      "replaced": [],
-      "preserved": 167
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18535,
-        "y": 12638,
-        "hash": "sha256:0a5700a252577a011f7d9baa8b9ce292416b1c77275cedf65e424225d93e3a15"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daphni-monastery",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 112.89,
+    "groundAtAnchor": 112.9,
+    "siteGrades": [],
+    "planM2": 1534,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.333,
+      "modelOutsideMapped": 0.67,
+      "centroidOffsetM": 8,
+      "buildings": [
         {
-          "id": 208889169,
-          "coverage": 1
+          "osm": "way/488903047",
+          "id": 35184860991879,
+          "areaM2": 157,
+          "covered": 1
         },
         {
-          "id": 488903047,
-          "coverage": 1
+          "osm": "way/208889169",
+          "id": 35184580978001,
+          "areaM2": 156,
+          "covered": 1
         },
         {
-          "id": 488903048,
-          "coverage": 1
+          "osm": "way/488903048",
+          "id": 35184860991880,
+          "areaM2": 129,
+          "covered": 1
         },
         {
-          "id": 488903049,
-          "coverage": 1
+          "osm": "way/488903049",
+          "id": 35184860991881,
+          "areaM2": 69,
+          "covered": 1
         }
-      ],
-      "preserved": 12
-    }
-  ],
-  "osmId": 208889169,
-  "namedPoi": [
-    23.635926246643066,
-    38.01297962240406
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18535,
-        "y": 12637
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18535/12637.png",
-      "sha256": "sha256:a0da80b111b1c4c5e1bd914a80c141b818e677eb10bb523f3bf39bae98875bdf"
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18535,
-        "y": 12638
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18535/12638.png",
-      "sha256": "sha256:377cef59fef12f35eafca65dfe0f9e730a45d09b03bbf15ca3d61c5c2423171c"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.32,
+      "gapP95": -0.41,
+      "gapMax": -0.17,
+      "zeroMin": -4.43,
+      "zeroP50": -1.25,
+      "zeroMax": 0.92,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 112.89,
+      "groundAtAnchor": 112.89,
+      "gapP50": -1.24,
+      "gapMax": -0.07,
+      "zeroMin": -4.37,
+      "zeroP50": -0.79,
+      "zeroMax": 1.15,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 112.885597,
-  "notes": "The named katholikon and three adjoining building polygons match the Protomaps detail tiles. OpenStreetMap maps neither the western narthex nor the enclosure, so the narthex follows the katholikon’s mapped west front and the enclosure is the published 97 m square with west and east gates, both by stated rules. Only matched building polygons receive replacement masks. Commercial imagery references were removed on 2026-12-15; the narthex and enclosure were then re-derived by rule."
+  },
+  "notes": "The church and the three wings lie on their mapped buildings (ways 208889169, 488903047, 488903048, 488903049), and all four generic blocks are removed. The enclosure wall is not mapped and is approximate, by a written rule: the published 97 m square, now parallel to the north and east sides of the mapped site fence (way 43873624), at least 4 m inside them, with both southern corners cut off 2 m inside the fence. The mapped footway (way 1171097679) runs through the east gate, and the wall touches no mapped building, path or tree. The low overlap of 0.333 comes from the wall and the narthex, which are not mapped. The footing of the wall is deeper, because the planet terrain lies up to 0.87 m below the finer one along the north side; every edge is at least 0.17 m in the planet terrain and 0.07 m in the regional one."
 }

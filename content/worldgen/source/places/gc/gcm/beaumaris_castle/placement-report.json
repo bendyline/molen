@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.beaumaris_castle",
-  "inputHash": "sha256:922d3a2fb16531f0418085ae3e900604f1c235bf60e14c74a479f90610a3576c",
-  "placementHash": "sha256:cfe6e2ce34b792ed8a96e7128fd6da41727319245c66a516a5c75a8aacba7292",
+  "inputHash": "sha256:d237591528921933e3527afe764ef38767382d1e2628ccb93faa7035b9bbe127",
+  "sourceHash": "sha256:16073edc175e2df456fd6793fafb2a20dac57ec13e323e0aa0d7ac280995eac0",
+  "runtimeHash": "sha256:627068f5f6856def54e5939f5eb9ebfe95e8b821e2f5a14d6f94fee35171916b",
+  "placementHash": "sha256:e689fb4e41bc1bc0cce5c11c8e4061db5346c2ae7e14cf5143a6a8f9b50f6907",
   "entry": {
     "id": "beaumaris.castle",
     "title": "Beaumaris Castle",
@@ -12,26 +14,122 @@
       53.26470434
     ],
     "heading": 0.26314714676,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 4.6,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q756815",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
-    "terrainReference": {
-      "anchor": [
-        -4.089706701,
-        53.26470434
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
-    },
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/48296427",
-    "note": "The inspected aerial picture confirms roofless concentric wards, six squat inner towers, twin-D gatehouses, lower outer circuit and partial moat. Standard viewer PMTiles and the retained outline set approximate location, scale and sea-gate/dock orientation. A reconstructed1.6m working rise clears coarse ground around the castle; bounded wall/tower bottoms extend beneath sampled terrain. Moat/dock blue surfaces remain an approximate visual interpretation, with no terrain cutout or water simulation. Anchor -4.089706701,53.26470434; heading 0.26314714676; standard PMTiles datum 7.4077225530211805m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The mapped castle outline with its dock (way/48296427) sets position and heading. Height: 4.6 m above sea level for the model's zero, so that the lawn of both wards lies at 5.2 m, as in the Welsh Government 1 m lidar (Open Government Licence v3; 5.0 to 5.3 m). The site grades \"Beaumaris Castle wards and moat\" and \"Beaumaris town round the castle\" bring the ground, 2 to 3.5 m too high in the open elevation data, to the same survey; an entry in the water features holds the moat at its surveyed 3.97 m. Walls and towers reach below the ground outside, or into the moat. Wall heights and the timber crossing are estimates."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "beaumaris.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "beaumaris.castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 15.1,
+    "baseElevation": 4.6,
+    "groundAtAnchor": 5,
+    "siteGrades": [
+      "Beaumaris Castle wards and moat"
+    ],
+    "planM2": 3536,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.313,
+      "modelOutsideMapped": 0.61,
+      "centroidOffsetM": 6,
+      "buildings": [
+        {
+          "osm": "relation/1720376",
+          "id": 52776559853624,
+          "areaM2": 2230,
+          "covered": 0.62
+        },
+        {
+          "osm": "relation/1720377",
+          "id": 52776559853625,
+          "areaM2": 1147,
+          "covered": 0.37
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184407257794,
+        "osm": "way/35168962",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35185471512211,
+        "osm": "way/1099423379",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 2
+      },
+      {
+        "id": 35184378328823,
+        "osm": "way/6239991",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35185471512206,
+        "osm": "way/1099423374",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 9
+      },
+      {
+        "id": 35185471512219,
+        "osm": "way/1099423387",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.16,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.07,
+      "gapP95": 0.65,
+      "gapMax": 0.65,
+      "zeroMin": -0.7,
+      "zeroP50": 0.23,
+      "zeroMax": 1.6,
+      "floatingRimShare": 0.3
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.6,
+      "groundAtAnchor": 5,
+      "gapP50": -1.07,
+      "gapMax": 0.65,
+      "zeroMin": -0.7,
+      "zeroP50": 0.23,
+      "zeroMax": 1.6,
+      "floatingRimShare": 0.3
+    }
+  },
+  "notes": "The two mapped parts of the castle, the walls and towers (relation/1720376) and the inner ward (relation/1720377), give way to the model on the far level as on the near one. The model covers lawns and moat as well, so its overlap with the wall plan is only 0.31; centers lie 6 m apart because of the dock wall in the south. Zero is fixed at 4.6 m above the sea, so the lawns of both wards lie at 5.2 m as surveyed. Two site grades from the open 1 m lidar take 2 to 3.5 m of false height off the town ground, and one water entry sets the mapped moat to its surveyed 3.97 m. Before, 56 percent of the rim hung in the air, up to 2.6 m; now the walls and towers go into the ground or into the moat everywhere. The 30 percent and 0.65 m that the measurement still names, alike on both terrains, are the thin moat pieces of the model under the drawn water. The dry moat in the east stays dry. The water entry also moves lake Llyn Bodgylched, 2.3 km away and mapped under the same number, by about 0.2 m."
 }

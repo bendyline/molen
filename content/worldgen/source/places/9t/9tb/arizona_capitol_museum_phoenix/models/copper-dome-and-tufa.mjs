@@ -1,5 +1,6 @@
 import {
   beam,
+  normalize,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
@@ -134,7 +135,7 @@ function endOpenings(out, detail) {
 }
 
 function block(out, detail) {
-  wallBand(out, 0, 0.4, 0.12, 'granite', granite);
+  wallBand(out, -0.42, 0.82, 0.12, 'granite', granite);
   wallBand(out, 0.37, 3.93, 0, 'granite', granite);
   wallBand(out, 4.3, 9.5, 0, 'tufa', tufa);
   wallBand(out, 4.18, 0.35, 0.22, 'trim', trim);
@@ -199,19 +200,77 @@ function column(out, x, detail) {
       );
 }
 
-function portico(out, detail) {
-  box(out, 'granite', [-7.79, 0.0, 10.18], [-2.1, 4.35, halfDepth], granite);
-  box(out, 'granite', [2.1, 0.0, 10.18], [7.79, 4.35, halfDepth], granite);
-  box(out, 'granite', [-2.1, 3.43, 10.18], [2.1, 4.35, halfDepth], granite);
-  for (let step = 0; step < 4; step++) {
-    box(
-      out,
-      'granite',
-      [-2.18, 0.14 * step, 11.2],
-      [2.18, 0.14 * (step + 1), 14.43 - step * 0.46],
-      granite,
-    );
+/** Three open arches deep enough to read in shade beneath the projected portico. */
+function porticoBase(out, detail) {
+  const edge = 7.79;
+  const top = 4.35;
+  const spring = 2.03;
+  const halfSpan = 1.35;
+  const rise = 1.20;
+  const front = halfDepth;
+  const back = frontWall + 0.07;
+  const steps = detail === 0 ? 3 : 8;
+  let pierStart = -edge;
+  const frontFace = (left, right) => quad(out, 'granite', [
+    [left, 0, front], [right, 0, front], [right, top, front], [left, top, front],
+  ], [0, 0, 1], granite);
+  for (const center of [-4.55, 0, 4.55]) {
+    const left = center - halfSpan;
+    const right = center + halfSpan;
+    frontFace(pierStart, left);
+    pierStart = right;
+    const head = Array.from({ length: steps + 1 }, (_, i) => {
+      const angle = Math.PI * (steps - i) / steps;
+      return [center + Math.cos(angle) * halfSpan, spring + Math.sin(angle) * rise];
+    });
+    for (let i = 0; i < steps; i++) {
+      const [ax, ay] = head[i];
+      const [bx, by] = head[i + 1];
+      quad(out, 'granite', [
+        [ax, ay, front], [bx, by, front], [bx, top, front], [ax, top, front],
+      ], [0, 0, 1], granite);
+      quad(out, 'granite', [
+        [ax, ay, front], [ax, ay, back], [bx, by, back], [bx, by, front],
+      ], normalize([by - ay, ax - bx, 0]), granite);
+    }
+    quad(out, 'granite', [[left, 0, back], [left, spring, back], [left, spring, front], [left, 0, front]], [1, 0, 0], granite);
+    quad(out, 'granite', [[right, 0, front], [right, spring, front], [right, spring, back], [right, 0, back]], [-1, 0, 0], granite);
+    out.addConvexPolygon('glazing', pin, [[left, 0, back], [right, 0, back], ...head.toReversed().map(([x, y]) => [x, y, back])], [0, 0, 1], ([x, y]) => [x, y], entryGlass);
   }
+  frontFace(pierStart, edge);
+  quad(out, 'granite', [[-edge, 0, 10.18], [-edge, 0, front], [-edge, top, front], [-edge, top, 10.18]], [-1, 0, 0], granite);
+  quad(out, 'granite', [[edge, 0, front], [edge, 0, 10.18], [edge, top, 10.18], [edge, top, front]], [1, 0, 0], granite);
+}
+
+function entryTread(out, step, detail) {
+  const width = 2.18;
+  const back = 11.2;
+  const front = 14.43 - step * 0.46;
+  const low = 0.14 * step;
+  const high = 0.14 * (step + 1);
+  if (!step || !detail) {
+    box(out, 'granite', [-width, low, back], [width, high, front], granite);
+    return;
+  }
+  // Ease each exposed leading edge just enough for the stock walk capsule to
+  // follow the risers. The tread stations and heights remain those of the steps.
+  const nose = front - 0.15;
+  quad(out, 'granite', [
+    [-width,low,front],[width,low,front],[width,high,nose],[-width,high,nose],
+  ],normalize([0,front-nose,high-low]),granite);
+  quad(out, 'granite', [
+    [-width,high,nose],[width,high,nose],[width,high,back],[-width,high,back],
+  ],[0,1,0],granite);
+  for (const sign of [-1,1]) {
+    const x = width * sign;
+    const side = [[x,low,back],[x,low,front],[x,high,nose],[x,high,back]];
+    quad(out,'granite',sign < 0 ? side : side.reverse(),[sign,0,0],granite);
+  }
+}
+
+function portico(out, detail) {
+  porticoBase(out, detail);
+  for (let step = 0; step < 4; step++) entryTread(out, step, detail);
   box(out, 'trim', [-7.96, 4.35, 10.13], [7.96, 4.62, halfDepth + 0.23], trim);
   box(out, 'tufa', [-7.22, 4.63, 10.26], [7.22, 12.26, 10.86], tufa);
   for (const x of [-6.27, -3.77, -1.26, 1.26, 3.77, 6.27]) column(out, x, detail);
@@ -226,13 +285,14 @@ function portico(out, detail) {
     );
     box(
       out,
-      'glazing',
+      'bronze',
       [x - width / 2 + 0.11, 4.82, 10.92],
-      [x + width / 2 - 0.11, 8.02, 10.99],
-      entryGlass,
+      [x + width / 2 - 0.11, 7.31, 10.99],
+      [0.24, 0.16, 0.10],
     );
+    box(out, 'glazing', [x - width / 2 + 0.11, 7.35, 10.93], [x + width / 2 - 0.11, 8.02, 10.99], glass);
+    if (detail > 0) windowPane(out, x, 9.11, 2.35, 2.60, 10.86, true, false, detail === 2);
   }
-  box(out, 'glazing', [-1.4, 0.52, frontWall], [1.4, 3.28, frontWall + 0.05], entryGlass);
   box(out, 'trim', [-7.82, 12.25, 10.24], [7.82, 12.51, halfDepth + 0.29], trim);
   box(out, 'tufa', [-7.69, 12.51, 10.25], [7.69, 13.69, halfDepth + 0.15], tufa);
   box(out, 'trim', [-7.99, 13.69, 10.21], [7.99, 13.96, halfDepth + 0.36], trim);
@@ -355,12 +415,17 @@ function rotunda(out, detail) {
     [0, z],
   );
   if (detail > 0) {
+    const sillRadius = 5.19;
+    const headRadius = 4.97;
+    const sill = 16.44;
+    const head = 17.65;
+    const tilt = (sillRadius - headRadius) / (head - sill);
     for (let i = 0; i < 8; i++) {
       const angle = (i * Math.PI) / 4;
       const sin = Math.sin(angle),
         cos = Math.cos(angle);
-      const low = [5.19 * sin, 16.44, z + 5.19 * cos];
-      const high = [4.97 * sin, 17.65, z + 4.97 * cos];
+      const low = [sillRadius * sin, sill, z + sillRadius * cos];
+      const high = [headRadius * sin, head, z + headRadius * cos];
       quad(
         out,
         'glazing',
@@ -370,7 +435,7 @@ function rotunda(out, detail) {
           [high[0] + 0.3 * cos, high[1], high[2] - 0.3 * sin],
           [high[0] - 0.3 * cos, high[1], high[2] + 0.3 * sin],
         ],
-        [sin, 0.2, cos],
+        normalize([sin, tilt, cos]),
         glass,
       );
     }
@@ -378,9 +443,55 @@ function rotunda(out, detail) {
   victory(out, detail, z);
 }
 
+/** Fit the two horizontal depths to the survey without altering the vertical details. */
+function fitDepth(out, back, front, mappedBack, mappedFront) {
+  const scale = (mappedFront - mappedBack) / (front - back);
+  const pointsAtDepth = (points) =>
+    points.map(([x, y, z]) => [x, y, mappedBack + (z - back) * scale]);
+  const normalAtDepth = ([x, y, z]) => normalize([x, y, z / scale]);
+  return {
+    addQuad(slot, ref, points, normal, uv, color) {
+      out.addQuad(slot, ref, pointsAtDepth(points), normalAtDepth(normal), uv, color);
+    },
+    addTriangle(slot, ref, points, normal, uv, color) {
+      out.addTriangle(slot, ref, pointsAtDepth(points), normalAtDepth(normal), uv, color);
+    },
+    addConvexPolygon(slot, ref, points, normal, uv, color) {
+      out.addConvexPolygon(slot, ref, pointsAtDepth(points), normalAtDepth(normal), uv, color);
+    },
+  };
+}
+
+function entryPavingJoin(out) {
+  const width = 2.18;
+  const step = 12.94 + ((14.43 - frontWall) * (17.19 - 12.94)) / (halfDepth - frontWall);
+  const plaza = 21.24;
+  const foot = -0.37;
+  const top = 0.14;
+  const toe = 0.054;
+  quad(out, 'granite', [
+    [-width, toe, plaza], [width, toe, plaza], [width, top, step], [-width, top, step],
+  ], normalize([0, plaza - step, top - toe]), granite);
+  quad(out, 'granite', [
+    [-width, foot, step], [-width, foot, plaza], [-width, toe, plaza], [-width, top, step],
+  ], [-1, 0, 0], granite);
+  quad(out, 'granite', [
+    [width, foot, plaza], [width, foot, step], [width, top, step], [width, toe, plaza],
+  ], [1, 0, 0], granite);
+  quad(out, 'granite', [
+    [-width, foot, plaza], [width, foot, plaza], [width, toe, plaza], [-width, toe, plaza],
+  ], [0, 0, 1], granite);
+  quad(out, 'granite', [
+    [-width, foot, step], [width, foot, step], [width, foot, plaza], [-width, foot, plaza],
+  ], [0, -1, 0], granite);
+}
+
 function build(out, detail) {
-  block(out, detail);
-  portico(out, detail);
+  // OpenStreetMap way 30694422 v18 and September 2023 USDA NAIP. Separate the
+  // early block from the west additions. Keep the independently seated rotunda.
+  block(fitDepth(out, -halfDepth, frontWall, -7.31, 12.94), detail);
+  portico(fitDepth(out, frontWall, halfDepth, 12.94, 17.19), detail);
+  if (detail > 0) entryPavingJoin(out);
   rotunda(out, detail);
 }
 

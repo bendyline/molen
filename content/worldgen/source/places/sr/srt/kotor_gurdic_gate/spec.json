@@ -12,7 +12,7 @@
     "longitude": 18.771740198135376,
     "latitude": 42.42226655611367
   },
-  "visualBrief": "A rounded limestone bastion curves around the Gurdić spring. Three masonry portals span the bent pedestrian corridor between the waterfront landing and the streets of old Kotor.",
+  "visualBrief": "A round, battered bastion of grey limestone stands in the Gurdić spring, with a string course, a gun embrasure under grass, a brick sentry turret and a coat of arms. A lower wall of light rubble with loopholes, a relief and a white pointed door joins it to the outer gate. Behind it rises a high platform with the vaulted main gate over the street into Kotor. Two stone pillars with balls mark the head of the bridge.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sr/srt/kotor_gurdic_gate/models/gurdic-gate.mjs",
     "export": "buildMaster"
@@ -20,11 +20,9 @@
   "referencePages": [
     "https://whc.unesco.org/en/list/125/",
     "https://whc.unesco.org/en/list/1533/maps/",
-    "https://tinawikarkitekter.se/wordpress/works/sodra-stadsporten-southern-gate-kotor-montenegro/",
     "https://www.openstreetmap.org/node/6833249088",
     "https://www.openstreetmap.org/way/305641943",
-    "https://www.openstreetmap.org/way/729386715",
-    "https://www.openstreetmap.org/node/6833249088"
+    "https://www.openstreetmap.org/way/729386715"
   ],
   "geographicProposal": {
     "id": "kotor-gurdic-gate",
@@ -46,7 +44,6 @@
     ],
     "minLevel": 15,
     "status": "source-map-preview",
-    "replaceFootprint": true,
     "mapIdentity": {
       "wikidata": "Q136236521",
       "names": [
@@ -159,6 +156,20 @@
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.7
+      },
+      "shadow": {
+        "localRef": "palette:#ffffff",
+        "name": "dark openings",
+        "slot": "window",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "growth": {
+        "localRef": "palette:#ffffff",
+        "name": "wall plants and flags",
+        "slot": "roof",
+        "roughness": 0.95,
+        "metallic": 0
       }
     },
     "errorMeters": 0.7,
@@ -187,6 +198,20 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.7
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "name": "dark openings",
+            "slot": "window",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "growth": {
+            "localRef": "palette:#ffffff",
+            "name": "wall plants and flags",
+            "slot": "roof",
+            "roughness": 0.95,
+            "metallic": 0
           }
         },
         "errorMeters": 0.3
@@ -213,6 +238,20 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.7
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "name": "dark openings",
+            "slot": "window",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "growth": {
+            "localRef": "palette:#ffffff",
+            "name": "wall plants and flags",
+            "slot": "roof",
+            "roughness": 0.95,
+            "metallic": 0
           }
         },
         "errorMeters": 0.11
@@ -239,6 +278,20 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.7
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "name": "dark openings",
+            "slot": "window",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "growth": {
+            "localRef": "palette:#ffffff",
+            "name": "wall plants and flags",
+            "slot": "roof",
+            "roughness": 0.95,
+            "metallic": 0
           }
         },
         "errorMeters": 0.035
@@ -262,93 +315,94 @@
   },
   "qaCameras": [
     {
-      "name": "spring-facing-rounded-bastion",
+      "name": "bastion-over-the-spring",
       "position": [
-        -37,
-        14,
-        28
+        -20.7,
+        2.85,
+        24
       ],
       "lookAt": [
-        -11,
-        4.5,
-        -10
+        -9,
+        5.4,
+        -8
       ],
-      "fov": 46
+      "fov": 54
     },
     {
-      "name": "outer-drawbridge-portal",
+      "name": "gate-wall-and-bridge-head",
       "position": [
-        0,
-        2.1,
-        6.2
+        -9,
+        6,
+        19
       ],
       "lookAt": [
-        -0.4,
-        2.32,
-        -1.37
+        -4.5,
+        3.6,
+        -4
       ],
-      "fov": 53
+      "fov": 56
     },
     {
-      "name": "middle-stone-vault",
+      "name": "platform-from-above",
       "position": [
-        -1.82,
-        2,
-        -5.9
+        -34,
+        24,
+        14
       ],
       "lookAt": [
-        -3.85,
-        2.2,
-        -9.6
+        -9,
+        3,
+        -11
       ],
-      "fov": 53
+      "fov": 44
     },
     {
-      "name": "cityward-vault-and-paved-passage",
+      "name": "town-side-vault",
       "position": [
-        -6.11,
-        2.82,
-        -28
+        -9,
+        2.6,
+        -40
       ],
       "lookAt": [
-        -4.93,
-        2.8,
-        -18
+        -7,
+        4.6,
+        -22
       ],
-      "fov": 57
+      "fov": 50
     }
   ],
   "limitations": [
-    "The archived PMTiles footprint and named walking line fix the plan. Arch heights, weathered courses, coping and the rounded batter follow available photographs.",
-    "The independently mapped approach, paved city street, harbor bridge and spring retain their exact map geometry. This bundle depicts the bounded stone gate and bastion, with the wooden drawbridge outside its scope.",
-    "Archived Terrarium lifts the waterfront threshold to 17.65 metres above its vertical datum. The isolated review uses an approximate 2.25 metre threshold above sea level, with a shallow rise inside. Its source-grade document is explicitly a draft pending a defensible elevation reference for the neighboring streets."
+    "Heights come from two open photographs fitted to the mapped plan; they carry about half a meter of uncertainty on the bastion and more on the platform behind.",
+    "No open photograph shows the vaults or the town side. Their arches, the passage walls and the walk behind the lower wall are plain and assumed.",
+    "The wooden drawbridge, the round tower on the cliff and the house on the platform lie outside the mapped outline and are not part of the model.",
+    "The open terrain lies 17 to 20 m above the sea here, on a spot that stands at the water. The gate needs a site grade."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -25.206518173217773,
-      -2.75,
-      -25.20146369934082
+      -23.918912887573242,
+      -3.4000000953674316,
+      -25.274024963378906
     ],
     "max": [
-      1.9261813163757324,
-      10.581133842468262,
-      0.06466230005025864
+      3.049999952316284,
+      14.649999618530273,
+      5.860000133514404
     ]
   },
   "size": [
-    27.132699489593506,
-    13.331133842468262,
-    25.26612599939108
+    26.968912839889526,
+    18.049999713897705,
+    31.13402509689331
   ],
   "mesh": {
-    "triangles": 5297,
-    "vertices": 10627,
-    "materials": 4,
-    "bytes": 449084,
-    "sha256": "sha256:d866f31f9b9fd6dbfe79ec54f71dd1b623347d131c188ff30f7a59f3721d20af"
+    "triangles": 3311,
+    "vertices": 6665,
+    "materials": 6,
+    "bytes": 283328,
+    "sha256": "sha256:ad49cca743f36bdd3dd5f6077927f9bdfa4f0a191928ee012b6d3c9ebe5fa5cc"
   },
   "sharedSurfaces": [
     {
@@ -371,5 +425,6 @@
       "slot": "foundation",
       "uv": "repeats"
     }
-  ]
+  ],
+  "geometrySource": "Original procedural model from the mapped outline and open photographs. Sources: reference-rights/open-review.md."
 }

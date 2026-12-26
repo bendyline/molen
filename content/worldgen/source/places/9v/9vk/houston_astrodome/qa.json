@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.houston_astrodome",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:a7a7a27c38c6adf832f8b299de16b32a0ead1ea2e5b6ef267866aadb21d059b2",
+  "sourceHash": "sha256:6a147e88a53e12b864a13c8a25be884d8574e1fc88949e0c7c4e7f45963a1f62",
+  "runtimeHash": "sha256:4dfc24efd690961e645423701afc808e2c8c6047269a963cd639bc7841351fc3",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3aea1852756385285fbdeb02efe226e5c62accff140ba274a950ff6c7a15189d",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/dome-from-the-southwest.png",
+      "shots/roof-sectors.png",
+      "shots/west-approach.png",
+      "shots/fins-and-screens.png"
+    ],
+    "notes": "The shallow dome shows twelve sectors of parallel white ribs that meet in V shapes inside a plain grey ring, as in the aerial photographs. Below it stand 72 white fins with folded, slitted grey screens between them, a dark arcade at the foot and a dark glazed band under the roof. The low black portal with its green sign marks the west. The outline is closed in all four turntable frames."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:22485b161d8eaf0102d10aa937561ecfc4ca1c4068a551be50ebbeb0be336d9f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/dome-from-the-southwest.png",
+      "shots/shared/roof-sectors.png",
+      "shots/shared/west-approach.png",
+      "shots/shared/fins-and-screens.png"
+    ],
+    "notes": "The ribs and seams stay sharp on the roof with the shared materials, and the slits of the screens stay visible on the lit and the shaded side. The ring roof is a plain light grey."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:68ac0d56d60f9463bf7a77b8670e9e789a4268447f092ff2cef835d7de736c35",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/dome-from-the-southwest.png",
+      "medium-fi/roof-sectors.png",
+      "medium-fi/west-approach.png",
+      "medium-fi/fins-and-screens.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline frames keep the shallow dome, the ring and the fins at noon and late in both modes. The skyline level drops the ribs for one light grey and keeps every third fin. The four transitions keep the outline and the bands."
+  },
+  "captureReportHash": "sha256:3aea1852756385285fbdeb02efe226e5c62accff140ba274a950ff6c7a15189d",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Astrodome exterior: dome, ring roof, fins, screens, terraces and entrances",
+    "notes": "Diameter, clear span, crest height and the number of fins are published; the bands and the west portal are read from the photograph of the West entry, whose camera was solved from the fins. Compared with that photograph the west view has the same bands in the same order and proportion. The ramp towers in the photographs were removed later and are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five public-domain photographs from the Library of Congress, the National Register nomination for dimensions, OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:5a454536d42dee0e6808143fe6b508bf58106b30e8a2c0178bf835fd6dc54d59",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:50de574a12bec2337ddfa76b6ee661c8937f82e178d091fe02b01cf11ef86c41",
+        "bytes": 74552,
+        "gzipBytes": 12646,
+        "triangles": 972,
+        "cpuBytes": 69696,
+        "gpuBytes": 69696,
+        "errorMeters": 3.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a3b5704609afe5c2b678482f576316182497f768e03a62b223fbb9c9a23e9c7f",
+        "bytes": 194776,
+        "gzipBytes": 33172,
+        "triangles": 2532,
+        "cpuBytes": 188784,
+        "gpuBytes": 188784,
+        "errorMeters": 2.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:1fae2aa9b5d16532e5fda4966fc305ed797587e59c2dc85da1431c957503e04a",
+        "bytes": 558972,
+        "gzipBytes": 98212,
+        "triangles": 7308,
+        "cpuBytes": 552960,
+        "gpuBytes": 552960,
+        "errorMeters": 2.3,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:c56a261e0323ca6277599c58e6b5fe1a9c9d153bed9473eb1b35478d9707eb63",
+        "bytes": 1249128,
+        "gzipBytes": 229861,
+        "triangles": 17640,
+        "cpuBytes": 1243080,
+        "gpuBytes": 1243080,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/dome-from-the-southwest.png, shots/shared/west-approach.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The lattice of the screens is reduced to horizontal slits.",
+    "The south and north entrances are plain estimates on their mapped terraces.",
+    "The finish of the wall on the lower east side is not known.",
+    "Ground heights come from open terrain tiles, not a survey."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:a7a7a27c38c6adf832f8b299de16b32a0ead1ea2e5b6ef267866aadb21d059b2",
+    "sourceHash": "sha256:6a147e88a53e12b864a13c8a25be884d8574e1fc88949e0c7c4e7f45963a1f62",
+    "runtimeHash": "sha256:4dfc24efd690961e645423701afc808e2c8c6047269a963cd639bc7841351fc3",
+    "placementHash": "sha256:824ad923032e3e10ec7b9702eee16c9879eb694def7ec8a1d914a5eb3dbfed98",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "houston.astrodome",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:84477b00bc325b01dfd1d5e8af7d5c7444ddf0aa6b47733994ceae2dc67d2510",
+    "notes": "The round plan lies on way 119420928 with an overlap of 0.955 and a centre offset of 1.0 m; the mapped line runs about two metres outside the walls. The cutout also takes the west portal and the edges of the three mapped terraces. Twelve metres of a mapped service tunnel end under the east wall; no open road crosses the building. The foundation ends at least 1.5 m below the terrain along the whole rim on both open terrains. On the lower east side up to 3.6 m of foundation wall shows."
+  }
+}

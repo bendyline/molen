@@ -3,22 +3,47 @@
   "name": "Tower Bridge, London",
   "seed": "c12_tower_bridge_london",
   "tickRate": 30,
-  "physics": { "engine": "none" },
+  "physics": {
+    "engine": "none"
+  },
   "camera": {
     "mode": "fixed",
-    "position": [281.49926321707517, 106.434, 83.98974461577879],
-    "lookAt": [-2.8445970000000003, 15.718, 6.784746999999982],
+    "position": [
+      141.246,
+      48,
+      219.436
+    ],
+    "lookAt": [
+      -3.062,
+      27,
+      7.304
+    ],
     "fov": 48
   },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.c12_tower_bridge_london",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -26,9 +51,17 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [-0.56, 0.86, -0.42],
+            "direction": [
+              -0.56,
+              0.86,
+              -0.42
+            ],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -43,13 +76,33 @@
     {
       "id": "ground",
       "components": {
-        "transform": { "pos": [0, -0.6, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "primitive",
           "ref": "box",
-          "primitive": { "size": [660, 1.18, 660] },
+          "primitive": {
+            "size": [
+              660,
+              1.18,
+              660
+            ]
+          },
           "materialRef": "palette:#576f75",
-          "shadows": { "receive": true }
+          "shadows": {
+            "receive": true
+          }
         }
       }
     }

@@ -1,6 +1,6 @@
 # Albert Hall, Nottingham
 
-Complete native Nottingham Albert Hall: deep brick hall/hipped slate roof, warmbuffterracotta5bayBaroque front with rusticatedpiers, closedcasement/roundwindows, heavycornices/atticdormers/piercedbalustrade, centralIonicaedicule/brokensegmentalpediment/cartouche/festoons; attachedsquare3stagetower/claspingbuttresses/domespinnacles, genuine4openIonicportalrotunda/curvedpediments, closedogeedome/finial;5Diocletianwindows onbrickreturn. Original representative carving; no neighboringPlayhouse/missionhouse outsideparent/interior/streetscape.
+The complete Albert Hall in Nottingham: the five-bay Baroque front in buff terracotta with rusticated piers, central columns, broken pediment, cartouche, end dormers and pierced balustrade; the square tower with corner pinnacles, open turret, stone dome and finial; behind them the lower brick hall under its hipped slate roof with roof box and rooflight, five semicircular windows on the south side, round-headed windows on the north side, and the cream-tiled rear with glazed bays, round windows, balcony and steps.
 
 ![Molen preview](preview.png)
 
@@ -8,14 +8,16 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Albert Hall, Nottingham](https://qualla.com/albert-hall-nottingham/)
 
-Exact nativeway40324301/Q4710403/NHLE1270608has17distinctparentvertices: original perimeters retained at every master level, no map quantization. Origin is midpoint of original west facade vertices4and12; signed +Xsouth-southwest along facade toward righttower, +Zwest-northwestoutfront. The native polygon is the complete Hall, not an interior parcel or neighboringPlayhouse36977572. Native has no mapped heights/roof partitions: brick/hippedslate/terracottafront/tower details come from inspectedPDoriginals and official listing text, while section heights/roof/tower subdivision and concealed elevations are explicitly inferred.
+The outline is OpenStreetMap way 40324301 with its 17 corners, kept at full size at every detail level. The origin is the middle of the west front; +X runs along the front towards the tower, +Z points out into North Circus Street. The map gives no heights: those are estimated from open photographs and the official list entry.
 
-Three exact already-published Qualla own-workPD/CC0architectural originals inspected, nativeSHA1matched and primary creator releases bound. Fourth2025near-duplicate unused; interiors/organ/unrelatedlandmarks/other-licensed imagery not used. No photographic textures or generated bitmaps; nativegeometry/originalrepresentative carving and sharedPBRsurfaces.
+Heights are estimates from photographs, not a survey. The front was compared with a person at its foot; the eaves and ridge of the hall follow from two photographs of the rear and the mapped width of 27 m, to about half a metre. The tower height of 37 m with its finial is an estimate.
 
-Whole17vertexparent retained with deep brick hall/attached footprint projections and hippedslateroof. Roof ridge/hip partition, front/tower heights, side/rear window subdivisions, concealed return/threshold levels and fine carvings are photographic/primarytext estimates. Main37mfinial height is not surveyed. Original cartouche/festoons/capitals/pediments are medium-fi motifs rather than exact sculptural census or copied lettering.
+The rear follows a photograph of 28 September 2026. The lettering, the ramp beside the steps, lamps, vents and cooling units are left out. Of the round-headed windows on the north side only the four nearest the rear can be seen in the photograph; the others repeat their spacing.
 
-Four turret portals genuinely open beneath closedconnectedrotundacornice/ogeedome, glazing and gated entries closed with3Dframing. Upperfrontstonebalustrade pierced at nearlevels, simplified distant silhouette. Separate neighboringNottinghamPlayhouse/missionhouse/cathedral and all interiors/streetfixtures/people/landscape excluded.
+The south side is described in the official list entry but appears in none of the open photographs found: the five semicircular windows are recorded, their exact places and the small windows below them are assumed. The roof of the low wing behind the tower is also assumed.
 
-Independent original source terrain retained, fixed westfront pavement chosen before geometry. No terrain flattening/fitting or replacement footprint, street/threshold slope/host attachment remains approximate preview. Flat review stageY-.7shows architecture, not a surveyed certified sidewalk/contact surface.
+Carving, capitals and festoons are simplified. The turret is open; glazing and doors are closed. The neighbouring Playhouse, the former mission house, interiors and street furniture are not part of the model.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=albert_hall_nottingham`. Add `--check` to verify exact regeneration. 37502 triangles; 6 materials; no embedded photographs.
+The placement record replaces the mapped building. The brick walls continue 4.1 m below the pavement before the front, because the ground falls by about 2.5 m towards the rear; the real depth of the foundation is not known.
+
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=albert_hall_nottingham`. Add `--check` to verify exact regeneration. 46636 triangles; 6 materials; no embedded photographs.

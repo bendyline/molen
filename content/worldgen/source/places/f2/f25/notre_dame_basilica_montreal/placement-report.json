@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.notre_dame_basilica_montreal",
+  "inputHash": "sha256:fee803b3b516be0dd9417a18193b6dded897ef89c8bcb39cc3f24eccc9200358",
+  "sourceHash": "sha256:0ddc9f0be07a2634fc08d55431ba61131f67d7bbf331a47981e520f2c6f3df43",
+  "runtimeHash": "sha256:3a4c3b3ae08ce1639d76c6394b2e6853215d8377e673bd4ad859a092af05c4e3",
+  "placementHash": "sha256:a45230fabb2c7e71b9623a38eea839443914e74ff1f4f0f245ac54db9b79b8e5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "notre-dame-basilica-montreal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "notre-dame-basilica-montreal",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -116.8,
+    "baseElevation": 22.49,
+    "groundAtAnchor": 22.61,
+    "siteGrades": [],
+    "planM2": 2749,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.606,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 20.5,
+      "buildings": [
+        {
+          "osm": "way/4320792",
+          "id": 35184376409624,
+          "areaM2": 4364,
+          "covered": 0.62
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.81,
+      "gapP95": -3.97,
+      "gapMax": -0.82,
+      "zeroMin": -1.01,
+      "zeroP50": 0.34,
+      "zeroMax": 1.25,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 22.3,
+      "groundAtAnchor": 22.87,
+      "gapP50": -5.12,
+      "gapMax": -0.81,
+      "zeroMin": -1.18,
+      "zeroP50": 0.02,
+      "zeroMax": 0.71,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "A cutout along the plan of the church now clears it out of the mapped building, way/4320792 (4,364 m2). It clips, because the map draws the basilica and the chapel wing behind it as one outline: the plain setting would have removed the wing too (1,680 m2, not modelled), and it now stays, joined to the rear wall of the model. Outer walls, towers and the small projection on the south side lie on the outline; the overlap of 0.61 is the missing wing. The seminary to the south and the houses to the north are not touched. The front on Place d'Armes meets the ground: the zero level lies between 0.98 m below it at the north tower and 0.72 m above it at the south tower, and the entrance stair stands at least 0.82 m in the ground. At the rear the ground is up to 1.25 m lower; the foundation goes down 5.2 m and ends nowhere less than 3 m deep along the walls."
+}

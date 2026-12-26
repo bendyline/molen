@@ -1,22 +1,16 @@
 # Palau Sant Jordi geometry review
 
-The array checks the shallow rounded-square dome, concentric zinc ribs, raised crown glass, travertine-toned eaves, stepped main approach and glazed entries. The aerial and reverse cameras check the entire shell and reduce ambiguity from the round corners.
+2026-12-25. The earlier model and its placement (a smaller shell with a stepped approach, turned away from the mapped arena) were replaced. The numbers of the current files stand in `import-report.json` and the capture reports; the visual record is the one written by the review tool.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+Later that day the model was corrected to the 1 m laser survey of Catalonia. Its first version took the heights from one photograph and stood too high: 4 m at the top of the dome, 5 m at the training hall. Seen from above, the corrected roofs differ from the survey by 0.1 to 0.3 m on average (root mean square, part by part).
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 4,786 triangles. Byte-exact regeneration passed. `sha256:95ac61278e294fb87e26f1b9fcec9ea7814b8ab5e55a754e36d0c5ec6f938ad5`. |
-| Imported model | Molen hash verification passed. `sha256:8b98a66841ba21e976a0fe934e0138beb9626a2acbccea36063308892f484140`. |
-| Skyline | 886 triangles. File hash and budget verified. `sha256:ad1437b5266871234f3bbf2a89666443fe38dc391ff3f76da67126e38b6c3a95`. |
-| District | 2,346 triangles. File hash and budget verified. `sha256:65b63a1848dbdd29feda3c24e28100a0648fc06345ed9ecc38200b482002f6c9`. |
-| Street | 4,786 triangles. File hash and budget verified. `sha256:f0076ceace15e0f5bc5b9655189aaf46c77583d84b4dfe544e51b6a2b65cdf7d`. |
-| Closeup | 4,786 triangles. File hash and budget verified. `sha256:f0076ceace15e0f5bc5b9655189aaf46c77583d84b4dfe544e51b6a2b65cdf7d`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:46ea8da6577b84c0ce83fc477c571c1db5f8db2dd113c2254f21fd452429d172`. |
+What was compared, part by part, with the survey and with the open photographs named in [open-review.md](reference-rights/open-review.md):
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+- **Dome**: rounded rectangle in plan, steep at the rim and flat toward the crown, dark tiles between metal ribs, one pale strip at each corner. It rises from 11.2 m at the louvres to 23.4 m at the step of the crown.
+- **Crown**: a low hipped roof with rounded edges on a step of its own, its ridge lifted toward the esplanade to 31.8 m above the paving, with twenty staggered rows of five round roof lights inside a pale band, as in the aerial image.
+- **Eave and low roof**: five dark louvres between two pale bands; below it the ribbed metal roof whose edge swings from the portico down over the mesh wall and up again.
+- **Porticos**: square stone columns, a beam with metal discs over the columns and the middle of each bay, the words PALAU, SANT and JORDI between the discs, glazed halls behind. The two at the back stand 3.7 m lower on the terrace and are shorter by one bay.
+- **Terrace**: walls of warm stone with small windows, gates and a pierced parapet; it falls from the esplanade along both sides and ends in broad stairs to the yard, 15 m below the esplanade.
+- **Court and training hall**: two sunken yards with the link, its cooling units and the plant block between them; behind them the low white hall with its pale band under the eave, windows in the long sides and a stone base.
 
-The structural engineer’s project marker falls in the main roof area, near the independently published building midpoint. The bearing from that marker to the documented Plaça de Nemesi Ponsati coordinate suggests a 0.182 radian west-of-south direction. The thin approach coordinate is an address reference and the alignment remains provisional. The retained coarse terrain covers the center and south/west interfaces. Exact roof fit, eastern ground and street contact require native review.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+Plan and heading rest on the mapped outline, the elevation on the laser survey.

@@ -18,20 +18,12 @@ const plan = read('plan-controls.json'),
   terrain = read('terrain-grid.json');
 const archive = read('archive-gallery-controls.json');
 const { entrance: entranceSection, monument: monumentSection } = plan.section;
-const surfaces = {
+export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.84, metallic: 0.08 },
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.97, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.89, metallic: 0.06 },
   stone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.94, metallic: 0 },
-  glazing: {
-    slot: 'trim',
-    localRef: 'palette:#ffffff',
-    roughness: 0.27,
-    metallic: 0.12,
-    alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.34],
-    doubleSided: true,
-  },
+  siding: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.86, metallic: 0.04 },
 };
 const tint = Object.fromEntries(
   Object.entries({
@@ -45,6 +37,7 @@ const tint = Object.fromEntries(
     paving: 'aa8f75',
     light: 'c1ab8d',
     recess: '48565a',
+    band: 'b0654a',
   }).map(([name, value]) => [name, rgb(value)]),
 );
 const mix = (a, b, t) => a + (b - a) * t;
@@ -98,23 +91,25 @@ function triangulate(ring) {
 const published = frame.features.map(({ role, points }) => {
   const ring = outward(points.filter((p, i) => span(p, points.at(i - 1)) > 0.032));
   const square = Math.abs(area(ring)) * 0.5;
-  const y = ground(avg(ring));
+  const y = Math.max(...ring.map(ground), ground(avg(ring)));
   return {
     role,
     ring,
     cap: triangulate(ring),
     area: square,
-    floor: role === 'archives-gallery' ? archive.floor : y + 0.28,
+    floor: role === 'archives-gallery' ? archive.floor : y + plan.ground.plinthM,
     height:
       role === 'archives-gallery'
         ? archive.eave
-        : role === 'convention-center'
-          ? 7.55
-          : square > 550
-            ? 5.15
-            : square > 220
-              ? 4.23
-              : 3.04,
+        : role === 'west-visitor-shop'
+          ? plan.section.shop.eave
+          : role === 'convention-center'
+            ? 7.55
+            : square > 550
+              ? 5.15
+              : square > 220
+                ? 4.23
+                : 3.04,
   };
 });
 
@@ -137,8 +132,24 @@ function windows(out, a, b, hall, lod) {
   if (len < 7.1) return;
   const { floor, height, role } = hall;
   const r = edge(out, a, b);
-  const count = Math.max(2, Math.round(len / (role === 'archives-gallery' ? 5.9 : 5.1)));
-  const factor = role === 'archives-gallery' ? 0.28 : 0.25;
+  if (role === 'west-visitor-shop') return;
+  if (role === 'archives-gallery') {
+    // The long sides have only a high ribbon of glass between the posts.
+    const bays = Math.max(1, Math.round(len / 5.9));
+    for (let i = 0; i < bays; i++) {
+      const [left, right] = [i + 0.07, i + 0.93].map((t) => (len * t) / bays);
+      const [low, top] = [0.76, 0.93].map((t) => floor + height * t);
+      wallPanel(r, 'trim', left, right, low, top, -0.051, tint.glass);
+      if (lod > 1)
+        for (let j = 1; j < 4; j++) {
+          const x = mix(left, right, j / 4);
+          wallPanel(r, 'trim', x - 0.04, x + 0.04, low, top, -0.074, tint.light);
+        }
+    }
+    return;
+  }
+  const count = Math.max(2, Math.round(len / 5.1));
+  const factor = 0.25;
   for (let i = 0; i < count; i++) {
     const x = (len * (i + 0.5)) / count;
     const half = Math.min(0.94, (len * factor) / count);
@@ -192,12 +203,17 @@ function building(out, hall, lod) {
   const { ring, cap, floor, height, role } = hall;
   const main = role === 'archives-gallery';
   const tall = floor + height;
-  const tintWall = role === 'public-museum-mosque' ? tint.white : main ? tint.wall : tint.warm;
+  const tintWall =
+    role === 'public-museum-mosque' || role === 'west-visitor-shop'
+      ? tint.white
+      : main
+        ? tint.wall
+        : tint.warm;
   const ceiling = main ? tall - 0.09 : tall + 0.087;
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length];
-    const low = (p) => Math.min(floor - 0.12, ground(p) - 0.7);
+    const low = (p) => Math.min(floor - 0.12, ground(p) - 5.3);
     const front =
       main &&
       Math.abs(a[1] - archive.frontCenter[1]) < 0.06 &&
@@ -220,14 +236,79 @@ function building(out, hall, lod) {
       tint.roof,
     );
   if (main) for (const bay of archive.roofBays) tailRoof(out, bay, lod);
+  if (role === 'west-visitor-shop') gabledShop(out, hall, lod);
+}
+
+/** The two-storey shop beside the memorial: a low gable over a glazed upper floor on its park side. */
+function gabledShop(out, { ring, floor, height }, lod) {
+  const { ridge, corners } = plan.section.shop;
+  const [backLeft, frontLeft, frontRight, backRight] = corners.map((i) =>
+    ring.reduce((best, p) => (span(p, i) < span(best, i) ? p : best)),
+  );
+  const top = floor + height,
+    peak = floor + ridge;
+  const front = at(frontLeft, frontRight, 0.5),
+    back = at(backLeft, backRight, 0.5);
+  face(
+    out,
+    'roof',
+    [xyz(frontLeft, top + 0.1), xyz(backLeft, top + 0.1), xyz(back, peak), xyz(front, peak)],
+    tint.roof,
+  );
+  face(
+    out,
+    'roof',
+    [xyz(front, peak), xyz(back, peak), xyz(backRight, top + 0.1), xyz(frontRight, top + 0.1)],
+    tint.roof,
+  );
+  triangle(out, 'wall', [xyz(frontRight, top), xyz(frontLeft, top), xyz(front, peak)], tint.white);
+  triangle(out, 'wall', [xyz(backLeft, top), xyz(backRight, top), xyz(back, peak)], tint.white);
+  if (lod === 0) return;
+  const r = edge(out, frontLeft, frontRight),
+    len = span(frontLeft, frontRight);
+  const rise = (x) => top + (ridge - height) * (1 - Math.abs((2 * x) / len - 1));
+  wallPanel(r, 'trim', 0, len, floor + 3.05, floor + 3.55, -0.09, tint.band);
+  for (let i = 0; i < 6; i++) {
+    const [a, b] = [i + 0.08, i + 0.92].map((t) => (len * t) / 6);
+    wallPanel(r, 'trim', a, b, floor + 3.85, top - 0.35, -0.06, tint.glass);
+    const [low, p, q] = [top - 0.05, rise(a) - 0.3, rise(b) - 0.3];
+    face(
+      r,
+      'trim',
+      [
+        [b, low, -0.06],
+        [a, low, -0.06],
+        [a, Math.max(low + 0.02, p), -0.06],
+        [b, Math.max(low + 0.02, q), -0.06],
+      ],
+      tint.glass,
+    );
+  }
+  for (const [t, half, low, high] of [
+    [0.13, 0.55, 0.9, 2.2],
+    [0.24, 0.55, 0.9, 2.2],
+    [0.53, 0.95, 0.05, 2.15],
+    [0.75, 0.55, 0.9, 2.2],
+    [0.86, 0.55, 0.9, 2.2],
+  ])
+    wallPanel(
+      r,
+      'trim',
+      len * t - half,
+      len * t + half,
+      floor + low,
+      floor + high,
+      -0.06,
+      tint.recess,
+    );
 }
 
 const [gateCenter, monumentCenter] = frame.estimatedLandmarkAnchors.map((f) => f.position);
-const entrance = { ...entranceSection, center: gateCenter, floor: ground(gateCenter) + 0.22 };
+const entrance = { ...entranceSection, center: gateCenter, floor: ground(gateCenter) + 0.1 };
 const monument = {
   ...monumentSection,
   center: monumentCenter,
-  floor: ground(monumentCenter) + 0.33,
+  floor: ground(monumentCenter) + 0.15 * monumentSection.steps + 0.04,
 };
 
 function walkway(out, line, width) {
@@ -256,17 +337,17 @@ function build(out, lod) {
   buildPublicEntrance(out, entrance, lod);
   buildMartyrsMonument(out, monument, lod);
   if (lod > 1) {
-    const paths = frame.geometry.centerlines;
-    walkway(out, paths[0], 4.8);
-    walkway(out, paths[1], 2.0);
-    walkway(out, paths[2], 2.0);
+    walkway(out, archive.forecourt.line, archive.forecourt.width);
   }
 }
 
-export const museumSkyline = outwardFaces((out) => build(out, 0), { grade: -4, open: ['glazing'], maxTriangles: 1000 });
-export const museumDistrict = outwardFaces((out) => build(out, 1), { grade: -4, open: ['glazing'] });
-export const museumStreet = outwardFaces((out) => build(out, 2), { grade: -4, open: ['glazing'] });
-export const museumCloseup = outwardFaces((out) => build(out, 3), { grade: -4, open: ['glazing'] });
+export const museumSkyline = outwardFaces((out) => build(out, 0), {
+  grade: -4,
+  maxTriangles: 1000,
+});
+export const museumDistrict = outwardFaces((out) => build(out, 1), { grade: -4 });
+export const museumStreet = outwardFaces((out) => build(out, 2), { grade: -4 });
+export const museumCloseup = outwardFaces((out) => build(out, 3), { grade: -4 });
 const camera = [315, 211, 396],
   lookAt = [-32, 4, 61];
 const recipe = 'pakistan-air-force-museum-model.mjs';
@@ -287,7 +368,7 @@ export const museumModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'Pakistan Air Force Museum at Karachi in November 2016, with the glazed Archive Gallery, public entrance, Martyrs’ Monument and mapped visitor buildings.',
+    'Pakistan Air Force Museum at Karachi in November 2016, with the ribbed Archive Gallery and its pillared canopy, the stepped public gate, the ring of the Martyrs’ Monument and the mapped visitor buildings.',
   camera,
   lookAt,
   sunDirection: [-33, 57, -54],
@@ -296,20 +377,27 @@ export const museumModel = {
     groundY: -1.4,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
-  embeddedCanonicalGraphs: ['metal_standing_seam', 'plaster_lime', 'metal_painted', 'stone_ashlar'],
+  embeddedCanonicalGraphs: [
+    'metal_standing_seam',
+    'plaster_lime',
+    'metal_painted',
+    'stone_ashlar',
+    'metal_corrugated',
+  ],
   qaCameras: [
     {
-      name: 'archive-glazed-gable-and-portico',
-      position: [-144, 8.4, 29],
-      lookAt: [-117, 5.9, 75],
+      name: 'archive-canopy-and-lattice-gable',
+      position: [-109, 2.6, 27],
+      lookAt: [-117, 4.4, 73],
     },
     {
-      name: 'public-gate-and-mounted-jet-sculptures',
-      position: [-28, 12, -247],
-      lookAt: [11, 8.7, -215],
+      name: 'stepped-gate-with-two-aircraft',
+      position: [-7, 2.9, -234],
+      lookAt: [10, 4.1, -217],
     },
-    { name: 'martyrs-monument-and-archive', position: [-98, 13, 0], lookAt: [-73, 7.8, 49] },
-    { name: 'rotated-visitor-grounds', position: [149, 101, 225], lookAt: [-86, 4, 90] },
+    { name: 'memorial-ring-and-shop', position: [-110, 3.0, 4], lookAt: [-160, 3.6, 38] },
+    { name: 'memorial-pillars-from-near', position: [-134, 2.6, 27], lookAt: [-156, 3.7, 41] },
+    { name: 'level-park-with-all-halls', position: [149, 101, 225], lookAt: [-86, 4, 60] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'paf-museum-' + reviewLod,

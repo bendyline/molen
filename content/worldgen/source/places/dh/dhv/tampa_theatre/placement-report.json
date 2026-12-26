@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tampa_theatre",
+  "inputHash": "sha256:4fe815439cfda0dc217c4df8dfcead8c9303e36aa6fcf2b0484599c9bc6c9c2c",
+  "sourceHash": "sha256:678b5ae6f5a72ab0051005cd98e80cd7d185b16ca9e456fecaa4fdd2b1c67a91",
+  "runtimeHash": "sha256:ae2985299ab800a68e40784775fc65174c2c99564074b3b7bd74af9f9d2dab32",
+  "placementHash": "sha256:0a0d981164584ffad9e625025eb567caeb6deef2a84497ffc2b1b727a8128df4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tampa.theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tampa.theatre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 21.1,
+    "baseElevation": 6.1,
+    "groundAtAnchor": 6.1,
+    "siteGrades": [],
+    "planM2": 2546,
+    "footprint": {
+      "mappedIdentity": "way/186133293",
+      "overlapIoU": 0.97,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/186133310",
+          "id": 35184558222142,
+          "areaM2": 1036,
+          "covered": 1
+        },
+        {
+          "osm": "way/186133303",
+          "id": 35184558222135,
+          "areaM2": 797,
+          "covered": 1
+        },
+        {
+          "osm": "way/186133293",
+          "id": 35184558222125,
+          "areaM2": 574,
+          "covered": 1
+        },
+        {
+          "osm": "way/909318411",
+          "id": 35185281407243,
+          "areaM2": 63,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184478038660,
+        "osm": "way/105949828",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.93,
+      "gapP95": 4.48,
+      "gapMax": 4.58,
+      "zeroMin": -0.09,
+      "zeroP50": 0.07,
+      "zeroMax": 0.27,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.1,
+      "groundAtAnchor": 6.19,
+      "gapP50": -1.91,
+      "gapMax": 4.72,
+      "zeroMin": -0.15,
+      "zeroP50": 0.09,
+      "zeroMax": 0.42,
+      "floatingRimShare": 0.07
+    }
+  },
+  "notes": "The model covers its four mapped outlines (overlap 0.97, centre within 0.2 m) and the cutout removes exactly these four, two of which carry a wrong height of 46 m on the map. Both terrains stay within 0.4 m of the pavement round the building. The rim marked as floating is the marquee over the pavement of Franklin Street, where the mapped sidewalk passes underneath."
+}

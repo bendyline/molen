@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.boston_city_hall",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:9ba48fa80fa8a6cd9c0f576a44bc01ce090250cba703482f7963c14e38671fb0",
+  "sourceHash": "sha256:b3c1bd2b7c729941d0e8c31c485ba1d00dc6f5cd0dbf5b593c7458e36a1b5dbd",
+  "runtimeHash": "sha256:fdd4022499cd0ce24e16f76e32f80c212374ed8d34f0afab8b0391006b9512a2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:617187efb6ef7f28c66d2ac622976436f6c341f3fd3a8213536f0a6c8c43e51a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-city-hall-plaza.png",
+      "shots/north-side.png",
+      "shots/congress-street.png",
+      "shots/roof-and-court.png"
+    ],
+    "notes": "From the plaza the building reads as the photograph does: three office floors step out toward the top, paired fins stand between deep windows, the lettered hood hangs over the entrance beside the round brick stair tower, and the low hood with five bays runs north over the brick terrace. The north side, the Congress Street side and the roof with its stepped court are closed and without stray faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:46ef5966e3f85d7638708876000503ba5201da8e4f419e597498d2c51380f2d1",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-city-hall-plaza.png",
+      "shots/shared/north-side.png",
+      "shots/shared/congress-street.png",
+      "shots/shared/roof-and-court.png"
+    ],
+    "notes": "With the shared materials the board marks of the concrete, the brick courses and the paved roof come through at a believable scale. The lettering is legible, the window glass stays dark behind the fins, and nothing flickers or overlaps in the stills."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6149e32b6a0d683af6593a27da2e987e4aebf34e69da255d098d348124f18a86",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-city-hall-plaza.png",
+      "medium-fi/north-side.png",
+      "medium-fi/congress-street.png",
+      "medium-fi/roof-and-court.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "All frames show the same outline at every level: district keeps the fins, hoods and brick parts, and skyline keeps the three steps, the hoods and the brick base as plain bands. The visible change is the loss of single fins between district and skyline, which is seen only from far off. Light at noon and late leaves the stepping and the court readable in both modes."
+  },
+  "captureReportHash": "sha256:617187efb6ef7f28c66d2ac622976436f6c341f3fd3a8213536f0a6c8c43e51a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Boston City Hall: brick terrace and mound, concrete piers, hoods of the mayor's office and the council chamber, three stepped office floors, cornice, light court and roof houses",
+    "notes": "Plan, court, roof houses, hoods and brick parts follow the mapped building parts; heights and bays of the plaza front were measured with a matched camera on an open photograph, and the north side was checked against a second one. Hood heights and the base on the east and south sides are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two openly licensed Commons photographs opened for this review, published dimensions and floor descriptions, and OpenStreetMap building parts with heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f45de13f07494f903c302b5187ca5984e606584921d839ad14d20f832e65f6b4",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:6891c43b369a18433bfabad0a0613e1c4b20be8a7ad394003e852c1a69323774",
+        "bytes": 79004,
+        "gzipBytes": 17338,
+        "triangles": 997,
+        "cpuBytes": 77588,
+        "gpuBytes": 77588,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:0e84f9b4e9b2c457fa6c9c89d7e38c3ec26ce82c71420b828765f1960520b8fe",
+        "bytes": 344124,
+        "gzipBytes": 77278,
+        "triangles": 3998,
+        "cpuBytes": 337944,
+        "gpuBytes": 337944,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:52195fe0a7c0be6a25d7fc26e7dd40a2fe59b69057c26ac1bfe8547404572d5a",
+        "bytes": 764196,
+        "gzipBytes": 210338,
+        "triangles": 12894,
+        "cpuBytes": 758132,
+        "gpuBytes": 758132,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:52195fe0a7c0be6a25d7fc26e7dd40a2fe59b69057c26ac1bfe8547404572d5a",
+        "bytes": 764196,
+        "gzipBytes": 210338,
+        "triangles": 12894,
+        "cpuBytes": 758132,
+        "gpuBytes": 758132,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/from-city-hall-plaza.png, shots/shared/congress-street.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights and bays of the hoods on the east and south sides are estimates.",
+    "The fronts of the light court are simplified.",
+    "Interior rooms and plaza furniture are outside the model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:9ba48fa80fa8a6cd9c0f576a44bc01ce090250cba703482f7963c14e38671fb0",
+    "sourceHash": "sha256:b3c1bd2b7c729941d0e8c31c485ba1d00dc6f5cd0dbf5b593c7458e36a1b5dbd",
+    "runtimeHash": "sha256:fdd4022499cd0ce24e16f76e32f80c212374ed8d34f0afab8b0391006b9512a2",
+    "placementHash": "sha256:b72a5166df370537e7b2fc7ec3db8b8f1808e42b9720b06ef2a72b8c075d1654",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "boston.city.hall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ded49ab0bfc58db54ac987aab623270086176d92d64dc83f3edf4e0489292857",
+    "notes": "The plan drawing shows the model on the mapped building: overlap 0.988, centers 0.2 m apart, with the brick parts on the north side and the hoods on the west, south and east sides on their mapped outlines. The red dots follow only the edges of the office floors and hoods that hang 8 to 19.5 m above the plaza, as on the building; piers, terrace and brick parts reach the ground, which lies within 1.8 m of the model's zero. No generic building is left inside and no road crosses the model."
+  }
+}

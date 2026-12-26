@@ -20,7 +20,7 @@ The Duomo di Milano, begun 1386 and finished only in the twentieth century: five
 - https://commons.wikimedia.org/wiki/File:Milano_Cattedrale_di_Santa_Maria_Nascente_S%C3%BCd-Querschiff.jpg: Zairon, CC BY-SA 4.0, 2018-10-04. The apse, sacristy tower and transept from the south-east; clerestory, spires, tiburio (under scaffolding) and spire.
 - https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_2022-09-28_11.jpg: Leonhard Lenz, CC0, 2022-09-28. The apse from the east: middle window, stepped-down flanks, plinth.
 - https://commons.wikimedia.org/wiki/File:Duomo,_Milano_01.jpg: Parsifall, CC BY-SA 4.0, 2019-04-28. Apse windows, rose tracery, gablets and pinnacles.
-- https://commons.wikimedia.org/wiki/File:Duomo_Milano_1.jpg: Unnamed Commons contributor, Public domain, undated. Apse and sacristy walls, tracery pattern of the great windows.
+- https://commons.wikimedia.org/wiki/File:Duomo_Milano_1.jpg: Broc, Public domain (own work, PD-self), undated. Apse and sacristy walls, tracery pattern of the great windows.
 - https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_16_07_2026_01.jpg: Effems, CC0, 2026-07-16. Lantern, its gallery and spire, scaled to the published height; curved arch and pinnacles of the tiburio.
 - https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_80.jpg: FrDr, CC BY-SA 4.0, 2023-08-08. The Madonnina with her halberd, the fluted spire, gallery and small arcaded storey.
 - https://commons.wikimedia.org/wiki/File:Terrazze_del_Duomo_di_Milano_(30521238480).jpg: Dimitris Kamaras, CC BY 2.0, 2016-11-01. Nave terrace: marble slabs, ridge walk, spires and parapets on both sides, tiburio behind.

@@ -9,46 +9,40 @@
     "longitude": 38.74407,
     "latitude": 9.00005
   },
-  "visualBrief": "The broad silver plenary disc sits beside a slender glazed office slab. Radial low wings and a lobby podium join both volumes.",
+  "visualBrief": "A pale stone office slab, curved in plan and flat on top, carries two fields of narrow windows on each side of a full-height blue glass strip. Beside it a round glass hall wears a silver dome of level tiers inside a dark ring roof. Four ribbed stone shells wind round the hall, each higher than the last; their ribs climb the end walls, curl over the eave and follow the curve of the roof.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the eastern arrival side. Local +X points north toward the office tower on the north side of the conference hall.",
-    "origin": "Local Y 0 is the grade beneath the conference hall centroid."
+    "front": "Local +Z points east. Local +X points north, to the office tower.",
+    "origin": "Local Y 0 is the entrance floor of the hall and the tower."
   },
   "sourceFacts": {
     "mainTowerHeightMeters": 99.9,
     "earlyAuReportedOfficeTowerOverallMeters": 113.2,
-    "structuralSurveyHeightMetersApprox": 98.4,
-    "officeSlabPlanMetersApprox": [
-      17,
-      61
-    ],
     "officeFloors": 20,
-    "structuralPodiumHeightMetersApprox": 24,
+    "plenaryHallSeats": 2505,
     "completion": "2012-01-28"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from OpenStreetMap outlines, open photographs and published dimensions.",
   "referencePages": [
     "https://au.int/en/pressreleases/20110125",
-    "https://www.tandfonline.com/doi/full/10.1080/13264826.2023.2240445",
-    "https://sdgs.jsdk.cn/jsdzgc/kcchl/content/2fbdbbde-128a-43eb-a352-b3cf1d324823.html",
-    "https://au.int/sites/default/files/documents/29945-doc-bulletin_mai_2013.pdf#page=91",
-    "https://commons.wikimedia.org/wiki/Category:African_Union_Conference_Center_in_Addis_Ababa",
-    "https://mapcarta.com/W1409395227",
-    "https://mapcarta.com/W148082748",
-    "https://whc.unesco.org/en/statesparties/et/"
+    "https://www.openstreetmap.org/way/1409395227",
+    "https://www.openstreetmap.org/way/1409395228",
+    "https://www.openstreetmap.org/way/1409395229",
+    "https://commons.wikimedia.org/wiki/File:00-African-union-conference-center.JPG",
+    "https://commons.wikimedia.org/wiki/File:130724-M-EV637-334_(9359246687).jpg",
+    "https://commons.wikimedia.org/wiki/File:Abdou_Salam_Ndiath_(31).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       38.74407,
       9.00005
     ],
     "heading": 1.5707963267948966,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1409395227",
+    "source": "https://www.openstreetmap.org/way/1409395227",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap W1409395227 identifies the 2012 conference building. The separate mapped old headquarters and campus boundary lie west. The surveyed planning description places the office slab north of the four-level fan-shaped podium. Published exterior sources show the eastward arrival side. Native review is needed to fit the hall and tower together to their actual outlines and confirm grade."
+    "note": "Position and heading follow OpenStreetMap way 1409395227 with its parts 1409395228 (tower) and 1409395229 (hall). The mapped corners explain the July 2012 photograph within one pixel at the visible shell."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -67,7 +61,7 @@
             "metallic": 0
           },
           "stone": {
-            "graph": "stone_ashlar",
+            "graph": "stone_granite",
             "slot": "wall",
             "roughness": 0.85,
             "metallic": 0
@@ -75,20 +69,20 @@
           "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.45,
-            "metallic": 0.2
+            "roughness": 0.55,
+            "metallic": 0.12
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
             "roughness": 0.82,
-            "metallic": 0.08
+            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.31,
-            "metallic": 0.19
+            "roughness": 0.34,
+            "metallic": 0.1
           }
         }
       }
@@ -97,90 +91,106 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model represents the 2012 Tongji conference hall, podium and office slab. The earlier west-side headquarters, later institutions, visitor reception facilities and landscaping are separate context.",
-    "The model uses the widely documented 99.9 m main roof line. The 2011 AU preopening release also reports a 113.2 m overall tower height. The modeled façade, external crown, podium arc and hall position within the wider campus are approximate."
+    "The open photographs show the north side of the tower, the hall from the north, the tower entrance and one entrance front. The south and west outer walls, the second and third shell and the back of the tower follow the plan and repeat the parts that are visible.",
+    "The shell, rim and dome heights were measured on one distant photograph and are good to about 2 m. The heights of the last shell are an extension of the visible rise.",
+    "The low north-west part is drawn as a terrace because the 2012 photograph shows nothing standing there.",
+    "The 2011 release also reports 113.2 m for the tower with everything on it. The model stops at the 99.9 m roof line and shows no masts or roof plant."
   ],
   "qaCameras": [
     {
       "name": "hall-and-office",
       "position": [
-        138,
-        71,
-        161
+        176,
+        52,
+        -120
       ],
       "lookAt": [
-        20,
-        39,
-        0
+        8,
+        34,
+        -6
       ],
       "fov": 47
     },
     {
-      "name": "conference-disc",
+      "name": "from-the-north",
       "position": [
-        -92,
-        38,
-        113
+        430,
+        31,
+        -39.6
       ],
       "lookAt": [
-        5,
-        22,
-        1
+        40,
+        44,
+        -8
       ],
-      "fov": 54
+      "fov": 19
     },
     {
-      "name": "public-arrival",
+      "name": "entrance-front",
       "position": [
-        -22,
-        6.7,
-        76
+        26,
+        9,
+        110
       ],
       "lookAt": [
-        11,
-        20,
-        18
+        -30,
+        16,
+        36
       ],
-      "fov": 66
+      "fov": 48
     },
     {
-      "name": "podium-wings",
+      "name": "tower-foot",
       "position": [
-        -77,
-        140,
-        -102
+        104,
+        3,
+        52
       ],
       "lookAt": [
-        20,
-        32,
-        -7
+        60,
+        26,
+        12
       ],
-      "fov": 51
+      "fov": 58
+    },
+    {
+      "name": "ribbed-shells",
+      "position": [
+        -150,
+        62,
+        -104
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    151.8359832763672,
-    99.9000015258789,
-    124.0716552734375
+    141.01390075683594,
+    109.9000015258789,
+    110.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -74.29270935058594,
-      0,
-      -61.99165344238281
+      -68.41390228271484,
+      -10,
+      -54.900001525878906
     ],
     "max": [
-      77.54327392578125,
+      72.5999984741211,
       99.9000015258789,
-      62.08000183105469
+      55.5
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -201,10 +211,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2978,
-    "vertices": 5890,
+    "triangles": 15266,
+    "vertices": 30676,
     "materials": 5,
-    "bytes": 251040,
-    "sha256": "sha256:6e1a3f1b609a4d9bddefffe5974262a86fc0631369ff592850ad8e2cd534cd0f"
+    "bytes": 1290800,
+    "sha256": "sha256:875ca2507b68553feff3813eeecb5d20f9b2e9db9b8dcb37feac34c04441f295"
   }
 }

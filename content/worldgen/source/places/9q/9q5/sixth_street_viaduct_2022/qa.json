@@ -1,0 +1,162 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.sixth_street_viaduct_2022",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:95e802739f5741a56cf5461d00f10c5db9a37e289989e8c8fd6137c006b24e08",
+  "sourceHash": "sha256:bb9f8f7631658cc309cc9fcfbc6a56166a7a00d95545acf92eadb14b9c27af07",
+  "runtimeHash": "sha256:376383fecbd93f7873223abcce33c94053b43b3fc6f1de73504aefe456f4caf7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:11bf7673c30092366837fb8c0ca79cf6ba7ecba1b899aa69ff7e1c2b0d51165a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/full-ribbon.png",
+      "shots/river-tracks-and-arches.png",
+      "shots/east-helix.png",
+      "shots/freeway-gateway.png"
+    ],
+    "notes": "The old arches ended at the deck on straight forks, stood at even distances with a 125 m gap over the river, and the west approach hung in the air as a thin slab. Now the leaning ribs pass the edge of the deck and run on as curved legs that join in pairs on short piers, the hangers cross, cross beams show below the deck and the approach stands on the ground. No holes or stray faces show in the turntable or the close views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9f325e9528823ccdabbd8c9ded58e9e5fe7d0bdb1d023d335983c32efab3d27a",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/full-ribbon.png",
+      "shots/shared/river-tracks-and-arches.png",
+      "shots/shared/east-helix.png",
+      "shots/shared/freeway-gateway.png"
+    ],
+    "notes": "Warm gray concrete, darker roadway, dark hangers and steel fence separate clearly. The dark joints between legs and piers show in the view from below."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:de6618372793d7e866b2ab86f4e4e092e2058686df8543844321d1e3edb7b3d8",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/full-ribbon.png",
+      "medium-fi/river-tracks-and-arches.png",
+      "medium-fi/east-helix.png",
+      "medium-fi/freeway-gateway.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The rhythm of low and tall arches holds from closeup to skyline. At the skyline level the arches become polygons of a few straight pieces without hangers, which reads as the same bridge from afar."
+  },
+  "captureReportHash": "sha256:11bf7673c30092366837fb8c0ca79cf6ba7ecba1b899aa69ff7e1c2b0d51165a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole bridge: ten pairs of arches, legs and piers, deck and underside, hangers, fences, filled west approach, east helix and south ramp",
+    "notes": "Pier places were read from a public orthophoto and one photograph of the river span. Drawn from the camera of that photograph, the deck, the near arch and the two piers on the east bank fall on it; the tall arch behind stands about 40 pixels too far to the left."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four Commons photographs (Spaghettifier, CC BY-SA 4.0; Downtowngal, CC BY-SA 4.0), USGS NAIP orthophoto of 11 May 2022 (public domain), OpenStreetMap ways 1106895614 and 700357386."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:de6b1de560976e75716a5a499e0fc749a023884b6d344044ea80620786bfcc9d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:9f62203bcfaa6f3c99c934b19a67b4a14b21f320aa0108437b1c89cf1885d866",
+        "bytes": 72100,
+        "gzipBytes": 17540,
+        "triangles": 906,
+        "cpuBytes": 70668,
+        "gpuBytes": 70668,
+        "errorMeters": 16,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:dcb3dc40f4a783dfc0aa17d8d55c3cab433376c97177865ebb8f26d8f521137f",
+        "bytes": 289080,
+        "gzipBytes": 95248,
+        "triangles": 3678,
+        "cpuBytes": 282780,
+        "gpuBytes": 282780,
+        "errorMeters": 3.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8ca5c3266314bb3773adae43da1b08c3ab25ac5dbc5301678659f269bb5d9273",
+        "bytes": 1401044,
+        "gzipBytes": 433429,
+        "triangles": 15660,
+        "cpuBytes": 1397880,
+        "gpuBytes": 1397880,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:8ca5c3266314bb3773adae43da1b08c3ab25ac5dbc5301678659f269bb5d9273",
+        "bytes": 1401044,
+        "gzipBytes": 433429,
+        "triangles": 15660,
+        "cpuBytes": 1397880,
+        "gpuBytes": 1397880,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/river-tracks-and-arches.png, medium-fi/full-ribbon.png, medium-fi/street-late-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The places of the piers are uncertain by about four meters; on the south side the arches seem to end about eight meters further east than on the north side, but the model keeps the piers square to the deck.",
+    "The shape of the legs comes from one photograph of the river span and is repeated at all piers.",
+    "The abutment, the walls of the filled west approach and the posts of the ramps are assumed.",
+    "The park below the bridge is not modeled.",
+    "native-placement-review.json describes the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:95e802739f5741a56cf5461d00f10c5db9a37e289989e8c8fd6137c006b24e08",
+    "sourceHash": "sha256:bb9f8f7631658cc309cc9fcfbc6a56166a7a00d95545acf92eadb14b9c27af07",
+    "runtimeHash": "sha256:376383fecbd93f7873223abcce33c94053b43b3fc6f1de73504aefe456f4caf7",
+    "placementHash": "sha256:5b4577d493e129760326676e54834e849b3a45f8476885122bdbfa4d238906f1",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "los.angeles.sixth.street.viaduct",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:0ac83f5232718394457811eaa8e0c7edbee08e1e3a8673be989d608454ab3936",
+    "notes": "The record is unchanged. The deck follows the two mapped bridge ways and meets the streets at both ends. Rim dots over the ground are the deck, which stands up to 21 m above the river bed; the feet of the piers go 1.5 m below the lowest ground near them on the regional terrain. No generic building is inside. The streets, tracks and paths listed below the model pass under the deck."
+  }
+}

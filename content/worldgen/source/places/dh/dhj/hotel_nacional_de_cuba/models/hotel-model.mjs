@@ -155,44 +155,65 @@ function mainRanges(out, lod) {
   }
 }
 function lowRanges(out, lod) {
-  for (const [ring, top] of [
-    [entry, entranceTop],
-    [lowWing, lowWingTop],
-  ]) {
-    shell(out, 'wall', ring, foundationBottom, top, cream);
-    if (!lod) continue;
-    shell(out, 'trim', resize(ring, 1.013), top - 0.36, top + 0.1);
-    shell(out, 'deck', resize(ring, 0.996), top + 0.09, top + 0.19);
-    const sign = winding(ring);
-    for (let i = 0; i < ring.length; i++) {
-      const s = edge(ring[i], ring[(i + 1) % ring.length], sign);
-      if (s.len < 3.6) continue;
-      const bays = Math.max(1, Math.round(s.len / 4.1));
-      for (let j = 0; j < bays; j++) {
-        const u = (s.len * (j + 0.5)) / bays;
-        archPanel(out, s, u, 1.05, ring === entry ? 2.35 : 1.88, 3.55, lod);
-        if (ring === lowWing && lod > 1) window(out, s, u, 5.47, 1.27, 1.77, lod);
-      }
+  entryPortico(out, lod);
+  shell(out, 'wall', lowWing, foundationBottom, lowWingTop, cream);
+  if (!lod) return;
+  shell(out, 'trim', resize(lowWing, 1.013), lowWingTop - 0.36, lowWingTop + 0.1);
+  shell(out, 'deck', resize(lowWing, 0.996), lowWingTop + 0.09, lowWingTop + 0.19);
+  const sign = winding(lowWing);
+  for (let i = 0; i < lowWing.length; i++) {
+    const s = edge(lowWing[i], lowWing[(i + 1) % lowWing.length], sign);
+    if (s.len < 3.6) continue;
+    const bays = Math.max(1, Math.round(s.len / 4.1));
+    for (let j = 0; j < bays; j++) {
+      const u = (s.len * (j + 0.5)) / bays;
+      archPanel(out, s, u, 1.05, 1.88, 3.55, lod);
+      if (lod > 1) window(out, s, u, 5.47, 1.27, 1.77, lod);
     }
   }
-  const front = entry[1][1],
-    lo = Math.min(entry[1][0], entry[2][0]),
-    hi = Math.max(entry[1][0], entry[2][0]);
-  const stairCount = lod > 1 ? 5 : 3;
-  for (let i = 0; i < stairCount; i++) {
-    const a = front + 0.08 + (1.88 * i) / stairCount,
-      b = front + 0.08 + (1.88 * (i + 1)) / stairCount;
-    block(
-      out,
-      'trim',
-      lo + 0.4,
-      foundationBottom,
-      a,
-      hi - 0.4,
-      1.09 - (0.82 * i) / stairCount,
-      b,
-      warm,
-    );
+}
+function entryPortico(out, lod) {
+  // The dated photograph and licensed arrival close-up establish an open, curb-level portico.
+  // Only its footprint is measured. The arch and threshold use recorded generic dimensions.
+  const curb = 0.12;
+  const spring = 2.05;
+  const halfWidth = 2.5;
+  const ceiling = entranceTop - 0.36;
+  const sign = winding(entry);
+  shell(out, 'trim', entry, foundationBottom, curb, warm);
+  shell(out, 'trim', resize(entry, 1.013), ceiling, entranceTop + 0.1);
+  shell(out, 'deck', resize(entry, 0.996), entranceTop + 0.09, entranceTop + 0.19);
+  for (const i of [0, 2, 3]) {
+    const s = edge(entry[i], entry[(i + 1) % entry.length], sign);
+    panel(out, 'wall', s, 0, curb, s.len, ceiling, 0, cream);
+    if (lod && i !== 3) {
+      const bays = Math.max(1, Math.round(s.len / 4.1));
+      for (let j = 0; j < bays; j++)
+        archPanel(out, s, (s.len * (j + 0.5)) / bays, 1.05, 2.35, 3.55, lod);
+    }
+    if (i === 3) {
+      const back = { ...s, n: s.n.map((value) => -value), p: (u, y, d = 0) => s.p(u, y, -d) };
+      window(out, back, back.len / 2, curb, 3.8, 3.35, lod);
+    }
+  }
+  const front = edge(entry[1], entry[2], sign);
+  towerArch(out, front, curb, spring, ceiling, halfWidth, lod);
+  if (lod) {
+    const bay = front.len / Math.max(1, Math.round(front.len / 4.1));
+    for (const u of [bay / 2, front.len - bay / 2]) archPanel(out, front, u, 1.05, 2.35, 3.55, lod);
+    const centerU = front.len / 2;
+    const midpoint = front.p(centerU, curb, -0.115);
+    for (const u of [centerU - halfWidth, centerU + halfWidth]) {
+      const exterior = front.p(u, curb);
+      const normal = midpoint.map((value, axis) => value - exterior[axis]);
+      face(
+        out,
+        'trim',
+        [exterior, front.p(u, spring), front.p(u, spring, -0.23), front.p(u, curb, -0.23)],
+        normal,
+        warm,
+      );
+    }
   }
 }
 function towerArch(out, s, low, spring, top, halfWidth, lod) {

@@ -7,32 +7,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 59.6104,
-    "latitude": 36.29494
+    "longitude": 59.6104087,
+    "latitude": 36.2949244
   },
-  "visualBrief": "Angular low gray granite halls and a tapered high pedestal carry a dark bronze equestrian group within an open garden court.",
+  "visualBrief": "The tomb of Nader Shah as a tent in stone. A museum block of relief granite with a deep stone window grid carries on as an open hall: a folded concrete canopy of inverted triangles on pillars that turn from square to diamond, red stone walls behind them and a folded lantern roof over the grave. A short link leads to a sloped granite tower with the bronze group of Nader Shah on his rearing horse and three fighters. A garden terrace of rough granite blocks with wide stairs lies in front.",
   "size": [
-    57,
-    17.280000686645508,
-    46
+    61.71847152709961,
+    22.39609456062317,
+    42.85000038146973
   ],
   "actualBounds": {
     "min": [
-      -28.5,
-      0,
-      -23
+      -32.130001068115234,
+      -1.2000000476837158,
+      -21.6200008392334
     ],
     "max": [
-      28.5,
-      17.280000686645508,
-      23
+      29.588470458984375,
+      21.196094512939453,
+      21.229999542236328
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X northwest across the approach",
-    "front": "+Z southwest toward the public viewing side",
-    "origin": "Grade below the mapped mausoleum building center"
+    "longitudinal": "+X faces northeast along the canopy to the statue tower",
+    "front": "+Z faces southeast to the front stairs and the garden entrance",
+    "origin": "Center of the mapped halls at garden level"
   },
   "sourceFacts": {
     "address": "Shirazi Street, Mashhad",
@@ -40,7 +40,9 @@
     "completionYear": 1963,
     "sculptor": "Abolhassan Sadighi",
     "publishedEquestrianGroupHeightMeters": 6.5,
-    "knownMaterial": "local solid granite"
+    "knownMaterial": "local solid granite",
+    "towerHeightAboveGardenMeters": 14.2,
+    "hallHeightAboveTerraceMeters": 5.2
   },
   "sharedSurfaces": [
     {
@@ -49,12 +51,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -62,77 +64,116 @@
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "door",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://visitiran.ir/en/attraction/naderi-garden-museum",
-    "https://www.caoi.ir/en/projects/item/81-tomb-of-nader-shah-mashhad-houshang-seyhoun.html",
+    "https://commons.wikimedia.org/wiki/File:Nader_(15).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nader_(16).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nader_(7).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nader_(9).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nader_Shah_Mausoleum2024-04-07.jpg",
+    "https://commons.wikimedia.org/wiki/File:NaderShah_Tomb_Panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nader_Shah_Statue_in_Mashhad.jpg",
     "https://tripyar.com/iran/razavi-khorasan/mashhad/attractions/ancient-and-historical/museums/garden-complex-of-naderi-museum.html",
-    "https://commons.wikimedia.org/wiki/File%3ATombs_of_Nader_Shah_%2815%29.jpg",
-    "https://mapcarta.com/W217783287",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21809/12834.png",
-    "https://whc.unesco.org/en/statesparties/ir/"
+    "https://www.caoi.ir/en/projects/item/81-tomb-of-nader-shah-mashhad-houshang-seyhoun.html",
+    "https://www.wikidata.org/wiki/Q5957084",
+    "https://www.openstreetmap.org/way/217783287",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      59.6104,
-      36.29494
+      59.6104087,
+      36.2949244
     ],
-    "heading": -0.87,
+    "heading": 0.7436,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W217783287",
-    "note": "The mapped mausoleum way 217783287 anchors the larger garden display. Geotagged images show western and southern approaches. +Z uses a provisional southwest viewing direction. Retained z15 Terrarium pixels cover the tomb site; exact axes and wall points await confirmation."
+    "source": "https://www.openstreetmap.org/way/217783287",
+    "note": "OpenStreetMap way 217783287 maps the museum block, the tomb hall and the back hall; its sides fix the heading and its south corner is the corner of the museum block in the fitted photographs. The map leaves out the statue tower, which the photographs put 8.9 m beyond the hall on the same line."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The sculpture is a small newly modeled equestrian silhouette inspired by the historical memorial group. Individual facial features, gestures, and equipment are simplified.",
-    "Architecture represents immediate terraces, granite galleries and the pedestal. Paths, levels and outer garden buildings remain approximate.",
-    "Native contact and orientation of the precinct await review."
+    "The second hall behind the tomb is known only by its mapped outline; its walls repeat the relief stone of the museum block.",
+    "The relief of the granite is a regular random pattern of framed panels, not a copy of the single stones.",
+    "The figures of the bronze group are simplified; faces, harness and dress are not modeled.",
+    "The terrace west of the museum block and the side stairs are partly hidden by trees in the photographs and are approximate."
   ],
   "qaCameras": [
     {
-      "name": "granite-and-equestrian-profile",
+      "name": "stairs-hall-and-tower",
       "position": [
-        -10.1,
-        13.9,
-        23.7
+        -14,
+        1.7,
+        42
       ],
       "lookAt": [
-        -9.4,
-        13.9,
-        8.3
+        6,
+        6.5,
+        2
       ],
-      "fov": 42
+      "fov": 52
     },
     {
-      "name": "low-halls-and-pedestal",
+      "name": "museum-block-and-terrace",
       "position": [
-        22,
-        8,
-        29
+        -28,
+        4.4,
+        16
       ],
       "lookAt": [
         4,
-        9,
-        1
+        5,
+        -2
       ],
-      "fov": 66
+      "fov": 56
     },
     {
-      "name": "terraces-and-court",
+      "name": "tower-and-bronze-group",
       "position": [
-        21,
-        58,
-        -39
+        2,
+        2.2,
+        34
       ],
       "lookAt": [
-        0,
-        6,
+        20,
+        12.5,
+        6
+      ],
+      "fov": 36
+    },
+    {
+      "name": "link-from-the-garden",
+      "position": [
+        26,
+        1.7,
+        -24
+      ],
+      "lookAt": [
+        8,
+        7,
+        4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roofs-and-lantern",
+      "position": [
+        -34,
+        30,
+        40
+      ],
+      "lookAt": [
+        2,
+        3,
         0
       ],
-      "fov": 57
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -147,36 +188,35 @@
         "roughness": 0.93,
         "metallic": 0
       },
-      "granite": {
+      "stone": {
         "slot": "wall",
         "graph": "stone_granite",
-        "roughness": 0.89,
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "canopy": {
+        "slot": "door",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
         "metallic": 0
       },
       "roof": {
         "slot": "roof",
-        "graph": "stone_granite",
-        "roughness": 0.87,
+        "graph": "concrete_plain",
+        "roughness": 0.9,
         "metallic": 0
       },
       "bronze": {
         "slot": "trim",
-        "graph": "metal_bronze_cast",
-        "roughness": 0.61,
-        "metallic": 0.3
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#4c5851",
-        "name": "Recessed museum glass",
-        "roughness": 0.51,
-        "metallic": 0.12
-      },
-      "door": {
-        "slot": "door",
-        "localRef": "palette:#4b4339",
-        "name": "Dark gallery entrances",
-        "roughness": 0.67,
+        "localRef": "palette:#ffffff",
+        "name": "Dark museum glazing",
+        "roughness": 0.35,
         "metallic": 0.1
       }
     },
@@ -191,36 +231,78 @@
             "roughness": 0.93,
             "metallic": 0
           },
-          "granite": {
+          "stone": {
             "slot": "wall",
             "graph": "stone_granite",
-            "roughness": 0.89,
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "canopy": {
+            "slot": "door",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "stone_granite",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.9,
             "metallic": 0
           },
           "bronze": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.61,
-            "metallic": 0.3
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#4c5851",
-            "name": "Recessed museum glass",
-            "roughness": 0.51,
-            "metallic": 0.12
+            "localRef": "palette:#ffffff",
+            "name": "Dark museum glazing",
+            "roughness": 0.35,
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93,
+            "metallic": 0
           },
-          "door": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "canopy": {
             "slot": "door",
-            "localRef": "palette:#4b4339",
-            "name": "Dark gallery entrances",
-            "roughness": 0.67,
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark museum glazing",
+            "roughness": 0.35,
             "metallic": 0.1
           }
         }
@@ -231,10 +313,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2988,
-    "vertices": 6052,
+    "triangles": 15846,
+    "vertices": 47538,
     "materials": 6,
-    "bytes": 257292,
-    "sha256": "sha256:4fb1bf67395aefa69f8bd8772bd514c4f9f4b6509c90e91f9a8b7c89f47fa853"
+    "bytes": 1905280,
+    "sha256": "sha256:e07f4eee45365563c97bcbdd5eb2459929a4af3b0243198d7f32c6a851321580"
   }
 }

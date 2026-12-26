@@ -21,7 +21,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-17,261 triangles; 42,405 vertices; 8 material groups; 1,738,288 bytes. Native bounds: -65.497, 0.000, -33.200 to 68.560, 365.800, 30.857. Source hash: `sha256:e0d5fb852e0c300a5e12348d5b7189ac57d71cfdb8288e4090c917f144f570c6`.
+17,261 triangles; 42,405 vertices; 8 material groups; 1,738,304 bytes. Native bounds: -65.497, -1.300, -33.200 to 68.560, 365.800, 30.857. Source hash: `sha256:b3995286823d4569101f913dc64c2824483e2d1f0bb7b97e2f99be33c38a13c2`.
 
 {"up":"+Y","longitudinal":"+X towardSixthAvenue","front":"-Z retained theatre toward43rdStreet; tower canopy+X","origin":"Ground-contact center of mapped whole block"}
 

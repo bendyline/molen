@@ -39,6 +39,8 @@ The Grand Palace of Bangkok behind its white crenellated wall with forts and spi
 - https://commons.wikimedia.org/wiki/File:Gran_Palacio,_Bangkok,_Tailandia,_2013-08-22,_DD_57.jpg: Diego Delso, CC BY-SA 3.0, 2013-08-22. Halls and details of the temple and Chakri Maha Prasat.
 - https://commons.wikimedia.org/wiki/File:Gran_Palacio,_Bangkok,_Tailandia,_2013-08-22,_DD_62.jpg: Diego Delso, CC BY-SA 3.0, 2013-08-22. Halls and details of the temple and Chakri Maha Prasat.
 
+The review of 2026-12-24 and its photographs are in [open-review.md](reference-rights/open-review.md).
+
 ## Limitations
 
 - Heights come from one photograph and are good to about a metre; those of Dusit Maha Prasat, Phiman Rattaya, Borom Ratchasathit, Maha Monthien, Siwalai, Suthaisawan and the garden halls are estimated from aerial pictures and proportion.

@@ -1,18 +1,20 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.la_foncalada_oviedo",
-  "inputHash": "sha256:1069abd62162166116a5a448014474254372d16cae750b357f06049e00d01071",
-  "sourceHash": "sha256:327949933977d6e9939a2d7057f3d627d84da11a4b26d8ebf82fb098d3899056",
-  "runtimeHash": "sha256:7fdf4f329a2f4d341b4fdadb2fd0f2cb88177aac62c5e6286d39b728b7917c04",
+  "inputHash": "sha256:40c29e611a4e0a094f441a1cf169f0d77016bae9bae9bb60a391c4854175baa0",
+  "sourceHash": "sha256:e42682752b0cd75e73bca35297178e97c70ac99800d8d25d8afc7b56949f9bc2",
+  "runtimeHash": "sha256:0826e03ba433292446f8c0ac31f47c160233915329b603fad8f3c3c4c857438b",
   "reviewGroundY": -0.05,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:2e082889ce784e36bfa8c869c46f08511c6f2f7082cc52ba3f637cc30448e7f2",
-  "reflectionMode": "none",
+  "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:7fcb696e56825a6981b7471f3625dc492d5c0456908f7b433985f1335de21cd2",
+  "placementHash": "sha256:16e9eeaf6ceb49c9b3e53e2e7f3d981a75fe302fa5f76bb2293c0d094d2cdf98",
   "materialGraphs": {
+    "matgraph:molen.worldgen.material.concrete_boardformed": {
+      "path": "materials/concrete_boardformed.matgraph.json",
+      "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
+    },
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
       "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
@@ -33,311 +35,239 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6e5718f48d3c851bd82c856c2235c2f5b460fd6e59f65a336989dd08eaa346e9",
+      "hash": "sha256:f4da8d89b9050d11284dd524cf702ad989b3aa4ecf19c12f689f92ce0bd2f2ea",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8cac6f5bbc5e45f2aeb25239d8caf89678fde44b13dff43c7f1d1bc5c930fdf2",
+      "hash": "sha256:07520f13fe83b335b410802966e27d82824e622f4fdf64b08553b166ceb75083",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:53dcc2a2e094deef7067aebaa64c3f4d11849510d68e8b5a3613c987f9215d9c",
+      "hash": "sha256:c655a0a82050c8e37d4f5218c29dc5df2804b8e107765b193d032acc6a17d83b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:2bf707e4c19e48f16af9e7355662a95fce209e076e83b75b5469f87780bd85f1",
+      "hash": "sha256:e434f7bf5ebff54fa0fe7103d60d5812a1020ee9314d10500d066aa39b26c60b",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/stone-fountain-and-long-outflow.png",
-      "hash": "sha256:8b0d8194a6029b098ae21d967eadd3dbebbd0a22170eceb0c03e4bdea1bcc5c2",
+      "hash": "sha256:ad3bf32c5e888945b2e810ea38eabd94af79c6e7418344dc30fe84ceab63740d",
       "camera": {
         "name": "stone-fountain-and-long-outflow",
         "position": [
@@ -354,76 +284,58 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/open-barrel-vault-and-stone-cross.png",
-      "hash": "sha256:d39ea00691311a38fa125ee843f3d4167b3a1b3aaf243cf1acdc58d237e00b30",
+      "hash": "sha256:8dc22acfdd6df37c62ed06576caed3e5162bf0971440b2158a52d2ff8c08b875",
       "camera": {
         "name": "open-barrel-vault-and-stone-cross",
         "position": [
@@ -440,76 +352,58 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/rear-wall-stone-slabs-and-recess.png",
-      "hash": "sha256:f8ec5d8308eebd91aac003c159e8099927dd68fe9680a13d6ae882b1fb33a2ea",
+      "hash": "sha256:b0732e8c2b851d606bc493a1f78a40e12d37a4a5249929c8dc74427682d1f532",
       "camera": {
         "name": "rear-wall-stone-slabs-and-recess",
         "position": [
@@ -526,76 +420,58 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
-        "draws": 6,
-        "renderedTriangles": 1801
+        "draws": 7,
+        "renderedTriangles": 1501
       }
     },
     {
       "path": "shots/shared/bounded-archaeological-apron.png",
-      "hash": "sha256:339f936310491efc5f534f666804f2ac5f2bb93cfb1d2497a1e18d40e98920dc",
+      "hash": "sha256:e4755c18ad52558f072971d8b681bf6ee62205588c568d843a37f45e39b106fe",
       "camera": {
         "name": "bounded-archaeological-apron",
         "position": [
@@ -612,147 +488,53 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
-          215.80115128058344,
+          0,
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
+        "meshes": 6,
+        "triangles": 1499,
         "bounds": {
           "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
+            -4.103003025054932,
+            -2.200000047683716,
+            -4.876551628112793
           ],
           "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
+            8.138956069946289,
+            3.890000104904175,
+            3.512280225753784
           ]
         },
         "reviewGroundY": -0.05,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "37de59b6-0522-46f1-84cb-163fad86d350",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "095c9f9b-1eb8-44de-b968-b03fdc02bf51",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9ed66648-5732-4e6a-915c-ba918a2114e3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1bcfb171-de01-4521-a89d-e425df678b33",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c495a92c-d2d2-43cc-a69e-3fc1e51ef78b"
         },
         "loads": [
           "molen.worldgen.structure.la_foncalada_oviedo"
         ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
-        },
-        "draws": 6,
-        "renderedTriangles": 1801
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:cb15e188487f914c2b83d5d79031fdbd2e2442c2865860657df6e01a7bfebf1e",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.la_foncalada_oviedo",
-        "mode": "geographic-flat-terrain",
-        "placementId": "la-foncalada-oviedo",
-        "position": [
-          0,
-          215.80115128058344,
-          0
-        ],
-        "heading": 0,
-        "meshes": 5,
-        "triangles": 1799,
-        "bounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -4.123193740844727,
-            213.60115123289972,
-            -4.98639440536499
-          ],
-          "max": [
-            8.10594654083252,
-            219.69115138548761,
-            3.551978349685669
-          ]
-        },
-        "reviewGroundY": -0.05,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "96c5893f-dd75-4973-8480-c47fb724c31c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e0cfbc00-3ef4-49de-b0a4-1faedeba9e2f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "8b261b5a-8e72-4545-8461-a311b91511a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c62b1222-2399-4535-b9f1-9df4cd235951"
-        },
-        "loads": [
-          "molen.worldgen.structure.la_foncalada_oviedo"
-        ],
-        "selectionBounds": [
-          -5.846764456344379,
-          43.36472811400644,
-          -5.8451828080983566,
-          43.36587795744793
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "la-foncalada-oviedo"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 1,
-        "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "draws": 7,
-        "renderedTriangles": 1801
+        "renderedTriangles": 1501
       }
     }
   ],
@@ -762,10 +544,7 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": true,
-    "hiddenRestored": true,
-    "visibleOpen": false,
-    "visibleCapped": true,
+    "applicable": false,
     "unchanged": true
   },
   "errors": [],

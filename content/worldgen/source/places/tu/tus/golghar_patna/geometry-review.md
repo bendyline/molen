@@ -1,5 +1,7 @@
 # Golghar geometry review
 
+> 2026-12-24: the model was rebuilt from open photographs. The notes below describe the model before that; see [open review](reference-rights/open-review.md).
+
 The masonry dome, twin stairs and circular footing sit within the exact twenty-point W206486197 perimeter. The loading entrance faces the mapped eastern radial path, in keeping with the available east-side exterior reference. The nearest retained park path centerline clears the circular model by 3.45 m. Ashok Raj Path clears by 28.90 m. The 12 perimeter footings lie 0.77–4.64 m below ordinary displayed terrain, with the loading threshold 0.18 m above grade.
 
 The rotation toward the eastern approach, individual stair geometry and threshold are medium-fi estimates. Effective elevation resolution is zoom 13. The western side sits in higher standard ground. The park circulation and surrounding structures use their independent mapped features.

@@ -1,0 +1,96 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.montreal_museum_pavilion_for_peace",
+  "inputHash": "sha256:26d7dd62e123f1fb028f79123eef8027ef474312ee73bbe3a68250c2c71be625",
+  "sourceHash": "sha256:16af13d5d53060df2159f8dceada27ce1980ad0ad427b79d57d86bf8aa15c46e",
+  "runtimeHash": "sha256:2ec662bf894e052f158fff9f699636b3c696134e30e321ceebd27eb086ed2161",
+  "placementHash": "sha256:08e45cd88aac3cbc885fa30213264e12f568b21e5fc2a52232b4ed902f55dfb7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "montreal-museum-pavilion-for-peace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "montreal-museum-pavilion-for-peace",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 56.2,
+    "baseElevation": 49.92,
+    "groundAtAnchor": 49.92,
+    "siteGrades": [],
+    "planM2": 902,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.916,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/374066805",
+          "id": 35184746155637,
+          "areaM2": 826,
+          "covered": 1
+        },
+        {
+          "osm": "way/21347837",
+          "id": 35184393436669,
+          "areaM2": 1687,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/104104914",
+          "id": 35184476193746,
+          "areaM2": 146,
+          "covered": 0.09
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184774557815,
+        "osm": "way/402468983",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 30
+      },
+      {
+        "id": 35184413780599,
+        "osm": "way/41691767",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.37,
+      "gapP95": -0.19,
+      "gapMax": -0.12,
+      "zeroMin": -0.92,
+      "zeroP50": -0.05,
+      "zeroMax": 0.32,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 49.92,
+      "groundAtAnchor": 49.92,
+      "gapP50": -0.58,
+      "gapMax": -0.41,
+      "zeroMin": -1.58,
+      "zeroP50": -0.32,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "A cutout along the mapped pavilion, way/374066805 (826 m2), grown by 0.4 m, takes this building away. The plain setting was not used, because the anchor lies exactly on the wall shared with the row house way/104104914, so that this neighbor (146 m2, not part of the museum) could have gone too. It stays now, as does the Desmarais Pavilion on the other side. The model covers the whole mapped outline; overlap 0.92, centers 0.1 m apart, the rest is the veil of strips in front of the walls. The base meets the ground on all sides, 0.12 to 0.7 m deep, with the ground at most 0.9 m above the zero level at the west corner; on the regional terrain it is at least 0.41 m deep. The two service ways under it are tunnels."
+}

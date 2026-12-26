@@ -1,5 +1,7 @@
 # Gaddafi Stadium model and placement review
 
+> 2026-12-24: seats, brick arcade and the Far End building were redone from open sources. The notes below describe the model before that; see [open review](reference-rights/open-review.md).
+
 Approved for medium-fi preview on 2026-12-11. Five settled World Explorer views cover the sports district, the complete oval, the Jinnah End from field level, and the north and west approaches. [Preview](preview.png) · [Signed review](native-placement-review.json)
 
 The 2025 references show green lower seating, pale upper seating, red-brown exterior masonry, muted gray-green glazing and cool white floodlight frames. The model keeps those distinctions across distance and uses the shared concrete, masonry, metal and roof surfaces where their material pattern reads at street level. Stripes across the modeled outfield follow the mowing pattern. [Press photo](https://www.bhaskarenglish.in/sports/cricket/news/lahore-gaddafi-stadium-renovation-champions-trophy-2025-ready-confirms-pcb-pakistan-cricket-board-134425697.html) · [PCB construction photographs](https://cricketpakistan.com.pk/en/news/detail/watch-pcb-reveals-upgraded-gaddafi-stadium-ahead-of-champions-trophy-2) · [Six floodlight poles](https://www.dawn.com/news/1887242)

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.yi_sun_sin_bridge",
-  "inputHash": "sha256:31d909464423e5b76081a863e39286b699824541a2bb51c218655e1a69e1d5d7",
-  "placementHash": "sha256:32466a863a5b62e9758e69346ae1718e1e994a67b8e7034e5620e2d28e9cb5d1",
+  "inputHash": "sha256:7e265ca045a983802fd93b6cbb1b40875046651d44d1edc6f4551417fdf6c155",
+  "sourceHash": "sha256:07ddd0edeca2ba3439eac71fe99c3612a950b7e008fb44f833a3b711521d2154",
+  "runtimeHash": "sha256:d90d2f6ca4b620c70af98de9f3e9148df992a1eb3962115509488054bdff62b5",
+  "placementHash": "sha256:a5b84807852a817fe43453b498e069c0a7e9fcb5c3fa80eea46bae624e071b21",
   "entry": {
     "id": "yi.sun.sin.bridge",
     "title": "Yi Sun-sin Bridge",
@@ -58,5 +60,98 @@
     "source": "https://www.openstreetmap.org/way/643846203",
     "note": "One inspected VisitKorea picture confirms the tall inclined H towers, suspension line, narrow twin roadway and shoreline context. Standard viewer PMTiles paired bridge roads and bay agree with the retained near-north/south foundation-centred frame. Retain2260m suspended deck,1545m central span and2545m cable anchorage spacing; longer3794.742m map approach extent is separate. Source sea-level0m agrees with coarse mapped bay samples. Deck height/vertical curve, foundation pads, tides and terminal joins remain approximate; adjoining mainland/Myodo approach roads are supplied by the viewer and are outside this model. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval. Commercial imagery references were removed on 2026-12-15; the origin moved 9.9 m south onto the mapped south pylon island plus half the published main span."
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "yi.sun.sin.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "yi.sun.sin.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 89.7,
+    "baseElevation": 0,
+    "groundAtAnchor": 0,
+    "siteGrades": [],
+    "planM2": 89519,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184537133010,
+        "osm": "way/165044178",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 871
+      },
+      {
+        "id": 35184537133010,
+        "osm": "way/165044178",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 2069
+      },
+      {
+        "id": 35184537133010,
+        "osm": "way/165044178",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 1972
+      },
+      {
+        "id": 35184537133010,
+        "osm": "way/165044178",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 83
+      },
+      {
+        "id": 35184537133010,
+        "osm": "way/165044178",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 871
+      },
+      {
+        "id": 35184537133010,
+        "osm": "way/165044178",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 1851
+      },
+      {
+        "id": 35184537133019,
+        "osm": "way/165044187",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 937
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.7,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 76.37,
+      "gapP95": 84.93,
+      "gapMax": 85.05,
+      "zeroMin": -12.86,
+      "zeroP50": -0.01,
+      "zeroMax": 0,
+      "floatingRimShare": 0.87
+    }
+  },
+  "notes": "Both towers stand on the two mapped pylon islands and both mapped carriageways (ways 643846203 and 165044187, tagged as this bridge) run along the twin decks; near the south end the west carriageway bends toward the deck edge but stays inside the 29.1 m removal strip. The low overlap is right because a bridge is not a mapped building. The north anchorage and the two south blocks sit on land, where the ground rises up to 12.9 m above the datum, so they are embedded. The red rim, 87 percent and up to 85 m, is the suspended deck and the cables over the water, not a wall."
 }

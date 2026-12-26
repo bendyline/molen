@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.grunewald_tower",
   "inputHash": "sha256:3fbb289618a56b5049331811f6157a24dd455883ffaa11b513556977344eeb58",
-  "placementHash": "sha256:1fda5cec4a5faa86e2edfbf8454e2138d0a1997f4f7b22fc1918ab52cade140e",
+  "sourceHash": "sha256:f66ee5d9fe590d5112549852d8052a484af20126d657980bc0deace677c052cf",
+  "runtimeHash": "sha256:2880d6505d8814e6c2ab6ff0a1635236b0585db3bb78bd1bbf32a0185a031b15",
+  "placementHash": "sha256:5acdf9814f0b880ed87fcdecf4006591ea16bb94d4ec02289f88fc5b4707c669",
   "entry": {
     "id": "grunewald.tower",
     "title": "Grunewald Tower",
@@ -19,11 +21,77 @@
       "wikidata": "Q833787",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/23722446",
-    "note": "Native+Z is the Koenig Wilhelm I entrance, northeast at heading2.185851134577897rad. Exact-Q833787 mapped terrace square supplies measured axes; inspected Commons gallery labels Berlin Grunewaldturm.JPG as east and Grunewaldturm Gesamtansicht.jpg as west. East photograph pairs the Koenig inscription/black eagle with central and side stairs; the mapped OpenStreetMap stair parts (ways 1525010580, 1540043981, 1540043982, 1540043983, 1544079334) locate those stairs on the northeast forecourt side. Native−Z faces southwest toward Havel/restaurant. Bearing follows the mapped edge; nominal east/west captions are directional descriptions, not due-east claims. Static exterior and visible memorial hall using1899 architectural drawing,2007 mosaic,2008 east facade and2018 statue/portal details. Berlin official heights55m and36m observation floor,4m raised terrace. Original architectural master preserved; reviewed local master adds marble figure, four interior iron portraits, gold/blue eight-rib vault, opposite colored eagle shields, lower-turret foil recesses, paired back glazing, sparse photo-supported antenna equipment and two side flights; erroneous rear main staircase removed. Sculpture posture and broad relief/mosaic forms are medium-fi reconstructions, not measured likenesses or exact ornaments; inscriptions keep documented text through original line glyphs. Stair rises/runs, interior plinth/figure proportions, minor fittings and date-sensitive equipment remain photographic estimates. Hidden internal stair/rooms, detached restaurant, furniture/vegetation and current operations excluded. Terrain contact assumes locally level approach at lower stairs; host must fit terrain without embedding the4m platform. Exact mapped terrace controls position/orientation, not all exterior stair edges; footprint replacement is disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Native+Z is the Koenig Wilhelm I entrance, northeast at heading2.185851134577897rad. Exact-Q833787 mapped terrace square supplies measured axes; inspected Commons gallery labels Berlin Grunewaldturm.JPG as east and Grunewaldturm Gesamtansicht.jpg as west. East photograph pairs the Koenig inscription/black eagle with central and side stairs; the mapped OpenStreetMap stair parts (ways 1525010580, 1540043981, 1540043982, 1540043983, 1544079334) locate those stairs on the northeast forecourt side. Native−Z faces southwest toward Havel/restaurant. Bearing follows the mapped edge; nominal east/west captions are directional descriptions, not due-east claims. Static exterior and visible memorial hall using1899 architectural drawing,2007 mosaic,2008 east facade and2018 statue/portal details. Berlin official heights55m and36m observation floor,4m raised terrace. Original architectural master preserved; reviewed local master adds marble figure, four interior iron portraits, gold/blue eight-rib vault, opposite colored eagle shields, lower-turret foil recesses, paired back glazing, sparse photo-supported antenna equipment and two side flights; erroneous rear main staircase removed. Sculpture posture and broad relief/mosaic forms are medium-fi reconstructions, not measured likenesses or exact ornaments; inscriptions keep documented text through original line glyphs. Stair rises/runs, interior plinth/figure proportions, minor fittings and date-sensitive equipment remain photographic estimates. Hidden internal stair/rooms, detached restaurant, furniture/vegetation and current operations excluded. Terrain contact assumes locally level approach at lower stairs; host must fit terrain without embedding the4m platform. Exact mapped terrace controls position/orientation, not all exterior stair edges. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval. Commercial imagery references were removed on 2026-12-15. The northeast stair side now cites the mapped OpenStreetMap stair parts."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "grunewald.tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grunewald.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 125.2,
+    "baseElevation": 79.46,
+    "groundAtAnchor": 79.46,
+    "siteGrades": [],
+    "planM2": 688,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.777,
+      "modelOutsideMapped": 0.22,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/23722446",
+          "id": 35184395811278,
+          "areaM2": 534,
+          "covered": 1
+        },
+        {
+          "osm": "way/109902354",
+          "id": 35184481991186,
+          "areaM2": 606,
+          "covered": 0.05
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.3,
+      "gapP95": 1.4,
+      "gapMax": 1.59,
+      "zeroMin": -1.69,
+      "zeroP50": -0.3,
+      "zeroMax": 1.59,
+      "floatingRimShare": 0.31
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 78.97,
+      "groundAtAnchor": 78.97,
+      "gapP50": -0.3,
+      "gapMax": 1.64,
+      "zeroMin": -1.66,
+      "zeroP50": -0.3,
+      "zeroMax": 1.64,
+      "floatingRimShare": 0.32
+    }
+  },
+  "notes": "The mapped tower terrace (way 23722446, 534 m²) goes and the model stands on it with its square terrace, overlap 0.777, centres 1.2 m apart; the stairs toward the forecourt in the northeast are outside the mapped outline. The restaurant buildings on the west side stay and touch the terrace wall. The base does not fit the slope: the model has no foundation below its zero level, while the ground falls from 1.7 m above it at the entrance stairs to 1.6 m below it at the west corner. The terrace wall hangs 0.5 to 1.6 m free along the southwest and northwest sides (31 % of the rim), and the lower stairs on the northeast side are covered by up to 1.6 m. Both terrains agree on the slope. The wall should go about 2.2 m deeper and the stairs should follow the ground."
 }

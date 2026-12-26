@@ -1,0 +1,448 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "penglai_b3_warehouse",
+  "assetId": "molen.worldgen.structure.penglai_b3_warehouse",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "placementId": "penglai-b3-warehouse",
+  "status": "passed",
+  "placementHash": "sha256:a10815309700f7b051152e0587934b13513f0502373a18f66187b0273b6ffda8",
+  "priorPlacementHash": "sha256:66fe653d7b67d03b34a56e7a253c5c88f01c46586af7e71287f5cb112a1cb745",
+  "inputHash": "sha256:43f964dda16d925f97c08d3bcd9d57a719caf15b20042a20f5184b3d0b1e2039",
+  "sourceHash": "sha256:aa67e6ee06a40460520d8755bf6effd70cd476b9b29896ae9f4ef4736bbed01d",
+  "runtimeHash": "sha256:347aafb356ebabe8e775001c489852b5c562104d546640228483e3797b73301b",
+  "firstModelCheck": "e8c8ad6625db30a5",
+  "currentModelCheck": "e8c8ad6625db30a5",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "exactVerticalSurvey": false,
+  "terrainBasis": "reference-rights/penglai-placement.md",
+  "gradeSites": [
+    "Penglai railway yard ground",
+    "Penglai warehouse paving grade"
+  ],
+  "apron": "penglai-loading-yard-2",
+  "mapGeometryHash": "sha256:83edf4fe7208e255f49144155f59e209ba182e276def45c7f8d8737555ddf5d9",
+  "footprint": {
+    "status": "passed",
+    "source": "https://www.openstreetmap.org/way/203314724/history/4",
+    "license": "OpenStreetMap contributors, ODbL 1.0",
+    "mapFile": "native-map/whole-warehouse-and-context.json",
+    "controlCount": 4,
+    "projectedControlResidualM": 0.000021096848843674068,
+    "areaM2": 1433.319,
+    "maskBasis": "OpenStreetMap contributors, ODbL way 203314724 v4 with the matching High outline from the local Protomaps archive from 17 December 2026. Include a 5 mm numerical margin in the local metric frame. The Economy map merges this row. Split only that proxy halfway across the gaps between mapped buildings.",
+    "independentOverlapM2": 0,
+    "neighbourOverlapM2": 0,
+    "frame": "Ground metres in the original map frame. Residuals describe numerical agreement with the archived way, not surveyed accuracy."
+  },
+  "references": [
+    {
+      "source": "https://www.openstreetmap.org/way/203314724/history/4",
+      "license": "OpenStreetMap contributors, ODbL 1.0",
+      "use": "Warehouse footprint and heading"
+    },
+    {
+      "source": "https://build.protomaps.com/20261217.pmtiles",
+      "license": "Protomaps with OpenStreetMap contributors, ODbL 1.0",
+      "use": "Building proxies and path controls"
+    },
+    {
+      "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "license": "Mapzen terrain, open source tiles with attribution by provider",
+      "tiles": [
+        {
+          "z": 14,
+          "files": [
+            {
+              "path": "world-14.pmtiles",
+              "bytes": 127453,
+              "sha256": "dad5002547be16f2b5b6f4f97a9a30ebf00dcf4778226231b91e0e9951b08bf3"
+            },
+            {
+              "path": "elevation-14.pmtiles",
+              "bytes": 154114,
+              "sha256": "6213fc0a9eca4042e19c4183a7426e6b6d94100c0a05ff24010f99cc6534e99a"
+            }
+          ],
+          "source": "https://build.protomaps.com/20261217.pmtiles"
+        },
+        {
+          "z": 15,
+          "files": [
+            {
+              "path": "world.pmtiles",
+              "bytes": 1228912,
+              "sha256": "8e3f82f8f615070ffb36a5680e0a59838d6530c2d24da0e22a696b33810106f8"
+            },
+            {
+              "path": "elevation.pmtiles",
+              "bytes": 668920,
+              "sha256": "8e0e7e47d76f4cf84eecd0942f2a6eb359d72483c0601bc6e7bf850731066465"
+            }
+          ],
+          "source": "https://build.protomaps.com/20261217.pmtiles"
+        }
+      ]
+    },
+    {
+      "source": "https://data.gov.tw/dataset/35430",
+      "license": "Taiwan Open Government Data License 1.0",
+      "use": "Warehouse yard estimate",
+      "record": "reference-rights/penglai-placement.md"
+    }
+  ],
+  "terrainSurvey": {
+    "provider": "Taiwan Ministry of the Interior, Department of Land Administration",
+    "source": "https://data.gov.tw/dataset/35430",
+    "readOn": "2026-12-23",
+    "license": "Taiwan Open Government Data License 1.0",
+    "sha256": "sha256:8dba195ee10138028b39c433e8cabcb1ff442ab27b615deb7fff4eb295462ade",
+    "localMedianM": 3
+  },
+  "inspection": "Current World Explorer captures on the 2015-11-29 preview date compare the original roofs with corrected roof, loading face and side views in Economy and High. The approach envelope includes adjacent transport surfaces up to 2.5 m out. For door contact, use contactScreen, which follows the actual wall taper. At each shutter the near rays are 0.17 and 0.23 m out. At each gable they are 0.13 and 0.26 m out. Other rays extend to 0.65 m. Offset is the visible surface minus the sill. Signed metres are relative to the nominal floor. Negative values indicate exposed plinth. The review covers a closed exterior. It does not establish accessible routes, surveyed 2015 levels or measured facade details.",
+  "networkReview": {
+    "basis": "Before and after numerical controls along the same native roads and light rail, including the transition outside the eight footprints. The local road surfaces follow the corrected terrain. Peak gradients are dimensionless. The affected positive terrain grid samples compare physical heights to the 2016 DTM. The street, track and yard views check the resulting joins. Neighboring buildings follow the revised ground. With grades held fixed, the cuts retained all sampled independent roofs with less than 1 cm of vertical difference and unchanged ground readings. The terrain correction changes some absolute roof and road heights by several metres. Railway gauge and equipment come from the shared map layer and are outside these building models.",
+    "samples": [
+      {
+        "level": 14,
+        "probes": 834,
+        "independentRoofs": 8,
+        "retained": 8,
+        "changedWaterPresence": 0,
+        "neighborTopChangeM": [
+          -2.196,
+          1.155
+        ],
+        "areaSamples": 239,
+        "terrainMeanErrorBeforeAfterM": [
+          2.608,
+          0.842
+        ],
+        "maxSurfaceShiftM": 5.445,
+        "maxPhysicsShiftM": 7.727,
+        "slopes": [
+          {
+            "class": "major_road",
+            "lines": 5,
+            "peakPhysicalSlopeBeforeAfter": [
+              0.134,
+              0.09
+            ],
+            "peakVisibleSlopeBeforeAfter": [
+              0.09,
+              0.029
+            ]
+          },
+          {
+            "class": "minor_road",
+            "lines": 19,
+            "peakPhysicalSlopeBeforeAfter": [
+              0.171,
+              0.144
+            ],
+            "peakVisibleSlopeBeforeAfter": [
+              0.172,
+              0.07
+            ]
+          },
+          {
+            "class": "rail",
+            "lines": 11,
+            "peakPhysicalSlopeBeforeAfter": [
+              0.212,
+              0.075
+            ],
+            "peakVisibleSlopeBeforeAfter": [
+              0.154,
+              0.048
+            ]
+          }
+        ],
+        "matchedViews": [
+          {
+            "name": "precinct",
+            "before": "sha256:9e9d7c03a29bf03302808d958fbdb3c28860a8e37d5b5e9d3aa1215ade3f4c28",
+            "trial": "sha256:0b3d1594e77f69cbedec4ffa9cbb83290b5a3e4115157a7437cc75021a5f2b88"
+          },
+          {
+            "name": "tram",
+            "before": "sha256:9a57a764166cd5d912af6a782cb30e9ef8b29a90d33c959bfdc1035c4a48bb0c",
+            "trial": "sha256:e91f317bab44c4befc2f787d90f7b48b333e4d1ec0a87f6219283df0d8a90506"
+          },
+          {
+            "name": "bend",
+            "before": "sha256:ff7cc3d7d7e05dfc33f23d1a1accd519274be8de6ada07a217d14f3db8038943",
+            "trial": "sha256:cd253c09c2f632dc683ce0d8021dd8b47f68e2e93d2378f1caeb10550b56f8ab"
+          }
+        ],
+        "gradeOnlyView": "sha256:8c4c7e62cd40959daedcb1d6fa120aed72f09c98e4d6442e63ea0f4dcc725045",
+        "maxRoofChangeFromCutM": 0.0022502408697153697
+      },
+      {
+        "level": 15,
+        "probes": 1057,
+        "independentRoofs": 15,
+        "retained": 15,
+        "changedWaterPresence": 0,
+        "neighborTopChangeM": [
+          -6.595,
+          2.141
+        ],
+        "areaSamples": 276,
+        "terrainMeanErrorBeforeAfterM": [
+          2.496,
+          0.945
+        ],
+        "maxSurfaceShiftM": 7.268,
+        "maxPhysicsShiftM": 7.647,
+        "slopes": [
+          {
+            "class": "major_road",
+            "lines": 5,
+            "peakPhysicalSlopeBeforeAfter": [
+              0.205,
+              0.093
+            ],
+            "peakVisibleSlopeBeforeAfter": [
+              0.171,
+              0.065
+            ]
+          },
+          {
+            "class": "minor_road",
+            "lines": 19,
+            "peakPhysicalSlopeBeforeAfter": [
+              0.192,
+              0.14
+            ],
+            "peakVisibleSlopeBeforeAfter": [
+              0.227,
+              0.124
+            ]
+          },
+          {
+            "class": "rail",
+            "lines": 45,
+            "peakPhysicalSlopeBeforeAfter": [
+              0.218,
+              0.152
+            ],
+            "peakVisibleSlopeBeforeAfter": [
+              0.246,
+              0.088
+            ]
+          }
+        ],
+        "matchedViews": [
+          {
+            "name": "precinct",
+            "before": "sha256:c8554dbca6aad48a633bf23e1f23b1bb01630e956a26f4177dd296bf6d5fbf2f",
+            "trial": "sha256:ec03df53b816f79516e5c52b10fbca10a57b54200a4ff0176c3c66afe1ddd3aa"
+          },
+          {
+            "name": "tram",
+            "before": "sha256:77106eb6dda0ddb493b369ca72a3b22bab25d427b36a0fc968b6b523705bc0a1",
+            "trial": "sha256:a86c06b3e0f1532bceaca707473dd21007baceca0143358eec27b690680d4694"
+          },
+          {
+            "name": "bend",
+            "before": "sha256:942e13446ed481b49afbbbbe52694a8740c6ffcc0682153ca8268357faa23f16",
+            "trial": "sha256:c7355b708fca26eb5a3727d4d9796da5e2c67fa0e72b8d6be909e01d3bd2e34e"
+          }
+        ],
+        "gradeOnlyView": "sha256:8ae64991adf0b4d33c706e22beb5a52e571d18ce128181268818f3ccf1622b85",
+        "maxRoofChangeFromCutM": 0.008263144066500416
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "contactScreen": {
+        "count": 120,
+        "offsetM": [
+          -0.086,
+          -0.074
+        ],
+        "atFaceM": [
+          -0.085,
+          -0.074
+        ],
+        "highestLayer": "semantic:landcover",
+        "highestAt": "end1"
+      },
+      "baseline": [
+        {
+          "name": "penglai_b3_warehouse-roof",
+          "sha256": "sha256:12cf5b025ebf58b2b794b6697349a7e80e20e2742802658f9086040d22dbf18b"
+        }
+      ],
+      "priorInteriorProxies": 929,
+      "wallProxies": 0,
+      "priorWallProxies": 85,
+      "priorVisibleCoverM": 1.088,
+      "portalM": [
+        -0.084,
+        -0.074
+      ],
+      "rollerM": [
+        -0.086,
+        0.131
+      ],
+      "mode": "economy",
+      "level": 14,
+      "images": [
+        {
+          "name": "penglai_b3_warehouse-roof",
+          "sha256": "sha256:0b227d63f69d95ee3a30e5bac3e79ae50a382b0ca9f6c9c108b40867eabc3794",
+          "triangles": 3046
+        },
+        {
+          "name": "penglai_b3_warehouse-entry",
+          "sha256": "sha256:c007f139077971216ab564a45f10a6350a51a78d1a41e0f9d935af4f979e3396",
+          "triangles": 5478
+        },
+        {
+          "name": "penglai_b3_warehouse-side",
+          "sha256": "sha256:79d3d29ba9aed1201d178c74c3c626cf13bccdfe94881b3e7d76e3e42b3938e9",
+          "triangles": 5478
+        }
+      ],
+      "before": "sha256:12cf5b025ebf58b2b794b6697349a7e80e20e2742802658f9086040d22dbf18b",
+      "oldFloorM": -2.263,
+      "newFloorM": 3.25,
+      "priorWallM": [
+        0.588,
+        2.171
+      ],
+      "priorEntryM": [
+        0.632,
+        2.1
+      ],
+      "wallM": [
+        -0.128,
+        -0.071
+      ],
+      "entryM": [
+        -0.086,
+        0.131
+      ],
+      "minimumFoundationCoverM": 0.372,
+      "surfaceSamples": 96,
+      "approachSamples": 90,
+      "insideCount": 929,
+      "duplicateRoofs": 0,
+      "retainedPeers": 0,
+      "previousPeers": 0,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.25,
+        -0.25
+      ],
+      "physicalWallM": [
+        -0.25,
+        -0.25
+      ],
+      "physicalCoverM": 0.25,
+      "physicalPriorCoverM": -0.081,
+      "cornerM": null,
+      "priorApproachProxies": 33,
+      "neighborHeightChange": null
+    },
+    {
+      "contactScreen": {
+        "count": 120,
+        "offsetM": [
+          -0.071,
+          -0.07
+        ],
+        "atFaceM": [
+          -0.071,
+          -0.07
+        ],
+        "highestLayer": "semantic:landcover",
+        "highestAt": "-1:5"
+      },
+      "baseline": [
+        {
+          "name": "penglai_b3_warehouse-roof",
+          "sha256": "sha256:86e5644f57a1c6ca771af20c406f7672386be823c29bbfe285413996b07f07f5"
+        }
+      ],
+      "priorInteriorProxies": 929,
+      "wallProxies": 0,
+      "priorWallProxies": 95,
+      "priorVisibleCoverM": 0.607,
+      "portalM": [
+        -0.07,
+        -0.07
+      ],
+      "rollerM": [
+        -0.071,
+        0.144
+      ],
+      "mode": "high",
+      "level": 15,
+      "images": [
+        {
+          "name": "penglai_b3_warehouse-roof",
+          "sha256": "sha256:3c159da266ffb05d2db8bc725b320e05f2c7186f22dc668a9f335e9c3ca541b0",
+          "triangles": 3046
+        },
+        {
+          "name": "penglai_b3_warehouse-entry",
+          "sha256": "sha256:8b103b0bff6dc73c7b91b44e850a2a8b96e89e2ca04beb72957240469809c074",
+          "triangles": 5478
+        },
+        {
+          "name": "penglai_b3_warehouse-side",
+          "sha256": "sha256:b953421f7776ba4e274d4423408522c0ff6607e072ecc1f1a5e4e207082bfe06",
+          "triangles": 5478
+        }
+      ],
+      "before": "sha256:86e5644f57a1c6ca771af20c406f7672386be823c29bbfe285413996b07f07f5",
+      "oldFloorM": -2.301,
+      "newFloorM": 3.25,
+      "priorWallM": [
+        0.107,
+        5.013
+      ],
+      "priorEntryM": [
+        0.227,
+        4.062
+      ],
+      "wallM": [
+        -0.071,
+        -0.07
+      ],
+      "entryM": [
+        -0.071,
+        0.144
+      ],
+      "minimumFoundationCoverM": 0.429,
+      "surfaceSamples": 96,
+      "approachSamples": 90,
+      "insideCount": 929,
+      "duplicateRoofs": 0,
+      "retainedPeers": 0,
+      "previousPeers": 0,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.25,
+        -0.25
+      ],
+      "physicalWallM": [
+        -0.25,
+        -0.25
+      ],
+      "physicalCoverM": 0.25,
+      "physicalPriorCoverM": -0.07,
+      "cornerM": null,
+      "priorApproachProxies": 30,
+      "neighborHeightChange": null
+    }
+  ],
+  "notes": "The pitched B3 roof and the tapered lane beside B4 read separately in both modes. The roller shutter sits just above pale paving. The narrow lane remains an approximate exterior gap. The west-facing finish appears dark in shadow."
+}

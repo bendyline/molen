@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.gran_teatro_nacional_guatemala",
+  "inputHash": "sha256:56554475a65f268e98a0522ae3399fe9ac0d7e04579a8c594d023e0714a8a5d0",
+  "sourceHash": "sha256:c804d9ad4514b6b45e76a62ec423c3583bf7da29917c40a3c0a5407f414e5d81",
+  "runtimeHash": "sha256:2f2288cb43bff6f01acd8d68c8dbb46820ccf5c49edfdba5dbc30f98ebf21565",
+  "placementHash": "sha256:b242860a0a088a7351e126de302d35f3b1dec83aa506072c7bdafacd3ccb3837",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "gran.teatro.nacional.guatemala",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gran.teatro.nacional.guatemala",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 172.5,
+    "baseElevation": 1525.09,
+    "groundAtAnchor": 1521.89,
+    "siteGrades": [],
+    "planM2": 7887,
+    "footprint": {
+      "mappedIdentity": "way/608486878",
+      "overlapIoU": 0.939,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 2.6,
+      "buildings": [
+        {
+          "osm": "way/608486878",
+          "id": 35184980575710,
+          "areaM2": 7835,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185764521431,
+        "osm": "way/1392432599",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 37
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.16,
+      "gapP95": -3.95,
+      "gapMax": 6,
+      "zeroMin": -0.15,
+      "zeroP50": 3.82,
+      "zeroMax": 9.23,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1524.54,
+      "groundAtAnchor": 1521.34,
+      "gapP50": -9.22,
+      "gapMax": 5.67,
+      "zeroMin": -1.67,
+      "zeroP50": 2.75,
+      "zeroMax": 6.4,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The model lies on the mapped outline with an overlap of 0.94 and faces the plaza with its fountains in the north; the generic building goes. The base stands 3.2 m above the terrain at the anchor, because the plaza is higher than the middle of the site. The steps meet the world terrain within a few tenths of a metre, while on the regional terrain the ground covers the lower steps by up to 1.6 m. The rear walls reach down to the ground, which lies 3 to 9 m lower there. The few marked points are the undersides of the two front corners, which overhang in reality. The mapped driveway below the entrance is a tunnel and stays hidden."
+}

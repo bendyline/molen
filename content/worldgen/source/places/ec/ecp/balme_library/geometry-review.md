@@ -1,16 +1,10 @@
 # Balme Library geometry review
 
-The south-facing clock tower, pale library wings and red roofs follow the retained campus plan. The three interior courtyards remain open to the sky. The main steps meet native grade and the independent library extension, campus roads and both fountains remain in place.
+The model was rebuilt in December 2026. The older one had a plain box for the clock tower, hipped roofs and an outline about four meters west of the mapped building.
 
-The clock-tower height, individual window bays, roof ridges and steps use medium-fi exterior proportions. World Explorer supplies the campus vegetation and courtyard ground from its retained map data.
+- Outline, courts and the square of the main tower roof come from OpenStreetMap relation 7304886 as redrawn in November 2026.
+- The tower is a white block with seven openings a side under a flared pyramid roof, a second roof over a small storey, a balcony, the clock stage with four dials, a louvred stage and a mast.
+- All ranges have gabled roofs; the wing ends show brown boarding over three shutters and a small tiled canopy.
+- The floor stands at the grade before the entrance. The ground falls to the north, so a stone plinth shows there.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 770 |
-| district | 1542 |
-| street | 3398 |
-| closeup | 3614 |
-
-Source sha256:03af0a3c0911bda1f665eab51a64ffe2910a7bce2d6c09807eeee0174cafd703. Runtime sha256:a384d9cda5055c9fdbf44d68f8e7109136b8ae13aba5421a8fb8b8ae4c73206e.
-
-[Native geographic placement review](native-placement-review.json)
+[Placement review](native-placement-review.json)

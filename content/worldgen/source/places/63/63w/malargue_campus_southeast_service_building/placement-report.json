@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.malargue_campus_southeast_service_building",
+  "inputHash": "sha256:c849e2fe07e08bbaaa4509d28938b41e7faa124dd95c5e3d1643702693e5bddf",
+  "sourceHash": "sha256:15a8da21a76d6718b6833526d0793c9137e632d90f3e74b0906583ef1efac509",
+  "runtimeHash": "sha256:29d6f234f5d88492205b31556f5d85a174313e60d5fe0e64d91d831d86bc6b67",
+  "placementHash": "sha256:41915fd9bdac40af651d376f836bbb05b31fd27d4060e1b32ceff6cc96b74353",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "malargue-campus-southeast-service-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "malargue-campus-southeast-service-building",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1419.8,
+    "groundAtAnchor": 1419.8,
+    "siteGrades": [],
+    "planM2": 59,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.96,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/89717915",
+          "id": 35184461806747,
+          "areaM2": 57,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.39,
+      "gapP95": -0.22,
+      "gapMax": -0.18,
+      "zeroMin": 0,
+      "zeroP50": 0.21,
+      "zeroMax": 0.42,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1419.69,
+      "groundAtAnchor": 1419.69,
+      "gapP50": -0.52,
+      "gapMax": -0.17,
+      "zeroMin": -0.32,
+      "zeroP50": 0.08,
+      "zeroMax": 0.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped building way 89717915 (57 m²) goes and the model stands on the same nearly square plan, overlap 0.96, centres 0.1 m apart. The two larger neighbors to the west keep their mapped blocks, and the service road ends about 3 m west of the wall. The ground lies between floor level and 0.42 m below it, and the base ends at least 0.18 m under the ground on every side (0.17 m on the regional terrain). Use and door side of this shed are not known from open sources."
+}

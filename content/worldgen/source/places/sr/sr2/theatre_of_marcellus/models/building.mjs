@@ -16,7 +16,7 @@ import { abox, fan, fbox, lathe, opening, outwardRing, quad4, rgb, roundArch, tr
 
 export const surfaces = {
   travertine: { slot: 'wall', graph: 'stone_travertine', roughness: 0.92 },
-  peperino: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.94 },
+  peperino: { slot: 'wall', graph: 'stone_travertine', roughness: 0.94 },
   brick: { slot: 'wall', graph: 'brick_longformat', roughness: 0.95 },
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
   tile: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.9 },
@@ -28,9 +28,9 @@ export const surfaces = {
 const STONE = rgb('cbc3b3'),
   STONE2 = rgb('d8d0c1'),
   WORN = rgb('aaa191'),
-  BROWN = rgb('908371'),
-  BROWN2 = rgb('9f917d'),
-  TUFA = rgb('907c69'),
+  BROWN = rgb('958874'),
+  BROWN2 = rgb('9d907b'),
+  TUFA = rgb('665343'),
   BRICK = rgb('a08f80'),
   BRICK2 = rgb('b3a392'),
   RED = rgb('a58c7a'),
@@ -196,7 +196,6 @@ function bay(out, detail, b, storey) {
       z = s < 0 ? m - o.half + 0.1 : m + o.half + 0.55;
     fbox(out, slot, F, a, z, o.spring - 0.32, o.spring, -DEPTH + 0.2, old ? 0.1 + 0.1 * dice(b * 7 + s) : 0.16, old ? WORN : BROWN2, { bottom: true });
   }
-  if (storey === 0 && detail > 2 && b % 3 !== 1) for (let i = 0; i < 9; i++) beam(out, 'dark', F.P(m - 1.1 + i * 0.275, -0.3, -1.6), F.P(m - 1.1 + i * 0.275, 2.5, -1.6), 0.06, 0.06, DARK);
   if (storey === 1 && b > 5 && b < 9) for (const y of [10.6, 11.15]) beam(out, 'dark', F.P(m - 1.2, y, -0.5), F.P(m + 1.2, y, -0.5), 0.07, 0.07, DARK);
   entablature(out, detail, F, b, storey, old, slot);
   if (detail < 3) return;
@@ -302,6 +301,12 @@ function body(out, detail) {
       }
     }
     quad4(out, slot, P(R + (old ? 0 : 0.4), b, 19.06), P(R + (old ? 0 : 0.4), e, 19.06), P(BACK, e, 19.06), P(BACK, b, 19.06), old ? WORN : shade(BROWN, 0.9));
+    // Past the end of the palace the terrace needs an inner wall of its own towards the garden.
+    const q = Math.max(b, LAST);
+    if (e > q) {
+      const I = inward(q, BACK, e - q);
+      flat(out, 'plaster', I, 0, I.length, -2.6, 19.06, 0, PALE);
+    }
     if (deep) continue;
     const F = chord(b, WALK);
     flat(out, 'plaster', F, 0, F.length, -2.6, 19.05, 0, DEEP);
@@ -357,9 +362,11 @@ function palace(out, detail) {
     quad4(out, 'tile', P(Q[0][0], b, Q[0][1]), P(Q[0][0], e, Q[0][1]), P(Q[1][0], e, Q[1][1]), P(Q[1][0], b, Q[1][1]), shade(TILE, 0.96 + 0.08 * dice(b)));
     quad4(out, 'tile', P(Q[2][0], e, Q[2][1]), P(Q[2][0], b, Q[2][1]), P(Q[1][0], b, Q[1][1]), P(Q[1][0], e, Q[1][1]), shade(TILE, 0.94 + 0.08 * dice(b + 9)));
     quad4(out, 'tile', P(Q[2][0], b, EAVES - 0.04), P(Q[2][0], e, EAVES - 0.04), P(Q[0][0], e, EAVES - 0.04), P(Q[0][0], b, EAVES - 0.04), CORNICE);
+    // Nine rolls a bay; the short piece past the last bay takes its share only.
+    const rolls = Math.max(1, Math.round(9 * w));
     if (detail > 2)
-      for (let i = 0; i < 9; i++) {
-        const t = b + (w * (i + 0.5)) / 9;
+      for (let i = 0; i < rolls; i++) {
+        const t = b + (w * (i + 0.5)) / rolls;
         beam(out, 'tile', P(UP + 0.68, t, EAVES + 0.08), P(49.4, t, RIDGE + 0.06), 0.16, 0.12, shade(TILE, i % 2 ? 1.08 : 0.92));
       }
   }
@@ -588,7 +595,7 @@ function ranges(out, detail) {
     facing(out, 'tile', [E(2), ra, rb], up, shade(TILE, 0.95));
     facing(out, 'tile', [E(1), E(2), rb], up, shade(TILE, 1.05));
     facing(out, 'tile', [E(3), E(0), ra], up, shade(TILE, 1.05));
-    facing(out, 'tile', e.map(([x, y, z]) => [x, y - 0.04, z]), [0, -1, 0], CORNICE);
+    facing(out, 'tile', e, [0, -1, 0], CORNICE);
     if (detail > 2)
       for (const [p, q] of [[ra, rb], [E(0), ra], [E(3), ra], [E(1), rb], [E(2), rb]]) beam(out, 'tile', [p[0], p[1] + 0.05, p[2]], [q[0], q[1] + 0.05, q[2]], 0.3, 0.22, shade(TILE, 1.08));
     if (detail > 1) {
@@ -621,16 +628,21 @@ function undercroft(out, detail, F, K) {
   }
 }
 
-/** The two small gardens on the mound, with their trees. */
+/** The two small gardens on the mound, with their trees. The edges run in under the ranges and the curved palace. */
 function gardens(out, detail) {
   const beds = [
     [[-36.5, -23], [-20, -18.5], [-12, -17], [-18.5, 1], [-40, -5]],
-    [[-9, 11], [-7, 4], [-3, -3], [2, -10], [5, -9], [16.5, 0], [11, 12], [7.5, 17]],
+    [[-9, 14.4], [-7, 4], [-3.5, -4], [1, -11], [7, -15], [21, -3], [3, 14.3]],
+    [[3, 14.3], [21, -3], [29, 12], [25, 19.5]],
   ];
   for (const q of beds) {
     const ring = outwardRing(moved(q));
-    fan(out, 'green', ring.map(([x, z]) => [x, 12, z]).reverse(), GRASS);
+    // The beds have inward corners: a fan of triangles would reach over them.
+    out.addCap('green', 'palette:#ffffff', ring, [], () => 12, [0, 1, 0], (p) => p, GRASS);
   }
+  // The wall that holds the inner garden up where two ranges leave a gap to the south.
+  const [[x0, z1], [x1]] = moved([[-9, 14.6], [3, 14.6]]);
+  box(out, 'plaster', [x0, -3.2, z1 - 0.4], [x1, 12.9, z1], ROSE);
   const trees = [[-29, -14, 6], [-24, -9, 7], [-31, -8.5, 5.5], [3, -1, 6], [6, 5, 7.5], [-1, 6.5, 5.5]];
   trees.forEach(([x, z, h], i) => {
     if (!detail && i % 2) return;

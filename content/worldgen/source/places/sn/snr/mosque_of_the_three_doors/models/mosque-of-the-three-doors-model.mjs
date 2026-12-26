@@ -218,7 +218,7 @@ function facade(out, lod) {
     box(
       out,
       'trim',
-      [x - doorHalf - edgeWidth, sill - 0.09, 4.98],
+      [x - doorHalf - edgeWidth, sill - 0.23, 4.98],
       [x + doorHalf + edgeWidth, sill + 0.02, 5.58],
       palette.marble,
     );

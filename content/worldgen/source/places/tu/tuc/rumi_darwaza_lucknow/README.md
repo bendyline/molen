@@ -1,9 +1,7 @@
 # Rumi Darwaza
 
-A sculpted western pointed arch framed by slender turrets and octagonal end bastions, three smaller eastern portals and a red sandstone chhatri.
+The great gate beside the Bara Imambara in Lucknow, built in 1784: a half dome behind a pointed arch, with arcaded wings and end towers.
 
-The source covers Rumi Darwaza only. Other gateways, forecourts, nearby monuments and street details stay separate.
-
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The plan is the outline in OpenStreetMap. Shape and heights come from two photographs of the 1860s–70s, colours from one of 2010. See the [open review](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/tu/tuc/rumi_darwaza_lucknow/models/generate.mjs`

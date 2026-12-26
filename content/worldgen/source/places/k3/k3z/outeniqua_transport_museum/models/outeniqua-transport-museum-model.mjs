@@ -282,16 +282,30 @@ function draw(
         w.normal,
         C.zinc,
       );
+      // The eave flashing ends flush with the roof and is closed on top: seen across the roof, a sheet
+      // standing above it has no back.
       face(
         out,
         'flashed',
         [
           w.p(w.length * v0, h0 - 0.17, 0.032),
           w.p(w.length * v1, h1 - 0.17, 0.032),
-          w.p(w.length * v1, h1 + 0.045, 0.032),
-          w.p(w.length * v0, h0 + 0.045, 0.032),
+          w.p(w.length * v1, h1, 0.032),
+          w.p(w.length * v0, h0, 0.032),
         ],
         w.normal,
+        C.eave,
+      );
+      face(
+        out,
+        'flashed',
+        [
+          w.p(w.length * v0, h0, 0.032),
+          w.p(w.length * v1, h1, 0.032),
+          w.p(w.length * v1, h1, 0),
+          w.p(w.length * v0, h0, 0),
+        ],
+        up,
         C.eave,
       );
     }

@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.teatro_melico_salazar_san_jose",
+  "inputHash": "sha256:04cbefc202c3e2d4ad9635336cc97a0f92f05667ed8adca0725375f77c7a750a",
+  "sourceHash": "sha256:3c9746365caa8dc7534621110cdd1db93cee176c47e85e385ebb6da7d6d9c360",
+  "runtimeHash": "sha256:ac57a192a54bd8d0189a5da8e71ba78902732006c4825075a4a98bb47bf3acde",
+  "placementHash": "sha256:ce8a67e293a0b8f32d26f88b2de29f3b69428aa2c92d63b2dcaf5faf3877e060",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "teatro.melico.salazar.san.jose",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "teatro.melico.salazar.san.jose",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -5.5,
+    "baseElevation": 1165.94,
+    "groundAtAnchor": 1165.18,
+    "siteGrades": [
+      "Teatro Popular Melico Salazar, San José, sidewalks on Avenida Segunda and Calle Central"
+    ],
+    "planM2": 2018,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.944,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/199579719",
+          "id": 35184571668551,
+          "areaM2": 1921,
+          "covered": 1
+        },
+        {
+          "osm": "way/378230800",
+          "id": 35184750319632,
+          "areaM2": 693,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.29,
+      "gapP95": -1.87,
+      "gapMax": -1.83,
+      "zeroMin": 0.12,
+      "zeroP50": 0.91,
+      "zeroMax": 1.37,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1165.94,
+      "groundAtAnchor": 1165.18,
+      "gapP50": -2.29,
+      "gapMax": -1.83,
+      "zeroMin": 0.12,
+      "zeroP50": 0.91,
+      "zeroMax": 1.37,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading fit mapped way 199579719: overlap 0.944, centre 0.8 m off, because pedestals and ledge reach about 1 m over the sidewalk on the two street sides. No street runs through the model, and the neighbor's outline only touches its west wall. A site grade now lays the sidewalks as the photographs of 2009 and 2019 show them: 1165.9 m at the street corner, falling to 1165.0 m at the west end of the avenue front and to 1164.7 m at the north end of Calle Central. The ground therefore lies 0.1 m under the model's zero at the corner and up to 1.4 m at the back, where the gray base shows more of its height. No part of the rim floats, and the base reaches at least 1.8 m into the ground on both terrains."
+}

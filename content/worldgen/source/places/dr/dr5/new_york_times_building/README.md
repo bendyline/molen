@@ -17,7 +17,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-126,843 triangles; 237,935 vertices; 8 material groups; 10,092,224 bytes. Native bounds: -62.067, 0.000, -30.137 to 61.963, 319.000, 30.378. Source hash: `sha256:e9c16dcf6e02fb483028071de511323b3c5edbc84f7ced97305d82799443574a`.
+127,663 triangles; 240,223 vertices; 8 material groups; 10,184,436 bytes. Native bounds: -62.067, -1.750, -30.159 to 61.985, 319.000, 30.378. Source hash: `sha256:344754edf7fa229dc038241704149029e8692110d53785e7603847cc6d2e3f30`.
 
 {"up":"+Y","longitudinal":"+X along the mapped building long axis","front":"+Z","origin":"Ground-level center of exact-QID mapped footprint frame"}
 

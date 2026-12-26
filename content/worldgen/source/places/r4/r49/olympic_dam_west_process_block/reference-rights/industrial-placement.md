@@ -1,0 +1,12 @@
+# Olympic Dam west process block placement
+
+Reviewed 2026-12-24 for `olympic_dam_west_process_block`. The 2014 plant is an approximate visualization. Date continuity, exact function and surveyed levels are unresolved.
+
+- [OpenStreetMap way 211360604](https://www.openstreetmap.org/way/211360604/history/2) in the [archived map extent](https://api.openstreetmap.org/api/0.6/map?bbox=136.83,-30.47,136.91,-30.42) gives the plan and bearing. All 4 vertices agree within 6 mm after transforming the original coordinates to the local frame. This measures conversion error only. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- [Protomaps](https://build.protomaps.com/20261217.pmtiles) supplies OSM building polygons. The cutout accounts for the detailed and generalized shapes. Both were checked for overlap with independent buildings.
+- [Mapzen Terrarium](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) from NASA, USGS and other open sources supplies terrain. [Original sample tile](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28841/19295.png). Keep the archived field, horizontal anchor and heading. The applied ground treatment is described below.
+- NASA JSC, [ISS038-E-29810](https://commons.wikimedia.org/wiki/File:ISS038-E-29810_-_View_of_Earth.jpg) and [ISS038-E-29809](https://commons.wikimedia.org/wiki/File:ISS038-E-29809_-_View_of_Earth.jpg), public domain, January 2014. Pale roofs and dark industrial forms stand out on the light site. These views support broad contrast only. Individual finishes and small equipment are estimates.
+
+Use the 2020 revision of way 211360604 as a plan proxy. Retain the four original controls. The generalized polygon at level 14 is a tile fragment under a different feature number. Remove the overlapping copies by shape. The ten neighbouring polygons remain outside the cutout.
+
+The service roads on ways 53384110 and 185835064 follow two sides. Pull the concrete back by 4.4% of the corresponding span on those sides. Estimate the work surface from a rounded 111 m reference with a pavement bench 0.15 m below it, cropped to leave the roads alone. Sample the higher of the two terrain profiles every quarter side and add about 23 cm for the lip, rounding to a decimetre. At skyline scale keep alternate stations. Use 102.6 m for buried footings and raise the uphill plinth relative to the other three. The walks, vessel clearances, ladder, ventilated walls and 46 equal rises are generic industrial details. No survey of plant access or operation.

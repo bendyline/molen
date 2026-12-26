@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.national_museum_malaysia",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.national_museum_malaysia",
-    "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b"
+    "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d"
   },
-  "sourceHash": "sha256:db85f652acfd3b774090648b09681b4008bdc846335100123b5230294ef247b7",
-  "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:9242a6e82078f53ea1ef1e6902aed79644e3c7be4aad07f97b573c1ff3f39e38",
+  "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,93 +42,81 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
-      "bytes": 46948,
-      "gzipBytes": 9956,
-      "triangles": 523,
-      "cpuBytes": 39644,
-      "gpuBytes": 39644,
+      "hash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
+      "bytes": 51448,
+      "gzipBytes": 10824,
+      "triangles": 583,
+      "cpuBytes": 44144,
+      "gpuBytes": 44144,
       "errorMeters": 0.56,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
-      "bytes": 77144,
-      "gzipBytes": 15161,
-      "triangles": 933,
-      "cpuBytes": 69824,
-      "gpuBytes": 69824,
+      "hash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
+      "bytes": 81644,
+      "gzipBytes": 16373,
+      "triangles": 993,
+      "cpuBytes": 74324,
+      "gpuBytes": 74324,
       "errorMeters": 0.25,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6deec14e9c5dd394b33d1a72167954c95ec1828854b476f97e47e12648cb8845",
-      "bytes": 95556,
-      "gzipBytes": 18509,
-      "triangles": 1169,
-      "cpuBytes": 88232,
-      "gpuBytes": 88232,
+      "hash": "sha256:5363202f84324f9143d475a71edd6310f29536fa0f15e06d7e8d8e2a4afe95ce",
+      "bytes": 100056,
+      "gzipBytes": 20185,
+      "triangles": 1229,
+      "cpuBytes": 92732,
+      "gpuBytes": 92732,
       "errorMeters": 0.09,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
-      "bytes": 97896,
-      "gzipBytes": 19119,
-      "triangles": 1199,
-      "cpuBytes": 90572,
-      "gpuBytes": 90572,
+      "hash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
+      "bytes": 102400,
+      "gzipBytes": 20784,
+      "triangles": 1259,
+      "cpuBytes": 95072,
+      "gpuBytes": 95072,
       "errorMeters": 0.034,
       "drawCalls": 6
     }
   ],
-  "terrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:f190580269ff682e9cef8e2840427f79b5f8c84d6e6fcee68593e72901d05553"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:b6857e5de7359e2b05bfd4d2c2425e2ad1ce44dcce3091ca36a0270779f7c76d"
-    }
-  },
+  "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:69eb9a5e177dab32a45cbf2fc38429cc3fe8030e338293f206e58cdd15ef14fd",
+      "hash": "sha256:7bc55ad501159a10c29ef7a0f3c40ca12c604230ea8c3709d3e101c884e1af21",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          45.3039,
-          31.737399999999997,
-          76.14489999999999
+          40.8,
+          22.099999999999998,
+          70.55
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -135,37 +130,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d81168601fd1a4348cc5fce8d3c0e54b0e28ea8fd12a384be0598b1c7ee4f588",
+      "hash": "sha256:8d4efcc5c69f3c79f9a05f2af9f679ff9fc74154f6ed3c3ead1e8f74e78d9e8a",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          45.3039,
-          31.737399999999997,
-          76.14489999999999
+          40.8,
+          22.099999999999998,
+          70.55
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -179,37 +179,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9ce5e20f1c4354fe06e25c8cfe68ca5d753ef55550f6bf1658a6598b35c66e39",
+      "hash": "sha256:dc4dbba271ac08055eab97e2664ec6eba1b0d2645ab144c3e3bd387b6ce394a1",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          45.3039,
-          31.737399999999997,
-          76.14489999999999
+          40.8,
+          22.099999999999998,
+          70.55
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -223,37 +228,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4432bb659b35df36a6fe4e2abb1835c57c07f459a26503f8f250d2af72cca106",
+      "hash": "sha256:0fd9dfca241a6606ebd5e4a27515e43c842c0b1f3943050f5c893bfceca3ccdf",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          45.3039,
-          31.737399999999997,
-          76.14489999999999
+          40.8,
+          22.099999999999998,
+          70.55
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -267,37 +277,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c1186b5bc0428a78f1449c57bc70022d28b9ec6725df1105d96bb9d01a7b1bca",
+      "hash": "sha256:802cb4f5f6b96a7bb0f472010e06746a0892cc52468cf8e1bf5a61606b800d84",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39943,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7235,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -311,37 +326,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:23bbcdc16c387f1c329824506d348ce0c2f18ad898c65d9f3a0c1774a9fcf739",
+      "hash": "sha256:c3815fbf4d4aa214cfd5ae53a4839504444f71f63233ffc6223640aaf408077e",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39943,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7235,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -355,37 +375,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2c91a7bd8e4016300b85bea05dc81743cfcf193af6332751c9b615ae1e309b53",
+      "hash": "sha256:b392b145aac1d5dedf607ed1e6d3ac1114aa639f1ed371c77337724dd6aed6fb",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39943,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7235,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -399,37 +424,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:71c2de9ce0aace3033deac7d55e3c73848c0755a09dd5fff50adf35acb60099d",
+      "hash": "sha256:ea3da148a7bafb863b2df6112c63261bf4f65152a596d2fe18f365c04f4a19ba",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39943,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7235,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -443,37 +473,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9be6b5a1c07c256848b5588e1ca2834ce437694a1ff37e8400a922dc495dfdcc",
+      "hash": "sha256:40816abd890675c52d7a955303e81f952f2d31bd8bcf54b1a4211f2ce20234b8",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39533,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6825,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          169.4039,
-          94.6374,
-          291.19489999999996
+          164.9,
+          85,
+          285.59999999999997
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -487,37 +522,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4fed237560150b3960ff4d7fbdb8d545797a8957a44584c75593eaab60a46c64",
+      "hash": "sha256:a8c7c728da58e935c93bbae9e791f386b10ed0fcef47840ec2d6319c8daaec3c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39533,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6825,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          169.4039,
-          94.6374,
-          291.19489999999996
+          164.9,
+          85,
+          285.59999999999997
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -531,37 +571,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:24cb6190752af3f5935a4c237f73d67bd6ac40e9661d609fedbeb73ad1d069e8",
+      "hash": "sha256:5c2edd87d82680925bcc7241ef03119a7452aff3969ce81c5329b6a54b24c9bb",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39533,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6825,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          169.4039,
-          94.6374,
-          291.19489999999996
+          164.9,
+          85,
+          285.59999999999997
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -575,37 +620,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:651ce90594593f673b18dcca5327addfc8049138fbab7aa0ce521e7a6fd801a7",
+      "hash": "sha256:69b8e593f86d07962ca05dbb20dc04d9ddbeb40e9a8a1c88ed030265475fe562",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39533,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6825,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          169.4039,
-          94.6374,
-          291.19489999999996
+          164.9,
+          85,
+          285.59999999999997
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -619,37 +669,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0b1338de40814b66bafc722eac2a94246fd3be59f956fca2de560c0a0416f671",
+      "hash": "sha256:43a0018e813b3bf4243bb17c3c6c0c8565434c320bb168a3d0505bd1809dc7b4",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 33293,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 7,
+        "triangles": 585,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          169.4039,
-          94.6374,
-          291.19489999999996
+          164.9,
+          85,
+          285.59999999999997
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -663,28 +718,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/malay-palace-gable-and-entrance-stair.png",
-      "hash": "sha256:84807107288007ba9b50540dc7f2f082f45457cc5455809fb644cbaf4abf22dd",
+      "hash": "sha256:f7002a2e9bd5d623ac12057dff7dc2e00ff5342f5092e42f907dfe292a09825e",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           5.7,
           15,
@@ -707,28 +767,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-wings-and-mosaic-fields.png",
-      "hash": "sha256:5eeedd1e440fc8b03246cf0ec1e6fda24c7fddff8a82654619e9c9b38ad21095",
+      "hash": "sha256:78a6b7096eea0602a61898baab8617472c1fe5199c36d37826c1f0c053d61c6f",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           86,
           39,
@@ -751,28 +816,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-pavilion-and-gallery-wings.png",
-      "hash": "sha256:0e8e5d6722325633deed8e35f4331377109cdf1d7ec93ed7c7d99ea01bff4a87",
+      "hash": "sha256:7502e29646c449c2014aecdfb06ab37f322a51badcf2e087c5b5609b32ad360a",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           -66,
           37,
@@ -795,28 +865,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-muzium-negara-skyline.png",
-      "hash": "sha256:dfb331a9979368a33bd75193223277929b8c8bce387e795a107c3c1ebefd102f",
+      "hash": "sha256:dc7fee43c93efba7d0f9f168a3f3feb346d6f0a6a11ef23d4303bd018d12803b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39533,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6825,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           92,
           47,
@@ -839,28 +914,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-muzium-negara-district.png",
-      "hash": "sha256:9c777e81944d1a6f0ca5ec114bdbb6f5ae39e5f405d6e3c9c0f252b1857f7e7f",
+      "hash": "sha256:d300b3b91cb615ac92864fb42dccd9a6b64d6d05a17668cbd6910c08598e7c1f",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39943,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7235,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           92,
           47,
@@ -883,28 +963,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-muzium-negara-street.png",
-      "hash": "sha256:07cf7602dbf7c3440dc0671351e063c9973100398bba4fb5f525da366211d6ba",
+      "hash": "sha256:e5aa1e908489733a3181d7b0f4dfaf31ac765507ac3b9e914839b108ce3d49a5",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:6deec14e9c5dd394b33d1a72167954c95ec1828854b476f97e47e12648cb8845",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:5363202f84324f9143d475a71edd6310f29536fa0f15e06d7e8d8e2a4afe95ce",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40179,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7471,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           92,
           47,
@@ -927,28 +1012,33 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-muzium-negara-closeup.png",
-      "hash": "sha256:becd3351f0253a059c3fdf402053a5238e8974e32cc804b51d53b10aa67503c1",
+      "hash": "sha256:6a17ab1fe74c1d896961e2401fffa3b9465f84e2042a1696fb14c263d88951b3",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           92,
           47,
@@ -971,37 +1061,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:58ab0dc79e23036bcdadc45d1d33fd9a36b4e65ab90a2577571ad2d479885a38",
+      "hash": "sha256:db290a60d8a85a9b4db949c61e483f4abbde5a81bb7d83553d358c9ad6a947c5",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:0d46ebf6f8f17da44a5c1022e948cbe5f5e6fed8eddcb94b0181fa5a6d589c8d",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:c4e557a31401599c4a7fc28de95c95d72ed90c861063ba1f4e49fb7144836e54",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39533,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6825,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1015,37 +1110,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:23bbcdc16c387f1c329824506d348ce0c2f18ad898c65d9f3a0c1774a9fcf739",
+      "hash": "sha256:c3815fbf4d4aa214cfd5ae53a4839504444f71f63233ffc6223640aaf408077e",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:64cb9df1e779c68b1af547beb8011870f7711423edada3b0235b1117ece4195f",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:8fe47bba29a40090c3cac1e2fae2baf433800d1fe0d09087d9f8e9a6853d414c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39943,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7235,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1059,37 +1159,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:096eeada81a09c65946b12fade093e8861ffc7c0e9c02fa440119b49f562b9da",
+      "hash": "sha256:2fadb62c8d6b217527c0903af41b433e737783eaa5334a51c53b27f9e096113d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:6deec14e9c5dd394b33d1a72167954c95ec1828854b476f97e47e12648cb8845",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:5363202f84324f9143d475a71edd6310f29536fa0f15e06d7e8d8e2a4afe95ce",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40179,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7471,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1103,37 +1208,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:63d00a3203a7ee781c7d5d19f5ca4a8eeea1027f60e4c005c9185cbc10095a60",
+      "hash": "sha256:13029bd76fa572fece5ee146240c61096a043cc3f4022d12b420399d793fd87b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_malaysia",
-        "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
-        "lodHash": "sha256:fecd8a475aa5d4cdb51bf7d2b8054d164d14e9b1b62f01508fc85edbf98ebe33",
+        "runtimeHash": "sha256:516a7a09b34e3324a24086ee80683b63e554524e21da006eaf452a674dac514d",
+        "lodHash": "sha256:aec9546b8891ec5ebe5890e749f708c142424bd8f840a2dd70d1f102993ef218",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40209,
-        "groundY": -14,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w2/w28/national_museum_malaysia/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 7501,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          86.9539,
-          62.337399999999995,
-          148.39489999999998
+          82.45,
+          52.699999999999996,
+          142.79999999999998
         ],
         "lookAt": [
-          4.5039,
-          18.9874,
-          5.5949
+          0,
+          9.35,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1147,8 +1257,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

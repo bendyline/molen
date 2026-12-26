@@ -1,130 +1,51 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "hattusha_lions_gate",
   "assetId": "molen.worldgen.structure.hattusha_lions_gate",
+  "inputHash": "sha256:ae989ddd07625f93caba488ce0fbc5bc2e825e2b51c3313b963112cab4f278c8",
+  "sourceHash": "sha256:c14049d3954882f9f957d54c086630910fee5fe92e0782fa0099734301731489",
+  "runtimeHash": "sha256:12fc704790e1262a3d1305da9f3cc48379ae2e9c8063e8c6d34dc2a72150b4ea",
+  "placementHash": "sha256:3a723e3ac72b8cd3949e13a1b45b51b742698d6356b2b3b0e06b7c2f7938eea8",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "hattusha-lions-gate",
-  "placementHash": "sha256:2f66ead5ad4e49fb3fb11f7265ae843fe078e965d2102bc7fa99bc8ec1044041",
-  "anchor": [
-    34.610049599999996,
-    40.010030549999996
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 1206,
-  "identity": "Q96760008",
-  "mapFeatureId": "relation/16174053",
-  "runtimeShard": "structures/placements/cells/sz.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 19534,
-      "y": 12403,
-      "hash": "sha256:23f8175a6e9022b966c803c22c6d2adc066fd8e1d43be596d56507950b469fb0"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hattusha-lions-gate",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1206,
+    "groundAtAnchor": 1206,
+    "siteGrades": [],
+    "planM2": 240,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "zoom": 15,
-      "x": 19534,
-      "y": 12404,
-      "hash": "sha256:bfb41846a14d592dee65e8fecaefe674368d0b174b6b5904f06a0ec8d6b22d66"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.4,
+      "gapP95": -0.3,
+      "gapMax": -0.25,
+      "zeroMin": 0,
+      "zeroP50": 0.46,
+      "zeroMax": 1.24,
+      "floatingRimShare": 0
     }
-  ],
-  "selectedBuildingFeatures": [],
-  "mapCoverage": {
-    "anchor": [
-      34.610049599999996,
-      40.010030549999996
-    ],
-    "rawAnchor": [
-      34.610049599999996,
-      40.010030549999996
-    ],
-    "rawRear": [
-      34.6102121,
-      40.0100669
-    ],
-    "alignmentMeters": [
-      0,
-      0
-    ],
-    "outwardBearing": 253.7194211450961,
-    "nativeCorridorDepth": 14.434057705363022,
-    "reliefThroatApproximateWidth": 3.463,
-    "sourceRelation": 16174053,
-    "sourceWalls": [
-      369084749,
-      369084751,
-      369084748,
-      369084747
-    ],
-    "archivedPoi": 52776574307301,
-    "buildingFootprintPresentInArchive": false,
-    "nearestRoads": [
-      {
-        "id": 35184486659553,
-        "kind": "unclassified",
-        "segment": [
-          [
-            59.40198270591192,
-            -41.254336909093226
-          ],
-          [
-            -22.467137898929604,
-            -24.424162232812584
-          ]
-        ],
-        "distance": 28.447929945934263
-      },
-      {
-        "id": 35184486659553,
-        "kind": "unclassified",
-        "segment": [
-          [
-            -22.467137898929604,
-            -24.424162232812584
-          ],
-          [
-            -34.41471093314141,
-            -22.672044434065036
-          ]
-        ],
-        "distance": 33.18602094473315
-      },
-      {
-        "id": 35184486659553,
-        "kind": "unclassified",
-        "segment": [
-          [
-            -34.41471093314141,
-            -22.672044434065036
-          ],
-          [
-            -42.36420436376037,
-            -22.37299578250951
-          ]
-        ],
-        "distance": 41.21157516319781
-      }
-    ],
-    "nativeRoutesRetained": true,
-    "footprintRule": "The four native ways identify two independent ruined shoulders. Their relative plan is preserved at the mapped relation position. The roofless central passage, nearby road and native terrain remain open and unchanged."
   },
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 14,
-        "x": 9767,
-        "y": 6202,
-        "hash": "sha256:5adad439908cef55ae943c94971bcbe4575f6798e833773d513934f223825376"
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9767/6202.png"
-    }
-  ],
-  "groundOpeningLifecycle": {
-    "applicable": false,
-    "unchanged": true
-  },
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "The valid zoom-14 Terrarium tile gives a 1206 m rendering datum at the OSM-positioned portal. Commercial imagery references were removed on 2026-12-15; the model moved 8.8 m back onto the mapped relation, so the checks below were made at the earlier position. Foundations follow the sampled hillside and no terrain surface is replaced."
+  "notes": "The two gate blocks lie on the member ways of the mapped Lion Gate, relation 16174053, with the passage open between them and the lions at its western, outer end. The low northeast corner comes close to the centre line of the site road but does not reach it. The gate is not mapped as a building, so the overlap is 0. All of the rim is 0.25 to 0.4 m below open terrain. The fixed height of 1206 m was replaced by the ground in the passage, which gives the same 1206 m here. On the published planet terrain that ground is 1201.07 m, and the whole gate had floated there by 3.8 to 5.3 m; now the most is 0.35 m, at the edge of the slope."
 }

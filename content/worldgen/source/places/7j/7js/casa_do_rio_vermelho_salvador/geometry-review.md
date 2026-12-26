@@ -1,16 +1,9 @@
 # Casa do Rio Vermelho geometry review
 
-The fitted limestone apron seats the downhill veranda on retained terrain. The front entry retains its short step to the sidewalk. Both mapped streets and the adjacent residences keep their original context.
+The street wall was added on 2026-12-24 from open photographs; before, the model had an invented tiled front on the house itself. The wall has a level top and a foot that follows the falling street, with about 1.9 m under the pavement to meet either terrain level.
 
-The historic exterior and native grade use medium-fi visual measurements. Garden interiors remain represented by the native map.
+The house keeps its mapped L-shaped outline, its retaining skirt and its roof heights. Its north wing now ends in a tiled lean-to towards the patio, with a window band, a red door and a tiled plinth. The pool lies on its mapped place.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 374 |
-| district | 746 |
-| street | 1452 |
-| closeup | 1452 |
+The sign lettering and tile figures are geometry. The district level keeps the large lettering and drops the figures on the tiles; the skyline level shows the board with a plain strip.
 
-Source sha256:9ad8e6df071a33d5ff11d2389fd34fcaaa923944b665cd5624c6f4d5f5081962. Runtime sha256:49c88c1ba6b7e4610190c7e64593a48ae0da6ce8c8e7a482f7da85fc6f4c0f21.
-
-[Native geographic placement review](native-placement-review.json)
+[Native geographic placement review](native-placement-review.json) describes the house as it stood before this change.

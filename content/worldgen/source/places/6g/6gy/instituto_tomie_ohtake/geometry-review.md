@@ -1,14 +1,11 @@
 # Instituto Tomie Ohtake geometry review
 
-The revised model follows the architect's exterior photographs and city-sourced map. The 22-storey tower uses wine-red and cool dark glazing with a separate roof platform. The lower office has a pale inverted profile and the blue-violet cultural volumes carry horizontal colored bands. A curved concrete entrance faces the Rua Coropé square. [Architect’s project](https://ohtake.com.br/en/arquitetura/ohtake-cultural/) · [Municipal footprint](https://www.openstreetmap.org/way/202976538)
+The plan comes from the city's building outlines in OpenStreetMap: the shaft, the cultural building, the west block, the office wing and the low entrance. Heights and the shapes at the street come from three openly licensed photographs. The camera of one was fitted to the mapped corners with an error of a few pixels, and the second was fitted to the result. [Open sources](reference-rights/open-review.md)
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 3,444 triangles. Deterministic source hash `sha256:508e75d759f5304d7bfdaa40de5f6e48cdfa93e7c766f72cb311fbc1088d0268`. |
-| Imported model | Verified runtime hash `sha256:fc3dac9f606b8c0c33430d50c1797c12350b4bed6226c3cd8a06b754a20d8078`. |
-| Authored skyline and district | 606 and 1,618 triangles. |
-| Street and closeup | 3,444 triangles each. |
-| Portable scene | Scene validation and a 30-tick headless run passed. |
-| [Geometry preview](preview.png) | Whole exterior with the tower, taller cultural base and inverted office wing. |
+- **Shaft:** 13 m wide with round ends, from 29.6 m up to the mapped 110.15 m, 22 floors, each a wine and a teal stripe between white lines. Its underside is open above the bands.
+- **Bands:** five, between 8.4 and 27.3 m. Each follows its own wavy line and shows a dark underside where it stands out. The violet wall closes them on the west.
+- **Fin:** orange-red, from 71 to 108.7 m, 3 m deep at the foot and 8.5 m at the top, over the mapped rectangle west of the shaft.
+- **Office wing:** dark glass with thin horizontal lines. The street end steps outward at 15, 19 and 23.1 m, 4 to 5 m each time.
+- **Entrance:** a curved concrete wall with a waving top and an arch about 14 m wide, in front of a glazed hall.
 
-The Rua Coropé alignment sets the frontage at 23.43° east of south. The native placement replaces the four connected masses and the low entrance footprint. The neighboring Anglican church remains a distinct mapped building outside the paving. The model uses a 743.7 m sea-level datum. Settled grade readings along the paved approach range from 743.74 m at the inner edge to 744.08 m near the street. The matched World Explorer pass shows the concrete wave, unobstructed stone square and glazed vestibule. Native skyline and district views retain the tower’s proportions and the muted wine-red, teal and blue-violet material families. Glazing reflections and rooftop planting are represented at medium fidelity. [Native placement review](native-placement-review.json)
+The neighboring Anglican church stays a separate mapped building.

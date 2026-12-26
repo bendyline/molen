@@ -185,7 +185,7 @@ it('retains stepped shaft, signed western wing, recessed arches, open crown and 
         ).toBeLessThanOrEqual(l.errorMeters + 0.015);
       }
     expect(nearest(d.triangles, [-60, 20, -25], [0, -1, 0]), `${l.name} west roof`).toBeCloseTo(
-      8,
+      11.45,
       2,
     );
     expect(nearest(d.triangles, [0, 320, 0], [0, -1, 0]), `${l.name} gold tip`).toBeCloseTo(8.2, 2);

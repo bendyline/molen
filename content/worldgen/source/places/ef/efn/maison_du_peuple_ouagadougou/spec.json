@@ -6,38 +6,43 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -1.5236,
-    "latitude": 12.37219
+    "longitude": -1.5236057,
+    "latitude": 12.3721857
   },
-  "visualBrief": "A rounded low auditorium with a warm patterned brick entrance, two small stone elephants, and rows of pale ventilation pyramids over the concrete roof.",
+  "visualBrief": "An oval hall of orange render with a chequered relief of brick blocks, an angular concrete attic above it, and forty roof ventilators: hooded towers with pipe caps along the parapet, small domed ones between them. The open entrance lies between two tall masts, with outer stairs on both sides and two stone elephants on masonry blocks before it.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the modeled entry. Its actual compass bearing remains provisional.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z is the entrance front, which faces the Avenue de la Nation in the south.",
+    "origin": "Center of the mapped oval at ground level"
   },
   "sourceFacts": {
     "openingYear": 1965,
     "areaSquareMeters": 2300,
     "publishedCapacity": 2500,
-    "minimumPublishedVentilators": 40
+    "minimumPublishedVentilators": 40,
+    "mappedOutlineMeters": [
+      59.4,
+      47.4
+    ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, the OpenStreetMap outline and published facts.",
   "referencePages": [
-    "https://whc.unesco.org/en/tentativelists/6939/",
-    "https://globe-reporters.org/Manger-avec-les-mains-n-est-pas-malpoli-au-Burkina-Faso.html",
-    "https://mapcarta.com/W312542369"
+    "https://commons.wikimedia.org/wiki/File:Ouagadougou_Maison_du_peuple.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maison_du_peuple_de_Ouagadougou.jpg",
+    "https://www.openstreetmap.org/way/312542369",
+    "https://whc.unesco.org/en/tentativelists/6939/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -1.5236,
-      12.37219
+      -1.5236057,
+      12.3721857
     ],
-    "heading": 0,
+    "heading": 0.216,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/312542369",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W312542369 identifies the separately named auditorium shell. Verify the photographed facade orientation against current native mapping."
+    "note": "OpenStreetMap way 312542369 fixes the place: the anchor is the center of its oval outline, 59 m by 47 m. Local +Z is the entrance front with the elephants. It faces the Avenue de la Nation in the south, square to the avenue and to the mapped drives of the plot (12.4 degrees east of south); the long axis of the outline agrees within 5 degrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,103 +54,129 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "concrete": {
+          "render": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.88
+            "graph": "plaster_lime",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "brick": {
+          "relief": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.85
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "stone": {
+          "concrete": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.82
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "hood": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.85,
+            "metallic": 0.05
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.76
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.56,
-            "metallic": 0.22
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model uses forty roof lanterns. Perimeter dimensions, porch heights, sculpture geometry and distribution of lanterns are interpreted from visible proportions."
+    "Heights are read from three photographs, about 14 m to the attic, without a survey.",
+    "No open photograph shows the rear or the roof from above: the rear repeats the relief wall, and the domed ventilators stand in regular rows.",
+    "The projection screen and the inscription belong to the state of 2012."
   ],
   "qaCameras": [
     {
-      "name": "Front and characteristic silhouette",
+      "name": "entrance-front-from-the-west",
       "position": [
-        56,
-        27,
+        -38,
+        2.2,
         72
       ],
       "lookAt": [
-        0,
+        2,
         8,
-        2
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roof-ventilators",
+      "position": [
+        46,
+        46,
+        56
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
       ],
       "fov": 42
     },
     {
-      "name": "Opposite elevated view",
+      "name": "elephant-and-stairs",
       "position": [
-        -45,
-        57,
-        48
+        7,
+        2.4,
+        44
       ],
       "lookAt": [
-        0,
-        5,
-        0
+        17,
+        6,
+        16
       ],
-      "fov": 40
+      "fov": 52
     },
     {
-      "name": "Entrance detail",
+      "name": "rear-and-side-stairs",
       "position": [
-        0,
-        8.5,
-        63
+        -52,
+        15,
+        -58
       ],
       "lookAt": [
         0,
-        5.3,
-        18
+        7,
+        0
       ],
-      "fov": 43
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    55.2599983215332,
-    13.15000019222498,
-    60.75545692443848
+    70.19999694824219,
+    22.80000066757202,
+    51.25169563293457
   ],
   "actualBounds": {
     "min": [
-      -27.6299991607666,
-      -0.10000000149011612,
-      -27.6299991607666
+      -35.099998474121094,
+      -3.5999999046325684,
+      -23.765560150146484
     ],
     "max": [
-      27.6299991607666,
-      13.050000190734863,
-      33.125457763671875
+      35.099998474121094,
+      19.200000762939453,
+      27.486135482788086
     ]
   },
   "sharedSurfaces": [
@@ -155,7 +186,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -166,20 +197,25 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3476,
-    "vertices": 6632,
-    "materials": 5,
-    "bytes": 283796,
-    "sha256": "sha256:ee20f3ac0deb9c781e1911f8129a27105e42ee9d877be271b3668a25052b967e"
+    "triangles": 14356,
+    "vertices": 28222,
+    "materials": 6,
+    "bytes": 1192088,
+    "sha256": "sha256:0a12f96a58aba5b380309ba579553c2208350db98c12b018720f4a5c0f6215eb"
   }
 }

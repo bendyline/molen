@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.expo_centre_lahore",
+  "inputHash": "sha256:ed7ae1e11f9f88e780acaca3eab9550930bdebcff807181a9d15e163d7767783",
+  "sourceHash": "sha256:62c169c4b2c4591aaa9c8d758fd6214edda554f9b2c9aaeb822205cf67f30dfa",
+  "runtimeHash": "sha256:c1a74e044085fca74cd3fdbe287d998def48e5463042856ed4f13de2c63dd146",
+  "placementHash": "sha256:f6cb4fe6ff0b6788f40f9b5aa3bff30b0294a1a761fd6637f5a65194ef8c6486",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "expo.centre.lahore",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "expo.centre.lahore",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 103.5,
+    "baseElevation": 213.6,
+    "groundAtAnchor": 214.66,
+    "siteGrades": [
+      "Lahore Expo Centre Hall 1 and Hall 2 arrivals"
+    ],
+    "planM2": 11820,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.903,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 4.4,
+      "buildings": [
+        {
+          "osm": "way/620478066",
+          "id": 35184992566898,
+          "areaM2": 5732,
+          "covered": 1
+        },
+        {
+          "osm": "way/620478069",
+          "id": 35184992566901,
+          "areaM2": 6558,
+          "covered": 0.87
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185609490479,
+        "osm": "way/1237401647",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184681354210,
+        "osm": "way/309265378",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185609490474,
+        "osm": "way/1237401642",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.53,
+      "gapP95": -1,
+      "gapMax": -0.44,
+      "zeroMin": -1.4,
+      "zeroP50": -0.59,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 213.6,
+      "groundAtAnchor": 214.66,
+      "gapP50": -1.53,
+      "gapMax": -0.44,
+      "zeroMin": -1.4,
+      "zeroP50": -0.59,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Hall 1 and Hall 2 lie on ways 620478066 and 620478069 with an overlap of 0.903; the missing part is the strip of open brace bays along Hall 2, which the plan counts as low ground work. Only porch steps reach past the outlines. The foundation ends at least 0.41 m below the ground along the whole rim on both terrains with the existing site grade. Two mapped footways and a service way end 3 to 7 m inside at the entrances, as they do in the map."
+}

@@ -1,7 +1,7 @@
 # Kia Center
 
-A downtown sports arena with a northeast illuminated tower, recessed terraces, a tall glazed Church Street entrance and a broad metal-clad bowl.
+The downtown arena in medium-fi: white metal walls with rows of slot windows over a beige base, a louvred crown, a low dome, a tall glass lobby on Church Street and the corner tower with its round lobby, lifted glass prow, golden mesh tube and mast.
 
-The current operator gives a 180 ft tower and 875,000 square feet of overall floor area. The exterior footprint width and depth are interpreted at approximately 182 by 161 m.
+Rebuild with `node content/worldgen/source/places/dj/djn/kia_center_orlando/models/generate.mjs`; `--check` compares the files. Meters, +Y up, +Z north toward Church Street. Height 0 is the sidewalk.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The position, the open references and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

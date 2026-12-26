@@ -9,21 +9,21 @@
     "longitude": 51.69013,
     "latitude": 32.55203
   },
-  "visualBrief": "Long cream-clad retail building with curving blue glass court facades, stepped atrium roofs and recessed ground-level stores.",
+  "visualBrief": "Long pale mall with plain panelled walls on a stone base, a curved court with a glass drum under a wide white cap, two round corner towers of blue glass, low glass halls with metal canopies and a glass slit over the main entrance.",
   "size": [
     418.6793212890625,
-    54.25,
-    175.349609375
+    50.25,
+    175.2965850830078
   ],
   "actualBounds": {
     "min": [
       -197.60726928710938,
       -14.25,
-      -86.98989868164062
+      -86.93687438964844
     ],
     "max": [
       221.07205200195312,
-      40,
+      36,
       88.35971069335938
     ]
   },
@@ -33,9 +33,9 @@
     "origin": "Retained named Isfahan City Center retail building control."
   },
   "sourceFacts": [
-    "The project operator separates the retail and public entertainment center from later hotel and office phases.",
-    "Current exterior photographs show pale wall panels and long strip windows along the perimeter, and curved blue glass on the visitor court.",
-    "The retained W194432899 footprint supplies the courtyard concavity and full distinct building scale."
+    "The mapped outline measures about 419 by 173 m and leaves the curved court open toward the south.",
+    "An aerial photograph of 2022 shows the drum, the two round corner towers, the glass halls and the stepped front beside the main entrance.",
+    "The outer walls are closed and pale, with a louvred screen toward the motorway and the name in letters over the northwest corner."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -61,12 +61,13 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Isfahan_City_Center_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86_%D8%B3%DB%8C%D8%AA%DB%8C_%D8%B3%D9%86%D8%AA%D8%B1.jpg",
+    "https://commons.wikimedia.org/wiki/File:IsfahanCityCenter_outside_night.JPG",
+    "https://commons.wikimedia.org/wiki/File:Isfahan_city_center_in_air_polution.jpg",
     "https://www.esfahancitycenter.com/English/spec.html",
     "https://tfaco.com/en/our-projects/isfahan-city-center-project/",
-    "https://commons.wikimedia.org/wiki/File:ورودی_اصفهان_سیتی_سنتر.jpg",
-    "https://cadizinternational.com/retail-malls",
-    "https://www.openstreetmap.org/way/194432899",
-    "https://whc.unesco.org/en/statesparties/ir/"
+    "https://www.openstreetmap.org/way/194432899"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -83,51 +84,53 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Primary mixed-use towers, property landscaping and retail interiors stay outside the original exterior model.",
-    "Representative rooftop glazing and bay sizes interpret the completed mall building."
+    "Heights come from one aerial photograph fitted to the map and are good to about 2 m.",
+    "The long south wall and the wall beside the hotel were seen only in part and are plain panels.",
+    "Advertising panels are left out; the raised roof, plant and roof lights are simplified.",
+    "The hotel and the two towers beside the mall are separate buildings and stay outside the model."
   ],
   "qaCameras": [
     {
-      "name": "courtyard entrance",
+      "name": "court-and-drum",
       "position": [
-        178,
-        49,
-        143
+        190,
+        62,
+        190
       ],
       "lookAt": [
+        55,
+        8,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "northwest-corner",
+      "position": [
+        -300,
         30,
-        11,
-        24
-      ],
-      "fov": 55
-    },
-    {
-      "name": "long retail elevation",
-      "position": [
-        -133,
-        57,
-        -212
+        -190
       ],
       "lookAt": [
-        -12,
-        17,
-        0
+        -120,
+        10,
+        -20
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "courtyard and parapets",
+      "name": "court-from-above",
       "position": [
-        150,
-        132,
-        163
+        330,
+        120,
+        330
       ],
       "lookAt": [
-        25,
-        15,
+        60,
+        0,
         0
       ],
-      "fov": 56
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -237,10 +240,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 16679,
-    "vertices": 33401,
+    "triangles": 7275,
+    "vertices": 14711,
     "materials": 5,
-    "bytes": 1405840,
-    "sha256": "sha256:33039b7e9cf717d0e284fb8a2d79ae514fc161115908465d3fcc325e593a4f12"
+    "bytes": 620144,
+    "sha256": "sha256:11b9234cc7c663f80c012976d344e651fb260cfd07d349a7efd5136c405a070d"
   }
 }

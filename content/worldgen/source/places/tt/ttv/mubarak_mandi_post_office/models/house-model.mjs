@@ -157,7 +157,7 @@ export function buildHouse(o, _frame, lod = 3) {
         [f.b[0] - f.n[0] * 0.3, f.b[1] - f.n[1] * 0.3],
         f.b,
       ];
-    solid(o, 'wall', inner, P.roof, P.parapetTop);
+    solid(o, 'wall', inner, P.roof, P.parapetTop - 0.04);
     const bays =
       i === P.frontEdge ? P.frontBays : i === (P.frontEdge + 2) % 4 ? P.rearBays : P.endBays;
     for (let j = 0; j < bays; j++)

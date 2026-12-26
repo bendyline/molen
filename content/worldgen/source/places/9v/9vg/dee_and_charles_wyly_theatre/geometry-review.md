@@ -1,16 +1,17 @@
 # Dee and Charles Wyly Theatre geometry review
 
-The corrected auditorium and annex follow their separate retained outlines. The modeled zigzag plaza opens a bounded section of terrain in front of the below-grade entrance, with turning pads and a side stair. The upper ramp and stair meet retained paving within 4–20 cm. All eight building foundation probes are embedded, and the independent arts venues and adjacent public routes remain visible.
-
-The stair tread count, slope and retaining walls represent the public exterior at medium-fi scale. A few procedural grass tufts remain near one edge of the glazed lower façade.
+2026-12-24. The exterior was redrawn from open photographs. The earlier model had blank tube walls on all four sides, ragged tube
+ends, glazing bars on one side only and a trench with loose beams in place of the sloping plaza.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 954 |
-| district | 3638 |
-| street | 7798 |
-| closeup | 7798 |
+| skyline | 322 |
+| district | 2460 |
+| street | 12808 |
+| closeup | 18362 |
 
-Source sha256:86b2f4986bcf28b1b0270b43e431a4eda7145f10cb110c60c391793248b15fa5. Runtime sha256:55452b50ca8517d5aa4f6ea321dcd97c0c65c67d554bced05dcb39ec7aaa3897.
+The plan covers the mapped theatre and its service block with an intersection over union of 0.98, and the mapped blocks are removed.
+The base reaches at least 1.9 m into the ground on the planet terrain and the regional terrain. The recessed
+plaza opens the terrain only inside its own outline; its upper edge meets the ground to about 0.3 m.
 
-[Native geographic placement review](native-placement-review.json)
+[native-placement-review.json](native-placement-review.json) belongs to the earlier model and is kept as history only.

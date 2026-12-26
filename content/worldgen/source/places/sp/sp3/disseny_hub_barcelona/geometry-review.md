@@ -1,22 +1,16 @@
 # Disseny Hub Barcelona geometry review
 
-The Glòries approaches check the projecting zinc shell and dark glazed undercroft. Low and aerial cameras check the lower pool, stair ribbon and terraced access from the opposite side.
+2026-12-25. The earlier model and its placement (another shape, about 33 m from the mapped museum and turned the wrong way) were replaced. The numbers of the current files stand in `import-report.json` and the capture reports; the visual record is the one written by the review tool.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+Later that day the building was set to the laser survey and the aerial images of Catalonia. The first version had taken the mapped outline for its length and came out about 5 percent too small: 1.7 m too low at the roof and 3.4 m too short at the southeast end. The camera of the main photograph, solved again with the surveyed positions, now fits its lines with 0.7 pixels of error instead of 1.6, and the roof levels it gives agree with the laser to about 0.2 m.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 1,456 triangles. Byte-exact regeneration passed. `sha256:a1e86194aeee0fc55eaaa209e82912d0d00e9496c1c84becd7eeea493433da3b`. |
-| Imported model | Molen hash verification passed. `sha256:f33c2853dd7c8cda8e8e61f9f205c7f76f44f2097bdf5db93b3760cdd569d1f0`. |
-| Skyline | 320 triangles. File hash and budget verified. `sha256:cabc64e829c836a0eeffcf88cdacf96c9b4b0407503b17e121440cf186402388`. |
-| District | 840 triangles. File hash and budget verified. `sha256:9b273178b38d0f74e050a41ef2f0bbdcfcf1daae1002a99500221a3bd9005f70`. |
-| Street | 1,456 triangles. File hash and budget verified. `sha256:744e49dfad8b68ce1a4eaecd9dafe02f67d4aa6b5e64b3500b086341b381c186`. |
-| Closeup | 1,456 triangles. File hash and budget verified. `sha256:744e49dfad8b68ce1a4eaecd9dafe02f67d4aa6b5e64b3500b086341b381c186`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:d7e2c3d0bc758843136dc6ca763a733b18c06c682b0357717ce0b0aaa93b1765`. |
+What was compared, part by part, with the open photographs named in [open-review.md](reference-rights/open-review.md):
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+- **Profile**: the slanted tip, the rising underside, the leaning southeast face, the lid set back above the lower jaw. The roof edge lies 30.8 m above the square, the parapet of the jaw 21.5 m, its terrace a meter lower.
+- **Stair and window block**: seven kinds of windows in their three storeys, the raking bands of the open flights, the narrow landings with their guards, the raking roof, the yellow glass slit beside the main wall.
+- **Lawn side**: the long window box with its lower glazed corner, the window band under the lid.
+- **Both undersides**: the glazed foyer with its dark floor in the northwest, the glass wall with two level bars in the southeast.
+- **Roof and lawn**: nineteen rows of solar panels around a skylight, as in the aerial images; six glass lanterns on concrete curbs, 3 m tall, on the rising deck, as in the photograph from the lawn.
+- **Cladding**: zinc in level courses with staggered joints, eight to a storey.
 
-The museum documents both Glòries and d’Àvila entrances. Use the approximate center of the upper gallery between independent venue controls as the draft origin. The antiparallel extension of Carrer d’Àvila toward Plaça de les Glòries gives the northwest heading. Individual pins describe different approaches, so native review should fit the folded gallery, both entrance elevations and pond independently.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+Heading, lanterns and the roof lights in the square rest on the map, the size of the bar on survey and photographs, the elevation on the laser survey.

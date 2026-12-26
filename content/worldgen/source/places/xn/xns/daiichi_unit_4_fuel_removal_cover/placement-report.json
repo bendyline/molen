@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_4_fuel_removal_cover",
+  "inputHash": "sha256:8509f312ec57649e908f6caa951e7c3f4f19c08bae8062acdb3918e91be548db",
+  "sourceHash": "sha256:092626c24291d74a3f003bc4b2c684fd3b4e416627b082a8ec67b3a975276513",
+  "runtimeHash": "sha256:bfc18b7349a7154f35238e28db8889a967943b57488aff6e428d7d4d4ea5f196",
+  "placementHash": "sha256:092ae54e9fdba0e4f6312b21a7b1e5a71f334b2413b1e48c6d416ea082e6e19d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-4-fuel-removal-cover",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-4-fuel-removal-cover",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 10,
+    "groundAtAnchor": 9.7,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 1854,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.558,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 11.9,
+      "buildings": [
+        {
+          "osm": "way/915666707",
+          "id": 35185287755539,
+          "areaM2": 3218,
+          "covered": 0.56
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.84,
+      "gapP95": 30.31,
+      "gapMax": 30.35,
+      "zeroMin": -0.07,
+      "zeroP50": 0.32,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0.72
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10,
+      "groundAtAnchor": 9.7,
+      "gapP50": 2.84,
+      "gapMax": 30.35,
+      "zeroMin": -0.07,
+      "zeroP50": 0.32,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0.72
+    }
+  },
+  "notes": "Unnamed original14point envelope GERSdd782e95-18b3-4f13-bb1f-ceba91cb18a1/OSMw915666707@1 inferred as Unit4 from south-of-explicit-Unit3/west-of-independently-inferred-Unit4-turbine sequence. No claim of explicitUnit4name. Southern9point~35x71m context registers written31EWx69NS cover approximately at [141.0327816,37.419661399999995] heading0.8m horizontal/3degree heading uncertainty,not literal native ground footprint. Independent256m129x129field16641values/2rawtiles/datum15.2835m frozen BEFORE floor.25/workfloor30/mainroof53/column and beamsections. Personally inspected own original unmasked field: several ground bearing blocks/lower column ends are buried in the uneven DEM; front/left bearings show variable toe contact and small exposed edges, with gaps/shadows near some support lines. Terrain rises substantially through the lower open frame and may contain building returns. It does not verify historic grade or actual foundation support. No field/frame/floor/main-section mask, flatten, refit or reframe. Update of 24 December 2026: the frame was set on ground of 15.3 m that climbed through its open lower part. The corrected yard (GSI DEM5A) is flat here; at 10.0 m all ground bearing blocks go 1.2 m down and none shows a gap. The red rim in the plan, up to 30 m, is the working hall and the beams between the columns, open below. The cover lies on the southern part of way 915666707 (overlap 0.56, as that outline also holds the reactor building to the north) and replaces it."
+}

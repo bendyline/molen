@@ -531,8 +531,8 @@ function turrets(out, level) {
     out,
     site.groundsRing,
     xz(125, 282),
-    site.bridge.waterY - 0.35,
-    -2.08,
+    site.bridge.waterY - 1.3,
+    site.court,
     0.022,
     level,
     [gEnd],
@@ -543,11 +543,23 @@ function turrets(out, level) {
       u = (a + b) / 2,
       v = (c + d) / 2,
       gallery = t.kind === 'tamon';
-    const woodTop = t.kind === 'taiko' ? 0.47 : t.eave - 1.46;
-    extrude(out, 'timber', t.ring, t.grade - 0.04, woodTop, C.dark, { top: false });
-    extrude(out, 'plaster', t.ring, woodTop, t.kind === 'taiko' ? 2.18 : t.eave + 0.19, C.light, {
+    const woodTop = t.kind === 'taiko' ? t.grade + 2.48 : t.eave - 1.46;
+    // The halls stand on a stone base, 1.6 m over the court and down to the foot of the moat wall.
+    extrude(out, 'stone', t.ring, site.bridge.waterY - 1.3, t.grade - 0.04, C.granite, {
       top: false,
     });
+    extrude(out, 'timber', t.ring, t.grade - 0.04, woodTop, C.dark, { top: false });
+    extrude(
+      out,
+      'plaster',
+      t.ring,
+      woodTop,
+      t.kind === 'taiko' ? t.grade + 4.19 : t.eave + 0.19,
+      C.light,
+      {
+        top: false,
+      },
+    );
     if (level >= 1)
       for (const f of areaFaces(t.ring)) shutters(out, f, t.grade, woodTop + 0.11, level, false);
     roof(
@@ -556,7 +568,7 @@ function turrets(out, level) {
       v,
       (b - a) / 2 + (gallery ? 0.21 : 0.6),
       (d - c) / 2 + 0.48,
-      t.kind === 'taiko' ? 2.1 : t.eave,
+      t.kind === 'taiko' ? t.grade + 4.11 : t.eave,
       t.kind === 'taiko' ? 1.59 : t.rise,
       level,
       { long: 'u', hip: gallery ? 0.993 : 0.69, rafters: !gallery },
@@ -569,42 +581,61 @@ function turrets(out, level) {
       const w = (b - a) * 0.377,
         depth = (d - c) * 0.387;
       const upper = ring(u, v, w, depth).map((p) => xz(...p));
-      extrude(out, 'plaster', upper, 2.25, t.eave + 0.16, C.light, { top: false });
+      extrude(out, 'plaster', upper, t.grade + 4.26, t.eave + 0.16, C.light, { top: false });
       for (const f of areaFaces(upper)) {
-        course(out, 'timber', f, 0, f.length, 2.6, 4.26, 0.037, C.dark);
-        shutters(out, f, 2.6, 4.27, level, false);
+        course(out, 'timber', f, 0, f.length, t.grade + 4.61, t.grade + 6.27, 0.037, C.dark);
+        shutters(out, f, t.grade + 4.61, t.grade + 6.28, level, false);
       }
       roof(out, u, v, w + 0.68, depth + 0.71, t.eave, t.rise, level, { long: 'v', hip: 0.76 });
     }
   }
-  if (level >= 1) {
-    for (const { line } of site.gradeBasedRuins) {
-      for (let i = 1; i < line.length; i++) {
-        const [x, z, y] = line[i - 1],
-          [a, b, h] = line[i];
-        const f = wallFace([x, z], [a, b]);
-        const p = f.P,
-          L = f.length;
-        quad4(
-          out,
-          'stone',
-          p(0, y - 0.61, 0.16),
-          p(L, h - 0.61, 0.16),
-          p(L, h + 0.43, 0.16),
-          p(0, y + 0.43, 0.16),
-          C.granite,
-        );
-        quad4(
-          out,
-          'stone',
-          p(0, y + 0.43, 0.16),
-          p(L, h + 0.43, 0.16),
-          p(L, h + 0.43, -0.34),
-          p(0, y + 0.43, -0.34),
-          C.sill,
-        );
-      }
-    }
+  // The far level keeps the two long walls beside the moat, up to 8 m high, with fewer points.
+  for (const { line } of site.gradeBasedRuins)
+    if (level) ruinWall(out, line);
+    else if (line.length > 10)
+      ruinWall(
+        out,
+        line.filter((_, i) => i % 3 === 0 || i === line.length - 1),
+      );
+}
+
+/** A mapped retaining wall as a closed stone strip, 0.5 m thick. Each point holds x, z, the top and
+ * the foot; the low side lies to the right of the line, as OpenStreetMap draws such walls. */
+function ruinWall(out, line) {
+  const side = line.slice(1).map(([x, z], i) => {
+    const l = Math.hypot(x - line[i][0], z - line[i][1]);
+    return [-(z - line[i][1]) / l, (x - line[i][0]) / l];
+  });
+  const point = (i, d, y) => {
+    const n = side[i - 1] ?? side[i],
+      m = side[i] ?? n,
+      s = Math.max(0.6, 1 + n[0] * m[0] + n[1] * m[1]);
+    return [line[i][0] + ((n[0] + m[0]) / s) * d, y, line[i][1] + ((n[1] + m[1]) / s) * d];
+  };
+  const last = line.length - 1;
+  const low = 0.16,
+    back = -0.34;
+  for (let i = 1; i <= last; i++) {
+    const [, , top, foot] = line[i - 1],
+      [, , peak, toe] = line[i];
+    const a = (d, y) => point(i - 1, d, y),
+      b = (d, y) => point(i, d, y);
+    quad4(out, 'stone', a(low, top), b(low, peak), b(low, toe), a(low, foot), C.granite);
+    quad4(out, 'stone', b(back, peak), a(back, top), a(back, foot), b(back, toe), C.granite);
+    quad4(out, 'stone', a(back, top), b(back, peak), b(low, peak), a(low, top), C.sill);
+  }
+  for (const [i, sign] of [
+    [0, 1],
+    [last, -1],
+  ]) {
+    const [, , top, foot] = line[i];
+    const face = [
+      point(i, back, top),
+      point(i, low, top),
+      point(i, low, foot),
+      point(i, back, foot),
+    ];
+    quad4(out, 'stone', ...(sign > 0 ? face : face.reverse()), C.granite);
   }
 }
 
@@ -694,7 +725,7 @@ function bridge(out, level) {
         f,
         u - 0.2,
         u + 0.2,
-        b.waterY - 0.92,
+        b.waterY - 1.3,
         y(u) - 0.43,
         d - 0.21,
         d + 0.21,

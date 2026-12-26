@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.angkor_wat",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:a8f9d313749fdac8540cc2c6bf1217c0e205384097f1e8c1a54fd2deb3e54744",
@@ -38,24 +38,19 @@
   },
   "captureReportHash": "sha256:5baffdf27fa85327b5cc2b4b0e3acf4fdd300ad9f5df20c1aa45d4ef812036d7",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:10a53bc3a3feb74edaf27a84003a0ba30067d877572c78c80c6566210ea8d3ee",
-    "mapGeometryHash": "sha256:78f7d6c669d279871c0d9cbb1a9585eabd3e80faea100963cda06f0035228c06",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:f7dd611f09eb01f74db277268903f270ac7e140cca3ce93cf5a94de2d6a8ae2c",
-      "descriptorHash": "sha256:d1a2550b269a8a479dabfc7a2df22a760726ca93a1917716387bab36f8251014",
-      "heightfieldHash": "sha256:30cf67dfcd22f53e2b6f04eecb60c9ca003c64b47aa8f9852cfcfa29ebc36686",
-      "providerDatumMeters": 29.1635,
-      "scopedRelativeRangeMeters": [
-        -8.242429252045394,
-        15.797212566992272
-      ],
-      "rangeBasis": "Raw bilinear samples at native first-gallery outer corners; full saved grid spans[-17.5588,56.9824]m. Coarse building/vegetation returns do not establish surveyed ground; unchanged raw source kept separately, no flattening or fitting."
-    },
+    "inputHash": "sha256:a8f9d313749fdac8540cc2c6bf1217c0e205384097f1e8c1a54fd2deb3e54744",
+    "sourceHash": "sha256:f562e79242aced23ff319f7a38ac183143e3182002b66960cc5d9eae25e6e879",
+    "runtimeHash": "sha256:0854e5cdf1f79ee160f95ae67f2743e5105478fe059d7686500f2ba1cbce6db0",
+    "placementHash": "sha256:b3f84867102f337c1bf4130198daf100ad2468cf73f5f57968f60680941bde17",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "angkor-wat",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original OSM area payload retains exact native gallery multipolygons/open courts, six libraries, cruciform galleries/Terrace of Honor, all four gateways and enclosure wall polylines, and ancient west causeway. Anchor[103.86693525000001,13.41245115], heading0,+X east/+Z south. Fixed west-bank contact[-810.0337614589939,-8.866637999899645]/Y0 predates terrain acquisition. Source provider datum29.1635m; central footprint raw returns vary about24m and cannot establish surveyed plinth/threshold levels. Flat inspection groundY-.25 separates architecture from uncertain host contact. Native geographic preview uses replaceFootprint:false; no82ha terrain slab, natural moat, forest or topography mesh. Precise host contact remains approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:43f8e8f8c875cd1ad9e4342f65ecfa9a283f6854ab2fd777bd9e7a248ce69acb",
+    "notes": "A cutout takes away the plain buildings the model rebuilds: the central temple with its three galleries, porches and towers, the building on the terrace west of it, the two libraries by the causeway (ways 39842240 and 240011220), the western gate (way 1092292990, 2,293 m2) and the eastern gate. All of them lie under the model. The small Chey Non stupa behind the eastern gallery is not in the model and stays, which the simple setting would not have allowed; the monastery houses stay too. The overlap of 0.31 is low because causeway and enclosure wall are not mapped as buildings. Pending because of the terrain, which was measured over trees and roofs: along the western causeway it lies 3 to 8 m under the base, so causeway, western gate and the libraries hang in the air, while the eastern enclosure wall is covered by 3 to 13 m of ground and the south wall by up to 14 m. The island is flat in reality; the model expects ground near its base of 28.7 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.saltburn_pier",
+  "inputHash": "sha256:e0b6ca922f55cdd6356656540460bf162c94da7a713ee3c11e690adee6668a58",
+  "sourceHash": "sha256:23f00f122c7432b61f00d3e504e564b00c0a1489131ffc54e647b8f450cfda2b",
+  "runtimeHash": "sha256:aca5a6bf445da741ee033394e1e214d642f38263466a4d7731172808e7082414",
+  "placementHash": "sha256:af12399714d9a4cafb07280e6e92a58cccc3aae9e8f8630766de6794f3fb56e1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "saltburn-pier",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saltburn-pier",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 69.9,
+    "baseElevation": 5.65,
+    "groundAtAnchor": 3.06,
+    "siteGrades": [
+      "Saltburn Pier, promenade and cliff foot"
+    ],
+    "planM2": 1060,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.316,
+      "modelOutsideMapped": 0.68,
+      "centroidOffsetM": 60.9,
+      "buildings": [
+        {
+          "osm": "way/60754397",
+          "id": 35184432843229,
+          "areaM2": 335,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376775841,
+        "osm": "way/4687009",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 39
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.94,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.94,
+      "gapP95": 1.18,
+      "gapMax": 6.45,
+      "zeroMin": -0.05,
+      "zeroP50": 4.91,
+      "zeroMax": 6.46,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.65,
+      "groundAtAnchor": 3.06,
+      "gapP50": -2.35,
+      "gapMax": 5.72,
+      "zeroMin": -0.05,
+      "zeroP50": 5.06,
+      "zeroMax": 5.65,
+      "floatingRimShare": 0.09
+    }
+  },
+  "notes": "The pier stood 2.5 m too high on the planet terrain, whose promenade is raised by the smoothed cliff behind it; 45% of its foot was free, up to 8.9 m. Its zero is now fixed at 5.65 m, the promenade before the arcade in the Environment Agency's laser survey, and a site grade gives the ground there the same level. Of the foot, 15% (planet) and 11% (regional) still counts as free: that is the seaward platform of the arcade, which stands on columns over the beach, the deck's end that overhangs the last trestle by design, and cross-braces under water that end 0.2 to 1.2 m above the sea bed. The legs themselves go into the sand or the sea bed. In the explorer the promenade path meets the arcade level, the columns stand in beach and surf, and the deck runs out over the sea; the water level did not change. The mapped footway of the pier (way 4687009) is drawn a second time on the ground, as a strip of paving under the arcade at the water's edge. The view straight at the entrance was not seen, because the camera stood inside the cliff. The sea bed is that of the terrain tiles, not a sounding."
+}

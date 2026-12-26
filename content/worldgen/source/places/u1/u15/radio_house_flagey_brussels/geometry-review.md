@@ -1,16 +1,9 @@
 # Flagey Radio House exterior review
 
-Flagey Radio House follows the exact retained W150276000 plan across four map tiles. The five narrow raised awnings are modeled as open slabs to keep the documented public entrance and frontage clear. The stepped rounded brick building and ribbon glazing retain the separate neighboring college and its canopy, as well as the squares, tram and roads. The public doors meet the retained sidewalk through a fitted apron. All 35 footing probes are embedded and the five outer approach toes meet the visible pavement within 4 cm.
+Reviewed again on 24 December 2026 against six open photographs, listed in [open-review.md](reference-rights/open-review.md). The earlier model had one wide drum on the south corner. The tower stands on the west corner, between Place Flagey and Place Sainte-Croix, so the recipe was written new: four round storeys that step back, a slim brick shaft with a glazed corner, a gallery and a white mast up to 53 m; only a low round pavilion stands on the south corner.
 
-Roof equipment, facade bands, eaves and entrance details are representative. The jointly mapped party wall has the small sliver overlap expected at the retained map precision. The grade and height controls describe the standard World Explorer scene.
+The plan follows way 150276000 and its mapped canopies. The brick front begins above the mezzanine and is parted by window bands with blue-grey piers; the top floor stands one metre back behind a tiled ledge, and one more storey rises over the square. The neighboring school, way 150276001, which continues the front to the north-east, is not part of the model and stays a mapped building.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 738 |
-| district | 2158 |
-| street | 7202 |
-| closeup | 7498 |
-
-Source sha256:5c38dcee45af60e9c376307d9758ed2beee8a32fa76601633555c047e4dd0491. Runtime sha256:e03667bd887656bfde96e7185ccc6ce823686e7cab89b20df280c782bf942906.
+Simplified: the roofs over the studios, the rear walls, and the glazed storey over the rue du Belvédère. Shop fronts are plain glass between stone piers.
 
 [Native geographic placement review](native-placement-review.json)

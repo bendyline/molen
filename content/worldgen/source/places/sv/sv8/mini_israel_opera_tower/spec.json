@@ -14,85 +14,93 @@
     "module": "content/worldgen/source/places/sv/sv8/mini_israel_opera_tower/models/opera-tower-exhibit-model.mjs",
     "export": "buildMaster"
   },
-  "visualBrief": "The Opera Tower miniature has two unequal stepped wings around a dark recessed wall. Pink balcony edges, clear pointed openings in the podium arcade and an inset terrace with a glass roof pyramid identify the original exhibit.",
-  "nativeAxes": "+Y is up. +X goes toward the shorter wing. +Z faces the photographed visitor approach.",
+  "visualBrief": "The Opera Tower of Tel Aviv at 1:25. A long white wing climbs from the west in pink-edged steps to a wide pink roof slab; a lower wing steps down to the south. Dark glazed recesses with stepped heads part the wings. Below lies a three-storey podium with a pointed arcade, a corner porch with three arches, a pool and a glass pyramid.",
+  "nativeAxes": "+Y is up. +X is east and +Z is south on the real tower. In the park +Z faces the visitor path.",
   "referencePages": [
-    "https://image5.slideserve.com/9466890/tel-aviv-hotel-and-shopping-center-at-the-former-l.jpg",
-    "https://jr.co.il/pictures/israel/mini-israel/mi024.htm",
-    "https://www.xplorer.co.il/magazine/articles/9/mini_israel",
+    "https://commons.wikimedia.org/wiki/File:The_Opera_Tower,_Tel_Aviv,_Israel.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Opera_Tower_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Opera_Tower,_Tel_Aviv_(33840091634).jpg",
+    "https://commons.wikimedia.org/wiki/File:HaKnesset_Square_and_the_Opera_Tower,_Tel_Aviv.tif",
+    "https://commons.wikimedia.org/wiki/File:Migdal_Haopera.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_1038_the_opera_tower_%D7%9E%D7%92%D7%93%D7%9C_%D7%94%D7%90%D7%95%D7%A4%D7%A8%D7%94.JPG",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_12596_opera_tower_in_tel_aviv.jpg",
+    "https://commons.wikimedia.org/wiki/File:Opera_Tower_-_Tel_Aviv_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:LATRUN_MONASTERY_and_its_Monks.JPG",
+    "https://commons.wikimedia.org/wiki/File:%D7%9C%D7%99%D7%A2%D7%93_DJI_0164.jpg",
+    "https://www.openstreetmap.org/way/87700339",
     "https://www.openstreetmap.org/way/101775598"
   ],
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Model height, glazing modules, atrium depth and platform dimensions are estimates from visitor photographs. The arcade and roof terrace follow the miniature at park scale.",
-    "OpenStreetMap does not map the exhibit. Its position is a rule-based estimate: centred on the largest circle free of mapped footways, water, buildings and other Mini Israel exhibits (12.2 m radius) in the lawn west of footway 101775598 that holds the earlier record, placed after the larger Orot Rabin exhibit, with the visitor side facing that footway and the long side parallel to it. The platform boundary and the present-day exhibit remain unverified."
+    "No openly licensed picture of the miniature itself was found. The model shows the real tower, from its mapped building parts and open photographs, at the park scale of 1:25; the miniature may differ from it in detail.",
+    "Position by a written rule. OpenStreetMap does not map the exhibit and no open source shows where it stands. It is centred on the largest circle free of mapped footways, water, buildings and other Mini Israel exhibits (12.2 m radius) in the lawn west of footway 101775598. The visitor side faces that footway and the long side runs parallel to it."
   ],
   "qaCameras": [
     {
-      "name": "stepped-street-front",
+      "name": "long-wing-and-porch-from-path",
       "position": [
-        -3.94,
-        3.28,
-        7.55
+        -4.6,
+        1.35,
+        4.8
       ],
       "lookAt": [
-        -0.45,
-        2.03,
+        0,
+        1.4,
         0
       ],
-      "fov": 51
+      "fov": 42
     },
     {
-      "name": "pointed-arcade",
+      "name": "porch-with-name-and-figures",
       "position": [
-        -0.38,
-        1.1,
-        3.98
+        -2.5,
+        0.75,
+        2.5
       ],
       "lookAt": [
-        -0.44,
-        0.53,
-        1.26
+        -0.95,
+        0.38,
+        0.7
       ],
-      "fov": 46
+      "fov": 40
     },
     {
-      "name": "terrace-pyramid-and-basin",
+      "name": "terrace-with-pool-and-pyramid",
       "position": [
-        -2.9,
-        2.85,
-        3.85
+        -1.5,
+        2.3,
+        3.9
       ],
       "lookAt": [
-        -0.79,
-        1.02,
-        0.84
+        -0.1,
+        0.9,
+        0.1
       ],
-      "fov": 48
+      "fov": 38
     },
     {
-      "name": "rear-and-rising-roof",
+      "name": "north-side-with-glazed-recess",
       "position": [
-        2.8,
-        5.6,
-        -5.35
+        -3.2,
+        1.7,
+        -5.2
       ],
       "lookAt": [
-        -0.4,
-        2.16,
-        -0.51
+        0,
+        1.45,
+        0
       ],
-      "fov": 48
+      "fov": 42
     }
   ],
-  "materialMethod": "Four shared Molen materials cover the cast concrete, white limestone podium, blue and dark window panels and painted trims.",
+  "materialMethod": "Three shared Molen materials cover the pale concrete, the paved decks, and the dark glazing and painted edges.",
   "mediumFiContext": {
     "groundY": 0,
     "scale": 0.27,
     "focus": {
       "center": [
-        -0.35,
+        0,
         0,
         0
       ]
@@ -105,19 +113,27 @@
     "surfaces": {
       "shell": {
         "slot": "wall",
-        "graph": "concrete_plain"
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
       },
       "deck": {
         "slot": "foundation",
-        "graph": "stone_limestone"
+        "graph": "stone_limestone",
+        "roughness": 0.88,
+        "metallic": 0
       },
-      "windows": {
-        "slot": "window",
-        "graph": "window_grid"
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.4,
+        "metallic": 0.1
       },
       "trim": {
         "slot": "trim",
-        "graph": "metal_painted"
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0
       }
     },
     "errorMeters": 0.12,
@@ -127,19 +143,27 @@
         "surfaces": {
           "shell": {
             "slot": "wall",
-            "graph": "concrete_plain"
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "deck": {
             "slot": "foundation",
-            "graph": "stone_limestone"
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "windows": {
-            "slot": "window",
-            "graph": "window_grid"
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.1
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted"
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0
           }
         },
         "errorMeters": 0.046
@@ -149,19 +173,27 @@
         "surfaces": {
           "shell": {
             "slot": "wall",
-            "graph": "concrete_plain"
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "deck": {
             "slot": "foundation",
-            "graph": "stone_limestone"
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "windows": {
-            "slot": "window",
-            "graph": "window_grid"
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.1
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted"
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0
           }
         },
         "errorMeters": 0.018
@@ -171,19 +203,27 @@
         "surfaces": {
           "shell": {
             "slot": "wall",
-            "graph": "concrete_plain"
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "deck": {
             "slot": "foundation",
-            "graph": "stone_limestone"
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "windows": {
-            "slot": "window",
-            "graph": "window_grid"
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.1
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted"
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0
           }
         },
         "errorMeters": 0.006
@@ -195,27 +235,27 @@
   },
   "actualBounds": {
     "min": [
-      -2.490000009536743,
+      -1.3730336427688599,
       -0.44999998807907104,
-      -1.5399999618530273
+      -1.184000015258789
     ],
     "max": [
-      1.590000033378601,
-      4.364999771118164,
-      1.7519999742507935
+      1.4040000438690186,
+      3.2799999713897705,
+      1.164905309677124
     ]
   },
   "size": [
-    4.080000042915344,
-    4.814999759197235,
-    3.291999936103821
+    2.7770336866378784,
+    3.7299999594688416,
+    2.348905324935913
   ],
   "mesh": {
-    "triangles": 10340,
-    "vertices": 20684,
-    "materials": 4,
-    "bytes": 871628,
-    "sha256": "sha256:a2ce957f47dbeef725d8a1d22e6f325965e6a63afc427a52ff873c4dd38bc1b4"
+    "triangles": 13377,
+    "vertices": 26823,
+    "materials": 3,
+    "bytes": 1128624,
+    "sha256": "sha256:e3faea3a4724a839e1879b5e899fc1734f0f1483f2035efc33e81793024eec1f"
   },
   "sharedSurfaces": [
     {
@@ -232,15 +272,10 @@
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.window_grid",
-      "slot": "window",
-      "uv": "repeats"
     }
   ],
   "geographicProposal": {
-    "status": "draft-proposal",
+    "status": "preview",
     "source": "https://build.protomaps.com/20261115.pmtiles",
     "anchor": [
       34.968179317,
@@ -248,20 +283,18 @@
     ],
     "heading": 0.5602,
     "bounds": [
-      34.96814835787011,
-      31.84232758909248,
-      34.968203337470996,
-      31.84237202496997
+      34.968160365,
+      31.842337236,
+      34.96819844,
+      31.84236849
     ],
     "minLevel": 16,
-    "elevationMode": "sea-level",
-    "elevationMeters": 170.078,
+    "elevationMode": "terrain",
     "groundModelY": 0,
     "replaceFootprint": false,
-    "groundContactReviewed": false,
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:ee6cf03ee434bc4db275021c9a3507d67541299cc6add03f94179c0264a788dd",
-    "notes": "OpenStreetMap does not map the exhibit. Its position is a rule-based estimate: centred on the largest circle free of mapped footways, water, buildings and other Mini Israel exhibits (12.2 m radius) in the lawn west of footway 101775598 that holds the earlier record, placed after the larger Orot Rabin exhibit, with the visitor side facing that footway and the long side parallel to it. The platform boundary and the present-day exhibit remain unverified.",
+    "mapGeometryHash": "sha256:6c27b0a22ed11e3ce200493ce872a75f34f2ad1ae38ca397c3892d8a7a751df7",
+    "notes": "Position by a written rule. OpenStreetMap does not map the exhibit and no open source shows where it stands. It is centred on the largest circle free of mapped footways, water, buildings and other Mini Israel exhibits (12.2 m radius) in the lawn west of footway 101775598. The visitor side faces that footway and the long side runs parallel to it.",
     "mapGeometryLicense": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors; Protomaps basemap"
   }

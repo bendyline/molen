@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tate_modern",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ea539a93ddc126535ac83be1b8679bde69cc39812c8452ef059049f144bfeae2",
+  "sourceHash": "sha256:93df0c2fe12dbecabd133e0f30e6457a5eee85889aaf86a7ef80836f7f56d0c9",
+  "runtimeHash": "sha256:9cc791cdfb4e3170c7e3404f1045730d713c1cd3b99c391a6fe0086ac70ab424",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9a31e0406ee04a1710db39cfbe51d5f66cb8dbbe01dc64583ec58c9df30612d9",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/river-air.png",
+      "shots/river-front.png",
+      "shots/southeast-air.png",
+      "shots/southwest.png"
+    ],
+    "notes": "The river view shows the chimney in the middle of the long brick front, three groups of slit windows to each side, the stepped bays with balconies beside the chimney and the glass light beam with its lettering, as in the photographs. The tower of the extension twists from a four-sided foot to a square top, with slotted window bands and an open storey under a pale roof. No holes, loose parts or hidden windows in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a021df44e37d25533829d3ca229e4bcd3d87a1be66626ef5a7bed942e8094a58",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/river-air.png",
+      "shots/shared/river-front.png",
+      "shots/shared/southeast-air.png",
+      "shots/shared/southwest.png"
+    ],
+    "notes": "With shared materials the brick is a dull brown, a little greyer on the tower; the foot of the walls is a darker red brown and the light beam a pale green. The red entrance bands are the only strong accent. Slits, mullions and the lettering stay sharp at close range."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8b6b68a8a2f40c380d1308795e68f1f7875e076b7cfb3677745c33b4f3340370",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/river-air.png",
+      "medium-fi/river-front.png",
+      "medium-fi/southeast-air.png",
+      "medium-fi/southwest.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Chimney, light beam and tower keep the building recognizable at street, block and skyline distance, at noon and late, in both modes. The district level keeps the slit windows of the switch house and the window bands of the tower; the skyline level drops the slits but holds every outline. The levels change without a jump in shape."
+  },
+  "captureReportHash": "sha256:9a31e0406ee04a1710db39cfbe51d5f66cb8dbbe01dc64583ec58c9df30612d9",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Tate Modern exterior: power station, chimney, switch house, substation and the tower of the extension",
+    "notes": "Plan and parts follow the map; the chimney has its published 99 m and the tower its 65 m. Window groups, roof lights, solar panels, loading bay and substation plant were found again in the two aerial photographs of July 2026. The south side of the tower was not seen and repeats the other sides."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three open photographs were looked at, two CC BY aerial views of 2026 and one CC BY-SA river view; Wikipedia gives the two heights and OpenStreetMap the plan."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:881b652dca7de5239d7b80367b58e4ffd6f8f5635185e66a2ca3385adfa70fe9",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:04c36560775e5790ac97140572a9bd8e92669f39a255e57ed046403dfab15153",
+        "bytes": 53616,
+        "gzipBytes": 14005,
+        "triangles": 647,
+        "cpuBytes": 48740,
+        "gpuBytes": 48740,
+        "errorMeters": 2.4,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:7e1baf987a98b58e7e314dcb43f3a95cb4f45642416ad8fc3c0d54ce184b3bc3",
+        "bytes": 147472,
+        "gzipBytes": 37484,
+        "triangles": 1862,
+        "cpuBytes": 142572,
+        "gpuBytes": 142572,
+        "errorMeters": 0.9,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:4b7ef09b7a2a24e51420cacc66c106e3e65ec6e1885f5468efb678d46d4ff6e4",
+        "bytes": 619140,
+        "gzipBytes": 147003,
+        "triangles": 7943,
+        "cpuBytes": 614192,
+        "gpuBytes": 614192,
+        "errorMeters": 0.25,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:519ed7270207c2200eb1bcfd096cc890a2d2457b2fb731b0b7af013357dc3ef4",
+        "bytes": 1095232,
+        "gzipBytes": 231688,
+        "triangles": 14047,
+        "cpuBytes": 1090268,
+        "gpuBytes": 1090268,
+        "errorMeters": 0.05,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/river-air.png, shots/shared/southeast-air.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The south side of the extension tower and of the switch house was not seen.",
+    "The brick lattice of the tower is a plain skin.",
+    "The gardens and the terrace over the oil tanks are not modelled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ea539a93ddc126535ac83be1b8679bde69cc39812c8452ef059049f144bfeae2",
+    "sourceHash": "sha256:93df0c2fe12dbecabd133e0f30e6457a5eee85889aaf86a7ef80836f7f56d0c9",
+    "runtimeHash": "sha256:9cc791cdfb4e3170c7e3404f1045730d713c1cd3b99c391a6fe0086ac70ab424",
+    "placementHash": "sha256:6d287de5e003527a1e26419ef1c64b93c41483fa8b18a360be4880011dc1fbce",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "tate.modern",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:52b96add0a1f5b3b61549796fc6cdad232584e92236bec61e747ed108268bd24",
+    "notes": "The plan covers the mapped museum and all its parts with an overlap of 0.965 and a centre offset of 0.8 m; the west entrance front stands 4 m outside it. No generic mapped block is left inside. The foundation reaches at least 0.4 m below the graded ground along the whole rim on both terrains. Only 7 m of a footway end and 4 m of a tunnel footway touch the plan, and the chimney faces the river and the Millennium Bridge as mapped."
+  }
+}

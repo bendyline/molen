@@ -12,68 +12,102 @@
   },
   "sourceFacts": {
     "completed": 1872,
-    "buildingHeightMeters": 54,
-    "publishedDomeHeightMeters": 48
+    "publishedBuildingHeightMeters": 54,
+    "publishedDomeHeightMeters": 48,
+    "drumWindowCount": 16,
+    "porchDomeCount": 3
   },
-  "visualBrief": "Pale masonry basilica with a Byzantine ribbed central dome. Blue and white decorative band and arcaded elevations. Tall square belfry and a rounded rear apse.",
+  "visualBrief": "Pale limestone basilica in a Romano-Byzantine style. A tall drum with sixteen windows and an egg-shaped white dome stands over three domed apses. The short nave ends in an arched gable between two round turrets, with a statue of the Virgin on top and a band of blue tiles under the cornice. A porch with two doors, an outdoor pulpit and three small domes stands on a flight of steps. A sacristy, two slim turrets and a square belfry are at the back.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z is the principal arched entrance and terrace approach. Review the signed church axis and promontory access against the mapped footprint.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z is the porch, on the long axis of the mapped plan; it looks north-east over the forecourt to the sea.",
+    "origin": "Middle of the mapped dome, on the axis of the building, paving of the forecourt at zero"
   },
   "referencePages": [
+    "https://www.openstreetmap.org/way/26614341",
     "https://cartes.patrimoineculturelalgerien.org/fr/lieu/16-alger/994",
-    "https://mapcarta.com/17317934",
-    "https://mapcarta.com/17317934",
-    "https://whc.unesco.org/en/list/565/maps/"
+    "https://fr.wikipedia.org/wiki/Basilique_Notre-Dame_d%27Afrique",
+    "https://commons.wikimedia.org/wiki/File:Alger-Notre-Dame-D%27Afrique.jpg",
+    "https://commons.wikimedia.org/wiki/File:Basilique_Notre-Dame-D%E2%80%99Afrique.jpg",
+    "https://www.flickr.com/photos/29324474@N02/5263616062"
   ],
   "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
   "limitations": [
-    "Individual stone motifs, terrace retaining walls, aisle bay divisions and furnishings are approximations or beyond the exterior model.",
-    "Neither the full hillside nor promenade terrain is part of the geometry."
+    "Heights are solved from photographs with the mapped plan as the scale: 38.5 m to the top of the dome and 42.3 m to the top of the cross. The published 48 m and 54 m do not fit the pictures from the paving up; they may count the crypt or the slope.",
+    "The tile bands show their blue and pale chequer and crosses, not the painted patterns. The inscriptions and carved capitals are left out.",
+    "The back walls of the sacristy, the crypt and the underside of the footbridge are simplified; no open picture shows them whole.",
+    "The terrace with its walls, the statue of Cardinal Lavigerie, the railings and the hillside are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "entrance belfry and Byzantine dome",
+      "name": "porch-and-flank",
       "position": [
-        70,
-        46,
-        107
+        31,
+        2.5,
+        48
+      ],
+      "lookAt": [
+        3,
+        14,
+        8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "front",
+      "position": [
+        0,
+        6,
+        78
       ],
       "lookAt": [
         0,
         19,
         0
       ],
-      "fov": 48
+      "fov": 36
     },
     {
-      "name": "rounded apse and dome profile",
+      "name": "west-apse-and-drum",
       "position": [
-        -81,
-        55,
-        -91
+        -38,
+        4,
+        -6
       ],
       "lookAt": [
         0,
-        21,
+        20,
         0
       ],
-      "fov": 48
+      "fov": 60
     },
     {
-      "name": "arcaded entrance and blue band",
+      "name": "from-above-front",
       "position": [
-        18,
-        12,
-        57
+        58,
+        52,
+        62
       ],
       "lookAt": [
         0,
-        13,
-        8
+        14,
+        0
       ],
-      "fov": 49
+      "fov": 38
+    },
+    {
+      "name": "belfry-and-sacristy",
+      "position": [
+        44,
+        30,
+        -62
+      ],
+      "lookAt": [
+        0,
+        16,
+        -6
+      ],
+      "fov": 40
     }
   ],
   "runtimeLodOverlay": {
@@ -86,68 +120,74 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "walls": {
+          "wall": {
             "graph": "stone_limestone",
             "slot": "wall",
-            "roughness": 0.84,
+            "roughness": 0.88,
             "metallic": 0
           },
           "base": {
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "slot": "foundation",
-            "roughness": 0.87,
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "stucco",
+            "slot": "roof",
+            "roughness": 0.86,
             "metallic": 0
           },
           "trim": {
-            "graph": "stone_marble",
+            "graph": "stone_limestone",
             "slot": "trim",
-            "roughness": 0.81,
+            "roughness": 0.85,
             "metallic": 0
           },
           "tile": {
             "graph": "tile_glazed",
             "slot": "trim",
-            "roughness": 0.66,
-            "metallic": 0.015
-          },
-          "roof": {
-            "graph": "metal_copper",
-            "slot": "roof",
-            "roughness": 0.78,
-            "metallic": 0.14
+            "roughness": 0.55,
+            "metallic": 0
           },
           "door": {
             "graph": "wood_vertical",
             "slot": "door",
-            "roughness": 0.81,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "glass": {
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "window": {
             "localRef": "palette:#ffffff",
-            "name": "arched basilica windows",
+            "name": "windows and shadowed openings",
             "slot": "window",
-            "roughness": 0.44,
-            "metallic": 0.025
+            "roughness": 0.5,
+            "metallic": 0.02
           }
         }
       }
     }
   },
   "size": [
-    36,
-    54,
-    69.33090019226074
+    33.099998474121094,
+    55.29999923706055,
+    57.95000076293945
   ],
   "actualBounds": {
     "min": [
-      -18,
-      0,
-      -37.6609001159668
+      -16.549999237060547,
+      -13,
+      -25.950000762939453
     ],
     "max": [
-      18,
-      54,
-      31.670000076293945
+      16.549999237060547,
+      42.29999923706055,
+      32
     ]
   },
   "sharedSurfaces": [
@@ -157,12 +197,17 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -172,7 +217,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     },
@@ -183,10 +228,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2476,
-    "vertices": 4842,
-    "materials": 7,
-    "bytes": 208144,
-    "sha256": "sha256:5283264551525d17d0d751b3f575af1081ef8abb17f0dbd4bb969f03e252c967"
+    "triangles": 23600,
+    "vertices": 46398,
+    "materials": 8,
+    "bytes": 1958164,
+    "sha256": "sha256:286809f346437ac53f7931033dc29caa01fd950cee7915f9fad8cc8d08b707f9"
   }
 }

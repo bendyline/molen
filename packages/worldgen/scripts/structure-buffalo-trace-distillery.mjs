@@ -206,6 +206,7 @@ function face(o, s, P, Y, n, col = C[s]) {
       col,
     );
 }
+/** `cap` closes the top in the wall's own colour, or in that of a roof that lies on it. */
 function prism(o, s, P, y0, y1, col = C[s], cap = true) {
   P = ccw(P);
   for (let i = 0; i < P.length; i++) {
@@ -224,7 +225,8 @@ function prism(o, s, P, y0, y1, col = C[s], cap = true) {
       col,
     );
   }
-  if (cap) face(o, s, P, y1, [0, 1, 0], col);
+  if (cap === 'roof') face(o, 'roof', P, y1, [0, 1, 0]);
+  else if (cap) face(o, s, P, y1, [0, 1, 0], col);
 }
 function clip(P, n, v, sign) {
   const out = [];
@@ -243,7 +245,7 @@ function clip(P, n, v, sign) {
     (a, i) => i === 0 || Math.hypot(a[0] - out[i - 1][0], a[1] - out[i - 1][1]) > 1e-6,
   );
 }
-function roof(o, P, y, rise, shape = 'gabled', slot = 'roof') {
+function roof(o, P, y, rise, shape = 'gabled', slot = 'roof', wall = 'brick', col = C[wall]) {
   if (rise === 0 || shape === 'flat') {
     face(o, slot, P, y, [0, 1, 0]);
     return;
@@ -293,7 +295,7 @@ function roof(o, P, y, rise, shape = 'gabled', slot = 'roof') {
         b = qs[j];
       Q(
         o,
-        'brick',
+        wall,
         [
           [a[0], y, a[1]],
           [b[0], y, b[1]],
@@ -301,6 +303,7 @@ function roof(o, P, y, rise, shape = 'gabled', slot = 'roof') {
           [a[0], Y(a), a[1]],
         ],
         [b[1] - a[1], 0, a[0] - b[0]],
+        col,
       );
     }
   }
@@ -329,21 +332,6 @@ const roofClasses = {
     577225680: 'hipped',
   },
   mainHeights = {
-    576870116: 18,
-    577223656: 18,
-    576870117: 15,
-    577223658: 27,
-    577225682: 18,
-    577225683: 20.7,
-    581301469: 20.7,
-    576865351: 27,
-    581301471: 18,
-    577223662: 27,
-    581301470: 27,
-    576865353: 27,
-    576865360: 27,
-    581301472: 27,
-    584933023: 27,
     580932914: 10.8,
     922855047: 15,
     922855043: 11.2,
@@ -364,12 +352,194 @@ const roofClasses = {
     577223662: 5,
     581301470: 5,
   };
+// Ground floors that the preserved terrain field puts in ravines since filled, down the river bank or into a
+// slope: bare ground of the USGS survey (3DEP, public domain, read 2026-12-25), in metres over the model datum.
+const floors = {
+    576865346: 1.9,
+    578169715: 4.3,
+    580932916: 0.5,
+    580932917: 2.2,
+    922855043: 1,
+    924409169: 0.4,
+    1040313581: 1.2,
+    1165385471: 1.5,
+  },
+  // Foot of each foundation wall: at least 0.35 m under the lowest drawn ground along the building's outline.
+  feet = {
+    576865346: -0.2,
+    576865348: -0.2,
+    576865351: 0.2,
+    576865353: 1.2,
+    576865356: 1.5,
+    576865360: 1.4,
+    576865363: 1.5,
+    576865369: 1.2,
+    576870116: -0.2,
+    576870117: -0.3,
+    576870118: -0.2,
+    576870120: 1.9,
+    576870121: 0.7,
+    576872213: -0.6,
+    577223653: 2.7,
+    577223654: 2.4,
+    577223655: 1.2,
+    577223656: 0.5,
+    577223657: 1.2,
+    577223658: -0.2,
+    577223659: 0.4,
+    577223660: -0.1,
+    577223661: 0,
+    577223662: -0.1,
+    577225680: 1.6,
+    577225682: 0.6,
+    577225683: 0.5,
+    577225685: 0.4,
+    578169715: 2.6,
+    578169992: 0.4,
+    578169993: 0.3,
+    580932914: 2.2,
+    580932916: -0.3,
+    580932917: 1.3,
+    580932918: -5.4,
+    580932919: 1.2,
+    581301469: -0.6,
+    581301470: 0.3,
+    581301471: 0.9,
+    581301472: 1.4,
+    581301482: 2.6,
+    584933023: 2,
+    696485773: 1.2,
+    922855038: -3.8,
+    922855043: -11.1,
+    922855047: -3.6,
+    923389891: 0.5,
+    923967963: 2,
+    924404345: 2.5,
+    924409169: -0.1,
+    924809560: 1.1,
+    924820142: 1.5,
+    924840743: 1.2,
+    924843829: 1.2,
+    924843832: 1.2,
+    926790071: 0.4,
+    934391311: -0.2,
+    936415707: 0.5,
+    947837011: 2.6,
+    1013906822: -0.4,
+    1039321568: -0.3,
+    1040313580: 0.6,
+    1040313581: 0.7,
+    1134979558: 1.5,
+    1165385470: 0.8,
+    1165385471: 0.4,
+    1465159484: 0.1,
+    1552990657: -0.3,
+  };
+// Eaves of the large buildings over their ground floor, the rise of the roof to its ridge, and how many mapped
+// levels stand under the eaves: laser survey of 2019 (USGS 3DEP, public domain, read 2026-12-25). The survey lies
+// up to 5 m from the usual 3 m a level.
+const surveyed = {
+    576865346: [5, 0.5],
+    576865351: [25.1, 0, 9],
+    576865353: [26.6, 0, 9],
+    576865356: [5.4, 0],
+    576865360: [25.6, 0, 9],
+    576865363: [3, 2.9, 1],
+    576865369: [3.4, 0],
+    576870116: [14.8, 1.2, 6],
+    576870117: [11.3, 1.4, 5],
+    577223653: [6.3, 2],
+    577223655: [5.3, 2.4, 2],
+    577223656: [16, 8.2, 6],
+    577223657: [2.4, 0],
+    577223658: [21.3, 0.65, 9],
+    577223659: [4.6, 0],
+    577223660: [4, 0],
+    577223662: [24.7, 0, 9],
+    577225680: [4.9, 1.6],
+    577225682: [21.7, 0.65],
+    577225683: [24.8, 0, 9],
+    577225685: [8.7, 2.4],
+    578169993: [7.4, 0],
+    580932919: [2.5, 0],
+    581301469: [25.1, 0, 9],
+    581301470: [25.1, 0, 9],
+    581301471: [15.5, 0.95, 6],
+    581301472: [26.2, 0, 9],
+    584933023: [25, 0, 9],
+    924820142: [6.4, 2.9, 3],
+    1013906822: [3.7, 0],
+    1040313580: [4.4, 0],
+    // The survey sees only trees here: from the photograph, in which the gate takes a little less than half of the front.
+    580932917: [5.3, 0],
+  },
+  // The same for low annexes and stair heads that are mapped as parts of a building.
+  surveyedParts = {
+    915839378: 5.5,
+    922614066: 19.5,
+    922628723: 14.8,
+    922628724: 3.9,
+    924845509: 4.4,
+    926671376: 20,
+    926861759: 3.2,
+    927144856: 3,
+    927935413: 27.9,
+    928483967: 27.6,
+    928483968: 28.2,
+    936416358: 3.8,
+    936416359: 6.5,
+  },
+  // Buildings whose mapped outline takes in low annexes: the part that is the building proper, then the annexes.
+  annexes = {
+    576870117: [922628725, 922628724],
+    577223655: [924818172, 936416358, 936416359],
+    577223656: [915839379, 915839378],
+    577223658: [928658016, 926861759],
+    577223662: [924845511, 924845509],
+    924820142: [924820141, 927144856],
+  },
+  // Outlines that hold blocks of different height. Each block is the outline cut by lines across the long axis
+  // (u) and along it (v), as [axis, line, side], with its eaves and the rise of its roof from the same survey.
+  blocks = {
+    576865348: [
+      { cuts: [['u', 87.6, -1]], eave: 17.6, rise: 0.5, rows: 1 },
+      { cuts: [['v', 64.4, -1]], eave: 17.6, rise: 0.4, rows: 1 },
+      { cuts: [['v', 127.2, 1]], eave: 17.5, rise: 1, rows: 1 },
+      {
+        cuts: [
+          ['u', 87.6, 1],
+          ['v', 64.4, 1],
+          ['v', 127.2, -1],
+        ],
+        eave: 7,
+        rise: 2.2,
+        rows: 1,
+      },
+    ],
+    577225682: [
+      { cuts: [['v', -155.8, -1]], eave: 21.7, rise: 0.65, rows: 6 },
+      { cuts: [['v', -155.8, 1]], eave: 3.6, rise: 0, rows: 1 },
+    ],
+  };
 export const buffaloTraceBuildings = p.buildings.map((b) => {
   const P = ccw(b.outline),
     c = centre(P),
     h = mainHeights[b.id] ?? height(b.tags) ?? 0,
-    H = h || (/Warehouse/.test(b.tags.name || '') ? 21 : b.tags.building === 'office' ? 4.2 : 5.8),
-    shape = roofClasses[b.id] || b.tags['roof:shape'] || 'flat',
+    // A part that covers most of the building carries its roof: the walls end there and leave no open tub above it.
+    lid = b.parts
+      .map((id) => parts.get(id))
+      .find(
+        (q) => q.tags['roof:shape'] && Math.abs(area(q.outline)) > Math.abs(area(b.outline)) / 2,
+      ),
+    [eave, rise, levels] = surveyed[b.id] ?? [],
+    H =
+      eave ??
+      Math.min(
+        h || (/Warehouse/.test(b.tags.name || '') ? 21 : b.tags.building === 'office' ? 4.2 : 5.8),
+        lid ? height(lid.tags) : Number.POSITIVE_INFINITY,
+      ),
+    shape = rise === 0 ? 'flat' : roofClasses[b.id] || b.tags['roof:shape'] || 'flat',
+    [main, ...low] = (annexes[b.id] ?? []).map((id) => parts.get(id)),
     slot =
       b.tags['building:material'] === 'metal' || b.id === 576870117
         ? 'metal'
@@ -381,18 +551,66 @@ export const buffaloTraceBuildings = p.buildings.map((b) => {
   return {
     ...b,
     outline: P,
+    lid,
     centre: c,
-    base: buffaloTraceGround(...c) - 0.12,
+    base: floors[b.id] ?? buffaloTraceGround(...c) - 0.12,
+    foot: feet[b.id],
     eave: H,
+    rise,
+    storey: levels ? H / levels : 3,
+    walls: main ? ccw(main.outline) : P,
+    annexes: low,
     shape,
     slot,
+    colour: main?.tags.colour ? rgb(main.tags.colour.slice(1)) : C[slot],
     rows: rowsById[b.id] || Math.max(1, Math.round(H / 4.5)),
   };
 });
-const at = (b, h) => b.base + h;
+const at = (b, h) => b.base + h,
+  /** Height of a mapped part over the ground floor, in the measured levels of its building. */
+  partTop = (b, q) =>
+    surveyedParts[q.id] ??
+    (q.tags.height
+      ? Number.parseFloat(q.tags.height)
+      : Number.parseFloat(q.tags['building:levels']) * b.storey || 0),
+  partFoot = (b, q) =>
+    q.tags.min_height
+      ? Number.parseFloat(q.tags.min_height)
+      : Number.parseFloat(q.tags['building:min_level']) * b.storey || 0,
+  /** Blocks of one outline that stand at different heights, or nothing. */
+  blocksOf = (b) => {
+    const { u, v } = axes(b.walls);
+    return blocks[b.id]?.map((w) => ({
+      ...w,
+      outline: w.cuts.reduce(
+        (P, [k, line, side]) => clip(P, k === 'u' ? u : v, line, side),
+        b.walls,
+      ),
+    }));
+  };
+/** Moves every wall of a counterclockwise plan inward (outward if negative), so that mapped parts that share a wall stand clear of one another. */
+function inset(P, distance) {
+  const edges = P.map((a, i) => {
+    const e = P[(i + 1) % P.length],
+      l = Math.hypot(e[0] - a[0], e[1] - a[1]) || 1,
+      u = [(e[0] - a[0]) / l, (e[1] - a[1]) / l];
+    return { u, p: [a[0] - u[1] * distance, a[1] + u[0] * distance] };
+  });
+  return P.map((q, i) => {
+    const f = edges[(i + P.length - 1) % P.length],
+      g = edges[i],
+      turn = f.u[0] * g.u[1] - f.u[1] * g.u[0];
+    if (Math.abs(turn) < 0.05) return g.p;
+    const t = ((g.p[0] - f.p[0]) * g.u[1] - (g.p[1] - f.p[1]) * g.u[0]) / turn,
+      r = [f.p[0] + f.u[0] * t, f.p[1] + f.u[1] * t];
+    return Math.hypot(r[0] - q[0], r[1] - q[1]) < Math.abs(distance) * 4 ? r : g.p;
+  });
+}
 function component(o, b, q, d) {
   const t = q.tags;
   if (t.man_made === 'silo' || b.id === 923389891) return;
+  // The stair head of Warehouse D ends below the measured roof around it.
+  if (q.id === 915119545) return;
   const h =
       q.id === 922160348
         ? A.stillHeight
@@ -400,8 +618,8 @@ function component(o, b, q, d) {
           ? A.mashHeight
           : q.id === 923734981
             ? A.dryhouseHeight
-            : height(t),
-    lo = minimum(t);
+            : partTop(b, q),
+    lo = partFoot(b, q);
   if (h <= lo + 0.01) return;
   const material = t['building:material'],
     slot =
@@ -418,14 +636,18 @@ function component(o, b, q, d) {
         : material === 'wood'
           ? rgb('ddded3')
           : C[slot];
-  prism(o, slot, q.outline, at(b, lo), at(b, h), col);
+  // The stair head of Warehouse H stands between the gable behind it and the glass of the window on it.
+  const outline = q.id === 922628723 ? inset(ccw(q.outline), -0.0175) : q.outline;
   const sh = t['roof:shape'];
-  if (sh) {
+  prism(o, slot, outline, at(b, lo), at(b, h) + (sh ? 0.025 : 0), col, sh ? 'roof' : true);
+  // The wall already carries a flat roof as its lid.
+  if (sh && sh !== 'flat') {
     const rise =
+      (q === b.lid && b.rise) ||
       Number.parseFloat(t['roof:height']) ||
       Number.parseFloat(t['roof:levels']) * 3 ||
-      (sh === 'flat' ? 0 : 1.2);
-    roof(o, q.outline, at(b, h) + 0.025, rise, sh);
+      1.2;
+    roof(o, outline, at(b, h) + 0.025, rise, sh, 'roof', slot, col);
   }
   if (d > 1 && q.id === 922160348) industrialTower(o, b, q, d);
 }
@@ -473,18 +695,29 @@ function rectangleWindow(o, a, u, n, w, h, y, b, d, arched = false) {
     }
   }
 }
+/** Whether the edge from `a` to `e` lies on the outline `P`, not on a line that cuts it into blocks. */
+function onWall(P, a, e) {
+  const m = [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2];
+  return P.some((p, i) => {
+    const q = P[(i + 1) % P.length],
+      l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1,
+      along = ((m[0] - p[0]) * (q[0] - p[0]) + (m[1] - p[1]) * (q[1] - p[1])) / l,
+      off = ((m[0] - p[0]) * (q[1] - p[1]) - (m[1] - p[1]) * (q[0] - p[0])) / l;
+    return along >= 0 && along <= l && Math.abs(off) < 0.05;
+  });
+}
 function windows(o, b, d) {
   if (d === 0 || b.id === 923389891) return;
   const core = [
     576870116, 577223658, 577223656, 576870117, 924820142, 580932914, 577223655, 576865351,
   ].includes(b.id);
   if (d === 1 && !core) return;
-  const P = b.outline;
+  const P = b.walls;
   for (let i = 0; i < P.length; i++) {
     const a = P[i],
       e = P[(i + 1) % P.length],
       len = Math.hypot(e[0] - a[0], e[1] - a[1]);
-    if (len < 4) continue;
+    if (len < 4 || (b.whole && !onWall(b.whole, a, e))) continue;
     const u = [(e[0] - a[0]) / len, (e[1] - a[1]) / len],
       n = [u[1], -u[0]],
       isC = b.id === 576870116,
@@ -495,8 +728,8 @@ function windows(o, b, d) {
       skip = d === 1 ? 3 : d === 2 && !core ? 2 : 1;
     for (let r = 0; r < nrow; r += skip) {
       const rowH = b.eave / nrow,
-        yy = isC ? [0.45, 4.3, 8.9, 13.5][r] : r * rowH + rowH * 0.25,
-        hh = isC ? (r === 0 ? 1.55 : 3.0) : Math.min(2.1, rowH * 0.5);
+        yy = isC ? [0.45, 3.3, 7.2, 11.1][r] : r * rowH + rowH * 0.25,
+        hh = isC ? (r === 0 ? 1.4 : 2.5) : Math.min(2.1, rowH * 0.5);
       for (let k = 0; k < cols; k += skip) {
         const pos = [
             a[0] + (u[0] * len * (k + 0.5)) / cols,
@@ -518,12 +751,17 @@ function windows(o, b, d) {
         Q(
           o,
           'brick',
-          [P0(-0.18, 3, 0.16), P0(0.18, 3, 0.16), P0(0.18, 17.7, 0.16), P0(-0.18, 17.7, 0.16)],
+          [
+            P0(-0.18, b.storey, 0.16),
+            P0(0.18, b.storey, 0.16),
+            P0(0.18, b.eave - 0.3, 0.16),
+            P0(-0.18, b.eave - 0.3, 0.16),
+          ],
           [n[0], 0, n[1]],
         );
         if (d === 3 && (k === 0 || k === cols))
-          for (let j = 0; j < 14; j++) {
-            const y = 3 + j * 1.04;
+          for (let j = 0; j < 12; j++) {
+            const y = b.storey + j * 1.02;
             Q(
               o,
               'stone',
@@ -572,7 +810,8 @@ function rustic(o, b, d) {
       return q.map((x, k) => x - (v[k] * 1.7) / l);
     }),
     col = rgb('6e4f38');
-  prism(o, 'metal', inner, b.base, at(b, 6), col, false);
+  prism(o, 'stone', outer, b.foot, at(b, 0.08));
+  prism(o, 'metal', inner, at(b, 0.08), at(b, 6), col, false);
   roof(o, inner, at(b, 6), 1.6);
   for (let i = 0; i < 4; i++) {
     const a = outer[i],
@@ -638,34 +877,82 @@ function buildings(o, d) {
       rustic(o, b, d);
       continue;
     }
-    let P = d === 0 ? axes(b.outline).rect : b.outline;
-    if (d > 1 && b.parts.length) {
-      const c = b.centre;
-      P = P.map((q) => q.map((v, k) => v + (c[k] - v) * 0.001));
+    // From afar a shed of a few square metres is less than a pixel.
+    if (d === 0 && Math.abs(area(b.outline)) < 25) continue;
+    const separate = blocksOf(b);
+    if (separate) {
+      for (const w of separate) {
+        const W = d === 0 ? axes(w.outline).rect : w.outline;
+        // The wall ends where the roof begins; a slit between them lets the sky through.
+        prism(o, b.slot, W, b.foot, at(b, w.eave) + 0.02, b.colour, 'roof');
+        if (w.rise && (d > 0 || w.rise > 2))
+          roof(o, W, at(b, w.eave) + 0.02, w.rise, 'gabled', 'roof', b.slot, b.colour);
+        windows(o, { ...b, walls: w.outline, whole: b.walls, eave: w.eave, rows: w.rows }, d);
+      }
+      continue;
     }
+    let P = d === 0 ? axes(b.walls).rect : b.walls;
+    if (d > 1 && b.parts.length) {
+      P = inset(P, 0.05);
+    }
+    // Where the mapped parts fill the plan they are the building; the parent is then only their common base.
+    const standing = b.parts
+        .map((id) => parts.get(id))
+        .filter((q) => !partFoot(b, q) && partTop(b, q) && !b.annexes.includes(q)),
+      filled =
+        d > 1 &&
+        b.lid &&
+        standing.reduce((s, q) => s + Math.abs(area(q.outline)), 0) >
+          Math.abs(area(b.walls)) * 0.97,
+      roofed =
+        d < 2 ||
+        !b.parts.some(
+          (id) =>
+            parts.get(id).tags['roof:shape'] &&
+            Math.abs(area(parts.get(id).outline)) > Math.abs(area(b.outline)) * 0.5,
+        );
     prism(
       o,
       b.slot,
       P,
-      b.base,
-      at(b, b.eave),
-      b.tags.building === 'cabin' ? rgb('6e4f38') : C[b.slot],
-      false,
+      b.foot,
+      filled
+        ? at(b, Math.min(...standing.map((q) => partTop(b, q))) - 0.06)
+        : at(b, b.eave) + (roofed ? 0.02 : 0),
+      b.tags.building === 'cabin' ? rgb('6e4f38') : b.colour,
+      Boolean(filled) || !roofed,
     );
+    // Warehouse C stands on a stone storey, and so does its foundation where the ground falls.
+    if (d > 0 && b.id === 576870116)
+      prism(
+        o,
+        'stone',
+        d === 1 ? inset(b.walls, -0.04) : b.walls,
+        b.foot,
+        at(b, d === 1 ? b.storey : 0),
+        C.stone,
+        false,
+      );
+    for (const q of b.annexes) {
+      const slot = q.tags['building:material'] === 'metal' ? 'metal' : 'brick';
+      prism(
+        o,
+        slot,
+        d === 0 ? axes(q.outline).rect : q.outline,
+        b.foot,
+        at(b, partTop(b, q)),
+        q.tags.colour ? rgb(q.tags.colour.slice(1)) : C[slot],
+        'roof',
+      );
+    }
     const rise =
-      b.shape === 'flat' || (d === 0 && b.eave < 12)
+      b.shape === 'flat' || (d === 0 && (b.rise === undefined ? b.eave < 12 : b.rise < 2))
         ? 0
-        : Math.min(2.0, Math.min(axes(P).U[1] - axes(P).U[0], axes(P).V[1] - axes(P).V[0]) * 0.1);
-    if (
-      d < 2 ||
-      !b.parts.some(
-        (id) =>
-          parts.get(id).tags['roof:shape'] &&
-          Math.abs(area(parts.get(id).outline)) > Math.abs(area(b.outline)) * 0.5,
-      )
-    )
-      roof(o, P, at(b, b.eave) + 0.02, rise, b.shape);
-    if (d > 1) for (const id of b.parts) component(o, b, parts.get(id), d);
+        : (b.rise ??
+          Math.min(2.0, Math.min(axes(P).U[1] - axes(P).U[0], axes(P).V[1] - axes(P).V[0]) * 0.1));
+    if (roofed) roof(o, P, at(b, b.eave) + 0.02, rise, b.shape, 'roof', b.slot, b.colour);
+    const others = b.parts.map((id) => parts.get(id)).filter((q) => !b.annexes.includes(q));
+    if (d > 1) for (const q of others) component(o, b, q, d);
     else if (b.id === 580932914) {
       const q = parts.get(922160348);
       prism(
@@ -677,7 +964,7 @@ function buildings(o, d) {
       );
     } else if (b.id === 576870116) {
       const q = parts.get(922614066);
-      prism(o, 'brick', d === 0 ? axes(q.outline).rect : q.outline, b.base, at(b, 24));
+      prism(o, 'brick', d === 0 ? axes(q.outline).rect : q.outline, b.foot, at(b, partTop(b, q)));
     }
     windows(o, b, d);
   }
@@ -690,7 +977,7 @@ function grains(o, d) {
   for (const q of silos) {
     const c = centre(q.outline),
       r = Math.sqrt(Math.abs(area(q.outline)) / Math.PI);
-    ring(o, 'concrete', c[0], c[1], b.base, r, r, 21, [3, 8, 16, 24][d]);
+    ring(o, 'concrete', c[0], c[1], b.foot, r, r, at(b, 21) - b.foot, [3, 8, 16, 24][d]);
     if (d > 1) ring(o, 'concrete', c[0], c[1], at(b, 20.7), r + 0.08, r + 0.08, 0.3, 16);
   }
   for (const id of [923388823, 922855042]) {
@@ -741,7 +1028,7 @@ function tank(o, d) {
           [1, 0, 1],
         );
     } else axial(o, 'metal', lo, hi, 0.15, 6);
-    if (d > 0) ring(o, 'concrete', lo[0], lo[2], tb - 0.12, 0.52, 0.52, 0.3, 8);
+    if (d > 0) ring(o, 'concrete', lo[0], lo[2], tb - 0.5, 0.52, 0.52, 0.68, 8);
     if (d > 0)
       for (let j = 0; j < 3; j++) {
         const y = j * 9,
@@ -810,7 +1097,14 @@ function links(o, d) {
     axial(o, 'metal', [a[0], y, a[1]], [b[0], y, b[1]], 0.23, d === 1 ? 3 : 8);
     if (d > 1)
       for (const q of [a, b]) {
-        axial(o, 'metal', [q[0], buffaloTraceGround(...q), q[1]], [q[0], y + 0.4, q[1]], 0.07, 4);
+        axial(
+          o,
+          'metal',
+          [q[0], buffaloTraceGround(...q) - 0.6, q[1]],
+          [q[0], y + 0.4, q[1]],
+          0.07,
+          4,
+        );
         for (const off of [-0.5, 0.5])
           axial(o, 'metal', [q[0] + off, y + 0.2, q[1]], [q[0] + off, y + 1, q[1]], 0.025, 4);
       }
@@ -820,7 +1114,17 @@ function links(o, d) {
       const c = centre(q.outline),
         r = Math.sqrt(Math.abs(area(q.outline)) / Math.PI),
         y = buffaloTraceGround(...c);
-      ring(o, 'brick', c[0], c[1], y, r, r * 0.85, Number(q.tags.height), d === 1 ? 4 : 12);
+      ring(
+        o,
+        'brick',
+        c[0],
+        c[1],
+        y - 0.8,
+        r,
+        r * 0.85,
+        Number(q.tags.height) + 0.8,
+        d === 1 ? 4 : 12,
+      );
     }
 }
 function build(o, _f, d = 3) {
@@ -880,7 +1184,7 @@ export const buffaloTraceDistilleryModel = {
   geographicStatus: 'proposal',
   groundContactBasis:
     p.geometryBasis +
-    ' Everybuildingbase samplesunchangedindependentfield atitscentre beforeanyvisualtuning; constructiongrade/providerdatum not survey, actualhostcontactunverified.',
+    ' Everybuildingbase samplesunchangedindependentfield atitscentre beforeanyvisualtuning; constructiongrade/providerdatum not survey; eight floors follow the USGS bare-ground survey instead.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-buffalo-trace-distillery.mjs',
     level: 'skyline',
@@ -899,6 +1203,6 @@ export const buffaloTraceDistilleryModel = {
     'Whole68nativebuildingmaincampus,166nativeparts near; skyline usesorientedrectangles/mergedparts andomitssmallfacadewindows. Primarytextgivesstructure/material/roofclasses, clearpublishedphotossupportCarchbays/stonelowlevel,Imanysmallwindows/stair/whitefourlegwatertower/stillglazing. Hiddennewblocks/windowcensus/finehardware/roofridges andnativelevels3mheightproxy arearchitecturalestimates,notas-builtsurvey. Partialnativeparts sitoverinsetfullparentmasses toavoidfloatinginfill/omittedunmappedfabric; mainflat/gableridgegeometryapproximate.',
     'Onewholemodelrepresentsthecontiguousmainproduction/visitorcampus, not allBuffaloTraceownedland/remote northernwarehousefarms. No industriallanduseparcel extrusion, isolatedwatertower substitution, publicroads/river/landscape/artworks/logos/signlettering/interiors/operatingmachinery.',
     'Four exactpublishedAcdixon2017Own/selfCC0originals individuallyinspected/nativeSHA1bound, unchangedpolicy passes. NativeOSMcontrolsinODbL; primaryNRHP2000inventorytextfacts only. No protectedPDFphotos/plans/ownerpromotionalimages adopted, no Quallamedia/body/category/policy edits, photographictextures/downloadedmesh/generatedbitmap.',
-    'Independent1024m129square8m16641samplefield/fouroriginaltiles frozenbeforegeometry; allvalues/PNG/tilebytes preserved. Everyparentbase is preexistingfieldcentre elevation, not fabricated flatcampus floor. This mayembedcorners oncoarsecomposite terrain; no sourceflattening/fitting/reacquisition. Provider152.1041m fixedapproachdatum/actualhostgrade/footingcontact unverified; ordinarygeographicpreview/replacementdisabled.',
+    'Independent1024m129square8m16641samplefield/fouroriginaltiles frozenbeforegeometry; allvalues/PNG/tilebytes preserved. Everyparentbase is preexistingfieldcentre elevation, not fabricated flatcampus floor. This mayembedcorners oncoarsecomposite terrain; no sourceflattening/fitting/reacquisition. Provider152.1041m fixedapproachdatum. Foundation walls reach under the lowest ground along every outline; eight floors that the old field put in filled ravines, down the river bank or into a slope follow the USGS bare-ground survey (3DEP, public domain). The model replaces the mapped buildings.',
   ],
 };

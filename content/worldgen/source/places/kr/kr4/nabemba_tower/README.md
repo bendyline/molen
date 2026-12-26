@@ -1,7 +1,7 @@
 # Nabemba Tower
 
-The 30-storey riverfront office tower has a circular plan, broadening ends and a narrow waist. Dark ribbon glazing, vertical ribs and a pale continuous crown mark the profile.
+Round 30-storey riverfront office tower. 48 pale vertical ribs over dark glass run unbroken from a flared foot to a flared rim, with a gently narrowed waist. A plant drum and two radio masts stand on the roof.
 
-The Council on Tall Buildings and Urban Habitat records 106 m architectural height and 30 storeys. Circular section radii and podium dimensions are facade-based estimates.
+The published height is 106 m to the roof, with 30 storeys. The profile and ribs follow an open photograph; the podium is generic. Sources and estimates are in [open-review.md](reference-rights/open-review.md).
 
 See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).

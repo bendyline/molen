@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.birdsville_courthouse",
+  "inputHash": "sha256:88d23fb8a2e07417eaa05280214931971fcd771172bd4ab7a5439fbf98ed9bda",
+  "sourceHash": "sha256:818d3f0b1ed981906239b385ab2d5404d05ce53ac91e1e41a4528ebb89e45b8e",
+  "runtimeHash": "sha256:8ba52579099bc888da24a6d4fb4302fe8eeafb4ece0b24bd5cdab594bf34e497",
+  "placementHash": "sha256:cc57a571cb61f60a9cf7584ddb7c047d2667644a2f868d90d1c83d2cdc4ccb85",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "birdsville-courthouse",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "birdsville-courthouse",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 30.7,
+    "baseElevation": 47.24,
+    "groundAtAnchor": 46.54,
+    "siteGrades": [],
+    "planM2": 318,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.95,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1026090385",
+          "id": 35185398179217,
+          "areaM2": 302,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.28,
+      "gapP95": 0.64,
+      "gapMax": 0.71,
+      "zeroMin": 0.07,
+      "zeroP50": 0.71,
+      "zeroMax": 1.24,
+      "floatingRimShare": 0.27
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 46.3,
+      "groundAtAnchor": 46.03,
+      "gapP50": -0.2,
+      "gapMax": 0,
+      "zeroMin": 0.03,
+      "zeroP50": 0.29,
+      "zeroMax": 0.46,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped courthouse (way 1026090385, 302 m2) goes and the model covers the same outline, 0.1 m off centre, IoU 0.95. The height is taken from the regional reference well, but on the planet terrain the reference point reads 47.2 m while the ground under the building lies at 46.0 to 47.1 m: the rear wall in the north-west is 0.4 to 0.7 m free over about 21 m and most of the other walls 0.1 to 0.4 m. On the regional terrain (base 46.3 m) the whole rim is at or in the ground. The base should be about 46.6 m, or the foundation 0.8 m deeper."
+}

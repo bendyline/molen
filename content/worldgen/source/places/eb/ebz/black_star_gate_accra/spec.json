@@ -6,125 +6,121 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -0.19286222755908966,
-    "latitude": 5.549010377974246
+    "longitude": -0.19285714142,
+    "latitude": 5.54899869024
   },
-  "visualBrief": "Pale warm three-opening rectangular portal with a large black star, shaped attic, shallow paved podium and framed supports.",
+  "visualBrief": "Pale stone gate with two solid end blocks, two free piers before and behind the open drive, a projecting cornice, an attic dated AD 1957 and four black stars back to back on a white base.",
   "size": [
-    24.299999237060547,
-    14.150000095367432,
-    8.889999866485596
+    26.799999237060547,
+    25.941879272460938,
+    11.899999618530273
   ],
   "actualBounds": {
     "min": [
-      -12.149999618530273,
-      -2.1500000953674316,
-      -4.449999809265137
+      -13.399999618530273,
+      -3,
+      -5.949999809265137
     ],
     "max": [
-      12.149999618530273,
-      12,
-      4.440000057220459
+      13.399999618530273,
+      22.941879272460938,
+      5.949999809265137
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+X south-southeast along the wide arcade and +Z west-southwest along the ceremonial driveway",
-    "origin": "Building center at assumed grade"
+    "origin": "Building center at the roundabout grade"
   },
   "sourceFacts": [
-    "Archnet describes four piers defining three rectangular openings, the central opening wider than the side openings, a solid attic and a five-pointed black star.",
-    "Local history gives an approximate 12 m height. The west approach is documented in a geotagged photograph.",
-    "The Heritage and Cultural Society of Africa Foundation describes a ceremonial driveway through the central portal. The two side plinths and steps leave the through-driveway clear."
+    "Open photographs from 1962, 2008 and 2013 show solid end blocks, two free piers on each long side, a cornice, a framed AD 1957 on the attic, FREEDOM AND JUSTICE on the frieze and a black star on each of the four sides of a white base.",
+    "OpenStreetMap maps the end blocks, the free piers and the star base as building parts, 23 m high to the top of the stars.",
+    "Measured on the frontal photograph against the mapped width of 24.8 m: drive 10.3 m high, cornice at 12.5 m, attic top at 15.9 m, star tips at 23 m."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.archnet.org/sites/5629",
-    "https://accraposts.com/black-star-gate-history/",
-    "https://commons.wikimedia.org/wiki/File:Black_Star_Gate_(21712600269).jpg",
-    "https://mapcarta.com/W169866126",
-    "https://mapcarta.com/W169866122",
-    "https://whc.unesco.org/en/list/034/maps/",
-    "https://artsandculture.google.com/story/5QUhVVravCqiqw"
+    "https://commons.wikimedia.org/wiki/Category:Black_Star_Gate",
+    "https://www.openstreetmap.org/way/169866126",
+    "https://www.archnet.org/sites/5629"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -0.19286222755908966,
-      5.549010377974246
+      -0.19285714142,
+      5.54899869024
     ],
     "heading": -1.3903894236372978,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W169866126",
+    "source": "https://www.openstreetmap.org/way/169866126",
     "orientationPolicy": "approximate-visualization",
-    "note": "The portal matches the long edges of its mapped outline and the ceremonial driveway through the central opening. A separate tapered southern base meets the retained viewer terrain."
+    "note": "The gate follows the long edges of its mapped outline, and the mapped drive runs through the central opening."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Width, stair profile, metalwork and exact current colors are visual estimates.",
-    "Includes only the northern roundabout gate, its supports and the immediately attached low stairs. Excludes the taller southern Independence Arch, Liberation Day Monument and roads.",
-    "The tapered southern footing is an approximate fit to the retained viewer elevation surface."
+    "Heights are read from one photograph against the mapped width and are good to about half a metre.",
+    "The doors in the drive, the low plinth and the foundation are simplified. The flagpoles, benches and railings are left out.",
+    "Includes only the gate in the northern roundabout, not the Independence Arch by the sea or the roads."
   ],
   "qaCameras": [
     {
-      "name": "three-portals-and-star",
+      "name": "date-and-stars",
       "position": [
-        21,
-        17,
-        30
+        30,
+        13,
+        40
       ],
       "lookAt": [
         0,
-        4.9,
+        10.5,
         0
       ],
-      "fov": 47
+      "fov": 40
     },
     {
-      "name": "star-and-openings",
+      "name": "drive-and-piers",
       "position": [
-        3,
-        5.3,
-        24
+        2,
+        4,
+        46
       ],
       "lookAt": [
         0,
-        6,
-        0.5
-      ],
-      "fov": 47
-    },
-    {
-      "name": "rear-portal-and-plinth",
-      "position": [
-        -21,
-        12,
-        -25
-      ],
-      "lookAt": [
-        0,
-        5,
+        10,
         0
       ],
-      "fov": 47
+      "fov": 38
+    },
+    {
+      "name": "rear-and-end",
+      "position": [
+        -38,
+        18,
+        -30
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 40
     }
   ],
   "runtimeLodOverlay": {
@@ -133,42 +129,42 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "concrete": {
+      "stone": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.84
+        "graph": "stone_ashlar",
+        "roughness": 0.86
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone",
+        "graph": "concrete_plain",
         "roughness": 0.84
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.63,
-        "metallic": 0.16
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "concrete": {
+          "stone": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.84
+            "graph": "stone_ashlar",
+            "roughness": 0.86
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "roughness": 0.84
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.63,
-            "metallic": 0.16
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -176,21 +172,21 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "concrete": {
+          "stone": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.84
+            "graph": "stone_ashlar",
+            "roughness": 0.86
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "roughness": 0.84
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.63,
-            "metallic": 0.16
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -201,10 +197,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2648,
-    "vertices": 5316,
+    "triangles": 6416,
+    "vertices": 12912,
     "materials": 3,
-    "bytes": 225576,
-    "sha256": "sha256:798742f9a2170658d0786ca5764ba0cc11ad550f6998e539cfd5cf2278107d50"
+    "bytes": 544244,
+    "sha256": "sha256:1e00890ef40315e776e03e2c5cec6f37b27de9dd30014075968f5966d5f7a9bb"
   }
 }

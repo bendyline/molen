@@ -1,7 +1,9 @@
 # Mirador Building
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. An irregular group of dark, cream and light gray apartment clusters around a large open sky plaza and red exterior circulation. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z faces the southeast circulation facade.
+Exterior of the Edificio Mirador in Sanchinarro, Madrid (MVRDV and Blanca Lleó, 2005) for the Molen Earth city landmarks. Ten blocks with different cladding are stacked to 63.4 m: slate, silver concrete, white panels, gray concrete and black and gray mosaic. Red stair slots and open red storeys separate them, and a sky plaza 39 m long and 14 m high is cut through the middle.
 
-The retained W890595914 outline sets the length, depth and bearing. The published sky plaza and the retained bridge part locate the through-opening. The foundation slopes with the resident approach at Calle de Princesa de Éboli.
+The recipe is [models/mirador-building.mjs](models/mirador-building.mjs). Each face is a list of blocks with their extent, storeys and window positions in meters; slots, open storeys and the plaza are cut out of these lists, so no two walls share a plane. Rebuild the source master with `node models/generate.mjs` from this bundle. Units are meters, +Y is up, and +Z faces Calle Princesa de Éboli to the southeast. Of [models/native-frame.json](models/native-frame.json) only the foundation depth is still in use.
 
-[Design and placement](design-and-placement.json) · [Review](review.md) · [Source references](reference-rights/sources.json)
+[Design and placement](design-and-placement.json) · [Review](review.md) · [Open sources](reference-rights/open-review.md) · [Earlier references](reference-rights/sources.json)
+
+`native-placement-review.json` describes the first version of the model.

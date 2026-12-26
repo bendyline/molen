@@ -289,6 +289,10 @@ function gardenPortico(out, level) {
   const eaveY = top + 1.03,
     roofEdge = front + 0.34;
   const peak = d.southPedimentY;
+  // The portico roof runs back until it meets the south slope of the main roof.
+  const mainEdge = 19.44 + 0.38;
+  const mainSlope = (d.mainRidgeY - d.mainEavesY - 0.05) / ((19.44 + 17.23 + 0.76) / 2);
+  const meet = (y) => mainEdge - (y - d.mainEavesY - 0.05) / mainSlope - 0.3;
   facing(
     out,
     'wall',
@@ -306,10 +310,10 @@ function gardenPortico(out, level) {
       out,
       'roof',
       [
-        [center, peak + 0.12, back - 0.63],
+        [center, peak + 0.12, meet(peak + 0.12)],
         [center, peak + 0.12, roofEdge + 0.1],
         [end, eaveY + 0.015, roofEdge + 0.1],
-        [end, eaveY + 0.015, back - 0.63],
+        [end, eaveY + 0.015, meet(eaveY + 0.015)],
       ],
       [0, 1, 0],
       c.terracotta,
@@ -471,30 +475,35 @@ function cupola(out, level) {
 }
 
 function wingEnds(out, level) {
+  // The necks of the mapped outline toward the galleries belong to the galleries, which run into the pavilions.
   const ends = [
     {
-      outline: [...ring.slice(2, 14)],
-      center: [-87.35, 1.98],
-      w: 30.73,
-      l: 25.09,
-      floor: -0.83,
-      eaves: 6.65,
-      ridge: 8.81,
+      outline: [...ring.slice(2, 14), [ring[13][0], ring[2][1]]],
+      floor: d.endTerraceY,
+      eaves: d.endEavesY,
+      // Every part of the outline has its own hipped roof, so none reaches past the walls.
+      roofs: [
+        [-102.75, -8.35, -74.75, 15.8, d.endRidgeY],
+        [-87.5, -12.35, -75.9, -4.3, d.endRidgeY - 0.9],
+        [-78.5, -8.35, -71.5, -0.1, d.endRidgeY - 1.2],
+      ],
     },
     {
-      outline: [...ring.slice(39, 55)],
-      center: [97.12, 2.42],
-      w: 32.04,
-      l: 27.04,
-      floor: 4.02,
-      eaves: 10.01,
-      ridge: 12.14,
+      outline: [...ring.slice(40, 54)],
+      floor: d.endTerraceY,
+      eaves: d.endEavesY,
+      roofs: [
+        [81.35, -11.35, 106.5, 11.45, d.endRidgeY],
+        [81.7, 5.3, 98.3, 17.6, d.endRidgeY - 0.6],
+        [103, -6.5, 113.3, 4, d.endRidgeY - 0.9],
+      ],
     },
   ];
   for (const end of ends) {
     polygon(out, 'plinth', end.outline, -6.5, end.floor, c.stone);
     polygon(out, 'wall', end.outline, end.floor, end.eaves, c.white);
-    roof(out, ...end.center, end.w, end.l, end.eaves, end.ridge, level);
+    for (const [x0, z0, x1, z1, ridge] of end.roofs)
+      roof(out, (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, end.eaves, ridge, level);
     if (level === 0) continue;
     const winding = Math.sign(
       end.outline.reduce((sum, p, i) => {
@@ -523,13 +532,16 @@ function wingEnds(out, level) {
 function draw(out, level) {
   wingEnds(out, level);
   hallBlock(out, [-24.8, -17.23, 33.24, 19.44], d.mainTerraceY, d.mainEavesY, d.mainRidgeY, level);
-  hallBlock(out, [-73.8, -1.05, -24.5, 6.62], 0.63, 5.82, 7.03, level);
-  hallBlock(out, [33.08, -3.84, 82.6, 4.22], 2.52, 7.37, 8.68, level);
-  hallBlock(out, [-63.22, -28.78, -37.43, 6.69], 0.58, d.wingEavesY, d.wingRidgeY, level);
-  hallBlock(out, [43.73, -31.48, 69.27, 3.53], 2.58, 8.4, 10.69, level);
-  hallBlock(out, [-55.62, 5.97, -42.42, 10.93], 1.2, 5.84, 7.02, level);
-  hallBlock(out, [-56.18, -30.77, -44.15, -26.67], 0.62, 5.15, 6.3, level);
-  hallBlock(out, [49.55, -38.59, 62.21, -30.09], 1.72, 6.6, 8.08, level);
+  hallBlock(out, [-80, -1.05, -24.5, 6.62], d.wingTerraceY, 5.9, 7.1, level);
+  hallBlock(out, [33.08, -3.84, 87, 4.22], d.wingTerraceY, 5.9, 7.1, level);
+  for (const [x0, z0, x1, z1] of [
+    [-63.22, -28.78, -37.43, 6.69],
+    [43.73, -31.48, 69.27, 3.53],
+  ])
+    hallBlock(out, [x0, z0, x1, z1], d.wingTerraceY, d.wingEavesY, d.wingRidgeY, level);
+  hallBlock(out, [-55.62, 5.97, -42.42, 10.93], d.wingTerraceY, 5.84, 7.02, level);
+  hallBlock(out, [-56.18, -30.77, -44.15, -26.67], d.wingTerraceY, 5.84, 7.02, level);
+  hallBlock(out, [49.55, -38.59, 62.21, -30.09], d.wingTerraceY, 5.84, 7.32, level);
   gardenPortico(out, level);
   northernPortico(out, level);
   cupola(out, level);

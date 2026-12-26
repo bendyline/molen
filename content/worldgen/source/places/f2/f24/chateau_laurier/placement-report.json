@@ -1,0 +1,152 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chateau_laurier",
+  "inputHash": "sha256:3bf11b3257d3f365289b643047469e59a0889e02e687de8282a1f13d8f8d8e62",
+  "sourceHash": "sha256:caa60ebe515ffa8ea6f7c53d8d2759da7e3fa7f7fc2c5fe9753bb5f56981c8d9",
+  "runtimeHash": "sha256:024f5a99e468e062f64d8773b9e4489d888c6c7db86958ddb3aa2ddc42f707c4",
+  "placementHash": "sha256:c93dd63105905efd82fb9f77dba7617cb20a931d858d72de9cf9e88c6e064a90",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chateau-laurier",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chateau-laurier",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 31.5,
+    "baseElevation": 72,
+    "groundAtAnchor": 68.19,
+    "siteGrades": [
+      "Parliament Hill, the lock valley and Château Laurier, Ottawa"
+    ],
+    "planM2": 8393,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.909,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 3.3,
+      "buildings": [
+        {
+          "osm": "way/68588409",
+          "id": 35184440677241,
+          "areaM2": 8674,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/1017747492",
+          "id": 35185389836324,
+          "areaM2": 2575,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747511",
+          "id": 35185389836343,
+          "areaM2": 401,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747518",
+          "id": 35185389836350,
+          "areaM2": 313,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747508",
+          "id": 35185389836340,
+          "areaM2": 303,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747517",
+          "id": 35185389836349,
+          "areaM2": 293,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747563",
+          "id": 35185389836395,
+          "areaM2": 267,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747507",
+          "id": 35185389836339,
+          "areaM2": 239,
+          "covered": 1
+        },
+        {
+          "osm": "way/729378701",
+          "id": 35185101467533,
+          "areaM2": 230,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747510",
+          "id": 35185389836342,
+          "areaM2": 229,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747499",
+          "id": 35185389836331,
+          "areaM2": 205,
+          "covered": 1
+        },
+        {
+          "osm": "way/1017747501",
+          "id": 35185389836333,
+          "areaM2": 199,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184449792312,
+        "osm": "way/77703480",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35184992604800,
+        "osm": "way/620515968",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.99,
+      "gapP95": -1.69,
+      "gapMax": -0.72,
+      "zeroMin": -0.86,
+      "zeroP50": 1.64,
+      "zeroMax": 4.36,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 72,
+      "groundAtAnchor": 68.19,
+      "gapP50": -6.99,
+      "gapMax": -0.72,
+      "zeroMin": -0.86,
+      "zeroP50": 1.64,
+      "zeroMax": 4.36,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hotel stands at a fixed 72.0 m above the sea, the surveyed sidewalk before the portico in Rideau Street (72.1 m), on the same new site grade as Parliament Hill. Before, the terrain had 67.4 m there while the ground under the hotel lay at 70 to 72 m, so the Mackenzie Avenue side stood 2.6 m in the ground, the rear up to 4.6 m, and the corner beside the portico hung up to 1.6 m in the air, 3 % of the foot. Now every part ends at least 0.7 m in the ground by the fit, 0.5 m in the drawn terrain, on both elevation sources. The mapped hotel (way/68588409) and its roof parts, 75 in all, go near and far; overlap 0.91. What the model leaves out is a strip at the canal side, where it has the low terrace. Two service lanes (way/77703480 for 22 m, way/620515968 for 9 m) run into the model. The canal beside it keeps the drawn water of 50 to 51 m in the lock valley and 56 m above the locks; the true levels climb from 42 to about 64 m, so the locks look flatter than they are."
+}

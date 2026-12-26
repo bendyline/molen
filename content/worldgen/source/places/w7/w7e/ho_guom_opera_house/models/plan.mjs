@@ -13,7 +13,23 @@ export const outline = [
 export const stair = {
   xs: [-17.5, -12, -6, 0, 6, 12, 17.5],
   deckZ: 47.34,
-  edgeZ: 49.6,
-  deck: 0.76,
+  edgeZ: 49.45,
   toes: [0.4644, 0.2974, 0.1118, -0.0607, -0.3314, -0.6142, -0.8045],
+};
+/** Porch measures in model metres, fitted to street photographs with the mapped frontage as scale. */
+export const porch = {
+  floor: 0.76,
+  back: 28.4,
+  body: 24.76,
+  flat: 18.39,
+  head: 10.36,
+  reach: 3.5,
+  glazed: { x: 17, z: 40.5 },
+  /** Inset from the mapped edge, underside and top of every step of the roof edge. */
+  cornice: [
+    [0.42, 18.39, 18.6],
+    [0.28, 18.6, 18.84],
+    [0.14, 18.84, 19.08],
+    [0, 19.08, 19.66],
+  ],
 };

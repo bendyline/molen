@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.krylatskoye_ice_palace",
+  "inputHash": "sha256:41ad9ca78eaf201aa929e05e64596bc29cf3a38e47a64faee2128f5db5415129",
+  "sourceHash": "sha256:ecc23c0e020c8614c000c9d2f2ced08d167283efa05c4829047c45f34d705c3e",
+  "runtimeHash": "sha256:03987369665de7de98cf4a2b40d0e6dc666c79888a7add5f8cc03b20aab4d304",
+  "placementHash": "sha256:629ee88c9192cbdec3a09f63241db56125bcdd2b7aaa4353ce2fae822e3290c3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "krylatskoye.ice.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "krylatskoye.ice.palace",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -46.4,
+    "baseElevation": 126,
+    "groundAtAnchor": 126,
+    "siteGrades": [
+      "Krylatskoye Ice Palace slope between car park and forecourt",
+      "Krylatskoye Ice Palace car park, forecourt and rear yard",
+      "Krylatskoye northwestern cable footing",
+      "Krylatskoye southeastern cable footing",
+      "Krylatskoye west spectator stair toe",
+      "Krylatskoye central spectator stair toe",
+      "Krylatskoye east spectator stair toe"
+    ],
+    "planM2": 29653,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.96,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/37759694",
+          "id": 35184409848526,
+          "areaM2": 28472,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184399783701,
+        "osm": "way/27694869",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 45
+      }
+    ],
+    "roadsReplaced": 3,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 5.53,
+      "gapMax": 22.91,
+      "zeroMin": -5.6,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.38
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 126,
+      "groundAtAnchor": 126,
+      "gapP50": 0,
+      "gapMax": 22.91,
+      "zeroMin": -5.6,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.38
+    }
+  },
+  "notes": "The plan lies on the mapped hall with an overlap of 0.96, convex front to the southwest; the mapped building goes. The model stands at 126.0 m on the sunken car park, which the site grades hold level under the hall, the deck and the rear yard; the forecourt keeps its own level, 131.6 m in the northwest falling to 130.3 m in the southeast. With the road grading the ground leaves no gap along the rim on either terrain; the bridge ends reach up to 5.5 m into the slope below the forecourt. No laser height crosses the site, so 126 m comes from open height models checked against ICESat-2 heights nearby and is sure to about 1 m. In the explorer the hall, the rear and the pylon stand on level ground, the deck stands open on its columns, the ring road runs below the footbridges and the bridge ends meet the forecourt. The record takes out the mapped deck path and footbridges; without that the explorer draws a solid wall under the deck. Still wrong: the mapped path along the forecourt edge rises on walled ramps about 2 m above the lawn at the outer ends of the west, central and east footbridges, and the footbridges of the model fall by 0.9 to 1.8 m toward the forecourt where the real ones are level."
+}

@@ -322,13 +322,26 @@ function buildingWall(out, a, b, block, index, lod) {
     for (const u of [2.2, 7.6, 11.5, 16.0, 19.8]) windows.push([u, 2.22, 0.75, 2.04, 'lancet']);
   }
   if (block.name === 'hatherly-front' && index === 3) {
+    const { doorBottom, lancetBottom } = plan.section.hatherlyOpeningLevels;
     windows.push(
-      [length * 0.74, 2.49, 0.68, 3.07, 'light'],
-      [length * 0.31, 2.04, 2.31, 1.99, 'red'],
+      [length * 0.74, lancetBottom, 0.68, 3.07, 'light'],
+      [length * 0.31, doorBottom, 2.31, 1.99, 'red'],
     );
   }
-  if (block.name === 'north-porch' && index === 0)
-    windows.push([length / 2, 0.11, 1.55, 2.63, 'door']);
+  if (block.name === 'north-porch' && index === 0) {
+    const { doorBottom, doorTop, threshold } = plan.section.northPorch;
+    windows.push([length / 2, doorBottom, 1.55, doorTop - doorBottom, 'door']);
+    const { center, width, base, profile } = threshold;
+    const left = center - width / 2;
+    const right = center + width / 2;
+    const rings = profile.map(([z, y]) => [
+      [left, base, z],
+      [right, base, z],
+      [right, y, z],
+      [left, y, z],
+    ]);
+    loft(out, 'trim', rings, colors.base);
+  }
   const rings =
     lod > 0
       ? windows.map(([u, y, w, h, k]) =>
@@ -513,7 +526,7 @@ function bellcote(out, lod) {
 
 function memorialCross(out, lod) {
   const { x, z, height } = memorial,
-    y = ground(x, z);
+    y = memorial.gradeDatum;
   const platform = (elevation, width, depth) => [
     [x - width / 2, elevation, z - depth / 2],
     [x - width / 2, elevation, z + depth / 2],
@@ -524,7 +537,7 @@ function memorialCross(out, lod) {
     out,
     'trim',
     [
-      platform(y - 0.22, 2.39, 1.88),
+      platform(memorial.foundationFloor, 2.39, 1.88),
       platform(y + 0.15, 2.39, 1.88),
       platform(y + 0.17, 2.13, 1.64),
       platform(y + 0.39, 2.13, 1.64),
@@ -643,7 +656,7 @@ export const cathedralModel = {
   mediumFiContext: {
     scale: 0.86,
     groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    terrain: { descriptor: plan.reviewTerrain.descriptor, heightmap: plan.reviewTerrain.heightmap },
   },
   embeddedCanonicalGraphs: [
     'stone_drywall',

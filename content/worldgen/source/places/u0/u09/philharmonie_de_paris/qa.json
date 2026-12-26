@@ -1,0 +1,158 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.philharmonie_de_paris",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b070d2693857c7afc699b980c7168b0bab3e5e1676703b285c34f99c9c748ebf",
+  "sourceHash": "sha256:ab3184184c277ed8fd478df82663ed4c2eee0f856eea93be720804f8adc1f858",
+  "runtimeHash": "sha256:3e6ce2b179bc862a45ee6dde69dd6b8abeaa1e724f54574762f1ed4fc8ec1201",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8d82031b39a2188ce210917f2ab03c73688bf5cdd369d17cc183fb8b74e79ab4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-entrance-and-ridge.png",
+      "shots/park-fold-and-plaza.png",
+      "shots/north-roof-and-park.png"
+    ],
+    "notes": "The model was rebuilt. The south side now shows the tall creased screen as one continuous wall with its narrow light plate, the curved ledge under it, dark horizontal folds and a raised forecourt with a wide stair; the old one stood on two legs. The roof hill rises with a zigzag path to a paved terrace. The turntable shows no holes and no torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:17561ae89d2553c5c111240d0cd0c90b3db3fcb7be41125720d2b1fd15422086",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-entrance-and-ridge.png",
+      "shots/shared/park-fold-and-plaza.png",
+      "shots/shared/north-roof-and-park.png"
+    ],
+    "notes": "In the shared materials the aluminium plates differ slightly in grey from fold to fold, as they do in daylight. The birds stay dark and crisp on them, the paving is pale and level, and the steel folds under the ledge are dark with a few bright bands. The podium wall is plain masonry."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8d06a9a110295631291bf61b88e31485e29a83ffceb71c501273a06eb676d854",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-entrance-and-ridge.png",
+      "medium-fi/park-fold-and-plaza.png",
+      "medium-fi/north-roof-and-park.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The bird pattern is readable at street and block range at noon and late in both modes; far levels use fewer, larger birds and the skyline level keeps the screen, ledge, dark opening, forecourt and long ramp. The four transitions hold the outline, with the birds fading rather than the shape changing."
+  },
+  "captureReportHash": "sha256:8d82031b39a2188ce210917f2ab03c73688bf5cdd369d17cc183fb8b74e79ab4",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Philharmonie de Paris exterior: folded roof, tall screen, ledge, steel folds, forecourt, steps, ramp and podium",
+    "notes": "Roof corners follow the IGN LiDAR grid with a median error of 0.16 m and the screen tops at 47.4 to 52 m. Creases, ledge, opening and forecourt edge were laid over an open photograph of July 2026 and agree within about 2 m; two more photographs confirm the lower entrance and the ledge. The east side has no open photograph and is estimated."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "IGN LiDAR HD and BD ORTHO under Licence Ouverte 2.0, three openly licensed photographs, one Senate report for the heights and OpenStreetMap for the outline, all listed with links."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:14885a1df931fc50ccfa4f2fa93b3364d4f9ca115951de4c24c227d2802ce61c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:266ad00b47df7de46256838170d4931c1433988ad24cf01da5b6f7efe5b79b37",
+        "bytes": 55408,
+        "gzipBytes": 21085,
+        "triangles": 495,
+        "cpuBytes": 50672,
+        "gpuBytes": 50672,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:cf1891e75ad8d1be013a643ee29293de7f158ce154b46933233f4feef7f0c53b",
+        "bytes": 149580,
+        "gzipBytes": 66678,
+        "triangles": 1537,
+        "cpuBytes": 144764,
+        "gpuBytes": 144764,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:18c328b614e4525bde4ccc987683fdc3a853162cddfae464d6b45aaee957f827",
+        "bytes": 571588,
+        "gzipBytes": 259512,
+        "triangles": 6443,
+        "cpuBytes": 566744,
+        "gpuBytes": 566744,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:45cdd9a1790516d520cc978e31d003e240b82c4f06c177e00e348e6d39610a4c",
+        "bytes": 2258672,
+        "gzipBytes": 869490,
+        "triangles": 19157,
+        "cpuBytes": 2256072,
+        "gpuBytes": 2256072,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/south-entrance-and-ridge.png, medium-fi/north-roof-and-park.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The east side toward the ring road is estimated: no open photograph shows it.",
+    "The bright bands on the steel folds are painted, because the surface does not mirror the sky.",
+    "Birds are scattered by a rule and are not the real layout of the tiles.",
+    "Depths on the south front may be off by about 2 m."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b070d2693857c7afc699b980c7168b0bab3e5e1676703b285c34f99c9c748ebf",
+    "sourceHash": "sha256:ab3184184c277ed8fd478df82663ed4c2eee0f856eea93be720804f8adc1f858",
+    "runtimeHash": "sha256:3e6ce2b179bc862a45ee6dde69dd6b8abeaa1e724f54574762f1ed4fc8ec1201",
+    "placementHash": "sha256:ec9c21ce0e8a560e85ec46c5e48985b591475633a67759b719f0acae93dd34bf",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "philharmonie.de.paris",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:8c2c3c65f9d7095ca91a2bf5a0be0879935673975953e41944ed6586906cb77c",
+    "notes": "The podium lies on the mapped outline of way 21502894 (0.98 covered) and no plain building is left in it. The overlap of 0.712 comes from the forecourt, stair and long ramp, which the map does not count as building. A 5 m grid of the drawn ground against the model shows the terrain below the podium, forecourt and ramp everywhere except at the ramp's foot, where it should meet. The 3 percent of the rim above ground are the overhang of the forecourt and the free tip of the screen."
+  }
+}

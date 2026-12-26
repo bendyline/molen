@@ -1,0 +1,94 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
+  "inputHash": "sha256:201d4c26e3948586a02448b1c20c05af58004bb3aa3de900ada75d332a6ad0f0",
+  "sourceHash": "sha256:bc7453eba4e7e4874e312b395c284cae7d8391e861af5a1653f53520301c7656",
+  "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
+  "placementHash": "sha256:59fb8642bebf92970f2633baf7b62c2a7ba556c55bd3006cdb50346df81c6f29",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "serpentine-dam-western-australia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "serpentine-dam-western-australia",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 206.32,
+    "groundAtAnchor": 204.72,
+    "siteGrades": [
+      "Serpentine Dam, south-west end of the crest road"
+    ],
+    "planM2": 40713,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185794717130,
+        "osm": "way/1422628298",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35185794717131,
+        "osm": "way/1422628299",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35185794759363,
+        "osm": "way/1422670531",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 34
+      },
+      {
+        "id": 35184598326053,
+        "osm": "way/226237221",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 58
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -39.21,
+      "gapP95": -10.9,
+      "gapMax": 8.56,
+      "zeroMin": -23.26,
+      "zeroP50": -1.58,
+      "zeroMax": 30.2,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 206.32,
+      "groundAtAnchor": 206.3,
+      "gapP50": -39.83,
+      "gapMax": 129.11,
+      "zeroMin": -22.61,
+      "zeroP50": -2.42,
+      "zeroMax": 170.42,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The dam lies where the map shows it: its crest follows the mapped crest road from the south-west bank to the spillway bridge, with the reservoir on the south-east side. The record now replaces Kingsbury Drive along the crest and on the spillway bridge, so only the model's own road shows there. Left on the map are a footbridge beside the spillway bridge (way 1422670531, 34 m), which the model does not have, some metres of footway and steps at the north-east end, and 58 m of a service road over the buried south-west corner. The base is a fixed height now, so the crest lies at 220 m on both terrains; that level is an estimate. A site grade brings the south-west bank down from 222 to 229 m to the level of the crest road and its junction. Nearly the whole rim ends 10 m or more below the ground. Red dots remain at three spots, one in a hundred of the rim: at the head of the spillway channel by the shore, up to 8.6 m, where the channel floor runs out over the lower bank, and at one corner beside the channel. The blue dots, up to 129 m, are holes in the finer terrain data at the edge of the reservoir; the planet terrain has none."
+}

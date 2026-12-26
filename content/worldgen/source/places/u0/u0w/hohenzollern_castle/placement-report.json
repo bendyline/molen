@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hohenzollern_castle",
-  "inputHash": "sha256:dad43040b0cb5f0f62978299068fd1c08129c8280afaa8e4510c6ceec855be0a",
-  "placementHash": "sha256:f0ec2b8ca7ca68505730f80406651bca5e745c93cb31615d6e2a34c1be5f7c28",
+  "inputHash": "sha256:f6861ae848077263c85938abd2bdf03d45467ce20e1b8fa3eaba194663f5ea0a",
+  "sourceHash": "sha256:a28680068b5bec272c2e233968d9a43968052d1053c8081869da73627c7b298f",
+  "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+  "placementHash": "sha256:1aa794b745e5cb35456b9d5be6f111578215ced68c272e9a8f1e4d5912a98ec4",
   "entry": {
     "id": "hohenzollern.castle",
     "title": "Hohenzollern Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q156457",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -170,5 +172,202 @@
     "source": "https://www.openstreetmap.org/way/93612350",
     "note": "Fresh exact-Q156457 enclosure way 93612350 v51 and 43 mapped parts use native +X ESE at 104.564815 degrees, +Z SSW at 194.564815 degrees, heading -0.254203978258. Several shared entrance nodes changed since the original source: up to 12.203 m nearest-vertex displacement is recorded as a map-version difference. The independent derivative uses fresh geometry; original evidence and recipe remain reproducible. Eagle and upper gate passage centers/bearings follow the mapped covered roads. Retained coarse numeric terrain has a 4225-value 4 m native grid and decoded anchor working datum 835.9281 m. One rigid -10.4563 m shift meets mapped approach grade +0.08 m; court is 19.5437 m above anchor. The 30 m relative entry-to-court rise remains a reconstruction supported by independent 825/855 map tags, not a connected vertical survey. Only the lowest owned entrance roads and Eagle gate use a 434.096-square-meter ground cut; its enclosed island retains sampled grade. Upper court and mountain remain uncut. Mapped structural skirts extend four meters below retained terrain. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hohenzollern.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hohenzollern.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -14.6,
+    "baseElevation": 836.5,
+    "groundAtAnchor": 836.5,
+    "siteGrades": [],
+    "planM2": 9059,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.224,
+      "modelOutsideMapped": 0.78,
+      "centroidOffsetM": 21,
+      "buildings": [
+        {
+          "osm": "way/296628900",
+          "id": 35184668717732,
+          "areaM2": 789,
+          "covered": 1
+        },
+        {
+          "osm": "way/296628895",
+          "id": 35184668717727,
+          "areaM2": 341,
+          "covered": 1
+        },
+        {
+          "osm": "way/296628898",
+          "id": 35184668717730,
+          "areaM2": 239,
+          "covered": 1
+        },
+        {
+          "osm": "way/282887645",
+          "id": 35184654976477,
+          "areaM2": 154,
+          "covered": 1
+        },
+        {
+          "osm": "way/282888752",
+          "id": 35184654977584,
+          "areaM2": 134,
+          "covered": 1
+        },
+        {
+          "osm": "way/282888746",
+          "id": 35184654977578,
+          "areaM2": 66,
+          "covered": 1
+        },
+        {
+          "osm": "way/275154209",
+          "id": 35184647243041,
+          "areaM2": 64,
+          "covered": 1
+        },
+        {
+          "osm": "way/282888748",
+          "id": 35184654977580,
+          "areaM2": 59,
+          "covered": 1
+        },
+        {
+          "osm": "way/283738161",
+          "id": 35184655826993,
+          "areaM2": 47,
+          "covered": 1
+        },
+        {
+          "osm": "way/290215702",
+          "id": 35184662304534,
+          "areaM2": 42,
+          "covered": 1
+        },
+        {
+          "osm": "way/296628901",
+          "id": 35184668717733,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/282888749",
+          "id": 35184654977581,
+          "areaM2": 29,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184406124015,
+        "osm": "way/34035183",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184412204048,
+        "osm": "way/40115216",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184414228177,
+        "osm": "way/42139345",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 57
+      },
+      {
+        "id": 35184647243045,
+        "osm": "way/275154213",
+        "kind": "service",
+        "level": "bridge",
+        "insideM": 11
+      },
+      {
+        "id": 35184647243046,
+        "osm": "way/275154214",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 38
+      },
+      {
+        "id": 35184647243047,
+        "osm": "way/275154215",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 92
+      },
+      {
+        "id": 35184647243055,
+        "osm": "way/275154223",
+        "kind": "alley",
+        "level": "ground",
+        "insideM": 166
+      },
+      {
+        "id": 35184662304541,
+        "osm": "way/290215709",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 23
+      },
+      {
+        "id": 35184668958331,
+        "osm": "way/296869499",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 28
+      },
+      {
+        "id": 35185654109065,
+        "osm": "way/1282020233",
+        "kind": "alley",
+        "level": "ground",
+        "insideM": 143
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.08,
+      "gapP95": -0.88,
+      "gapMax": 0,
+      "zeroMin": 0.99,
+      "zeroP50": 6.95,
+      "zeroMax": 16.69,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 835.97,
+      "groundAtAnchor": 835.97,
+      "gapP50": -5.42,
+      "gapMax": -3.17,
+      "zeroMin": -0.42,
+      "zeroP50": 6.01,
+      "zeroMax": 18.62,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Thirteen mapped buildings on the summit now go: the palace wing (way 296628900, 789 m2), the two chapels and the round towers, the gate house and the garden building; the model stands on each of them. The Eagle Gate at the foot of the ramps (way 275154208, 93 m2) is still drawn grey, because this plan measures heights from the model's zero; the viewer takes it away too, and the model has its gate there. The overlap of 0.22 is right: the model also carries the ring of bastions and the ramps, which are not buildings in the map. The winding road in the plan is the approach through the gates. The bastions stand 1 to 17 m out of the falling hill and their feet are in the ground all round, regional by 3.2 m or more; the one ground opening, at the lower ramps, shows no edge above 0.05 m in the terrain as drawn."
 }

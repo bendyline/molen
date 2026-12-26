@@ -12,68 +12,89 @@
   },
   "sourceFacts": {
     "opened": 1997,
-    "publishedFacilityGrossFloorAreaSquareFeet": 125000
+    "publishedFacilityGrossFloorAreaSquareFeet": 125000,
+    "domeTopMeters": 21,
+    "exhibitionBlockParapetMeters": 13.75,
+    "rotundaRadiusMeters": 25.1,
+    "sunkenLawnMeters": -1.7
   },
-  "visualBrief": "Dominant circular central rotunda. Low stone exhibition wings. Prominent glazed entrance treatment.",
+  "visualBrief": "Harold Varner's museum of 1997 in banded tan concrete. Three stepped rings with ribbon windows and ribbed columns carry a shallow glazed dome. Two bridges cross a sunken lawn to matching entrances, each a frame of ribbed columns and crossed braces with a black and gold mask above the doors. A windowless exhibition block stands behind the rotunda and a fan-shaped auditorium reaches toward Warren Avenue.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "East Warren Avenue public approach on the rotunda side.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces East Warren Avenue along the axis of the exhibition block, -X faces the west entrance side",
+    "origin": "Street level at the mapped center of the building; the lawn round the rotunda lies 1.7 m lower"
   },
   "referencePages": [
-    "https://www.thewright.org/about/wrights-60th-anniversary",
-    "https://historicdetroit.org/buildings/charles-h-wright-museum-of-african-american-history",
-    "https://www.thewright.org/visit",
-    "https://mapcarta.com/W68957303",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/68957303",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+    "https://www.flickr.com/photos/michaelbolden/16949391443",
+    "https://www.flickr.com/photos/michaelbolden/16949388753",
+    "https://www.flickr.com/photos/warrenlemay/54267050782",
+    "https://www.flickr.com/photos/warrenlemay/54267051577",
+    "https://www.thewright.org/about/wrights-60th-anniversary"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling. Plan from OpenStreetMap, heights and dome curve from USGS lidar, bands, columns and entrances from openly licensed photographs.",
   "limitations": [
-    "Rotunda diameter, roof profile, entrance and low exhibition wings approximate exterior photographs. The public art and internal atrium treatments are omitted.",
-    "No dimensions are asserted for the mapped rotunda or street approach pending a full site source."
+    "The rear and east walls of the exhibition block have no open photograph and are modeled as plain banded concrete.",
+    "The pattern of darker panes in the dome is simplified.",
+    "Masks, bronze door panels and letters are simple shapes."
   ],
   "qaCameras": [
     {
-      "name": "Warren Avenue rotunda",
+      "name": "west-entrance-and-dome",
       "position": [
-        103,
-        45,
-        97
+        -50.5,
+        4.5,
+        -22.6
       ],
       "lookAt": [
-        0,
-        8,
-        0
+        -24,
+        7.4,
+        -0.6
       ],
-      "fov": 50
+      "fov": 58
     },
     {
-      "name": "museum wings and glazed crown",
+      "name": "south-entrance-with-mask",
       "position": [
-        -92,
-        68,
-        -81
+        -42.6,
+        2.2,
+        38
       ],
       "lookAt": [
-        0,
-        8,
-        -10
+        -27.5,
+        7.2,
+        26
       ],
-      "fov": 50
+      "fov": 58
     },
     {
-      "name": "entrance canopy and rotunda glass",
+      "name": "rotunda-between-the-bridges",
       "position": [
-        11,
-        13,
-        59
+        -86,
+        9,
+        26
       ],
       "lookAt": [
-        0,
-        7,
-        12
+        -14,
+        6.5,
+        6
       ],
-      "fov": 52
+      "fov": 42
+    },
+    {
+      "name": "dome-and-auditorium-roof",
+      "position": [
+        34,
+        42,
+        78
+      ],
+      "lookAt": [
+        -6,
+        4,
+        4
+      ],
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -86,77 +107,61 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "stone": {
-            "graph": "stone_limestone",
+          "concrete": {
+            "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
-          },
-          "frame": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.5,
-            "metallic": 0.17
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.82,
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.2
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "rotunda blue-green glass",
+            "name": "museum glazing",
             "slot": "window",
-            "alphaMode": "BLEND",
-            "doubleSided": true,
-            "baseColorFactor": [
-              0.48,
-              0.67,
-              0.7,
-              0.77
-            ],
-            "roughness": 0.26,
-            "metallic": 0.08
-          },
-          "dome": {
-            "localRef": "palette:#fefefe",
-            "name": "dome glazing",
-            "slot": "roof",
-            "doubleSided": true,
-            "roughness": 0.24,
-            "metallic": 0.12
+            "roughness": 0.28,
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "size": [
-    96.75,
-    24.06793212890625,
-    87.47999954223633
+    85.74911117553711,
+    24.100000381469727,
+    94.30659103393555
   ],
   "actualBounds": {
     "min": [
-      -40.11000061035156,
-      0,
-      -48.22999954223633
+      -50.51411056518555,
+      -3,
+      -44.6349983215332
     ],
     "max": [
-      56.63999938964844,
-      24.06793212890625,
-      39.25
+      35.23500061035156,
+      21.100000381469727,
+      49.671592712402344
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -166,21 +171,24 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5084,
-    "vertices": 13260,
-    "materials": 6,
-    "bytes": 541988,
-    "sha256": "sha256:f2cd99cf16f1b953c803820db13b348464a030f8c2b6aace114cb9a30735f475"
+    "triangles": 13794,
+    "vertices": 27636,
+    "materials": 5,
+    "bytes": 1163700,
+    "sha256": "sha256:24d28cddc9009efd890e21a34965dc4d75c306308d51f84267477c1071c9d7da"
+  },
+  "mediumFiContext": {
+    "groundY": -1.7
   }
 }

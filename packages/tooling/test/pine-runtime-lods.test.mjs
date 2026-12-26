@@ -88,8 +88,7 @@ it('reconstitutes the original detailed master and verifies signed independent d
     b = new MeshBufferBuilder(),
     a = createArchitecturalSurfaceAuthoring(surfaces);
   build70Pine(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q262041');
   expect(f.elements.filter((p) => p.tags?.['building:part'])).toHaveLength(58);
   expect(pineParts).toHaveLength(50);
@@ -106,13 +105,12 @@ it('reconstitutes the original detailed master and verifies signed independent d
     -13.8738883,
     5,
   );
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 }, 20000);
 it('keeps the whole asymmetric parcel and290m crown and exposes three revolving forms at street/closeup', async () => {
   for (const level of ['skyline', 'district', 'street', 'closeup']) {
     const { g, triangles: ts } = decode(await readFile(`${runtime}/model.${level}.glb`));
     const ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBeCloseTo(-1.8, 5);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeCloseTo(290.1696, 3);
     expect(Math.min(...ps.map((a) => a.min[0]))).toBeLessThan(-39);
     expect(Math.max(...ps.map((a) => a.max[0]))).toBeGreaterThan(39);

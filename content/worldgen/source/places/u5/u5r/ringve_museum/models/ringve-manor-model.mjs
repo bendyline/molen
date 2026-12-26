@@ -251,6 +251,33 @@ function gable(out, r, lod) {
   face(out, 'wall', b, n);
   face(out, 'roof', [a[0], a[1], b[1], b[0]], [0, 1, 0]);
   face(out, 'roof', [a[1], a[2], b[2], b[1]], [0, 1, 0]);
+  if (r.name === 'long main range') {
+    // The courtyard eave has a timber fascia and a soffit that reaches inside the stepped wall.
+    const soffit = eaves - 0.16;
+    const inside = z0 + 0.9;
+    face(
+      out,
+      'wood',
+      [
+        [x0, eaves, z0],
+        [x1, eaves, z0],
+        [x1, soffit, z0],
+        [x0, soffit, z0],
+      ],
+      [0, 0, -1],
+    );
+    face(
+      out,
+      'wood',
+      [
+        [x0, soffit, z0],
+        [x1, soffit, z0],
+        [x1, soffit, inside],
+        [x0, soffit, inside],
+      ],
+      [0, -1, 0],
+    );
+  }
   if (!lod) return;
   for (const end of axis === 'x' ? [a, b] : [b]) {
     for (const k of [0, 2])

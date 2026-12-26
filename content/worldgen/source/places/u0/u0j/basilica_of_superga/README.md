@@ -5,7 +5,7 @@ Filippo Juvarra's votive church of 1717-31 on the hill above Turin: a round chur
 ## Dimensions and sources
 
 - Plan of the mapped OpenStreetMap parts: rotunda 32 m across with its centre at the anchor, portico front 31 m from the centre and 15.3 m wide, bell towers centred 24.7 m to either side, monastery 66 by 92 m round a court 32 by 40 m (footprint.json)
-- 75 m high; built 1717-1731 by Filippo Juvarra (https://en.wikipedia.org/wiki/Basilica_of_Superga)
+- 75 m high with the dome; built 1717-1731 by Filippo Juvarra (https://it.wikipedia.org/wiki/Basilica_di_Superga)
 
 ## References
 

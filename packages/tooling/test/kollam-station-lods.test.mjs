@@ -13,7 +13,7 @@ import { expect, it } from 'vitest';
 import { createEmptyTerrainSemanticTile, heightfieldFromPng } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -92,7 +92,6 @@ it('pins the legacy terminal, signed frame, epoch limitation and actual occupied
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([76.594694078, 8.885922117]);
   expect(frame.heading).toBe(0.139015060617);
   expect(frame.mappedIdentity.wikidataId).toBe('Q12421499');
@@ -101,7 +100,6 @@ it('pins the legacy terminal, signed frame, epoch limitation and actual occupied
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(2619);
   expect(s.sourceFacts.northService).toBe(5);
   expect(s.sourceFacts.epoch.status).toBe('dated-legacy');
-  expect(p.entry.datum).toBe('sea-level');
   expect(p.entry.appearance).toEqual({
     kind: 'historical',
     currentWorldEligible: false,

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.akershus_fortress",
   "inputHash": "sha256:ab4750881fa6d0e504f09e6485479536b8cecf3a3ac8a235f330539a51747ec6",
-  "placementHash": "sha256:6c631316982755273b9942d6c9577bc798df803ff21f6f36545b51d54fb8890c",
+  "sourceHash": "sha256:5c526f8d12398729e8c7afb01883df36e70c748b5a6ba353e07b7c6a1f1217a7",
+  "runtimeHash": "sha256:c26a23f0811a92808946b59bc2b45a7710d7c2041bfa12d070a016a82f3efa7c",
+  "placementHash": "sha256:e5d10cd9b0699baa35a787666dd078a666c7103885d2f92966bb6e9b46e910a0",
   "entry": {
     "id": "akershus.fortress",
     "title": "Akershus Fortress",
@@ -20,6 +22,234 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          73.45,
+          -83.87
+        ],
+        [
+          74.7,
+          -82.87
+        ],
+        [
+          86.2,
+          -82.12
+        ],
+        [
+          74.7,
+          -39.62
+        ],
+        [
+          62.2,
+          -43.12
+        ],
+        [
+          62.95,
+          -48.87
+        ],
+        [
+          59.95,
+          -51.12
+        ],
+        [
+          65.7,
+          -72.12
+        ],
+        [
+          69.95,
+          -73.12
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            73.45,
+            -83.87
+          ],
+          [
+            74.7,
+            -82.87
+          ],
+          [
+            86.2,
+            -82.12
+          ],
+          [
+            74.7,
+            -39.62
+          ],
+          [
+            62.2,
+            -43.12
+          ],
+          [
+            62.95,
+            -48.87
+          ],
+          [
+            59.95,
+            -51.12
+          ],
+          [
+            65.7,
+            -72.12
+          ],
+          [
+            69.95,
+            -73.12
+          ]
+        ],
+        [
+          [
+            -36.8,
+            -50.12
+          ],
+          [
+            -31.3,
+            -50.12
+          ],
+          [
+            -30.8,
+            -46.37
+          ],
+          [
+            -29.55,
+            -45.62
+          ],
+          [
+            19.2,
+            -44.87
+          ],
+          [
+            14.95,
+            -23.37
+          ],
+          [
+            15.45,
+            -20.62
+          ],
+          [
+            25.7,
+            -7.12
+          ],
+          [
+            36.2,
+            -6.12
+          ],
+          [
+            35.7,
+            2.38
+          ],
+          [
+            27.7,
+            2.63
+          ],
+          [
+            26.45,
+            9.63
+          ],
+          [
+            18.95,
+            13.38
+          ],
+          [
+            19.2,
+            18.13
+          ],
+          [
+            17.2,
+            20.13
+          ],
+          [
+            16.95,
+            43.38
+          ],
+          [
+            18.45,
+            44.88
+          ],
+          [
+            22.7,
+            44.63
+          ],
+          [
+            24.2,
+            54.38
+          ],
+          [
+            13.95,
+            56.38
+          ],
+          [
+            12.2,
+            48.88
+          ],
+          [
+            4.7,
+            46.38
+          ],
+          [
+            2.7,
+            43.13
+          ],
+          [
+            -13.05,
+            45.13
+          ],
+          [
+            -16.8,
+            36.63
+          ],
+          [
+            -16.8,
+            0.88
+          ],
+          [
+            -29.3,
+            -0.12
+          ],
+          [
+            -29.05,
+            -2.12
+          ],
+          [
+            -24.3,
+            -2.37
+          ],
+          [
+            -22.8,
+            -3.87
+          ],
+          [
+            -22.8,
+            -30.87
+          ],
+          [
+            -20.05,
+            -32.37
+          ],
+          [
+            -19.8,
+            -36.37
+          ],
+          [
+            -21.3,
+            -37.87
+          ],
+          [
+            -40.8,
+            -38.12
+          ],
+          [
+            -43.3,
+            -48.37
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Outlines of the mapped castle with its walls and towers and of the bakery building, which the model shows; the other houses and barracks of the fortress stay, because the model has them only schematically and in other places. Whole buildings only."
+    },
     "terrainReference": {
       "anchor": [
         10.736251164,
@@ -28,10 +258,331 @@
       "modelHeight": 0,
       "basis": "Standard viewer PMTiles sample; reconstructed floors."
     },
+    "bounds": [
+      10.7345596,
+      59.9057718,
+      10.7386696,
+      59.909436
+    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/13931023",
     "note": "The inspected aerial picture confirms two clock spires, open castle court, stepped gables and mixed stone/brick wings. Standard viewer PMTiles and the retained castle footprint establish approximate coastal location and east/south orientation. A reconstructed8m datum reduction places the original12m court at4m above the PMTiles anchor sample; bounded stone terrace/foundation bottoms extend to coarse ground. Broad invented lower lawn terrain and study pond surfaces are omitted so host terrain supplies the lower precinct. Wider building/bastion layout remains approximate. Anchor 10.736251164,59.906686713; heading 0; standard PMTiles datum 21.632957278541383m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "akershus.fortress",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "akershus.fortress",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 21.12,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 21.12,
+    "siteGrades": [],
+    "planM2": 25111,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.19,
+      "modelOutsideMapped": 0.8,
+      "centroidOffsetM": 20.8,
+      "buildings": [
+        {
+          "osm": "way/24875331",
+          "id": 35184396964163,
+          "areaM2": 2457,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13931023",
+          "id": 52776572064271,
+          "areaM2": 2202,
+          "covered": 1
+        },
+        {
+          "osm": "way/906178589",
+          "id": 35185278267421,
+          "areaM2": 775,
+          "covered": 1
+        },
+        {
+          "osm": "way/111833912",
+          "id": 35184483922744,
+          "areaM2": 863,
+          "covered": 0.55
+        },
+        {
+          "osm": "way/557799192",
+          "id": 35184929888024,
+          "areaM2": 438,
+          "covered": 1
+        },
+        {
+          "osm": "way/669390521",
+          "id": 35185041479353,
+          "areaM2": 585,
+          "covered": 0.67
+        },
+        {
+          "osm": "way/905000333",
+          "id": 35185277089165,
+          "areaM2": 506,
+          "covered": 0.74
+        },
+        {
+          "osm": "way/904553009",
+          "id": 35185276641841,
+          "areaM2": 316,
+          "covered": 1
+        },
+        {
+          "osm": "way/904553010",
+          "id": 35185276641842,
+          "areaM2": 316,
+          "covered": 1
+        },
+        {
+          "osm": "way/111833918",
+          "id": 35184483922750,
+          "areaM2": 867,
+          "covered": 0.35
+        },
+        {
+          "osm": "way/111833873",
+          "id": 35184483922705,
+          "areaM2": 621,
+          "covered": 0.47
+        },
+        {
+          "osm": "way/904992486",
+          "id": 35185277081318,
+          "areaM2": 366,
+          "covered": 0.78
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/111833880",
+        "areaM2": 50,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/111833912",
+        "areaM2": 863,
+        "coveredByModel": 0.55
+      },
+      {
+        "osm": "way/904992486",
+        "areaM2": 366,
+        "coveredByModel": 0.78
+      },
+      {
+        "osm": "way/906824676",
+        "areaM2": 106,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/906824678",
+        "areaM2": 18,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/906824680",
+        "areaM2": 16,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/906824681",
+        "areaM2": 16,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/906824682",
+        "areaM2": 14,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/906899512",
+        "areaM2": 27,
+        "coveredByModel": 1
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/111833912",
+        "areaM2": 863,
+        "outsideModelM2": 391
+      },
+      {
+        "osm": "way/669390521",
+        "areaM2": 585,
+        "outsideModelM2": 194
+      },
+      {
+        "osm": "way/905000333",
+        "areaM2": 506,
+        "outsideModelM2": 131
+      },
+      {
+        "osm": "way/904992486",
+        "areaM2": 366,
+        "outsideModelM2": 79
+      },
+      {
+        "osm": "way/906899511",
+        "areaM2": 79,
+        "outsideModelM2": 63
+      },
+      {
+        "osm": "way/24875331",
+        "areaM2": 2457,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/111833875",
+        "areaM2": 65,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/111833880",
+        "areaM2": 50,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184377875196,
+        "osm": "way/5786364",
+        "kind": "trunk",
+        "level": "tunnel",
+        "insideM": 62
+      },
+      {
+        "id": 35184376341348,
+        "osm": "way/4252516",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 137
+      },
+      {
+        "id": 35184377177909,
+        "osm": "way/5089077",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 19
+      },
+      {
+        "id": 35184496992300,
+        "osm": "way/124903468",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 19
+      },
+      {
+        "id": 35184377140760,
+        "osm": "way/5051928",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 371
+      },
+      {
+        "id": 35184396964530,
+        "osm": "way/24875698",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 448
+      },
+      {
+        "id": 35184396964846,
+        "osm": "way/24876014",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 45
+      },
+      {
+        "id": 35184396972601,
+        "osm": "way/24883769",
+        "kind": "service",
+        "level": "bridge",
+        "insideM": 4
+      },
+      {
+        "id": 35184396972816,
+        "osm": "way/24883984",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 46
+      },
+      {
+        "id": 35184423091191,
+        "osm": "way/51002359",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 12
+      },
+      {
+        "id": 35184503533465,
+        "osm": "way/131444633",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 34
+      },
+      {
+        "id": 35185255492563,
+        "osm": "way/883403731",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 8
+      },
+      {
+        "id": 35185276641829,
+        "osm": "way/904552997",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 37
+      },
+      {
+        "id": 35184401244092,
+        "osm": "way/29155260",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 199
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.29,
+      "gapP95": 5.88,
+      "gapMax": 17.7,
+      "zeroMin": 0.13,
+      "zeroP50": 11.69,
+      "zeroMax": 20.69,
+      "floatingRimShare": 0.2
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 21.73,
+      "groundAtAnchor": 21.73,
+      "gapP50": -1.46,
+      "gapMax": 19.53,
+      "zeroMin": 0.08,
+      "zeroP50": 12.33,
+      "zeroMax": 21.45,
+      "floatingRimShare": 0.21
+    }
+  },
+  "notes": "A cutout removes only the mapped castle with its towers and wings and the bakery; there the model lies on the map. The other houses of the fortress stay, because the model does not show them in their places: its barracks in the northeast, its long range in the east and its museum guardhouse are schematic and stand tens of metres from the mapped ones, so that mapped houses such as way 111833912 (863 m²) run through them. The guardhouses north of the castle (Corps de Garde, way 906824676, 106 m²) and way 904992486 (366 m²) stand half sunk in the modelled castle terrace. The ground is wrong for the outer houses: they hang 4 to 7 m free, the guardhouse in the northwest up to 17.7 m; a fifth of the rim floats. The castle itself stands on its terrace. The outer buildings of the model need their mapped places and their own ground heights."
 }

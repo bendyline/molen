@@ -7,22 +7,14 @@
     22.99172997645874
   ],
   "heading": -0.20018092332263543,
-  "datum": "terrain",
-  "elevation": 0,
+  "datum": "sea-level",
+  "elevation": 9.58,
   "orientation": "fixed",
-  "terrainReference": {
-    "anchor": [
-      120.20265370897107,
-      22.991805774008352
-    ],
-    "modelHeight": 0,
-    "basis": "Photographic dry entrance footway,1.2m beyond centre of native northeast chamfer; chosen before source ground/geometry. Quantized map does not survey doorway/kerb dimensions."
-  },
   "replaceFootprint": false,
   "minLevel": 13,
   "status": "preview",
   "source": "https://build.protomaps.com/20261012.pmtiles",
-  "note": "The selectively masked model preserves the archived dry entrance reference, anchor and heading. Geographic review remains pending until current street and surrounding ground are inspected.",
+  "note": "Approximate chamfer entrance on the 9.35 m Taiwan MOI Tainan pad, plus 0.18 m for rendered paving and 0.05 m for the parent-tile transition. OpenStreetMap way 203987696 v23 fixes the five-corner outline. Neighbouring shops and the bank retain their own mapped footprints.",
   "bounds": [
     120.2023626,
     22.9915696,
@@ -59,11 +51,23 @@
         -7.772696
       ],
       [
-        11.644545,
-        11.848779
+        11.590430394459148,
+        -7.578691126332785
+      ],
+      [
+        11.6494937545041,
+        -7.503286987450888
+      ],
+      [
+        11.704146569309009,
+        12.123092610092492
+      ],
+      [
+        -11.259214525878908,
+        12.289829191619233
       ]
     ],
     "minimumCoverage": 0.95,
-    "basis": "The original authored five-corner outline agrees with OpenStreetMap way 203987696 v23 within 0.126 m. Its matching level-15 polygon overlaps by more than 99% and all neighboring and generalized building proxies overlap by less than 2%."
+    "basis": "OpenStreetMap way 203987696 v23. Union of the store footprints at levels 14 and 15 from the open 2026-12-17 vector archive. Include the coarse east edge with 5 mm numerical clearance to prevent a remnant wall in the two recessed arcades. Keep adjoining shops."
   }
 }

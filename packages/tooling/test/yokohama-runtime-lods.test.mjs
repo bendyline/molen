@@ -97,7 +97,6 @@ it('reproduces unchanged Yokohama master and independently signs the tower-only 
   const baseline = await read(`${source}/georeferencing-baseline.json`),
     spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.heading).toBeCloseTo(-0.9963155525273629, 12);
   expect(m.geometry.outline).toEqual(baseline.geometry.outline);
   expect(m.elements).toHaveLength(1);

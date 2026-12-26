@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.altonaer_museum_hamburg",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:872fe289f9b90a8db3aaee8e917a470cc4e8395fb5a81ca15f39e9b7371b5eb1",
+  "sourceHash": "sha256:3fd4620fe0787a1bfbaf924eb45f273128911c6b3c283ffa0d67063b64a51ed9",
+  "runtimeHash": "sha256:0a95d11a22daae65bf290b0162a9bdef7f07038851e2122f579117940a80a6b8",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5aaf40edc5e9940ca5a8984f93847101d134c512080a79b74c375c232931045a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/museumstrasse-front.png",
+      "shots/rear-and-inner-court.png"
+    ],
+    "notes": "A flat box with the glass in the middle has been replaced by the museum as it stands. On the left the red head building with stone bands, arched windows, canted stone bay and two shouldered gables; next to it the dark brick strip with the upright name, the grey frame of three by three panes and the tiled hip above; on the right seven ribbed bays with long white-framed windows and two shop bays at the ground. Nothing flickers at the skyline level any more."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ea2d571a1ea9310712f10ad14bb7f1772678e67542042243c52acd4cc9ad5ce0",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/museumstrasse-front.png",
+      "shots/shared/rear-and-inner-court.png"
+    ],
+    "notes": "The old brick is orange-red, the newer brick browner, stone warm beige and the tiles dark brown, near the daylight photographs. The coursing of stone and brick is somewhat larger than life on the bay."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7c84861c7ac4082830040f8e91f19396d6f3f8616e386057d0e2e059d6e67283",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/museumstrasse-front.png",
+      "medium-fi/rear-and-inner-court.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Teal upper panes, gables and rib rhythm hold at block distance in both modes. The skyline level turns the ribbed wing into plain dark bands and keeps the roof steps and both gable tips."
+  },
+  "captureReportHash": "sha256:5aaf40edc5e9940ca5a8984f93847101d134c512080a79b74c375c232931045a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole exterior: head building of 1901, entrance hall, ribbed post-war wing, rear wings, stair block and low court roof",
+    "notes": "Every roof follows the city's LoD2 heights, except the slope over the entrance, where two photographs show more than the automatic model. Bay widths, window rows and the frame were read from a frontal photograph and land within 0.2 m of the city's eaves height. Rear and court windows, the place of the side oriel and the exact gable outline are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five Commons photographs under CC BY and CC BY-SA licences, Hamburg's LoD2 building model under Datenlizenz Deutschland Namensnennung 2.0 and OpenStreetMap outlines. The older reference-only pages were not needed for the new shape."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:fb0f8d4164361310b1a70b9d4618cabb420d30ea25f240f42cf5612a737c884c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:90ed98de0c0b91a6535ada431bdbba2f524699744426188df44d56cabe9c5f38",
+        "bytes": 73376,
+        "gzipBytes": 17281,
+        "triangles": 846,
+        "cpuBytes": 66172,
+        "gpuBytes": 66172,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:0375bf572787b75b3f3ce4305d6783abd7092229338fe2a9b666b7168f393a37",
+        "bytes": 153800,
+        "gzipBytes": 35070,
+        "triangles": 1863,
+        "cpuBytes": 145356,
+        "gpuBytes": 145356,
+        "errorMeters": 2.2,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:f3faa5c5aae621aa35a0fe68e517b346bdfb947ca83c4d7be4a9fca81840b5c4",
+        "bytes": 737024,
+        "gzipBytes": 142392,
+        "triangles": 9357,
+        "cpuBytes": 728556,
+        "gpuBytes": 728556,
+        "errorMeters": 1.2,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:73bbcf320261aadc3c18b6a89acfbb20c7cb995839f55f7f75a48b975dc7196b",
+        "bytes": 808312,
+        "gzipBytes": 161789,
+        "triangles": 9357,
+        "cpuBytes": 804528,
+        "gpuBytes": 804528,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/museumstrasse-front.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "Windows on the rear and court walls are evenly spaced estimates.",
+    "Reliefs and carved stonework are plain shapes.",
+    "Coarse terrain hides the lowest 1 to 2 m of the rear walls."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:872fe289f9b90a8db3aaee8e917a470cc4e8395fb5a81ca15f39e9b7371b5eb1",
+    "sourceHash": "sha256:3fd4620fe0787a1bfbaf924eb45f273128911c6b3c283ffa0d67063b64a51ed9",
+    "runtimeHash": "sha256:0a95d11a22daae65bf290b0162a9bdef7f07038851e2122f579117940a80a6b8",
+    "placementHash": "sha256:58166280a1345e7c9fb20c90eb16bc951aba38475a5b657d94876cfe2a8f66f2",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "altonaer.museum.hamburg",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1be429960dd159f317f779f47c6efceaff09d13bfa27930cc55eb62da19b1a96",
+    "notes": "The walls lie on relation 1174380 and on way 33836817, Museumstraße 21, which the cadastre counts as the same building; the cutout now removes both. Overlap reads 0.85 because the low court roof counts as outside the mapped ring. The front looks east over Museumstraße to the square, with the head building at the south end as in the photographs. No road crosses it, the theatre next door stays, and no rim hangs free. The coarse terrain stands about 0.3 to 0.7 m above the real pavement in front and up to 2.4 m at the back."
+  }
+}

@@ -25,6 +25,7 @@ export const surfaces = {
 const beige = [0.79, 0.72, 0.59],
   light = [0.89, 0.85, 0.72],
   shadow = [0.28, 0.29, 0.25],
+  stoneRecess = [0.52, 0.47, 0.39],
   roof = [0.73, 0.73, 0.67],
   paving = [0.62, 0.57, 0.49];
 function turn([x, y, z], a) {
@@ -98,7 +99,7 @@ function arm(out, profile, angle, detail) {
     if (detail) for (const y of [5.2, 19.5, 24.4]) frontStrip('edges', y, y + 0.62, 0.12, light);
   }
 }
-function portal(out, x, y, w, h, z, detail, angle, taper = 0) {
+function portal(out, x, y, w, h, z, detail, angle, taper = 0, tint = shadow) {
   const rad = w / 2,
     spring = y + h - rad;
   const draw = (slot, p, color) =>
@@ -117,16 +118,16 @@ function portal(out, x, y, w, h, z, detail, angle, taper = 0) {
       [x + rad, spring, z],
       [x - rad, spring, z],
     ],
-    shadow,
+    tint,
   );
-  const n = detail === 2 ? 9 : 5;
+  const n = detail === 2 ? 9 : detail === 1 ? 5 : 3;
   const arc = (i, r, d) => [
     x + r * Math.cos((Math.PI * i) / n),
     spring + r * Math.sin((Math.PI * i) / n),
     z + d,
   ];
   for (let i = 0; i < n; i++) {
-    draw('recess', [[x, spring, z], arc(i, rad, 0), arc(i + 1, rad, 0)], shadow);
+    draw('recess', [[x, spring, z], arc(i, rad, 0), arc(i + 1, rad, 0)], tint);
     draw(
       'edges',
       [
@@ -139,12 +140,54 @@ function portal(out, x, y, w, h, z, detail, angle, taper = 0) {
     );
   }
 }
+
+function panel(out, slot, x, low, high, width, depth, tint, angle = 0, taper = 0) {
+  const a = x - width / 2;
+  const b = x + width / 2;
+  const top = depth + (high - low) * taper;
+  face(out, slot, [[a, low, depth], [b, low, depth], [b, high, top], [a, high, top]], tint, angle);
+}
+
+function baroqueFront(out, detail) {
+  for (const x of [-5.25, 0, 5.25]) {
+    const z = 24.23 - Math.abs(x) * 0.071;
+    panel(out, 'recess', x, 15.17, 19.46, 2.1, z + 0.015, shadow);
+    if (detail) {
+      panel(out, 'recess', x, 21.6, 23.42, 1.61, z + 0.016, shadow);
+      panel(out, 'edges', x, 19.49, 19.69, 2.56, z + 0.067, light);
+      panel(out, 'edges', x, 15.04, 15.16, 2.39, z + 0.064, light);
+    }
+  }
+  if (!detail) return;
+  for (const x of [-17.55, 17.55]) {
+    for (const y of [8.1, 19.15]) {
+      panel(out, 'recess', x, y, y + 3.54, 1.98, 23.693, shadow);
+      panel(out, 'edges', x, y - 0.19, y, 2.48, 23.73, light);
+      face(out, 'edges', [[x - 1.26, y + 3.79, 23.744], [x + 1.26, y + 3.79, 23.744],
+        [x, y + 4.29, 23.748]], light);
+    }
+    panel(out, 'edges', x, 13.07, 13.72, 11.1, 23.744, light);
+    for (const offset of [-4.51, 4.51])
+      panel(out, 'edges', x + offset, 14.03, 24.24, 0.5, 23.794, light);
+  }
+}
+
+function drumBay(out, detail, angle) {
+  portal(out, 0, 28.97, 5.04, 7.12, 14.646, detail, angle, -0.188, stoneRecess);
+  panel(out, 'recess', 0, 29.35, 33.46, 1.88, 14.633, shadow, angle, -0.188);
+  panel(out, 'edges', 0, 33.53, 33.74, 2.36, 13.849, light, angle, -0.188);
+  for (const side of [-1, 1])
+    panel(out, 'edges', side * 2.66, 29.0, 33.87, 0.53, 14.69, light, angle, -0.188);
+  panel(out, 'recess', 0, 54.64, 56.93, 0.69, 2.231, shadow, angle, -0.128);
+}
+
 function pantheon(out, detail) {
   box(out, 'stone', [-16.8, floor, -16.8], [16.8, 26.0, 16.8], beige);
   arm(out, frontWall, 0, detail);
   arm(out, sideWall, Math.PI / 2, detail);
   arm(out, rearWall, Math.PI, detail);
   arm(out, sideWall, (Math.PI * 3) / 2, detail);
+  baroqueFront(out, detail);
   box(out, 'stone', [-21.2, 25.8, -21.2], [21.2, 26.34, 21.2], light);
   box(out, 'edges', [-21.38, 25.38, -21.38], [21.38, 26.14, 21.38], light);
   for (const sideX of [-1, 1]) {
@@ -214,7 +257,7 @@ function pantheon(out, detail) {
     tube(out, 'iron', [-0.37, 60.63, 0], [0.37, 60.63, 0], 0.079, shadow, 5);
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 4;
-      portal(out, 0, 29.61, 2.63, 4.92, 14.48, a === 0 ? detail : 1, a, -0.188);
+      drumBay(out, a === 0 ? detail : 1, a);
       if (detail === 2)
         for (let j = 1; j < d.length; j++) {
           const [ya, ra] = d[j - 1],
@@ -243,9 +286,9 @@ function pantheon(out, detail) {
     const rise = (floor * (steps - i - 1)) / steps;
     box(out, 'plinth', [-11.58, foundationBottom, z], [11.58, 0.08 + rise, z + stepDepth], paving);
   }
+  for (const x of [-6.85, 0, 6.85])
+    portal(out, x, 1.83, x === 0 ? 4.2 : 2.9, x === 0 ? 8.7 : 6.9, 26.14, detail, 0);
   if (detail) {
-    for (const x of [-6.85, 0, 6.85])
-      portal(out, x, 1.83, x === 0 ? 4.2 : 2.9, x === 0 ? 8.7 : 6.9, 26.14, detail, 0);
     for (const x of [-9.5, -3.55, 3.55, 9.5]) {
       tube(out, 'edges', [x, 1.85, 27.24], [x, 11.94, 27.24], 0.4, light, detail === 2 ? 9 : 6);
     }

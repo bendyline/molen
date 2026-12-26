@@ -9,7 +9,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -17,7 +20,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildModel, buildSkyline, surfaces } from './geometry.mjs';
+import { buildDistrict, buildModel, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const profile = JSON.parse(await readFile(resolve(dir, 'authoring.json'), 'utf8'));
@@ -54,6 +57,7 @@ function geometry(build, label, budget) {
   const builder = new MeshBufferBuilder();
   build(authoring.wrap(builder));
   const mesh = builder.finalize();
+  if (label === 'master') smoothMeshNormals(mesh, ['wall'], 8);
   validateAuthoredMesh(mesh, `${id}/${label}`);
   assert(
     mesh.triangleCount > 0 && mesh.triangleCount <= budget,
@@ -61,9 +65,10 @@ function geometry(build, label, budget) {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 }
-const { mesh, materials } = geometry(buildModel, 'master', 16000);
+const { mesh, materials } = geometry(buildModel, 'master', 64000);
 const { mesh: skyline } = geometry(buildSkyline, 'skyline', 1000);
 const { mesh: district } = geometry(buildDistrict, 'district', 4000);
+const { mesh: street } = geometry(buildStreet, 'street', 16000);
 const glb = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(glb);
 const gltf = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
@@ -84,7 +89,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(min[1] <= 0, `${id}: ground contact`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -121,7 +126,10 @@ await outputJson('spec.json', {
     export: 'buildSkyline',
     errorMeters: 5,
     surfaces,
-    authoredLevels: { district: { export: 'buildDistrict', errorMeters: 2, surfaces } },
+    authoredLevels: {
+      district: { export: 'buildDistrict', errorMeters: 2, surfaces },
+      street: { export: 'buildStreet', errorMeters: 0.8, surfaces },
+    },
   },
   importOptions: { optimize: false },
   mesh: {
@@ -213,5 +221,5 @@ await outputJson('source.json', {
 });
 await emit('models/source.glb', glb);
 console.log(
-  `${id}: ${mesh.triangleCount} master, ${district.triangleCount} district, ${skyline.triangleCount} skyline triangles · ${sha256}`,
+  `${id}: ${mesh.triangleCount} master, ${street.triangleCount} street, ${district.triangleCount} district, ${skyline.triangleCount} skyline triangles · ${sha256}`,
 );

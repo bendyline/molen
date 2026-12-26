@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.palace_of_westminster",
   "inputHash": "sha256:6f4c3195fdb92ade310da75d216ab86d34c1bdbf1f083fc78ccf21c8ace321c2",
+  "sourceHash": "sha256:1a7b3e1becf4b0317d51954c3176549f9a56e17583de63ebb46ec4b07cce9ab3",
+  "runtimeHash": "sha256:61bb09236bde656bb23f4591d2d68c3499798b9eade714451a43bc87ed97ea32",
   "placementHash": "sha256:ada0e212418bf25a9bf77d014041503e469d39e5171f40ae03694b12519a4404",
   "entry": {
     "id": "palace.of.westminster",
@@ -160,5 +162,232 @@
     "source": "https://www.openstreetmap.org/relation/1567699",
     "note": "The outline takes in the palace (relation 1567699), Westminster Hall, St Stephen's Hall and porch, the range on St Margaret Street and the New Palace Yard cloister with their parts as mapped in the 2026-11-27 tiles (footprint.json). It stands 1.5 m or more outside every part the model replaces, so it laps over the near edges of Elizabeth Tower and Victoria Tower, which have models of their own. It leaves out those two towers, the visitor entrance and St Margaret's. The terrace in front of the river range stands outside it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "palace.of.westminster",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "palace.of.westminster",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -7.4,
+    "baseElevation": 4.2,
+    "groundAtAnchor": 4.2,
+    "siteGrades": [
+      "Palace of Westminster"
+    ],
+    "planM2": 23451,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 3.4,
+      "buildings": [
+        {
+          "osm": "relation/1567699",
+          "id": 52776559700947,
+          "areaM2": 16168,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/367642704",
+          "id": 35184739731536,
+          "areaM2": 2004,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1127742769",
+          "id": 35185499831601,
+          "areaM2": 1697,
+          "covered": 1
+        },
+        {
+          "osm": "way/1146073424",
+          "id": 35185518162256,
+          "areaM2": 806,
+          "covered": 1
+        },
+        {
+          "osm": "relation/5465171",
+          "id": 52776563598419,
+          "areaM2": 829,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/1144193780",
+          "id": 35185516282612,
+          "areaM2": 688,
+          "covered": 1
+        },
+        {
+          "osm": "way/1144193778",
+          "id": 35185516282610,
+          "areaM2": 683,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/367642677",
+          "id": 35184739731509,
+          "areaM2": 621,
+          "covered": 1
+        },
+        {
+          "osm": "way/367642724",
+          "id": 35184739731556,
+          "areaM2": 622,
+          "covered": 0.92
+        },
+        {
+          "osm": "relation/15475567",
+          "id": 52776573608815,
+          "areaM2": 543,
+          "covered": 1
+        },
+        {
+          "osm": "way/367642706",
+          "id": 35184739731538,
+          "areaM2": 484,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1134791147",
+          "id": 35185506879979,
+          "areaM2": 449,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184402745328,
+        "osm": "way/30656496",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 65
+      },
+      {
+        "id": 35184874524924,
+        "osm": "way/502436092",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184874771851,
+        "osm": "way/502683019",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184874525020,
+        "osm": "way/502436188",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184874757426,
+        "osm": "way/502668594",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184874757427,
+        "osm": "way/502668595",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 36
+      },
+      {
+        "id": 35184874757428,
+        "osm": "way/502668596",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 91
+      },
+      {
+        "id": 35184874757430,
+        "osm": "way/502668598",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 46
+      },
+      {
+        "id": 35184874757431,
+        "osm": "way/502668599",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 39
+      },
+      {
+        "id": 35184874757432,
+        "osm": "way/502668600",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 36
+      },
+      {
+        "id": 35184874757433,
+        "osm": "way/502668601",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184874757434,
+        "osm": "way/502668602",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184874757435,
+        "osm": "way/502668603",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 36
+      },
+      {
+        "id": 35184874757437,
+        "osm": "way/502668605",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 49
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -0.17,
+      "zeroMin": -0.92,
+      "zeroP50": 0,
+      "zeroMax": 4.46,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.2,
+      "groundAtAnchor": 4.2,
+      "gapP50": -1.2,
+      "gapMax": 0.19,
+      "zeroMin": -1.77,
+      "zeroP50": 0,
+      "zeroMax": 4.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model lies on the mapped palace with an overlap of 0.85 and a centre offset of 3.4 m; the part outside the map is the river terrace with its marquees, which the map does not draw as a building. No generic mapped block stays inside. The rim reaches below the graded ground everywhere on the planet terrain; on the regional terrain the worst single point of the rim is 0.19 m high and the floating share of the rim is nil. The lines through the plan are indoor corridors, steps and court drives. Elizabeth Tower and Victoria Tower stay clear at its two corners."
 }

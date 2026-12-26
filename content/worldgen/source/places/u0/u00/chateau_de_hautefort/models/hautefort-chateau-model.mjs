@@ -25,6 +25,7 @@ const plan = read('plan-controls'),
 const [outline] = read('map-frame').geometry.polygons;
 const terrain = read('terrain-grid');
 const surfaces = {
+  gravel: { slot: 'foundation', graph: 'gravel', roughness: 0.89, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.91, metallic: 0 },
   raw: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.94, metallic: 0 },
   roof: { slot: 'roof', graph: 'slate', roughness: 0.86, metallic: 0.12 },
@@ -35,6 +36,7 @@ const surfaces = {
 const c = Object.fromEntries(
   Object.entries({
     limestone: 'bcab92',
+    courtGravel: 'bd9f82',
     light: 'cbbca4',
     joint: 'ab9d89',
     plinth: '958979',
@@ -92,7 +94,8 @@ function ground([x, z]) {
   );
 }
 
-const foot = (p) => Math.min(s.floor - 0.3, ground(p) - 0.27);
+// The published planet terrain (zoom 13) lies up to 0.9 m below this finer field on the south-east slope.
+const foot = (p) => Math.min(s.floor - 0.3, ground(p) - 1.45);
 
 function plane(a, b) {
   const dx = b[0] - a[0],
@@ -520,8 +523,31 @@ function tower(out, control, lod) {
   dome(out, { ...control, radius: radius * 1.027 }, lod);
 }
 
+function verticalProfile(out, displacement, grade) {
+  const points = (positions) => positions.map(([x, y, z]) => [x, y + displacement(z), z]);
+  const normal = (n, z) => {
+    const fixed = [n[0], n[1], n[2] - n[1] * grade(z)];
+    const length = Math.hypot(...fixed);
+    return fixed.map((v) => v / length);
+  };
+  return {
+    addTriangle(slot, ref, positions, n, uv, color) {
+      out.addTriangle(slot, ref, points(positions), normal(n, positions.at(-1)[2]), uv, color);
+    },
+    addQuad(slot, ref, positions, n, uv, color) {
+      out.addQuad(slot, ref, points(positions), normal(n, positions.at(-1)[2]), uv, color);
+    },
+    addConvexPolygon(slot, ref, positions, n, uv, color) {
+      out.addConvexPolygon(slot, ref, points(positions), normal(n, positions.at(-1)[2]), uv, color);
+    },
+  };
+}
+
 function gate(out, lod) {
   const { x, front: z, back, bridgeEnd, width, spring, top, eave } = s.gate;
+  const bridgeSlope = -s.seat.bridgeRise / (bridgeEnd - z);
+  const bridgeOut = verticalProfile(out, (station) => s.seat.gateLowering + (station - z) * bridgeSlope, () => bridgeSlope);
+  out = verticalProfile(out, () => s.seat.gateLowering, () => 0);
   const lo = -14.61,
     hi = 6.34,
     y = s.floor;
@@ -540,6 +566,14 @@ function gate(out, lod) {
   ];
   planar(out, 'stone', wall, lod ? [above] : [], ([x, y]) => [x, y, z], front, c.limestone);
   planar(out, 'stone', wall, [], ([x, y]) => [x, y, back], [0, 0, -1], c.limestone);
+  // The exposed portal flanks retain masonry down to the lower terrain controls.
+  for (const [a, b] of [[lo, x - width / 2], [x + width / 2, hi]]) {
+    const pa = Math.min(y - 0.3, foot([a, z]) - s.seat.gateLowering - 2.2);
+    const pb = Math.min(y - 0.3, foot([b, z]) - s.seat.gateLowering - 2.2);
+    face(out, 'raw', [[a, pa, z], [b, pb, z], [b, y, z], [a, y, z]], front, c.limestone);
+    face(out, 'raw', [[a, pa, z], [a, y, z], [a, y, z - 0.45], [a, pa, z - 0.45]], [-1, 0, 0], c.limestone);
+    face(out, 'raw', [[b, pb, z - 0.45], [b, y, z - 0.45], [b, y, z], [b, pb, z]], [1, 0, 0], c.limestone);
+  }
   if (lod) planar(out, 'glass', above, [], ([x, y]) => [x, y, z - 0.24], front, c.glass);
   for (let i = 1; i < route.length; i++) {
     const [a, y] = route[i - 1],
@@ -609,7 +643,7 @@ function gate(out, lod) {
   }
   const bridgeZ = (z + bridgeEnd) / 2,
     bridgeLength = bridgeEnd - z;
-  box(out, 'wood', x, y - 0.18, bridgeZ, width + 0.73, 0.18, bridgeLength, c.wood);
+  box(bridgeOut, 'wood', x, y - 0.18, bridgeZ, width + 0.73, 0.18, bridgeLength, c.wood);
   face(
     out,
     'stone',
@@ -631,8 +665,8 @@ function gate(out, lod) {
   beamPath(out, 'stone', surround, 0.2, 0.26, c.light);
   for (const side of [-1, 1]) {
     const u = x + side * (width / 2 + 0.29);
-    box(out, 'stone', u, y, (bridgeZ + bridgeEnd) / 2, 0.23, 0.54, bridgeLength / 2, c.joint);
-    beam(out, 'wood', [x + side * 1.34, 6.68, z + 0.02], [u, 0.93, z + 5.27], 0.13, 0.15, c.wood);
+    box(bridgeOut, 'stone', u, y, (bridgeZ + bridgeEnd) / 2, 0.23, 0.54, bridgeLength / 2, c.joint);
+    beam(out, 'wood', [x + side * 1.34, 6.68, z + 0.02], [u, 0.93 + 5.27 * bridgeSlope, z + 5.27], 0.13, 0.15, c.wood);
   }
   if (lod >= 2) {
     beam(out, 'stone', [x, 6.4, z - 0.17], [x, 8.33, z - 0.17], 0.07, 0.07, c.bright);
@@ -699,6 +733,8 @@ function build(out, lod) {
   }
   for (const control of s.towers) tower(out, control, lod);
   gate(out, lod);
+  const courtHeight = ([x, z]) => s.floor - 0.005 * (x + 9) - 0.0015 * z;
+  planar(out, 'gravel', s.courtFloor, [], (xz) => p3(xz, courtHeight(xz)), up, c.courtGravel);
   balustrade(out, lod);
 }
 

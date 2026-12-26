@@ -227,10 +227,16 @@ export function buildHouse(o, _frame, lod = 3) {
     let error = 0,
       maximumUnderrun = 0;
     if (size > 2)
-      for (let px = x; px <= x + size; px += 2)
-        for (let pz = z; pz <= z + size; pz += 2) {
+      for (let px = x; px <= x + size; px += lod === 0 ? 0.5 : 2)
+        for (let pz = z; pz <= z + size; pz += lod === 0 ? 0.5 : 2) {
           const source = sourceGround(px, pz),
             approx = at(px, pz);
+          if (
+            lod === 0 &&
+            !inside([px, pz]) &&
+            ![-0.25, 0.25].some((dx) => [-0.25, 0.25].some((dz) => inside([px + dx, pz + dz])))
+          )
+            continue;
           error = Math.max(error, Math.abs(approx - source));
           maximumUnderrun = Math.max(maximumUnderrun, source - approx);
         }
@@ -298,7 +304,37 @@ export function buildHouse(o, _frame, lod = 3) {
   }
   const sg = Math.sign(signedArea(r));
   let closureFaces = 0;
-  for (let e = 0; lod > 0 && e < r.length; e++) {
+  // Keep the exact corners and six sites where the simplified skirt would leave the largest
+  // opening below the source-following skyline surface.
+  const skylineEdges =
+    lod === 0
+      ? boundary.map((points) => {
+          const chain = points
+            .sort((p, q) => p.t - q.t)
+            .filter((p, i, a) => i === 0 || p.t - a[i - 1].t > 1e-6);
+          return { chain, picked: [0, chain.length - 1] };
+        })
+      : [];
+  if (lod === 0) {
+    for (let step = 0; step < 6; step++) {
+      let best;
+      for (const { chain, picked } of skylineEdges)
+        for (let j = 1; j < picked.length; j++) {
+          const a = chain[picked[j - 1]],
+            b = chain[picked[j]];
+          for (let k = picked[j - 1] + 1; k < picked[j]; k++) {
+            const p = chain[k];
+            const expected = a.p[1] + ((b.p[1] - a.p[1]) * (p.t - a.t)) / (b.t - a.t);
+            const error = p.p[1] - expected;
+            const score = error;
+            if (score > 0 && (!best || score > best.score)) best = { picked, j, k, score };
+          }
+        }
+      if (!best) break;
+      best.picked.splice(best.j, 0, best.k);
+    }
+  }
+  for (let e = 0; e < r.length; e++) {
     const a = r[e],
       b = r[(e + 1) % r.length],
       out = [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
@@ -307,8 +343,19 @@ export function buildHouse(o, _frame, lod = 3) {
         .filter((p, i, a) => i === 0 || p.t - a[i - 1].t > 1e-6),
       points =
         lod === 0
-          ? allPoints.filter((_, i) => i === 0 || i === allPoints.length - 1)
+          ? skylineEdges[e].picked.map((i) => skylineEdges[e].chain[i])
           : allPoints.filter((_, i) => i % [1, 4, 2, 1][lod] === 0 || i === allPoints.length - 1);
+    if (lod === 0) {
+      const first = points[0].p;
+      const last = points.at(-1).p;
+      const foot = [first[0], underside, first[2]];
+      const heel = [last[0], underside, last[2]];
+      for (let j = 1; j < points.length; j++)
+        triangle(o, 'closure', [foot, points[j - 1].p, points[j].p], out);
+      triangle(o, 'closure', [foot, last, heel], out);
+      closureFaces += points.length;
+      continue;
+    }
     for (let j = 1; j < points.length; j++) {
       const p = points[j - 1].p,
         q = points[j].p,
@@ -319,7 +366,7 @@ export function buildHouse(o, _frame, lod = 3) {
       closureFaces += 2;
     }
   }
-  if (lod > 0) surfaceCap(o, 'closure', r, () => underside, -1);
+  surfaceCap(o, 'closure', r, () => underside, -1);
   componentEvidence.push({
     lod,
     planControls: r.length,
@@ -332,8 +379,8 @@ export function buildHouse(o, _frame, lod = 3) {
     wholeDeclaredEnclosure: true,
     sourceGroundUnchanged: true,
     surfaceSeparationMeters: P.sourceSurfaceSeparationMeters,
-    closedUndersideOnly: lod > 0,
-    skylineDropsBuriedClosure: lod === 0,
+    closedUndersideOnly: true,
+    skylineDropsBuriedClosure: false,
     flatFloor: false,
     restoredKeep: false,
     modernShrineOrSignProxy: false,

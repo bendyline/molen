@@ -9,26 +9,30 @@
     "longitude": 85.139470185,
     "latitude": 25.620293095
   },
-  "visualBrief": "Tall warm masonry beehive dome. Two curving external stairs climbing to a small summit platform. Shallow circular footing and an arched loading opening.",
+  "visualBrief": "A tall masonry beehive of dark weathered plaster on a low round platform. Two outer stairs behind solid light-ochre walls start at opposite sides and both wind clockwise to the hole at the top; four small arched doors stand in the foot.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces approximately east along the mapped park approach, matching the eastern side shown in exterior references.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z faces approximately east. The four doors stand near the compass points, the southern one on the mapped southern path.",
+    "origin": "Paving in front of the platform, on the axis of the dome"
   },
   "sourceFacts": {
     "osmWay": 206486197,
     "mappedOutlineDiameterMeters": 41.9494,
     "architecturalHeightMeters": 29,
     "built": 1786,
-    "sourceStairStepCount": 145
+    "sourceStairStepCount": 145,
+    "platformDiameterMeters": 44.6
   },
-  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "geometrySource": "Dome profile, stair pitch and stair starts solved from three openly licensed photographs, scaled by the published height.",
   "referencePages": [
-    "https://tourism.bihar.gov.in/en/destinations/patna/gol-ghar",
+    "https://commons.wikimedia.org/wiki/File:Golghar_in_July_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Golghar,_Patna_2026.jpg",
     "https://www.openstreetmap.org/way/206486197",
-    "https://whc.unesco.org/en/statesparties/IN",
-    "https://www.incredibleindia.gov.in/en/bihar/patna/gol-ghar",
-    "https://commons.wikimedia.org/wiki/File:Golghar_-_Patna_(4).jpg"
+    "https://en.wikipedia.org/wiki/Golghar",
+    "https://commons.wikimedia.org/wiki/File:Gol_Ghar_(8571543977).jpg",
+    "https://commons.wikimedia.org/wiki/File:Golghar_-_Patna_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Golghar_-_P_20190726_140540_p(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Gol_Ghar_Staircase.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -48,7 +52,7 @@
       "modelHeight": 0,
       "basis": "Retained standard displayed terrain for Golghar Park, at effective source zoom 13. The sea-level trial datum is set near the eastern apron."
     },
-    "note": "The 20 retained W206486197 points define the circular granary. The named point corroborates its center. The modeled loading entrance and twin stair arrivals face the mapped eastern approach."
+    "note": "The 20 retained W206486197 points define the granary and its center. The southern door stands on the mapped path from the south, as in the 2019 photograph."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -63,25 +67,25 @@
           "wall": {
             "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.91,
+            "roughness": 0.93,
             "metallic": 0
           },
           "step": {
             "graph": "stone_sandstone",
             "slot": "foundation",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
           "trim": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.89,
+            "roughness": 0.92,
             "metallic": 0
           },
           "dark": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.81,
+            "roughness": 0.84,
             "metallic": 0
           }
         }
@@ -91,29 +95,44 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The lower shell follows published 32–35 m proportions, within the larger mapped exterior circle. The spiral climbs and individual tread geometry are approximations; interior and grounds are excluded."
+    "The photographs show the south and north sides; the two stairs are drawn with the same pitch, and the exact places of their starts are good to a few degrees.",
+    "The lamp frames, posts and steps are simplified. The stairs are not walkable, and the inside and the grounds are left out."
   ],
   "qaCameras": [
+    {
+      "name": "south-door",
+      "position": [
+        -48.4,
+        1.85,
+        -3.8
+      ],
+      "lookAt": [
+        0,
+        12.3,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "stair-start",
+      "position": [
+        -6.5,
+        2,
+        -37
+      ],
+      "lookAt": [
+        -2,
+        10,
+        -10
+      ],
+      "fov": 62
+    },
     {
       "name": "front-quarter",
       "position": [
         40,
         31,
         57
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 40
-    },
-    {
-      "name": "street-front",
-      "position": [
-        0,
-        12,
-        58
       ],
       "lookAt": [
         0,
@@ -155,20 +174,20 @@
     "optimize": false
   },
   "size": [
-    41.060001373291016,
-    30.850000023841858,
-    41.060001373291016
+    46.41698455810547,
+    32.40000009536743,
+    46.41698455810547
   ],
   "actualBounds": {
     "min": [
-      -20.530000686645508,
-      -1.850000023841858,
-      -20.530000686645508
+      -23.208492279052734,
+      -3.4000000953674316,
+      -23.208492279052734
     ],
     "max": [
-      20.530000686645508,
+      23.208492279052734,
       29,
-      20.530000686645508
+      23.208492279052734
     ]
   },
   "sharedSurfaces": [
@@ -178,7 +197,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -189,10 +208,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6538,
-    "vertices": 12824,
+    "triangles": 7214,
+    "vertices": 14332,
     "materials": 4,
-    "bytes": 542908,
-    "sha256": "sha256:c18efdc04308162b4f461a1a1f8461309c34854c865d00dce09b2de00353c69d"
+    "bytes": 605308,
+    "sha256": "sha256:e7bfc5c7e891fdb75bcb81bb8a86a4482d1a80d51be0a2fd5079ba0746cee124"
   }
 }

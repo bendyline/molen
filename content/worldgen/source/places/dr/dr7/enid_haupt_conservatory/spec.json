@@ -9,7 +9,7 @@
     "longitude": -73.88194,
     "latitude": 40.86389
   },
-  "visualBrief": "The tall white-framed double dome above the Palm House anchors ten low curved and hipped glasshouses in the C-shaped complex.",
+  "visualBrief": "A white-framed Victorian glasshouse: the domed Palm House with its classical porch, two cross-shaped and two domed pavilions, and vaulted glass galleries around two pool courts.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the Palm House porch and formal lawn. The wings turn toward local −Z.",
@@ -22,10 +22,10 @@
     "mainHouseHeightFeet": 90,
     "totalSpanFeet": 512,
     "publishedPalmHouseMainBays": 20,
-    "baseMinMeters": -1.87,
+    "baseMinMeters": -2,
     "modelTopMeters": 27.43
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from the mapped outline and openly licensed photographs.",
   "referencePages": [
     "https://www.nybg.org/garden/conservatory/palm-dome-restoration/",
     "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1998-issue-1.pdf#page=15",
@@ -61,7 +61,7 @@
         "errorMeters": 3,
         "surfaces": {
           "stone": {
-            "graph": "concrete_plain",
+            "graph": "stone_limestone",
             "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
@@ -69,21 +69,14 @@
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.56,
-            "metallic": 0.12
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.14,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.72
-            ]
+            "roughness": 0.62,
+            "metallic": 0
           }
         }
       },
@@ -92,7 +85,7 @@
         "errorMeters": 1,
         "surfaces": {
           "stone": {
-            "graph": "concrete_plain",
+            "graph": "stone_limestone",
             "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
@@ -100,31 +93,45 @@
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.56,
-            "metallic": 0.12
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.14,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.72
-            ]
+            "roughness": 0.62,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.05
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.62,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The gallery lengths, arc roofs and local porch proportions were interpreted from the documented overall plan and restoration photography. Landings, pools, planting and glasshouse interiors are outside the model.",
-    "The offline geometry review shows tinted glazing as opaque. The shared frame materials and translucent glazing are supplied in the model for browser review."
+    "Heights of the galleries and pavilions are measured in photographs against the published Palm House height and may be off by about half a meter.",
+    "The west half repeats the east half; the flat service rooms on the northeast side are simplified.",
+    "The glass is drawn opaque. Planting, pools, garden steps and interiors are left out."
   ],
   "qaCameras": [
     {
@@ -154,26 +161,54 @@
         -12
       ],
       "fov": 50
+    },
+    {
+      "name": "entrance",
+      "position": [
+        7,
+        2.2,
+        41
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-court",
+      "position": [
+        -24,
+        2.6,
+        -31
+      ],
+      "lookAt": [
+        -60,
+        6,
+        -3
+      ],
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    164.63199615478516,
-    29.300000309944153,
-    69.57993507385254
+    164.32154083251953,
+    29.43000030517578,
+    69.72154426574707
   ],
   "actualBounds": {
     "min": [
-      -79.39299774169922,
-      -1.8700000047683716,
-      -53.20993423461914
+      -79.32154083251953,
+      -2,
+      -53.371543884277344
     ],
     "max": [
-      85.23899841308594,
+      85,
       27.43000030517578,
-      16.3700008392334
+      16.350000381469727
     ]
   },
   "sharedSurfaces": [
@@ -183,16 +218,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 10625,
-    "vertices": 23263,
+    "triangles": 27170,
+    "vertices": 54506,
     "materials": 3,
-    "bytes": 967332,
-    "sha256": "sha256:a67702d16889ba6497d168066626b467d5695eb485731141167f88e72d5cbae5"
+    "bytes": 2290596,
+    "sha256": "sha256:5ef749a00ea2d8b9bbf15056cc3eca749b7cf1a8953c4f256a9725b9947c0f9a"
   }
 }

@@ -18,7 +18,7 @@ export const surfaces = {
 };
 const colors = {
   wall: rgb('d5d9d8'),
-  roof: rgb('a8b4b6'),
+  roof: rgb(P.roofTint),
   foundation: rgb('a9aaa4'),
   trim: rgb('7a8d96'),
   door: rgb('9aaeb4'),
@@ -27,17 +27,17 @@ const colors = {
 export const componentEvidence = [];
 export const roofY = ([, z]) =>
   P.roofTop - (P.roofRise * Math.abs(z - P.roofMidZ)) / P.roofHalfWidth;
-function face(o, k, p, n) {
+function face(o, k, p, n, tint = colors[k]) {
   let normal = normalFor(...p);
   if (n && normal.reduce((s, v, i) => s + v * n[i], 0) < 0) {
     p = [...p].reverse();
     normal = normalFor(...p);
   }
-  o.addConvexPolygon(k, 'palette:#ffffff', p, normal, (q) => [q[0], q[1]], colors[k]);
+  o.addConvexPolygon(k, 'palette:#ffffff', p, normal, (q) => [q[0], q[1]], tint);
 }
-function cap(o, k, r, height, up) {
+function cap(o, k, r, height, up, tint = colors[k], holes = []) {
   const b = new MeshBufferBuilder();
-  if (!b.addCap(k, 'palette:#ffffff', r, [], height, [0, up, 0], (p) => p, colors[k]))
+  if (!b.addCap(k, 'palette:#ffffff', r, holes, height, [0, up, 0], (p) => p, tint))
     throw Error('Invalid hall cap');
   const m = b.finalize();
   for (let i = 0; i < m.indices.length; i += 3)
@@ -48,6 +48,7 @@ function cap(o, k, r, height, up) {
         Array.from(m.positions.slice(j * 3, j * 3 + 3)),
       ),
       [0, up, 0],
+      tint,
     );
 }
 function clip(r, sign) {
@@ -65,7 +66,7 @@ function clip(r, sign) {
   }
   return out;
 }
-function solid(o, k, r, y0, y1) {
+function solid(o, k, r, y0, y1, tint = colors[k]) {
   const sg = Math.sign(
     r.reduce((s, a, i) => {
       const b = r[(i + 1) % r.length];
@@ -85,11 +86,45 @@ function solid(o, k, r, y0, y1) {
         [a[0], y1, a[1]],
       ],
       [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
+      tint,
     );
   }
-  cap(o, k, r, () => y0, -1);
-  cap(o, k, r, () => y1, 1);
+  cap(o, k, r, () => y0, -1, tint);
+  cap(o, k, r, () => y1, 1, tint);
 }
+function addApron(o, at, normal, door, apron) {
+  const left = door.x0 - 0.12;
+  const right = door.x1 + 0.12;
+  const near = 0.004;
+  const landing = 0.24;
+  const { length, toeY, crossfall = 0 } = apron;
+  const bottom = P.foundationBottom + 0.025;
+  const top = [
+    at(left, P.floor, near), at(right, P.floor, near),
+    at(right, P.floor, landing), at(left, P.floor, landing),
+  ];
+  const toeLeft = at(left, toeY - crossfall / 2, length);
+  const toeRight = at(right, toeY + crossfall / 2, length);
+  const bottomLeft = at(left, bottom, near);
+  const bottomRight = at(right, bottom, near);
+  const bottomToeLeft = at(left, bottom, length);
+  const bottomToeRight = at(right, bottom, length);
+  face(o, 'foundation', top, [0, 1, 0]);
+  const center = at((left + right) / 2, (P.floor + toeY) / 2, (landing + length) / 2);
+  const surface = [top[3], top[2], toeRight, toeLeft];
+  for (const [i, start] of surface.entries()) {
+    face(o, 'foundation', [start, surface[(i + 1) % surface.length], center], [0, 1, 0]);
+  }
+  face(o, 'foundation', [toeLeft, toeRight, bottomToeRight, bottomToeLeft], normal);
+  face(o, 'foundation', [top[0], top[1], bottomRight, bottomLeft], normal.map((v) => -v));
+  const across = top[1].map((v, i) => v - top[0][i]);
+  for (const [wall, direction] of [
+    [[top[0], top[3], toeLeft, bottomToeLeft, bottomLeft], across.map((v) => -v)],
+    [[top[1], top[2], toeRight, bottomToeRight, bottomRight], across],
+  ]) face(o, 'foundation', wall, direction);
+  face(o, 'foundation', [bottomLeft, bottomToeLeft, bottomToeRight, bottomRight], [0, -1, 0]);
+}
+
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const R = P.nativeRing,
@@ -142,15 +177,15 @@ export function buildHouse(o, _frame, lod = 3) {
     if (i === P.entryEdge) {
       openings.push(
         {
-          x0: L * 0.46 - 2.4,
-          x1: L * 0.46 + 2.4,
+          x0: L * P.serviceDoorCenterFraction - P.serviceDoorWidth / 2,
+          x1: L * P.serviceDoorCenterFraction + P.serviceDoorWidth / 2,
           y0: P.floor,
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        { x0: L * P.personnelDoorCenterFraction - 0.6, x1: L * P.personnelDoorCenterFraction + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
       );
-    } else if (L >= 12) {
+    } else if (P.louverCensus && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);
@@ -188,7 +223,10 @@ export function buildHouse(o, _frame, lod = 3) {
           at(w.x0, w.y1, depth),
         ];
       face(o, w.kind, pts, n);
-      if (w.kind === 'door') entries++;
+      if (w.kind === 'door') {
+        addApron(o, at, n, w, P.apronDisplay.doors[entries]);
+        entries++;
+      }
       else louvers++;
       if (lod > 1) {
         recesses++;

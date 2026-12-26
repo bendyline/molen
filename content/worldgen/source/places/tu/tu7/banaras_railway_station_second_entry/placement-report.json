@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.banaras_railway_station_second_entry",
+  "inputHash": "sha256:0ecd172320b82c3a89e148666444bd70b4e5802d344c2fc70eae273d006fcdc9",
+  "sourceHash": "sha256:0955e9ab03619c7fa436e35ccb27575143a88809ac000c1367f6ccdffc81725d",
+  "runtimeHash": "sha256:819b56ec2d21e5897a13898d4366de39ca96b844a3978b26594767162c052fdf",
+  "placementHash": "sha256:b6508302b300d28ec473d2ae657193d850d8aff45bf93c96f4e37954246819ec",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "banaras.railway.station.second.entry",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "banaras.railway.station.second.entry",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -101.2,
+    "baseElevation": 79.82,
+    "groundAtAnchor": 79.32,
+    "siteGrades": [],
+    "planM2": 3846,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.874,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/813153071",
+          "id": 35185185241903,
+          "areaM2": 3365,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.64,
+      "gapP95": -0.74,
+      "gapMax": -0.61,
+      "zeroMin": -1.13,
+      "zeroP50": -0.04,
+      "zeroMax": 0.99,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 79.55,
+      "groundAtAnchor": 79.05,
+      "gapP50": -1.62,
+      "gapMax": -0.43,
+      "zeroMin": -1.09,
+      "zeroP50": -0.02,
+      "zeroMax": 1.17,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 813153071 with an overlap of 0.87; what lies outside is the porch, which the map does not draw. The front with the porch faces west to the forecourt road, the back lies along platform 8. No road or track runs through the building, and the foundation is below the ground along the whole rim on both terrains."
+}

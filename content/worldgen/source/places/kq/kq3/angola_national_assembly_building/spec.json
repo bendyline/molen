@@ -10,34 +10,42 @@
     "longitude": 13.224232206694724,
     "latitude": -8.822768201768843
   },
-  "visualBrief": "A west-southwest circular ceremonial façade with two levels of pale columns and arches, muted terracotta walls, a ribbed copper red dome and original asymmetric curved wings enclosing two open courtyards.",
+  "visualBrief": "A salmon pink and cream seat of parliament. A tall round rotunda stands in the open front of two curved four-storey wings with two courts. It rises in three stages: nine giant columns with round-headed doorways, a set-back gallery of sixteen slender columns with tall windows, and a small attic of columns all round. Above stands a high ribbed dome with an open lantern.",
   "sourceFacts": {
-    "heightMeters": 53.3,
-    "heightBasis": "Reconstructed roof support and overall top height from built dome dimensions and credited photography",
+    "heightMeters": 70.5,
+    "heightBasis": "Estimated top of the lantern rod. The stage heights come from a camera fit of the open 2013 photograph 02 to the mapped plan, held to the published dome rise of 23 m; expect an error of about 2 m.",
     "domeDiameterMeters": 42,
     "domeHeightMeters": 23,
     "contractorNominalDomeDiameterMeters": 40,
     "architectPublishedDomeDiameterMeters": 21,
     "inaugurated": 2015,
     "mappedDrumOuterRadiusMeters": 29.945,
-    "mappedWingCurvatureRadiusMeters": 67.839
+    "mappedWingCurvatureRadiusMeters": 67.839,
+    "stageHeightsMeters": {
+      "arcadeCornice": 11.5,
+      "galleryFloor": 16.9,
+      "galleryCornice": 26.3,
+      "atticFloor": 29.8,
+      "domeSpring": 38.6,
+      "domeCrown": 61.5
+    }
   },
   "actualBounds": {
     "min": [
-      -83.51416015625,
-      -6.150000095367432,
-      -66.02299499511719
+      -83.51579284667969,
+      -7,
+      -65.83255004882812
     ],
     "max": [
-      68.09300231933594,
-      53.29999923706055,
+      68.02017211914062,
+      70.5,
       44.35100173950195
     ]
   },
   "size": [
-    151.60716247558594,
-    59.44999933242798,
-    110.37399673461914
+    151.5359649658203,
+    77.5,
+    110.18355178833008
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -86,7 +94,7 @@
     "https://commons.wikimedia.org/wiki/File:National_Assembly_Building_(19898889148).jpg"
   ],
   "geographicProposal": {
-    "status": "preview",
+    "status": "draft",
     "anchor": [
       13.224232206694724,
       -8.822768201768843
@@ -253,39 +261,40 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "pending",
   "limitations": [
     "The built dome follows the fabricator’s 42 m cladding measurement and 23 m rise; the structural contractor reports a nominal 40 m diameter and the architect’s overview reports a separate 21 m figure.",
-    "The 2015 main Assembly seat includes its two original public-facing wings and two open roof courtyards. The independent 2021 office and other landmarks retain their native representation. Heights and terrace details are medium-fi exterior approximations."
+    "The 2015 main Assembly seat includes its two original wings and two open roof courtyards. The separate 2021 office stays with the open map.",
+    "The heights of the rotunda are measured in one photograph taken before the opening; no drawing with levels was found. The rear, the courts and the wing ends facing away from the public side are not on an open photograph and repeat the visible windows."
   ],
   "qaCameras": [
     {
       "name": "arcade-daylight",
       "position": [
-        24,
-        42,
-        147
+        30,
+        40,
+        165
       ],
       "lookAt": [
         0,
-        24,
-        8
+        30,
+        0
       ],
       "fov": 49
     },
     {
       "name": "front-curved-plinth",
       "position": [
-        4,
-        7,
-        61
+        8,
+        6,
+        72
       ],
       "lookAt": [
         0,
-        11,
+        16,
         22
       ],
-      "fov": 53
+      "fov": 56
     },
     {
       "name": "open-courts-and-wing",
@@ -304,26 +313,40 @@
     {
       "name": "ribbed-outer-dome",
       "position": [
-        -44,
-        70,
-        80
+        -48,
+        72,
+        88
       ],
       "lookAt": [
         0,
-        36,
+        46,
         0
       ],
       "fov": 43
+    },
+    {
+      "name": "photo-side-view",
+      "position": [
+        163,
+        4,
+        132
+      ],
+      "lookAt": [
+        0,
+        30,
+        0
+      ],
+      "fov": 38
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 33678,
-    "vertices": 94274,
+    "triangles": 35656,
+    "vertices": 95598,
     "materials": 6,
-    "bytes": 3801748,
-    "sha256": "sha256:dd084f0a72ea50ac0c9ac6262038516b3357b7a6d2bc534c7685b64a337af049"
+    "bytes": 3873124,
+    "sha256": "sha256:44a25824e6d4a77a8acd92c836ceb7ecbce1a8723bb2c119bad2682f4359622a"
   }
 }

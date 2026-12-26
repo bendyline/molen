@@ -204,36 +204,43 @@ function domeAssembly(out,tier){
   beam(out,'cross',[x,67.75,z],[x,69,z],.15,.11,bronze);
   beam(out,'cross',[x-.46,68.50,z],[x+.46,68.50,z],.095,.11,bronze);
 }
+const belfryEave = 38.75;
 function hips(out,piece,tier){
   const [cx,cz]=piece.centroid;
-  const eave=42.27;
+  const eave=belfryEave-.03;
   const profile=piece.outline.map(p=>p.map((v,k)=>piece.centroid[k]+(v-piece.centroid[k])*1.02));
   for(const [i,a] of profile.entries()){
     const b=profile[(i+1)%profile.length];
     const midpoint=p=>p.map((v,k)=>piece.centroid[k]+(v-piece.centroid[k])*.39);
-    quad4(out,'tile',P(a,eave),P(midpoint(a),45.9),P(midpoint(b),45.9),P(b,eave),roofs[i%5]);
-    tri(out,'tile',P(midpoint(a),45.9),[cx,47,cz],P(midpoint(b),45.9),roofs[(i+2)%5]);
+    quad4(out,'tile',P(a,eave),P(midpoint(a),44.12),P(midpoint(b),44.12),P(b,eave),roofs[i%5]);
+    tri(out,'tile',P(midpoint(a),44.12),[cx,47,cz],P(midpoint(b),44.12),roofs[(i+2)%5]);
   }
   if(tier>=2)beam(out,'cross',[cx,46.82,cz],[cx,47.41,cz],.125,.10,bronze);
 }
 function belltowers(out,tier){
   for(const tower of [towerWest,towerEast]){
-    solid(out,tower,21.7,42.30,'stone',masonry);
+    solid(out,tower,21.7,belfryEave,'stone',masonry);
     for(const [i,a] of tower.outline.entries()){
       const b=tower.outline[(i+1)%tower.outline.length],F=wallFace(b,a);
-      band(out,F,33.29,33.74,F.length,limestone);
-      band(out,F,41.67,42.14,F.length,pale);
+      band(out,F,30.32,30.68,F.length,limestone);
+      band(out,F,38.18,38.55,F.length,pale);
       if(tier===0)continue;
       for(const f of (tier===1?[.5]:[.32,.68])){
         const u=F.length*f;
-        opening(out,F,u,34.54,tier===1?2.24:1.48,5.68,{
+        opening(out,F,u,30.96,tier===1?2.24:1.48,5.68,{
           head:'round',glass:louvre,frameSlot:'dressed',frame:limestone,
           frameWidth:tier===1?0:.21,frameDepth:.16,sill:tier>=2,
         });
         if(tier>=2)
           for(let j=0;j<(tier===3?9:6);j++)
-            flatPanel(out,F,u-.66,u+.66,34.87+j*.41,35.0+j*.41,.074,'dressed',gray);
+            flatPanel(out,F,u-.66,u+.66,31.29+j*.41,31.42+j*.41,.074,'dressed',gray);
       }
+      const half=F.length*.46, u=F.length*.5;
+      const left=F.P(u-half,38.40,.105), right=F.P(u+half,38.40,.105);
+      const peak=F.P(u,40.65,.105), back=F.P(u,38.82,-.74);
+      tri(out,'stone',left,right,peak,masonry);
+      tri(out,'dressed',left,peak,back,limestone);
+      tri(out,'dressed',peak,right,back,limestone);
     }
     hips(out,tower,tier);
   }
@@ -262,12 +269,36 @@ function stair(out,tier){
   const width=entrance.width*.5;
   const platform=entrance.platform;
   const cut=-1.36;
-  const treads=[[-.48,.63,platform],[.63,1.23,.427],[1.23,1.80,.188],
-    [1.80,2.33,-.05],[2.33,2.89,-.289],[2.89,3.46,-.527],[3.46,3.91,-.72]];
+  const treads=[[-.48,.63,platform],[.63,1.23,.545],[1.23,1.80,.419],
+    [1.80,2.33,.294],[2.33,2.89,.169],[2.89,3.46,.044],[3.46,3.91,-.081]];
   for(const [i,[z0,z1,y]] of treads.entries()){
     if(tier===0&&i>4)break;
-    fbox(out,'plinth',Ffront,-width,width,cut,y,z0,z1,i%2?plinth:gray);
-    if(tier===3)flatPanel(out,Ffront,-width,width,y-.035,y,z1+.009,'dressed',limestone);
+    const tone=i%2?plinth:gray;
+    const section=[[cut,z0],[cut,z1],[y-.082,z1],[y,z1-.11],[y,z0]];
+    const edge=(u, index)=>Ffront.P(u,...section[index]);
+    for(const [a,b] of [[1,0],[2,1],[3,2],[4,3],[0,4]])
+      quad4(out,'plinth',edge(-width,b),edge(width,b),edge(width,a),edge(-width,a),tone);
+    for(let j=1;j<section.length-1;j++){
+      tri(out,'plinth',edge(-width,0),edge(-width,j),edge(-width,j+1),tone);
+      tri(out,'plinth',edge(width,0),edge(width,j+1),edge(width,j),tone);
+    }
+  }
+}
+function roseArchivolt(out,tier) {
+  const front=Ffront, spring=21.45, sill=15.42, segments=tier===1?9:16;
+  const layers=[
+    [5.10,.47,6.36,.66,'dressed',gray],
+    [6.36,.66,6.65,.75,'dressed',limestone],
+    [6.65,.75,6.78,.31,'stone',masonry],
+  ];
+  for(const [inner,rim,outer,edge,slot,tone] of layers){
+    const inside=roundArch(inner,segments), outside=roundArch(outer,segments);
+    for(let i=0;i<segments;i++) {
+      const p=([x,y],d)=>front.P(x,spring+y,d);
+      quad4(out,slot,p(inside[i],rim),p(inside[i+1],rim),p(outside[i+1],edge),p(outside[i],edge),tone);
+    }
+    quad4(out,slot,front.P(-outer,sill,edge),front.P(-inner,sill,rim),front.P(-inner,spring,rim),front.P(-outer,spring,edge),tone);
+    quad4(out,slot,front.P(inner,sill,rim),front.P(outer,sill,edge),front.P(outer,spring,edge),front.P(inner,spring,rim),tone);
   }
 }
 function facadeGable(out,tier){
@@ -282,10 +313,14 @@ function facadeGable(out,tier){
   beam(out,'dressed',front.P(0,peak,.27),front.P(x1,lo,.27),.31,.30,pale);
   if(tier===0)return;
   rose(out,tier);
-  flatPanel(out,front,-10.4,10.4,16.50,17.02,.124,'dressed',pale);
+  roseArchivolt(out,tier);
+  flatPanel(out,front,-10.4,10.4,14.34,14.87,.132,'dressed',gray);
   for(const u of [-6.72,0,6.70]){
     const y=entrance.platform;
     fbox(out,'stone',front,u-2.60,u+2.60,y,y+8.55,-.07,.18,shade);
+    const left=front.P(u-2.7,y+6.85,.26), right=front.P(u+2.7,y+6.85,.26), peak=front.P(u,y+10.37,.36);
+    beam(out,'dressed',left,peak,.20,.17,limestone);
+    beam(out,'dressed',peak,right,.20,.17,limestone);
     if(tier===1){
       opening(out,front,u,y,3.99,6.75,{head:'round',frameSlot:'dressed',frameWidth:0,glass:louvre,d:.20});
     }else{
@@ -333,7 +368,7 @@ export function buildSkyline(out){
   greenDome(out,dome.centroid,13.03,46.99,63.91,12,0);
   lathe(out,'dressed',crown.centroid,[[63.7,1.5,1.5],[66.59,1.32,1.32],[67.9,.1,.1],[69,0,0]],6,pale);
   for(const tower of [towerEast,towerWest]){
-    solid(out,tower,22.1,42.3,'stone',masonry);
+    solid(out,tower,22.1,belfryEave,'stone',masonry);
     hips(out,tower,0);
   }
   facadeGable(out,0);

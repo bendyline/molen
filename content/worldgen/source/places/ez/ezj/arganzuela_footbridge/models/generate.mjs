@@ -79,7 +79,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] >= -4.01 && min[1] <= 0);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,8 +119,7 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front:
-      '+X runs from the Manzanares section through the offset meeting platform toward the Yeserías section',
+    front: '+X runs north-northeast from the Antonio López bank to the Paseo de Yeserías',
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:
@@ -130,7 +129,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
@@ -232,6 +231,7 @@ await json('source.json', {
     documents: [
       ...new Set([
         'README.md',
+        'reference-rights/open-review.md',
         'reference-rights/sources.json',
         'preview.png',
         'review.md',

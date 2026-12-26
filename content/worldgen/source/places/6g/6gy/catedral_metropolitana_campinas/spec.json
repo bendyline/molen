@@ -7,74 +7,93 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -47.06037,
-    "latitude": -22.906
+    "longitude": -47.0603659,
+    "latitude": -22.9059975
   },
   "sourceFacts": {
     "constructionStarted": 1807,
     "completed": 1883,
-    "osmWay": 151427298
+    "osmWay": 151427298,
+    "mappedWidthMeters": 29.1,
+    "mappedLengthMeters": 74.8,
+    "statedAreaSquareMeters": 4000
   },
-  "visualBrief": "Ochre neoclassical screen and triple entry portals. Tall narrow central clock tower and cupola. Deep light-plastered nave with darker roof.",
+  "visualBrief": "Broad yellow neoclassical front with four attached columns, a pediment and white statues on the attic. One central tower steps back twice, from a clock stage to an open belfry and a white pointed roof. White side walls with half-moon windows, a tiled nave roof and a small brown dome behind.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The tentative positive Z axis faces toward the plaza and the principal triple doorway. Exact heading remains to be checked.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Positive Z looks from the entrance front to the square, about 25 degrees north of east.",
+    "origin": "Centre of the mapped outline, at the foot of the front steps"
   },
   "referencePages": [
     "https://portal-adm.campinas.sp.gov.br/sites/default/files/secretarias/arquivos-avulsos/139/2024/09/12-101549/PDTC%20publicado.pdf#page=143",
     "https://plataforma.turismo.sp.gov.br/publico/include/download.php?file=1648#page=29",
     "https://commons.wikimedia.org/wiki/File:Fachada_e_laterala_da_Catedral_Metropolitana_de_Campinas_-_Campinas_-_20260912123129.jpeg",
-    "https://whc.unesco.org/en/statesparties/br",
-    "https://mapcarta.com/W151427298",
-    "https://whc.unesco.org/en/statesparties/br"
+    "https://commons.wikimedia.org/wiki/File:Catedral_Campinas_SP.jpg",
+    "https://commons.wikimedia.org/wiki/File:Atras_da_igreja_catedral_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/151427298"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model. Plan from OpenStreetMap, proportions and colors from openly licensed photographs.",
   "limitations": [
-    "The massing is proportioned from current photography. Forecourt stairs, tower height and nave perimeter need local data. The plaza statue is outside the model."
+    "Heights are read from one frontal photograph and scaled by the mapped width; no published height was found.",
+    "The left side repeats the right side, and the rear follows a photograph of one corner.",
+    "Statues, reliefs and capitals are simplified. The statue in the square is not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "plaza and clock tower",
+      "name": "front-and-clock-tower",
       "position": [
-        78,
-        57,
-        92
+        24,
+        14,
+        88
       ],
       "lookAt": [
         0,
         20,
-        0
-      ],
-      "fov": 42
-    },
-    {
-      "name": "nave and rear roof",
-      "position": [
-        -70,
-        58,
-        -78
-      ],
-      "lookAt": [
-        0,
-        18,
-        0
+        20
       ],
       "fov": 44
     },
     {
-      "name": "front pilasters and portals",
+      "name": "side-wall-and-nave-roof",
       "position": [
-        17,
-        10,
-        51
+        78,
+        42,
+        22
       ],
       "lookAt": [
         0,
-        15,
-        16
+        14,
+        -2
       ],
-      "fov": 49
+      "fov": 50
+    },
+    {
+      "name": "rear-gable-and-dome",
+      "position": [
+        -42,
+        30,
+        -76
+      ],
+      "lookAt": [
+        0,
+        14,
+        -8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "columns-and-portal",
+      "position": [
+        7,
+        5,
+        62
+      ],
+      "lookAt": [
+        0,
+        11,
+        36
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -135,20 +154,20 @@
     }
   },
   "size": [
-    45.20000076293945,
-    46.65999984741211,
-    70.8700008392334
+    30.5,
+    51.500001549720764,
+    80.40999984741211
   ],
   "actualBounds": {
     "min": [
-      -22.600000381469727,
-      0,
-      -39.5
+      -15.25,
+      -1.600000023841858,
+      -38.349998474121094
     ],
     "max": [
-      22.600000381469727,
-      46.65999984741211,
-      31.3700008392334
+      15.25,
+      49.900001525878906,
+      42.060001373291016
     ]
   },
   "sharedSurfaces": [
@@ -184,10 +203,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1091,
-    "vertices": 2235,
+    "triangles": 11383,
+    "vertices": 22267,
     "materials": 7,
-    "bytes": 97708,
-    "sha256": "sha256:aec7b4b1a3d48b457a319836e6eb73ae50da1530ac1404b60a887e0ef02c909f"
+    "bytes": 942396,
+    "sha256": "sha256:39c2f3c4fb54358edf9f8ff882069ff95bbc4ba65f42856db8facfb004572cf5"
   }
 }

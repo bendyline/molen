@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
+  "inputHash": "sha256:352e1f5b9fba72b4674d7cd45305eed6c40d00c7891cf854a9b84d50c904dcea",
+  "sourceHash": "sha256:ceacc4ef99d0fba2e96629ec48c8109d2d36d4b18513e8971e0b15eb09116038",
+  "runtimeHash": "sha256:9e125c2bb48418858bf8c2ed15cc1fb2c928e6a5f46a40e6a3e7e77720fc5a73",
+  "placementHash": "sha256:714dde8a1abd9be924e3e9cb7f53bbb5668ae003db85b4766c9cd7380382a92d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "buenos-aires-central-post-office",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "buenos-aires-central-post-office",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 5.3,
+    "baseElevation": 16,
+    "groundAtAnchor": 16,
+    "siteGrades": [
+      "Buenos Aires around the Central Post Office"
+    ],
+    "planM2": 9281,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/17444532",
+          "id": 35184389533364,
+          "areaM2": 8727,
+          "covered": 1
+        },
+        {
+          "osm": "way/1392898485",
+          "id": 35185764987317,
+          "areaM2": 208,
+          "covered": 0.22
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184634255818,
+        "osm": "way/262166986",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 23
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": 17.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 16,
+      "groundAtAnchor": 16,
+      "gapP50": -1.2,
+      "gapMax": 17.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The palace replaces one mapped building, way 17444532 (8727 m2), and the viewer drops exactly that one. Overlap 0.94, centers 0.3 m apart; the model is a little larger all round because its cornices reach over the wall line. The small mapped pavilion at the east wall (way 1392898485, 208 m2) stays; it stands against the facade and runs about 2 m into it. Both terrains held the building and the office towers as a hill, which buried the west wall by up to 22 m while the plaza side hung in the air. The site grade 'Buenos Aires around the Central Post Office' puts level ground at 16.0 m under the building, the level of the open streets around it, and lets the ground rise to the old river bank in the west. The base has the same fixed height, and the plinth reaches 1.20 m into the ground on every side on both terrains. The 17.5 m still shown on 1 % of the rim is a cornice piece high on the east wall, not a floating base. Seen in the explorer from the south plaza, from Avenida Leandro N. Alem, from the east and from the air: wall and arched doors meet the pavement without a gap. A mapped footway (way 262166986) passes 23 m along the east wall inside the model's outline. Uncertain: the city's contours put the real ground some 10 m lower, as in the whole district; the level fits the surrounding data, not a survey."
+}

@@ -7,7 +7,7 @@ import {
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  marble: { graph: 'stone_marble', slot: 'wall', roughness: 0.78, metallic: 0 },
+  marble: { graph: 'stone_travertine', slot: 'wall', roughness: 0.78, metallic: 0 },
   apron: { graph: 'stone_limestone', slot: 'foundation', roughness: 0.93, metallic: 0 },
   roof: { graph: 'concrete_plain', slot: 'roof', roughness: 0.88, metallic: 0 },
   trim: { graph: 'plaster_lime', slot: 'trim', roughness: 0.87, metallic: 0 },
@@ -19,12 +19,11 @@ export const surfaces = {
     metallic: 0.2,
   },
 };
-const chalk = [0.8, 0.77, 0.69],
-  pale = [0.86, 0.83, 0.75],
+const chalk = [0.84, 0.8, 0.71],
+  pale = [0.88, 0.85, 0.77],
   ground = [0.58, 0.55, 0.46],
   stone = [0.65, 0.61, 0.53];
 const dark = [0.16, 0.26, 0.28],
-  grey = [0.42, 0.44, 0.43],
   metal = [0.56, 0.57, 0.54];
 
 // Signed campus plan from the retained theatre envelope and attached architectural parts.
@@ -46,28 +45,32 @@ export const theatreOutline = [
   [16.35, 51.931],
   [-11.124, 52.04],
 ];
+// The mapped slab over the columns; its inner edge runs a little under the foyer glass so no slit stays open.
 const canopyOutline = [
-  [28.563, -0.189],
-  [29.73, -0.188],
+  [28.1, -0.08],
+  [29.73, -0.08],
   [29.75, 46.244],
   [-25.679, 46.049],
-  [-25.494, -0.04],
-  [-24.326, -0.039],
-  [-24.438, 41.104],
-  [19.933, 41.151],
-  [28.382, 41.229],
+  [-25.494, -0.08],
+  [-24.05, -0.08],
+  [-24.05, 40.8],
+  [28.1, 40.8],
 ];
-// Each volume is xMin, xMax, zMin, zMax, bottom, top in model metres.
+// Each volume is xMin, xMax, zMin, zMax, bottom, top in model metres. Neighbours share their edges, so no two
+// walls or roofs lie on one plane over the same ground.
 const solidMasses = [
-  [-31.033, -11.113, -23.584, -0.04, 0.55, 12],
-  [15.993, 34.151, -23.605, -0.133, 0.55, 12],
-  [-11.159, 16.018, -45.495, -23.487, 0.55, 12],
-  [-31.033, -11.113, -45.516, -23.33, 0.55, 8],
-  [15.697, 34.151, -45.516, -23.487, 0.55, 8],
-  [-11.138, 16.363, -0.231, 40.363, 12, 20],
-  [-11.112, 16.363, 40.254, 41.353, 18, 20],
-  [-11.138, 16.018, -23.584, -0.133, 8, 28],
+  [-31.033, -11.13, -23.53, -0.1, 0.55, 12],
+  [16, 34.151, -23.53, -0.1, 0.55, 12],
+  [-11.13, 16, -45.495, -23.53, 0.55, 12],
+  [-31.033, -11.13, -45.495, -23.53, 0.55, 8],
+  [16, 34.151, -45.495, -23.53, 0.55, 8],
+  [-11.13, 16.363, -0.1, 40.363, 11.9, 20],
+  [-11.13, 16.363, 40.363, 41.55, 18, 20],
+  [-11.13, 16, -23.53, -0.1, 8, 28],
 ];
+// The mapped glass volume behind the columns.
+const foyer = { x0: -24.35, x1: 28.4, z0: -0.1, z1: 41.1, top: 11.9 };
+const under = 9.98;
 const pillars = [
   [-14.621, -11.044, 41.252, 46.198, 12],
   [-18.399, -17.779, 44.82, 46.125, 12],
@@ -198,57 +201,84 @@ function frontStairs(out, detail) {
   }
 }
 
-function sideArcade(out, side, detail) {
-  const x = side > 0 ? 29.64 : -25.44;
-  const inside = x - side * 1.2;
-  const count = detail > 1 ? 10 : detail ? 7 : 4;
-  for (const center of [9.2, 22, 34.7]) {
-    const curve = (step, edge) => {
-      const angle = Math.PI - (step * Math.PI) / count;
-      return [edge, 6.65 + 2.44 * Math.sin(angle), center + 5.6 * Math.cos(angle)];
-    };
-    for (let i = 0; i < count; i++) {
-      const a = curve(i, x),
-        b = curve(i + 1, x),
-        c = curve(i, inside),
-        d = curve(i + 1, inside);
-      const strip = [a, b, [x, 10.03, b[2]], [x, 10.03, a[2]]];
-      const reveal = [a, c, d, b];
-      const face = side > 0 ? strip.toReversed() : strip;
-      const soffit = side > 0 ? reveal.toReversed() : reveal;
-      quad4(out, 'marble', ...face, chalk);
-      quad4(out, 'trim', ...soffit, pale);
-    }
+// Three storeys of glass on the front and both flanks of the foyer, behind the columns.
+function foyerGlass(out, detail) {
+  const { x0, x1, z0, z1 } = foyer,
+    low = landing + 0.05;
+  const bar = (at, y0, y1) => {
+    for (const [c, half] of at) box(out, 'trim', ...bars(c, half, y0, y1), metal);
+  };
+  const bars = ([x, z], [hx, hz], y0, y1) => [
+    [x - hx, y0, z - hz],
+    [x + hx, y1, z + hz],
+  ];
+  box(out, 'glass', [x0 + 0.4, low, z1], [x1 - 0.4, under - 0.4, z1 + 0.08], dark);
+  box(out, 'glass', [x0 - 0.08, low, z0 + 0.6], [x0, under - 0.4, z1 - 0.4], dark);
+  box(out, 'glass', [x1, low, z0 + 0.6], [x1 + 0.08, under - 0.4, z1 - 0.4], dark);
+  if (!detail) return;
+  const front = detail > 1 ? 28 : 14,
+    flank = detail > 1 ? 18 : 9,
+    posts = [];
+  for (let i = 1; i < front; i++) {
+    posts.push([[x0 + 0.4 + ((x1 - x0 - 0.8) * i) / front, z1 + 0.09], [0.07, 0.08]]);
+  }
+  for (let i = 1; i < flank; i++) {
+    const z = z0 + 0.6 + ((z1 - z0 - 1) * i) / flank;
+    posts.push([[x0 - 0.09, z], [0.08, 0.07]], [[x1 + 0.09, z], [0.08, 0.07]]);
+  }
+  bar(posts, low, under - 0.45);
+  for (const y of [3.7, 6.85]) {
+    bar(
+      [
+        [
+          [(x0 + x1) / 2, z1 + 0.1],
+          [(x1 - x0) / 2 - 0.45, 0.13],
+        ],
+        [
+          [x0 - 0.1, (z0 + z1) / 2 + 0.1],
+          [0.13, (z1 - z0) / 2 - 0.6],
+        ],
+        [
+          [x1 + 0.1, (z0 + z1) / 2 + 0.1],
+          [0.13, (z1 - z0) / 2 - 0.6],
+        ],
+      ],
+      y,
+      y + 0.35,
+    );
   }
 }
 
 function theatre(out, detail) {
   slab(out, 'apron', theatreOutline, foot, landing, ground);
-  box(out, 'marble', [-23.95, landing, -0.15], [28.05, 11.96, 39.64], chalk);
+  box(
+    out,
+    'marble',
+    [foyer.x0, landing, foyer.z0],
+    [foyer.x1, foyer.top, foyer.z1],
+    chalk,
+  );
   for (const [x0, x1, z0, z1, lower, upper] of solidMasses) {
+    box(out, 'marble', [x0, lower, z0], [x1, upper, z1], chalk);
+  }
+  slab(out, 'marble', canopyOutline, under, 12, pale);
+  box(out, 'marble', [-11.05, 3.03, 45.6], [16.29, 4.0, 51.96], pale);
+  // Each column stops under the slab it carries and stays inside its edge.
+  for (const [x0, x1, z0, z1, upper] of pillars) {
+    const tall = upper > 12;
     box(
       out,
-      upper >= 27 ? 'roof' : 'marble',
-      [x0, lower, z0],
-      [x1, upper, z1],
-      upper >= 27 ? grey : stone,
+      'marble',
+      [Math.max(x0, -25.35), tall ? 11.8 : landing, tall ? 40.43 : Math.max(z0, 0.05)],
+      [Math.min(x1, 29.58), tall ? 18 : under, Math.min(z1, 45.9)],
+      pale,
     );
   }
-  slab(out, 'roof', canopyOutline, 9.98, 12, pale);
-  box(out, 'roof', [-11.05, 3.03, 45.94], [16.29, 4.0, 51.96], pale);
-  for (const [x0, x1, z0, z1, upper] of pillars) {
-    box(out, 'marble', [x0, landing, z0], [x1, upper, z1], pale);
-  }
-  box(out, 'glass', [-10.3, 0.58, 39.62], [15.63, 9.56, 39.72], dark);
-  box(out, 'glass', [-10.3, 12.24, 40.3], [15.6, 18.36, 40.39], dark);
-  for (const side of [-1, 1]) {
-    sideArcade(out, side, detail);
-  }
+  box(out, 'glass', [-10.3, 12.24, 40.363], [15.6, 17.7, 40.42], dark);
+  foyerGlass(out, detail);
   if (detail) {
-    for (const x of [
-      -9.62, -7.9, -6.22, -4.28, -2.57, -0.9, 0.84, 2.63, 4.44, 6.3, 8.12, 9.92, 11.72, 13.6, 15.3,
-    ]) {
-      box(out, 'trim', [x - 0.071, 0.57, 39.71], [x + 0.071, 9.61, 39.78], metal);
+    for (const x of [-8.6, -4.8, -1, 2.8, 6.6, 10.4, 14]) {
+      box(out, 'trim', [x - 0.07, 12.3, 40.4], [x + 0.07, 17.6, 40.5], metal);
     }
   }
   frontStairs(out, detail);

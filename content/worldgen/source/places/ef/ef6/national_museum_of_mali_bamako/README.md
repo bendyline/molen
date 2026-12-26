@@ -1,9 +1,9 @@
 # National Museum of Mali
 
-Low ochre galleries, curved clay walls and the rough-stone entrance surround an open courtyard. Flat overhanging roofs and irregular earth-toned volumes distinguish the ensemble.
+Low flat-roofed buildings of smooth ochre plaster stand like a village round open ground. The old galleries are a chain of angular halls with round corner towers. Walls have soft upper edges, red clay water spouts, paired white arched windows and dark iron gates.
 
-The individual gallery spans, courtyard layout and forecourt grade remain medium-fi estimates. The separate National Park entrance and display replicas are outside this model.
+Every outline is the mapped one. The heights and the wall details come from one open photograph of a gallery wall and are repeated on all buildings.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/ef/ef6/national_museum_of_mali_bamako/models/generate.mjs`

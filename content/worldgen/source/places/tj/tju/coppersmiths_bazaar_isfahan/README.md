@@ -22,4 +22,4 @@ Independent256m129x129field/16641heights/2rawtiles/datum1574.1196m fixed BEFORE 
 
 Qualla-first38families/zero conflicts alreadyscreened; sameexactalreadyclearedCoste1840/1867engraving/death1879/nativeSHA1/expirygrant. Originalonly personallyinspected for vault/pointedarch constructionvocabulary. No questionablemodern/aerialsource adopted orphototextures.
 
-Build: `node content/worldgen/source/places/tj/tju/coppersmiths_bazaar_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 26862 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tju/coppersmiths_bazaar_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 26671 triangles; 4 materials; no embedded photographs.

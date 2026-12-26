@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_theatre_munich",
+  "inputHash": "sha256:7d72a3555ce1328a67b6d71031f230d71db664865cef28c795de1dcc3d6271b7",
+  "sourceHash": "sha256:ec98027a4b2d8ab37d7b159d901fca0357af421cd7960ad75ad66b9f54efa2bb",
+  "runtimeHash": "sha256:326a9fcfa95d6465b858bf09b968a43e100a5d1199b9ad7b0a59f4f2b978c738",
+  "placementHash": "sha256:d67bea7fccef5401e1dea7bf543e1bda0d7972f7f3332f49c1d2660a5c27ab0a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "national.theatre.munich",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national.theatre.munich",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -105.7,
+    "baseElevation": 522.3,
+    "groundAtAnchor": 519.4,
+    "siteGrades": [
+      "national-theatre-apron-inset"
+    ],
+    "planM2": 6751,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.972,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/23458583",
+          "id": 35184395547415,
+          "areaM2": 6564,
+          "covered": 1
+        },
+        {
+          "osm": "way/317564052",
+          "id": 35184689652884,
+          "areaM2": 709,
+          "covered": 0.04
+        },
+        {
+          "osm": "way/373820851",
+          "id": 35184745909683,
+          "areaM2": 3132,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.77,
+      "gapP95": -0.69,
+      "gapMax": -0.63,
+      "zeroMin": 0.96,
+      "zeroP50": 2.68,
+      "zeroMax": 5.27,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 522.3,
+      "groundAtAnchor": 519.4,
+      "gapP50": -2.77,
+      "gapMax": -0.63,
+      "zeroMin": 0.96,
+      "zeroP50": 2.68,
+      "zeroMax": 5.27,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped theatre (overlap 0.972), no mapped building is left inside it and no road crosses it. Both terrains rise from about 520.3 m at the square to 523.9 m behind the theatre, while the Bavarian 1 m survey falls from 515.8 m at the square to 512.4 to 513.9 m behind it. The site grade \"national-theatre-apron-inset\", renewed on 2026-12-24, gives the ground the surveyed shape, raised by 4.6 m, because the elevation data of the open square stand 3.8 to 5.0 m above the survey; the theatre would otherwise sit in a pit. The model zero is therefore at 522.3 m, which is the surveyed 517.7 m plus the same 4.6 m. As the viewer draws it, the ground lies 1.9 m below zero along the whole foot of the steps, 2.3 m below it at the portal on Maximilianstraße and 4.8 m below it at the rear door, within 0.2 m of the sills. The base reaches at least 0.64 m into the ground on both terrains. No walk test was made for this review."
+}

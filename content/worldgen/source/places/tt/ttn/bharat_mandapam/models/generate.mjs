@@ -58,7 +58,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] < 0 && Math.abs(max[1] - 32.4) < 0.005);
+assert(min[1] < 0 && Math.abs(max[1] - 31.5) < 0.005);
 const olderMaster = await readFile(resolve(dir, modelPath)).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -78,7 +78,8 @@ async function emit(path, value) {
 }
 const cameras = [
   { name: 'south-exterior', position: [109, 63, 171], lookAt: [0, 14, 0], fov: 47 },
-  { name: 'arrival-canopy', position: [26, 5.4, 105], lookAt: [0, 10, 27], fov: 60 },
+  { name: 'plaza-front', position: [15, 7, 190], lookAt: [0, 16, 0], fov: 38 },
+  { name: 'arrival-canopy', position: [30, 7, 108], lookAt: [0, 14, 27], fov: 60 },
   { name: 'rear-return', position: [-101, 45, -150], lookAt: [0, 14, 0], fov: 49 },
   { name: 'conch-roof', position: [88, 140, 123], lookAt: [0, 11, 0], fov: 46 },
 ];
@@ -91,7 +92,7 @@ await emit('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: frame.anchor[0], latitude: frame.anchor[1] },
   visualBrief:
-    'Asymmetric conch roof with projecting tiers of red sandstone, two receding bands of curved glass and pale raked colonnades.',
+    'A red, bowl-shaped oval shell that widens upwards: a deep folded top edge, a tall curved glass band over a dark lower one, a red belt with the name, red louvres curling in below it and pairs of raked columns on a raised sandstone terrace, with a charcoal ring canopy and a plain sandstone drum behind.',
   size: max.map((n, i) => n - min[i]),
   actualBounds: { min, max },
   nativeAxes: {
@@ -101,12 +102,14 @@ await emit('spec.json', {
   },
   sourceFacts: {
     publishedDesignHeightMeters: 32.4,
+    mappedHeightMeters: 31.5,
+    mappedRearHeightMeters: 24.5,
     groundFloorToFloorMeters: 5.4,
     podiumFloorToFloorMeters: 9,
     completionYear: 2023,
   },
   materialMethod:
-    'Shared sandstone, concrete and painted-metal graphs, with warm white roof decking and tinted local architectural glazing.',
+    'Shared sandstone, concrete and painted-metal graphs, with plain red cladding panels, a light roof deck and tinted opaque glazing.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
@@ -116,13 +119,13 @@ await emit('spec.json', {
     groundModelY: 0,
     source: frame.sourceUrl,
     orientationPolicy: 'mapped-building-parts',
-    note: 'The paired mapped building parts set the anchor, the southwest axis from the rear part centroid through the main part centroid, the occupied contour and the outer roof extents. The approach stairs and forecourt are generic estimates from the mapped roof front. The common datum and localized support elevations use the retained Delhi terrain. The Earth placement and signed review govern runtime status.',
+    note: 'The paired mapped building parts set the anchor, the southwest axis from the rear part centroid through the main part centroid, the occupied contour and the outer roof extents. The terrace follows the mapped ring round the hall. The Earth placement and its review govern runtime status.',
   },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'reviewed-medium-fi',
   limitations: [
-    'The scope covers the convention hall and integral approach structures. The reflecting pools, statue, campus landscaping and neighboring exhibition halls lie outside the asset.',
-    'The early published design height sets the model roof scale. Approximate exterior proportions, plate offsets and panel spacing follow operator and architect pictures. The roof deck colour is a generic warm white, and rooftop plant is omitted.',
+    'The scope covers the hall, the drum behind it and the terrace round both. The stepped garden, pools, statue, shop wings and exhibition halls lie outside the asset.',
+    'Heights between terrace and roof are measured in one photograph, about a metre either way. The back of the shell, the roof deck and the wall of the drum are drawn plain; rooftop plant and interiors are left out.',
   ],
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -199,6 +202,7 @@ await emit('source.json', {
     generators: [
       { id: 'mandapam', path: 'models/generate.mjs' },
       { id: 'geometry', path: 'models/mandapam.mjs' },
+      { id: 'mapped-outlines', path: 'models/mapped-outlines.mjs' },
     ],
     scripts: [],
     textures: [],

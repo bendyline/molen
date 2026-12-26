@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.senhor_do_bonfim_basilica_salvador",
+  "inputHash": "sha256:102f9e97830193411148afb45cea5764324f3897c0ba930d6d1a2a057cd66258",
+  "sourceHash": "sha256:69b064c997760f4b45cb6cda8bb7fbc5b0a7de86994fd7e385b2de7948a7f31f",
+  "runtimeHash": "sha256:2b5bfaa517842fd4d88be1cf87782edcc13ac4f2ff005dc42cf6f79efc3b029f",
+  "placementHash": "sha256:f14df880c5a9625cf8dab5a4e6da2d6de473bf8a2c9499b19660e82b6bd412ba",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "salvador.senhor-do-bonfim-basilica",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "salvador.senhor-do-bonfim-basilica",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -35.9,
+    "baseElevation": 26.5,
+    "groundAtAnchor": 26.5,
+    "siteGrades": [
+      "Senhor do Bonfim Basilica, Salvador, church and square"
+    ],
+    "planM2": 1213,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.91,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/116714419",
+          "id": 35184488803251,
+          "areaM2": 1105,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.6,
+      "gapP95": -3.6,
+      "gapMax": -3.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 26.5,
+      "groundAtAnchor": 26.5,
+      "gapP50": -3.6,
+      "gapMax": -3.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church covers way 116714419 completely; the overlap of 0.91 and the centre offset of 1.7 m come from the front steps, which reach past the mapped wall onto the square in the southwest. No road or generic building lies inside. The site grade holds the church and 35 m of the square before the steps level at 26.5 m, so the bank at the northwest corner and the high plinth at the southeast corner are gone. The bottom step meets the square along its whole width on both terrain sources, and the foundation reaches at least 3.3 m below the ground. Beyond the level part the real hill falls away to the east and rises a little to the northwest, as in the elevation data."
+}

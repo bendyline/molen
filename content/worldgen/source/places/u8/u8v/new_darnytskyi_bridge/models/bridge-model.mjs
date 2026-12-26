@@ -330,6 +330,21 @@ function supports(out, d) {
         bottom = Math.min(deck - 3.4, floor),
         top = deck - 2.17;
       if (top - bottom < 0.38) continue;
+      if (pier.legs) {
+        // Portal frame over mapped tracks: two posts beside them and a crosshead within the slab depth.
+        for (const dz of pier.legs)
+          beam(out, 'concrete', [x, bottom, z + dz], [x, deck - 1.2, z + dz], 1.7, 1.9, color.pier);
+        beam(
+          out,
+          'concrete',
+          [x, deck - 1.88, z + pier.legs[0] - 1.05],
+          [x, deck - 1.88, z + pier.legs[1] + 1.05],
+          2.3,
+          1.42,
+          color.fascia,
+        );
+        continue;
+      }
       const ring = (y, a, b) => [
         [x - a, y, z - b],
         [x + a, y, z - b],

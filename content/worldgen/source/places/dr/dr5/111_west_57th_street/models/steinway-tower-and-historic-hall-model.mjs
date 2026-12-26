@@ -205,9 +205,33 @@ function frameCrown(out, W, lo, hi, detail) {
   }
 }
 
+// The terracotta piers of both long sides run on past the last floor to the top of every setback.
+function crownPiers(out, W, lo, hi, detail) {
+  const n = Math.max(2, Math.round(W.length / 1.6));
+  const panel = W.length / n;
+  for (let i = 0; i < n; i++) {
+    const u = (i + 0.44) * panel;
+    const tint = i % 3 === 0 ? C.white : C.ceramic;
+    if (detail < 2) {
+      const at = (x, y) => W.P(x, Y(y), 0.3);
+      quad4(out, 'ceramic', at(u - 0.4, lo), at(u + 0.4, lo), at(u + 0.4, hi), at(u - 0.4, hi), tint);
+      continue;
+    }
+    const half = detail > 2 ? 0.18 : 0.14;
+    const outset = i % 3 === 1 ? 0.38 : 0.58;
+    fbox(out, 'ceramic', W, u - half, u + half, Y(lo), Y(hi), -0.062, outset, tint);
+  }
+}
+
 function tower(out, mesh, detail) {
   const [a, b] = shaft.u;
   let low = shaft.bottom;
+  // The hall and the lobby enclose three sides under the shaft; the east lot line needs its own wall.
+  for (const W of courtyardWalls(rect(a, shaft.v0, b, site.tiers[0].front))) {
+    if (W.normal[0] * site.axis[0] + W.normal[1] * site.axis[1] < 0.9) continue;
+    const [y0, y1] = [site.foundation, Y(shaft.bottom + 0.05)];
+    quad4(out, 'brick', W.P(0, y0), W.P(W.length, y0), W.P(W.length, y1), W.P(0, y1), C.brick);
+  }
   for (const tier of site.tiers) {
     const { top, front } = tier;
     const plan = rect(a, shaft.v0, b, front);
@@ -215,8 +239,11 @@ function tower(out, mesh, detail) {
       const ribs = Math.abs(W.normal[0] * site.axis[0] + W.normal[1] * site.axis[1]) > 0.9;
       const high = Math.min(top, shaft.latticeBase);
       if (low < high) curtain(out, W, low, high, detail, ribs);
-      if (top > shaft.latticeBase)
-        frameCrown(out, W, Math.max(shaft.latticeBase, low), top, detail);
+      if (top > shaft.latticeBase) {
+        const from = Math.max(shaft.latticeBase, low);
+        frameCrown(out, W, from, top, detail);
+        if (ribs) crownPiers(out, W, from, top, detail);
+      }
     }
     if (top < shaft.latticeBase) extrude(mesh, 'roof', plan, Y(top - 0.19), Y(top), C.roof);
     low = top;
@@ -295,7 +322,7 @@ function historicHall(out, mesh, detail) {
   });
   fbox(out, 'stone', W, 0, L, t(8.09), t(38.24), -0.039, 0.118, C.stone);
   const center = L * 0.5;
-  fbox(out, 'roof', W, 0, L, t(-0.09), t(0.67), -0.035, 0.207, C.dark);
+  fbox(out, 'roof', W, 0, L, site.foundation, t(0.67), -0.035, 0.207, C.dark);
   openArcade(out, W, {
     count: 1,
     bottom: t(0.65),
@@ -342,6 +369,20 @@ function historicHall(out, mesh, detail) {
     const u = center + sign * 3.23;
     fbox(out, 'stone', W, u - 0.295, u + 0.295, t(0.71), t(4.63), 0.18, 0.52, C.white);
     fbox(out, 'stone', W, u - 0.465, u + 0.465, t(4.61), t(4.93), 0.196, 0.61, C.white);
+  }
+  if (detail < 2) return;
+  // One rectangular portal on each side of the central arch.
+  for (const sign of [-1, 1]) {
+    opening(out, W, center + sign * L * 0.34, t(0.67), 2.1, 3.7, {
+      glassSlot: 'bronze',
+      frameSlot: 'stone',
+      frameWidth: 0.26,
+      glass: C.dark,
+      frame: C.white,
+      frameDepth: 0.3,
+      d: 0.151,
+      sill: false,
+    });
   }
 }
 

@@ -1,43 +1,74 @@
 {
-  "format": "molen/scene@3",
-  "name": "Upright telamon display at the Temple of Olympian Zeus, Agrigento",
-  "seed": "agrigento_zeus_raised_telamon",
-  "tickRate": 30,
-  "physics": { "engine": "none" },
-  "camera": { "mode": "fixed", "position": [-9.5, 6.7, -17.4], "lookAt": [0, 5, -0.38], "fov": 44 },
-  "entities": [
-    {
-      "id": "structure",
-      "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "gltf",
-          "ref": "molen.worldgen.structure.agrigento_zeus_raised_telamon",
-          "shadows": { "cast": true, "receive": true }
-        }
-      }
-    },
-    {
-      "id": "environment",
-      "components": {
-        "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
-          "sun": {
-            "direction": [-135, 190, -110],
-            "color": "#ffffff",
-            "intensity": 2.2,
-            "castShadow": true
-          },
-          "background": "#b5d2df",
-          "toneMapping": "neutral",
-          "exposure": 1,
-          "shadows": "high"
-        }
-      }
-    }
-  ],
-  "terrain": {
-    "descriptor": "terrain-review.terrain.json",
-    "heightmap": "terrain-review.height.png"
-  }
+	"format": "molen/scene@3",
+	"name": "Upright telamon display at the Temple of Olympian Zeus, Agrigento",
+	"seed": "agrigento_zeus_raised_telamon",
+	"tickRate": 30,
+	"physics": {
+		"engine": "none"
+	},
+	"camera": {
+		"mode": "fixed",
+		"position": [-4.86, 1.67, -14.43],
+		"lookAt": [0.4, 6.06, -1.08],
+		"fov": 56
+	},
+	"entities": [
+		{
+			"id": "structure",
+			"components": {
+				"transform": {
+					"pos": [0, 0, 0],
+					"rot": [0, 0, 0, 1]
+				},
+				"renderable": {
+					"kind": "gltf",
+					"ref": "molen.worldgen.structure.agrigento_zeus_raised_telamon",
+					"shadows": {
+						"cast": true,
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "ground",
+			"components": {
+				"transform": {
+					"pos": [0, -0.1, 0],
+					"rot": [0, 0, 0, 1],
+					"scale": [60, 0.2, 60]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b9a27c",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "environment",
+			"components": {
+				"environment": {
+					"ambient": {
+						"sky": "#dce5ed",
+						"ground": "#888888",
+						"intensity": 1.15
+					},
+					"sun": {
+						"direction": [-110, 190, -135],
+						"color": "#ffffff",
+						"intensity": 2.2,
+						"castShadow": true
+					},
+					"background": "#b5d2df",
+					"toneMapping": "neutral",
+					"exposure": 1,
+					"shadows": "high"
+				}
+			}
+		}
+	]
 }

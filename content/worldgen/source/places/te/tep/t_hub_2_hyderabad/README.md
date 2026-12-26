@@ -1,9 +1,10 @@
 # T-Hub 2.0
 
-The completed Phase II incubator has two near-full-length silver office cantilevers over a recessed blue-gray glazed core. The model includes the planted terrace between the two bands, the patterned reception forecourt and its two short ramps, and the sheltered northern event court. [ASURE with Space Group](https://asure.in/projects/t-hub) [Cérge access guide](https://www.cerge.app/inclusive-venues/t-hub/access-guide)
+The incubator's second building stacks two long boxes of silver-gray perforated sheet over a dark recess and a glazed foyer. Darker openings make a staggered checker on the sheets, an open steel frame surrounds the plant on the roof, and two round signs mark the southern corner.
 
-The placement follows the mapped Raidurg building at Plot 1/C on Knowledge City Road. Adjacent T-Works and Sattva Knowledge City are independently located. [T-Hub](https://www.t-hub.co/contact-us) [Startup Telangana](https://startup.telangana.gov.in/locations/t-hub-phase-2-and-t-works/)
+The placement follows the mapped building on Inorbit Mall Road. T-Works and the neighboring campus stay on the map.
 
+- [Open review](reference-rights/open-review.md)
 - [Geometry review](review.md)
 - [Native placement review](native-placement-review.json)
-- [Reference attribution](reference-rights/sources.json)
+- [Earlier reference list](reference-rights/sources.json)

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.faycal_mosque_conakry",
+  "inputHash": "sha256:7437adc3f356884af5797182e74be019ccd86d1f2ee26b8d7bcc0da4bbeb6bdb",
+  "sourceHash": "sha256:b5ccf0f6cfa6bc4217a91122677a7e66f6cb712727ea1a42ae866a929a15a992",
+  "runtimeHash": "sha256:6d5a6eee89cd2145f77d6fee9cb156cee905f2d2d0b1ea4d8ee7e3fc5598f585",
+  "placementHash": "sha256:4daffbf791390aac96be2d18ea078231e77cbaf5d450fab9c1e5375dc78318fe",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "faycal.mosque.conakry",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "faycal.mosque.conakry",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 10.4,
+    "baseElevation": 10.4,
+    "groundAtAnchor": 10.4,
+    "siteGrades": [
+      "Faycal Mosque Conakry and Camayenne forest"
+    ],
+    "planM2": 8826,
+    "footprint": {
+      "mappedIdentity": "relation/6638722",
+      "overlapIoU": 0.9,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "relation/6638722",
+          "id": 52776564771970,
+          "areaM2": 8331,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.6,
+      "gapP95": -4.6,
+      "gapMax": -4.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.4,
+      "groundAtAnchor": 10.4,
+      "gapP50": -4.6,
+      "gapMax": -4.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers relation 6638722 with an overlap of 0.90, the record takes the mapped building away, and no road crosses it. The elevation data took the mosque and the trees behind it for ground: 15 to 19 m under and around the model, up to 29 m in the forest. A site grade from ICESat-2 laser profiles and DeltaDTM now holds the plaza level at 10.4 m and the forest at 9 to 11 m. The model stands on it with its base line at the plaza all round, on both terrains, and its foundation reaches 4.6 m into the ground. No laser profile crosses the plaza itself, so its height is good to about 1 m. The streets round the site lose the false hill; Route de Donka no longer climbs up to 40 percent."
+}

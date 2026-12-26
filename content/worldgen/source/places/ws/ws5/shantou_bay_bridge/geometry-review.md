@@ -1,9 +1,27 @@
-# Shantou Bay Bridge model and placement review
+# Shantou Bay Bridge geometry and placement review
 
-The two main towers straddle the southern navigation channel between Mayu Island and the mainland. The current operator’s photographs show pale concrete portal towers, three crossbeams and a gray-blue deck lined by thin suspension cables. The 2024 maintenance elevation gives the 154 + 452 + 154 m suspension unit and the four approach bays totaling 99.56 m on each side. The model uses those stations, carries the side cables down to their anchors, and leaves about 46 m under the main girder along the marked navigation envelope. [Operator’s annual report, page 9](https://doc.irasia.com/listco/hk/yuexiutransport/annual/2025/ar2025.pdf#page=11) [Maintenance elevation, figure 1](https://www.fx361.com/page/2024/0407/23367482.shtml)
+The portals, cables, railings and lamps were rebuilt on 2026-12-25 from openly licensed photographs. The earlier model had eight-sided legs, straight beams, six plain red squares for the name and no lamps.
 
-The portal midpoint centres the published 959.12 m unit between the inner edges of the two mapped anchorage widenings (OSM way 583148033), and the axis follows the parallel native G15 carriageways. The authored portal spacing is the published 452 m main span. The engineering elevation uses a marked 1.32 m navigation water plane. That level is represented at the World Explorer water datum. Part and approach elevations remain drawing-based approximations. The nearby terrain, shoreline and water follow the retained Mapzen and Protomaps archive. [University engineering account](https://civil.swjtu.edu.cn/info/1333/61512.htm) [Mapped bridge outline](https://www.openstreetmap.org/way/583148033) Commercial imagery references were removed on 2026-12-15; the model moved 3.33 m along its axis to the mapped anchorage midpoint.
+| Part | Photographs | Model |
+| --- | --- | --- |
+| Legs | Flat toward the road, round outside, about 3.5 m wide, with collars at the beams | D-shaped, 3.7 by 6 m, with three collars |
+| Top beam | Deep, level with the legs, hollow upper line, arched soffit, rounded corners | From 97.2 m down to the arch at 90.4 m |
+| Beam above the road | A little below the middle between road and top, rounded lower corners | 67 to 71.7 m |
+| Beam below the road | Straight, under the girder | 40.4 to 45.6 m |
+| Name | Six red characters on the side the traffic comes from | The same, in plain strokes |
+| Paint | White in 2009; portals and cables pale blue-green in 2012 | Pale blue-green |
+| Hangers | Close, in groups of four thin ropes | Every 6 m, two ropes up close |
+| Road | White railings with a red top rail, crash barriers, two-armed lamps on the median | The same, lamps every 30 m |
 
-The width-limited replacement tracks the authored deck. It replaces the two G15 carriageways and the two mapped carriageway-edge lines within the same cross-section. The exact zoom 12 through 15 audit preserves the Mayu ramp loops, independent roads, water and buildings. The retained bridge lines are joined at the two 44.53 m authored endpoints. [Named G15 way](https://www.openstreetmap.org/way/59139023) [Mapped carriageway edge](https://www.openstreetmap.org/way/1359110299)
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 976 |
+| District | 2,784 |
+| Street | 12,688 |
+| Closeup | 28,160 |
 
-The four geometry tiers, archive data, retained road checks and settled render receipts appear in [native-placement-review.json](native-placement-review.json).
+The portals stand 452 m apart and the cables 25.2 m, as published. The proportions of the portal were measured in the photograph of 2012 between the road and the top. The girder is 26.25 m wide; its depth and nose are estimates.
+
+The midpoint of the portals centers the published 959.12 m between the inner edges of the two mapped anchorage widenings (OSM way 583148033), and the axis follows the parallel carriageways of the G15. The road's profile and both deck ends at 44.53 m are unchanged, so the mapped approaches still meet it. The model replaces the two mapped carriageways and their edge lines within its own length.
+
+[Open sources](reference-rights/open-review.md)

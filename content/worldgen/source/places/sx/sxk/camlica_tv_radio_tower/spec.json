@@ -9,7 +9,7 @@
     "longitude": 29.065540902941176,
     "latitude": 41.01637240882352
   },
-  "visualBrief": "Tapered pale, layered shell around the paired dark elevator strips and blue-gray decks, with a graphite mast and a sweeping hillside visitor podium.",
+  "visualBrief": "Slender white shell with two offset bulges: the lower one southeast over the entrance, the upper one northwest. Eleven rows of dark windows in stepped cladding, a dark lift strip up the northeast and southwest sides, open service galleries around the lower shaft, a graphite mast and a sweeping white visitor canopy.",
   "size": [
     99.69999694824219,
     371.6099998950958,
@@ -47,7 +47,10 @@
     "operationDatumMeters": 218,
     "tipElevationMeters": 587,
     "shaftFootprintSquareMeters": 404.24,
-    "externalMastHeightMeters": 165.5
+    "externalMastHeightMeters": 165.5,
+    "claddingTopMeters": 222.4,
+    "lowerBulge": "southeast",
+    "upperBulge": "northwest"
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -96,7 +99,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The public deck elevations are the operator’s published values. The window cuts, shell controls, mast profiles and plaza detail are medium-fi reconstructions.",
+    "Deck heights are the operator's published values. The outline and the window rows are measured in open photographs and are good to about one meter; depth across the lift strips is a rough reading.",
+    "Ribs behind the windows, the antennas on the service galleries and the inside of the podium are not modeled.",
     "The asset covers the tower and public podium. The surrounding groves, roads and independent park buildings use the standard map."
   ],
   "qaCameras": [
@@ -153,6 +157,20 @@
         -23,
         3.1,
         19
+      ],
+      "fov": 56
+    },
+    {
+      "name": "northeast-lift-strip",
+      "position": [
+        170,
+        120,
+        20
+      ],
+      "lookAt": [
+        0,
+        150,
+        0
       ],
       "fov": 56
     }
@@ -306,10 +324,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 19686,
-    "vertices": 39220,
+    "triangles": 30022,
+    "vertices": 60032,
     "materials": 6,
-    "bytes": 1651792,
-    "sha256": "sha256:3a0776896deded4d78c31ee0e3d4501d30716f94f2f0eb8b53479439f556c1f5"
+    "bytes": 2525056,
+    "sha256": "sha256:01203c67e898c025e5ef42f6779dbbe4e62d357bdfac755f85786a0bc51a7d4d"
   }
 }

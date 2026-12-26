@@ -13,7 +13,8 @@ const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.met
   A = p.parameters.architecturalSections,
   R = f.geometry.outline.slice(0, -1),
   parts = f.features.slice(1),
-  TAU = 2 * Math.PI;
+  TAU = 2 * Math.PI,
+  FOUNDATION = 2.6;
 const C = {
   brick: rgb('9a6950'),
   trim: rgb('b7b1a3'),
@@ -854,7 +855,8 @@ export function buildDerbySilkMill(o, _frame, lod = 3) {
   lanternEvidence.length = 0;
   entryEvidence.length = 0;
   balconyEvidence.length = 0;
-  poly(o, 'brick', R, 0, A.plinthTop, rgb('4c4e46'));
+  // Zero is the ground at the glazed entrance; toward the river the ground falls about 2 m.
+  poly(o, 'brick', R, -FOUNDATION, A.plinthTop, rgb('4c4e46'));
   for (const q of R) nativeEvidence.push(q.slice());
   for (const part of parts) {
     const id = Number(part.id.split('/')[1]);
@@ -945,6 +947,6 @@ export const derbySilkMillModel = {
     p.geometryBasis,
     p.sectionBasis,
     'One exact publishedQualla2009Charlesdrakew own/PD-self original individually inspected/nativeSHA1 matched/passed unchanged imagery policy. Supplemental modern standaloneCC0 photographs unselected after inventory guard; no source metadata repair or bypass. Precise modern glazing grid/hidden rear/currentfinish/roof profile/window census are bounded original estimates, with current physical component scope/materials/heights from native mapped metadata. No copied mural/artwork/logos/text/photo pixels/interiors/neighbors/river/park/bridge.',
-    'Original400m129x12916641sample field/one rawtile fixedSW48.1847m provider-relative datum frozen before all floors/sections/geometry. No terrainfit/flatten/reacquire/modelraising. Preview/replacementfalse/exact contact unresolved. Flat isolated ground and synthetic neighbors are review fixtures.',
+    'Original400m129x12916641sample field/one rawtile fixedSW48.1847m provider-relative datum frozen before all floors/sections/geometry. No terrainfit/flatten/reacquire/modelraising. The placement record replaces the mapped building. Flat isolated ground and synthetic neighbors are review fixtures.',
   ],
 };

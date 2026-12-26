@@ -355,6 +355,7 @@ for (const model of authoredPlaceModels.filter(
           path: 'models/kykkos-monastery-model.mjs',
         },
         { id: 'kykkos-courtyard', path: 'models/kykkos-courtyard.mjs' },
+        { id: 'kykkos-roofs', path: 'models/kykkos-roofs.mjs' },
       ],
       scripts: [],
       textures: [],

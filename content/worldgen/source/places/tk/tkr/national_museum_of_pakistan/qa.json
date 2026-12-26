@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:fe2588345823078a9cdcebdb7e9a9910b6205f23d98d6708f00f0e820b9c104b",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:11c1090a8783fd62af7badb8e058589b3f77c8f481793f6e6fd447871ba6ffdf",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:a361b9f999f120a0c94b1acfab089e0114d5b110b3729d179e4f6f4a69082e05",
-    "mapGeometryHash": "sha256:10bb238da0fdb547fc868a5fa2c7c0472b9f2fcde3b858438acef56153ac02f5",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:ede110a304ceaa636db69ec285799acb058de3ef1ceaa5fb6b15cb17da2e61ad",
-      "descriptorHash": "sha256:860b5d1f88fbebf6d8f791b28698fcdf093c83762287afb157be305a63b34a1a",
-      "heightfieldHash": "sha256:660ac91e53c6aa5dc85e447e9d30493819c603a65e64dc45a20615a668e75159",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "reviewHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "source": "Terrarium",
-      "datumElevationMeters": 1.1653,
-      "absoluteHeightRangeMeters": [
-        -3.6506,
-        18.8187
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:fe2588345823078a9cdcebdb7e9a9910b6205f23d98d6708f00f0e820b9c104b",
+    "sourceHash": "sha256:61902c854931561ff211330f2db106032f54a6da45453b993ab40687e9610c1b",
+    "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+    "placementHash": "sha256:e4d9af7b3a27d9faa1ce170fd6d3c2b7ab0bc3ec2d1a939129070ba71c8ca13b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "national-museum-of-pakistan",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The mapped multipolygon fixes the whole shell and its two courtyards. The native shared garden-path edge identifies the public front. The original unmasked elevation field leaves the screen wall and entrance canopy visible and covers part of the lower entry wings, side and rear walls."
+    "report": "placement-report.json",
+    "reportHash": "sha256:8367047b685e5082d6f725c59d62aebd35da522325d135bcfcf763f28d14d964",
+    "notes": "The mapped museum goes (relation/7605753, 2589 m²) and the model stands on its outline, with the two light courts open inside and the entrance terrace to the west (overlap 80 %). The long building behind (way/737425538) stays; the walls only touch. The height is wrong. The floor was taken from the terrain in front of the west entrance (2.8 m), which lies at the edge of a hollow that falls below sea level 50 m farther west. The rest of the garden and the streets lie at 8 to 16 m, and the ground at the building's own middle is 11.8 m. So the model is buried by 9 to 13 m on the north, east and south, up to its roof; only the west front is free. It should stand near 11 or 12 m, with a level site grade that takes in the entrance side."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.jatiya_sangsad_bhaban",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1ee1b4248cce63d4bfe77f09a129879a71ce989b7070870b9b09d176257a0264",
+  "sourceHash": "sha256:01ba546b557a4259b324f7c044eec90872727a9935ebfd87b8af2de35d819ddb",
+  "runtimeHash": "sha256:59ad522f29b64f9c430d7b95fd752bd59deb12087d64d30ab312166c94eef07a",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e30f1287fb98a725382028de6778d963500a0c2abe7c975f405d14d08962f942",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-ceremonial.png",
+      "shots/octagonal-plan.png",
+      "shots/west-openings.png",
+      "shots/north-approach.png"
+    ],
+    "notes": "The old model was a ring of boxes that did not follow the mapped walls and stood on a wide plinth. It was drawn anew on the mapped outline. The renders show the four office blocks split by a dark strip, tall triangles over squares near their corners, circles in the side walls, the round towers in the south, the two half-round halls in the west and the eight piers with circles round the chamber. The corners are really hollow, with windows behind. No holes in the turntable or from above."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f06910bc731759c9ffb18d48f65c1f9e24c7ea4b4767753fac8eb1902148e48d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-ceremonial.png",
+      "shots/shared/octagonal-plan.png",
+      "shots/shared/west-openings.png",
+      "shots/shared/north-approach.png"
+    ],
+    "notes": "With shared materials the walls are a plain pale grey with fine white lines, the roof is only slightly darker, and the plaza is a muted brick red with pale sloping ways. The openings stay the darkest parts. The north slot shows the shaded side walls as olive grey in the low sun, darker than the front."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:54931001aab955988d441afa184a48c08336ad3717b85ac386a124960c9b6670",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-ceremonial.png",
+      "medium-fi/octagonal-plan.png",
+      "medium-fi/west-openings.png",
+      "medium-fi/north-approach.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Triangles, circles and the split fronts read at street and block distance in Economy and High. The lines go from every pour to every third one at district level and to upright strips only on the skyline. The round towers turn into flat facets on the skyline level, which is visible in the direct transition frame but not at skyline distance."
+  },
+  "captureReportHash": "sha256:e30f1287fb98a725382028de6778d963500a0c2abe7c975f405d14d08962f942",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "National Assembly exterior with the prayer hall, the chamber, both plazas and the ways to them",
+    "notes": "The outline, the piers and the octagon are the mapped ones and the heights are published. Openings, lines, the split and the sloping ways follow seven open photographs from 2003 to 2026. The two northern office blocks repeat the southern ones, and the masts and lamps are missing."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven Commons photographs under CC BY 2.0, CC BY-SA 3.0 and CC BY-SA 4.0, the published block heights and plaza rise in text, and OpenStreetMap for walls, piers, octagon and plazas."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:636944ec1a19d32dfe4aad2aad6245286a4baa54b774140072734f66876c7c0f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:be1f361e1874d6f0f4bd2cb2fbe061106d71b51bc62e23fb4f584df26d66bb0a",
+        "bytes": 85508,
+        "gzipBytes": 23873,
+        "triangles": 972,
+        "cpuBytes": 78268,
+        "gpuBytes": 78268,
+        "errorMeters": 3.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:bf845d7c38519fb8f1b8612efc8002212b950ddd15da095616473e65cc06c160",
+        "bytes": 275064,
+        "gzipBytes": 68161,
+        "triangles": 3286,
+        "cpuBytes": 267796,
+        "gpuBytes": 267796,
+        "errorMeters": 2.5,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:88e23ecef903cfa2ff68debdd1fe9d76bbb3d5d61f376001028f7cf8b669d7ed",
+        "bytes": 775320,
+        "gzipBytes": 175701,
+        "triangles": 9480,
+        "cpuBytes": 768028,
+        "gpuBytes": 768028,
+        "errorMeters": 2.3,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:1e4f300a0e4e59845928122f2ae609c2c34ea2c3b48be565338a17927eab4274",
+        "bytes": 864400,
+        "gzipBytes": 196054,
+        "triangles": 10352,
+        "cpuBytes": 857104,
+        "gpuBytes": 857104,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/octagonal-plan.png, medium-fi/block-noon-high.png, medium-fi/west-openings.png, medium-fi/south-ceremonial.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Openings are measured from photographs and may be off by a metre.",
+    "The northern office blocks and the northern west hall repeat the photographed southern ones.",
+    "The driveway under the plaza, lamps, roof masts and the diagonal lines on the stairs are left out.",
+    "Low terrain west of the plaza exposes much more of its brick side than in reality."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1ee1b4248cce63d4bfe77f09a129879a71ce989b7070870b9b09d176257a0264",
+    "sourceHash": "sha256:01ba546b557a4259b324f7c044eec90872727a9935ebfd87b8af2de35d819ddb",
+    "runtimeHash": "sha256:59ad522f29b64f9c430d7b95fd752bd59deb12087d64d30ab312166c94eef07a",
+    "placementHash": "sha256:884467aa2a5aeca7b221c494c1dd32e9a34bffd8bb4ce8bc99e444f57c647643",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "jatiya.sangsad.bhaban",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:02b86eb017aff82c20deba2d3b271b421b73bef5812aa467dda43273bb9be1e5",
+    "notes": "The model walls lie on the mapped outline of way 24448328 in the plan, the piers and octagon on theirs, and both plazas on their own ways; the overlap is 0.881 with the centre 3.5 m off, because the crossings and the plaza strip north of the mapped edge count as extra area. No part of the rim floats. A service road runs 207 m under the South Plaza, where the real one uses a driveway below it. The terrain west of the stairs drops to 11 m below the datum, so the brick side of the western way looks far taller there than in the photographs."
+  }
+}

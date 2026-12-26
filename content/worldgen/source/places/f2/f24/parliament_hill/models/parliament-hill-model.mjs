@@ -178,14 +178,15 @@ function lancet(out, edge, u, y, width, height, detail, surround = c.trim, offse
 }
 
 function envelope(out, ring, holes, district, level) {
-  const { floor, eaves, tint, rows, roof } = district;
+  // `foot` is the underside of the foundation; the lowest ledge stays tied to `floor`.
+  const { floor, foot = floor, eaves, tint, rows, roof } = district;
   planar(out, roof, ring, holes, eaves, up, roof === 'slate' ? c.slate : c.oldCopper);
-  if (level > 0) planar(out, 'wall', ring, [], floor, [0, -1, 0], tint);
+  if (level > 0) planar(out, 'wall', ring, [], foot, [0, -1, 0], tint);
   const perimeter = edges(ring);
   for (const hole of holes) perimeter.push(...edges(hole, true));
   for (const edge of perimeter) {
     const length = edge.length;
-    panel(out, 'wall', edge, 0, length, floor, eaves, 0, tint);
+    panel(out, 'wall', edge, 0, length, foot, eaves, 0, tint);
     if (level < 1) continue;
     panel(out, 'trim', edge, 0, length, eaves - 0.62, eaves - 0.12, 0.055, c.trim);
     if (level < 2 || length < 2.8) continue;
@@ -289,6 +290,7 @@ function turret(out, x, z, w, base, shoulder, peak, slot, level, wall = c.centre
 const districts = [
   {
     floor: d.centreFootY,
+    foot: -5,
     eaves: d.centreMainEavesY,
     tint: c.centre,
     arch: c.trim,
@@ -318,6 +320,7 @@ const districts = [
   },
   {
     floor: -4.4,
+    foot: -6.2,
     eaves: d.westEavesY,
     tint: c.west,
     arch: c.arch,
@@ -344,6 +347,7 @@ const districts = [
   },
   {
     floor: -4.2,
+    foot: -8,
     eaves: d.eastEavesY,
     tint: c.east,
     arch: c.arch,
@@ -437,7 +441,7 @@ function mackenzieTower(out, level) {
   const w = 16;
   const shoulder = 51.1;
   const peak = d.mackenzieTowerHeight;
-  block(out, 'wall', x, z, w, w, -4.4, shoulder, c.west);
+  block(out, 'wall', x, z, w, w, -6.2, shoulder, c.west);
   block(out, 'trim', x, z, w + 0.77, w + 0.77, 49.8, 51.3, c.trim);
   const roofBase = square(x, z, w + 0.8);
   const waist = square(x, z, 4.2);
@@ -549,7 +553,7 @@ function peaceTower(out, level) {
 function eastPortal(out, level) {
   const x = 97.25;
   const z = 85.25;
-  block(out, 'wall', x, z, 8.7, 10.8, -4.2, 16.4, c.east);
+  block(out, 'wall', x, z, 8.7, 10.8, -8, 16.4, c.east);
   roof(out, 'copper', [x - 4.47, z - 5.53, x + 4.47, z + 5.53], 16.36, 24.3, c.oldCopper, false);
   if (level < 1) return;
   const edge = edges(square(x, z, 8.7, 10.8))[3];

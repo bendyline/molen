@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.niyamasabha_mandiram_thiruvananthapuram",
+  "inputHash": "sha256:99c8fdb796a8e04f4b0207f27cbe60bbe5a98bfc14c693aefeec7e4290d2ac50",
+  "sourceHash": "sha256:83ea70bb3e687803f10121af50a1e7d6350c930dcbfefe7a4677ca4f27258e5a",
+  "runtimeHash": "sha256:191751027a81725d82f6c89af45ba237c34056ac9f9957b39f4a1708d66d18ef",
+  "placementHash": "sha256:f206e4893ca494f191bed9066b9498d3e131751eebaa7fb968ca4fba71e91777",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "niyamasabha.mandiram.thiruvananthapuram",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "niyamasabha.mandiram.thiruvananthapuram",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 95.4,
+    "baseElevation": 52.9,
+    "groundAtAnchor": 44.6,
+    "siteGrades": [
+      "Niyamasabha Mandiram, assembly building and its forecourt, Thiruvananthapuram"
+    ],
+    "planM2": 10185,
+    "footprint": {
+      "mappedIdentity": "way/28189770",
+      "overlapIoU": 0.99,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/28189770",
+          "id": 35184400278602,
+          "areaM2": 10116,
+          "covered": 1
+        },
+        {
+          "osm": "way/1208025983",
+          "id": 35185580114815,
+          "areaM2": 388,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.7,
+      "gapP95": -5.7,
+      "gapMax": -5.7,
+      "zeroMin": 8.3,
+      "zeroP50": 8.3,
+      "zeroMax": 8.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 52.9,
+      "groundAtAnchor": 44.6,
+      "gapP50": -5.7,
+      "gapMax": -5.7,
+      "zeroMin": 8.3,
+      "zeroP50": 8.3,
+      "zeroMax": 8.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped outline (overlap 0.99, offset 0.2 m) and its stair faces the garden in the east. The generic building is removed and no road lies inside. The garden level of the model, 8.3 m below its origin, stands at 44.6 m on the site grade, on level ground on both terrains; no part of the rim floats. In the explorer the foot of the stair, the columns of the deck and the ring road stand on level ground, and the hill that the elevation data show under the building is gone. The cutout also removes way 1208025983, a strip in the forecourt that OpenStreetMap took from an automatic building set; the open photographs show no building there, and the place is a free forecourt in the explorer. The quarter is drawn about 10 m above its true height."
+}

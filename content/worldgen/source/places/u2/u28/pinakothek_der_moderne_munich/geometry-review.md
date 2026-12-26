@@ -1,16 +1,9 @@
 # Pinakothek der Moderne exterior review
 
-The authored museum follows W10053440. The cutout covers five owned roof and rotunda parts. The northwest steps and southeast loggia are connected to retained paths on their respective sides. All 72 perimeter contacts are embedded, and eight first-tread contacts sit 3.05–3.52 cm above visible grade. The separate Futuro-Haus site, surrounding plazas, rail and street network remain independent.
+On 2026-12-24 the massing was rebuilt. The earlier model had a half-height recess with a stair on the west end and a glass cone on the roof. The mapped roof parts, the open LoD2 building model and an open photograph show instead a full-height portico along the north side, a low entrance roof behind it, a loggia at the south-east corner and an upright drum with a flat ring.
 
-Glazing, roof details and stair dimensions use representative exterior proportions. The 18 m roof and 25 m rotunda elevations follow retained map attributes. Terrain elevations describe the original regional tiles as rendered by World Explorer.
+The authored museum follows W10053440. The cutout covers its five mapped roof and rotunda parts. The model’s zero level is the ground of the open 1 m survey, 515.4 m on all sides. The elevation data of the viewer rise to about 518.6 m along the eastern half, so the site grade "Pinakothek der Moderne, Munich, museum and forecourts" sets the ground around the museum to the survey.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 650 |
-| district | 1268 |
-| street | 3070 |
-| closeup | 3660 |
+Column spacing, window bands and lobby glazing are estimates from photographs of the north side. The other sides have no open photograph.
 
-Source sha256:4fb7cd3d774218de9fcf04e0fb8d1f4023c0216ecb9712bbf15a868239d79d57. Runtime sha256:3c1c44747a63690dcc39c1d57af40905e859b8750b4da0fb6e78820a6504d3f8.
-
-[Native geographic placement review](native-placement-review.json)
+[Sources](reference-rights/open-review.md) · [Current review](qa.json) · [Earlier native placement review of the former shape](native-placement-review.json)

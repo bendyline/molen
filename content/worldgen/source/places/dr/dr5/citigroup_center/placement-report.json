@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.citigroup_center",
-  "inputHash": "sha256:d06f31a625d7f89b33bdd66254bef0dc703a9fba9bf8f51fe97817714a64a9ac",
-  "placementHash": "sha256:a8061a1e91e7d107cfba64d269e43a47a9452db65c312e03c4463de7b566fabc",
+  "inputHash": "sha256:9a522791c3a01cc2f6d84d7f10e589fa848f4a9863893d843d383cd6994ca98b",
+  "sourceHash": "sha256:bdc3a482366407a14c12e75c0e3c78ff9f9e91d6b5567d171e268c43721c87df",
+  "runtimeHash": "sha256:ce5a05753c5a402c71aeeb65722b8400e8c19a9cbaab661be7793065a434806a",
+  "placementHash": "sha256:54222aba7fc19033b1ce8f06f109768278add4a5bfe5a2ebcfe4ba6dd614523d",
   "entry": {
     "id": "citigroup.center",
     "title": "Citigroup Center",
@@ -19,7 +21,7 @@
       "wikidata": "Q391243",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -44,7 +46,155 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/164105516",
-    "note": "Fresh2026-10-10 exact-Q391243 whole-complex way164105516 and23separately mapped church/tower/support/core/market parts match every original raw geometry exactly. Original anchor[-73.969900246,40.758316] and heading-0.515233220358 remain unchanged; projection residual under1mm against rounded native outlines. The independently labeled2016LPC designation map and2019LPC plans sign the complex: native+X ThirdAvenue/east-southeast, -X Lexington/west-northwest, +Z53rdStreet/south-southwest, -Z54thStreet/north-northeast. Church stands northwest, plaza southwest; the45degree roof descends toward+Z/south as described byLPC. The tower roof projection at35m is never claimed as a solid ground footprint. Four24ft/7.3152m supports stay centered on each face and the octagonal core stays separate. GroundY0 is an approximate53rdStreet entry datum; lower plaza-12ft6in/-3.81m followsLPC page10. Upper plaza-8ft9in/-2.667m and its stair landing are approximated separately; curb gradients, doors, exact market terrace/skylight planes, facade phase and furniture are photographic reconstructions. Accept1m principal envelope/1degree frame allowance, not a doorway/terrain survey. Ground cutout is confined to the southwest plaza; no footprint replacement, subterranean food-hall interior, adjacent880ThirdAvenue or public street included. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 exact-Q391243 whole-complex way164105516 and23separately mapped church/tower/support/core/market parts match every original raw geometry exactly. Original anchor[-73.969900246,40.758316] and heading-0.515233220358 remain unchanged; projection residual under1mm against rounded native outlines. The independently labeled2016LPC designation map and2019LPC plans sign the complex: native+X ThirdAvenue/east-southeast, -X Lexington/west-northwest, +Z53rdStreet/south-southwest, -Z54thStreet/north-northeast. Church stands northwest, plaza southwest; the45degree roof descends toward+Z/south as described byLPC. The tower roof projection at35m is never claimed as a solid ground footprint. Four24ft/7.3152m supports stay centered on each face and the octagonal core stays separate. GroundY0 is an approximate53rdStreet entry datum; lower plaza-12ft6in/-3.81m followsLPC page10. Upper plaza-8ft9in/-2.667m and its stair landing are approximated separately; curb gradients, doors, exact market terrace/skylight planes, facade phase and furniture are photographic reconstructions. Accept1m principal envelope/1degree frame allowance, not a doorway/terrain survey. Ground cutout is confined to the southwest plaza; no subterranean food-hall interior, adjacent880ThirdAvenue or public street included. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "citigroup.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "citigroup.center",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -29.5,
+    "baseElevation": 11.66,
+    "groundAtAnchor": 11.66,
+    "siteGrades": [],
+    "planM2": 6442,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.961,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/164105516",
+          "id": 35184536194348,
+          "areaM2": 5499,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744591",
+          "id": 35184630833423,
+          "areaM2": 2032,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744609",
+          "id": 35184630833441,
+          "areaM2": 2029,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744589",
+          "id": 35184630833421,
+          "areaM2": 1026,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744606",
+          "id": 35184630833438,
+          "areaM2": 813,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744608",
+          "id": 35184630833440,
+          "areaM2": 680,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744610",
+          "id": 35184630833442,
+          "areaM2": 393,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744612",
+          "id": 35184630833444,
+          "areaM2": 266,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744590",
+          "id": 35184630833422,
+          "areaM2": 244,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744611",
+          "id": 35184630833443,
+          "areaM2": 231,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744603",
+          "id": 35184630833435,
+          "areaM2": 197,
+          "covered": 1
+        },
+        {
+          "osm": "way/258744601",
+          "id": 35184630833433,
+          "areaM2": 188,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184808988017,
+        "osm": "way/436899185",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185357490773,
+        "osm": "way/985401941",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184872994846,
+        "osm": "way/500906014",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 43
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.75,
+      "gapP95": -0.23,
+      "gapMax": -0.09,
+      "zeroMin": -1.22,
+      "zeroP50": -0.12,
+      "zeroMax": 0.44,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.79,
+      "groundAtAnchor": 11.79,
+      "gapP50": -0.68,
+      "gapMax": -0.02,
+      "zeroMin": -1.25,
+      "zeroP50": -0.09,
+      "zeroMax": 0.52,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 164105516 (5,499 m2) with the tower, church and market parts drawn in it: overlap 0.96, centers 0.9 m apart. Those outlines go, the neighbors stay. A sidewalk and the plaza steps end inside the plan; no street crosses it. The pavement falls by about 1.7 m from Lexington Avenue to Third Avenue. Mended on 24 December: a stone base now goes 0.9 m below the model's zero under the outer walls of the market building, with granite steps under its shop doors. Before, 7 percent of the rim hung on the planet terrain and 11 percent on the regional one, up to 0.44 m and 0.52 m, at Third Avenue and 54th Street. Now nothing floats; the foot is at least 0.09 m below the planet terrain and only just below the regional one (0.02 m) at the lowest corner. The walls, coping, rail and stair heads of the sunken plaza now follow the pavement. Before, the ground stood up to 0.81 m over the wall at a few points of the cut; now it does so nowhere. Views in the explorer show the closed stone base at Third Avenue, the doors on 53rd Street at the pavement, and the open plaza with its rail along both streets. One street tree near Lexington Avenue hangs in the air inside the plaza: the viewer puts it at pavement height although the ground is cut out there. The ground survey agrees with the top of the plaza walls to about 0.1 m, but has the pavement at Third Avenue 0.4 to 0.8 m lower than both terrains; on a corrected terrain the stone base there would have to go about 0.3 m deeper."
 }

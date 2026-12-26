@@ -1,0 +1,125 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.e14_grain_silo_complex",
+  "status": "completed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:dc4e91de966f719bd705576bfd24688016fdbb153a5f00da8cceb043167af376",
+  "sourceHash": "sha256:eed215c9212058315a3da0e02ea59ff01d0be6cddf4d1b49567a4998bd3483ff",
+  "runtimeHash": "sha256:f37a21b8dd8942ce13ed885563167dab4221fc5c70e58ead215a3ba94c92296c",
+  "captureReportHash": "sha256:28ed4872e2eceb625b182afae2bbdda1eba5d8dc697fd2c88e2f61d9017c86b2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:28ed4872e2eceb625b182afae2bbdda1eba5d8dc697fd2c88e2f61d9017c86b2",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Three pale cylindrical bins with shallow caps form a clear linear cluster. The oblique turns show consistent spacing and common height. The end-on angle naturally stacks the three bins."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f8610687c34f743ba3a0c5a11084a951b5a30aa193f93f35659981de312026b3",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png"
+    ],
+    "notes": "Three pale cylindrical bins with shallow caps form a clear linear cluster. The oblique turns show consistent spacing and common height. The end-on angle naturally stacks the three bins. The stock asset-review views load the correct mesh and release it cleanly."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6e6fa8b321eb67c8b45cb064aea7163b108411bda005a9b6dfdc8a15812f85ad",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The distinct three-bin count and cap profile remain readable at block and skyline scale. The skyline uses a visibly faceted outline and retains the same cluster geometry."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Generic industrial grain-silo cylinder cluster with three closed bins.",
+    "notes": "Original static design in the 100-structure plan. The dimensions are provisional and the review covers reusable visual geometry."
+  },
+  "imageryReview": {
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "Original repository geometry and palette; no external reference imagery was used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:41ea1d65b315e9a63e4c670eb1ef1a0cc8b71f87663db5a94066e11262d77d16",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:0a26a254936b0f93a00f8267dc4e0a39b74a0ea60d53689b23e86ba3c5700674",
+        "bytes": 5780,
+        "gzipBytes": 2294,
+        "triangles": 276,
+        "cpuBytes": 4728,
+        "gpuBytes": 4728,
+        "errorMeters": 0.132,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:af6e16017ffd73f71cbf08d64bac7e2f257997ff8164afc273991ffa81a3cefc",
+        "bytes": 8880,
+        "gzipBytes": 2585,
+        "triangles": 276,
+        "cpuBytes": 6696,
+        "gpuBytes": 6696,
+        "errorMeters": 0,
+        "drawCalls": 2
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:af6e16017ffd73f71cbf08d64bac7e2f257997ff8164afc273991ffa81a3cefc",
+        "bytes": 8880,
+        "gzipBytes": 2585,
+        "triangles": 276,
+        "cpuBytes": 6696,
+        "gpuBytes": 6696,
+        "errorMeters": 0,
+        "drawCalls": 2
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:af6e16017ffd73f71cbf08d64bac7e2f257997ff8164afc273991ffa81a3cefc",
+        "bytes": 8880,
+        "gzipBytes": 2585,
+        "triangles": 276,
+        "cpuBytes": 6696,
+        "gpuBytes": 6696,
+        "errorMeters": 0,
+        "drawCalls": 2
+      }
+    ],
+    "modelCheck": "3ac7f7b82e7845d2",
+    "notes": "Current stock geometry check and strict medium-fi audit passed."
+  }
+}

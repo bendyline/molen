@@ -87,13 +87,23 @@ function hip(out, x0, x1, z0, z1, y, top, edgeLength) {
     d = [x0, y, z1];
   const u = [x0 + edgeLength, top, z],
     v = [x1 - edgeLength, top, z];
+  const underside = ([x, elevation, depth]) => [x, elevation - 0.115, depth];
   for (const p of [
     [a, b, v, u],
     [d, c, v, u],
     [a, d, u],
     [b, c, v],
-  ])
+  ]) {
     face(out, 'metal', p, [0, 1, 0]);
+    face(out, 'trim', p.map(underside), [0, -1, 0], warm);
+  }
+  for (const [first, last, outward] of [
+    [a, b, [0, 0, -1]],
+    [b, c, [1, 0, 0]],
+    [c, d, [0, 0, 1]],
+    [d, a, [-1, 0, 0]],
+  ])
+    face(out, 'iron', [first, last, underside(last), underside(first)], outward, warm);
 }
 function ventilator(out, x, z, y, lod) {
   const sides = lod > 1 ? 8 : 6;
@@ -151,23 +161,16 @@ function ventilator(out, x, z, y, lod) {
     red,
   );
 }
+const { eastStair } = plan;
 function pavilion(out, lod) {
   shell(out, 'brick', wallOutline, foundationBottom, brickTop);
   shell(out, 'plaster', wallOutline, brickTop, eave);
-  const roofs = [
-    [-28.23, -8.4, -5.77, 4.28, eave, ridge, 3.92],
-    [-12.9, 8.15, -7.25, 5.0, eave - 0.045, ridge - 0.23, 3.88],
-    [4.85, 28.84, -8.86, 4.23, eave, ridge + 0.19, 4.21],
-  ];
-  for (const r of roofs) hip(out, ...r);
-  for (const [x, z, y] of [
-    [-22, -0.74, ridge],
-    [-13.0, -0.74, ridge],
-    [-2.46, -1.1, ridge - 0.23],
-    [10.31, -2.3, ridge + 0.19],
-    [22.33, -2.3, ridge + 0.19],
-  ])
-    ventilator(out, x, z, y, lod);
+  for (const { x0, x1, z0, z1, roofEaveDelta, roofRidgeDelta, edgeLength } of plan.roofSections) {
+    hip(out, x0, x1, z0, z1, eave + roofEaveDelta, ridge + roofRidgeDelta, edgeLength);
+  }
+  for (const [x, z, height] of plan.roofVentilators) {
+    ventilator(out, x, z, ridge + height, lod);
+  }
   if (!lod) return;
   const sign = winding(wallOutline);
   for (let i = 0; i < wallOutline.length; i++) {
@@ -175,8 +178,18 @@ function pavilion(out, lod) {
     if (s.len < 4.2) continue;
     panel(out, 'trim', s, 0, brickTop - 0.18, s.len, brickTop + 0.035, 0.04, warm);
     const n = Math.max(1, Math.round(s.len / 2.9));
+    const x = wallOutline[i];
+    const next = wallOutline[(i + 1) % wallOutline.length];
+    const stairDoor = i === eastStair.wallEdge
+      ? s.len * (((eastStair.north + eastStair.south) / 2 - x[1]) / (next[1] - x[1]))
+      : undefined;
+    if (stairDoor !== undefined) {
+      panel(out, 'trim', s, stairDoor - 0.57, brickTop - 0.11, stairDoor + 0.57, 5.98, 0.055, warm);
+      panel(out, 'dark', s, stairDoor - 0.47, brickTop - 0.11, stairDoor + 0.47, 5.85, 0.071, brown);
+    }
     for (let j = 0; j < n; j++) {
       const u = (s.len * (j + 0.5)) / n;
+      if (stairDoor !== undefined && Math.abs(u - stairDoor) < 1.11) continue;
       panel(out, 'trim', s, u - 0.61, 5.13, u + 0.61, 7.56, 0.042, warm);
       panel(out, 'dark', s, u - 0.47, 5.31, u + 0.47, 7.41, 0.066, window);
       if (lod > 1) {
@@ -203,14 +216,16 @@ function grade(x, z) {
 }
 function veranda(out, lod) {
   const sign = winding(mapOutline);
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < plan.frontVerandaEdges; i++) {
     const a = mapOutline[i],
       b = mapOutline[i + 1],
       s = edge(a, b, sign);
-    if (s.len < 2.0) continue;
+    if (s.len < 0.1) continue;
     const inset = ([x, z], y) => [x, y, z - 2.24];
     const outer = ([x, z], y) => [x, y, z + 0.18];
-    face(out, 'metal', [inset(a, 3.85), inset(b, 3.85), outer(b, 2.74), outer(a, 2.74)], [0, 1, 0]);
+    const roofTop = [inset(a, 3.85), inset(b, 3.85), outer(b, 2.74), outer(a, 2.74)];
+    face(out, 'metal', roofTop, [0, 1, 0]);
+    face(out, 'trim', roofTop.map(([x,y,z]) => [x,y - 0.065,z]), [0, -1, 0], warm);
     face(
       out,
       'trim',
@@ -246,22 +261,58 @@ function veranda(out, lod) {
         );
     }
   }
+  // Terminate the open veranda against its return plinth at both ends.
+  for (const [index, outward] of [[0, 1], [plan.frontVerandaEdges, -1]]) {
+    const [x, z] = mapOutline[index];
+    const inner = z - 2.24;
+    const outer = z + 0.18;
+    face(
+      out,
+      'trim',
+      [[x, grade(x, inner), inner], [x, grade(x, outer), outer],
+       [x, porchLevel, outer], [x, porchLevel, inner]],
+      [outward, 0, 0],
+    );
+  }
 }
 function stair(out, lod) {
-  const end = -28.02,
-    start = -33.78,
-    z0 = -3.77,
-    z1 = -2.51;
-  const lower = grade(start, (z0 + z1) / 2) + 0.19,
+  const { firstTread: start, landingStart: end, wall, south: z0, north: z1 } = eastStair;
+  const lower = eastStair.lower,
     high = brickTop - 0.11;
-  const n = lod > 1 ? 23 : 11;
+  block(out, 'iron', end - 0.04, high - 0.09, z0 - 0.06, wall, high, z1 + 0.06);
+  const n = lod > 1 ? 19 : 10;
   for (let i = 0; i < n; i++) {
     const a = start + ((end - start) * i) / n,
       b = start + ((end - start) * (i + 1)) / n;
     const y = lower + ((i + 1) * (high - lower)) / n;
-    block(out, 'iron', a, y - 0.077, z0, b + 0.05, y, z1);
+    // Keep the steel treads open below and ease the leading surface for terrain contact.
+    const rise = (high - lower) / n;
+    const nose = a + rise * 1.08;
+    const section = [
+      [a, y - rise], [nose, y], [b + 0.05, y],
+      [b + 0.05, y - 0.077], [nose, y - 0.077], [a, y - rise - 0.077],
+    ];
+    for (const z of [z0, z1]) {
+      // Two convex strips keep the crease and the flat tread separate in the end face.
+      const endNormal = [0, 0, z === z0 ? -1 : 1];
+      for (const strip of [[0, 1, 4, 5], [1, 2, 3, 4]]) {
+        face(out, 'iron', strip.map(index => [...section[index], z]), endNormal);
+      }
+    }
+    for (let j = 0; j < section.length; j++) {
+      const p = section[j];
+      const q = section[(j + 1) % section.length];
+      face(out, 'iron', [[...p, z0], [...q, z0], [...q, z1], [...p, z1]], [p[1] - q[1], q[0] - p[0], 0]);
+    }
   }
   for (const z of [z0, z1]) {
+    for (const position of [0.22, 0.71]) {
+      const x = start + (end - start) * position;
+      const underside = lower + (high - lower) * position - 0.08;
+      block(out, 'iron', x - 0.038, foundationBottom - 0.25, z - 0.038, x + 0.038, underside, z + 0.038);
+    }
+    beam(out, 'iron', [end, high + 0.84, z], [wall, high + 0.84, z], 0.053, 0.054, colors.iron);
+    block(out, 'iron', end - 0.023, high - 0.035, z - 0.026, end + 0.023, high + 0.84, z + 0.026);
     beam(out, 'iron', [start, lower + 0.84, z], [end, high + 0.84, z], 0.053, 0.054, colors.iron);
     beam(out, 'iron', [start, lower - 0.07, z], [end, high - 0.07, z], 0.07, 0.13, colors.iron);
     if (lod > 1)

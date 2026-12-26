@@ -1,16 +1,14 @@
 # Saloma Link geometry review
 
-The 69 m folded canopy spans the Klang River and both AKLEH carriageways. The bridge carries a 4 m walk, a Kampong Bharu lift and staircase, and the southeast ramp toward KLCC. The daylight finish uses silver aluminum, perforations and muted blue-green glazing.
+The canopy hangs on one bottom chord 3.8 m under the deck. Each cross section is a drop: pointed at the chord, widest above the railing, drawn to a ridge on top. The north-west mouth leans 8.5 m outward and stands 8.7 m over the deck. The skin dips to 6.1 m at the waist and rises to 13 m at the tips of three leaves that repeat each other every 8.2 m. The lower edge is cut into eight teeth between the chord and a line 1.6 m over the deck, with the truss open behind them.
 
-Six settled native views verified the canopy and ground interfaces. Roadway raycasts found 6.21 m minimum clearance under the modeled deck at the sampled lane centers. The elevations are approximate.
+The Kampung Baru platform follows the mapped outline, turned about 19 degrees against the bridge. Its deck stands 10.3 m over the street with two floors between, joined by three flights beside the lift shaft. The white girder rests on one round column 1.9 m thick. The ramp in the south-east keeps its earlier line and slope.
 
-| Runtime level | Triangles | SHA-256 |
-|---|---:|---|
-| skyline | 972 | sha256:05d3e9af8233346d593d43adfc1ccc3a1ca4367a0a6e1bf5f29f7eeb908e039e |
-| district | 3,938 | sha256:30977fc3daf1b8560fb03c5126da7410877e0f770fdadbc2809164383baa6672 |
-| street | 11,300 | sha256:a5527cf9c257e041957f506e19aec343b997067fc1378e778ae9b9c214e40791 |
-| closeup | 15,684 | sha256:11cc342370938f2452cac1db5afb2623ac887d9dcefb66962c4fb1fd9e59da7a |
+| Runtime level | Triangles |
+|---|---:|
+| skyline | 1,000 |
+| district | 3,340 |
+| street | 14,096 |
+| closeup | 26,972 |
 
-Deterministic geometry generation, imported asset hashes, scene validation and a 30-tick simulation passed.
-
-[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json)
+[Open review with sources and estimates](reference-rights/open-review.md) · [Native placement review of the earlier model](native-placement-review.json)

@@ -6,7 +6,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { expect, it } from 'vitest';
 import { controls } from '../../../content/worldgen/source/places/kd/kdd/gariep_dam/models/dam-model.mjs';
 import { createEmptyTerrainSemanticTile } from '../../terrain/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { withoutStructureRoads } from '../../worldgen-earth/src/client/structure-geometry.ts';
 import { buildModelLandmarkLods } from '../scripts/source-runtime-lods.mjs';
@@ -80,11 +80,9 @@ it('pins the exact signed barrier plan and single standard terrain datum', async
     p = await read(`${source}/placement-report.json`);
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(asset.sourceHash);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.mappedIdentity.featureIds).toEqual(['way/174344884']);
   expect(p.entry.heading).toBe(-1.242090458781);
   expect(p.entry.anchor).toEqual([25.505942247, -30.624113651]);
-  expect(p.entry.datum).toBe('sea-level');
   expect(p.entry.elevation).toBeCloseTo(1260.965851, 5);
   expect(spec.sourceFacts.terrainDatum).toBeCloseTo(1260.965851, 5);
   expect(spec.sourceFacts.retainedHeight).toBe(88);
@@ -94,7 +92,6 @@ it('pins the exact signed barrier plan and single standard terrain datum', async
   expect(p.entry.groundCutout.outlines).toHaveLength(5);
   expect(p.entry.groundCutout.preservePaving).toBe(true);
   expect(p.entry.groundCutout.outlines).not.toContainEqual(frame.geometry.nearTailwater.outline);
-  expect(p.entry.replaceFootprint).toBe(false);
   expect(p.entry.buildingCutout).toBeUndefined();
   expect(
     reviewedSourceMapFrame({

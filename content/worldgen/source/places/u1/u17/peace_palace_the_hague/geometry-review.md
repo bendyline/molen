@@ -1,9 +1,5 @@
 # Peace Palace geometry review
 
-The Neo-Renaissance palace carries an 80 m clock tower, shorter conical turret and grouped stepped gables over red brick and grey roof cladding. The public approach faces a triple-arched entrance.
+A red-brick palace with pale stone bands and steep slate roofs closes round a courtyard. The 80 m bell tower with corner turrets, open gallery and pointed cap stands at the left end of the front. A round-arched loggia, a row of tall cross windows and three rows of small dormers run between two stair turrets to a gabled pavilion with a large arched window and a smaller tower.
 
-The browser views preserve the distinctive asymmetric tower hierarchy and group of slate-colored roofs. The nearer geometry has pale window surrounds, dark glazing and stone steps.
-
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:3061583163881c5784ef2dae611891e40e03588f7b1e1cb5b2ff8c1cdbc93599`.
-
-The proposed placement remains a draft. Compare published center and front axis with surveyed immediate building outlines and landings. The front steps and courtyard grade need native terrain evidence.
+The current review, its sources and its estimates stand in [open-review.md](reference-rights/open-review.md); the visual result stands in `qa.json`.

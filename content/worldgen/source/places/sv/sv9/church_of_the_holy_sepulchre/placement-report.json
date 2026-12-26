@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.church_of_the_holy_sepulchre",
   "inputHash": "sha256:c0170dcde6c466f59e8956bbe3a3cd32f95c2952f929967832cc51845133e2db",
-  "placementHash": "sha256:0684bd4c729b7961c6d4a63c0c03e3333563f2b08e6aaf23a13c443025ff4037",
+  "sourceHash": "sha256:020fe19046fdc746e46bcad19c3b2e7c37f419373cd6e60d9519de7ba99a003e",
+  "runtimeHash": "sha256:72757dc4861384628dde33b5bfc7beef507065cb800eaeb06537126cc61d7618",
+  "placementHash": "sha256:fa01c49cad22583b5593889b26737bbaa6d7e439deec7f40573eaae92308167b",
   "entry": {
     "id": "church.of.the.holy.sepulchre",
     "title": "Church of the Holy Sepulchre",
@@ -19,7 +21,238 @@
       "wikidata": "Q187702",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -54.34,
+          -35.14
+        ],
+        [
+          -49.13,
+          -35.41
+        ],
+        [
+          -48.88,
+          -33.9
+        ],
+        [
+          -46.33,
+          -34.16
+        ],
+        [
+          -45.82,
+          -28.58
+        ],
+        [
+          -36.3,
+          -30.05
+        ],
+        [
+          -36.3,
+          -32.31
+        ],
+        [
+          -18.41,
+          -36.98
+        ],
+        [
+          -18.15,
+          -33.67
+        ],
+        [
+          -5.98,
+          -35.95
+        ],
+        [
+          -5.22,
+          -30.35
+        ],
+        [
+          10.77,
+          -32.38
+        ],
+        [
+          20.92,
+          -33.39
+        ],
+        [
+          29.82,
+          -34.16
+        ],
+        [
+          30.38,
+          -27.81
+        ],
+        [
+          49.87,
+          -29.33
+        ],
+        [
+          51.16,
+          -12.04
+        ],
+        [
+          47.14,
+          -7.78
+        ],
+        [
+          50.38,
+          -8.01
+        ],
+        [
+          51.17,
+          3.82
+        ],
+        [
+          39.55,
+          4.57
+        ],
+        [
+          41.47,
+          23.78
+        ],
+        [
+          45.89,
+          23.45
+        ],
+        [
+          47.33,
+          23.45
+        ],
+        [
+          47.88,
+          28.2
+        ],
+        [
+          44.62,
+          28.2
+        ],
+        [
+          45.11,
+          36.87
+        ],
+        [
+          32.05,
+          36.07
+        ],
+        [
+          11.21,
+          35.85
+        ],
+        [
+          10.66,
+          28.57
+        ],
+        [
+          9.25,
+          13.25
+        ],
+        [
+          3.81,
+          13.75
+        ],
+        [
+          3.56,
+          8.57
+        ],
+        [
+          -10.27,
+          9.65
+        ],
+        [
+          -10.27,
+          10.12
+        ],
+        [
+          -7.99,
+          11.64
+        ],
+        [
+          -7.72,
+          14.88
+        ],
+        [
+          -9.74,
+          16.65
+        ],
+        [
+          -9.4,
+          20.26
+        ],
+        [
+          -6.72,
+          20.99
+        ],
+        [
+          -6.45,
+          24.04
+        ],
+        [
+          -6.52,
+          24.08
+        ],
+        [
+          -6.15,
+          29.56
+        ],
+        [
+          -5.95,
+          29.63
+        ],
+        [
+          -5.95,
+          32.66
+        ],
+        [
+          -8.1,
+          34.33
+        ],
+        [
+          -7.94,
+          35.79
+        ],
+        [
+          -9.12,
+          36.13
+        ],
+        [
+          -9.13,
+          36.08
+        ],
+        [
+          -28.52,
+          37.65
+        ],
+        [
+          -27.76,
+          45.44
+        ],
+        [
+          -44.93,
+          46.73
+        ],
+        [
+          -51.01,
+          46.99
+        ],
+        [
+          -53.57,
+          13.15
+        ],
+        [
+          -51.21,
+          11.97
+        ]
+      ],
+      "basis": "The mapped church with its 37 parts and chapels, grown by 0.2 m, and the model's own plan where it reaches into the range on the south-east, whose eastern part stays. OpenStreetMap ODbL 1.0."
+    },
+    "bounds": [
+      35.22915,
+      31.77785,
+      35.23045,
+      31.77875
+    ],
     "terrainReference": {
       "anchor": [
         35.229810226,
@@ -28,16 +261,152 @@
       "modelHeight": 0,
       "basis": "NativeY0 follows retained standard viewer DEM770.4363m at anchor. Estimated0.75m church/court floor, range foundations and terrace levels are exterior approximations against coarse sloping ground."
     },
-    "bounds": [
-      35.22915,
-      31.77785,
-      35.23045,
-      31.77875
-    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261008.pmtiles",
     "note": "Exact-QID outline/current main and part polygons, mapped dome/bell height intervals and south entrance court establish approximate scale and signed facing. Untagged levels and terrain/terrace joins remain estimates. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "church.of.the.holy.sepulchre",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "church.of.the.holy.sepulchre",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 769.3,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 769.3,
+    "siteGrades": [],
+    "planM2": 6579,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.983,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1022672085",
+          "id": 35185394760917,
+          "areaM2": 5800,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663520",
+          "id": 35185394752352,
+          "areaM2": 1771,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663522",
+          "id": 35185394752354,
+          "areaM2": 684,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663516",
+          "id": 35185394752348,
+          "areaM2": 678,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663526",
+          "id": 35185394752358,
+          "areaM2": 636,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663498",
+          "id": 35185394752330,
+          "areaM2": 605,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663528",
+          "id": 35185394752360,
+          "areaM2": 424,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663523",
+          "id": 35185394752355,
+          "areaM2": 827,
+          "covered": 0.43
+        },
+        {
+          "osm": "way/1022672084",
+          "id": 35185394760916,
+          "areaM2": 827,
+          "covered": 0.43
+        },
+        {
+          "osm": "way/1022663500",
+          "id": 35185394752332,
+          "areaM2": 337,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663521",
+          "id": 35185394752353,
+          "areaM2": 250,
+          "covered": 1
+        },
+        {
+          "osm": "way/1022663519",
+          "id": 35185394752351,
+          "areaM2": 227,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184398581538,
+        "osm": "way/26492706",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 68
+      },
+      {
+        "id": 35184398581544,
+        "osm": "way/26492712",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 19
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.43,
+      "gapP95": -0.73,
+      "gapMax": -0.14,
+      "zeroMin": -5.76,
+      "zeroP50": 1.03,
+      "zeroMax": 8.63,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 771.31,
+      "groundAtAnchor": 771.31,
+      "gapP50": -1.05,
+      "gapMax": 0.37,
+      "zeroMin": -4.89,
+      "zeroP50": 1.28,
+      "zeroMax": 10.21,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Retained exact-QID outline, current main and 35 unioned exterior controls, west/east dome identity and south entrance court match. Cardinal frame keeps X east/Z south. Standard DEM770.4363m anchors nativeY0; the estimated0.75m floor and coarse west-to-east foundations/terrace joins remain exterior approximations. Actual indexed metal/tile vertices preserve mapped dome20/24 to34m intervals and bell30m relative to that floor. No bridge replacement is registered. A cutout now takes away the 38 mapped parts that the model shows, five of which stayed as plain blocks before; out of the mapped range on the south-east (way 1022672084) it cuts only the western 43 percent, on which the model stands, and the rest of that range stays."
 }

@@ -1,16 +1,7 @@
 # Teatro Municipal Alberto Saavedra Pérez geometry review
 
-The pale restored front, Doric portal and red-brick Indaburo return follow the exact retained theatre footprint. Both public approaches meet retained grade. The model leaves the neighboring chamber theatre area, streets, and Plaza Wenceslao Monrroy intact.
+The mapped outline fixes the plan. A square-on photograph of October 2023 fixes the front: bay centres, door head, ledge, window arches, cornice and stepped attic, each as a share of the mapped 18.7 m width. Street photographs of 2018 and 2026 add the lower wing, the plain Indaburo wall with pale strips over a grey base, the low tiled eaves and the present colors.
 
-Representative restored exterior. Roof, cornice and secondary openings are approximate. The crest is represented by a simple relief and the projecting main apron is fitted to viewer grade.
+Doors and plinths follow the open terrain, which climbs about 1.7 m along the front. The split between hall and wing behind the front, the roof pitch and the back wall are estimates. Flags, lanterns and carved ornament are left out.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 272 |
-| district | 599 |
-| street | 938 |
-| closeup | 1148 |
-
-Source sha256:1edfd3b58d1ce1bddb5dd37c091aa7f5bcb890abfb8bb6a7da2e8c3985c48d27. Runtime sha256:2081971366254866f46d3c5e79e7c7e8b2225a8e8fa2174e6f2e61c4c770b81a.
-
-[Native geographic placement review](native-placement-review.json)
+Current hashes, triangle counts and review states are in `qa.json` and `source.json`.

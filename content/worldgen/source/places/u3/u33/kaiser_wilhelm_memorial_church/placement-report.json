@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kaiser_wilhelm_memorial_church",
-  "inputHash": "sha256:a23e871c9fa14f5631a4b462d2f052039c8385742006dec8ff0f6d3e6a76ad5c",
+  "inputHash": "sha256:47fa05d2c7f504a8cc07cc865ccba0432be477bea8bab675e9e0a601cf3a853b",
+  "sourceHash": "sha256:6928be066ca7463592853c26d6488d54009844480ac3f9f81be7512e4a392e05",
+  "runtimeHash": "sha256:08a531d19fb2a8883163900644703681b59583f80e594438e991710af106c186",
   "placementHash": "sha256:8c42955ca46754e8e9696a55d8a6a29e5bb697ca5ba222ff13bc08fddeba8a8e",
   "entry": {
     "id": "kaiser.wilhelm.memorial.church",
@@ -177,5 +179,133 @@
     "source": "https://www.openstreetmap.org/way/24433484",
     "note": "Heading along the common podium. Y = 0 is the square, levelled at 38.0 m; the podium stands 0.64 m above it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kaiser.wilhelm.memorial.church",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kaiser.wilhelm.memorial.church",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -8.9,
+    "baseElevation": 38,
+    "groundAtAnchor": 38,
+    "siteGrades": [
+      "kaiser-wilhelm-memorial-church-square"
+    ],
+    "planM2": 2508,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.842,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 3.5,
+      "buildings": [
+        {
+          "osm": "way/15218371",
+          "id": 35184387307203,
+          "areaM2": 1016,
+          "covered": 1
+        },
+        {
+          "osm": "way/15218373",
+          "id": 35184387307205,
+          "areaM2": 543,
+          "covered": 1
+        },
+        {
+          "osm": "way/363536724",
+          "id": 35184735625556,
+          "areaM2": 446,
+          "covered": 1
+        },
+        {
+          "osm": "way/363921743",
+          "id": 35184736010575,
+          "areaM2": 233,
+          "covered": 1
+        },
+        {
+          "osm": "way/15218374",
+          "id": 35184387307206,
+          "areaM2": 205,
+          "covered": 1
+        },
+        {
+          "osm": "way/15218375",
+          "id": 35184387307207,
+          "areaM2": 202,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/364107735",
+          "id": 35184736196567,
+          "areaM2": 192,
+          "covered": 1
+        },
+        {
+          "osm": "way/363567499",
+          "id": 35184735656331,
+          "areaM2": 174,
+          "covered": 1
+        },
+        {
+          "osm": "way/15218372",
+          "id": 35184387307204,
+          "areaM2": 97,
+          "covered": 1
+        },
+        {
+          "osm": "way/363924687",
+          "id": 35184736013519,
+          "areaM2": 59,
+          "covered": 0.91
+        },
+        {
+          "osm": "way/363536723",
+          "id": 35184735625555,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/364107732",
+          "id": 35184736196564,
+          "areaM2": 32,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 38,
+      "groundAtAnchor": 38,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Tower, church, bell tower, chapel and foyer lie on their mapped outlines, which the model covers fully (overlap 0.84; the rest are low walls and a canopy round the chapel that the map lacks). The square is level at 38.0 m, no rim point stands above it and the foot runs 1.2 m into it. The podium touches no street and no other building."
 }

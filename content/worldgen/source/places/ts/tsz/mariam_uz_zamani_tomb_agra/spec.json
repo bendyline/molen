@@ -9,10 +9,10 @@
     "longitude": 77.94272,
     "latitude": 27.2153
   },
-  "visualBrief": "A square sandstone pavilion with repeated deep arches, carved façade frames, open roof terrace and raised domed corner chhatris.",
+  "visualBrief": "A low, square tomb of red sandstone and brick without a central dome: on every side a tall projecting portal with one pointed arch between three arches of different size and a pair of small arches at each corner, carved fields and buff frames, a bracketed stone eave, large octagonal chhatris with pale domes on the corners and oblong chhaparkhats over the portals.",
   "size": [
-    47.20000076293945,
-    18.199999809265137,
+    47.95000076293945,
+    20.600000381469727,
     52.5
   ],
   "actualBounds": {
@@ -22,8 +22,8 @@
       -25.200000762939453
     ],
     "max": [
-      22,
-      13.699999809265137,
+      22.75,
+      16.100000381469727,
       27.299999237060547
     ]
   },
@@ -33,19 +33,17 @@
     "origin": "Center of the mapped tomb on its local courtyard datum."
   },
   "sourceFacts": [
-    "The Archaeological Survey describes the red sandstone veneer, carved geometric relief, corner octagonal towers and open-to-sky upper cenotaph.",
-    "The historic measured plan records a square 144-foot envelope. Retained way 175659413 corroborates the plan and location."
+    "The published description gives a square building on a raised platform with stairs to the north and south, the same front and rear, and no central dome.",
+    "Each facade has a projecting centre with a pointed arch, wings of three arches and a pair of arches one over the other at each corner; a stone eave protects the wings.",
+    "Four octagonal chhatris with domes stand on the corners and four oblong, eight-pillared chhaparkhats over the middle of the sides.",
+    "The historic measured plan records a square 144-foot envelope. OpenStreetMap way 175659413 gives the same plan, 44.5 by 45.7 m.",
+    "Heights and arch widths are measured in a front view, scaled by the mapped width."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -60,9 +58,12 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Mariam-uz-Zamani_Ka_Maqbara.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tomb_Mariam-uz-Zamani.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tomb_of_Mariam-uz-Zamani.jpg",
+    "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
     "https://www.asiagracircle.in/marium-tomb-sikandra.html",
     "https://ignca.gov.in/Asi_data/84996.pdf#page=300",
-    "https://asi.nic.in/admin/whatsnew/download/1163#page=42",
     "https://www.openstreetmap.org/way/175659413"
   ],
   "geographicProposal": {
@@ -73,32 +74,32 @@
     ],
     "heading": -0.043,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W175659413",
+    "source": "https://www.openstreetmap.org/way/175659413",
     "orientationPolicy": "approximate-visualization",
     "note": "Use the retained exact tomb perimeter and surrounding legal site separately. The bare-earth retained grid slopes across the platform and requires a representative exterior transition at World Explorer grade."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The pavilion height, stone carving, inner chambers and garden furniture are representative exterior reconstructions."
+    "Heights are measured in a photograph, about half a metre either way. The carved fields are plain frames with niches; the carving itself, the inner chambers, the stairs to the roof and the garden furniture are left out."
   ],
   "qaCameras": [
     {
-      "name": "garden approach",
+      "name": "garden-approach",
       "position": [
-        34,
-        20,
-        58
+        -33,
+        4,
+        38
       ],
       "lookAt": [
-        0,
-        6,
-        0
+        -3,
+        7,
+        4
       ],
-      "fov": 46
+      "fov": 56
     },
     {
-      "name": "arcade and chhatri",
+      "name": "arcade-and-chhatri",
       "position": [
         -28,
         13,
@@ -112,7 +113,7 @@
       "fov": 45
     },
     {
-      "name": "terrace and court",
+      "name": "terrace-and-court",
       "position": [
         -36,
         40,
@@ -124,6 +125,20 @@
         0
       ],
       "fov": 48
+    },
+    {
+      "name": "southern-portal",
+      "position": [
+        7,
+        3,
+        48
+      ],
+      "lookAt": [
+        0,
+        8,
+        18
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -148,9 +163,10 @@
         "roughness": 0.86
       },
       "dome": {
-        "graph": "stone_sandstone",
+        "localRef": "palette:#ffffff",
+        "name": "dome plaster",
         "slot": "roof",
-        "roughness": 0.88
+        "roughness": 0.86
       }
     },
     "authoredLevels": {
@@ -173,9 +189,10 @@
             "roughness": 0.86
           },
           "dome": {
-            "graph": "stone_sandstone",
+            "localRef": "palette:#ffffff",
+            "name": "dome plaster",
             "slot": "roof",
-            "roughness": 0.88
+            "roughness": 0.86
           }
         },
         "errorMeters": 2.2
@@ -199,9 +216,10 @@
             "roughness": 0.86
           },
           "dome": {
-            "graph": "stone_sandstone",
+            "localRef": "palette:#ffffff",
+            "name": "dome plaster",
             "slot": "roof",
-            "roughness": 0.88
+            "roughness": 0.86
           }
         },
         "errorMeters": 1.2
@@ -212,10 +230,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8460,
-    "vertices": 16488,
+    "triangles": 17898,
+    "vertices": 34980,
     "materials": 4,
-    "bytes": 697992,
-    "sha256": "sha256:a85c6dabafbdf9199603a12f871e119691131d7a2ded29db94efebe8c2d93492"
+    "bytes": 1476852,
+    "sha256": "sha256:2d4d43ce65851f888cb8c123ed5da81f3954280795dc93b9e1544886cc3ab684"
   }
 }

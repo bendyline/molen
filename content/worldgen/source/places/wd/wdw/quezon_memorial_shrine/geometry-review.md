@@ -1,16 +1,21 @@
 # Quezon Memorial Shrine geometry review
 
-The city’s daylight photographs show three pale shafts joined by an observation level, above the rotunda and a triangular base with inset relief panels. The main north stair is divided by the lower museum entrance. The mapped southeast entrance (OSM way 563648114) locates the second stair. The current daytime geometry preview checks the revised silhouette, carved entrance positions and contrast between gray marble and the warmer angel sculptures.
+Reviewed on 2026-12-25 against the photographs of [the open-source review](reference-rights/open-review.md). The first model had pylons about twice too thick, boxes instead of angels and wings, a solid inverted pyramid instead of the lower slab, a sharp-cornered podium and stairs that ran the wrong way. It was built anew.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 958 |
-| District | 1,810 |
-| Street | 2,458 |
-| Closeup | 2,914 |
+| Part | Photographs show | Model |
+| --- | --- | --- |
+| Pylons | Four-sided, narrow outer face, wide inner face, slight taper, large marble courses | Outer face 1.5 m, inner face 2.8 to 2.3 m, depth 3.3 to 2.2 m, 35 courses |
+| Angels | Cream-gold figure on each outer face, arms down to a wreath | Head at 59.9 m, feet at 54.1 m, wreath 1.2 m wide |
+| Wings | Two upright, stepped wings per pylon with a steel lattice between them | Five feathers from 62.1 to 66 m, curved shoulder, lattice with lamp |
+| Slabs | Two triangular slabs with rims that slope inward, open between them, lower ceiling blue-green | Tops at 54.1 and 49.4 m, rims 1.1 m high |
+| Chamber | Round, plain, band near the top, narrow windows, framed door on one side | Radius 5 m, top at 15.4 m |
+| Podium | Rounded corners, sloping plinth, framed reliefs, projecting cap | Cap at 6 m, plinth 0.9 m out, 15 panels on the plain side, eight on each stair side |
+| Stairs | Flights along the wall on both sides of a block that stands out from the podium | Two pairs, block 3 m by 6.5 m as mapped |
 
-Deterministic generation, import, authored LOD checks and scene validation passed. The [daylight geometry preview](preview.png) uses source colors over a neutral ground plane. Its SHA-256 is `2fbd7bb45c94039a20c43b955a9dec97c812f50d03884c1944b7cdea545cd1a0`.
+## Uncertain
 
-The approved pose aligns the 51.1 m north edge and 43.6 m base depth to the retained named footprint. The clip covers eight mapped shrine elements, including both attached doors, with zero overlap on any independent building. The final World Explorer views show the stairs seated on the two paved approaches, with the white marble walls and warmer sculpture tones visible against the park. Commercial imagery references were removed on 2026-12-15; the base now takes the 55.6 m edge and 48.1 m depth of OSM way 5137720 and the stair toes follow the mapped entrance blocks. [Native review](native-placement-review.json) · [Map frame](map-frame.json)
+- The doors at the ends of the stair blocks are inferred from the mapped blocks.
+- The relief scenes are replaced by standing figures.
+- Heights between the lawn and the wing tips are about 0.5 m uncertain.
 
-Master hash `sha256:37199b5181b3e82048a17a4166156b26632eedc9c81b4a4be02a690260377cce`. Runtime hash `sha256:293accd6bf7bffe690ac3e8012856e4debe4a7216ef35e8e36197bf2c29da3a6`.
+The surrounding statue, flagpole, fountains and lawns are not part of the model.

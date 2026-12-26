@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.murchison_widefield_array_receiver",
+  "inputHash": "sha256:fdbb416ab7b184751d30e51d06b8d400a12a0255d6697b420536b9636523c8b4",
+  "sourceHash": "sha256:bb118ff2d71ea4edb93167d535f40e5619fb25590803d527005ff63af3274922",
+  "runtimeHash": "sha256:5cda54d393da4b22ddae764fee0a41cb9f7725ec0cbfd0e4df1a91c00646c55f",
+  "placementHash": "sha256:ea368c5b5ce3181cdb1525bbe893e50cd1a931238ef284c3359b1e2ea5303b01",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "murchison-widefield-array-receiver",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "murchison-widefield-array-receiver",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 377.83,
+    "groundAtAnchor": 377.83,
+    "siteGrades": [],
+    "planM2": 2,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "terrainZoom": 11,
+      "gapP50": -0.35,
+      "gapP95": -0.34,
+      "gapMax": -0.34,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 377.43,
+      "groundAtAnchor": 377.43,
+      "gapP50": -0.35,
+      "gapMax": -0.3,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All 16 placements of the cabinet were checked. Every foot reaches at least 0.32 m into the planet terrain and 0.25 m into the regional terrain. No mapped building or road lies in any of them, and none stands on an antenna tile. The positions are estimates: the open records give the tiles each receiver serves and the cable lengths, not the place of the cabinet, and the open map has none of them. The facing is assumed as well."
+}

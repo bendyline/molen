@@ -1,0 +1,106 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.iconsiam_riverfront_mall",
+  "inputHash": "sha256:a85a3c0828ebaf3a72d41ca227e86aaca17b5c0195ceae55d9db52b972872d9a",
+  "sourceHash": "sha256:f2df980728962b4639ab287b352dfb34c444d50e4a692e7d24a9a74305633c57",
+  "runtimeHash": "sha256:256d243d598092e4b4a338b0f05c6551ffc1dffa370e47c9f02360b019058b9e",
+  "placementHash": "sha256:735ce17e01a29bddf77cfde82dd7850ac65d1c8f85c016a5562ee49f1cd85615",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "bangkok.iconsiam.riverfront.mall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bangkok.iconsiam.riverfront.mall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 78.6,
+    "baseElevation": 4.1,
+    "groundAtAnchor": 10.86,
+    "siteGrades": [
+      "ICONSIAM public riverfront apron"
+    ],
+    "planM2": 36647,
+    "footprint": {
+      "mappedIdentity": "way/680735864",
+      "overlapIoU": 0.928,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 2.1,
+      "buildings": [
+        {
+          "osm": "way/680735864",
+          "id": 35185052824696,
+          "areaM2": 34010,
+          "covered": 1
+        },
+        {
+          "osm": "way/950299868",
+          "id": 35185322388700,
+          "areaM2": 984,
+          "covered": 0.14
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184412927785,
+        "osm": "way/40838953",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 50
+      },
+      {
+        "id": 35184617765326,
+        "osm": "way/245676494",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 98
+      },
+      {
+        "id": 35184912079409,
+        "osm": "way/539990577",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 298
+      },
+      {
+        "id": 35185744332613,
+        "osm": "way/1372243781",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 91
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.26,
+      "gapP95": -0.29,
+      "gapMax": 4.26,
+      "zeroMin": -10.81,
+      "zeroP50": -3.96,
+      "zeroMax": 1.27,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.1,
+      "groundAtAnchor": 11.17,
+      "gapP50": -5.72,
+      "gapMax": 5.01,
+      "zeroMin": -11.01,
+      "zeroP50": -3.38,
+      "zeroMax": 1.78,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "Outline and heading are right: overlap with way 680735864 is 0.928, and the river terrace meets the corrected ground at 4.1 m. The site needs a wider site grade: on the land side the open terrain still holds roofs, 7 to 15 m high as drawn, so the street walls and the corner prow stand up to 11 m deep in the ground. The river terrace beside it is drawn at about 4.2 m, and the lowest ground along the north wall reads 4.1 to 4.6 m, which supports a level of about 4.1 m under the whole mall."
+}

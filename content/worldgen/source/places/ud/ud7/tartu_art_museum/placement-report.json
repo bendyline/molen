@@ -1,0 +1,76 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tartu_art_museum",
+  "inputHash": "sha256:190631d25fb1dc4e761a8c4f310341bf2fd0e9c0bff8b997a0333133419e3e31",
+  "sourceHash": "sha256:b61028fd400c69cbc34e93e0538aeee4c3ab4af7fe98d0ab4c56427e94b62ebc",
+  "runtimeHash": "sha256:9bee3530e05ed36ab1d7f44d492efce441ef73946f31e6621d90a7e530c7af31",
+  "placementHash": "sha256:004d3fb920de519fd2c17fd6252080cf1c8e59c755aa7f7c0ce921c25d88623d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tartu-art-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tartu-art-museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 41.45,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 41.27,
+    "siteGrades": [],
+    "planM2": 449,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.797,
+      "modelOutsideMapped": 0.2,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/30236108",
+          "id": 35184402324940,
+          "areaM2": 359,
+          "covered": 1
+        },
+        {
+          "osm": "way/30224886",
+          "id": 35184402313718,
+          "areaM2": 357,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.35,
+      "gapP95": -0.25,
+      "gapMax": -0.23,
+      "zeroMin": -0.22,
+      "zeroP50": 0.13,
+      "zeroMax": 0.44,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 41.46,
+      "groundAtAnchor": 41.32,
+      "gapP50": -0.43,
+      "gapMax": -0.3,
+      "zeroMin": -0.28,
+      "zeroP50": 0.04,
+      "zeroMax": 0.38,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped house (way 30236108, 359 m²) goes and the longer building attached to it in the north stays. The model lies on the outline, overlap 0.80, centres 0.9 m apart, and reaches about 2 m beyond it on the west side. The ground is within 0.45 m of the zero level all round, and the foundation ends 0.2 to 0.6 m under it."
+}

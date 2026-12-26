@@ -11,23 +11,23 @@
     "latitude": 55.64264235
   },
   "size": [
-    96.01309967041016,
-    82.8838243484497,
-    86.00933074951172
+    96.26229095458984,
+    82.03382301330566,
+    86.57932662963867
   ],
   "actualBounds": {
     "min": [
-      -48.00654983520508,
-      -7.383824348449707,
-      -48.077213287353516
+      -48.010719299316406,
+      -8.43382453918457,
+      -47.729408264160156
     ],
     "max": [
-      48.00654983520508,
-      75.5,
-      37.9321174621582
+      48.25157165527344,
+      73.5999984741211,
+      38.849918365478516
     ]
   },
-  "visualBrief": "Roskilde Cathedral’s Gothic brick nave, paired west spires, smaller Margrete spire, rounded apse and separately roofed royal chapels.",
+  "visualBrief": "Roskilde Cathedral’s brick nave between two west towers with flared spires, the slender Margrete spire over the crossing, a two-storey ambulatory around the apse, and royal chapels with stepped, scrolled and domed roofs.",
   "nativeAxes": {
     "x": "east",
     "y": "up",
@@ -67,7 +67,7 @@
     "surfaces": {
       "brick": {
         "slot": "wall",
-        "graph": "brick_flemish",
+        "graph": "brick",
         "roughness": 0.96,
         "metallic": 0
       },
@@ -103,7 +103,7 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
+            "graph": "brick",
             "roughness": 0.96,
             "metallic": 0
           },
@@ -139,7 +139,7 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
+            "graph": "brick",
             "roughness": 0.96,
             "metallic": 0
           },
@@ -175,7 +175,7 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
+            "graph": "brick",
             "roughness": 0.96,
             "metallic": 0
           },
@@ -208,7 +208,7 @@
     }
   },
   "portableCanonicalFallbacks": [
-    "brick_flemish",
+    "brick",
     "brick_longformat",
     "stone_limestone",
     "metal_standing_seam"
@@ -797,12 +797,12 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats",
       "repeatMeters": [
-        1.44,
-        0.6
+        1.92,
+        0.9
       ]
     },
     {
@@ -834,65 +834,66 @@
     }
   ],
   "limitations": [
-    "The July 2019 exterior model covers the cathedral, attached chapels and the separately mapped open memorial enclosure. Interior details and neighboring buildings are outside scope.",
-    "The released photos document the east end and side. The opposite elevations, some chapel roof junctions and fine tracery are estimates based on the mapped envelope and heritage descriptions.",
-    "The west spires use the cathedral’s current visitor guide measurement of 75.5 metres. An older source provides a different figure. Other section heights and grade details are approximate."
+    "The model shows the exterior with all attached chapels and the open memorial octagon. The interior, the Absalon Arch and the neighboring buildings are outside its scope.",
+    "Only the 75.5 m of the west spires is a published height. All other heights were measured in photographs and may be off by one to two metres, most of all at the crossing spire.",
+    "The walls behind the chapels, the west side of the southeast wing and the east side of the banded chapel appear in no open photograph used here; their openings are estimates.",
+    "Window tracery, the statues on the scrolled gable, the portal carving and the roof hatches are simplified or left out."
   ],
-  "sourceLicense": "Original geometry under the repository license. The OpenStreetMap outlines are ODbL. Two Qualla photographs are CC0 own works by Sintakso.",
+  "sourceLicense": "Original geometry under the repository license. The OpenStreetMap outlines and building parts are ODbL. Heights and appearance were read from openly licensed photographs, listed with their authors in reference-rights/open-review.md; none is embedded.",
   "qaLodCameras": [
     {
       "name": "cathedral-skyline",
       "position": [
-        -108.89301556471098,
-        74,
-        101.58893227721025
+        -114.85559758510982,
+        66,
+        91.87051596332367
       ],
       "lookAt": [
-        1.3253911462201535,
-        25,
-        -2.87112143761305
+        -4.307017783937944,
+        24,
+        2.5396058372988266
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "cathedral-district",
       "position": [
-        -108.89301556471098,
-        74,
-        101.58893227721025
+        -114.85559758510982,
+        66,
+        91.87051596332367
       ],
       "lookAt": [
-        1.3253911462201535,
-        25,
-        -2.87112143761305
+        -4.307017783937944,
+        24,
+        2.5396058372988266
       ],
       "reviewLod": "district"
     },
     {
       "name": "cathedral-street",
       "position": [
-        -108.89301556471098,
-        74,
-        101.58893227721025
+        -114.85559758510982,
+        66,
+        91.87051596332367
       ],
       "lookAt": [
-        1.3253911462201535,
-        25,
-        -2.87112143761305
+        -4.307017783937944,
+        24,
+        2.5396058372988266
       ],
       "reviewLod": "street"
     },
     {
       "name": "cathedral-closeup",
       "position": [
-        -108.89301556471098,
-        74,
-        101.58893227721025
+        -114.85559758510982,
+        66,
+        91.87051596332367
       ],
       "lookAt": [
-        1.3253911462201535,
-        25,
-        -2.87112143761305
+        -4.307017783937944,
+        24,
+        2.5396058372988266
       ],
       "reviewLod": "closeup"
     }
@@ -901,40 +902,53 @@
     {
       "name": "rounded-east-apse-and-transept",
       "position": [
-        72.99090812133143,
-        20,
-        58.42368810357105
+        77.7392754506516,
+        26,
+        60.963965195906624
       ],
       "lookAt": [
-        20.539870863710313,
-        20,
-        5.302235839917353
+        21.644251609720985,
+        16,
+        4.418865494116163
       ]
     },
     {
       "name": "west-tower-pair-and-royal-entrance",
       "position": [
-        -96.95576893325199,
-        19,
-        -41.97116713366269
+        -125.66899707449271,
+        10,
+        -28.058923256089876
       ],
       "lookAt": [
-        -36.883900398624164,
+        -43.6200188197562,
         34,
-        -3.094816857969488
+        -5.856104350514537
       ]
     },
     {
       "name": "brick-chapels-and-margrete-spire",
       "position": [
-        58.20267770336157,
-        60,
-        -71.00315702951957
+        -35.78757471305436,
+        34,
+        104.6864341553267
       ],
       "lookAt": [
-        -4.306346528901205,
-        27,
-        -6.515779275959287
+        -9.277066768504335,
+        17,
+        11.042464950033235
+      ]
+    },
+    {
+      "name": "north-dome-and-royal-chapel",
+      "position": [
+        -73.76108824688093,
+        40,
+        -96.74348484852013
+      ],
+      "lookAt": [
+        -16.563697425049853,
+        14,
+        -13.915600152756502
       ]
     }
   ],
@@ -942,10 +956,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 16853,
-    "vertices": 50559,
+    "triangles": 15588,
+    "vertices": 46764,
     "materials": 5,
-    "bytes": 2220744,
-    "sha256": "sha256:20e619332649746546a93dd621b173983e538c4a6df820decfc824ec587b8c88"
+    "bytes": 2057508,
+    "sha256": "sha256:a4c5314b7813f186fa43577bb6fb0ae5d5c227ea0d57e3debe03808a4bb5bdf3"
   }
 }

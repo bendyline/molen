@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dali_museum_st_petersburg",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:2e5ebf54746171a11746d39465b175527cf3bd8c1b82ddf613fd960054b9b97c",
+  "sourceHash": "sha256:2347db53754b81a28d22e017445a2706daac2a7f8de3fbb8ff3318f7943a5d58",
+  "runtimeHash": "sha256:4f4141d49d952da2ebe40b8a57661d5383d00279466f2b0721ace2652b0d0b87",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:df1751050eb293f7b9f95a7dbce360d2a87381095208996add5c832992fce2b5",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/enigma-from-the-east.png",
+      "shots/glass-round-the-north-corner.png",
+      "shots/concrete-box-from-the-southwest.png",
+      "shots/roof-crest-from-above.png"
+    ],
+    "notes": "The old draft had a loose bubble on a box. The rebuilt model has the plain concrete box with its few panel joints and the blue glass that rises over the roof, bulges out of the east wall and sinks round the north corner, with the separate glass egg south of it. The glass is one closed net of triangles in dark bars, and no holes or stray faces show from any side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f11ac30c2b2353def9e1ffe14eaacb5d0f2167ec831f50562f56a3cbeab10a1b",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/enigma-from-the-east.png",
+      "shots/shared/glass-round-the-north-corner.png",
+      "shots/shared/concrete-box-from-the-southwest.png",
+      "shots/shared/roof-crest-from-above.png"
+    ],
+    "notes": "With the shared materials the concrete is an even warm grey with the drawn joints only, the panes vary from dark to mid blue, and the panes that face the sky are paler, which matches the three photographs of 2026."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:54e1cf2a5fbc944d3318f93fe94b436cbd958666ce0cd6056bb2906bd64ad128",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/enigma-from-the-east.png",
+      "medium-fi/glass-round-the-north-corner.png",
+      "medium-fi/concrete-box-from-the-southwest.png",
+      "medium-fi/roof-crest-from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The dark blue glass against the grey box stays readable from the street to the farthest view, at noon and late, in both modes. The block level uses larger panes with the same outline; the farthest level keeps the box, the crest on the roof and the bulge."
+  },
+  "captureReportHash": "sha256:df1751050eb293f7b9f95a7dbce360d2a87381095208996add5c832992fce2b5",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The Dalí Museum exterior: the concrete box, the free-form glass over the roof and round the north corner, and the glass egg",
+    "notes": "The view from the east was compared with the photographs: height of the bulge, the drop toward the north corner, the egg at two thirds of the wall and the pale crest agree. Heights of box and glass are published. The panes are even in size and do not repeat the real net; the ends of the tail and of the crest are cut a little bluntly."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three CC0 photographs of 2026 and one CC BY-SA photograph of the east side, the public-domain USGS orthophoto, OpenStreetMap for the outline and two published heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:054446291e8ffe68093f9fca4e098410fcec9e2bd15a76e5df5725080ca21445",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ab567aca0aedc795f2b5e9d59b0f6c496e835f3a261d7a34cb8c0427c97c162c",
+        "bytes": 28020,
+        "gzipBytes": 12238,
+        "triangles": 218,
+        "cpuBytes": 24280,
+        "gpuBytes": 24280,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:259abf9b12788bcec011035081e577551bc3fcabba3e2be8cef21ec036cd615f",
+        "bytes": 293104,
+        "gzipBytes": 139340,
+        "triangles": 3516,
+        "cpuBytes": 288148,
+        "gpuBytes": 288148,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:1eb7304735d949026b5d2936cd60ffd6164a161e87bae4578994f99159148cbf",
+        "bytes": 821808,
+        "gzipBytes": 381070,
+        "triangles": 9987,
+        "cpuBytes": 816824,
+        "gpuBytes": 816824,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:28c2ccce8375ec490dd21c1b3d4327f1f7a6286851a96fcbddab765da59f1a03",
+        "bytes": 880164,
+        "gzipBytes": 386913,
+        "triangles": 9987,
+        "cpuBytes": 877536,
+        "gpuBytes": 877536,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/enigma-from-the-east.png, medium-fi/glass-round-the-north-corner.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The net of panes is even and does not repeat the real one.",
+    "North and west walls are representative: no open photograph shows them closely.",
+    "The position of the glass egg is read from pictures, not from the map."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:2e5ebf54746171a11746d39465b175527cf3bd8c1b82ddf613fd960054b9b97c",
+    "sourceHash": "sha256:2347db53754b81a28d22e017445a2706daac2a7f8de3fbb8ff3318f7943a5d58",
+    "runtimeHash": "sha256:4f4141d49d952da2ebe40b8a57661d5383d00279466f2b0721ace2652b0d0b87",
+    "placementHash": "sha256:813ef68e896155e9e615f677fb4510e9caeb26bb1f69b1f19e59993009cca3ef",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "dali.museum.st.petersburg",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:90f37ff1c02251830ff78acd6a808e877913002207e789b40e84977f264b62bf",
+    "notes": "The box lies exactly on the mapped outline and the glass covers the mapped glass parts; the overlap is 0.926. No mapped road or path crosses the model and no plain building is left inside. The walls end below the ground on both terrains. The dots on the plan stand under the bulge of the glass, which hangs over the ground there; its foot is in the ground."
+  }
+}

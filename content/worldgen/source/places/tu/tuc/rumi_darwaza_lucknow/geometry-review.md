@@ -1,7 +1,7 @@
-# Rumi Darwaza review
+# Rumi Darwaza geometry review
 
-The ornate west portal, the east trio of openings, the roof chhatri and both octagonal bastions are visible in the west, east and roof views. The close west view shows the main arch as an open passage into the three east bays. The national survey's 34.37 m overall height and the district's approximately 60 ft principal arch gave the vertical proportions. The lime-plastered wings, arch profiling, widths and relief use interpreted medium-fi dimensions. The scene uses shared lime-plaster and sandstone graphs, with a local dark tint for niches. [National survey, Table 1 and Annexure VI](https://nma.gov.in/showfile.php?lang=1&level=1&lid=1425&ls_id=1163&nma_type=0#page=16) · [Lucknow district description](https://lucknow.nic.in/tourist-place/rumigate/)
+The model was rebuilt on 2026-12-24. The first draft had a plain block with a flat pointed arch and closed walls; the half dome, the leaves round the arch, the open galleries and the stepped east side were missing.
 
-The deterministic source rebuilt to `sha256:7e79260371d8bef5fc215e6dd5d27a49481660d7dc4fad34f84f4fec9c87d097`. All four runtime tier hashes were checked. The skyline, district, street and closeup levels contain 552, 3,226, 6,954 and 6,954 triangles. The views show the same two-sided gateway silhouette from the simplified and detailed levels.
+The placement was a draft with an estimated heading. It is now set on the mapped outline.
 
-The Earth draft uses the district's site point and a provisional street-axis heading from a geotagged eastern street view. The national survey and OSM feature agree with the district identity. The current World Explorer fixtures do not supply local vectors and elevations for Lucknow. Register the gate's surveyed street profile and prove through-road clearance at both portal faces before approving the placement. [Site controls](site-reference.json)
+Sources, measurements and estimates are in the [open review](reference-rights/open-review.md).

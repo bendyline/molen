@@ -1,0 +1,97 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ritz_london",
+  "inputHash": "sha256:021fcae640c531d45d5d7e229b53f2b5aa0007fbf38f4668757c97c631c1d56a",
+  "sourceHash": "sha256:2cb454445dc1cd721276825e30cd2f607026b59d4e4f0ef74d45c54b309b768e",
+  "runtimeHash": "sha256:b58cc7b563284f22429447ec4a9d1ead92369b16dc4a0b99c5850bee1fe9a162",
+  "placementHash": "sha256:a287de244a896156022dce9bd50b226620b3f9b8aafd5e17654674c1eba05f12",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ritz-london",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ritz-london",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -143.2,
+    "baseElevation": 18.7,
+    "groundAtAnchor": 18.23,
+    "siteGrades": [],
+    "planM2": 2701,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.924,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/26706806",
+          "id": 35184398795638,
+          "areaM2": 2497,
+          "covered": 1
+        },
+        {
+          "osm": "way/726983094",
+          "id": 35185099071926,
+          "areaM2": 541,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376342930,
+        "osm": "way/4254098",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184539147907,
+        "osm": "way/167059075",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 90
+      },
+      {
+        "id": 35184552248499,
+        "osm": "way/180159667",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 76
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.69,
+      "gapP95": -1.2,
+      "gapMax": -1.1,
+      "zeroMin": -0.02,
+      "zeroP50": 0.69,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.92,
+      "groundAtAnchor": 18.78,
+      "gapP50": -1.91,
+      "gapMax": -0.83,
+      "zeroMin": -0.18,
+      "zeroP50": 0.46,
+      "zeroMax": 1.57,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped hotel, way/26706806 (2,497 m2), now goes; the model covers all of it. Overlap 0.92, centers 0.4 m apart; the arcade cornice at the Green Park end and the canopy on Arlington Street reach a few meters beyond the outline. The house behind the hotel (way/726983094, 4%) and the rest of the block stay. The sidewalk of Piccadilly runs under the open arcade for 90 m, as in reality. The Piccadilly front, which looks north-west, stands within 0.07 m of the ground. The site falls to the south, so the foundation shows up to 1.3 m along the court and the park side, and it ends at least 1.1 m in the ground (0.83 m on the regional terrain)."
+}

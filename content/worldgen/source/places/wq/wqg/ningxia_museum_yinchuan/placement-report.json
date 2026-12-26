@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ningxia_museum_yinchuan",
+  "inputHash": "sha256:9de65a6fa82e9e2a5421b88a1c5b3056288dd376d501d2f7402ba82a8bd1bd92",
+  "sourceHash": "sha256:e583e0d2f247932155723b53d25789ccf58e172e446246bb075592ffebc2ab3d",
+  "runtimeHash": "sha256:241851e3d19ded609437a9d0d91ce2573b77221e17aace005ef340b2100af70f",
+  "placementHash": "sha256:454eeafb8f7eeed75c518020ec1928210d2cb48a06780743a3e6f10ec54e7c72",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ningxia.museum.yinchuan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ningxia.museum.yinchuan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -95,
+    "baseElevation": 1113.03,
+    "groundAtAnchor": 1110.76,
+    "siteGrades": [],
+    "planM2": 8864,
+    "footprint": {
+      "mappedIdentity": "way/334447456",
+      "overlapIoU": 0.986,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/334447456",
+          "id": 35184706536288,
+          "areaM2": 8746,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.42,
+      "gapP95": -1.57,
+      "gapMax": -1.57,
+      "zeroMin": -0.43,
+      "zeroP50": 1.18,
+      "zeroMax": 4.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls match the four mapped edges of way 334447456 with an overlap of 0.986; the rest of the difference is the steps. No road crosses the model and no part of the rim floats. The sampled ground differs by about 4 m between the west and the east side, so the east steps are longer than the west ones. The named front looks south, as the sun in the photograph suggests; the map has no entrance tags to confirm it."
+}

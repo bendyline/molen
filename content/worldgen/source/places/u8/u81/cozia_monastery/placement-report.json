@@ -1,0 +1,107 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cozia_monastery",
+  "inputHash": "sha256:844cfbc9070160cf4afd7e736b97e56603814a65b4d230863ab9eb3ab7e498d0",
+  "sourceHash": "sha256:d668805ea1a297cabbd10b592a442c8bb425284b419c0cfd0472e773b948cc25",
+  "runtimeHash": "sha256:bb42023b6f3707a54a1fb96698ad05482dc2e436322190d72f8c41e4b17d4feb",
+  "placementHash": "sha256:b07fa81951b8c7c1ed2b176bb8875ad740e1e7ab406aeacd01683884c8c1c751",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cozia-monastery",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cozia-monastery",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 32.1,
+    "baseElevation": 286.75,
+    "groundAtAnchor": 281.7,
+    "siteGrades": [],
+    "planM2": 2643,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.795,
+      "modelOutsideMapped": 0.2,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "way/210776187",
+          "id": 35184582865019,
+          "areaM2": 1801,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/210647258",
+          "id": 35184582736090,
+          "areaM2": 323,
+          "covered": 1
+        },
+        {
+          "osm": "way/783610165",
+          "id": 35185155698997,
+          "areaM2": 28,
+          "covered": 1
+        },
+        {
+          "osm": "way/783610164",
+          "id": 35185155698996,
+          "areaM2": 27,
+          "covered": 1
+        },
+        {
+          "osm": "relation/10884433",
+          "id": 52776569017681,
+          "areaM2": 26,
+          "covered": 1
+        },
+        {
+          "osm": "way/783610166",
+          "id": 35185155698998,
+          "areaM2": 23,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184641706871,
+        "osm": "way/269618039",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.71,
+      "gapP95": -3.73,
+      "gapMax": -3,
+      "zeroMin": -4.73,
+      "zeroP50": 10.19,
+      "zeroMax": 14.9,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 288.48,
+      "groundAtAnchor": 280.84,
+      "gapP50": -6.99,
+      "gapMax": -0.7,
+      "zeroMin": -3.58,
+      "zeroP50": 10.91,
+      "zeroMax": 17.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Church, ranges and both towers lie on their mapped outlines, overlap 0.795 and offset 1 m; the surplus is roof edge, court paving, buttresses and bank. The long building to the southeast stays clear. A footpath crosses the court for 7 m. All feet end at least 3.0 m below the planet terrain and 0.7 m below Terrarium terrain, and nothing floats. The foot of the bank ends short of the mapped river. At the west ends of the ranges the open terrain stands above the floor and covers lower windows."
+}

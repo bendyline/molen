@@ -1,16 +1,14 @@
 # Museo de los Niños geometry review
 
-The yellow neo-Gothic façade, circular crenellated towers, axial forecourt and radial wings occupy the retained former penitentiary. The forecourt stair meets the displayed terrain. The public steps and adjacent independent building remain mapped, and the auditorium, gallery and other activities keep their independent site identities.
+The castle front stands on the mapped rectangle, 33.5 m wide, with two slim towers in dark red crowns, a pointed stone portal, two rows of pointed windows and pale bands. An earlier version showed this rectangle as a low forecourt with two thick towers behind it; open photographs show the castle there. The wings keep the mapped outline and their relation to the old observation point, now under a small dark dome.
 
-Representative public exterior. Roof profiles, window repeat, tower arcs and step dimensions are approximate. The connected halls keep the mapped building’s external organization.
+The wall with the auditorium gate stands outside the mapped outline and is placed by eye. Roof ridges, eaves and windows of the rear wings are estimates.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 952 |
-| district | 3677 |
-| street | 15294 |
-| closeup | 15510 |
+| skyline | 1,000 |
+| district | 3,999 |
+| street | 12,520 |
+| closeup | 14,112 |
 
-Source sha256:0f9490c90cb77161d8fbb40a8edf8b0b7a74d70ff0e997131d9d25a98b9578b0. Runtime sha256:69190cf926628fa000738bd6553f276c9516798109479f0c3c8201e2f56e5f38.
-
-[Native geographic placement review](native-placement-review.json)
+[Native geographic placement review](native-placement-review.json) (made for the earlier version of the recipe).

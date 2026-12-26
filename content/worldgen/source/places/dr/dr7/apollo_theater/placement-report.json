@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.apollo_theater",
+  "inputHash": "sha256:cffdcbd5be828b4601810486510b0387f6dee7202b37ceb1e261a31e343c91a3",
+  "sourceHash": "sha256:c955ab94fd0d90bebc334d191e67a28e090bd50df6108b9e0e1d26d3eea0e691",
+  "runtimeHash": "sha256:f2be8d45b8b1e1acceb5fa93edf7975dd797f44dcbc273fb950390b06146e099",
+  "placementHash": "sha256:acdd3ddba9e30b1fbc0049bd5901acffe25ad24cbe395402864adda75b149c3a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "apollo-theater",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "apollo-theater",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -31.1,
+    "baseElevation": 8.7,
+    "groundAtAnchor": 8.75,
+    "siteGrades": [],
+    "planM2": 1500,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.942,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/271798914",
+          "id": 35184643887746,
+          "areaM2": 1413,
+          "covered": 1
+        },
+        {
+          "osm": "way/900837223",
+          "id": 35185272926055,
+          "areaM2": 906,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/271798755",
+          "id": 35184643887587,
+          "areaM2": 564,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184724267966,
+        "osm": "way/352179134",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.07,
+      "gapP95": -3,
+      "gapMax": 3.54,
+      "zeroMin": -0.22,
+      "zeroP50": -0.07,
+      "zeroMax": 0,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.73,
+      "groundAtAnchor": 8.74,
+      "gapP50": -3.04,
+      "gapMax": 3.61,
+      "zeroMin": -0.28,
+      "zeroP50": -0.04,
+      "zeroMax": 0.07,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "The mapped theater, way/271798914 (1,413 m2, 20 m), now goes; the model covers all of it. Overlap 0.94, centers 1.2 m apart: the narrow front, the long hall and the wide rear part lie on the mapped L-shape. The two neighbors that touch it (1%) stay. The front stands on the 125th Street building line; the marquee reaches over the sidewalk. The only red dots (5% of the rim, up to 3.54 m) are this marquee over the western entrance, open below as it should be. Everywhere else the base meets the ground within 0.22 m and the foundation goes about 3 m down, on both terrains."
+}

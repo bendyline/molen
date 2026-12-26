@@ -6,35 +6,36 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 9.70685,
-    "latitude": 4.0642
+    "longitude": 9.7068734,
+    "latitude": 4.0641891
   },
-  "visualBrief": "Twelve-meter recycled metal figure on a pedestal · Raised left arm lifting a globe · Right arm bent with hand near the hip",
+  "visualBrief": "Scrap-metal man on a round concrete plinth, balancing on his right leg · Left shin tucked behind the standing leg, bent knee on a light pillar of masks · Left arm bent over the head to a pole with a wire globe, right fist at the hip · White clock face, silver chest collar and belt on nearly black car parts",
   "size": [
-    3.6600000858306885,
-    12.519999980926514,
-    2.8165502548217773
+    6.130162715911865,
+    14.808282673358917,
+    5.599999904632568
   ],
   "actualBounds": {
     "min": [
-      -1.8300000429153442,
-      -0.5199999809265137,
-      -1.4082751274108887
+      -3.330162763595581,
+      -0.800000011920929,
+      -2.799999952316284
     ],
     "max": [
-      1.8300000429153442,
-      12,
-      1.4082751274108887
+      2.799999952316284,
+      14.008282661437988,
+      2.799999952316284
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal front of the figure",
-    "origin": "Building center at assumed grade"
+    "front": "+Z is the way the figure faces, along the south-west path of the roundabout",
+    "origin": "Plinth centre at paving level"
   },
   "sourceFacts": [
-    "Doual’art identifies the twelve-meter recycled-metal work by Joseph Francis Sumégné, first installed in 1996 and formally inaugurated in 2007.",
-    "Published scholarly reference describes the raised left arm with globe, bent right arm and weight carried by the right foot."
+    "Doual'art names Joseph-Francis Sumégné as the artist, 1996 as the year and 12 m as the height of the work.",
+    "Open photographs of 2009 and 2013 show the figure from the front, both sides and the back; joints, limb widths, globe and plinth were solved from five of them.",
+    "The figure stands in the middle of the Deïdo roundabout, between four mapped lawns, and looks along the south-west path."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -57,68 +58,84 @@
   "referencePages": [
     "https://doualart.org/portfolio/la-nouvelle-liberte-de-sumegne/",
     "https://www.explore-vc.org/en/objects/sumegne-nouvelle-liberte.html",
-    "https://mapcarta.com/N2061315571",
-    "https://whc.unesco.org/en/statesparties/cm/"
+    "https://commons.wikimedia.org/wiki/Category:La_Nouvelle_Libert%C3%A9",
+    "https://www.openstreetmap.org/node/2061315571"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      9.70685,
-      4.0642
+      9.7068734,
+      4.0641891
     ],
-    "heading": 0,
+    "heading": -0.8,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N2061315571",
+    "source": "https://www.openstreetmap.org/node/2061315571",
     "orientationPolicy": "approximate-visualization",
-    "note": "The location is the monument node on Rond-Point Deïdo. Determine actual facing and original plinth grade before activation."
+    "note": "The anchor is the middle of the four mapped lawns (OpenStreetMap ways 457307797 to 457307800), 2.7 m from the monument node 2061315571; an open aerial photograph shows the plinth within half a metre of that point. The figure looks along the south-west path: from there the photographs show it from the front with the church tower of Deïdo behind it."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The outer pose is stylized, with original illustrative metal plates rather than replica found components. Exact plinth cross-section and monument azimuth remain pending."
+    "The welded car parts are shown as plain plates, bars and discs in a fixed pattern; they do not copy single pieces.",
+    "The mapped lawns give the scale within about 7 percent; the figure is set to the published 12 m above a 2 m plinth.",
+    "The plinth was painted white for a time in 2013; the model shows it as bare weathered concrete."
   ],
   "qaCameras": [
     {
-      "name": "figure-and-raised-globe",
+      "name": "front-from-the-path",
       "position": [
-        12,
-        11.4,
-        17
+        -1.2,
+        2.4,
+        22
       ],
       "lookAt": [
-        0,
-        5.4,
-        0
+        -0.3,
+        6.9,
+        -0.5
       ],
-      "fov": 46
+      "fov": 44
     },
     {
-      "name": "scrap-metal-construction",
+      "name": "bent-knee-and-pillar",
       "position": [
-        6,
-        7.2,
-        10
+        11,
+        3,
+        14
       ],
       "lookAt": [
-        0,
-        6.8,
-        0
+        -0.3,
+        6.9,
+        -0.5
       ],
-      "fov": 46
+      "fov": 44
     },
     {
-      "name": "asymmetric-rear-view",
+      "name": "back-and-raised-foot",
       "position": [
-        -14,
-        10,
-        -15
+        2,
+        2.6,
+        -23
       ],
       "lookAt": [
-        0,
-        5.8,
-        0
+        -0.3,
+        6.9,
+        -0.5
       ],
-      "fov": 46
+      "fov": 44
+    },
+    {
+      "name": "face-and-chest",
+      "position": [
+        2,
+        9.6,
+        6.5
+      ],
+      "lookAt": [
+        -0.4,
+        9.3,
+        -1
+      ],
+      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -130,22 +147,19 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.88
+        "roughness": 0.9
       },
       "steel": {
         "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.71
+        "roughness": 0.72,
+        "metallic": 0.05
       },
-      "panels": {
+      "bright": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.72
-      },
-      "globe": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.68
+        "roughness": 0.5,
+        "metallic": 0.08
       }
     },
     "authoredLevels": {
@@ -155,22 +169,19 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "steel": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.72,
+            "metallic": 0.05
           },
-          "panels": {
+          "bright": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72
-          },
-          "globe": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.5,
+            "metallic": 0.08
           }
         },
         "errorMeters": 2.2
@@ -181,22 +192,19 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "steel": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.72,
+            "metallic": 0.05
           },
-          "panels": {
+          "bright": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72
-          },
-          "globe": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.5,
+            "metallic": 0.08
           }
         },
         "errorMeters": 1.2
@@ -207,10 +215,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2212,
-    "vertices": 4480,
+    "triangles": 17920,
+    "vertices": 38340,
     "materials": 3,
-    "bytes": 190252,
-    "sha256": "sha256:3b83061f5fd6204c6a9460641cd2f2aa4efaf18792f86629a4c254e85a95aa59"
+    "bytes": 1597740,
+    "sha256": "sha256:031f8e8b835b01e2c8e2648d7c8e3bf7476e9321977ecb95c2b1fc143890a7ea"
   }
 }

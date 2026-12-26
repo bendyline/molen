@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.baku_crystal_hall",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:225857545b1b19b6cd3dc446cdb2b61a34600b6f5895b428f05a4014c753abb3",
+  "sourceHash": "sha256:8447705eb742c1db8502625329905e0116b3b64ce903fe1da18cb364bebd00b8",
+  "runtimeHash": "sha256:b7776b1796aa4a422b939f27a56d73adf0b353bc9aea14287303c31796b432cb",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:603d44f5184e1bee09a72298c32034dc65694f2faf9de44114a135dd687bdef5",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/city-side.png",
+      "shots/folded-diamonds.png",
+      "shots/crown-and-roof.png"
+    ],
+    "notes": "The view from the city side repeats the daylight photograph: a low crown of equal peaks, diamonds that touch at their side points, valleys between them that fold back to the roof, and red wall in the openings at the ground. From the plaza the valley fold down the middle of each diamond, the sloping seams and the pale edges are clear. The turntable shows a closed ring without holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:90c19721adb140aca22ce5da019670417febca07211f558e50215fef2c5b6180",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/city-side.png",
+      "shots/shared/folded-diamonds.png",
+      "shots/shared/crown-and-roof.png"
+    ],
+    "notes": "With the shared materials the mesh is a warm gray, lighter on the sunny half of each fold and dark on the other, as in the photographs. The pale membranes beside the openings lie in shade and look olive gray. The red wall and the glass entrances behind them stay visible."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f0c0c7b32adfc8ac43c3621cdd4c259d015cf3da182f9c4a8906b27bd78dfbad",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/city-side.png",
+      "medium-fi/folded-diamonds.png",
+      "medium-fi/crown-and-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the diamonds, seams and roof vents are clear at noon and late, in both modes. The skyline level drops the seams and the vents but keeps all 36 peaks and the pale edges. No jump in outline shows between the levels."
+  },
+  "captureReportHash": "sha256:603d44f5184e1bee09a72298c32034dc65694f2faf9de44114a135dd687bdef5",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The hall with its ring of 36 folded diamonds, openings, red wall, roof and paved apron",
+    "notes": "Size and height are published, the plan is the mapped one, and the folds follow a photograph of 2026. The number of folds rests on a count of one half and on the published number of panels. Which openings have doors is a regular pattern, not a survey."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four openly licensed photographs on Wikimedia Commons, published size and panel count, and the OpenStreetMap outline. The first draft's pages without an open licence were not used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:c140955e5e5c9d94f2d89c52b84b72c21240644ffcf2be8b32b2ed7094d84cb0",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:69af06c7657db5a4a1392d9cce2a324e15a908b2b10579b9972edc5a32936da9",
+        "bytes": 88444,
+        "gzipBytes": 22886,
+        "triangles": 1000,
+        "cpuBytes": 83616,
+        "gpuBytes": 83616,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4683c9783928fba582e286cccb642184551527c235e9c9633c71a508f2df41d6",
+        "bytes": 329836,
+        "gzipBytes": 74082,
+        "triangles": 4000,
+        "cpuBytes": 323880,
+        "gpuBytes": 323880,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:105c9a0d71eaf566b0c6616854a7c02d88fb60e37255f05c5bf3f10267f9b825",
+        "bytes": 708156,
+        "gzipBytes": 169040,
+        "triangles": 8852,
+        "cpuBytes": 702192,
+        "gpuBytes": 702192,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ed22efb6a12604839bd9d932623926eeaa585fef11f45f14817c56df9d202ace",
+        "bytes": 765624,
+        "gzipBytes": 181541,
+        "triangles": 8852,
+        "cpuBytes": 762792,
+        "gpuBytes": 762792,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/city-side.png, shots/shared/folded-diamonds.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The mesh is drawn opaque; in reality one can see the wall through it.",
+    "The lights of the night shows and the letters on the lawn are left out.",
+    "The pattern of doors is regular."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:225857545b1b19b6cd3dc446cdb2b61a34600b6f5895b428f05a4014c753abb3",
+    "sourceHash": "sha256:8447705eb742c1db8502625329905e0116b3b64ce903fe1da18cb364bebd00b8",
+    "runtimeHash": "sha256:b7776b1796aa4a422b939f27a56d73adf0b353bc9aea14287303c31796b432cb",
+    "placementHash": "sha256:6af37616105b0fa0c2acdf55467c4d63752036ad24b31a38ac73a8e28187c674",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "baku.crystal.hall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:701adb5397630f862bbe2d05a6cf9abfb0996cb7afc8168c2a76aa3b9f6b3f82",
+    "notes": "The arena fills its mapped outline, and the folded skin ends just inside the ring of footways that the map shows round it. The mapped plain building is replaced, and the covered walkway from the east now meets the wall under the folds. The base goes into the ground on both terrains and no rim point floats. The open terrain is up to about 1.8 m higher than the plaza in places, so some feet of the diamonds stand a little in the ground."
+  }
+}

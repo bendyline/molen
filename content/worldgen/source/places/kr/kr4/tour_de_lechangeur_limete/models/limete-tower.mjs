@@ -1,4 +1,4 @@
-/** The four concrete shafts, tiered observation petals and existing Limete viaduct. */
+/** The four concrete shafts, tiered observation petals between them and existing Limete viaduct. */
 import { beam, loft, normalFor, radialRing } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
@@ -18,6 +18,7 @@ const wingTop = rgb('c2b8a3');
 const soffit = rgb('8a8478');
 const ochre = rgb('c7a169');
 const rails = rgb('caae77');
+const crownYellow = rgb('d2aa58');
 const shade = rgb('444942');
 const deck = rgb('5d5b51');
 const metal = rgb('888a79');
@@ -35,49 +36,50 @@ function face(out, slot, points, tint, direction) {
   quad(out, slot, points, n, tint);
 }
 
+// Shaft centres, beam pitch and crown measured in the open photographs, scaled to 150 m.
+const SPREAD = 3.85;
+const SHAFT_TOP = 110.7;
+const BEAMS = [9.4, 26.1, 42.8, 59.5, 76.2];
+
 function shaft(out, detail) {
-  for (const x of [-3.33, 3.33]) {
-    for (const z of [-3.33, 3.33]) {
-      profile(out, 'body', [x, z], [[4.48, 2.67], [104.5, 2.28], [114.78, 2.24]], detail.shaft, concrete);
-      if (detail.level > 1) {
-        const sign = Math.sign(x);
-        box(out, 'body', [x + sign * 2.18 - .075, 6.05, z - .37], [x + sign * 2.18 + .075, 111.4, z + .37], soffit);
-      }
-    }
-  }
-  for (const y of [26.8, 45.5, 62.5, 79.4, 93.42, 108.35]) {
-    box(out, 'body', [-3.82, y, -1.84], [3.82, y + 2.0, 1.84], soffit);
-    if (detail.level) box(out, 'body', [-1.86, y + .09, -3.83], [1.86, y + 1.95, 3.83], concrete);
+  for (const x of [-SPREAD, SPREAD]) for (const z of [-SPREAD, SPREAD])
+    profile(out, 'body', [x, z], [[4.48, 2.5], [88, 2.2], [SHAFT_TOP, 2.15]], detail.shaft, concrete);
+  // Deep tie beams between neighbouring shafts; the sky shows through the bays between them.
+  for (const y of BEAMS) for (const s of [-1, 1]) {
+    box(out, 'body', [-SPREAD, y - 2.5, s * SPREAD - .55], [SPREAD, y + 2.5, s * SPREAD + .55], soffit);
+    box(out, 'body', [s * SPREAD - .55, y - 2.5, -SPREAD], [s * SPREAD + .55, y + 2.5, SPREAD], soffit);
   }
 }
 
+// [centre distance, lower radius, rim radius, bottom height] of the three petal tiers.
+const PETALS = [[6.4, 1.55, 2.35, 89.2], [7.2, 2.5, 3.35, 95.4], [8.3, 2.95, 4.0, 101.6]];
+const CUP = 4;
+
 function crown(out, detail) {
-  const origin = [0, 0];
-  profile(out, 'body', origin, [[90.1, 2.75], [95.4, 4.23], [111.6, 3.98], [115.5, 3.38]], detail.shaft, concrete);
-  for (const azimuth of [Math.PI / 4, 3 * Math.PI / 4, 5 * Math.PI / 4, 7 * Math.PI / 4]) {
-    const x = Math.cos(azimuth), z = Math.sin(azimuth);
-    for (const [i, y] of [92.35, 100, 107.65].entries()) {
-      const center = [x * (6.9 + .38 * i), z * (6.9 + .38 * i)];
-      const radius = 3.84 + i * .42;
-      profile(out, 'body', center, [[y - 2.09, radius * .57], [y, radius * .75], [y + 3.2, radius]], detail.cup, ochre, false);
-      profile(out, 'shade', center, [[y + 3.18, radius * .89], [y + 5.29, radius * .89]], detail.cup, shade, false);
-      profile(out, 'body', center, [[y + 5.23, radius], [y + 5.8, radius]], detail.cup, ochre, false);
-      if (detail.level > 1) {
-        for (let k = 0; k < detail.cup; k += 2) {
-          const a = (2 * Math.PI * k) / detail.cup;
-          const u = center[0] + Math.cos(a) * radius * .925, v = center[1] + Math.sin(a) * radius * .925;
-          tube(out, 'metal', [u,y+3.35,v], [u,y+5.25,v], .052, rails, 4);
-        }
+  profile(out, 'body', [0, 0], [[88, 3.7], [109.2, 3.7]], detail.level ? 12 : 6, soffit);
+  // One stack of petals in front of each gap between the shafts.
+  for (let k = 0; k < 4; k++) {
+    const x = [1, 0, -1, 0][k], z = [0, 1, 0, -1][k];
+    PETALS.forEach(([d, low, rim, y], i) => {
+      const at = [x * d, z * d];
+      if (detail.level) profile(out, 'body', at, [[y - (i ? .35 : 1.2), low * .6], [y, low], [y + CUP, rim]], detail.cup, crownYellow);
+      else profile(out, 'body', at, [[y, low], [y + CUP, rim]], detail.cup, crownYellow);
+      if (i === 2) return;
+      const [dNext, lowNext] = PETALS[i + 1];
+      const m = (d + dNext) / 2 - .1;
+      profile(out, 'shade', [x * m, z * m], [[y + CUP - .05, lowNext * .86], [y + CUP + 2.2, lowNext * .86]], detail.cup, shade, false);
+      if (detail.level > 1) for (let j = 0; j < detail.cup; j += 2) {
+        const a = (2 * Math.PI * j) / detail.cup, r = lowNext * .86 + .05;
+        const u = x * m + Math.cos(a) * r, v = z * m + Math.sin(a) * r;
+        tube(out, 'metal', [u, y + CUP, v], [u, y + CUP + 2.1, v], .07, rails, 4);
       }
-    }
+    });
   }
-  profile(out, 'body', origin, [[113.4, 2.3], [117.7, 1.47], [127.5, 1.16]], detail.cup, concrete);
-  profile(out, 'metal', origin, [[124.0, .97], [130.4, .76], [150, .51]], detail.cup, ochre);
-  if (detail.level) {
-    for (const [x, z] of [[.97,.97], [.97,-.97], [-.97,.97], [-.97,-.97]]) {
-      tube(out, 'metal', [x,114.23,z], [x,129.2,z], .21, metal, 6);
-      beam(out, 'metal', [x,115.0,z], [0,121.0,0], .17, .17, metal);
-    }
+  // A thick mast of even width rises from a cluster of four shorter tubes on steel legs.
+  profile(out, 'metal', [0, 0], [[109, 1.15], [150, 1.15]], detail.level ? Math.min(detail.cup, 14) : 5, crownYellow);
+  for (const [x, z] of [[1.95, 0], [0, 1.95], [-1.95, 0], [0, -1.95]]) {
+    profile(out, 'metal', [x, z], [[detail.level ? 116.6 : 110, .85], [127.6, .85]], detail.level ? Math.min(detail.cup, 12) : 4, crownYellow);
+    if (detail.level) for (const s of [-.45, .45]) tube(out, 'metal', [x + (z ? s : 0), 109, z + (x ? s : 0)], [x + (z ? s : 0), 116.8, z + (x ? s : 0)], .16, metal, 4);
   }
 }
 
@@ -108,7 +110,7 @@ function wingsOfBase(out, detail) {
     }
     const toe = (t, side) => {
       const [x, , z] = edge(t, side);
-      return [x, -1.52 + (-.65 + profile.at(-1)) * t - footingDip * 4*t*(1-t), z];
+      return [x, -2.3 + (-3.0 + profile.at(-1)) * t - footingDip * 4*t*(1-t), z];
     };
     for (let i = 0; i < slices; i++) {
       const a = i / slices, b = (i + 1) / slices;
@@ -154,7 +156,7 @@ function viaduct(out, detail) {
         if (detail.level && rise > 1.05) {
           const bridge = at(t, outer, -.49);
           const pier = (spread, y) => [bridge[0] + direction[0]*spread, y, bridge[2] + direction[2]*spread];
-          const arc = [pier(3.0,h-1.9), pier(1.23,h+.21), pier(.02,h+.67*rise), pier(-.48,top-.45)];
+          const arc = [pier(3.0,h-3.4), pier(1.23,h+.21), pier(.02,h+.67*rise), pier(-.48,top-.45)];
           for (let k = 1; k < arc.length; k++) beam(out,'body',arc[k-1],arc[k],1.37,.87,ochre);
         }
         if (detail.level > 1) {
@@ -179,6 +181,6 @@ function build(out, detail) {
 }
 
 export const buildSkyline = outward((out) => build(out,{ level:0, shaft:6, cup:4, base:12 }), { grade: -7, maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out,{ level:1, shaft:10, cup:9, base:24 }), { grade: -7, maxTriangles: 4000 });
+export const buildDistrict = outward((out) => build(out,{ level:1, shaft:8, cup:8, base:22 }), { grade: -7, maxTriangles: 4000 });
 export const buildStreet = outward((out) => build(out,{ level:2, shaft:14, cup:14, base:38 }), { grade: -7 });
 export const buildCloseup = outward((out) => build(out,{ level:3, shaft:19, cup:22, base:55 }), { grade: -7 });

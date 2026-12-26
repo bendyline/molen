@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.palacio_das_esmeraldas_goiania",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3e97e83a7704aa3bcab177ece221757e4542996027af752f30de6bf89f49c359",
+  "sourceHash": "sha256:fd5306adbaa702f3f9e131f321ba6228bd87fc501708ca335be82920b2895583",
+  "runtimeHash": "sha256:3d277e0c208d0538bbb26960d1ed332a784f5ff0c1a85a3bcc39ad5e3f686850",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2540dcf2cf8e315eb42942314b50c3317c17bd3fff29c5c149005f7ee00302e0",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/civic-front.png",
+      "shots/court-from-above.png",
+      "shots/rear-and-west-wing.png"
+    ],
+    "notes": "The front matches the 2008 square-on photograph: a long green block with two thin ledges, a raised middle parapet with a framed panel, dark three-part lights over the entrance, wide windows near the middle and small ones toward the right end, and a low gallery on broad piers with steps in the middle opening. The turntable shows closed walls and roofs from all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ed395d1699b495218909daae55f241b3bbd8d8952961ca4d2389553aba82e321",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/civic-front.png",
+      "shots/shared/court-from-above.png",
+      "shots/shared/rear-and-west-wing.png"
+    ],
+    "notes": "With the shared materials the walls keep their green plaster in three shades, the roofs are grey, the pool blue and the entrance steps pink-brown, as in the photographs."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4e08b0d4bdebd1c8eb841434cc7fb4b804fb35786742f80617f43fe9c81f6da5",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/civic-front.png",
+      "medium-fi/court-from-above.png",
+      "medium-fi/rear-and-west-wing.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Green block, white windows and low gallery name the palace at street and block distance, at noon and late, in both modes. In the transition frames the mass and ledges stay the same; balusters and window posts drop out in order, and the skyline level keeps the front windows and the piers."
+  },
+  "captureReportHash": "sha256:2540dcf2cf8e315eb42942314b50c3317c17bd3fff29c5c149005f7ee00302e0",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Palace block, court with pool, pillared gallery with two arms, side wings and rear corner rooms",
+    "notes": "Arrangement, window rhythm, parapet, balcony, pool and gallery follow open photographs from 1940 to 2026 over the mapped outline. Heights are proportions from a photograph. Rear windows and the west wing are by rule."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Ten open photographs on Wikimedia Commons (public domain and CC BY-SA 4.0), OpenStreetMap for the outline, open terrain for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:1ec2966624e3b7cdc97c2a1449f6b1a46d34feba21e76659196aeece9e438d38",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c6678508d8f8ca81bf519eea44f6a7b737c9b5a9f6b8bedd3fa6b192c5f13035",
+        "bytes": 64612,
+        "gzipBytes": 10572,
+        "triangles": 798,
+        "cpuBytes": 63180,
+        "gpuBytes": 63180,
+        "errorMeters": 3.25,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:47fc18af4b18cb935cb898bc477526774b7846581be3bea831c176bd841dadb3",
+        "bytes": 139260,
+        "gzipBytes": 27575,
+        "triangles": 1724,
+        "cpuBytes": 132024,
+        "gpuBytes": 132024,
+        "errorMeters": 1.65,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ef8075dbdd438adb853567ad778de33aefed45f5f6b382181d441f14a451162b",
+        "bytes": 242748,
+        "gzipBytes": 44240,
+        "triangles": 3058,
+        "cpuBytes": 235500,
+        "gpuBytes": 235500,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5f9b3a52399ca9b7dfe0f24303757b3ce2f0ac3079138c2d666cc9cb49702d72",
+        "bytes": 375908,
+        "gzipBytes": 68182,
+        "triangles": 4416,
+        "cpuBytes": 372600,
+        "gpuBytes": 372600,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/civic-front.png, shots/shared/court-from-above.png, shots/shared/rear-and-west-wing.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The level of palace and forecourt is a site grade drawn from open elevation data and a photograph, not surveyed ground.",
+    "Heights are photograph proportions, not measurements.",
+    "Rear walls and the triangular west wing are simplified. The bust in the court and the planting are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3e97e83a7704aa3bcab177ece221757e4542996027af752f30de6bf89f49c359",
+    "sourceHash": "sha256:fd5306adbaa702f3f9e131f321ba6228bd87fc501708ca335be82920b2895583",
+    "runtimeHash": "sha256:3d277e0c208d0538bbb26960d1ed332a784f5ff0c1a85a3bcc39ad5e3f686850",
+    "placementHash": "sha256:fca5cc401f161d0f8258607cb649a3dc63090de7ec37edff477c7ad19e8d5169",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "palacio.das.esmeraldas.goiania",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:41a5b2897eba6e9493b81ac03349fc23e99a7d99dc9526f16a9b54206cacd31d",
+    "notes": "The plan keeps to the palace's part of relation 7086480, whose other parts stay as separate buildings; the tool compares with the whole relation, hence its overlap of 0. The front with its two curved arms faces the square, and no road or other building lies inside. A site grade sets palace and forecourt level at 771.7 m, 0.28 m below the entrance floor on every side, where the open terrain stood up to 3.3 m above it at the east wing and 1 to 1.8 m below it at the west wing. The walls reach 2.27 m into the ground, and 2.18 m as the viewer draws it."
+  }
+}

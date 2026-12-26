@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.atalaya_castle_us",
+  "inputHash": "sha256:f21acc191957433114b4d5c9088ebb5c391007de9fa77ae2f9fb7aead5c71336",
+  "sourceHash": "sha256:844c9a6b1f27f06917b744afa6b4e74d61879a2033ac2638587620bb90d9a652",
+  "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
+  "placementHash": "sha256:2b34e358deb7cf2c4a41c7f63e6f9f29a11088788c9791aeb7ecb8d0005ba9a2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "atalaya-castle-us",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "atalaya-castle-us",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 48.4,
+    "baseElevation": 0.69,
+    "groundAtAnchor": 0.53,
+    "siteGrades": [],
+    "planM2": 1839,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.801,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/108704349",
+          "id": 35184480793181,
+          "areaM2": 1097,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/119660302",
+          "id": 35184491749134,
+          "areaM2": 182,
+          "covered": 1
+        },
+        {
+          "osm": "way/119660299",
+          "id": 35184491749131,
+          "areaM2": 180,
+          "covered": 1
+        },
+        {
+          "osm": "way/461957978",
+          "id": 35184834046810,
+          "areaM2": 48,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.03,
+      "gapP95": 0.18,
+      "gapMax": 0.5,
+      "zeroMin": 0,
+      "zeroP50": 0.15,
+      "zeroMax": 0.31,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0.7,
+      "groundAtAnchor": 0.59,
+      "gapP50": 0.03,
+      "gapMax": 0.45,
+      "zeroMin": 0.01,
+      "zeroP50": 0.11,
+      "zeroMax": 0.24,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The four ranges round the two courts lie on ways 108704349, 119660299, 119660302 and 461957978 (overlap 0.80, centers 1.4 m apart); all four now go. The overlap is low because the covered walk with its water tower and the thin court walls are in the model and not on the map. No road crosses the plan and nothing else is mapped near. The ground is flat, 0 to 0.3 m below the model's zero, but the walls go only 0.12 m down: half of the rim ends just at the ground, the south corner and the covered walk stay 0.15 to 0.24 m above it, and the low steps on the east 0.5 m (both terrains). That is within the error of this terrain, so the contact is not proved; a footing 0.5 m deeper would settle it."
+}

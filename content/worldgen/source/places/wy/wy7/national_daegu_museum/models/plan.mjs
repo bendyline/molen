@@ -1,4 +1,4 @@
-// Exact retained museum outline and local east entrance controls.
+// Mapped museum outline (OSM way 405955548) in model metres, and the entrance measured in an open photograph.
 export const outline = [
   [26.298, 28.9587],
   [-56.6605, 28.9587],
@@ -23,22 +23,23 @@ export const outline = [
   [47.8142, 24.2468],
   [26.2084, 24.2602],
 ];
+// Walls go 0.3 m and more below the lowest ground along the rim.
 export const footing = -2.7;
-export const stair = {
-  x: [-27, -21, -15, -9, -3],
-  footZ: 43,
-  deck: 2.57,
-  stairs: 11,
-  profile: [-0.6681, -0.3101, 0.0555, 0.4457, 0.8448],
+/** Heights above the museum floor. */
+export const levels = { floor: 2.57, brick: 11, roof: 13 };
+/** The entrance stands in the middle of the projecting east front. */
+export const entrance = {
+  centre: -15,
+  lower: { half: 9.2, top: 3.9 },
+  upper: { half: 13.05, floor: 4.6, lintel: 6.6, top: 7.1 },
+  columns: [-5.85, -1.95, 1.95, 5.85],
+  piers: [-9.7, 9.7],
 };
-export const ramp = { x0: -3, x1: 34, z0: 32.55, z1: 36.4, deck: 2.57, toes: [3.4283, 3.3681] };
-export const apron = {
-  z: [43, 45.15, 47.3, 49.45, 51.6],
-  profile: [
-    [-0.6681, -0.3101, 0.0555, 0.4457, 0.8448],
-    [-0.7315, -0.3881, -0.0252, 0.365, 0.7588],
-    [-0.7629, -0.4662, -0.1059, 0.2844, 0.6746],
-    [-0.7942, -0.5177, -0.1862, 0.2037, 0.5939],
-    [-0.8256, -0.549, -0.2642, 0.1095, 0.4461],
-  ],
+/** Forecourt, central steps and the two paved slopes beside them, down to the mapped edge of the grounds. */
+export const forecourt = {
+  half: 13,
+  front: 60,
+  steps: { half: 3.75, foot: 71, count: 16 },
+  slopes: { half: 9.75, foot: 74 },
+  toe: -1.3,
 };

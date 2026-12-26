@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cathedral_basilica_most_holy_trinity_onitsha",
+  "inputHash": "sha256:0b24530c421d53e9e058b41ee55cf209e43906457de12eba70e54fe6c2ca2f7a",
+  "sourceHash": "sha256:c5acef5b0dc89cd4a8ddf9b2c45e34842a7dd920514fa425f13884ecc11ea750",
+  "runtimeHash": "sha256:16ec62bd70920ef5e14013027bcded38957a2d44c554890396ac68e40553b562",
+  "placementHash": "sha256:1a151a77e30cc5390410e6748ef2b1e5ace25a9290644809b825699bf14e803f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "onitsha.holy.trinity.basilica",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "onitsha.holy.trinity.basilica",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -99.2,
+    "baseElevation": 42.46,
+    "groundAtAnchor": 42.8,
+    "siteGrades": [
+      "Cathedral Basilica of the Most Holy Trinity, Onitsha, court and apron"
+    ],
+    "planM2": 2506,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.824,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/669486591",
+          "id": 35185041575423,
+          "areaM2": 2200,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.54,
+      "gapP95": -2.03,
+      "gapMax": -2.01,
+      "zeroMin": -0.34,
+      "zeroP50": -0.34,
+      "zeroMax": 1.49,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 42.46,
+      "groundAtAnchor": 42.8,
+      "gapP50": -3.54,
+      "gapMax": -2.01,
+      "zeroMin": -0.34,
+      "zeroP50": -0.34,
+      "zeroMax": 1.49,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Checked again after the rebuild, the place itself is unchanged. The church stands on its mapped outline (way 669486591), overlap 0.824, centre 0.2 m off, with the tower towards the campus road in the west; the outer aisles reach about 4 m past the mapped sides, because the photographs show them wider. A site grade sets the court level at 42.8 m round the sides and the apse, just under the modelled paving, so the foot of the rear walls is free. In front the ground falls to the foot of the red steps. No part of the rim floats: the walls reach at least 2.0 m into the ground on both terrains. No road and no generic building lies inside."
+}

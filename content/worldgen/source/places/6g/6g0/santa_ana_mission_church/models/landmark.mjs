@@ -107,6 +107,15 @@ function ruinedRun(out, a, b, heights, width, seed, level) {
     }
 }
 
+function stairGround(u, v) {
+  const { origin, spacing, values } = site.stairGround;
+  const x = (u - origin[0]) / spacing;
+  const z = (v - origin[1]) / spacing;
+  const i = Math.floor(x);
+  const j = Math.floor(z);
+  return lerp(lerp(values[j][i], values[j][i + 1], x - i), lerp(values[j + 1][i], values[j + 1][i + 1], x - i), z - j);
+}
+
 function stairs(out, level) {
   const [lowLeft, lowCenter, lowRight] = traces.stairLip;
   const [highLeft, highCenter, highRight] = traces.stairHead;
@@ -130,8 +139,8 @@ function stairs(out, level) {
         c = high + curve(k),
         d = high + curve(t);
       const wear = (i) => (level < 2 ? 0 : (variation(i + step * 23) - 0.48) * 0.074);
-      const y = ground(u, a) + 0.25 + 0.023 * step + wear(i),
-        z = ground(v, b) + 0.25 + 0.023 * step + wear(i + 1);
+      const y = stairGround(u, a) + site.stairGround.treadAtLipM + site.stairGround.treadIncrementM * step + wear(i),
+        z = stairGround(v, b) + site.stairGround.treadAtLipM + site.stairGround.treadIncrementM * step + wear(i + 1);
       const p0 = W(u, y, a),
         p1 = W(v, z, b),
         p2 = W(v, z + 0.03, c),
@@ -139,7 +148,7 @@ function stairs(out, level) {
       const col = mix(brown, pale, 0.45 + 0.41 * variation(i * 2 + step * 7));
       tri(out, 'slab', p0, p3, p2, col);
       tri(out, 'slab', p0, p2, p1, col);
-      quad4(out, 'rubble', p0, p1, W(v, z - 0.32, b), W(u, y - 0.32, a), mix(col, dark, 0.37));
+      quad4(out, 'rubble', p0, p1, W(v, z - site.stairGround.riserSkirtM, b), W(u, y - site.stairGround.riserSkirtM, a), mix(col, dark, 0.37));
       if (level > 1 && variation(i + step * 11) > 0.6) {
         const split = (u + v) * 0.5 + variation(i) * 0.12;
         const off = (y + z) * 0.5 + 0.034;

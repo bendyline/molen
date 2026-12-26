@@ -16,6 +16,6 @@ Replica clock tower225ft/68.58m follows reconstruction designer STV, consistent 
 
 Gangways fixed representative poses without boats, detached pontoons/dock equipment or tide animation. Interiors, western train-shed/platform roofs, neighboring baggage/YMCA/Pullman buildings, plaza/streets, flags/temporary signs/construction excluded. No reference pixels redistributed.
 
-Independent USGS1m bare-earth terrain retained unchanged; hydroflattened water is not seabed/tide survey. Marine pile embedment and other host terrain compatibility unverified. Footprint replacement disabled.
+Independent USGS1m bare-earth terrain retained unchanged; hydroflattened water is not seabed/tide survey. Marine pile embedment and other host terrain compatibility unverified. The quay between plaza and slips and the outer walls of the low rooms go 2.4m below the plaza, into the ground or the river. The placement clears the mapped station under the model with a cutout; the mapped train sheds and buildings to the west stay.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hoboken_terminal`. Add `--check` to verify exact regeneration. 63999 triangles; 8 materials; no embedded photographs.

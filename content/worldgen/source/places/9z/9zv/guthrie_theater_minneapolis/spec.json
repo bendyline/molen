@@ -9,36 +9,47 @@
     "longitude": -93.25539,
     "latitude": 44.97823
   },
-  "visualBrief": "Large dark blue industrial theatre masses with a cylindrical roof housing and a prominent cantilevered viewing bridge.",
+  "visualBrief": "Midnight-blue metal theater: a big round drum over a glazed ground floor, with a hollow of louvers and a red banner at the entrance, a windowless slab with thin slots, a taller square tower with an amber glass box standing out of it, a covered bridge that reaches 53 m towards the river and ends in a stepped terrace, a second bridge over the street, and two dark sign masts.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is a provisional river-facing side. Verify the bridge projection relative to the street and Mississippi riverfront."
+    "origin": "Point in the mapped building between the round stage and the slab, at the level of the sidewalk on South 2nd Street",
+    "note": "Local +Z faces South 2nd Street, to the southwest; the endless bridge runs to -Z, towards the Mississippi. +X is southeast, +Y is up."
   },
   "sourceFacts": {
-    "modelScope": "current Minneapolis Guthrie Theater and attached Endless Bridge"
+    "towerTopMeters": 51.6,
+    "slabTopMeters": 35.1,
+    "drumTopMeters": 27.2,
+    "endlessBridgeRoofMeters": 24.3,
+    "mastTopsMeters": [
+      53.9,
+      76.9
+    ],
+    "modelScope": "Theater with the endless bridge and the bridge over South 2nd Street"
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.jeannouvel.com/en/projects/theatre-guthrie/",
-    "https://www.guthrietheater.org/visit/",
-    "https://www.architecturalrecord.com/ext/resources/archives/backissues/2006-08.pdf#page=113",
-    "https://www.guthrietheater.org/about/our-spaces/",
-    "https://mapcarta.com/W129937715",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/129937715",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_CentralMissRiver_4_B22/ept.json",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://www.flickr.com/photos/dalecruse/53182015255",
+    "https://www.flickr.com/photos/warrenlemay/51781452584",
+    "https://www.flickr.com/photos/warrenlemay/51781654205",
+    "https://www.flickr.com/photos/warrenlemay/51781694470",
+    "https://www.flickr.com/photos/warrenlemay/51781461699",
+    "https://www.flickr.com/photos/dalecruse/53179222173"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -93.25539,
       44.97823
     ],
-    "heading": 0,
+    "heading": -0.5454,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/129937715",
     "sourceDocument": "site-reference.json",
-    "note": "Exact named building way marks the current riverfront Guthrie complex. Earlier sites and neighboring mills are separate."
+    "note": "OpenStreetMap way 129937715 names the theater and fixes its plan. Its long walls lie at 58.75 degrees in the map, which gives the heading. Local +Z is the front to South 2nd Street; the endless bridge points the other way, to the river."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,35 +61,30 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "blue": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "metal": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.83
+            "roughness": 0.42
           },
-          "rib": {
+          "trim": {
             "slot": "trim",
-            "graph": "metal_corrugated",
-            "roughness": 0.85
+            "graph": "metal_painted",
+            "roughness": 0.6
           },
-          "roof": {
+          "membrane": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.82
-          },
-          "ground": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.94
-          },
-          "structure": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.9
+            "graph": "membrane",
+            "roughness": 0.91
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23
+            "roughness": 0.2
           }
         }
       }
@@ -87,105 +93,115 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The portraits on the ground floor and the season programme on the board are left out; their boards are plain.",
+    "The southeast side of the tower and the southeast side of the endless bridge are left without openings, because no open photograph of them was found.",
+    "Slots on the river side of the lower block are placed by eye."
   ],
   "qaCameras": [
     {
-      "name": "industrial-masses-and-bridge",
+      "name": "street-corner",
       "position": [
-        79,
-        42,
-        116
+        -67,
+        3,
+        64
       ],
       "lookAt": [
-        0,
-        19,
-        0
-      ],
-      "fov": 46
-    },
-    {
-      "name": "endless-bridge-at-grade",
-      "position": [
-        36,
-        7,
-        65
-      ],
-      "lookAt": [
-        2,
+        -14,
         17,
-        4
+        24
       ],
-      "fov": 55
+      "fov": 56
     },
     {
-      "name": "theater-roof-and-cantilever",
+      "name": "river-side-of-the-drum",
       "position": [
         -73,
-        84,
-        -98
+        2,
+        -47
       ],
       "lookAt": [
-        0,
-        25,
-        0
+        -22,
+        16,
+        2
       ],
-      "fov": 47
+      "fov": 56
+    },
+    {
+      "name": "endless-bridge-and-amber-box",
+      "position": [
+        -48,
+        46,
+        -118
+      ],
+      "lookAt": [
+        6,
+        22,
+        -14
+      ],
+      "fov": 42
+    },
+    {
+      "name": "street-front",
+      "position": [
+        10,
+        6,
+        130
+      ],
+      "lookAt": [
+        4,
+        24,
+        30
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    115.89999771118164,
-    49.720001220703125,
-    121.3849983215332
+    100.72999954223633,
+    79.9000015258789,
+    132.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -58.79999923706055,
-      0,
-      -40.20000076293945
+      -47.72999954223633,
+      -3,
+      -67.4000015258789
     ],
     "max": [
-      57.099998474121094,
-      49.720001220703125,
-      81.18499755859375
+      53,
+      76.9000015258789,
+      65
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1108,
-    "vertices": 2138,
-    "materials": 6,
-    "bytes": 93972,
-    "sha256": "sha256:1bf691526257112f5cff429e8a42f639c925c4a863d9742b130d2d35b91b2b34"
+    "triangles": 7265,
+    "vertices": 14819,
+    "materials": 5,
+    "bytes": 623872,
+    "sha256": "sha256:91c4f4fdf5ee1d62de786e7a9879077a7feb22efea8b9d1171cc2ada2c4a8c52"
   }
 }

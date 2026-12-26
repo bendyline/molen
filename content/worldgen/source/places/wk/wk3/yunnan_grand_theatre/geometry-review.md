@@ -1,16 +1,20 @@
 # Yunnan Grand Theatre geometry review
 
-The three independently mapped theatre halls anchor the folded roof forms and northwest entrance. The circular plinth and recessed forecourt stair meet the retained ground. The theatre footprint mask preserves the neighboring Provincial Museum and surrounding routes.
+Reviewed on 2026-12-25 against the photographs of [the open-source review](reference-rights/open-review.md). The first model showed a bronze brim on leaning props over a plain glass ring. No photograph shows that building, only its round plan and its three crowns were right. The model was built anew.
 
-Representative exterior. The crown heights and glazing remain approximate. The width and shape of the stair are fitted to the retained forecourt grade.
+| Part | Photographs show | Model |
+| --- | --- | --- |
+| Skirt | White blocks in staggered rows with dark gaps, smooth stone edge, low point at both sides, high at the flanks | Rows of 1.02 m, 200 blocks a row, low point 7.8 m, flanks 20.6 m |
+| Arch | Part of the skirt, 22 m high, wide soffit that narrows the opening inward | Opening 80 m wide in front and 66 m wide behind, soffit 10 m deep |
+| Drum | Dark glass with vertical fins, dense below a stepped line, sparse above | Same, top at 21.9 m |
+| Court | Colonnade that curves away from the plaza, tall glass, small openings under the cornice | Circle of 38.4 m radius, 14 columns, beam at 13 m, cornice at 16.5 m |
+| Roof edge | Silver louvres that rise from the cornice | Same, 150 ribs |
+| Crowns | Faceted mound with a light grid; red in 2017, tan since 2018 | Tan, 35.4 m over the main hall, 29.4 m over the side halls |
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 809 |
-| district | 3733 |
-| street | 11629 |
-| closeup | 11629 |
+## Uncertain
 
-Source sha256:1222b4325b6e6d23764f27a1a591d4e0bdf04b0a8e706e2b79853d9df737de84. Runtime sha256:88e6bcaa3cfcc0b85527a1ae25aa9a948b969fc986d1f43105d6e06306aef6a3.
+- Heights are about 5 percent uncertain.
+- No open photograph shows the rear.
+- The side crowns are only partly visible.
 
-[Native geographic placement review](native-placement-review.json)
+[native-placement-review.json](native-placement-review.json) describes the site as it was checked with the first model.

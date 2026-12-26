@@ -1,5 +1,9 @@
 # Palazzo della Civiltà Italiana
 
-Giovanni Guerrini, Ernesto Lapadula and Mario Romano designed this exhibition palace in EUR, Rome. The exterior model depicts four equal pale travertine elevations, six rows of nine recessed arches on each face, raised podium and broad opposing ceremonial stairs.
+Giovanni Guerrini, Ernesto Lapadula and Mario Romano designed this exhibition palace in the EUR district of Rome.
 
-The 68 m figure describes the complete composition. Published height readings vary by base datum. Shell height and ceremonial podium are separately modeled from the visible proportions. Survey the finished floor and the opposite stairs before choosing a terrain datum. The crown has an unlettered stone fascia.
+The model shows the tower, its podium and the stairs on both sides. All four sides are alike: six rows of nine round arches in front of open galleries, and a tall attic with a three-line inscription. Twenty-eight figures stand in the arches of the ground floor. Four groups of a youth with a rearing horse stand beside the stairs. The long stair on the west side leads down to the lower square.
+
+The plan follows the mapped outline and the mapped stairs. The heights of the rows come from open photographs fitted to that plan. The published total height of 68 m includes the podium.
+
+Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).

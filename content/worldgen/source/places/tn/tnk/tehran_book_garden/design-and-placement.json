@@ -2,10 +2,13 @@
   "title": "Tehran Book Garden",
   "wikidataId": "Q5956532",
   "module": "book-garden.mjs",
-  "anchor": [51.43197, 35.75223],
+  "anchor": [
+    51.43197,
+    35.75223
+  ],
   "heading": -1.2344573184933312,
-  "headingBasis": "The native building polygons (OSM way 843754146 and its mapped parts) fix the existing west-southwest-facing local frame. The long public gallery faces the garden and lake. The main Culture Path crosses it approximately 80 m north of the anchor.",
-  "brief": "A long glazed garden gallery on the Abbasabad hillside. Pale angular steps and planted roof wedges on either side of the broad central stair support the public Culture Path. Twin pale rooftop shafts mark the crossing.",
+  "headingBasis": "The mapped building outline (OSM way 843754146 with its parts) fixes the frame. The long glass gallery faces the lake in the west-southwest. The Culture Path crosses the building about 80 m north of the anchor.",
+  "brief": "Two long halls set into the Abbasabad hillside under one gently sloping roof garden, divided by the Culture Path. On the road side pale stepped ramps climb to the roof between folded green hollows with leaning glass fronts; a sharp glazed prow ends the building at each end, and a glass gallery faces the lake. A two-stage, sand-coloured cinema block and twin shafts stand out above the roof.",
   "facts": {
     "publishedWestFacadeLengthMeters": 550,
     "publishedWestFacadeHeightMeters": 13,
@@ -15,39 +18,89 @@
     "openingYear": 2017,
     "projectedNativeFootprintLengthMeters": 485.995,
     "nativeReplacementIds": [
-      35185215842978, 35185256040710, 35185215841535, 35185215841546, 35185215841548
+      35185215842978,
+      35185256040710,
+      35185215841535,
+      35185215841546,
+      35185215841548
     ]
   },
   "limits": [
-    "The architect’s 550 m describes the full curving west frontage. The retained native building envelope projects approximately 486 m in the local frame.",
-    "The published west gallery façade is 13 m high. Roof terraces, glazing mullions, theater and rooftop shafts are modeled from the architect’s sections and completed photographs at medium fidelity.",
-    "The regional bare-earth dataset establishes the local profile. The central stairs and landings follow the completed photographs and drawings; the roof-to-grade wings and roof skylights are evenly spaced by a generic rule along the mapped roof.",
-    "The building exterior and immediate Culture Path circulation are covered. The artificial lake, National Library, separate pavilion and broader cultural grounds remain in the native scene."
+    "The mapped outline is about 485 m long. The published 550 m follows the bends of the lake front.",
+    "Plan, garden slopes and shafts follow the open map; roof heights, skylights, roof lawns of the northern half, cinema and shafts are measured from one open aerial photograph of 2016, about one metre either way near the camera and two metres at the far end.",
+    "The glass gallery on the lake side is not visible in the open photographs. It is drawn plain with the published height of about 13 m.",
+    "The steel frames with cooling machines beside the Culture Path, terraces with loose steps on the southern roof, planting and lamps are left out. The lake, the pavilion and the grounds stay on the native map."
   ],
   "cameras": [
     {
-      "name": "whole-west-gallery",
-      "position": [-145, 181, 330],
-      "lookAt": [-28, 7, 25],
-      "fov": 54
+      "name": "north-end-from-the-air",
+      "position": [
+        -324,
+        75,
+        -73
+      ],
+      "lookAt": [
+        -190,
+        10,
+        2
+      ],
+      "fov": 50
     },
     {
-      "name": "roof-gardens-and-culture-path",
-      "position": [80, 145, -265],
-      "lookAt": [-27, 7, 23],
-      "fov": 55
+      "name": "ramps-and-green-hollows",
+      "position": [
+        -196,
+        19,
+        -62
+      ],
+      "lookAt": [
+        -163,
+        9,
+        -8
+      ],
+      "fov": 62
     },
     {
-      "name": "west-glass-and-stair",
-      "position": [18, 19, 146],
-      "lookAt": [44, 5, 51],
-      "fov": 55
+      "name": "culture-path-and-cinema",
+      "position": [
+        -112,
+        11,
+        -76
+      ],
+      "lookAt": [
+        -35,
+        11,
+        -6
+      ],
+      "fov": 62
     },
     {
-      "name": "west-culture-path-landing",
-      "position": [-92, 4.75, 104],
-      "lookAt": [-80, 6.4, 69],
+      "name": "lake-side-and-stairs",
+      "position": [
+        -118,
+        13,
+        146
+      ],
+      "lookAt": [
+        -72,
+        7,
+        48
+      ],
       "fov": 58
+    },
+    {
+      "name": "southern-roof",
+      "position": [
+        238,
+        46,
+        -92
+      ],
+      "lookAt": [
+        92,
+        2,
+        -6
+      ],
+      "fov": 50
     }
   ],
   "terrain": {
@@ -56,6 +109,6 @@
     "datum": "sea-level",
     "evidence": "native-placement-review.json"
   },
-  "mapSource": "https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers",
+  "mapSource": "https://www.openstreetmap.org/way/843754146",
   "state": "approved-preview"
 }

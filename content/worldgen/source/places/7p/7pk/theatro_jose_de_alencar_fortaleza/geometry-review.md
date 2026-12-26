@@ -1,11 +1,7 @@
-# Theatro José de Alencar exterior review
+# Theatro José de Alencar · Geometry review
 
-The open court separates the square-facing masonry foyer from the richly framed iron theater. The geometry uses original small ornament patterns and retains the independent entrances.
+Rebuilt 2026-12-24. The plan follows the mapped parts: street building, courtyard with side wings, hall, stage tower and rear block, each with its mapped height. The courtyard is open to the sky, with two storeys of iron galleries on its sides. Every solid faces outward.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The foundation reaches below the lowest terrain along the walls. The steps of the porch start at the level of the street.
 
-Source hash sha256:9a86a6a18967c268466db9c0b64afd59bf1962f58f4fb39cb847e3e7ac9cab84
-
-Staged runtime hash sha256:6de73ff896d431973a6af5920c61808325bf21bc943d56dd22715ba82510fa9b
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Not modelled: the garden east of the building and its annexes, the lettering on the great arch, and the inside of the hall.

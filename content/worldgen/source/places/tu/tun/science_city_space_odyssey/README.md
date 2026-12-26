@@ -1,9 +1,9 @@
 # Science City Space Odyssey
 
-Space Theatre’s buff dome has two oblique terracotta bands. An open orange frame rises above the north garden beside the low cream pavilion.
+The Space Theatre of Science City, Kolkata: a smooth buff dome with two dark bands around a leaning axis, set into a cream pavilion whose roof swings up beside it. A tall red parabolic arch on pairs of slanting struts spans the north garden. An open porch leads to the Dynamotion Hall, which is not part of the model.
 
-The map gives an exterior dome diameter of approximately 31 m. The published 23 m measurement is for the internal screen. Exterior wall heights and canopy geometry follow the contractor photographs; the pavilion ends where the mapped footprint widens into the Dynamotion Hall.
+The mapped outline gives the plan, and six cameras solved on openly licensed photographs give every height. The published 23 m is the inner projection surface; the dome outside follows the mapped circle of about 31 m.
 
-The standalone scene uses shared Molen surfaces. The placement is scoped to the theatre and northern pavilion, beside the Dynamotion Hall. See the [site reference](site-reference.json) and [geometry review](geometry-review.md).
+[Open review](reference-rights/open-review.md) · [Site reference](site-reference.json) · [Geometry review](geometry-review.md)
 
 `node content/worldgen/source/places/tu/tun/science_city_space_odyssey/models/generate.mjs`

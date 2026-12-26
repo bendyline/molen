@@ -112,7 +112,6 @@ it('reconstitutes the individual palace with its signed south entrance and uncha
   for (const [x, z] of linderhofControls.outline)
     expect(linderhofControls.geometryControls.floor - linderhofGroundY(x, z)).toBeGreaterThan(0.2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(963);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(1);

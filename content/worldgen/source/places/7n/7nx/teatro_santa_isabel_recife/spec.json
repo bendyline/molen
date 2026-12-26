@@ -1,217 +1,209 @@
 {
-  "id": "teatro_santa_isabel_recife",
-  "assetId": "molen.worldgen.structure.teatro_santa_isabel_recife",
-  "title": "Teatro de Santa Isabel",
-  "category": "neoclassical theatre",
-  "collectionName": "Urban areas 101–200",
-  "quality": "medium-fi",
-  "referenceCoordinate": {
-    "longitude": -34.87839,
-    "latitude": -8.0607
-  },
-  "visualBrief": "Rose-pink and pale stone classical theatre with three semicircular entry arches, paired columns, triangular pediment and a long pitched terra-cotta auditorium roof.",
-  "nativeAxes": {
-    "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z is the photographed tripartite portico toward Praça da República. A nearby city survey point at the public approach anchors a provisional south-facing heading. The center comes from the named theatre building way."
-  },
-  "sourceFacts": {
-    "opened": 1850,
-    "nationalListedYear": 1949
-  },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
-  "referencePages": [
-    "https://www2.recife.pe.gov.br/servico/teatro-de-santa-isabel",
-    "https://objdig.ufrj.br/21/teses/720789.pdf#page=145",
-    "https://casavogue.globo.com/Arquitetura/noticia/2022/03/9-teatros-brasileiros-para-voce-conhecer.html",
-    "https://parcerias.recife.pe.gov.br/wp-content/uploads/2024/11/2024.11.11_PCR_SEPE_BICICLETAS_APENDICE-I-DO-CEC_Localizacao-das-Estacoes.pdf#page=8",
-    "https://mapcarta.com/W372260331"
-  ],
-  "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      -34.87839,
-      -8.0607
-    ],
-    "heading": 0.08,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/W372260331",
-    "sourceDocument": "site-reference.json",
-    "note": "Local +Z is the photographed tripartite portico toward Praça da República. A nearby city survey point at the public approach anchors a provisional south-facing heading. The center comes from the named theatre building way. Pending native viewer footprint, terrain contact and overlap review."
-  },
-  "runtimeLodOverlay": {
-    "level": "skyline",
-    "module": "content/worldgen/source/places/7n/7nx/teatro_santa_isabel_recife/models/geometry.mjs",
-    "export": "buildSkyline",
-    "errorMeters": 5,
-    "surfaces": {
-      "wall": {
-        "graph": "plaster_lime",
-        "slot": "wall",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "trim": {
-        "graph": "stone_limestone",
-        "slot": "trim",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "base": {
-        "graph": "stone_ashlar",
-        "slot": "foundation",
-        "roughness": 0.92,
-        "metallic": 0
-      },
-      "roof": {
-        "graph": "tile_flat",
-        "slot": "roof",
-        "roughness": 0.88,
-        "metallic": 0
-      },
-      "inset": {
-        "localRef": "palette:#ffffff",
-        "name": "muted green theatre glazing and doors",
-        "slot": "window",
-        "roughness": 0.52,
-        "metallic": 0.03
-      }
-    },
-    "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 2,
-        "surfaces": {
-          "wall": {
-            "graph": "plaster_lime",
-            "slot": "wall",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "trim": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "base": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.92,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "tile_flat",
-            "slot": "roof",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "inset": {
-            "localRef": "palette:#ffffff",
-            "name": "muted green theatre glazing and doors",
-            "slot": "window",
-            "roughness": 0.52,
-            "metallic": 0.03
-          }
-        }
-      }
-    }
-  },
-  "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
-  "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
-  ],
-  "qaCameras": [
-    {
-      "name": "front-overview",
-      "position": [
-        65,
-        42,
-        81
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -60,
-        49,
-        -85
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        18,
-        8.5,
-        54
-      ],
-      "lookAt": [
-        0,
-        11,
-        25
-      ],
-      "fov": 45
-    }
-  ],
-  "size": [
-    39.540000915527344,
-    22.030000686645508,
-    58.099998474121094
-  ],
-  "actualBounds": {
-    "min": [
-      -19.770000457763672,
-      0,
-      -32.439998626708984
-    ],
-    "max": [
-      19.770000457763672,
-      22.030000686645508,
-      25.65999984741211
-    ]
-  },
-  "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "foundation",
-      "uv": "repeats"
-    }
-  ],
-  "mesh": {
-    "triangles": 1815,
-    "vertices": 4401,
-    "materials": 5,
-    "bytes": 183464,
-    "sha256": "sha256:2f95e4314211b430cd60cec94f6464d177107cc1705b7ea255ea7d82c720d760"
-  }
+	"id": "teatro_santa_isabel_recife",
+	"assetId": "molen.worldgen.structure.teatro_santa_isabel_recife",
+	"title": "Teatro de Santa Isabel",
+	"category": "neoclassical theatre",
+	"collectionName": "Urban areas 101–200",
+	"quality": "medium-fi",
+	"referenceCoordinate": {
+		"longitude": -34.87839,
+		"latitude": -8.0607
+	},
+	"visualBrief": "A pink neoclassical theatre with pale trim. A tall hall under a tiled gable roof, with two rows of round windows on its sides, stands between two lower two-storey end blocks. The front has a porch of weathered stone with three arches, a balcony with a balustrade on it, a gallery of columns before three arched windows, and a great pediment above.",
+	"nativeAxes": {
+		"up": "+Y",
+		"front": "+Z faces Praça da República, east.",
+		"origin": "Middle of the mapped building, level of the forecourt"
+	},
+	"sourceFacts": {
+		"opened": 1850,
+		"mappedLengthMeters": 63.3,
+		"frontWidthMeters": 29.6,
+		"ridgeHeightMeters": 30.2
+	},
+	"geometrySource": "Original deterministic meter-scale exterior geometry.",
+	"referencePages": [
+		"https://www.openstreetmap.org/way/372260331",
+		"https://www.wikidata.org/wiki/Q7419627",
+		"https://commons.wikimedia.org/wiki/File:BR-recife-santo-antonio-theater.jpg",
+		"https://commons.wikimedia.org/wiki/File:BRUNO_LIMA_TEATRO_DE_SANTA_ISABEL_RECIFE_PE_(27052198088).jpg",
+		"https://commons.wikimedia.org/wiki/File:Fachadas_do_teatro_de_Santa_Isabel.jpg",
+		"https://commons.wikimedia.org/wiki/File:Teatro_Santa_Isabel_com_a_Rua_da_Aurora_ao_fundo10.jpg",
+		"https://commons.wikimedia.org/wiki/File:Fachada_posterior_do_Teatro_de_santa_Isabel,_visto_da_rua_da_Aurora.jpg"
+	],
+	"geographicProposal": {
+		"status": "draft",
+		"anchor": [-34.87839, -8.0607],
+		"heading": 1.43,
+		"groundModelY": 0,
+		"sourceDocument": "site-reference.json",
+		"source": "https://www.openstreetmap.org/way/372260331",
+		"note": "Anchor: middle of the mapped building. Heading: the outward direction of its mapped entrance front."
+	},
+	"runtimeLodOverlay": {
+		"level": "skyline",
+		"module": "content/worldgen/source/places/7n/7nx/teatro_santa_isabel_recife/models/geometry.mjs",
+		"export": "buildSkyline",
+		"errorMeters": 5,
+		"surfaces": {
+			"wall": {
+				"slot": "wall",
+				"graph": "plaster_lime",
+				"roughness": 0.88,
+				"metallic": 0
+			},
+			"trim": {
+				"slot": "trim",
+				"graph": "plaster_lime",
+				"roughness": 0.84,
+				"metallic": 0
+			},
+			"stone": {
+				"slot": "foundation",
+				"graph": "stone_ashlar",
+				"roughness": 0.92,
+				"metallic": 0
+			},
+			"column": {
+				"slot": "trim",
+				"graph": "stone_limestone",
+				"roughness": 0.9,
+				"metallic": 0
+			},
+			"roof": {
+				"slot": "roof",
+				"graph": "tile_ceramic",
+				"roughness": 0.86,
+				"metallic": 0
+			},
+			"glass": {
+				"slot": "window",
+				"localRef": "palette:#ffffff",
+				"roughness": 0.34,
+				"metallic": 0.05
+			}
+		},
+		"authoredLevels": {
+			"district": {
+				"export": "buildDistrict",
+				"errorMeters": 2,
+				"surfaces": {
+					"wall": {
+						"slot": "wall",
+						"graph": "plaster_lime",
+						"roughness": 0.88,
+						"metallic": 0
+					},
+					"trim": {
+						"slot": "trim",
+						"graph": "plaster_lime",
+						"roughness": 0.84,
+						"metallic": 0
+					},
+					"stone": {
+						"slot": "foundation",
+						"graph": "stone_ashlar",
+						"roughness": 0.92,
+						"metallic": 0
+					},
+					"column": {
+						"slot": "trim",
+						"graph": "stone_limestone",
+						"roughness": 0.9,
+						"metallic": 0
+					},
+					"roof": {
+						"slot": "roof",
+						"graph": "tile_ceramic",
+						"roughness": 0.86,
+						"metallic": 0
+					},
+					"glass": {
+						"slot": "window",
+						"localRef": "palette:#ffffff",
+						"roughness": 0.34,
+						"metallic": 0.05
+					}
+				}
+			}
+		}
+	},
+	"fidelityTarget": "medium-fi",
+	"fidelityStatus": "pending",
+	"limitations": [
+		"Heights are read from one photograph of the front, with the mapped front width as the measure.",
+		"The far side wall repeats the photographed one.",
+		"The carved friezes and the sculptures in the side garden are left out."
+	],
+	"qaCameras": [
+		{
+			"name": "square-quarter",
+			"position": [-40, 9, 68],
+			"lookAt": [0, 11, 6],
+			"fov": 46
+		},
+		{
+			"name": "front",
+			"position": [0, 4, 78],
+			"lookAt": [0, 13, 26],
+			"fov": 44
+		},
+		{
+			"name": "porch-and-gallery",
+			"position": [13, 3, 47],
+			"lookAt": [-1, 8.6, 27],
+			"fov": 56
+		},
+		{
+			"name": "rear-quarter",
+			"position": [42, 8, -60],
+			"lookAt": [0, 11, -10],
+			"fov": 48
+		},
+		{
+			"name": "roof-and-plan",
+			"position": [-44, 74, 52],
+			"lookAt": [0, 8, 0],
+			"fov": 42
+		}
+	],
+	"size": [30.5, 33.39999961853027, 64.29000091552734],
+	"actualBounds": {
+		"min": [-15.25, -3, -31.25],
+		"max": [15.25, 30.399999618530273, 33.040000915527344]
+	},
+	"sharedSurfaces": [
+		{
+			"ref": "matgraph:molen.worldgen.material.plaster_lime",
+			"slot": "wall",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.tile_ceramic",
+			"slot": "roof",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.plaster_lime",
+			"slot": "trim",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.stone_limestone",
+			"slot": "trim",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.stone_ashlar",
+			"slot": "foundation",
+			"uv": "repeats"
+		}
+	],
+	"mesh": {
+		"triangles": 14223,
+		"vertices": 25811,
+		"materials": 6,
+		"bytes": 1103556,
+		"sha256": "sha256:555369765d90b6fab7c5d6ee2672a05312426491c4d30bedfea9479bea47847f"
+	}
 }

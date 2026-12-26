@@ -9,40 +9,38 @@
     "longitude": 15.28453,
     "latitude": -4.26837
   },
-  "visualBrief": "The Poto-Poto basilica has a steep glazed green roof, a broad sandstone pointed entrance, a trefoil chevet and the slender completed open-work spire.",
+  "visualBrief": "Stone basilica in Poto-Poto by Roger Erell. A steep bowed front gable of dark rubble with a tall pointed portal in red brick, a square stone tower right behind it with a slender green tiled spire, a long steep roof of green glazed tiles, side walls that end in rows of small stone gables over pointed arches, and three round lobes at the rear.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z points provisionally north-northwest toward the forecourt. Confirm against map courtyard and full church outline."
+    "origin": "On the axis of the nave at the level of the forecourt, at the center of the mapped outline",
+    "note": "Front +Z looks north-east to the forecourt. Axis and plan follow OpenStreetMap way 50491968."
   },
   "sourceFacts": {
     "reportedOverallLengthMeters": 85,
     "reportedOverallWidthMeters": 45,
     "reportedVaultHeightMeters": 22,
-    "reportedSpireHeightMeters": 80
+    "photogrammetricSpireHeightMeters": 51,
+    "consecrated": 1949
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.pag-architecture.com/projets/basilique-sainte-anne",
-    "https://lacongolaise242.org/la-basilique-sainte-anne-une-beaute-architecturale-et-legendaire-au-coeur-de-brazzaville/",
-    "https://www.lesdepechesdebrazzaville.fr/_zbhfiles/download.php?doc=20180623_DBZ_DBZ_ALL.pdf#page=4",
-    "https://www.francaislibres.net/liste/fiche.php?index=67446",
-    "https://journals.openedition.org/insitu/pdf/10525#page=5",
-    "https://mapcarta.com/W50491968",
-    "https://whc.unesco.org/en/statesparties/cg/"
+    "https://www.openstreetmap.org/way/50491968",
+    "https://commons.wikimedia.org/wiki/Category:Basilique_Sainte-Anne-du-Congo_de_Brazzaville",
+    "https://fr.wikipedia.org/wiki/Basilique_Sainte-Anne-du-Congo_de_Brazzaville",
+    "https://www.pag-architecture.com/projets/basilique-sainte-anne"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       15.28453,
       -4.26837
     ],
-    "heading": -2.7,
+    "heading": 2.27,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/50491968",
     "sourceDocument": "site-reference.json",
-    "note": "Use the named church envelope. Aim the pointed facade at the forecourt and verify surveyed orientation, transept bounds and entrance steps against the actual map geometry."
+    "note": "Plan, position and heading follow the mapped outline of the basilica; the straight edge in the north-east is the front."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,27 +55,38 @@
           "base": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.9
+            "roughness": 0.9,
+            "metallic": 0
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_drywall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_glazed",
-            "roughness": 0.49
+            "roughness": 0.74,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.47
+            "roughness": 0.6,
+            "metallic": 0
           }
         }
       }
@@ -86,76 +95,96 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights are scaled from photographs; the spire comes to about 51 m, not the 80 m that local press reports.",
+    "No open photograph shows the rear apse; it repeats the bays of the side lobes.",
+    "The gates, the fence, the parish houses and the paving of the forecourt are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "forecourt",
+      "name": "forecourt-front",
       "position": [
-        67,
-        52,
-        115
+        6,
+        3,
+        92
       ],
       "lookAt": [
         0,
         25,
-        2
+        30
       ],
-      "fov": 48
+      "fov": 46
     },
     {
-      "name": "chapels-and-spire",
+      "name": "forecourt-corner",
       "position": [
-        -76,
-        58,
-        -105
+        38,
+        3,
+        78
       ],
       "lookAt": [
-        0,
-        26,
-        -6
-      ],
-      "fov": 48
-    },
-    {
-      "name": "sandstone-arch",
-      "position": [
-        17,
-        8,
-        62
-      ],
-      "lookAt": [
-        0,
-        13,
-        33
+        3,
+        20,
+        22
       ],
       "fov": 52
+    },
+    {
+      "name": "side-gables",
+      "position": [
+        -34,
+        3,
+        4
+      ],
+      "lookAt": [
+        -6,
+        13,
+        14
+      ],
+      "fov": 62
+    },
+    {
+      "name": "rear-lobes",
+      "position": [
+        62,
+        34,
+        -76
+      ],
+      "lookAt": [
+        2,
+        12,
+        -14
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    45,
-    80,
-    87.5
+    49.75977325439453,
+    57.20000076293945,
+    88.07949447631836
   ],
   "actualBounds": {
     "min": [
-      -22.5,
-      0,
-      -42.400001525878906
+      -24.879886627197266,
+      -4,
+      -44.67949295043945
     ],
     "max": [
-      22.5,
-      80,
-      45.099998474121094
+      24.879886627197266,
+      53.20000076293945,
+      43.400001525878906
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -176,10 +205,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2891,
-    "vertices": 5767,
-    "materials": 5,
-    "bytes": 245516,
-    "sha256": "sha256:e8706dcb29ddf1c61e309d74cce0751ecf39cbe06c2cb72b18f5dd499eb8f102"
+    "triangles": 5459,
+    "vertices": 11211,
+    "materials": 6,
+    "bytes": 472808,
+    "sha256": "sha256:463606e93979257f3e5356bf08f00b81b0c84bed8b3dd6906d04adbece2b1c01"
   }
 }

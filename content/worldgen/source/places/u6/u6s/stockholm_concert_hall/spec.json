@@ -9,22 +9,22 @@
     "longitude": 18.06317,
     "latitude": 59.33508
   },
-  "visualBrief": "Blue neoclassical performance hall with a full-width ten-column portico, shadowed copper-and-glass portals, light stone steps and a tall hipped roof.",
+  "visualBrief": "A plain cerulean blue block with rows of small windows, a deep cornice and a parapet round the roof terrace, a portico of ten slender granite columns with Corinthian capitals over a stair as wide as the front, nine copper portals and a set-back top storey.",
   "size": [
-    50.43165969848633,
-    27.299999713897705,
-    63.27490043640137
+    55.40999984741211,
+    33.00000047683716,
+    65.61137962341309
   ],
   "actualBounds": {
     "min": [
-      -26.438276290893555,
+      -28.940000534057617,
       -3.9000000953674316,
-      -30.274900436401367
+      -31.076650619506836
     ],
     "max": [
-      23.993383407592773,
-      23.399999618530273,
-      33
+      26.469999313354492,
+      29.100000381469727,
+      34.53472900390625
     ]
   },
   "nativeAxes": {
@@ -32,11 +32,19 @@
     "front": "+Z faces the colonnade on Hötorget",
     "origin": "Interior of W18779818 at model elevation datum"
   },
-  "sourceFacts": [
-    "Ten columns and nine doors on the Hötorget front follow Tengbom’s 1925 elevation.",
-    "The blue stucco represents the venue’s documented Coelin-blue color.",
-    "The signed plan uses retained OpenStreetMap way 18779818."
-  ],
+  "sourceFacts": {
+    "opened": 1926,
+    "architect": "Ivar Tengbom",
+    "publishedPlanMeters": [
+      48.42,
+      60.2
+    ],
+    "publishedCorniceHeightMeters": 22.2,
+    "publishedColumnHeightMeters": 18,
+    "columns": 10,
+    "portals": 9,
+    "walls": "Slurried brick in cerulean blue, granite columns and door frames, copper doors and canopies"
+  },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
@@ -55,23 +63,18 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.konserthuset.se/en/about-us/the-building/exterior-renovation-202526/",
-    "https://stockholmskallan.stockholm.se/post/35685",
-    "https://www.konserthuset.se/en/your-visit/welcome-inside/",
-    "https://www.konserthuset.se/en/about-us/the-building/entrance-and-foyers/",
-    "https://www.openstreetmap.org/way/18779818",
-    "https://whc.unesco.org/en/list/558/maps/"
+    "https://commons.wikimedia.org/wiki/File:Stockholms_konserthus_1967.jpg",
+    "https://commons.wikimedia.org/wiki/File:Konserthuset_fasad_Stora_salen_collage_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Konserthuset_dec_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:H%C3%B6torget_och_Konserthuset_2017_12_30.jpg",
+    "https://sv.wikipedia.org/wiki/Konserthuset_Stockholm",
+    "https://www.openstreetmap.org/way/18779818"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -87,33 +90,68 @@
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
-  "limitations": "Hip heights, column capitals, small opening details and stair risers are representative. The stair base is measured against the viewer’s retained terrain.",
+  "limitations": [
+    "The Sveavägen side is drawn after the published description, seven tall shop windows under rows of small ones, because no open photograph of it was found.",
+    "The depth of the set-back top storey and the pitch of its roof are estimated.",
+    "Capitals, portal grilles and the reliefs over the side entrances are simplified; shop signs, the notice board and the building's name are left out.",
+    "The Orpheus fountain before the steps and the market stalls are not part of the model."
+  ],
   "qaCameras": [
     {
+      "name": "portico-from-the-square",
       "position": [
-        53,
-        36,
-        78
+        44,
+        9,
+        56
       ],
       "lookAt": [
-        0,
-        9,
-        2
+        10,
+        11,
+        15
       ],
-      "fov": 47
+      "fov": 52
     },
     {
+      "name": "northern-side-street",
       "position": [
-        -56,
-        36,
-        -71
+        -52,
+        8,
+        52
+      ],
+      "lookAt": [
+        -14,
+        11,
+        10
+      ],
+      "fov": 48
+    },
+    {
+      "name": "columns-and-steps",
+      "position": [
+        22,
+        4,
+        50
+      ],
+      "lookAt": [
+        -3,
+        10,
+        29
+      ],
+      "fov": 58
+    },
+    {
+      "name": "sveavagen-corner",
+      "position": [
+        58,
+        34,
+        -68
       ],
       "lookAt": [
         0,
         10,
-        0
+        -4
       ],
-      "fov": 49
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -123,37 +161,32 @@
     "errorMeters": 5,
     "surfaces": {
       "stucco": {
-        "graph": "plaster_lime",
         "slot": "wall",
-        "roughness": 0.91
+        "graph": "plaster_lime",
+        "roughness": 0.92
       },
       "granite": {
-        "graph": "stone_granite",
         "slot": "foundation",
-        "roughness": 0.82
-      },
-      "stone": {
-        "graph": "stone_limestone",
-        "slot": "trim",
-        "roughness": 0.78
+        "graph": "stone_granite",
+        "roughness": 0.86
       },
       "roof": {
-        "graph": "metal_standing_seam",
         "slot": "roof",
-        "roughness": 0.65,
-        "metallic": 0.27
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.1
       },
       "copper": {
-        "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.6,
-        "metallic": 0.27
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.1
       },
       "glass": {
-        "localRef": "palette:#ffffff",
         "slot": "window",
-        "roughness": 0.24,
-        "metallic": 0.2
+        "localRef": "palette:#ffffff",
+        "name": "dark windows",
+        "roughness": 0.3
       }
     },
     "authoredLevels": {
@@ -161,37 +194,32 @@
         "export": "buildDistrict",
         "surfaces": {
           "stucco": {
-            "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.91
+            "graph": "plaster_lime",
+            "roughness": 0.92
           },
           "granite": {
-            "graph": "stone_granite",
             "slot": "foundation",
-            "roughness": 0.82
-          },
-          "stone": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.78
+            "graph": "stone_granite",
+            "roughness": 0.86
           },
           "roof": {
-            "graph": "metal_standing_seam",
             "slot": "roof",
-            "roughness": 0.65,
-            "metallic": 0.27
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "copper": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.6,
-            "metallic": 0.27
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.1
           },
           "glass": {
-            "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.24,
-            "metallic": 0.2
+            "localRef": "palette:#ffffff",
+            "name": "dark windows",
+            "roughness": 0.3
           }
         },
         "errorMeters": 2.2
@@ -200,37 +228,32 @@
         "export": "buildStreet",
         "surfaces": {
           "stucco": {
-            "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.91
+            "graph": "plaster_lime",
+            "roughness": 0.92
           },
           "granite": {
-            "graph": "stone_granite",
             "slot": "foundation",
-            "roughness": 0.82
-          },
-          "stone": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.78
+            "graph": "stone_granite",
+            "roughness": 0.86
           },
           "roof": {
-            "graph": "metal_standing_seam",
             "slot": "roof",
-            "roughness": 0.65,
-            "metallic": 0.27
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "copper": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.6,
-            "metallic": 0.27
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.1
           },
           "glass": {
-            "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.24,
-            "metallic": 0.2
+            "localRef": "palette:#ffffff",
+            "name": "dark windows",
+            "roughness": 0.3
           }
         },
         "errorMeters": 1.2
@@ -241,10 +264,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3430,
-    "vertices": 6388,
-    "materials": 6,
-    "bytes": 274856,
-    "sha256": "sha256:4f386926fb04ceeda5a1a09364b99571bcb220fc202c3319ddc65e9bd71923ce"
+    "triangles": 18619,
+    "vertices": 37061,
+    "materials": 5,
+    "bytes": 1560904,
+    "sha256": "sha256:2966b681aa7ffb80e347609763e91f1af86b049a16c641d23fa4fba34864d1c5"
   }
 }

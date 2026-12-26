@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.almudena_cathedral",
   "inputHash": "sha256:95a963f042e5fb4ca2d2fe45e70665d725e46fa263870d59b51a4512d4b1ee6e",
+  "sourceHash": "sha256:c4e1247e54906cd6dd140434ee0a740579698b7bbe84f9c4752ded9e25f17be4",
+  "runtimeHash": "sha256:2915f6347b4653ea46f514cbd652b06a54f6735b7be5e30046a7c5b33c301ec0",
   "placementHash": "sha256:b8a91c28a743b4ebd95a168c01c0616aa397a1c068bc83823048b7782345ba4d",
   "entry": {
     "id": "almudena.cathedral",
@@ -101,5 +103,141 @@
     "source": "https://www.openstreetmap.org/relation/75658",
     "note": "The dome's lantern stands at the anchor; the heading is the mapped axis from the apse to the front. Plan follows the mapped parts (footprint.json). The plaza before the front is graded level in terrain/site-grades.json; the walls run 13 m down into the slope on the other sides, and the crypt door opens on the Cuesta de la Vega. The terrace round the apse also covers the one-storey mapped block at its south-west corner (ign-es, 8192775156577032). The Royal Palace's court begins 50 m north of the front and is left to its own model. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "almudena.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "almudena.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 174.8,
+    "baseElevation": 649.3,
+    "groundAtAnchor": 644.8,
+    "siteGrades": [
+      "Plaza de la Almudena and the slope round the cathedral"
+    ],
+    "planM2": 7407,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.891,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 1.6,
+      "buildings": [
+        {
+          "osm": "relation/75658",
+          "id": 52776558208906,
+          "areaM2": 6609,
+          "covered": 1
+        },
+        {
+          "osm": "relation/4777737",
+          "id": 52776562910985,
+          "areaM2": 746,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/337694409",
+          "id": 35184709783241,
+          "areaM2": 688,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694410",
+          "id": 35184709783242,
+          "areaM2": 539,
+          "covered": 1
+        },
+        {
+          "osm": "way/337816272",
+          "id": 35184709905104,
+          "areaM2": 520,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694699",
+          "id": 35184709783531,
+          "areaM2": 508,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694700",
+          "id": 35184709783532,
+          "areaM2": 490,
+          "covered": 1
+        },
+        {
+          "osm": "way/337816274",
+          "id": 35184709905106,
+          "areaM2": 489,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694417",
+          "id": 35184709783249,
+          "areaM2": 406,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694411",
+          "id": 35184709783243,
+          "areaM2": 319,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694412",
+          "id": 35184709783244,
+          "areaM2": 299,
+          "covered": 1
+        },
+        {
+          "osm": "way/337694415",
+          "id": 35184709783247,
+          "areaM2": 199,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376436761,
+        "osm": "way/4347929",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4,
+      "gapP95": -2.23,
+      "gapMax": -1.81,
+      "zeroMin": -0.89,
+      "zeroP50": 0.73,
+      "zeroMax": 13.19,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 649.3,
+      "groundAtAnchor": 644.8,
+      "gapP50": -4,
+      "gapMax": -1.81,
+      "zeroMin": -0.89,
+      "zeroP50": 0.73,
+      "zeroMax": 13.19,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All twelve mapped parts lie under the model (overlap 0.89; the rest is the front steps, the stair on Calle de Bailen and the ground work round the crypt). A site grade forms the plaza and the slope; the base reaches at least 1.8 m into the ground and nothing floats. A mapped footpath touches the model for 3 m. The Royal Collections Gallery and the neighbouring buildings stay outside."
 }

@@ -12,4 +12,4 @@ The tower scale follows the 54-foot primary record and the mapped diameter. Exac
 
 The independent terrain field preserves the local relief and cliff without fitting. It is a public composite elevation surface, which smooths the vertical rock face and may include above-ground returns.
 
-Build: `node content/worldgen/source/places/cb/cbr/split_rock_lighthouse/models/generate-split-rock.mjs`. Add `--check` to verify exact regeneration. 2182 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/cb/cbr/split_rock_lighthouse/models/generate-split-rock.mjs`. Add `--check` to verify exact regeneration. 2178 triangles; 4 materials; no embedded photographs.

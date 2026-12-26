@@ -117,6 +117,13 @@ function lowerBowl(out, level) {
   }
   const rim = shape(1, 15.58);
   loft(out, 'concrete', [shape(1, -1.22), rim], colors.concrete, { cap: false });
+  if (level === 0) {
+    // Close the part of the bowl's inner rim above the simplified rear seating tier.
+    const innerRim = shape(0.998, 15.58);
+    const lastTierY = 1.1 + ((runs - 1) / runs) * 14.5;
+    loft(out, 'concrete', [shape(0.998, lastTierY).reverse(), innerRim.toReversed()], colors.concrete, { cap: false });
+    annulus(out, innerRim, rim, 'concrete', colors.pale);
+  }
   loft(out, 'detail', [shape(0, 0.07).reverse(), shape(0, 1.09).reverse()], colors.garnet, {
     cap: false,
   });

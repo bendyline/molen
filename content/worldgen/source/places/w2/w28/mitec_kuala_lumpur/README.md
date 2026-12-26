@@ -1,5 +1,5 @@
 # Malaysia International Trade and Exhibition Centre
 
-MITEC’s silver seed shell, shaped sunshades and blue-gray curtain glazing enclose eleven exhibition halls beside Kuala Lumpur’s independent MATRADE and MITI buildings. The reviewed exterior covers the venue’s two public portals and its own loading terraces.
+MITEC in Kuala Lumpur, eleven exhibition halls under one long silver shell with a dark diamond grid. The shell runs from north-west to south-east and curls to the ground at both ends; a lower shell of the same skin lies on each side of it, with a dark gap and white V props between. The north-east side toward KL Metropolis Park is a dark glass front with stepped bands, two pale shafts and the name; the south-west side toward MATRADE has loading decks and a round ramp. A folded silver canopy covers the north drive.
 
-See the [geometry review](geometry-review.md), [map frame](map-frame.json) and [native placement review](native-placement-review.json).
+See the [open review](reference-rights/open-review.md), the [geometry review](geometry-review.md) and the [map frame](map-frame.json).

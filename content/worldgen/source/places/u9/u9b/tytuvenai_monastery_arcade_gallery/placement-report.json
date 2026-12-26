@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery",
+  "inputHash": "sha256:657e3e00663aadd30bc30ac6bbfaf8124d7ddbc1f153741bd30fe54503946310",
+  "sourceHash": "sha256:b0e8edd07328ea63aab2c8ce8e9febd722bd85b0eb86b90afedc4504680fc257",
+  "runtimeHash": "sha256:fff27b3d9ee621b7917caf2fcebff0321b19fae804118b7c24e3dcf805021e84",
+  "placementHash": "sha256:441a5d9057adb3ab013e67ec36fdb1fcbdcf30d57efcc2954e7a285e6fb18aa4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tytuvenai-monastery-arcade-gallery",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tytuvenai-monastery-arcade-gallery",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 134.83,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 134.83,
+    "siteGrades": [],
+    "planM2": 1478,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.581,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 26.9,
+      "buildings": [
+        {
+          "osm": "relation/1874439",
+          "id": 52776560007687,
+          "areaM2": 2198,
+          "covered": 0.61
+        },
+        {
+          "osm": "relation/7070556",
+          "id": 52776565203804,
+          "areaM2": 737,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "relation/1874439",
+        "areaM2": 2198,
+        "coveredByModel": 0.61
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "relation/1874439",
+        "areaM2": 2198,
+        "outsideModelM2": 846
+      },
+      {
+        "osm": "way/217164754",
+        "areaM2": 145,
+        "outsideModelM2": 145
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.57,
+      "gapP95": -0.49,
+      "gapMax": -0.34,
+      "zeroMin": -0.71,
+      "zeroP50": 0.08,
+      "zeroMax": 0.93,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 134.87,
+      "groundAtAnchor": 134.87,
+      "gapP50": -0.57,
+      "gapMax": -0.37,
+      "zeroMin": -0.75,
+      "zeroP50": 0.07,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The setting removes the four gallery ranges out of the mapped monastery (relation 1874439) and leaves the mapped chapel in the middle of the court (way 217164754) to the record of its own model. The southern piece goes through the record of the monastery house. The four ranges and the corner chapels lie on the mapped ring; at the southeast corner a mapped connecting piece of about 4 by 4 m between gallery and house is not modelled, at the southwest corner the model sticks out by about 2 m. The base meets the ground: the terrain stands up to 0.7 m above the zero level in the northeast and 0.9 m below it in the southwest, within the foundation. The cutout (2026-12-25) follows the plan of the model and leaves the generic mapped remainder of the monastery to the record of the monastery house; the joint was looked at in the explorer and is clean."
+}

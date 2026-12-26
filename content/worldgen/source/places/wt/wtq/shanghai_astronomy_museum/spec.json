@@ -9,12 +9,12 @@
     "longitude": 121.92179292440414,
     "latitude": 30.914521744982263
   },
-  "visualBrief": "Overlapping orbital sweeps, an integrated bronze-soffit southwest oculus, a concave blue-glass dish and a partially embedded metal planetarium sphere.",
+  "visualBrief": "A tilted saucer clad in silver metal scales leans out over the forecourt on a ribbed pale drum. A thin dark window band runs under its white rounded roof edge, a round opening lined with gold pierces the pale underside, and a glass bowl of 40 m sinks into the roof. South of it the blue-gray planetarium sphere of 30 m rises from a round metal parapet on a low ribbed wing, and a silver-clad ramp climbs around that wing from west to east.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Foundation under the named main building center",
-    "note": "Local +X points south and +Z west. The oculus and public approach sit southwest of the upper glass dish."
+    "note": "Local +X points south and +Z west. The round opening and the forecourt lie southwest of the glass bowl."
   },
   "sourceFacts": {
     "planetariumOuterDiameterMeters": 30,
@@ -23,7 +23,7 @@
     "cantileverMaxWidthMeters": 61,
     "opened": 2021
   },
-  "geometrySource": "Original meter-scale geometry built from published architectural evidence.",
+  "geometrySource": "Original geometry. Cameras fitted to four openly licensed photographs give the heights and slopes of the saucer, the sphere, the ribbed wing and the ramp; plan and roof openings follow the mapped outline and facts of the published drawings.",
   "referencePages": [
     "https://ennead.com/work/shanghai-astronomy-museum/",
     "https://fegw.sh.gov.cn/type3/20210805/4c11254ccf094ad99460390190bcca62.html",
@@ -44,7 +44,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/979458385",
     "sourceDocument": "site-reference.json",
-    "note": "The named main building way fixes the center. Ennead’s north-up plan establishes the dish, sphere and oculus phase. The whole-site amenity polygon supplies campus context."
+    "note": "The named main building way fixes the center and the edge of the low wing. The published north-up plan establishes the relative places of bowl, sphere and opening; cameras fitted to four openly licensed photographs confirm them. The whole-site amenity polygon supplies campus context."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,13 +59,25 @@
           "shell": {
             "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.61,
-            "metallic": 0.17
+            "roughness": 0.52,
+            "metallic": 0.16
+          },
+          "sphere": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.42,
+            "metallic": 0.18
+          },
+          "ribs": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.81,
+            "roughness": 0.8,
             "metallic": 0
           },
           "footing": {
@@ -75,16 +87,82 @@
             "metallic": 0
           },
           "soffit": {
-            "graph": "metal_bronze_cast",
+            "graph": "concrete_plain",
             "slot": "trim",
-            "roughness": 0.63,
-            "metallic": 0.36
+            "roughness": 0.84,
+            "metallic": 0
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.6,
-            "metallic": 0.19
+            "metallic": 0.15
+          },
+          "gold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.4,
+            "metallic": 0.2
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.22,
+            "metallic": 0.14
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "shell": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.52,
+            "metallic": 0.16
+          },
+          "sphere": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.42,
+            "metallic": 0.18
+          },
+          "ribs": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "soffit": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "gold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.4,
+            "metallic": 0.2
           },
           "glass": {
             "localRef": "palette:#ffffff",
@@ -94,93 +172,168 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "shell": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.52,
+        "metallic": 0.16
+      },
+      "sphere": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.42,
+        "metallic": 0.18
+      },
+      "ribs": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "footing": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "soffit": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "gold": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.4,
+        "metallic": 0.2
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.22,
+        "metallic": 0.14
+      }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "review-in-geometry-review.md",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The photographed building is represented as a medium-fi exterior. Roof-panel patterns, back service openings and glass reflections are generalized.",
-    "The foundation level uses the retained host terrain. The architect’s plan sets relative forms and headings."
+    "No open photograph shows the building from the north or east, or its roof. The rise of the ramp there, the low roof and the depth of the glass bowl are estimates.",
+    "Entrance doors, the shallow pool, umbrellas, planting and the lettering on the lawn are simplified or left out."
   ],
   "qaCameras": [
     {
-      "name": "orbital-overview",
+      "name": "lawn-southwest",
       "position": [
-        151,
-        103,
-        210
-      ],
-      "lookAt": [
-        6,
+        150,
         9,
-        6
-      ],
-      "fov": 36
-    },
-    {
-      "name": "orbital-roof",
-      "position": [
-        53,
-        225,
-        -45
+        52
       ],
       "lookAt": [
-        0,
-        8,
-        12
-      ],
-      "fov": 52
-    },
-    {
-      "name": "oculus-plaza",
-      "position": [
-        -44,
-        4,
-        91
-      ],
-      "lookAt": [
-        -11,
+        2,
         11,
-        30
+        4
       ],
-      "fov": 60
+      "fov": 40
     },
     {
-      "name": "sphere-rear",
+      "name": "forecourt",
       "position": [
-        133,
-        45,
-        -140
+        70,
+        4,
+        72
       ],
       "lookAt": [
-        13,
+        22,
         12,
-        0
+        -8
       ],
-      "fov": 46
+      "fov": 62
+    },
+    {
+      "name": "oculus-below",
+      "position": [
+        30,
+        2,
+        58
+      ],
+      "lookAt": [
+        12,
+        9,
+        20
+      ],
+      "fov": 66
+    },
+    {
+      "name": "sphere-south",
+      "position": [
+        140,
+        24,
+        -40
+      ],
+      "lookAt": [
+        30,
+        11,
+        -12
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-openings",
+      "position": [
+        40,
+        130,
+        95
+      ],
+      "lookAt": [
+        -6,
+        14,
+        2
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    159.4372100830078,
-    30.25,
-    139.51782989501953
+    161.91141510009766,
+    32.642346143722534,
+    140.89421844482422
   ],
   "actualBounds": {
     "min": [
-      -78.96064758300781,
-      0,
-      -70.3125
+      -80.37916564941406,
+      -1.2999999523162842,
+      -70.02950286865234
     ],
     "max": [
-      80.4765625,
-      30.25,
-      69.20532989501953
+      81.5322494506836,
+      31.34234619140625,
+      70.86471557617188
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
@@ -192,7 +345,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -208,10 +361,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7051,
-    "vertices": 14539,
-    "materials": 6,
-    "bytes": 611716,
-    "sha256": "sha256:2111f61dd5ab770cbdafb1f96b638abd4d40d9334b7bbbc12786e86f40352199"
+    "triangles": 11084,
+    "vertices": 33252,
+    "materials": 7,
+    "bytes": 1334284,
+    "sha256": "sha256:313c45a83013c0bf45d9ca367e5e503c0b95886d41c30821fe4a370cda3eb5c9"
   }
 }

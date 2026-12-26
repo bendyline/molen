@@ -10,27 +10,27 @@
     "latitude": 44.431987136787086
   },
   "sourceFacts": {
-    "modelTopMeters": 37.5,
-    "baseMinMeters": -7.692,
+    "modelTopMeters": 50,
+    "baseMinMeters": -7.962,
     "completed": 1900,
     "domeCount": 5,
-    "centralCapHeightMeters": 37.5,
-    "cornerCapHeightMeters": 35,
+    "centralCapHeightMeters": 47.2,
+    "cornerCapHeightMeters": 29.2,
     "mainStyle": "Eclectic with Renaissance cupolas"
   },
-  "visualBrief": "Pale stone palace with paired entrance columns, monumental arched portal, glazed main dome and four smaller cupolas.",
+  "visualBrief": "Two-storey honey-colored stone palace. A round-headed portal arch between paired Corinthian columns rises above the cornice, with a clock in its tympanum. Behind it stands a tall chamfered glass and lead dome with a lantern, flanked by two round halls. Four corner pavilions carry pediments and lower ribbed lead domes.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces Calea Victoriei",
     "origin": "Independently named Palatul C.E.C. PMTiles POI at the retained terrain datum."
   },
-  "geometrySource": "Original exterior inside W973712798, using published CEC architectural references.",
+  "geometrySource": "Mapped outline and building parts of way 973712798 for the plan, elevations solved from three open photographs.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:20230426.Ansichten_von_Bukarest.-032.jpg",
+    "https://commons.wikimedia.org/wiki/File:20230426.Ansichten_von_Bukarest.-051.jpg",
+    "https://commons.wikimedia.org/wiki/File:03.12.2011-CEC_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:20140702_Bucure%C5%9Fti_127.jpg",
     "https://www.primarie3.ro/index.php/sectorul_3/obiectiv/151",
-    "https://www.cec.ro/despre-noi",
-    "https://radoi.com/portfolio/palatul-cec-bucuresti/",
-    "https://radoi.com/wp-content/uploads/2024/09/RE_3DLS_Newsletter_02_24.pdf#page=6",
-    "https://bmim.muzeulbucurestiului.ro/fisiere/15-Bucuresti-Materiale-de-Istorie-si-Muzeografie-XV-2001.pdf#page=82",
     "https://www.openstreetmap.org/way/973712798",
     "https://whc.unesco.org/en/statesparties/ro/"
   ],
@@ -63,7 +63,7 @@
           },
           "footing": {
             "slot": "foundation",
-            "graph": "concrete_plain",
+            "graph": "stone_ashlar",
             "roughness": 0.92
           },
           "ornament": {
@@ -102,7 +102,7 @@
           },
           "footing": {
             "slot": "foundation",
-            "graph": "concrete_plain",
+            "graph": "stone_ashlar",
             "roughness": 0.92
           },
           "ornament": {
@@ -130,28 +130,79 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "ornament": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.69,
+        "metallic": 0.18
+      },
+      "ribs": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.3
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.36,
+        "metallic": 0.29
+      }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Dome curvature, pavilion proportions, stone ornament and door geometry are medium-fi interpretations. Retained cap heights fix the five peaks.",
-    "Retained viewer terrain gives approximate foundation and entrance grades."
+    "Heights are solved from three photographs together, not surveyed, and are good to about one metre. The map tags give a lower main dome and higher corner domes than the photographs show.",
+    "The rear front and the rear hall roof are not shown in the open photographs found. They repeat the side bays and follow the proportions of the mapped building parts.",
+    "The photographs show a level forecourt, but the open terrain slopes by several metres along the building. The stone base is therefore deep towards the south, and the lower windows at the north end stand partly in the ground.",
+    "Sculpture, capitals and cresting are simplified shapes."
   ],
   "qaCameras": [
     {
       "name": "victoriei-front",
       "position": [
-        25,
-        25,
-        74
+        8,
+        4,
+        54
       ],
       "lookAt": [
         0,
-        13,
-        -9
+        16,
+        0
       ],
-      "fov": 45
+      "fov": 56
+    },
+    {
+      "name": "portal-arch-and-domes",
+      "position": [
+        -22,
+        5,
+        45
+      ],
+      "lookAt": [
+        1,
+        18,
+        -8
+      ],
+      "fov": 58
     },
     {
       "name": "roof-and-corner-domes",
@@ -166,26 +217,40 @@
         -14
       ],
       "fov": 46
+    },
+    {
+      "name": "portal-from-the-steps",
+      "position": [
+        12,
+        3.5,
+        25
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        4
+      ],
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    60.64398002624512,
-    45.19199991226196,
-    45.25285816192627
+    61.93997573852539,
+    57.96199989318848,
+    47.35242748260498
   ],
   "actualBounds": {
     "min": [
-      -29.543994903564453,
-      -7.691999912261963,
-      -37.57987594604492
+      -30.192888259887695,
+      -7.961999893188477,
+      -38.152427673339844
     ],
     "max": [
-      31.099985122680664,
-      37.5,
-      7.672982215881348
+      31.747087478637695,
+      50,
+      9.199999809265137
     ]
   },
   "sharedSurfaces": [
@@ -210,16 +275,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 10490,
-    "vertices": 21944,
+    "triangles": 17080,
+    "vertices": 34436,
     "materials": 6,
-    "bytes": 919636,
-    "sha256": "sha256:bcf23efe19d5b55f76bbed0e8e3873d58ea535e5c8c563be14068da9422cc844"
+    "bytes": 1448428,
+    "sha256": "sha256:4d2a684f30aaddad4cae9fdc40691d2d5348043a927c738af9afeec0e4e3958f"
   }
 }

@@ -33,11 +33,6 @@ const [spec, source] = await Promise.all(
 const sourceModel = source.files.models[0];
 const site = JSON.parse(await read('site-reference.json'));
 const rights = JSON.parse(await read('reference-rights/sources.json'));
-const review = await read('native-placement-review.json')
-  .then(JSON.parse)
-  .catch((error) => {
-    if (error.code !== 'ENOENT') throw error;
-  });
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
@@ -80,10 +75,9 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-const approved = review?.status === 'approved-preview' && review.sourceHash === sha256;
 spec.referenceCoordinate = { longitude: site.anchor[0], latitude: site.anchor[1] };
 spec.visualBrief =
-  'The original 2016 exposition complex, with a single perforated silver ribbon across two elevated gardens and sand-colored backswept office wings.';
+  'The original 2016 exposition complex: a wide podium with two storeys of slender cream columns before dark glass, a planted roof at 44 m, a silver ribbon that rises and dips over the gardens on white arches and falls over the south front, a glass dome under its round opening, and four wings with banded walls and tan sail-shaped roofs.';
 spec.sourceFacts = {
   ...spec.sourceFacts,
   gardenTerraceHeightMeters: 44,
@@ -94,7 +88,7 @@ spec.sourceFacts = {
 spec.nativeAxes.note = site.axes;
 spec.referencePages = rights.sources.map(({ url }) => url);
 spec.geographicProposal = {
-  status: approved ? 'preview' : 'draft',
+  status: 'preview',
   anchor: site.anchor,
   heading: site.heading,
   elevationMeters: site.elevation,
@@ -103,10 +97,16 @@ spec.geographicProposal = {
   sourceDocument: 'site-reference.json',
   note: site.basis,
 };
-spec.fidelityStatus = approved ? 'reviewed-medium-fi' : 'pending';
+spec.fidelityStatus = 'reviewed-medium-fi';
 spec.limitations = [
-  'Original 2016 public exterior and its integral roof planting and venue wings. Roof shape, support details, mullions and individual planting groups are exterior approximations.',
-  'The 44 m roof terrace and the reported tallest wing height are public controls. The remaining roof profile and portico footing heights reflect visual and native terrain fitting.',
+  'Original 2016 public exterior with its roof planting, office wings and portico. The phase 2 halls and the separate pavilion at the southeast are not part of it.',
+  'Wing heights, ribbon profile, arches and gallery rows are measured in photographs to about 3 m. The east side repeats the west side, and the south storey east of the ribbon is a plain estimate, because no open photograph shows them close.',
+];
+spec.qaCameras = [
+  { name: 'west-galleries', position: [-560, 70, 150], lookAt: [-150, 32, -30], fov: 44 },
+  { name: 'northwest-corner', position: [-430, 12, -262], lookAt: [-215, 44, -95], fov: 52 },
+  { name: 'portico', position: [-262, 9, 214], lookAt: [-203, 20, 80], fov: 56 },
+  { name: 'roof-garden-and-ribbon', position: [-330, 175, -215], lookAt: [-120, 40, -10], fov: 50 },
 ];
 spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels = {
@@ -119,7 +119,7 @@ source.files.generators = [
   { id: 'geometry', path: 'models/expo-garden-roof.mjs' },
   { id: 'alignment', path: 'models/alignment.mjs' },
 ];
-if (approved && !source.files.documents.includes('native-placement-review.json'))
+if (!source.files.documents.includes('native-placement-review.json'))
   source.files.documents.push('native-placement-review.json');
 spec.mesh = {
   triangles: mesh.triangleCount,

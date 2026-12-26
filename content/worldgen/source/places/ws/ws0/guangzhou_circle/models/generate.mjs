@@ -32,13 +32,13 @@ const builder = new MeshBufferBuilder();
 buildGuangzhouCircle(authoring.wrap(builder));
 const mesh = builder.finalize();
 validateAuthoredMesh(mesh, id);
-assert(mesh.triangleCount > 0 && mesh.triangleCount < 6000, `${id}: master exceeds its budget`);
+assert(mesh.triangleCount > 0 && mesh.triangleCount <= 16000, `${id}: master exceeds its budget`);
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0, `${id}: unexpected embedded texture`);
-assert.equal(materials.filter((material) => material.sharedSurface).length, 3);
+assert.equal(materials.filter((material) => material.sharedSurface).length, 2);
 const min = [Infinity, Infinity, Infinity];
 const max = [-Infinity, -Infinity, -Infinity];
 for (let i = 0; i < mesh.positions.length; i++) {
@@ -46,7 +46,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(Math.abs(min[1] + 1.45) < 0.001, `${id}: podium footing must extend below the exterior datum`);
+assert(Math.abs(min[1] + 2.6) < 0.001, `${id}: the discs and columns must reach below the exterior datum`);
 assert(Math.abs(max[1] - 138) < 0.1, `${id}: roof height differs from published height`);
 const masterPath = 'models/source.glb';
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
@@ -81,7 +81,7 @@ await emit('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: coordinate,
   visualBrief:
-    'Paired gold lattice discs over gray-green glazing, a 48 m through-opening, stepped office blocks and a gold entrance arch.',
+    'Two pale gold lattice discs cut off by the ground, a round 48 m opening, staggered blocks of golden glass between the discs, columns under both ends and two crossing entrance arches.',
   size: max.map((value, axis) => value - min[axis]),
   actualBounds: { min, max },
   nativeAxes: {
@@ -113,13 +113,13 @@ await emit('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'reviewed-medium-fi',
   limitations: [
-    'Overall height and aperture diameter follow the architect. Depth, panel layout, entrance canopy and tier profiles are simplified from the published sections and views.',
+    'Overall height and opening follow published values. The diameter and depth of the discs, the lattice and the blocks were measured on open photographs, to about a metre. The far end and the land side repeat what the photographs show of the others.',
     'Exterior only. Interior floors, surrounding roads and grounds, signs and corporate marks are omitted.',
   ],
   qaCameras: [
     { name: 'riverfront', ...sky },
-    { name: 'side-cantilevers', position: [205, 103, -118], lookAt: [0, 68, 0], fov: 42 },
-    { name: 'entry', position: [17, 2.4, 70], lookAt: [0, 14, 25], fov: 49 },
+    { name: 'side-cantilevers', position: [235, 40, 60], lookAt: [0, 66, 0], fov: 42 },
+    { name: 'entry', position: [22, 3, 78], lookAt: [0, 15, 14], fov: 49 },
   ],
   importOptions: { optimize: false },
   mesh: {

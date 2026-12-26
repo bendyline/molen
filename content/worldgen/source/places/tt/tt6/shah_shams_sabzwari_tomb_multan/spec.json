@@ -6,159 +6,293 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 71.48428,
-    "latitude": 30.20068
+    "longitude": 71.483916,
+    "latitude": 30.200739
   },
-  "visualBrief": "A square brick structure rises through a chamfered upper story and round tiled drum to a green hemispherical dome. The western approach sees layered blue tilework, a compact porch and a traditional pointed entrance.",
+  "visualBrief": "Tomb of Shah Shams Sabzwari in Multan: a low block of about 21 by 19 m whose front of red brick and blue tiles stands behind a brick terrace with a stair, a cream square second stage with a minaret on each corner, and on it a red octagon with tiled windows, blue corner pillars and a green glazed dome.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the west courtyard approach described by Archnet. Exact mausoleum bearing within the enclosure awaits native confirmation.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z is the tiled front with the stair, to the west, 6 degrees toward the south; +X is the south side",
+    "origin": "Middle of the dome at the level of the court in front of the terrace"
   },
   "sourceFacts": {
-    "approximateOverallHeightMeters": 24.38,
-    "heightSource": "Archnet reports 80 ft including the dome",
-    "upperPlan": [
-      "square",
-      "octagon",
-      "round"
-    ]
+    "modelTopMeters": 24.76,
+    "domeTopMeters": 19.1,
+    "frontWidthMeters": 21.3,
+    "octagonAcrossFlatsMeters": 10.5
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://next.archnet.org/sites/2836",
-    "https://auqaf.punjab.gov.pk/shrine_shah_shams_sabzwari",
-    "https://walledcitylahore.gop.pk/shrine-of-hazrat-shah-shams-tabraiz/",
-    "https://www.orientalarchitecture.com/sid/1321/pakistan/multan/shah-shams-sabzwari-tomb",
-    "https://whc.unesco.org/en/statesparties/pk/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
-    "https://whc.unesco.org/en/tentativelists/1884",
-    "https://mapcarta.com/W900538787"
+    "https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Shamsuddin_Sabzwari_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Shamsuddin_Sabzwari.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Shamsuddin_Sabzwari*.jpg",
+    "https://commons.wikimedia.org/wiki/File:TOMB_OF_SHAH_SHAMS_TABREZ_MULTAN.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shah_Shams_Tabriz_Tomb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tomb_of_Shamsuddin_Sabzwari,_Multan_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_view_Shrine_of_Hazrat_Shah_Shamsuddin_Sabzwari.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shrine_of_Hazrat_Shah_Shamsuddin_Sabzwari,_Multan.jpg",
+    "https://www.openstreetmap.org/way/900538787",
+    "https://sites.research.google/gr/open-buildings/temporal/",
+    "https://overturemaps.org/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      71.48428,
-      30.20068
+      71.483916,
+      30.200739
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.4661,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/900538787",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W900538787 is the named shrine precinct rather than the tomb footprint. Its published point is a draft precinct control. Archnet identifies a western approach and southern prayer hall entrance. The precise tomb center, courtyard offsets and terrace grade await native review."
+    "note": "High block in the open height raster Open Buildings 2.5D Temporal within the precinct, OpenStreetMap way 900538787, checked against photographs with solved camera places."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tt/tt6/shah_shams_sabzwari_tomb_multan/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 2,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.8,
         "surfaces": {
           "brick": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.86
+            "metallic": 0,
+            "roughness": 0.9
           },
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.79
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.86
+            "metallic": 0,
+            "roughness": 0.9
           },
           "tile": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.59
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.5
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.48
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.45
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.86
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Lattice, shade and small metal parts",
+            "roughness": 0.6
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.5
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.45
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Lattice, shade and small metal parts",
+            "roughness": 0.6
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.5
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.45
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "brick",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Lattice, shade and small metal parts",
+        "roughness": 0.6
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Approximate overall height follows Archnet’s 80 ft description. The lower envelope and glazed ornament are medium-fi estimates. The separate prayer chamber and enclosure walls are outside the model.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The north side and the rear are not shown in open photographs and have plain walls with a few arched windows.",
+    "The court walls, the south gate, the stalls, canopies of cloth, cables and the ladder on the dome are left out.",
+    "Tile patterns, writing and painted flowers are reduced to simple figures. The doors lead to a dark room.",
+    "The tomb is shown with the red brick and tile surface of the photographs since 2013; in 2010 the octagon was white."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "from-the-southwest",
       "position": [
-        59,
-        38,
-        73
+        25,
+        7,
+        33
       ],
       "lookAt": [
-        0,
-        11,
+        1,
+        8.6,
         0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "front-from-the-court",
+      "position": [
+        1,
+        1.7,
+        36
+      ],
+      "lookAt": [
+        1,
+        9.6,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "tiled-front-and-stair",
+      "position": [
+        7.5,
+        1.7,
+        22
+      ],
+      "lookAt": [
+        1.5,
+        5,
+        9
+      ],
+      "fov": 56
+    },
+    {
+      "name": "octagon-and-dome",
+      "position": [
+        13,
+        6,
+        20
+      ],
+      "lookAt": [
+        1.4,
+        13.6,
+        2
       ],
       "fov": 42
     },
     {
-      "name": "Opposite view",
+      "name": "south-side-from-the-plaza",
       "position": [
-        -60,
-        41,
-        -66
+        37,
+        5,
+        -14
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        1,
+        9.5,
+        -1
       ],
-      "fov": 42
-    },
-    {
-      "name": "Entrance and footing",
-      "position": [
-        6,
-        12,
-        37
-      ],
-      "lookAt": [
-        0,
-        6,
-        5
-      ],
-      "fov": 45
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    24.700000762939453,
-    24.63999915122986,
-    27.346428871154785
+    21.979999542236328,
+    26.96000027656555,
+    26.0600004196167
   ],
   "actualBounds": {
     "min": [
-      -12.350000381469727,
-      -0.25999999046325684,
-      -11.850000381469727
+      -9.779999732971191,
+      -2.200000047683716,
+      -9.539999961853027
     ],
     "max": [
-      12.350000381469727,
-      24.3799991607666,
-      15.496428489685059
+      12.199999809265137,
+      24.760000228881836,
+      16.520000457763672
     ]
   },
   "sharedSurfaces": [
@@ -173,26 +307,31 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2714,
-    "vertices": 4854,
-    "materials": 5,
-    "bytes": 210652,
-    "sha256": "sha256:bc0e3b1935d798ff69889e24494aab31226c36b9dbee76da00414d91a9c12810"
+    "triangles": 27070,
+    "vertices": 67928,
+    "materials": 7,
+    "bytes": 2774428,
+    "sha256": "sha256:0239651b3041a5949529b2ec70ae6c617d77b75618364f062ea7a2dd6672c87d"
   }
 }

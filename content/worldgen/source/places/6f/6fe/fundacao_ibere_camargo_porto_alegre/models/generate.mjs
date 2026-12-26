@@ -57,7 +57,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] < 0 && min[1] > -1, 'The modeled retaining skirt stays below the platform');
+assert(min[1] < 0 && min[1] > -3, 'The edge walls reach the open terrain below the platform');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {

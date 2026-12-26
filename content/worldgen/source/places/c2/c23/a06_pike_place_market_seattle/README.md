@@ -5,7 +5,7 @@ Pike Place Market at the foot of Pike Street: the Main Arcade and North Arcade a
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a06_pike_place_market_seattle/models/generate-pike-place-market.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 14361 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 14259 triangles,
 8 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a06_pike_place_market_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 
@@ -25,10 +25,10 @@ ground there (34.06 m). The placement in
 
 ## Limitations
 
-- Heights are estimated from photographs: arcade roofs 4.8 m above Pike Place, the canopy at 3.75-4.5 m, the MEET THE PRODUCER building three storeys, the sign about 7.5 m tall and 13 m wide with a 3.5 m clock. Pike Place is modelled level along each arcade (the North Arcade 1.9 m lower).
+- Heights are estimated from photographs: arcade roofs 4.8 m above Pike Place, the canopy at 3.75-4.5 m, the MEET THE PRODUCER building three storeys, the sign about 7.5 m tall and 13 m wide with a 3.5 m clock. The two arcades descend together at an estimated 1.5 percent along Pike Place, following the USGS King County 2021 1 m survey. The south service landing stays below the canopy. The return roof follows OSM way 363400648 and the 17 steps follow way 350234713. The support spacing and rise are approximate.
 - The Economy Market, Corner Market, Sanitary Market and the other buildings east of Pike Place, the MarketFront and the parking garage on Western Avenue are separate mapped buildings and are not part of this model.
 - Lettering uses block capitals (the painted name on the bay side is mixed case in reality); the clock has bars instead of numerals; stall fronts, produce tables and the flags along the roof are reduced to a dark storefront band.
-- The explorer terrain carries a few metres of noise along the bluff edge here (a mound inside the south end of the Main Arcade), so the sidewalk grade under the canopies can differ from the modelled level by up to about 2-3 m.
+- Pike Place and Western Avenue use separate approximate exterior grades from the USGS 2021 bare-earth survey. The lower shopfront widths and awnings are estimates.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 
 ## Rebuild

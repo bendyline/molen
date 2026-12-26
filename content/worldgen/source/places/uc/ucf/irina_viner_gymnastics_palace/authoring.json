@@ -3,12 +3,12 @@
   "title": "Irina Viner-Usmanova Gymnastics Palace",
   "category": "stadium",
   "wikidataId": "Q48948640",
-  "visualBrief": "Five increasing waves in a folded silver roof with gold soffits above the glazed Luzhniki palace, ending in a silver curl and low arched opening.",
+  "visualBrief": "A glazed box under one silver roof that runs in five growing waves and falls to the ground at the southeast end. A wide soffit of gold triangular tiles folds out from the glass to the roof edge all round, and the staggered panes of the long walls mirror the sky.",
   "axes": {
     "up": "+Y up",
     "longitudinal": "+X southeast toward the tallest end of the roof",
-    "front": "+Z southwest toward the patterned public forecourt",
-    "origin": "Mapped center at the foot of the building plinth"
+    "front": "+Z southwest toward the paved public forecourt",
+    "origin": "Mapped center at the level of the paving"
   },
   "facts": {
     "openedYear": 2019,
@@ -18,7 +18,7 @@
       36
     ],
     "operatorCapacityApprox": 4000,
-    "roof": "silver standing-seam crown and gold ribbon soffit",
+    "roof": "silver metal roof with a soffit of gold tiles",
     "architecturalHeightMeters": 37,
     "mappedRoofFootprintMeters": [
       138.523,
@@ -26,7 +26,9 @@
     ],
     "builtUpAreaSquareMeters": 11450,
     "roofCrests": 5,
-    "publishedTotalBuildingAreaSquareMeters": 25730
+    "publishedTotalBuildingAreaSquareMeters": 25730,
+    "measuredGlazingStripMeters": 1.36,
+    "measuredPaneHeightMeters": 2.73
   },
   "geographic": {
     "status": "preview",
@@ -36,15 +38,18 @@
     ],
     "heading": -0.7945257015164003,
     "groundModelY": 0,
-    "source": "https://vinerpalace.ru/en/",
+    "source": "https://www.openstreetmap.org/way/584904933",
     "featureId": "way/584904933",
-    "note": "The mapped rectangle fixes the southeast length axis. The main glazed public elevation overlooks the southwest patterned forecourt. The roof rises in five crests and curls down over the southeast end.",
+    "note": "The mapped rectangle fixes the place and the long axis, and the roof edge follows it. The public front looks southwest over the paved forecourt. The roof grows in five waves toward the southeast and comes down to the ground there.",
     "datum": "sea-level",
-    "elevation": 121.75
+    "elevation": 121.95
   },
   "limitations": [
-    "The roof and glazed façade follow the published exterior elevations, section and photographs. The exact corner radius, curtain-wall grid and individual sheet pattern are simplified at district scale.",
-    "Competition interiors, façade signage and neighboring sport buildings remain outside the authored asset."
+    "The waves of the glass top and of the roof edge were read from two photographs on the grid of the glazing and stretched to the mapped length and the published height of 37 m. Single points can be off by about one metre.",
+    "The northeast long side repeats the southwest one in mirror image, because no open photograph shows it.",
+    "The middle of the roof follows an architects' section model that stands in the background of one photograph. The roof itself is not shown from above by any open photograph.",
+    "The glass behind the arch of the southeast end is an estimate. The photographs show that end only as a building site.",
+    "Canopies and doors are simplified. Signs, lighting and the interior are left out."
   ],
   "documents": [
     "geometry-review.md",
@@ -53,59 +58,73 @@
   ],
   "preview": {
     "position": [
-      131,
-      81,
-      142
+      118,
+      46,
+      138
     ],
     "lookAt": [
-      7,
-      16,
+      8,
+      11,
       0
     ],
-    "fov": 43
+    "fov": 40
   },
   "cameras": [
     {
-      "name": "public-entrance",
+      "name": "west-corner",
       "position": [
-        36,
-        8,
-        75
+        -90,
+        1.9,
+        74
       ],
       "lookAt": [
-        23,
-        13,
-        43
+        -30,
+        15,
+        20
       ],
-      "fov": 62
+      "fov": 56
     },
     {
-      "name": "southwest-ribbon",
+      "name": "south-corner",
       "position": [
-        116,
-        65,
-        146
-      ],
-      "lookAt": [
-        9,
-        16,
-        2
-      ],
-      "fov": 45
-    },
-    {
-      "name": "southeast-silver-curl",
-      "position": [
-        141,
-        45,
-        63
+        74,
+        1.9,
+        72
       ],
       "lookAt": [
         42,
-        14,
+        17,
+        24
+      ],
+      "fov": 66
+    },
+    {
+      "name": "southeast-fall",
+      "position": [
+        150,
+        38,
+        60
+      ],
+      "lookAt": [
+        42,
+        13,
         0
       ],
-      "fov": 46
+      "fov": 42
+    },
+    {
+      "name": "roof-from-the-north",
+      "position": [
+        -110,
+        86,
+        -118
+      ],
+      "lookAt": [
+        4,
+        12,
+        0
+      ],
+      "fov": 44
     }
   ],
   "fidelityStatus": "reviewed-medium-fi"

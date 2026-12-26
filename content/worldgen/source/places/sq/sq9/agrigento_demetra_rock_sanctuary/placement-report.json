@@ -1,282 +1,62 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "agrigento_demetra_rock_sanctuary",
   "assetId": "molen.worldgen.structure.agrigento_demetra_rock_sanctuary",
+  "inputHash": "sha256:9b1259eddc37a7c51806aeb939a25757c9f4bb6eb3da0efe9fcd58cdbb2a6be9",
+  "sourceHash": "sha256:b32a577ca225fde56393f446141dbc75ca29b6350a297007671744b333767767",
+  "runtimeHash": "sha256:0d3d5a648f0a310766537ab87391550c78d3d2e7820398e19a1c9a1373e0f2e6",
+  "placementHash": "sha256:63dcf6b9aaf5b36d0163c52deecb143c6c6b8ac58f5f917a30cbe0d575e361fe",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "agrigento-demetra-rock-sanctuary",
-  "placementHash": "sha256:b6816253aa7dcba05796e191da7697c86bc75c078469654afd8391239b364298",
-  "placementSourceHash": "sha256:7018cfe0b0bf1d024636846fc9dee04ce307ac03f970bc0ad6a5e5c6913b1a74",
-  "compiledPlacementHash": "sha256:75aa5cd7f2b76ad5c011c06bf510566a8decd11f0d7331396c8aa6ac398e3770",
-  "anchor": [
-    13.604349195957184,
-    37.29791972981985
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 172.975235,
-  "mapContext": "node/5612119988",
-  "runtimeShard": "structures/placements/cells/sq.json",
-  "archive": {
-    "url": "https://build.protomaps.com/20261128.pmtiles",
-    "ownerPoint": 17597798164404,
-    "tiles": [
-      {
-        "address": {
-          "zoom": 15,
-          "x": 17622,
-          "y": 12719,
-          "hash": "sha256:d676575a9d62b4127af553baa6c61d5e09c3c2c9b40ba845cb7f073be85484bb"
-        },
-        "hash": "sha256:4c2540cb525c4a7bd7f7b20debc8e3443111a344a275bb234c6c90d748880783",
-        "file": "unesco-agrigento-san-biagio/sanBiagio-dem-0.png",
-        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17622/12719.png"
-      },
-      {
-        "address": {
-          "zoom": 15,
-          "x": 17622,
-          "y": 12720,
-          "hash": "sha256:5092fbee001ce931792adff74473a24bb24734a97d3b63cd8806a93d3e478802"
-        },
-        "hash": "sha256:0fdb9ebfc970b2db62afe19f18cfeac3a91f3728113b688bce20969933100e33",
-        "file": "unesco-agrigento-san-biagio/sanBiagio-dem-1.png",
-        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17622/12720.png"
-      }
-    ]
-  },
-  "terrainSources": {
-    "datum": 172.975235,
-    "heightmapHash": "sha256:363f66bab89b91ec58f66a4f97d9907dbcca5d7c05ea787ab314ffff4b49dd96"
-  },
-  "mappedFit": {
-    "plan": {
-      "architecturalPlan": "https://www.thiasos.eu/wp-content/uploads/2015/01/Fino.pdf#page=5",
-      "scaleM": [
-        12.2,
-        3.3
-      ]
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "agrigento-demetra-rock-sanctuary",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 170.97,
+    "groundAtAnchor": 169.76,
+    "siteGrades": [],
+    "planM2": 93,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    "owner": 17597798164404,
-    "nearestRoutes": [
-      {
-        "id": 35184721932880,
-        "clearanceM": 8.524275613970428
-      },
-      {
-        "id": 35184863434570,
-        "clearanceM": 18.58170428766469
-      },
-      {
-        "id": 35185836249350,
-        "clearanceM": 57.54555970489757
-      }
-    ],
-    "routeRows": 9,
-    "buildingRows": 9,
-    "pointRows": 4,
-    "trackedBuildingShell": 35184721963420,
-    "parentId": "agrigento-san-biagio-temple-of-demeter",
-    "parentDistanceM": 174.14158633751634,
-    "parentElevationM": 208.40606,
-    "parentRiseM": 35.430825
-  },
-  "monumentScope": {
-    "name": "Visible lower rock sanctuary and fountain exterior",
-    "frontageM": 12.24,
-    "masonryRecesses": 2,
-    "northRockMouth": 1,
-    "openCourt": true,
-    "exclusions": "Upper church, temporary works, deep galleries, groundwater and uncertain past water levels."
-  },
-  "productionReplay": {
-    "sourceHash": "sha256:a23db26da7833ad11403e405da412e8ddf00d7253e2e340d3e2768c6885e01af",
-    "runtimeHash": "sha256:2f62d9f1e4bed9aab3285ffb6a26da11c44561d12569f45705436a5adfd348af",
-    "runtimeLodHash": "sha256:8a587efde3bf208ca9df1194403d3097efef15cdf38f17e484bb24e23f49cbcb",
-    "placementId": "agrigento-demetra-rock-sanctuary",
-    "compiledPlacementHash": "sha256:75aa5cd7f2b76ad5c011c06bf510566a8decd11f0d7331396c8aa6ac398e3770",
-    "datum": 172.975235,
-    "counts": [
-      9,
-      8,
-      8
-    ],
-    "removed": [],
-    "neighborsRetained": [
-      {
-        "id": "agrigento-san-biagio-temple-of-demeter",
-        "lodHash": "sha256:855426f844a943c11c91a057aef84a836ce12e3b956906615ace8d3ae7ca7549",
-        "runtimeHash": "sha256:17b2f95689d81d2e40bda94fc102b2e133b1711a90ba91a3b80609f13e112cd6",
-        "compiledPlacementHash": "sha256:0ec352ba1013ca678eafc63e41312f8b96dea8cd79bf041d7b90cc17cb4cee00",
-        "terrainElevation": 208.40606,
-        "boundsChangeM": 0
-      }
-    ],
-    "tierBindings": [
-      {
-        "name": "skyline",
-        "file": "model.skyline.glb",
-        "hash": "sha256:e8b1a9b9390a5f45d3e1cbfbd332f6462192cbd5fd9a88aabe756b2ac2a37f36",
-        "bytes": 86720,
-        "gzipBytes": 33590,
-        "triangles": 992,
-        "cpuBytes": 82776,
-        "gpuBytes": 82776,
-        "errorMeters": 0.89,
-        "drawCalls": 3
-      },
-      {
-        "name": "district",
-        "file": "model.district.glb",
-        "hash": "sha256:bc77878afef346d254dd1dd54fbad945fdf1b4ea9b43367999737d9dec45bf2b",
-        "bytes": 150312,
-        "gzipBytes": 59662,
-        "triangles": 1796,
-        "cpuBytes": 146352,
-        "gpuBytes": 146352,
-        "errorMeters": 0.39,
-        "drawCalls": 3
-      },
-      {
-        "name": "street",
-        "file": "model.street.glb",
-        "hash": "sha256:eb76395544e3b2002cab6d6f1fe2c9c68a7b2bedcbf687093ad45712773b2fe0",
-        "bytes": 187152,
-        "gzipBytes": 74165,
-        "triangles": 2248,
-        "cpuBytes": 183192,
-        "gpuBytes": 183192,
-        "errorMeters": 0.18,
-        "drawCalls": 3
-      },
-      {
-        "name": "closeup",
-        "file": "model.closeup.glb",
-        "hash": "sha256:8a587efde3bf208ca9df1194403d3097efef15cdf38f17e484bb24e23f49cbcb",
-        "bytes": 230208,
-        "gzipBytes": 91241,
-        "triangles": 2800,
-        "cpuBytes": 226248,
-        "gpuBytes": 226248,
-        "errorMeters": 0.064,
-        "drawCalls": 3
-      }
-    ],
-    "roadFrames": 9,
-    "roadsOriginal": true,
-    "retainedBuildingIds": [
-      35184721967942,
-      35184721967944,
-      35184721932886,
-      35184721967934,
-      35184721967944,
-      35184721967945,
-      35184721967949,
-      35185584482321
-    ],
-    "retainedRoadIds": [
-      35184863434580,
-      35184652328510,
-      35184652328514,
-      35184863434580,
-      35184652328510,
-      35184863434570,
-      35184968012580,
-      35185836249350,
-      35184721932880
-    ],
-    "retainedPoiIds": [
-      35184721967942,
-      35184721963420,
-      17595742671576,
-      17597798164404
-    ],
-    "terrainContacts": {
-      "masonryRecessRays": [
-        4,
-        4
-      ],
-      "northRockRecess": 5,
-      "treads": 4,
-      "borders": 6,
-      "openCourt": 12
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
     },
-    "gradeSourceHashes": [
-      "sha256:4c2540cb525c4a7bd7f7b20debc8e3443111a344a275bb234c6c90d748880783",
-      "sha256:0fdb9ebfc970b2db62afe19f18cfeac3a91f3728113b688bce20969933100e33"
-    ],
-    "stockRestored": true,
-    "textures": {
-      "molen.worldgen.material.stone_ashlar": 1,
-      "molen.worldgen.material.tile_ceramic": 1,
-      "molen.worldgen.material.stone_limestone_weathered": 1,
-      "molen.worldgen.material.metal_painted": 1,
-      "molen.worldgen.material.stone_limestone_raw": 1
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.71,
+      "gapP95": -0.34,
+      "gapMax": -0.13,
+      "zeroMin": -1.03,
+      "zeroP50": 1.6,
+      "zeroMax": 4,
+      "floatingRimShare": 0
     },
-    "bounds": {
-      "min": [
-        -12.66925048828125,
-        -3.026809707031248,
-        -13.173065185546875
-      ],
-      "max": [
-        6.649513244628906,
-        7.240005478515627,
-        5.3163604736328125
-      ]
-    },
-    "frames": [
-      {
-        "view": "stock",
-        "path": ".artifacts/unesco-agrigento-demetra-rock-sanctuary/canonical-stock.png",
-        "hash": "sha256:f54331a9e5e49bf1ad6cc0e1ade93c741b54f0862fb8726d7b0c90f47069b07b"
-      },
-      {
-        "view": "rock-lip-and-masonry-openings",
-        "path": ".artifacts/unesco-agrigento-demetra-rock-sanctuary/canonical-rock-lip-and-masonry-openings.png",
-        "hash": "sha256:bcbb6492ef812391a7e9bff4a3b507d952924e5d89f0864806eb96e248e8d97a"
-      },
-      {
-        "view": "forecourt-courses-and-lower-steps",
-        "path": ".artifacts/unesco-agrigento-demetra-rock-sanctuary/canonical-forecourt-courses-and-lower-steps.png",
-        "hash": "sha256:34d41834ea3b86bb6c5bdb5a29001e826e600a75ba91f6ab99fff8af3007a045"
-      },
-      {
-        "view": "north-cut-mouth-and-grille",
-        "path": ".artifacts/unesco-agrigento-demetra-rock-sanctuary/canonical-north-cut-mouth-and-grille.png",
-        "hash": "sha256:e884b5c27566464796289ca98fb6cbabe2e5804d5ce9a122cd552ab6e58665a9"
-      },
-      {
-        "view": "open-court-and-exposed-cliff-from-above",
-        "path": ".artifacts/unesco-agrigento-demetra-rock-sanctuary/canonical-open-court-and-exposed-cliff-from-above.png",
-        "hash": "sha256:d4bc4cb299da96346a8b972fcae1ddaf20fcddad5811ae6cf85ee196c6a0f104"
-      }
-    ],
-    "unload": {
-      "disposed": true,
-      "liveModelGeometries": 0,
-      "groundRetained": true
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 172.98,
+      "groundAtAnchor": 171.76,
+      "gapP50": -0.7,
+      "gapMax": -0.14,
+      "zeroMin": -0.98,
+      "zeroP50": 1.6,
+      "zeroMax": 3.99,
+      "floatingRimShare": 0
     }
   },
-  "rendererUnloadPassed": true,
-  "mediumFiTerrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:0195af5b35c42aafdcac908dcd0422d87bbc7441c2fed6e126362c3e7ee84422"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:363f66bab89b91ec58f66a4f97d9907dbcca5d7c05ea787ab314ffff4b49dd96"
-    }
-  },
-  "detailPreview": {
-    "path": "site-preview.png",
-    "hash": "sha256:6b9e61b6530c10bde94bbc860466dafaa49c137d874988cce1b8c94d095740f5",
-    "cropOf": "sha256:bcbb6492ef812391a7e9bff4a3b507d952924e5d89f0864806eb96e248e8d97a",
-    "cropPixels": [
-      287,
-      23,
-      1377,
-      867
-    ]
-  },
-  "notes": "The visible lower sanctuary is registered to the named OSM node and native POI, with the frontage parallel to the adjacent mapped cliff. It sits 174.14 m from the installed San Biagio church and its modeled datum is 35.43 m lower. The native replay verifies both masonry recesses and the northern cut mouth, plus four supported treads, six outer course points and 12 unobstructed court probes. The nine native road rows and four point rows persist. San Biagio continues to replace its single existing shell and the eight other stock buildings remain. The closest route is 8.52 m from the conservative sanctuary outline. Commercial imagery references were removed on 2026-12-15; the frontage bearing and offset were re-derived from the mapped cliff and node, so these measurements predate that change."
+  "notes": "The rock face and its caves stand at the OSM point of the sanctuary (node 5612119988), at the north end of the mapped cliff way 1212099908 and parallel to it, with the forebuilding and the stepped wall on the lower, eastern side. The nearest mapped drive (way 1212121995) ends about 10 m to the southwest; no road or path crosses the model. The planet terrain lies 2 m lower here than the regional one, so the fixed sea-level height had left the whole site up to 1.88 m in the air there. The height now comes from the ground at the anchor, and the rim sits at least 0.13 m deep on both terrains, 0.7 m at the median."
 }

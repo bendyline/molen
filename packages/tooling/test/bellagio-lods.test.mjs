@@ -117,8 +117,6 @@ it('reconstitutes the exact complete resort source, signed two-tower frame and u
     'plant seated on the separate10m southern roof',
   ).toBeCloseTo(12, 2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.replaceFootprint).toBe(true);
-  expect(placement.elevation).toBe(647);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(

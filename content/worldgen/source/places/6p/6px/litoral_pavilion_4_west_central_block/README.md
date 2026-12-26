@@ -24,4 +24,4 @@ Every photograph, satellite image, map image, figure, plan and photographic text
 
 Approximate 2023-12-31 historical preview, current-world eligible false. Contemporary/2023 continuity, numerical detection boundaries and precise body use remain approximate. Adjacent blocks, open yards, full Pavilion 4 and whole Litoral prison remain separate and unfinished; no courtyard filled as a roof.
 
-Build: `node content/worldgen/source/places/6p/6px/litoral_pavilion_4_west_central_block/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2764 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6p/6px/litoral_pavilion_4_west_central_block/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2776 triangles; 6 materials; no embedded photographs.

@@ -1,158 +1,246 @@
 /** Original medium-fi exterior recipe for fords_theatre.
  * Theatre and lower south wing are separated inside the generalized map polygon.
- * Public-domain archival and NPS photographs control the facade and ridge ventilators.
+ * Heights of eaves, ridge, ventilators and wing follow the 2014 laser survey (USGS 3DEP, public domain);
+ * the front follows a photograph of 2022 squared up with those heights.
  */
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
-import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
-import { arched, B, c, roof, window } from './landmark-model-helpers.mjs';
+import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { arched, B, c, landmarkSurfaces, rgb, window } from './landmark-model-helpers.mjs';
+import { quad } from './structure-mesh.mjs';
 
-export function fords(o, frame) {
+// The walls go down 2.4 m: the ground behind the stage lies up to 2.1 m below Tenth Street.
+const FOOT = -2.4;
+// Metres over the pavement before the front doors.
+const EAVE = 14.2,
+  RIDGE = 21.7,
+  FRONT = 17.2,
+  FLOOR = 0.7;
+// The front wall stands above the eaves as a screen this thick.
+const SCREEN = 1.4;
+const COPPER = rgb('6a8c80');
+// The far level wears the same materials as the near ones, so its brick keeps the same tone.
+const FAR_SURFACES = {
+  ...landmarkSurfaces,
+  glass: { ...landmarkSurfaces.glass, localRef: 'palette:#ffffff' },
+};
+const bayX = [-8.75, -3.9, 0, 3.9, 8.75],
+  pierX = [-11.1, -6, -1.95, 1.95, 6, 11.1];
+
+/** Two slopes with the ridge along `axis`, closed by a gable at each end. */
+function gable(o, x, z, w, d, y, rise, axis, slope, wall, surface = 'brick') {
+  const at = (across, up, along) =>
+    axis === 'z' ? [x + across, y + up, z + along] : [x + along, y + up, z + across];
+  const half = (axis === 'z' ? w : d) / 2,
+    end = (axis === 'z' ? d : w) / 2;
+  for (const sign of [-1, 1]) {
+    let p = [
+      at(sign * half, 0, -end),
+      at(sign * half, 0, end),
+      at(0, rise, end),
+      at(0, rise, -end),
+    ];
+    if (normalFor(...p)[1] < 0) p = p.reverse();
+    quad(o, 'roof', p, normalFor(...p), slope);
+    const n = at(0, 0, sign).map((v, k) => v - at(0, 0, 0)[k]);
+    o.addConvexPolygon(
+      surface,
+      'palette:#ffffff',
+      [at(-half, 0, sign * end), at(half, 0, sign * end), at(0, rise, sign * end)],
+      n,
+      (q) => [axis === 'z' ? q[0] : q[2], q[1]],
+      wall,
+    );
+  }
+}
+/** Walls, roofs, front screen, pediment and wing: the same at every distance. */
+function massing(o, frame) {
   const { theatre, southWing } = frame.buildingParts;
   const [cx, cz] = theatre.center;
   const { width: w, depth: d } = theatre;
-  const front = cz + d / 2,
-    back = cz - d / 2;
-  B(o, 'brick', cx, -1.25, cz, w, 17.65, d, 'redbrick');
-  roof(o, cx, cz, w, d, 16.4, 4.1);
-  // White arcade is a shallow facade; inset arched shadows and paneled doors make its depth legible.
-  B(o, 'stone', cx, -0.15, front + 0.04, w, 4.65, 0.32, 'cream');
+  const front = cz + d / 2;
+  B(o, 'brick', cx, FOOT, cz, w, EAVE - FOOT, d, 'redbrick');
+  gable(o, cx, cz - SCREEN / 2, w, d - SCREEN, EAVE, RIDGE - EAVE, 'z', c.roof, c.redbrick);
+  B(o, 'brick', cx, EAVE, front - SCREEN / 2, w, FRONT - EAVE, SCREEN, 'redbrick');
+  gable(o, cx, front - SCREEN / 2, 14.9, SCREEN, 17.55, 4.2, 'z', COPPER, c.redbrick);
+  // White painted ground floor with a plain string course, white entablature.
+  B(o, 'stone', cx, -0.9, front + 0.04, w + 0.1, 6.35, 0.32, 'white');
   for (const [y, h, depth] of [
-    [4.4, 0.28, 0.48],
-    [15.25, 0.18, 0.42],
-    [15.7, 0.2, 0.55],
-    [16.2, 0.32, 0.85],
+    [5.4, 0.35, 0.48],
+    [15.75, 0.3, 0.4],
+    [16.7, 0.35, 0.6],
+    [17.2, 0.36, 1.7],
   ])
-    B(o, 'stone', cx, y, front + 0.15, w + 0.5, h, depth, 'white');
-  const pitch = w / 5;
-  for (let i = 0; i < 5; i++) {
-    const x = cx + (i - 2) * pitch;
-    arched(o, x, 0.55, front + 0.23, 2.35, 3.55, 'dark', 'cream');
-    B(o, 'stone', x, 0.55, front + 0.25, 1.92, 2.65, 0.06, 'cream');
-    for (const dx of [-0.48, 0.48]) {
-      for (const y of [0.78, 1.43, 2.08, 2.68]) {
-        B(o, 'metal', x + dx, y, front + 0.29, 0.74, 0.44, 0.04, 'curtain');
-        B(o, 'stone', x + dx, y + 0.045, front + 0.315, 0.63, 0.34, 0.035, 'white');
+    B(o, 'stone', cx, y, front + 0.05, w + 0.3 + Math.max(0, depth - 0.6), h, depth, 'white');
+  for (const dx of pierX) B(o, 'brick', cx + dx, 5.7, front + 0.1, 0.95, 8.9, 0.3, 'redbrick');
+  const foot = 7.45,
+    top = [cx, 21.62, front + 0.45];
+  for (const sign of [-1, 1])
+    beam(o, 'stone', [cx + sign * foot, 17.62, front + 0.45], top, 0.42, 0.95, c.white);
+  // Current lower south wing. Its roof slopes to the street and to the yard; a low part ends the plot.
+  const [sx, sz] = southWing.center,
+    sw = southWing.width,
+    yard = sz - southWing.depth / 2,
+    back = 1,
+    sd = front - back,
+    mid = (front + back) / 2;
+  B(o, 'brick', sx, FOOT, mid, sw, 12.4 - FOOT, sd, 'brick');
+  gable(o, sx, mid, sw, sd, 12.4, 2.3, 'x', c.roof, c.brick);
+  B(o, 'brick', sx, FOOT, (yard + back) / 2, sw, 4 - FOOT, back - yard, 'brick');
+  B(o, 'stone', sx, -0.9, front + 0.05, sw, 5.9, 0.3, 'white');
+  B(o, 'stone', sx, 5, front + 0.12, sw, 0.3, 0.7, 'white');
+  B(o, 'brick', sx, 12.1, front + 0.07, sw, 0.3, 0.4, 'brick');
+  return {
+    cx,
+    cz,
+    w,
+    front,
+    back: cz - d / 2,
+    sx,
+    sw,
+    wing: [-1, 0, 1].map((k) => sx + (k * sw) / 3),
+  };
+}
+const ventilators = (m) => [m.front - 1.62, 2, -10.6];
+
+export function fords(o, frame) {
+  const m = massing(o, frame),
+    { cx, w, front, back } = m;
+  for (const dx of bayX) {
+    const x = cx + dx;
+    arched(o, x, FLOOR, front + 0.23, 1.85, 3.95, 'dark', 'white');
+    // White panelled doors stand below a round fanlight with a few thin bars.
+    B(o, 'stone', x, FLOOR, front + 0.25, 1.78, 3, 0.06, 'white');
+    for (const side of [-0.44, 0.44]) {
+      for (const y of [0.95, 1.65, 2.35, 3.05]) {
+        B(o, 'metal', x + side, y, front + 0.29, 0.7, 0.5, 0.04, 'curtain');
+        B(o, 'stone', x + side, y + 0.05, front + 0.315, 0.58, 0.4, 0.035, 'white');
       }
-      B(o, 'metal', x + Math.sign(dx) * 0.12, 1.35, front + 0.36, 0.045, 0.3, 0.06, 'dark');
+      B(o, 'metal', x + Math.sign(side) * 0.12, 1.55, front + 0.36, 0.045, 0.3, 0.06, 'dark');
     }
-    B(o, 'metal', x, 0.55, front + 0.33, 0.035, 2.65, 0.025, 'dark');
-    for (let n = 0; n < 3; n++)
-      B(o, 'stone', x, n * 0.18, front + 0.95 - n * 0.23, 2.5, 0.18, 1.4 - n * 0.46, 'cream');
+    B(o, 'metal', x, FLOOR, front + 0.33, 0.035, 3, 0.025, 'dark');
+    for (const angle of [0.52, 1.05, 1.57, 2.09, 2.62])
+      beam(
+        o,
+        'metal',
+        [x, 3.72, front + 0.27],
+        [x + Math.cos(angle) * 0.88, 3.72 + Math.sin(angle) * 0.88, front + 0.27],
+        0.04,
+        0.04,
+        c.white,
+      );
+    for (let n = 0; n < 4; n++)
+      B(
+        o,
+        'stone',
+        x,
+        -0.9,
+        front + 0.9 - n * 0.15,
+        2.5,
+        1.075 + n * 0.175,
+        1.5 - n * 0.3,
+        'cream',
+      );
     for (const sign of [-1, 1]) {
       const xx = x + sign * 1.12;
-      for (const z of [front + 0.5, front + 1.5])
-        B(o, 'metal', xx, 0.2, z, 0.055, 0.95, 0.055, 'dark');
-      beam(o, 'metal', [xx, 1.3, front + 0.45], [xx, 0.95, front + 1.6], 0.055, 0.055, c.dark);
+      for (const [z, y] of [
+        [front + 0.5, FLOOR],
+        [front + 1.5, 0.17],
+      ])
+        B(o, 'metal', xx, y, z, 0.055, 0.95, 0.055, 'dark');
+      beam(o, 'metal', [xx, 1.65, front + 0.45], [xx, 1.12, front + 1.55], 0.055, 0.055, c.dark);
     }
-    for (const y of [5.05, 10.1]) {
-      arched(o, x, y, front + 0.14, 1.52, 3.35, 'glass', 'cream', 0.3);
-      B(o, 'metal', x, y + 0.04, front + 0.2, 0.065, 3.18, 0.07, 'white');
-      for (const dy of [1.1, 2.2]) B(o, 'metal', x, y + dy, front + 0.2, 1.48, 0.06, 0.07, 'white');
+    for (const [y, h] of [
+      [5.95, 3.05],
+      [11.25, 2.55],
+    ]) {
+      arched(o, x, y, front + 0.14, 1.12, h, 'glass', 'white', 0.3);
+      B(o, 'metal', x, y + 0.04, front + 0.2, 0.065, h - 0.15, 0.07, 'white');
+      for (let k = 1; k < 4; k++)
+        B(o, 'metal', x, y + (k * h) / 4, front + 0.2, 1.08, 0.05, 0.07, 'white');
       // Low-frequency hood molding, corbels and a faceted center flourish.
       for (const sign of [-1, 1]) {
-        B(o, 'stone', x + sign * 0.88, y + 2.7, front + 0.21, 0.22, 0.42, 0.25, 'cream');
-        B(o, 'stone', x + sign * 0.55, y - 0.22, front + 0.15, 0.16, 0.2, 0.24, 'cream');
+        B(o, 'stone', x + sign * 0.76, y + h - 0.95, front + 0.21, 0.24, 0.75, 0.25, 'white');
+        B(o, 'stone', x + sign * 0.45, y - 0.3, front + 0.15, 0.16, 0.2, 0.24, 'white');
       }
       loft(
         o,
         'stone',
         [
-          radialRing(y + 3.37, 0.15, 0.1, 6, [x, front + 0.23]),
-          radialRing(y + 3.6, 0.06, 0.05, 6, [x, front + 0.23]),
+          radialRing(y + h + 0.12, 0.26, 0.1, 6, [x, front + 0.23]),
+          radialRing(y + h + 0.4, 0.08, 0.05, 6, [x, front + 0.23]),
         ],
-        c.cream,
+        c.white,
       );
     }
   }
-  for (let i = 0; i <= 5; i++) {
-    const x = cx - w / 2 + i * pitch;
-    B(o, 'brick', x, 4.6, front + 0.08, 0.4, 10.65, 0.24, 'redbrick');
-    B(o, 'stone', x, 14.8, front + 0.16, 0.66, 0.25, 0.45, 'cream');
-    B(o, 'stone', x, 4.6, front + 0.16, 0.66, 0.25, 0.45, 'cream');
+  for (const dx of pierX) {
+    B(o, 'stone', cx + dx, 5.75, front + 0.16, 1.15, 0.32, 0.5, 'white');
+    B(o, 'stone', cx + dx, 14.4, front + 0.14, 1.05, 0.14, 0.4, 'white');
+    B(o, 'stone', cx + dx, 14.58, front + 0.18, 1.2, 0.27, 0.54, 'white');
   }
-  const ped = [
-    [cx - w * 0.36, 16.5, front + 0.34],
-    [cx + w * 0.36, 16.5, front + 0.34],
-    [cx, 20.5, front + 0.34],
-  ];
-  o.addConvexPolygon('brick', 'palette:#ffffff', ped, [0, 0, 1], (p) => [p[0], p[1]], c.redbrick);
-  for (const [a, b] of [
-    [ped[0], ped[2]],
-    [ped[2], ped[1]],
-  ])
-    beam(o, 'stone', a, b, 0.34, 0.65, c.white);
-  B(o, 'stone', cx, 16.45, front + 0.35, w * 0.76, 0.24, 0.75, 'white');
   for (let i = 0; i < 30; i++)
     B(
       o,
       'stone',
       cx - w / 2 + 0.25 + (i * (w - 0.5)) / 29,
-      15.96,
-      front + 0.49,
+      17,
+      front + 0.45,
+      0.22,
       0.2,
-      0.23,
-      0.42,
+      0.75,
       'white',
     );
-  // All three ridge ventilators are visible in the public-domain 1865 exterior photograph.
-  for (const z of [front - 3.0, cz - 0.5, back + 4.2]) {
-    B(o, 'stone', cx, 19.95, z, 2.4, 0.75, 2.8, 'cream');
-    B(o, 'metal', cx, 20.7, z, 2.5, 1.35, 2.9, 'dark');
+  // Three ridge ventilators: an 1865 photograph shows them and the laser survey finds each.
+  for (const z of ventilators(m)) {
+    B(o, 'stone', cx, 21.1, z, 2.6, 0.75, 2.8, 'cream');
+    B(o, 'metal', cx, 21.85, z, 2.7, 1.35, 2.9, 'dark');
     for (let n = 0; n < 5; n++) {
       for (const sign of [-1, 1]) {
-        B(o, 'metal', cx, 20.76 + n * 0.25, z + sign * 1.48, 2.48, 0.085, 0.11, 'cream');
-        B(o, 'metal', cx + sign * 1.28, 20.76 + n * 0.25, z, 0.11, 0.085, 2.85, 'cream');
+        B(o, 'metal', cx, 21.91 + n * 0.25, z + sign * 1.48, 2.68, 0.085, 0.11, 'cream');
+        B(o, 'metal', cx + sign * 1.38, 21.91 + n * 0.25, z, 0.11, 0.085, 2.85, 'cream');
       }
     }
+    B(o, 'stone', cx, 23.15, z, 3.3, 0.16, 3.3, 'white');
     loft(
       o,
       'roof',
       [
         [
-          [cx - 1.65, 22.05, z - 1.85],
-          [cx - 1.65, 22.05, z + 1.85],
-          [cx + 1.65, 22.05, z + 1.85],
-          [cx + 1.65, 22.05, z - 1.85],
+          [cx - 1.6, 23.3, z - 1.6],
+          [cx - 1.6, 23.3, z + 1.6],
+          [cx + 1.6, 23.3, z + 1.6],
+          [cx + 1.6, 23.3, z - 1.6],
         ],
         [
-          [cx - 0.01, 22.85, z - 0.25],
-          [cx - 0.01, 22.85, z + 0.25],
-          [cx + 0.01, 22.85, z + 0.25],
-          [cx + 0.01, 22.85, z - 0.25],
+          [cx - 0.01, 24.1, z - 0.25],
+          [cx - 0.01, 24.1, z + 0.25],
+          [cx + 0.01, 24.1, z + 0.25],
+          [cx + 0.01, 24.1, z - 0.25],
         ],
       ],
       c.roof,
     );
-    B(o, 'stone', cx, 21.95, z, 3.35, 0.16, 3.75, 'white');
   }
-  // Sparse service facade, not invented repeated front windows on the rear.
-  for (const dx of [-w * 0.36, w * 0.36])
-    window(o, cx + dx, 6.2, back - 0.1, 1.25, 2.6, 'cream', 'glass', true, -1);
-  window(o, cx + w * 0.36, 0.7, back - 0.1, 1.3, 2.3, 'cream', 'dark', false, -1);
-  B(o, 'metal', cx, 0.0, back - 0.12, 3.4, 3.2, 0.1, 'dark');
-  for (let k = 0; k < 10; k++)
-    B(o, 'metal', cx - 1.5 + k / 3, 0.1, back - 0.2, 0.1, 2.95, 0.1, 'cream');
-  for (const x of [cx - w / 2 + 0.4, cx + w / 2 - 0.4]) {
-    B(o, 'brick', x, 15.7, back + 2.5, 0.6, 2.1, 0.7, 'redbrick');
-    B(o, 'stone', x, 17.7, back + 2.5, 0.8, 0.16, 0.9, 'cream');
+  // Rear wall on the alley: tall openings bricked up long ago and one plain door in a brick arch.
+  for (const [dx, y, h] of [
+    [-6.5, 6.4, 3.6],
+    [0, 6.4, 3.6],
+    [6.5, 6.4, 3.6],
+    [-6.5, 0.9, 2.6],
+    [0, 0.9, 2.6],
+  ])
+    B(o, 'brick', cx + dx, y, back - 0.03, 1.7, h, 0.1, 'brick');
+  window(o, cx + 6.5, -1.9, back - 0.05, 1.25, 4.5, 'dark', 'dark', false, -1);
+  // South wing: two rows of three sash windows over a painted shop front.
+  for (const x of m.wing) {
+    window(o, x, 9.8, front + 0.1, 1.15, 1.75, 'white', 'glass');
+    window(o, x, 5.45, front + 0.1, 1.15, 2.6, 'white', 'glass');
+    window(o, x, 0.5, front + 0.2, 2.1, 3.2, 'white', 'glass');
   }
-  // Current lower south/Star Saloon frontage: three rectangular bays, flat parapet and recessed entrance.
-  const [sx, sz] = southWing.center,
-    sw = southWing.width,
-    sd = southWing.depth;
-  B(o, 'brick', sx, -1.25, sz, sw, 13.65, sd, 'brick');
-  B(o, 'concrete', sx, 12.35, sz, sw, 0.15, sd, 'cream');
-  for (const y of [3.7, 11.9, 12.35])
-    B(o, 'brick', sx, y, front + 0.07, sw + 0.2, 0.22, 0.4, 'brick');
-  for (const x of [sx - sw / 3, sx, sx + sw / 3]) {
-    for (const y of [4.1, 8.3]) window(o, x, y, front + 0.14, 1.5, 2.65, 'cream', 'glass');
-    window(o, x, 0.4, front + 0.16, 2.1, 2.9, 'cream', 'glass');
-  }
-  B(o, 'stone', sx, 3.2, front + 0.2, sw, 0.4, 0.3, 'cream');
 }
 
-/** Deliberate distant silhouette: retain closed massing and flat color boundaries. */
+/** Deliberate distant silhouette: closed massing, window glass and door leaves as plain blocks. */
 export function fordsSkyline(o) {
   const frame = JSON.parse(
     fs.readFileSync(
@@ -162,38 +250,23 @@ export function fordsSkyline(o) {
       ),
     ),
   );
-  const t = frame.buildingParts.theatre,
-    s = frame.buildingParts.southWing;
-  const [x, z] = t.center,
-    front = z + t.depth / 2;
-  B(o, 'brick', x, -1.25, z, t.width, 17.65, t.depth, 'redbrick');
-  roof(o, x, z, t.width, t.depth, 16.4, 4.1);
-  B(o, 'stone', x, 0, front + 0.1, t.width, 4.5, 0.3, 'cream');
-  for (const y of [15.7, 16.2]) B(o, 'stone', x, y, front + 0.2, t.width + 0.5, 0.25, 0.5, 'cream');
-  const ped = [
-    [x - t.width * 0.36, 16.5, front + 0.34],
-    [x + t.width * 0.36, 16.5, front + 0.34],
-    [x, 20.5, front + 0.34],
-  ];
-  o.addConvexPolygon('brick', 'palette:#ffffff', ped, [0, 0, 1], (p) => [p[0], p[1]], c.redbrick);
-  for (const [a, b] of [
-    [ped[0], ped[2]],
-    [ped[2], ped[1]],
-  ])
-    beam(o, 'stone', a, b, 0.4, 0.5, c.white);
-  for (let i = 0; i < 5; i++) {
-    const xx = x + ((i - 2) * t.width) / 5;
-    for (const yy of [5.05, 10.1]) B(o, 'glass', xx, yy, front + 0.3, 1.55, 3.35, 0.06, 'glass');
-    B(o, 'metal', xx, 0.55, front + 0.3, 1.92, 2.65, 0.06, 'dark');
+  const m = massing(o, frame),
+    { cx, front } = m;
+  for (const dx of bayX) {
+    const x = cx + dx;
+    B(o, 'glass', x, 5.95, front + 0.17, 1.2, 3.05, 0.1, 'glass');
+    B(o, 'glass', x, 11.25, front + 0.17, 1.2, 2.55, 0.1, 'glass');
+    B(o, 'glass', x, 3.72, front + 0.2, 1.7, 0.8, 0.1, 'dark');
   }
-  for (const zz of [front - 3, z - 0.5, z - t.depth / 2 + 4.2]) {
-    B(o, 'stone', x, 20.0, zz, 2.5, 2.05, 2.9, 'cream');
-    roof(o, x, zz, 3.35, 3.75, 22.05, 0.8);
+  for (const z of ventilators(m)) {
+    B(o, 'metal', cx, 21.1, z, 2.7, 2.1, 2.9, 'curtain');
+    gable(o, cx, z, 3.3, 3.3, 23.2, 0.9, 'z', c.roof, c.roof, 'roof');
   }
-  B(o, 'brick', s.center[0], -1.25, s.center[1], s.width, 13.65, s.depth, 'brick');
-  B(o, 'concrete', s.center[0], 12.35, s.center[1], s.width, 0.15, s.depth, 'cream');
-  for (const xx of [s.center[0] - s.width / 3, s.center[0], s.center[0] + s.width / 3])
-    for (const yy of [4.1, 8.3]) B(o, 'glass', xx, yy, front + 0.2, 1.5, 2.65, 0.08, 'glass');
+  for (const x of m.wing) {
+    B(o, 'glass', x, 9.8, front + 0.1, 1.2, 1.75, 0.14, 'glass');
+    B(o, 'glass', x, 5.45, front + 0.1, 1.2, 2.6, 0.14, 'glass');
+    B(o, 'glass', x, 0.5, front + 0.2, 2.1, 3.2, 0.1, 'glass');
+  }
 }
 export const fordsModel = {
   id: 'fords_theatre',
@@ -202,25 +275,26 @@ export const fordsModel = {
   cell: 'dq/dqc',
   title: "Ford's Theatre",
   brief:
-    'Red-brick theatre with five-bay white stone arcade, two tiers of tall arched windows, raised central pediment and slate gable.',
+    'Red-brick theatre with a white painted ground floor of five arched doors, two tiers of tall hooded windows, a front wall raised over the eaves with a central pediment, a steep slate roof with three ventilators and a lower south wing.',
   camera: [35, 27, 48],
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-fords-theatre.mjs',
     level: 'skyline',
     export: 'fordsSkyline',
     errorMeters: 0.5,
+    surfaces: FAR_SURFACES,
     caps: { district: { triangles: 4000, errorMeters: 0.3, prune: true } },
   },
   quality: 'medium-fi-exterior',
   reviewStatus: 'authored-exterior-see-current-qa',
   geographicStatus: 'preview-proposal',
   groundContactBasis:
-    'Reviewed front terrain reference at model Y0 and foundation down to -1.25 m; preserved Terrarium footprint samples span -0.773 to 0.376 m relative to this reference. Current source-terrain captures show visible steps and no floating foundations.',
+    'Reviewed front terrain reference at model Y0 and foundation down to -2.4 m; the terrain tiles along the walls span -2.07 to 0.48 m relative to this reference, lowest at the southeast corner behind the stage.',
   limitations: [
     'Current five-bay theatre and lower south Star Saloon wing, original medium-fi exterior geometry. No interiors, neighboring taller buildings or borrowed meshes.',
-    'Generalized Protomaps ensemble partition and facade proportions are estimates. The public-domain 1865 Qualla photograph confirms the facade and three ridge ventilators; the explicitly public-domain NPS 2007 exterior confirms surviving front details. Hidden rear service forms remain approximate.',
-    'Terrarium host samples supply ground evidence, not a survey. The foundation extends 1.25 m below the street reference; terrain-contact placement samples the declared front reference point. Dataset resolution and vertical accuracy remain host-dependent.',
-    'Fine carved window ornament, hardware, rear openings and roof dimensions are simplified estimates. Earlier attribution-licensed photographs and rights-unverified HABS illustrations are excluded from current imagery approval. Reference photographs stay in local caches and are not embedded or redistributed.',
+    'Heights of eaves, ridge, ventilators, front wall and wing are read from the 2014 laser survey (USGS 3DEP, public domain) to about 0.3 m; the front openings are measured in a photograph of 2022 squared up with those heights. The survey shows the real south wing about 6.6 m wide; it keeps the mapped 10 m here so that no gap opens to the mapped neighbour. The bricked-up openings and the door behind the stage follow one photograph of part of that wall; their places along it are estimates.',
+    'Terrarium host samples supply ground evidence, not a survey. The foundation extends 2.4 m below the street reference; terrain-contact placement samples the declared front reference point. Dataset resolution and vertical accuracy remain host-dependent.',
+    'Carved window hoods, hardware, lamps, the wooden ramp and signs are simplified or left out. Rights-unverified HABS illustrations are not used. Reference photographs stay in local caches and are not embedded or redistributed.',
   ],
   build: fords,
 };

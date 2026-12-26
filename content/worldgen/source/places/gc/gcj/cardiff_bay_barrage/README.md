@@ -20,6 +20,8 @@ Control room upper cantilever/continuous glazing and grey service podium follow 
 
 Unmodified independent1600mcoastal grid frozen before geometry, origin[-350,-800], step6.25,res257, fixed Penarth approach datum11m. Provider full grid contains offshore/deep-water artifacts down to-686.7588m; preserve originals, do not fit architecture to these samples or certify host sea/bed contact. Use approximate independent architectural deck/footing levels and flat inspection stage.
 
-Dry approachY0/crestY1and lockfloorY-13are independent approximate architectural levels; flat inspection stageY-14shows the waterworks, without claiming certified tide/water/host terrain contact. FartherLODs simplify bounded native fine vertices within declared errors.
+The crest road follows the open laser model of the Welsh Government: 9.6 m above sea level at the locks and sluices, 8.0 m in the middle of the embankment, 9.4 m at the Cardiff end. Dry approach, lock floor and gate levels are approximate; the flat inspection stageY-14shows the waterworks, without claiming certified tide/water/host terrain contact. FartherLODs simplify bounded native fine vertices within declared errors.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cardiff_bay_barrage`. Add `--check` to verify exact regeneration. 34523 triangles; 6 materials; no embedded photographs.
+The four bodies between and beside the locks are solid and follow the mapped railings; their paving falls from 9.5 m above the sea at the bridges to 8.5 m at the sea end, after the same survey. Five sheet-metal hoods with pairs of black cylinders and the railings on the sluice dam are placed after it too. Paving, hoods and piers were compared with openly licensed photographs, listed in reference-rights/open-review.md. The feet of the walls, the sills under the sluice gates, the ends of the lock gates and the height of the cylinders are estimates; the pile clusters before the lock mouths are left out.
+
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cardiff_bay_barrage`. Add `--check` to verify exact regeneration. 35035 triangles; 6 materials; no embedded photographs.

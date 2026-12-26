@@ -1,0 +1,98 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.uganda_national_mosque_kampala",
+  "inputHash": "sha256:7027d508aa267b6d5b2beaa87831cbdbfcda396e7bd4ef24f6b50133a5b95ba9",
+  "sourceHash": "sha256:002a1c3c1c75f90d4e9fb6fbed3ba7a5401e4362d55eb37ae5a4ccbec22808a1",
+  "runtimeHash": "sha256:9e3147178f35ee060152d33fb693edbc7a71415751d4dcd27db62a965e5897e5",
+  "placementHash": "sha256:feeee4816033fed9db83e4e020b0a9a4165ba8984c7719f9edb9c20db2c9d4a7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "uganda.national.mosque.kampala",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "uganda.national.mosque.kampala",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -18.4,
+    "baseElevation": 1211.8,
+    "groundAtAnchor": 1211.8,
+    "siteGrades": [
+      "Uganda National Mosque, Old Kampala hill"
+    ],
+    "planM2": 6168,
+    "footprint": {
+      "mappedIdentity": "way/129123580",
+      "overlapIoU": 0.854,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 2.4,
+      "buildings": [
+        {
+          "osm": "way/129123580",
+          "id": 35184501212412,
+          "areaM2": 5310,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/395299649",
+          "id": 35184767388481,
+          "areaM2": 123,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/395299635",
+          "id": 35184767388467,
+          "areaM2": 56,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184506040881,
+        "osm": "way/133952049",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184635463881,
+        "osm": "way/263375049",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8,
+      "gapP95": -7.99,
+      "gapMax": 4.7,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1211.8,
+      "groundAtAnchor": 1211.8,
+      "gapP50": -8,
+      "gapMax": 4.7,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The plan lies on the mapped hall and terrace, way 129123580, and on the minaret, way 395299635, with an overlap of 0.85; the model adds the walkway, which the map leaves out on the east side. The site grade holds the yard level at 1211.8 m on both terrains, the height that the ICESat-2 laser reads on the road beside the west stair and south of the forecourt, so both stairs and all walls start at the ground. The few red dots are the underside of the walkway between its columns and of the bridge to the minaret, 4 to 4.7 m above the yard as in the photographs. The service road that crosses the plan runs under that bridge. The hill falls away north and west of the yard as the laser shows; the ground on the north and east sides is an estimate."
+}

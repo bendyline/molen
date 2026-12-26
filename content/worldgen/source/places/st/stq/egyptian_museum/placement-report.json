@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.egyptian_museum",
+  "inputHash": "sha256:e3e7d8b6a1dbddb07b8b5fee90a9d7215847fb41d1bba98983776207ff9f46b2",
+  "sourceHash": "sha256:09494446bac7a9685122ec12e33a8e50d99633bd9187fb929b871aa5edb00c67",
+  "runtimeHash": "sha256:86101348a1e2c7dbed8d212a8bf414b265bc1940d13b8bca089e52f2055b9da0",
+  "placementHash": "sha256:5f700cb07400aefc7180274c6bee4273a335dbe69326a62954b0d295078d3a08",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "egyptian-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "egyptian-museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.1,
+    "baseElevation": 20.7,
+    "groundAtAnchor": 20.7,
+    "siteGrades": [
+      "Egyptian Museum in Cairo, streets and garden round the museum"
+    ],
+    "planM2": 11466,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.975,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/10873198",
+          "id": 35184382962030,
+          "areaM2": 11178,
+          "covered": 1
+        },
+        {
+          "osm": "way/1426262311",
+          "id": 35185798351143,
+          "areaM2": 2341,
+          "covered": 1
+        },
+        {
+          "osm": "way/1426262310",
+          "id": 35185798351142,
+          "areaM2": 1736,
+          "covered": 1
+        },
+        {
+          "osm": "way/1426262312",
+          "id": 35185798351144,
+          "areaM2": 275,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.2,
+      "gapP95": -5.2,
+      "gapMax": -0.69,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 20.7,
+      "groundAtAnchor": 20.7,
+      "gapP50": -5.2,
+      "gapMax": -0.69,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan is right: the T-shaped block lies on the mapped museum, way/10873198 and its three parts, with an outline agreement of 0.975 and its middle 0.2 m off. The arched portal faces south to the garden, the cutout takes the mapped blocks away and no road or path runs through. Ground: the raw terrain is a blurred model of the roofs around the museum, which climbed 7.4 m (planet) and 12.7 m (regional) up the west side and dropped 4.5 m at the east wing. A site grade now lays the streets and the garden round the museum flat at 20.7 m, the street level that ICESat-2 laser heights give beside the museum (20.4 to 20.9 m at the three nearest points). On both terrains the ground meets the entrance level all round (0.0 m), the ground-floor windows are free on every side, and the walls go 5.2 m deeper, at the entrance steps 0.7 m. The height is now fixed at 20.7 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -0.69 m)."
+}

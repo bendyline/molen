@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lusail_stadium",
   "inputHash": "sha256:529cbebb8894024976b9977ff6c0d563803ef6b157eaf161d0d700f3788590e6",
-  "placementHash": "sha256:f6f51de41fad30a76142bbdfab256fb7283e972fb8f883a5fde05b5474cfe5c5",
+  "sourceHash": "sha256:6b10a947e57d9f56eb7cdf8eda20bcd1ad02daf1a86378e16b4a810f846c1094",
+  "runtimeHash": "sha256:fa0d61ee8a295a7794af8d289f74974ce7cd3c74460d11d5a979fc497e712c11",
+  "placementHash": "sha256:de9dc131c9075fa1ea8f0bc5226725ae241e60a1e812ba41fb6809f46ce46e00",
   "entry": {
     "id": "lusail.stadium",
     "title": "Lusail Stadium",
@@ -19,7 +21,7 @@
       "wikidata": "Q1186333",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -550,5 +552,87 @@
     "source": "https://www.openstreetmap.org/way/1006062424",
     "note": "The inspected exterior picture supports the gold saddle vessel, pierced triangular skin, white diamond membrane and elongated roof opening. Retained mapped stadium/pitch controls set approximate anchor and heading; source roof and vessel dimensions are preserved rather than shrunk to the smaller ground trace. Standard viewer PMTiles working datum 5.335036814334491m controls surrounding ground and browser podium toes. A reversible bounded172m-radius opening exposes the reconstructed recessed bowl. Surrounding raw terrain is retained. Pitch/plaza levels, perimeter steps and orientation are approximate visualization, not survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "lusail.stadium",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lusail.stadium",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -168.6,
+    "baseElevation": 4.96,
+    "groundAtAnchor": 4.96,
+    "siteGrades": [],
+    "planM2": 75922,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.634,
+      "modelOutsideMapped": 0.35,
+      "centroidOffsetM": 3.2,
+      "buildings": [
+        {
+          "osm": "relation/9489554",
+          "id": 52776567622802,
+          "areaM2": 51202,
+          "covered": 0.96
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185148408228,
+        "osm": "way/776319396",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1246
+      },
+      {
+        "id": 35185185006883,
+        "osm": "way/812918051",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 273
+      },
+      {
+        "id": 35185806573026,
+        "osm": "way/1434484194",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 25
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.94,
+      "gapP95": -1.45,
+      "gapMax": -1.04,
+      "zeroMin": -5.03,
+      "zeroP50": -2.93,
+      "zeroMax": -1.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.7,
+      "groundAtAnchor": 5.7,
+      "gapP50": -1.95,
+      "gapMax": -0.28,
+      "zeroMin": -4.3,
+      "zeroP50": -1.94,
+      "zeroMax": -0.27,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped stadium goes (relation/9489554, 51 202 m²). The model is larger than the mapped ring on purpose: the bowl widens to the published roof of 307 m above a stepped plinth, over the ring path, and the overlap is 63 %. No other building is near. The height is wrong. The zero level of the model is the plaza at its lowest outer step, but it was taken from the terrain in the middle of the pitch (5.0 m on the planet terrain), which is lower than the plaza. At the outer step the ground lies at 5.9 to 10 m, on average near 7.3 m, so the plinth stands in a round pit, 1 to 5 m deep, on every side, with the steps and the entrance level (2.2 m up) below the plaza in the north and west. The model should stand about 2.3 m higher, near 7.3 m, with a level grade for the ring."
 }

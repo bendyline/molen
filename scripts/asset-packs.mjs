@@ -5,11 +5,12 @@
 // once when the inputs change and publishes it as a GitHub release, `fetch` restores it, and falls
 // back to building from source when it is not published yet. A bundle lists its archives wherever
 // they are: an archive whose files are unchanged stays in the release that first held it, so
-// publishing a bundle uploads what changed. These archives restore repository build outputs; the
-// molen/pack@1 pipeline still builds the runtime packs.
+// publishing a bundle uploads what changed. The sidecar beside each runtime GLB comes from the job
+// records in the release (scripts/asset-sidecars.mjs). These archives restore repository build
+// outputs; the molen/pack@1 pipeline still builds the runtime packs.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { createReadStream, existsSync, readFileSync } from 'node:fs';
+import { createReadStream } from 'node:fs';
 import {
   copyFile,
   lstat,
@@ -28,7 +29,17 @@ import { dirname, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import * as tar from 'tar';
+import { createAssetFileCache } from './asset-file-cache.mjs';
 import { assetInputs, changedInputs, writeOnlyFiles } from './asset-inputs.mjs';
+import { isBuiltSidecar } from './asset-outputs.mjs';
+import {
+  archivedSidecars,
+  installedSidecars,
+  placeSidecars,
+  readSidecar,
+  recordedSidecars,
+  sidecarProblems,
+} from './asset-sidecars.mjs';
 import { listReleases } from './github-releases.mjs';
 import { httpError, isTransient, retryableError, retryTransient } from './release-download.mjs';
 
@@ -44,8 +55,6 @@ const BUILD = '.artifacts/asset-build';
 // The key and inputs of the build whose job records are beside it, so a later build on another
 // machine can start from that bundle (see seedAssets).
 export const SEED = `${BUILD}/seed.json`;
-// The sidecar changes `check --committed` found, for `git apply`. CI uploads it as an artifact.
-export const SIDECAR_PATCH = '.artifacts/asset-build/sidecars.patch';
 // Which bundle the GLBs on disk are, whether it was built or fetched, and every file it holds.
 const STAMP = 'installed.json';
 const STAMP_FORMAT = 'molen/asset-install@1';
@@ -282,9 +291,12 @@ export async function readStamp(root = ROOT) {
   }
 }
 
-export async function writeStamp(root, { key, release, from, prefix = '', inputs, files }) {
+export async function writeStamp(
+  root,
+  { key, release, from, prefix = '', inputs, files, sidecars = [] },
+) {
   await mkdir(join(root, OUTPUT), { recursive: true });
-  const stamp = { format: STAMP_FORMAT, key, release, from, prefix, inputs, files };
+  const stamp = { format: STAMP_FORMAT, key, release, from, prefix, inputs, files, sidecars };
   await writeFile(join(root, OUTPUT, STAMP), json(stamp));
 }
 
@@ -591,6 +603,26 @@ async function checkWriteOnly(root) {
     );
 }
 
+/** Fail when a bundle's job records could not restore one of its sidecars somewhere else. */
+async function checkRecordedSidecars(root, file, stamp) {
+  if (!stamp.sidecars?.length) return;
+  const held = file ? await archivedSidecars(file) : new Map();
+  const lost = [];
+  await pool(stamp.sidecars, 32, async ({ path }) => {
+    const bytes = held.get(path);
+    if (!bytes || !isDeepStrictEqual(JSON.parse(bytes), await readSidecar(root, path)))
+      lost.push({ path });
+  });
+  lost.sort((a, b) => (a.path < b.path ? -1 : 1));
+  if (lost.length)
+    throw new Error(
+      `The job records of this build do not hold ${lost.length} of its sidecars, so nobody could restore them: ${lost
+        .slice(0, 5)
+        .map(({ path }) => path)
+        .join(', ')}${lost.length > 5 ? ', …' : ''}. Run pnpm assets:build, then pack again.`,
+    );
+}
+
 /**
  * Archive the installed bundle, exactly as it is on disk, as a publishable release: new archives
  * for the files no published bundle holds, and the list of those that one does.
@@ -668,6 +700,7 @@ export async function packAssets({
   if (!notices.length) throw new Error('No asset license notices found.');
   await writeFile(join(releaseDir, NOTICES), notices.join('\n\n'));
   const records = await packRecords(root, releaseDir, stamp);
+  await checkRecordedSidecars(root, records && join(releaseDir, RECORDS), stamp);
   const manifest = validateManifest(
     {
       format: MANIFEST_FORMAT,
@@ -689,117 +722,48 @@ export async function packAssets({
   return manifest;
 }
 
-/**
- * What a sidecar gets wrong about the GLBs beside it. `stale`: it records other bytes than the
- * bundle holds, which every pack build rejects. `lods`: runtime LODs it records but does not name
- * in files.variants, where packs look them up.
- */
-async function sidecarProblems(root, directory, bundled) {
-  const path = `${directory}/asset.json`;
-  const sidecar = await readFile(join(root, path), 'utf8').then(JSON.parse, (error) => {
-    if (error.code !== 'ENOENT') throw error;
+/** The sidecars a bundle installed before stamps listed them must have: one per runtime model. */
+const expectedSidecars = (files) =>
+  files
+    .filter((file) => file.path.endsWith('/model.glb'))
+    .map((file) => ({ path: `${dirname(file.path)}/asset.json` }))
+    .filter(({ path }) => isBuiltSidecar(path));
+
+/** Those of a bundle's sidecars that are missing, changed, or about other GLBs than `files`. */
+async function brokenSidecars({ root, stamp, files, prefix, fileCache }) {
+  const bundled = new Map(files.map((f) => [f.path, f]));
+  const missing = [];
+  const changed = [];
+  const wanted = (stamp.sidecars ?? expectedSidecars(files)).filter(({ path }) =>
+    path.startsWith(prefix),
+  );
+  await pool(wanted, 32, async (expected) => {
+    const file = join(root, expected.path);
+    if (!(await maybeStat(file))) missing.push(expected.path);
+    else if (
+      expected.sha256
+        ? !same(await fileInfo(file, { fileCache }), expected)
+        : sidecarProblems(expected.path, await readSidecar(root, expected.path), bundled).stale
+            .length
+    )
+      changed.push(expected.path);
   });
-  const problems = { stale: [], lods: [] };
-  if (sidecar?.format !== 'molen/asset@1') return problems;
-  const stale = [];
-  const compare = (file, hash) => {
-    const glb = bundled.get(`${directory}/${file}`);
-    if (hash && glb && hash !== `sha256:${glb.sha256}`) stale.push(file);
-  };
-  compare(sidecar.files?.main, sidecar.hash);
-  const lods = sidecar.runtimeLods;
-  if (lods && lods.masterHash !== sidecar.hash)
-    problems.lods.push(`${path}: runtimeLods were derived from another master`);
-  for (const level of lods?.levels ?? []) {
-    compare(level.file, level.hash);
-    if (sidecar.files?.variants?.[level.name] !== level.file)
-      problems.lods.push(`${path}: files.variants.${level.name} must name ${level.file}`);
-  }
-  if (stale.length) problems.stale.push(`${path}: records other bytes than ${stale.join(', ')}`);
-  return problems;
+  return { missing: missing.sort(), changed: changed.sort() };
 }
 
 /**
- * Whether two sidecars say the same of their GLBs: every value is equal, apart from the hash of the
- * recipe the detail levels were built with. The order of their fields says nothing.
- */
-function sameButRecipe(before, after) {
-  const comparable = (text) => {
-    const sidecar = JSON.parse(text);
-    if (sidecar.runtimeLods) delete sidecar.runtimeLods.recipeHash;
-    return sidecar;
-  };
-  return isDeepStrictEqual(comparable(before), comparable(after));
-}
-
-/** The committed text of each path, undefined where the commit has none; one Git process for all. */
-function committedTexts(root, paths) {
-  if (!paths.length) return [];
-  const out = execFileSync('git', ['cat-file', '--batch'], {
-    cwd: root,
-    input: `${paths.map((path) => `HEAD:${path}`).join('\n')}\n`,
-    maxBuffer: MAX_FILE,
-  });
-  let at = 0;
-  return paths.map(() => {
-    const end = out.indexOf(10, at);
-    const [, type, size] = out.toString('utf8', at, end).match(/ (\w+)(?: (\d+))?$/) ?? [];
-    at = end + 1;
-    if (type !== 'blob') return undefined;
-    const text = out.toString('utf8', at, at + Number(size));
-    at += Number(size) + 1;
-    return text;
-  });
-}
-
-/**
- * Committed sidecars whose content on disk differs from the commit, and those changes as a patch.
- * `recipeOnly` are those whose recipe hash or field order alone moved: a module some recipe imports
- * was edited and every GLB came out the same, so the commit still describes the bundle.
- */
-function changedSidecars(root) {
-  const diff = (...options) =>
-    execFileSync(
-      'git',
-      [
-        'diff',
-        '--no-ext-diff',
-        ...options,
-        'HEAD',
-        '--',
-        ...ASSET_ROOTS.map((name) => `:(glob)${name}/**/asset.json`),
-      ],
-      { cwd: root, maxBuffer: MAX_FILE, stdio: ['ignore', 'pipe', 'pipe'] },
-    );
-  const changed = diff('--name-only', '-z').toString().split('\0').filter(Boolean);
-  const recipeOnly = [];
-  const paths = [];
-  const before = committedTexts(root, changed);
-  for (const [index, path] of changed.entries()) {
-    const file = join(root, path);
-    // A sidecar the build added or removed has no other side to compare.
-    const same =
-      before[index] !== undefined &&
-      existsSync(file) &&
-      sameButRecipe(before[index], readFileSync(file, 'utf8'));
-    (same ? recipeOnly : paths).push(path);
-  }
-  return { paths, recipeOnly, patch: paths.length ? diff('--binary') : undefined };
-}
-
-/**
- * The installed GLBs are this checkout's bundle: its inputs' key, with every file intact and every
- * sidecar describing them. `committed` also requires those sidecars to be the committed ones. A
- * source build rewrites the sidecar of each GLB it builds differently, so without it such a build
- * is compared with its own edits, while a clean checkout that installs the bundle has the commit's.
+ * The installed GLBs and sidecars are this checkout's bundle: its inputs' key, with every file
+ * intact. A file whose size, times and identity are those of its last hash is not read again
+ * (scripts/asset-file-cache.mjs); `force` reads them all.
  */
 export async function checkAssets({
   root = ROOT,
   prefix = '',
-  committed = false,
+  force = false,
   log = console.log,
 } = {}) {
-  const current = await assetInputs(root);
+  const fileCache = await createAssetFileCache(root, { force });
+  const current = await assetInputs(root, { fileCache });
   const stamp = await readStamp(root);
   if (!stamp)
     throw new Error('No asset bundle is installed; run pnpm assets:fetch (or pnpm assets:build).');
@@ -812,49 +776,29 @@ export async function checkAssets({
   const files = stamp.files.filter((f) => f.path.startsWith(prefix));
   if (!files.length) throw new Error(`No assets match prefix: ${prefix}`);
   const errors = [];
-  for (const file of files) {
+  await pool(files, 16, async (file) => {
     const path = await localPath(root, file.path);
     if (!(await maybeStat(path))) errors.push(`Missing ${file.path}; run pnpm assets:fetch.`);
-    else if (!same(await fileInfo(path), file))
+    else if (!same(await fileInfo(path, { fileCache }), file))
       errors.push(`Changed ${file.path}; run pnpm assets:build, or pnpm assets:fetch --force.`);
-  }
-  if (errors.length) throw new Error(errors.join('\n'));
-  // Builds rewrite runtime sidecars beside these GLBs, so check what they say about them too.
+  });
+  const { missing, changed } = await brokenSidecars({ root, stamp, files, prefix, fileCache });
+  errors.push(
+    ...missing.map((path) => `Missing ${path}; run pnpm assets:fetch.`),
+    ...changed.map((path) => `Changed ${path}; run pnpm assets:fetch.`),
+  );
+  await fileCache.save();
+  if (errors.length) throw new Error(errors.sort().join('\n'));
   const bundled = new Map(stamp.files.map((f) => [f.path, f]));
-  const stale = [];
-  const lods = [];
-  for (const directory of new Set(files.map((f) => dirname(f.path)))) {
-    const problems = await sidecarProblems(root, directory, bundled);
-    stale.push(...problems.stale);
-    lods.push(...problems.lods);
+  for (const { path } of await installedSidecars(root, files, { fileInfo, fileCache })) {
+    const { stale, lods } = sidecarProblems(path, await readSidecar(root, path), bundled);
+    if (stale.length) errors.push(`${path}: records other bytes than ${stale.join(', ')}`);
+    errors.push(...lods);
   }
-  if (stale.length)
-    errors.push(
-      ...stale,
-      'Commit each of these sidecars with the change that rebuilt its GLB. The CI run that built the bundle has them as its asset-sidecars artifact; locally, pnpm assets:build rewrites them.',
+  if (errors.length)
+    throw new Error(
+      `${errors.join('\n')}\nThese sidecars do not describe the GLBs beside them; run pnpm assets:build.`,
     );
-  if (lods.length)
-    errors.push(
-      ...lods,
-      'Regenerate their LOD metadata: node packages/tooling/scripts/generate-landmark-lods.mjs',
-    );
-  if (errors.length) throw new Error(errors.join('\n'));
-  if (committed) {
-    const file = join(root, SIDECAR_PATCH);
-    const { paths, recipeOnly, patch } = changedSidecars(root);
-    if (paths.length) {
-      await mkdir(dirname(file), { recursive: true });
-      await writeFile(file, patch);
-      throw new Error(
-        `The build changed these committed sidecars, and a checkout that installs its bundle still has the old ones:\n${paths.join('\n')}\nReview the changes and commit them. They are in ${SIDECAR_PATCH}; from CI:\ngh run download ${process.env.GITHUB_RUN_ID ?? '<run id>'} -n asset-sidecars && git apply sidecars.patch`,
-      );
-    }
-    await rm(file, { force: true });
-    if (recipeOnly.length)
-      log(
-        `Note: ${recipeOnly.length} committed sidecars name an older LOD recipe or order their fields differently, but every GLB they describe is unchanged. The next pnpm assets:build you commit refreshes them: ${recipeOnly.slice(0, 5).join(', ')}${recipeOnly.length > 5 ? ', …' : ''}`,
-      );
-  }
   const listed = new Set(stamp.files.map((f) => f.path));
   const masters = await readMasters(root);
   const local = (await inventory(root)).filter(
@@ -981,13 +925,13 @@ async function releaseManifest(current, archiveDir, offline, fetchImpl, { log, r
 }
 
 /** Whether a GLB on disk already holds a bundle file's exact bytes (hashing each path once). */
-function localMatcher(root) {
+function localMatcher(root, fileCache) {
   const known = new Map();
   return async (file) => {
     if (!known.has(file.path)) {
       const path = await localPath(root, file.path);
       if ((await maybeStat(path))?.size !== file.size) return false;
-      known.set(file.path, await fileInfo(path));
+      known.set(file.path, await fileInfo(path, { fileCache }));
     }
     return same(known.get(file.path), file);
   };
@@ -999,52 +943,93 @@ async function removeStage(path, parent) {
   await rm(path, { recursive: true, force: true });
 }
 
-export async function fetchAssets({
-  root = ROOT,
+/**
+ * Put back sidecars of the installed bundle that are missing or changed: Git deletes them when it
+ * leaves a commit that still had them. They come from this checkout's own job records, or from the
+ * release's. False when neither has them all.
+ */
+async function repairSidecars({ root, stamp, files, prefix, fileCache, archived }) {
+  const { missing, changed } = await brokenSidecars({ root, stamp, files, prefix, fileCache });
+  const broken = new Set([...missing, ...changed]);
+  for (const read of [() => recordedSidecars(join(root, BUILD, 'jobs')), archived]) {
+    if (!broken.size) break;
+    const sidecars = [...(await read())].filter(([path]) => broken.has(path));
+    for (const path of (await placeSidecars(root, sidecars, files)).placed) broken.delete(path);
+  }
+  if (broken.size) return false;
+  if (missing.length || changed.length || !stamp.sidecars)
+    await writeStamp(root, {
+      ...stamp,
+      sidecars: await installedSidecars(root, stamp.files, { fileInfo, fileCache }),
+    });
+  return true;
+}
+
+export async function fetchAssets({ root = ROOT, force = false, ...options } = {}) {
+  const fileCache = await createAssetFileCache(root, { force });
+  try {
+    return await restoreBundle({ root, force, fileCache, ...options });
+  } finally {
+    await fileCache.save();
+  }
+}
+
+async function restoreBundle({
+  root,
   archiveDir = join(root, OUTPUT),
   offline = false,
-  force = false,
+  force,
+  fileCache,
   keepArchives = true,
   prefix = '',
   fetchImpl = fetch,
   retry,
   log = console.log,
-} = {}) {
-  const current = await assetInputs(root);
+}) {
+  const current = await assetInputs(root, { fileCache });
   const stamp = await readStamp(root);
-  // installed.json can arrive with cached archives from a different checkout. Verify the
-  // actual bytes before reusing any GLB, including the already-installed shortcut below.
-  const matchesLocalFile = localMatcher(root);
+  // installed.json can arrive with cached archives from a different checkout. Check the files
+  // themselves before reusing any, including in the already-installed shortcut below.
+  const matchesLocalFile = localMatcher(root, fileCache);
+  const releaseOptions = { archiveDir, offline, fetchImpl, retry, log };
+  const manifestOf = () => releaseManifest(current, archiveDir, offline, fetchImpl, { log, retry });
   if (!force && stamp?.key === current.key && prefix.startsWith(stamp.prefix)) {
     const files = stamp.files.filter((f) => f.path.startsWith(prefix));
     let present = files.length > 0;
-    for (const file of files) {
-      if (!(await matchesLocalFile(file))) {
-        present = false;
-        break;
+    await pool(files, 16, async (file) => {
+      if (present && !(await matchesLocalFile(file))) present = false;
+    });
+    // A bundle that was built here and is not published has no release to ask.
+    const archived = async () => {
+      try {
+        const manifest = await manifestOf();
+        if (!manifest.records) return new Map();
+        return await archivedSidecars(
+          await localAttachment(manifest.records, manifest, releaseOptions),
+        );
+      } catch (error) {
+        if (error instanceof ReleaseMissingError) return new Map();
+        throw error;
       }
-    }
-    if (present) {
+    };
+    if (present && (await repairSidecars({ root, stamp, files, prefix, fileCache, archived }))) {
       log(`Ready: ${files.length} GLBs of ${current.release} (nothing to restore).`);
       return files.length;
     }
   }
-  const manifest = await releaseManifest(current, archiveDir, offline, fetchImpl, { log, retry });
-  const { files, restored } = await installBundle({
+  const manifest = await manifestOf();
+  const { files, restored, sidecars } = await installBundle({
     root,
-    archiveDir,
     manifest,
     previous: stamp,
     matchesLocalFile,
-    offline,
+    fileCache,
     force,
     keepArchives,
     prefix,
-    fetchImpl,
-    retry,
-    log,
+    ...releaseOptions,
   });
-  await writeStamp(root, { ...current, from: 'fetch', prefix, files });
+  await writeStamp(root, { ...current, from: 'fetch', prefix, files, sidecars });
   log(`Ready: ${files.length} GLBs of ${current.release} (${restored} restored).`);
   return files.length;
 }
@@ -1093,7 +1078,8 @@ async function localAttachment(
 /**
  * Put `manifest`'s GLBs (those under `prefix` that `keep` selects) on disk: keep files whose bytes
  * already match, restore the rest from cached or downloaded archives, and remove outputs of the
- * `previous` bundle that this one no longer has. Local work outside both bundles stays. An
+ * `previous` bundle that this one no longer has. Their sidecars come from the release's job
+ * records. Local work outside both bundles stays. An
  * archive's own hash is checked when it is found or downloaded and every file's before it is moved
  * into place, so members this bundle does not list (dead files of a carried archive) are never
  * written.
@@ -1104,6 +1090,7 @@ async function installBundle({
   manifest,
   previous,
   matchesLocalFile,
+  fileCache,
   offline,
   force,
   keepArchives = true,
@@ -1152,6 +1139,8 @@ async function installBundle({
         const destination = await localPath(root, file.path);
         await mkdir(dirname(destination), { recursive: true });
         await moveFile(extracted, destination);
+        // Hashed a moment ago; the build and the checks after this need not read it again.
+        fileCache.set(destination, 'sha256', { size: file.size, sha256: file.sha256 });
       }
       restored += paths.length;
       log(`Restored ${paths.length} GLBs from ${archive.file}`);
@@ -1169,38 +1158,29 @@ async function installBundle({
   if (!prefix && previous && !previous.prefix)
     for (const file of previous.files)
       if (!byPath.has(file.path)) await rm(await localPath(root, file.path), { force: true });
-  return { files, restored };
-}
-
-/**
- * Sidecars in this checkout that do not describe the published bundle for its inputs, without
- * restoring a GLB: the manifest has every hash. A commit that changed sidecars only, or kept ones
- * a build rewrote, fails in seconds instead of in every job that pairs them with the bundle.
- */
-export async function checkPublishedSidecars({
-  root = ROOT,
-  archiveDir = join(root, OUTPUT),
-  manifest,
-  fetchImpl = fetch,
-  retry,
-  log = console.log,
-} = {}) {
-  manifest ??= await releaseManifest(await assetInputs(root), archiveDir, false, fetchImpl, {
-    log,
-    retry,
-  });
-  const bundled = new Map(manifest.files.map((f) => [f.path, f]));
-  const errors = [];
-  for (const directory of new Set(manifest.files.map((f) => dirname(f.path)))) {
-    const { stale, lods } = await sidecarProblems(root, directory, bundled);
-    errors.push(...stale, ...lods);
+  if (!manifest.records) {
+    log(`Warning: ${manifest.release} was published without job records, so without sidecars.`);
+    return { files, restored, sidecars: [] };
   }
-  if (errors.length)
-    throw new Error(
-      `These committed sidecars do not describe ${manifest.release}, the bundle of this checkout's inputs:\n${errors.join('\n')}\nCommit the sidecars of the build that made it: the run that built it has them as its asset-sidecars artifact; locally, pnpm assets:build rewrites them.`,
-    );
-  log(`The committed sidecars describe ${manifest.release}.`);
-  return manifest;
+  const { placed } = await placeSidecars(
+    root,
+    await archivedSidecars(
+      await localAttachment(manifest.records, manifest, {
+        archiveDir,
+        offline,
+        fetchImpl,
+        retry,
+        log,
+      }),
+    ),
+    files,
+  );
+  const current = new Set(placed);
+  if (!prefix && previous && !previous.prefix)
+    for (const { path } of previous.sidecars ?? [])
+      if (!current.has(path)) await rm(join(root, path), { force: true });
+  const sidecars = await installedSidecars(root, files, { fileInfo, fileCache });
+  return { files, restored, sidecars: sidecars.filter(({ path }) => current.has(path)) };
 }
 
 /** Whether GitHub has published the bundle for this checkout's inputs. */
@@ -1332,15 +1312,25 @@ function removedSources(seedInputs, currentInputs) {
  * bundle, else main's. Any bundle is a safe seed: records are checked against the bytes on disk,
  * so a GLB the seed got wrong only means its job runs. Returns the release installed, if any.
  */
-export async function seedAssets({
-  root = ROOT,
+export async function seedAssets({ root = ROOT, ...options } = {}) {
+  const fileCache = await createAssetFileCache(root);
+  try {
+    return await installSeed({ root, fileCache, ...options });
+  } finally {
+    await fileCache.save();
+  }
+}
+
+async function installSeed({
+  root,
+  fileCache,
   archiveDir = join(root, OUTPUT),
   keepArchives = true,
   fetchImpl = fetch,
   retry,
   log = console.log,
-} = {}) {
-  const current = await assetInputs(root);
+}) {
+  const current = await assetInputs(root, { fileCache });
   const { repository } = current;
   const options = { log, retry };
   let releases = [];
@@ -1399,13 +1389,15 @@ export async function seedAssets({
     };
     let files;
     let restored;
+    let sidecars;
     try {
-      ({ files, restored } = await installBundle({
+      ({ files, restored, sidecars } = await installBundle({
         root,
         archiveDir,
         manifest,
         previous: await readStamp(root),
-        matchesLocalFile: localMatcher(root),
+        matchesLocalFile: localMatcher(root, fileCache),
+        fileCache,
         offline: false,
         force: false,
         keepArchives,
@@ -1429,6 +1421,7 @@ export async function seedAssets({
       prefix: '',
       inputs: inputs ?? [],
       files,
+      sidecars,
     });
     const left = manifest.files.length - files.length;
     log(
@@ -1460,6 +1453,7 @@ export async function pruneArchives({
     if (!(await maybeStat(path))) continue;
     const manifest = validateManifest(JSON.parse(await readFile(path, 'utf8')), current);
     for (const archive of manifest.archives) used.add(archive.sha256);
+    if (manifest.records) used.add(manifest.records.sha256);
     manifests++;
   }
   if (!manifests) {
@@ -1654,8 +1648,14 @@ export async function publishAssets({
   return release;
 }
 
-/** What `pnpm assets:build --compile` does: compile, drop records of older engine code, build. */
-async function buildMissing(root, force) {
+/**
+ * What `pnpm assets:build --compile` does: compile, drop records of older engine code, build. A
+ * checkout that never built starts from the nearest published bundle, as CI does: without job
+ * records every generator would run.
+ */
+async function buildMissing(root, { archiveDir, offline, force }) {
+  if (!offline && !force && !(await maybeStat(join(root, BUILD, 'jobs'))))
+    await seedAssets({ root, archiveDir });
   const { spawnCommand } = await import('./exec-command.mjs');
   const compiled = spawnCommand('pnpm', ['-r', '--filter', './packages/**', 'exec', 'tsdown'], {
     cwd: root,
@@ -1679,10 +1679,7 @@ async function main() {
       force: { type: 'boolean' },
       'no-build': { type: 'boolean' },
       'no-cache': { type: 'boolean' },
-      check: { type: 'boolean' },
       explain: { type: 'boolean' },
-      committed: { type: 'boolean' },
-      published: { type: 'boolean' },
       target: { type: 'string' },
       'built-from': { type: 'string' },
     },
@@ -1708,12 +1705,9 @@ async function main() {
       break;
     }
     case 'state': {
-      // Two lines for $GITHUB_OUTPUT; everything else goes to stderr. Hashing the inputs takes a
-      // minute, so `--check` compares the sidecars with the bundle in the same run.
-      const { release, published, manifest } = await bundleState({ root, archiveDir });
+      // Two lines for $GITHUB_OUTPUT; everything else goes to stderr.
+      const { release, published } = await bundleState({ root, archiveDir });
       console.log(`release=${release}\npublished=${published}`);
-      if (values.check && published)
-        await checkPublishedSidecars({ root, manifest, log: console.error });
       break;
     }
     case 'pack':
@@ -1738,7 +1732,7 @@ async function main() {
         }
         if (!(error instanceof ReleaseMissingError)) throw error;
         console.log(`Warning: ${error.message}\nBuilding the bundle locally.`);
-        await buildMissing(root, values.force);
+        await buildMissing(root, { archiveDir, offline: values.offline, force: values.force });
       }
       break;
     case 'seed':
@@ -1748,8 +1742,7 @@ async function main() {
       await pruneArchives({ root, archiveDir });
       break;
     case 'check':
-      if (values.published) await checkPublishedSidecars({ root, archiveDir });
-      else await checkAssets({ root, prefix: values.prefix, committed: values.committed });
+      await checkAssets({ root, prefix: values.prefix, force: values.force });
       break;
     case 'publish':
       await publishAssets({

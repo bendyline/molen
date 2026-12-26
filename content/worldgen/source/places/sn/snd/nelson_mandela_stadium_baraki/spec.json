@@ -7,74 +7,97 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 3.12203,
-    "latitude": 36.69389
+    "longitude": 3.122038,
+    "latitude": 36.693895
   },
   "sourceFacts": {
-    "opened": 2023,
-    "publishedCapacityApproximate": 40000,
-    "roofType": "open centre truss canopy"
+    "opened": "2023-01-12",
+    "publishedCapacityApproximate": 40784,
+    "mappedRoofEdgeMeters": [
+      232,
+      212
+    ],
+    "mappedRoofOpeningMeters": [
+      119.5,
+      78
+    ],
+    "roofType": "ring roof with an oval opening, carried by four arched trusses on four concrete towers"
   },
-  "visualBrief": "Rounded stand enclosure and open ring canopy. Perforated pale roof rim and glazed concourse base. Close football stands around a rectangular pitch.",
+  "visualBrief": "Round bowl with white horizontal bands that step up the long sides, a floating white roof disc with an oval opening, four arched white trusses standing on it, and a broad two-storey deck with a green edge.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z is a short entrance end. The long pitch is aligned on local Z; fit that axis to the mapped field and gate approaches before activation.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z is the long side with the name; it looks north-north-east to the motorway. The pitch runs along local X.",
+    "origin": "Centre of the mapped roof edge; y = 0 is the ground at that point, the deck lies 6 m above it."
   },
   "referencePages": [
-    "https://www.cafonline.com/caf-african-nations-championship/news/dr-patrice-motsepe-totalenergies-chan-algeria-will-be-a-great-success/",
-    "https://stadiumdb.com/stadiums/alg/stade_nelson_mandela",
+    "https://commons.wikimedia.org/wiki/Category:Nelson_Mandela_Stadium_(Algiers)",
+    "https://www.openstreetmap.org/relation/15521765",
     "https://www.openstreetmap.org/way/1128130753",
-    "https://mapcarta.com/fr/W1128130753",
-    "https://whc.unesco.org/en/list/565/maps/"
+    "https://en.wikipedia.org/wiki/Nelson_Mandela_Stadium"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modelling. Plan from OpenStreetMap, heights solved from open photographs.",
   "limitations": [
-    "Individual row counts, exterior panel spacing and perimeter width are approximate. The stadium configuration leaves the football pitch open to daylight.",
-    "The surrounding grounds, parking and auxiliary facilities are separate from the stadium asset."
+    "The outline of the deck is not mapped; it is estimated from two photographs and from the mapped ends of the stairs, paths and roads.",
+    "The wide stairs on the west side and the entrance buildings on the deck are not modelled.",
+    "Advertising and event lettering on the green deck edge is left out.",
+    "The inner roof between the trusses and the opening is seen only from below and from the side in the photographs."
   ],
   "qaCameras": [
     {
-      "name": "open oval roof and entrance concourse",
+      "name": "motorway-front",
       "position": [
-        169,
-        107,
-        187
+        46.7,
+        11,
+        294
       ],
       "lookAt": [
-        0,
         14,
+        26,
         0
       ],
-      "fov": 48
+      "fov": 40
     },
     {
-      "name": "football bowl and radial roof",
+      "name": "east-approach",
       "position": [
-        -136,
-        184,
-        -148
+        -300,
+        34,
+        110
       ],
       "lookAt": [
         0,
-        9,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "glazed base and canopy rim",
-      "position": [
-        43,
         20,
-        155
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "tower-and-bands",
+      "position": [
+        165,
+        14,
+        66
+      ],
+      "lookAt": [
+        60,
+        24,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -190,
+        190,
+        230
       ],
       "lookAt": [
         0,
-        17,
-        84
+        10,
+        0
       ],
-      "fov": 50
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -90,52 +113,52 @@
           "footing": {
             "graph": "concrete_panel",
             "slot": "foundation",
-            "roughness": 0.86,
+            "roughness": 0.88,
             "metallic": 0
           },
           "wall": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.81,
+            "roughness": 0.84,
             "metallic": 0
           },
           "roof": {
-            "graph": "membrane",
+            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.8,
-            "metallic": 0
+            "roughness": 0.62,
+            "metallic": 0.08
           },
-          "roofEdge": {
-            "graph": "metal_perforated_square",
+          "band": {
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.66,
-            "metallic": 0.14
+            "roughness": 0.55,
+            "metallic": 0.1
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.62,
-            "metallic": 0.22
+            "roughness": 0.58,
+            "metallic": 0.12
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "recessed concourse glazing",
+            "name": "shaded concourse behind the bands",
             "slot": "window",
-            "roughness": 0.34,
-            "metallic": 0.08
+            "roughness": 0.5,
+            "metallic": 0.04
           },
           "pitch": {
             "localRef": "palette:#ffffff",
-            "name": "natural turf and pitch markings",
+            "name": "turf and pitch markings",
             "slot": "foundation",
-            "roughness": 0.85,
+            "roughness": 0.88,
             "metallic": 0
           },
           "seat": {
             "localRef": "palette:#ffffff",
-            "name": "Baraki stadium seating",
+            "name": "stadium seats",
             "slot": "trim",
-            "roughness": 0.84,
+            "roughness": 0.82,
             "metallic": 0
           }
         }
@@ -143,20 +166,20 @@
     }
   },
   "size": [
-    190,
-    33.099998474121094,
-    220
+    288.20001220703125,
+    57.58793640136719,
+    260.1425552368164
   ],
   "actualBounds": {
     "min": [
-      -95,
-      0,
-      -110
+      -144.10000610351562,
+      -8,
+      -126.73259735107422
     ],
     "max": [
-      95,
-      33.099998474121094,
-      110
+      144.10000610351562,
+      49.58793640136719,
+      133.4099578857422
     ]
   },
   "sharedSurfaces": [
@@ -166,17 +189,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -187,10 +205,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4450,
-    "vertices": 8900,
-    "materials": 8,
-    "bytes": 378200,
-    "sha256": "sha256:cf0426c2e0a64c60d7be70b9fbe200e8c1dbbf16ad2298a69481d71fb0eb8216"
+    "triangles": 20378,
+    "vertices": 40798,
+    "materials": 7,
+    "bytes": 1717256,
+    "sha256": "sha256:eb0c12d3faf46a1e937536c7ca3e59ab8a02e5c48f2604cdd3d1c03961bc49ac"
   }
 }

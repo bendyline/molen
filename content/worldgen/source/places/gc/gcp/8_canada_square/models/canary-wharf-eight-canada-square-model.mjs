@@ -88,7 +88,7 @@ function entryBay(out, W, length, detail) {
         fbox(out, 'metal', W, b - 0.055, b + 0.055, g(0.37), g(4.57), 0.025, 0.129, C.mullion);
     }
   }
-  fbox(out, 'deck', W, u - 6.9, u + 6.9, g(-0.27), g(0.35), -0.055, 3.3, C.deck);
+  fbox(out, 'deck', W, u - 6.9, u + 6.9, site.foundation, g(0.35), -0.055, 3.3, C.deck);
 }
 
 function top(out, mesh, detail) {

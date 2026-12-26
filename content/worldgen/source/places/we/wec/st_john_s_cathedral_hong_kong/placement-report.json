@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.st_john_s_cathedral_hong_kong",
+  "inputHash": "sha256:136d5240f6a6ea1f1c0c62c29e5ded84e632d7049454cbcf666b3b81491f581f",
+  "sourceHash": "sha256:32263a460a63bac0be7862c1d86ec6d609936a4b8bb25ce8677ce72cfe7f0d53",
+  "runtimeHash": "sha256:9ea7bcff45c2a84b4d86d44eb622303bc7bc4b6cf1e6b7b29d40f7fcc872daf0",
+  "placementHash": "sha256:4f2cff163e529e03884e2f3c100436949ef3bffd6dc3322ada4b8415ec49e6c0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st-john-s-cathedral-hong-kong",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st-john-s-cathedral-hong-kong",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -40.5,
+    "baseElevation": 23.05,
+    "groundAtAnchor": 23,
+    "siteGrades": [
+      "St John's Cathedral, Garden Road: the level precinct"
+    ],
+    "planM2": 1186,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.939,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/107497695",
+          "id": 35184479586527,
+          "areaM2": 1113,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.55,
+      "gapP95": -3.22,
+      "gapMax": -3.09,
+      "zeroMin": -0.91,
+      "zeroP50": 0.05,
+      "zeroMax": 0.51,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 23.05,
+      "groundAtAnchor": 23,
+      "gapP50": -3.55,
+      "gapMax": -3.09,
+      "zeroMin": -0.91,
+      "zeroP50": 0.05,
+      "zeroMax": 0.51,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped cathedral (way 107497695) with an overlap of 0.939; only buttresses and the tower steps reach past it, and no street or path crosses it. The driveway passes clear of the tower. The ground was the fault: the elevation data follow the roofs of Central, the record took its height from them, and the building hung by up to 20.7 m along 60 percent of its rim. A wide grade now takes the false hills out of Central, and a second one holds the precinct level at 23 m, as the ground model kept in this bundle has it. The model's zero lies 5 cm over that, and its foundation ends at least 3.1 m under the drawn ground along the whole rim on both terrains. The bank south of the driveway stands for a retaining wall. Ground heights are not from a survey of the building."
+}

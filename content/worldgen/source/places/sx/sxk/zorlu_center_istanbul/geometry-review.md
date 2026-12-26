@@ -1,18 +1,26 @@
-# Zorlu Center model and placement review
+# Zorlu Center geometry review
 
-Four separate towers follow their mapped footprints, including the individually rotated northern residence and the Raffles tower. Pale floor edges alternate with blue-grey glazing. The planted, folded podium and stone roof paths surround the open public court. The small glass pavilion, pools, terraces and low planting read from the plaza, and both the boulevard approach and lower hotel curb meet the existing terrain.
+## December 24, 2026
 
-The mapped OSM footprints establish the tower and podium placement; the paved court follows the mapped outline notch and the pavilion the mapped Apple Store node. Roof height transitions, parapets and public thresholds are visual estimates.
+The recipe was rewritten. In the earlier model all four towers stood at nearly the same low level on a gently rolling podium of 5 to 25 m, the balcony slabs were thin stripes on flush glass, and the arts center had no roof of its own.
 
-The modeled scope covers the four principal towers, landscaped podium, public court and exterior connections. The surrounding Metro corridors and highways use their independent map features.
+**Plan.** The shell follows OSM relation 4840435 and its parts, the towers follow ways 1251363333, 1251363335, 1251363336 and 1251363337, the arts center follows way 1251733110 and its front part 1251733111, and the round crown of the hotel follows way 1251733113.
 
-| Runtime level | Triangles | Draw calls |
-| --- | ---: | ---: |
-| skyline | 817 | 5 |
-| district | 3910 | 5 |
-| street | 6110 | 7 |
-| closeup | 7190 | 7 |
+**Heights.** The cameras of five open photographs were solved together from the mapped tower corners, with one roof height and one lowest slab per tower as unknowns. Most corners fall within 6 pixels. The roof slabs lie 97.5, 99.5, 101.3 and 100.2 m above the model base. With the roof boxes and the lower ground in the south this agrees with the published height of 107 m. The lowest slabs lie at 23.6 m (northwest tower), 37.8 m (southwest), 37.3 m (south) and 27.5 m (hotel).
 
-Source sha256:feefb6c1bce0566a7a41087ba37490fdfbfa1cff36b61eed4a49e7d1348874ae. Runtime sha256:400cf17c2024a1e6d12e5f4f5c6eb2243cb942f3e056fe5b1af8e14247a866e7. [Native World Explorer review](native-placement-review.json).
+**Shell.** The white edge beam on the west side stands at 18.5 m beside the northwest tower, climbs to 33 m beside the southwest tower and runs on at 31 to 32 m. This agrees with the 32 m that the architects give for the outer ring. Around the court the beam climbs from the square to about 29 m, against 28 m in their text.
 
-Commercial imagery references were removed on 2026-12-15; the open court now follows the OSM outline notch, and the roof walks, terrace pools, court planters and stepped slabs, which had only imagery positions, were removed.
+**Towers.** Each tower has 19 to 22 slabs about 3.5 m apart, which stand 1.8 m in front of the glass. Columns and a set-back lobby carry the lowest slab.
+
+**Arts center.** The roof is one plane, from about 9.5 m at its northwest edge to 28 m at its southeast edge. Three corners were read from two photographs. Glass stands along the high part of the road side; the low part is a deep, dark arrival.
+
+**Garden.** The mapped outline has an opening between the two western towers. The photographs show planted ground there, so it is a garden 3.4 m below the shell and not a shaft.
+
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 968 |
+| District | 2,948 |
+| Street | 14,327 |
+| Closeup | 25,379 |
+
+[Open review](reference-rights/open-review.md).

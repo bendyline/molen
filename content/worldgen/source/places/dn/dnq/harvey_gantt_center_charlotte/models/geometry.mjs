@@ -12,8 +12,8 @@ export const surfaces={
   glass:{localRef:'palette:#ffffff',slot:'window',roughness:.24,metallic:.21},
 };
 const {outline,toe}=JSON.parse(readFileSync(new URL('./site-controls.json',import.meta.url)));
-const plinth=rgb('888783'), metal=rgb('9c8a78'), bronze=rgb('b79778');
-const light=rgb('c8b6a0'), dark=rgb('736f6e'), gray=rgb('a2a5a1'), glass=rgb('354b60');
+const plinth=rgb('888783'), metal=rgb('b16c4a'), bronze=rgb('bb7350');
+const light=rgb('ce8963'), dark=rgb('736f6e'), gray=rgb('a2a5a1'), glass=rgb('354b60');
 const paleGlass=rgb('637a85'), roof=rgb('909897');
 function face(out,slot,p,dir,tint){
   if(normalFor(...p.slice(0,3)).reduce((s,n,i)=>s+n*dir[i],0)<0)p.reverse();
@@ -59,7 +59,7 @@ function parade(out,a,b,tier){
       const t0=bay/bays,t1=(bay+1)/bays;
       const A=at(t0,lo,.02),B=at(t1,lo,.02),C=at(t1,hi,.02),D=at(t0,hi,.02);
       const diagonal=(bay+row)%3!==1;
-      const colors=(bay+2*row)%4===2?[light,metal]:[bronze,dark];
+      const colors=(bay+2*row)%4===2?[light,metal]:[bronze,metal];
       if(diagonal){
         tri(out,'skin',[A,B,C],n,colors[0]);tri(out,'skin',[A,C,D],n,colors[1]);
       }else{
@@ -77,6 +77,20 @@ function parade(out,a,b,tier){
       }
     }
   }
+  // The Tryon end has a glazed diagonal through the copper skin.
+  if (a[0]>6 && b[0]>6 && len>70) {
+    const s=t=>1-t/len;
+    const pts=[[s(19),6.45],[s(35),6.45],[s(30),24.2],[s(23),26.1]];
+    const screen=pts.map(([u,y])=>at(u,y,.152));
+    face(out,'glass',screen,n,paleGlass);
+    if(tier>=1){
+      for(let j=0;j<4;j++) beam(out,'seam',screen[j],screen[(j+1)%4],.25,.175,gray);
+      for(let j=1;j<7;j++){
+        const u=j/7;
+        beam(out,'seam',at(s(19+16*u),6.45,.233),at(s(23+7*u),26.1-1.9*u,.233),.082,.088,gray);
+      }
+    }
+  }
   if(tier<2)return;
   const baysLow=Math.round(len/3.9);
   for(let i=1;i<baysLow;i++){
@@ -87,25 +101,27 @@ function parade(out,a,b,tier){
 const steelColor=i=>i%2===0?gray:dark;
 function entrance(out,tier){
   const facadeZ=29.10,landingZ=29.43;
-  const upper=.63;
+  const upper=.722;
   for(let i=1;i<toe.length;i++){
     const [x0,y0,z]=toe[i-1],[x1,y1]=toe[i];
-    const span=(z-landingZ)/3;
-    for(let j=0;j<3;j++){
+    const span=(z-landingZ)/2;
+    for(let j=0;j<2;j++){
       const d0=j*span,d1=(j+1)*span;
-      const a=y0+(upper-y0)*j/3,b=y1+(upper-y1)*j/3;
+      const a=y0+(upper-y0)*j/2,b=y1+(upper-y1)*j/2;
       face(out,'plinth',[[x0,a,z-d0],[x1,b,z-d0],[x1,b,z-d1],[x0,a,z-d1]],[0,1,0],plinth);
+      if(i===1)face(out,'plinth',[[x0,-1.4,z-d0],[x0,a,z-d0],[x0,a,z-d1],[x0,-1.4,z-d1]],[-1,0,0],plinth);
+      if(i===toe.length-1)face(out,'plinth',[[x1,-1.4,z-d0],[x1,b,z-d0],[x1,b,z-d1],[x1,-1.4,z-d1]],[1,0,0],plinth);
       face(out,'plinth',[[x0,-1.4,z-d0],[x1,-1.4,z-d0],[x1,b,z-d0],[x0,a,z-d0]],[0,0,1],plinth);
     }
     box(out,'plinth',[x0,.24,facadeZ-.10],[x1,upper,landingZ],plinth);
   }
   box(out,'seam',[-.33,.45,facadeZ],[4.74,4.34,facadeZ+.12],gray);
-  box(out,'glass',[-.19,.64,facadeZ+.118],[4.60,4.21,facadeZ+.135],glass);
+  box(out,'glass',[-.19,.725,facadeZ+.118],[4.60,4.21,facadeZ+.135],glass);
   box(out,'seam',[-.55,4.27,facadeZ-.06],[4.97,4.56,facadeZ+.44],dark);
   if(tier>=1){
     for(let i=1;i<4;i++){
       const x=-.19+i*1.2;
-      box(out,'seam',[x-.022,.64,facadeZ+.14],[x+.022,4.22,facadeZ+.187],gray);
+      box(out,'seam',[x-.022,.725,facadeZ+.14],[x+.022,4.22,facadeZ+.187],gray);
     }
   }
 }

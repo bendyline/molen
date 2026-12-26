@@ -9,12 +9,12 @@
     "longitude": -69.8978,
     "latitude": 18.47457
   },
-  "visualBrief": "Pale stone neoclassical palace with a raised southern columned portico, symmetrical long wings, lower red-brown roofs and a warm stone domed central drum.",
+  "visualBrief": "A long cream-coloured neoclassical palace of two storeys over a stone ground storey. In the middle of the south front stands a portico of four pairs of Corinthian columns under a pediment with a relief, reached by broad marble steps between two bronze lions; behind it rises a drum with sixteen columns and a ribbed dome with a lantern. The wings have six bays each with balconies, the ends project as pavilions with open galleries behind three giant columns.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z is the photographed public south facade with the main formal portico. The OSM way identifies the public building. Draft scope is the exterior volume, without venue operations or auxiliary structures."
+    "origin": "Map anchor between the two courts, at the floor of the porch",
+    "note": "x runs along the front toward the east, z across it toward the south. The portico looks to +z."
   },
   "sourceFacts": {
     "completed": 1947,
@@ -22,25 +22,29 @@
     "publishedCrownHeightMeters": 34,
     "publishedFloorAreaSquareMeters": 18000
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original model on the mapped outline; heights, bays and dome measured in open photographs with the mapped walls as scale.",
   "referencePages": [
-    "https://www.presidencia.gob.do/series/conoce-el-palacio-nacional/cupula",
-    "https://mapre.gob.do/palacio-nacional/",
-    "https://emuseum.centroleon.org.do/objects/3299/palacio-nacional-de-republica-dominicana",
-    "https://en.wikipedia.org/wiki/National_Palace_(Dominican_Republic)",
-    "https://mapcarta.com/es/W221169529"
+    "https://www.openstreetmap.org/way/221169529",
+    "https://commons.wikimedia.org/wiki/File:Dominikanische_Republik_Nationalpalast_Santo_Domingo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_Gobierno_en_Rep%C3%BAblica_Dominicana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Apuntalamiento_de_la_parte_superior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_Nacional_(Rep%C3%BAblica_Dominicana).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_palace.JPG",
+    "https://commons.wikimedia.org/wiki/File:Palacio_Nacional_Republica_Dominicana_06_2018_8849.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_Nacional_Republica_Dominicana_06_2018_8848.jpg",
+    "https://en.wikipedia.org/wiki/National_Palace_(Dominican_Republic)"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -69.8978,
       18.47457
     ],
-    "heading": 0.04,
+    "heading": 0.3129,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/W221169529",
+    "source": "https://www.openstreetmap.org/way/221169529",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z is the photographed public south facade with the main formal portico. The OSM way identifies the public building. Draft scope is the exterior volume, without venue operations or auxiliary structures. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The model keeps the mapped outline with its two courts, so position and heading come from OpenStreetMap."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,84 +53,139 @@
     "errorMeters": 5,
     "surfaces": {
       "wall": {
-        "graph": "stone_limestone",
+        "graph": "plaster_lime",
         "slot": "wall",
-        "metallic": 0,
         "roughness": 0.86
       },
       "trim": {
-        "graph": "stone_ashlar",
+        "graph": "plaster_lime",
         "slot": "trim",
-        "metallic": 0,
         "roughness": 0.82
       },
-      "plinth": {
-        "graph": "stone_granite",
+      "base": {
+        "graph": "stone_ashlar",
         "slot": "foundation",
-        "metallic": 0,
         "roughness": 0.92
       },
-      "roof": {
-        "graph": "tile_flat",
-        "slot": "roof",
-        "metallic": 0,
-        "roughness": 0.89
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "foundation",
+        "roughness": 0.7
       },
       "dome": {
         "graph": "plaster_lime",
         "slot": "roof",
-        "metallic": 0,
-        "roughness": 0.81
+        "roughness": 0.8
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.92
+      },
+      "tile": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.8
       },
       "glass": {
         "localRef": "palette:#ffffff",
-        "name": "recessed civic palace panes",
+        "name": "Dark panes and bronze",
         "slot": "window",
-        "metallic": 0.15,
-        "roughness": 0.3
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 2,
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
         "surfaces": {
           "wall": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "wall",
-            "metallic": 0,
             "roughness": 0.86
           },
           "trim": {
-            "graph": "stone_ashlar",
+            "graph": "plaster_lime",
             "slot": "trim",
-            "metallic": 0,
             "roughness": 0.82
           },
-          "plinth": {
-            "graph": "stone_granite",
+          "base": {
+            "graph": "stone_ashlar",
             "slot": "foundation",
-            "metallic": 0,
             "roughness": 0.92
           },
-          "roof": {
-            "graph": "tile_flat",
-            "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.89
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "foundation",
+            "roughness": 0.7
           },
           "dome": {
             "graph": "plaster_lime",
             "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.8
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92
+          },
+          "tile": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.8
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "recessed civic palace panes",
+            "name": "Dark panes and bronze",
             "slot": "window",
-            "metallic": 0.15,
-            "roughness": 0.3
+            "roughness": 0.4
+          }
+        }
+      },
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.5,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.82
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "foundation",
+            "roughness": 0.7
+          },
+          "dome": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.8
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92
+          },
+          "tile": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.8
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Dark panes and bronze",
+            "slot": "window",
+            "roughness": 0.4
           }
         }
       }
@@ -135,74 +194,114 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Exterior only; the garden, the gates, the flagpole and the lettering are left out.",
+    "The side fronts are assumed from the south front, because no open photograph shows them.",
+    "The relief of the pediment is a row of simple figures.",
+    "The published dome diameter of 18 m does not fit the photographs, which give about 13.6 m over the cornice of the drum; the model follows the photographs."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "south-front-from-the-axis",
       "position": [
-        117,
-        66,
-        169
+        0,
+        -1.6,
+        96
       ],
       "lookAt": [
         0,
-        17,
-        0
+        9,
+        20
       ],
-      "fov": 45
+      "fov": 52
     },
     {
-      "name": "reverse-overview",
+      "name": "portico-and-dome-from-the-southwest",
       "position": [
-        -135,
-        71,
-        -132
+        -24,
+        -1.4,
+        74
       ],
       "lookAt": [
         0,
-        17,
-        0
+        10,
+        27
       ],
-      "fov": 45
+      "fov": 44
     },
     {
-      "name": "close-detail",
+      "name": "end-pavilion-and-steps-from-the-southeast",
       "position": [
-        36,
+        74,
+        -1.4,
+        72
+      ],
+      "lookAt": [
         14,
-        78
+        6,
+        26
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-front-from-the-gate",
+      "position": [
+        14,
+        -1.6,
+        -92
       ],
       "lookAt": [
-        0,
-        15,
-        25
+        4,
+        6,
+        -28
       ],
-      "fov": 45
+      "fov": 50
+    },
+    {
+      "name": "courts-and-dome-from-above",
+      "position": [
+        -60,
+        52,
+        -66
+      ],
+      "lookAt": [
+        2,
+        2,
+        6
+      ],
+      "fov": 48
     }
   ],
   "size": [
-    109.5999984741211,
-    34,
-    70.5
+    108.19999694824219,
+    37.89999961853027,
+    75.20000076293945
   ],
   "actualBounds": {
     "min": [
-      -54.79999923706055,
-      0,
-      -28.5
+      -54.099998474121094,
+      -8,
+      -31.799999237060547
     ],
     "max": [
-      54.79999923706055,
-      34,
-      42
+      54.099998474121094,
+      29.899999618530273,
+      43.400001525878906
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -211,26 +310,29 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3285,
-    "vertices": 7455,
-    "materials": 6,
-    "bytes": 311444,
-    "sha256": "sha256:3c54b434bdffbb7aaf7750903a7062ea1ac5a5d0e8e2186d9191272604b6e6ef"
+    "triangles": 36058,
+    "vertices": 72004,
+    "materials": 8,
+    "bytes": 3029464,
+    "sha256": "sha256:c38f4457c48757066f50785735e24dabdad955c7393f937dd5d3e55b6c56abb5"
+  },
+  "mediumFiContext": {
+    "groundY": -3.3
   }
 }

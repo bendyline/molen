@@ -1,7 +1,7 @@
 # Kanpur Sangrahalaya geometry review
 
-The dome and clock read above the symmetrical pale masonry wings in the garden and side views. The large entry arches, trim around the bay openings, terrace and roofline cupolas reflect the historic KEM Hall's exterior. Four analog faces identify the restoration report's central clock. Dimensions and ornament profiles are estimated from public architecture references.
+The model was rebuilt on 2026-12-24. The first draft was one long bar with a clock tower in the middle; the end towers with their open pavilions, the porch, the gabled hall and the wings were missing.
 
-The master reproduced byte-for-byte. Four runtime tiers passed topology, hash and shared-material binding checks. The scene ran 30 deterministic ticks. Standalone views were inspected. Shared browser appearance and native site integration remain pending.
+The placement was a draft beside the hall with an estimated heading. It is now set on the mapped outline.
 
-The draft uses the published museum location and direction toward Phool Bagh. The hall share includes the municipal library. The exact footprint, ground elevations, entrance orientation and park overlaps still need native evidence.
+Sources, measurements and estimates are in the [open review](reference-rights/open-review.md).

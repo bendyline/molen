@@ -1,91 +1,63 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.c03_i_90_lacey_v_murrow_memorial_bridge",
+  "inputHash": "sha256:c23ab89d24cb48389fbfe7271fbe4deb67fa3f2386cd7fe3b17dc2bdd6372bb8",
+  "sourceHash": "sha256:da2a4012e0ea843b35655f72e42793df95740df2bdcd00c75dcab3e3f5465a67",
+  "runtimeHash": "sha256:c1ae51110a7e818f50a49c2bdb49f8b402cced55f974448df66885f5db73c0fe",
+  "placementHash": "sha256:509a6dd907eaaf0f32b370f93ea1e4626d1c8eeded0e73d09ef68436a44d03b2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "c03-i-90-lacey-v-murrow-memorial-bridge",
-  "placementHash": "sha256:dbcb753d7b384b78c8013f9e2b392449a54067212801df29360784548b3f4c02",
-  "anchor": [
-    -122.27031,
-    47.58988
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 0,
-  "identity": "Q1799668",
-  "runtimeShard": "structures/placements/cells/c2.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 5254,
-      "y": 11445,
-      "hash": "sha256:3d9fe675b08a4233388017e5909ae95c40518262607fa7eae861162cb9af12ba"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "c03-i-90-lacey-v-murrow-memorial-bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 5.76,
+    "groundAtAnchor": 5.11,
+    "siteGrades": [],
+    "planM2": 54588,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "zoom": 15,
-      "x": 5254,
-      "y": 11446,
-      "hash": "sha256:c922367b866cc7444f7c8018f58df8e95d75fc991e3161688056809ede41cc71"
-    }
-  ],
-  "selectedBuildingFeatures": [],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 5254,
-        "y": 11445
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5254/11445.png",
-      "sha256": "sha256:a6093f31ad445d7032505fbc2fb80de804ad550d23b13d43c36af0f682ad2ec9"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 5254,
-        "y": 11446
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5254/11446.png",
-      "sha256": "sha256:455b5c7819c650fb2220e501231a4ffde506f7108ce48cfb60c356cefa707d8d"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": 11.83,
+      "zeroMin": -15.13,
+      "zeroP50": 0.65,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.76,
+      "groundAtAnchor": 5.1,
+      "gapP50": -1.19,
+      "gapMax": 11.4,
+      "zeroMin": -17.06,
+      "zeroP50": 0.66,
+      "zeroMax": 0.66,
+      "floatingRimShare": 0.03
     }
-  ],
-  "deckLengths": [
-    2333
-  ],
-  "roadReplacement": {
-    "length": 2333,
-    "width": 17.6,
-    "outline": [
-      [
-        -1156.481653,
-        -14.167389
-      ],
-      [
-        1025.405369,
-        57.132588
-      ],
-      [
-        1175.403364,
-        63.681879
-      ],
-      [
-        1174.567958,
-        82.813649
-      ],
-      [
-        1024.766413,
-        76.271926
-      ],
-      [
-        -1157.107105,
-        4.972395
-      ]
-    ],
-    "deckHeight": 15.2,
-    "bridgeFeatureIds": [
-      123889285
-    ]
   },
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile."
+  "notes": "The deck covers the mapped bridge way/123889285 from shore to shore, and that way is the only one replaced; the neighbouring bridge to the north stays. The record had the model at 0 m, under Lake Washington. It is now at 5.76 m, the drawn lake surface: the pontoons go about 1.9 m below the water and the road lies about 4.3 m above it. No building and no other road is inside. At both ends the deck meets the mapped bridges that go on over the shore, ways 14380236 and 98733144 in the west and way 6336407 in the east. The red dots (4 percent, up to 11.83 m) are the underside of the two high approach spans between their piers."
 }

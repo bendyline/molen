@@ -1,0 +1,52 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.roseau_cathedral",
+  "inputHash": "sha256:2e9baafd3443ddf7987d2f9e3f4532770e5d2719c7b42ecba6b001b43ee5ff5e",
+  "sourceHash": "sha256:0e420fc83abdedcf978947948aee9772b20eaea51d1588f8053dbceb63a955b7",
+  "runtimeHash": "sha256:d7049bb6d10df8df339b2303870c8019fad6e1b69a98919245edaa5f1bd64d29",
+  "placementHash": "sha256:d44c780810a422017810fe372a44863d4e2a759630037a2ecf344cd2dd191891",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "roseau-cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "roseau-cathedral",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -138.1,
+    "baseElevation": 19.25,
+    "groundAtAnchor": 22.28,
+    "siteGrades": [],
+    "planM2": 1672,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.973,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/361451997",
+          "id": 35184733540829,
+          "areaM2": 1626,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.27,
+      "gapP95": -1.18,
+      "gapMax": -1,
+      "zeroMin": -5.56,
+      "zeroP50": -3.05,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The cathedral covers way 361451997 with an overlap of 0.973 and a centre offset of 0.1 m. The tower and its steps face north-west, toward the street from which mapped paths lead to them, and no street or path crosses the model. The hill rises 5.6 m behind the front, so the rear walls stand lower in the ground than the tower; at least 6.4 m of wall stay visible everywhere. The whole rim ends 1.0 m or more below the ground."
+}

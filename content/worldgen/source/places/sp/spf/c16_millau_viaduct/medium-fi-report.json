@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.c16_millau_viaduct",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-    "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128"
+    "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a"
   },
-  "sourceHash": "sha256:4d3e8eae1c7451cba18d92a7ed81d34647734014f3d271fb89ed66b816083de3",
-  "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:28bef8313eca37321ec7cd5c95de2d39794e84680f025cdaba77db49aedd6c4d",
+  "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,88 +42,100 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
-      "bytes": 60096,
-      "gzipBytes": 19067,
-      "triangles": 708,
-      "cpuBytes": 56232,
-      "gpuBytes": 56232,
+      "hash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
+      "bytes": 77916,
+      "gzipBytes": 30263,
+      "triangles": 932,
+      "cpuBytes": 72948,
+      "gpuBytes": 72948,
       "errorMeters": 10,
-      "drawCalls": 3
+      "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9dabba679c4d243f02566d10f46125dceeb59f4b1f2d8a4f07d7ffc3ff26f296",
-      "bytes": 277860,
-      "gzipBytes": 90388,
-      "triangles": 3540,
-      "cpuBytes": 273960,
-      "gpuBytes": 273960,
+      "hash": "sha256:7118aa8b5029dd39b83547f9dc1550a297f489813358443890e23763dbbc22d0",
+      "bytes": 210068,
+      "gzipBytes": 79709,
+      "triangles": 2672,
+      "cpuBytes": 205068,
+      "gpuBytes": 205068,
       "errorMeters": 2.9,
-      "drawCalls": 3
+      "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d0206e9eb34281eeb8ed9271fb93aa1aadacf80f519c024a74214cbd20b12979",
-      "bytes": 588780,
-      "gzipBytes": 178449,
-      "triangles": 7512,
-      "cpuBytes": 583776,
-      "gpuBytes": 583776,
+      "hash": "sha256:a6e2f546211a232d5315ebeff4bf0c6fb8adafe124386e36395c36d938fb3f6a",
+      "bytes": 1102888,
+      "gzipBytes": 380818,
+      "triangles": 14104,
+      "cpuBytes": 1096764,
+      "gpuBytes": 1096764,
       "errorMeters": 0.76,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
-      "bytes": 862092,
-      "gzipBytes": 249387,
-      "triangles": 11016,
-      "cpuBytes": 857088,
-      "gpuBytes": 857088,
+      "hash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
+      "bytes": 2938900,
+      "gzipBytes": 1004357,
+      "triangles": 37644,
+      "cpuBytes": 2932740,
+      "gpuBytes": 2932740,
       "errorMeters": 0.25,
-      "drawCalls": 4
+      "drawCalls": 5
     }
   ],
-  "terrainFixture": {},
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:7ca2cc57886555e87db729ca6d8253d70201a2cc5e891877b431ded73939055e"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:374f658aa0783cac329d5bd330b4fcd789a02aa55167c94862458f26d9e6296e"
+    }
+  },
   "focus": {
     "center": [
-      15.84331503779605,
-      102,
-      -57.868530390915545
+      0,
+      128,
+      0
     ]
   },
   "fixtureEntities": [],
-  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:10988be829169b0be6ed9b342c3d2c6af735f290741e6b37917855303dac3b10",
+      "hash": "sha256:b0bb6c5efad4526670144a16358dd2e38e06da6b79d3d0a6f264c62f79a7337d",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          63.843315037796046,
-          128,
-          25.131469609084455
+          105.60000000000001,
+          185.2,
+          182.60000000000002
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -126,13 +145,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -141,28 +160,31 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9206848783658071afe8c60f42ea2033562ef97757416ff9b8d15ece4eb575b7",
+      "hash": "sha256:d1be02d338ae3ce04d1540e24726f430c9f6c1dbd8e70b3426a0af4d8b63f7b4",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          63.843315037796046,
-          128,
-          25.131469609084455
+          105.60000000000001,
+          185.2,
+          182.60000000000002
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -172,13 +194,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -187,28 +209,31 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f68b44c8d985684b3221887badb5665a308dcc85e8fa41d9e1025a862fbb9efe",
+      "hash": "sha256:33a614e568fbb9b22ae62a184bbdaca7cc700f7e81284ca5e7442a1a4c3cf587",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          63.843315037796046,
-          128,
-          25.131469609084455
+          105.60000000000001,
+          185.2,
+          182.60000000000002
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -218,13 +243,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -233,28 +258,31 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e53ed45054b21925779de110670721af37f5e8c6431843443262a1dea91fec04",
+      "hash": "sha256:4a2aa0378346bc1851755680b99a9ff48f1b0d8d7daa44c0eef64a502710499e",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          63.843315037796046,
-          128,
-          25.131469609084455
+          105.60000000000001,
+          185.2,
+          182.60000000000002
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -264,13 +292,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -279,28 +307,31 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:50bf29a7361939659ceaa2034b5e6625b6a542c8d36e144f8317987023602822",
+      "hash": "sha256:2226400638745b98663900857e56a3e764b8182dca64f532876614050e04a27c",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:9dabba679c4d243f02566d10f46125dceeb59f4b1f2d8a4f07d7ffc3ff26f296",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:7118aa8b5029dd39b83547f9dc1550a297f489813358443890e23763dbbc22d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 9782,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 41682,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -310,13 +341,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -325,28 +356,31 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8fcdd5ce5d029478fd2b73c0a202ed0c5d7db65b54d892e533972766578170cd",
+      "hash": "sha256:7cc65d01b5a1c37a61fec7a040ec66dc7e4fcd1efa528f9a2b8bc5e47d380dd4",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:9dabba679c4d243f02566d10f46125dceeb59f4b1f2d8a4f07d7ffc3ff26f296",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:7118aa8b5029dd39b83547f9dc1550a297f489813358443890e23763dbbc22d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 9782,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 41682,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -356,13 +390,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -371,28 +405,31 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b8f8e8a8db77c2c5959eaf1ff5fd6334d8366561e47026473c5c5777b99ecdf3",
+      "hash": "sha256:660c7d8e5917885ca0049cd1568b7766f99edc8aca3f9b88b4f397ec21ca1c4b",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:9dabba679c4d243f02566d10f46125dceeb59f4b1f2d8a4f07d7ffc3ff26f296",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:7118aa8b5029dd39b83547f9dc1550a297f489813358443890e23763dbbc22d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 9782,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 41682,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -402,13 +439,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -417,28 +454,31 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:47c0d55417f3425fe2aaa5edaabcab1ba3d3831cd183c49a6e067cc5aefe99ad",
+      "hash": "sha256:c270a3d37721db329544936ec7fd6625e5d61c944f6b5bba301b6af76ed999b0",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:9dabba679c4d243f02566d10f46125dceeb59f4b1f2d8a4f07d7ffc3ff26f296",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:7118aa8b5029dd39b83547f9dc1550a297f489813358443890e23763dbbc22d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 9782,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 41682,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -448,13 +488,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -463,28 +503,31 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f357117a982b30a4ec4fb8173a068552d2e0fcbeaae968d8eca684d71603df77",
+      "hash": "sha256:a290d51a9f45559e48df60bae7bb489a92d5dd1b5dc5c34da8dd647de27b676a",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 6950,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 39942,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          209.84331503779606,
-          202,
-          278.13146960908443
+          426.8,
+          348,
+          739.2
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -494,13 +537,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -509,28 +552,31 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2b598c1b91461080d11103083a59ea51a3bc9f94edc7f0928c4a264365d169d2",
+      "hash": "sha256:1a8ac86b4e4754e32139b91e11bbde4b570879163687f7ab1e46425ac43bec34",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 6950,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 39942,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          209.84331503779606,
-          202,
-          278.13146960908443
+          426.8,
+          348,
+          739.2
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -540,13 +586,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -555,28 +601,31 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6371408844de59d87041cc1653fffd05e2a2d7ee08897c961b363338ef24697c",
+      "hash": "sha256:bda538372058d624674fe53ece2954dab799ef96fbf1c888217bc9d17f9ef84a",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 6950,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 39942,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          209.84331503779606,
-          202,
-          278.13146960908443
+          426.8,
+          348,
+          739.2
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -586,13 +635,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -601,28 +650,31 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:97c4bfe250bfdcf71b418fe6b3fc0f2497cbe308150ea5545a6744b223c998ed",
+      "hash": "sha256:4d0bc0a5ae207ba197f4c521b271281adaadcdf3e05134ab375992daa5044975",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 6950,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 39942,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          209.84331503779606,
-          202,
-          278.13146960908443
+          426.8,
+          348,
+          739.2
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -632,13 +684,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -647,28 +699,31 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:92de42668153b06f06ae995eaa2a7a0025f3c1ede094760ab3ac3fc098e1ae56",
+      "hash": "sha256:7fa5c530ffe2821b67822723f8131492ca783ff7f0e86fb0592432644d9b9d31",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 4,
-        "triangles": 710,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 6,
+        "triangles": 33702,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          209.84331503779606,
-          202,
-          278.13146960908443
+          426.8,
+          348,
+          739.2
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -678,13 +733,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -693,28 +748,31 @@
     },
     {
       "path": "medium-fi/overview.png",
-      "hash": "sha256:6ff2b2e8502788a06b64eedb763862d83306d5f3c7dc3c1789d394a557c8df5b",
+      "hash": "sha256:5aaaa4d2a14999fc084f19268951fe3f0cc525c7176703bc795f5ed24295d962",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          2217.266514614557,
-          661.47,
-          -603.6770488891311
+          -420,
+          330,
+          1980
         ],
         "lookAt": [
-          15.84331503779605,
-          57.419999999999995,
-          -57.868530390915545
+          20,
+          60,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -724,14 +782,14 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 4827.44500905444,
-        "cameraNear": 0.11735680045272195,
+        "cameraFar": 7000,
+        "cameraNear": 0.1023095792191523,
         "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
@@ -739,28 +797,31 @@
     },
     {
       "path": "medium-fi/span-detail.png",
-      "hash": "sha256:7bb981f263330c29e1d1ca549f459578b38c8d45df08024134fb41f6d66ef5c1",
+      "hash": "sha256:1b2ef7b7452fec9127cc512777248f0255aa31d25452267fc012d83d7ea023d8",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          576.4749610336303,
-          128.78,
-          -505.54932648985664
+          -430,
+          20,
+          420
         ],
         "lookAt": [
-          15.84331503779605,
-          63.36,
-          -57.868530390915545
+          -620,
+          88,
+          -10
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -770,13 +831,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3200.729511984341,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -785,28 +846,31 @@
     },
     {
       "path": "medium-fi/deck-level.png",
-      "hash": "sha256:c0dc628588deeff826a78b7cdbfc222c44259a48edac686e95af152c863ff305",
+      "hash": "sha256:c6dde2c9c2a785e471521b6ca259b105ac99171436035694e8b4243eb139d397",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          297.06048650023854,
-          120,
-          430.96153671191036
+          -552.11,
+          136.3,
+          -1.12
         ],
         "lookAt": [
-          15.84331503779605,
-          112.45,
-          -57.868530390915545
+          -683.9,
+          143.31,
+          -10.7
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -816,13 +880,209 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3044.3080554328,
+        "cameraFar": 7000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pylon-and-stays.png",
+      "hash": "sha256:925e80d9bba67309dfa002c000dc385600ceb7235985da7106401ee374bb3821",
+      "state": {
+        "assetId": "molen.worldgen.structure.c16_millau_viaduct",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -120.72,
+          184.37,
+          119.64
+        ],
+        "lookAt": [
+          0,
+          180,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          128,
+          0
+        ],
+        "cameraFar": 7000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/forked-pier.png",
+      "hash": "sha256:ea247af65f7a7fdf629cec20bca6dc02ee046e37b32508da67c5c3b79653bea0",
+      "state": {
+        "assetId": "molen.worldgen.structure.c16_millau_viaduct",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -70,
+          40,
+          95
+        ],
+        "lookAt": [
+          0,
+          104,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          128,
+          0
+        ],
+        "cameraFar": 7000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/north-abutment.png",
+      "hash": "sha256:b8e72d4b3c8a146c6d37ead5b1d82b1bdddc92b54e8213eef2cb20b94f0809dd",
+      "state": {
+        "assetId": "molen.worldgen.structure.c16_millau_viaduct",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -1134.2,
+          135.82,
+          52.95
+        ],
+        "lookAt": [
+          -1234.22,
+          104.64,
+          -38.12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          128,
+          0
+        ],
+        "cameraFar": 7000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/south-abutment.png",
+      "hash": "sha256:fdcabc9542612b3baf2a8de06a00ad2dfade73b52f9590b6045b20c14fd95cc3",
+      "state": {
+        "assetId": "molen.worldgen.structure.c16_millau_viaduct",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          1124.17,
+          203.88,
+          53.51
+        ],
+        "lookAt": [
+          1234.22,
+          179.36,
+          -38.12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          128,
+          0
+        ],
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -831,28 +1091,31 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3a6d20fffaacf49ca3c9c7d63cfe5702961fc6817460bf8738f8fed9f2bcbc3b",
+      "hash": "sha256:47410a1125e4952d7c4c3f34302db6eed3c85ad81540d6401734435df09dd3c8",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:63d6e1262414dfcaf2a762e603652f5152ebea61c765b190b673a645b957a939",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:9541165c14ebc058c06cb22b7488954df778d61b02c661794620568a276ad5e4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 6950,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 39942,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -862,13 +1125,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -877,28 +1140,31 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8fcdd5ce5d029478fd2b73c0a202ed0c5d7db65b54d892e533972766578170cd",
+      "hash": "sha256:7cc65d01b5a1c37a61fec7a040ec66dc7e4fcd1efa528f9a2b8bc5e47d380dd4",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:9dabba679c4d243f02566d10f46125dceeb59f4b1f2d8a4f07d7ffc3ff26f296",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:7118aa8b5029dd39b83547f9dc1550a297f489813358443890e23763dbbc22d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 9782,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 41682,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -908,13 +1174,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -923,28 +1189,31 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f2ab5b9b6bd515303f8baca20195dc04741654c700598386763b96b0b7b368c8",
+      "hash": "sha256:140139746136a9f9723f13abb44ed0d982d6e7f0bbc6a4f0ad64e9a90ad9858a",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:d0206e9eb34281eeb8ed9271fb93aa1aadacf80f519c024a74214cbd20b12979",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:a6e2f546211a232d5315ebeff4bf0c6fb8adafe124386e36395c36d938fb3f6a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 13754,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 53114,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -954,13 +1223,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -969,28 +1238,31 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:57f92b038799af0bb83d4234f272ea0a047073bb93a31d9ccb3c00e638581883",
+      "hash": "sha256:41d691052951c726065ece8713c8e66a4b05a3af168b2c62e1687f954877e60c",
       "state": {
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
-        "runtimeHash": "sha256:8490f058a428e3316cdeba87d5eb8be1aec504de211c7f2e1d47488524e56128",
-        "lodHash": "sha256:34816d7c25eae00a0f562fead2838816a0bd559684c8033b7b1aaf833c359cce",
+        "runtimeHash": "sha256:c5059fd07f22ab8779c1a8d40e28ac7902ba7e287944a8a9ff6b775cf57eb44a",
+        "lodHash": "sha256:43d98fb15bf5c07695769865ba60f402387303ae91065a3ea74def7a571348ee",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 17258,
-        "groundY": 0,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 76654,
+        "groundY": -160,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sp/spf/c16_millau_viaduct/terrain-review.height.png"
+        },
         "position": [
-          112.84331503779605,
-          164,
-          110.13146960908446
+          213.4,
+          264.4,
+          369.6
         ],
         "lookAt": [
-          15.84331503779605,
-          113,
-          -57.868530390915545
+          0,
+          152.2,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1000,13 +1272,13 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 2.2,
         "reviewCenter": [
-          15.84331503779605,
-          102,
-          -57.868530390915545
+          0,
+          128,
+          0
         ],
-        "cameraFar": 3000,
+        "cameraFar": 7000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,

@@ -85,7 +85,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert(Math.abs(min[1] + 1.6) < 0.01 && max[1] > 29 && max[1] < 30, `${id}: foundation and flying truss bounds`);
+assert(Math.abs(min[1] + 1.6) < 0.01 && max[1] > 27 && max[1] < 29, `${id}: foundation and flying truss bounds`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');

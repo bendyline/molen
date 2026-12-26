@@ -1,4 +1,4 @@
-// Skyline geometry sha256:7df4597e1a987f1337f5f82539c0bebfc40a28fa5624297e645af2c29d4b919b
+// Skyline geometry sha256:5c7dabae18337950e7574d2977bb32fbffe7812777db3400e191d7784016754a
 import { southModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-south-models.mjs';
 
 const model = southModels.find(({ id }) => id === 'w_las_vegas');

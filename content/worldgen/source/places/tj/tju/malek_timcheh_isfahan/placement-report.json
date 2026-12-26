@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
+  "inputHash": "sha256:cbede4fd1f0b650cb616bc80088df5f6d90328e94347ace69d2b6fef18e93709",
+  "sourceHash": "sha256:78622bc79e33e80fb608b5d35b958630c40bc0b899e96655a228ee3f1ca03028",
+  "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+  "placementHash": "sha256:1bedcc62c3ac2fc44e99132cf5eff2c8b6e2ac874fd3637c0aba2fcef6c174f6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "malek-timcheh-isfahan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "malek-timcheh-isfahan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 10.7,
+    "baseElevation": 1572.5,
+    "groundAtAnchor": 1572.5,
+    "siteGrades": [
+      "Bazaar quarter north of Naqsh-e Jahan Square, Isfahan"
+    ],
+    "planM2": 1184,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.974,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/435328911",
+          "id": 35184807417743,
+          "areaM2": 1156,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.5,
+      "gapP95": -0.5,
+      "gapMax": -0.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1572.5,
+      "groundAtAnchor": 1572.5,
+      "gapP50": -0.5,
+      "gapMax": -0.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the four mapped corners of way 435328911 (overlap 0.974, centre 0.1 m off), turned like the markets beside it, and no generic building is left inside. The raw terrain climbed about 5 m from the northeast corner to the west wall, so the model used to stand 2.4 m over its reference point, with one side buried and the other high. The new site grade makes the ground level here, and the record fixes model zero at 1572.5 m: on both elevation sets the floor lies 0.2 m above the street all round, at one height with the Qeysarieh and Malek markets, and the foundation ends 0.5 m deep on every side. The opening cut in the ground stays inside the hall. The east wall touches the inferred width of the Central passage over 1.3 m, hidden inside both walls."
+}

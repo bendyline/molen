@@ -101,8 +101,6 @@ it('reproduces the untouched historical draft and binds the southern entrance to
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(0.3589785079857852, 12);
   expect(live.anchor).toEqual([4.917060476756789, 52.34506411408192]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.featureIds).toEqual(['way/44451577']);
   const captured = sourceLocalFootprint(s, await readFile(`${source}/map-frame.json`));
   expect(captured.footprint).toHaveLength(18);

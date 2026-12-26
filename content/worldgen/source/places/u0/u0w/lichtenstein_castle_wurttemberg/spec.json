@@ -24,13 +24,23 @@
     "https://commons.wikimedia.org/wiki/File:Schloss_Lichtenstein_in_Baden-W%C3%BCrttemberg,_Seitenansicht.jpg",
     "https://commons.wikimedia.org/wiki/File:Schloss_Lichtenstein_(W%C3%BCrtt.)_Br%C3%BCcke_Ostansicht.jpg",
     "https://commons.wikimedia.org/wiki/File:Baden-W%C3%BCrttemberg_Schloss-Lichtenstein_ViewFromNorthSide.jpg",
+    "https://commons.wikimedia.org/wiki/File:%22Schlo%C3%9F_Lichtenstein.jpg%22.jpg",
+    "https://opengeodata.lgl-bw.de/",
     "https://www.openstreetmap.org/way/31481768",
     "https://en.wikipedia.org/wiki/Lichtenstein_Castle_(W%C3%BCrttemberg)"
   ],
   "dimensions": [
     {
-      "fact": "Plan of the main house (35184403570600: 20.9 x 9.9 m, its western part higher than its eastern), the keep (35184845509880: 7.7 m across), the forecourt wall (35184707127396) and the outer court (35184491348089, 35184420841234, 35184420841236, 35184491348086)",
+      "fact": "Plan of the main house (35184403570600: 20.9 x 9.9 m, its western part higher than its eastern), the keep (35184845509880), the forecourt wall (35184707127396) and the outer court (35184491348089, 35184420841234, 35184420841236, 35184491348086)",
       "source": "footprint.json"
+    },
+    {
+      "fact": "Levels: plateau at the outer end of the bridge 815.4 to 815.9 m, rock under the main house 818 to 819 m, outer court 812 to 814 m, bottom of the ditch 808.3 to 809.5 m (1 m terrain model of Baden-Württemberg, laser survey of 2017-03-31; data source: LGL, www.lgl-bw.de, dl-de/by-2-0)",
+      "source": "https://opengeodata.lgl-bw.de/"
+    },
+    {
+      "fact": "Over Y = 0 (816.5 m): keep 28.5 m to its battlements and 6.1 to 6.3 m thick, main house 8.5 m wide with eaves at 12.4 and 10 m and gable piers at 18.6 and 16.9 m, gate threshold 1 m; from two photographs solved together with the mapped plan and the surveyed ground, about 1 m",
+      "source": "reference-rights/open-review.md"
     },
     {
       "fact": "Built 1840-1842 by Carl Alexander Heideloff for Count Wilhelm of Württemberg on a crag of the Swabian Alb at 817 m, some 250 m above the Echaz valley",
@@ -40,7 +50,7 @@
   "geographicProposal": {
     "status": "preview-proposal",
     "elevationMode": "sea-level",
-    "elevationMeters": 806,
+    "elevationMeters": 816.5,
     "anchor": [
       9.25825,
       48.40664
@@ -49,12 +59,12 @@
     "minLevel": 12,
     "groundModelY": 0,
     "groundContactReviewed": true,
-    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "groundContactBasis": "Y = 0 is 816.5 m, 1 m under the threshold of the gate; the walls run down to the surveyed ground of ditch and outer court and the crag deep into the slope.",
     "bounds": [
       9.2574405,
       48.4060677,
-      9.2585264,
-      48.4068093
+      9.258636,
+      48.4068923
     ],
     "buildingCutout": {
       "outline": [
@@ -245,7 +255,7 @@
       35184665502425
     ],
     "source": "https://www.openstreetmap.org/way/31481768",
-    "notes": "Heading along the main house. Y = 0 is the court level at the bridge, 806 m; the crag, walls and foundations run deep because the smoothed ground falls from 812 m at the outer court to about 790 m on the valley side. No grade: the site is a cliff edge."
+    "notes": "Heading along the main house. Y = 0 is 816.5 m, 1 m under the threshold of the gate. The levels follow the open 1 m terrain model of Baden-Württemberg (laser survey of 2017; data source: LGL, www.lgl-bw.de, dl-de/by-2-0): plateau at the outer end of the bridge 815.4 m, rock under the main house 818 to 819 m, outer court 812 to 813 m, bottom of the ditch 808 to 809.5 m. The published elevation data smooth the cliff edge away and lie about 10 m lower at the bridge; the site grade \"Lichtenstein Castle, ditch and outer end of the bridge\" restores plateau, ditch and outer court. The crag is part of the model and runs deep into the slope on the valley side."
   },
   "runtimeLodOverlay": {
     "module": "content/worldgen/source/places/u0/u0w/lichtenstein_castle_wurttemberg/models/building.mjs",
@@ -419,16 +429,16 @@
     {
       "name": "from-the-east-cliff",
       "position": [
-        72,
-        14,
-        26
+        59.5,
+        5.8,
+        -27.5
       ],
       "lookAt": [
         4,
-        8,
+        5.5,
         -2
       ],
-      "fov": 45
+      "fov": 50
     },
     {
       "name": "valley-side",
@@ -453,7 +463,7 @@
       ],
       "lookAt": [
         -2,
-        8,
+        6,
         28
       ],
       "fov": 45
@@ -462,49 +472,52 @@
       "name": "drawbridge",
       "position": [
         36,
-        8,
-        24
+        2.4,
+        16
       ],
       "lookAt": [
-        8,
-        10,
-        0
+        13,
+        5.5,
+        1
       ],
       "fov": 55
     }
   ],
+  "mediumFiContext": {
+    "groundY": -4.2
+  },
   "limitations": [
-    "Heights are estimated from photographs against the mapped widths (keep about 34 m and the gables about 20 m over the gate threshold); the mapped heights of 25, 16 and 13 m are lower than the photographs show and were used only for their order.",
-    "The elevation data smooths the crag and the ditch away: the crag is modelled down 34 m, the ditch is not, so the bridge spans shallower ground than it does in reality.",
-    "The outer court is simplified: its window rows are regular, and dormers, chimneys, the timber passages, the terrace walls, the Augusta and Eugenia bastions farther east and the garden are left out.",
-    "Rock faces are generated, not surveyed. Statues, arms, tracery and the interior are omitted."
+    "Heights come from two photographs solved together with the mapped plan and the surveyed ground, not from a survey of the building; they are good to about 1 m. The house is 1.2 m narrower and the keep 1.5 m slimmer than the map draws them.",
+    "The published elevation data smooth the cliff away. Plateau, ditch and outer court follow the survey through a site grade; the cliff under the castle is part of the model, and beside it the ground keeps a slope where the real one drops sheer.",
+    "The outer court is simplified: its window rows are regular, and its dormers, chimneys, timber passages, terrace walls, the Augusta and Eugenia bastions farther east and the garden are left out.",
+    "Rock faces are generated, not surveyed. Statues, arms, tracery and the interior are omitted, and the castle gate is a closed door."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -33.12760543823242,
-      -32.349998474121094,
-      -23.28387451171875
+      -33.827606201171875,
+      -45.95000076293945,
+      -22.61214256286621
     ],
     "max": [
-      30.99456214904785,
-      45,
+      33.06514358520508,
+      35.5,
       79.03730773925781
     ]
   },
   "size": [
-    64.12216758728027,
-    77.3499984741211,
-    102.32118225097656
+    66.89274978637695,
+    81.45000076293945,
+    101.64945030212402
   ],
   "mesh": {
-    "triangles": 13110,
-    "vertices": 25796,
+    "triangles": 15057,
+    "vertices": 29969,
     "materials": 7,
-    "bytes": 1090184,
-    "sha256": "sha256:4623fce543955b51f7c691099fa892ebafa8413a6e9f32ad66138a50efb2b695"
+    "bytes": 1263776,
+    "sha256": "sha256:0f022f8ef2491b3b35197845e8586f98c843dfc73368ed07b6d9320c5393d679"
   },
   "sharedSurfaces": [
     {

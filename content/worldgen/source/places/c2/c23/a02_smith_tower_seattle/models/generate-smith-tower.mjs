@@ -621,6 +621,8 @@ await emitPlaceMaster({
   brief:
     "Seattle's 1914 white terra-cotta skyscraper at Second Avenue and Yesler Way: a 21-storey base block over a two-storey granite plinth with storefronts and a round-arched entrance, heavy cornices, and a slender chamfered shaft rising flush with the Second Avenue front in a pier-and-spandrel grid to the 35th-floor observation balcony with its white steel cage, crowned by a steep terra-cotta pyramid with three tiers of small arched dormers, a bronze collar, the glass globe and a finial.",
   surfaces,
+  modules: ['skyline.mjs'],
+  runtimeLodOverlay: { module: 'skyline.mjs', export: 'buildSkyline', errorMeters: 2.35 },
   build(out) {
     base(out);
     shaft(out);

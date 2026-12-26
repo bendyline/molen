@@ -8,6 +8,7 @@
  * at the corners. Salmon concrete masonry base, red brick on the west, a glass curtain wall on
  * the east.
  */
+import { pathToFileURL } from 'node:url';
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
@@ -40,14 +41,12 @@ const col = {
 const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_panel', roughness: 0.88, metallic: 0 },
   brick: { slot: 'wall', graph: 'brick', roughness: 0.9, metallic: 0 },
-  deck: { slot: 'roof', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
   plain: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
   membrane: { slot: 'roof', graph: 'membrane', roughness: 0.6, metallic: 0 },
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.5, metallic: 0.35 },
   seats: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.6, metallic: 0 },
   turf: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.95, metallic: 0 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.25, metallic: 0.2 },
-  screen: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.4, metallic: 0.1 },
 };
 
 const REF = 'palette:#ffffff';
@@ -237,6 +236,27 @@ function strip(out, slot, a, b, ya, yb, color, hint) {
     face(out, slot, [p3(a[i], ya), p3(a[i + 1], ya), p3(b[i + 1], yb), p3(b[i], yb)], color, hint);
 }
 
+/** District seating reads as one rake, with its retaining faces under the slope. */
+function slopedTier(out, front, back, lo, hi, base, ends = false) {
+  strip(out, 'seats', front, back, lo, hi, col.seat, [0, 1, 0]);
+  for (let i = 0; i + 1 < front.length; i++) {
+    const a = front[i];
+    const b = front[i + 1];
+    const near = [a[0] - back[i][0], 0, a[1] - back[i][1]];
+    face(out, 'plain', [p3(a, base), p3(b, base), p3(b, lo), p3(a, lo)], col.concrete, near);
+  }
+  if (ends)
+    for (const [i, j] of [
+      [0, 1],
+      [front.length - 1, front.length - 2],
+    ]) {
+      const a = front[i];
+      const b = back[i];
+      const n = [a[0] - front[j][0], 0, a[1] - front[j][1]];
+      face(out, 'plain', [p3(a, base), p3(b, base), p3(b, hi), p3(a, lo)], col.concrete, n);
+    }
+}
+
 // ---- Mapped plan (footprint.json, heading 0: +X east, +Z south) -----------------------------
 
 // Bowl 52776560439079: the field-side edge (its hole) and the outer edge, two z15 pieces stitched.
@@ -391,18 +411,22 @@ const UPPER_DEPTH = (th) => 46 + 2 * Math.cos(2 * th);
 const UP0 = 237,
   UP1 = -57; // upper deck and roofs round the sidelines and the south end; open to the north
 
-function bowl(out) {
+function bowl(out, detail = 'closeup') {
+  const district = detail === 'district';
+  const street = detail === 'street';
   // Lower bowl, all round the pitch.
-  const L = rays(0, 360, 72);
+  const L = rays(0, 360, district ? 30 : street ? 62 : 72);
   const tF = L.map((th) => hit(FRONT_L, C, th));
   const f = L.map((th, i) => along(C, th, tF[i]));
   const b = L.map((th, i) => along(C, th, tF[i] + LOWER_DEPTH(th) - 2.5));
   const back = L.map((th, i) => along(C, th, tF[i] + LOWER_DEPTH(th)));
-  tier(out, f, b, 1.3, 12, 22, {
-    aisles: L.map((_, i) => i).filter((i) => i % 2 === 1),
-    ends: [false, false],
-  });
-  strip(out, 'deck', b, back, 12, 12, col.deck, [0, 1, 0]);
+  if (district) slopedTier(out, f, b, 1.3, 12, 0);
+  else
+    tier(out, f, b, 1.3, 12, street ? 18 : 22, {
+      aisles: L.map((_, i) => i).filter((i) => i % 2 === 1),
+      ends: [false, false],
+    });
+  strip(out, 'plain', b, back, 12, 12, col.deck, [0, 1, 0]);
   // Concourse base ring (12 m) out to the mapped outer edge.
   const hole = back.slice(0, -1);
   const ring = outwardRing(OUTER);
@@ -454,7 +478,7 @@ function bowl(out) {
   const innerHole = outwardRing(hole).reverse();
   if (
     !out.addCap(
-      'deck',
+      'plain',
       REF,
       ring,
       [innerHole],
@@ -467,7 +491,7 @@ function bowl(out) {
     throw new Error('lumen: concourse cap failed');
 
   // Upper structure (12 -> 20 m), upper deck, back wall and the 85 ft masonry parapet.
-  const U = rays(UP0, UP1, 59);
+  const U = rays(UP0, UP1, district ? 25 : street ? 49 : 59);
   const tUF = U.map((th) => hit(FRONT_L, C, th));
   const tB = U.map((th, i) => tUF[i] + LOWER_DEPTH(th));
   const tO = U.map((th) => hit(OUTER_L, C, th));
@@ -550,7 +574,7 @@ function bowl(out) {
       );
     }
   }
-  strip(out, 'deck', D, Oin, 20, 20, col.deck, [0, 1, 0]);
+  strip(out, 'plain', D, Oin, 20, 20, col.deck, [0, 1, 0]);
   strip(out, 'concrete', Ui, B, 20, 20, col.salmonShade, [0, -1, 0]);
   for (const [i, sgn] of [
     [0, 1],
@@ -567,10 +591,12 @@ function bowl(out) {
     );
   }
   const top = 37;
-  tier(out, Ui, D, 20.6, top, 26, {
-    base: 19.4,
-    aisles: U.map((_, i) => i).filter((i) => i % 2 === 1 && i < U.length - 1),
-  });
+  if (district) slopedTier(out, Ui, D, 20.6, top, 19.4, true);
+  else
+    tier(out, Ui, D, 20.6, top, street ? 22 : 26, {
+      base: 19.4,
+      aisles: U.map((_, i) => i).filter((i) => i % 2 === 1 && i < U.length - 1),
+    });
   for (let i = 0; i + 1 < U.length; i++) {
     for (const [slot, y0, y1, c] of [
       ['concrete', 20, 26.5, col.salmon],
@@ -603,14 +629,15 @@ function bowl(out) {
 }
 
 // ---- North end: Hawks' Nest bleachers and the scoreboard tower ----------------------------------
-function northEnd(out) {
+function northEnd(out, skyline = false) {
   const xL = (z) => -23 + (16 * (-61 - z)) / 38,
     xR = (z) => 28 - (16 * (-61 - z)) / 38;
   const zf = -70,
     zb = -92;
   const front = [0, 1, 2, 3, 4].map((k) => [xL(zf) + ((xR(zf) - xL(zf)) * k) / 4, zf]);
   const back = [0, 1, 2, 3, 4].map((k) => [xL(zb) + ((xR(zb) - xL(zb)) * k) / 4, zb]);
-  tier(out, front, back, 12.6, 24, 14, { base: 12, aisles: [1, 2, 3] });
+  if (skyline) strip(out, 'seats', front, back, 12.6, 24, col.seat, [0, 1, 0]);
+  else tier(out, front, back, 12.6, 24, 14, { base: 12, aisles: [1, 2, 3] });
   face(
     out,
     'concrete',
@@ -635,8 +662,9 @@ function northEnd(out) {
       col.glass,
       [0, 0, -1],
     );
-    for (let y = 21; y < 57; y += 8)
-      fbox(out, 'concrete', Tn, u0, u1, y, y + 0.7, 0, 0.3, col.salmonShade);
+    if (!skyline)
+      for (let y = 21; y < 57; y += 8)
+        fbox(out, 'concrete', Tn, u0, u1, y, y + 0.7, 0, 0.3, col.salmonShade);
   }
   for (const [x, dx] of [
     [-7, -1],
@@ -657,7 +685,7 @@ function northEnd(out) {
   fbox(out, 'steel', T, 1.5, 17.5, 24, 56, 0, 0.8, col.frame);
   face(
     out,
-    'screen',
+    'glass',
     [T.P(2.2, 24.7, 0.84), T.P(16.8, 24.7, 0.84), T.P(16.8, 55.3, 0.84), T.P(2.2, 55.3, 0.84)],
     col.screen,
     [0, 0, 1],
@@ -673,7 +701,7 @@ function southBoard(out) {
   fbox(out, 'steel', F, 0, 18, 38, 52, 0, 1.6, col.steelShade);
   face(
     out,
-    'screen',
+    'glass',
     [F.P(1, 38.8, -0.04), F.P(17, 38.8, -0.04), F.P(17, 51.2, -0.04), F.P(1, 51.2, -0.04)],
     col.screen,
     [0, 0, -1],
@@ -687,9 +715,12 @@ const Z0 = -98,
   ZM = 14;
 const roofIn = (z) => 41 + 5 * (1 - Math.pow((z - ZM) / 112, 2));
 
-function roof(out, R) {
+function roof(out, R, detail = 'closeup') {
+  const skyline = detail === 'skyline';
+  const district = detail === 'district';
+  const chordSides = district ? [-1] : [-1, 1];
   const s = R.side;
-  const N = 16;
+  const N = skyline || district ? 8 : 16;
   const zs = Array.from({ length: N + 1 }, (_, j) => Z0 + ((Z1 - Z0) * j) / N);
   const xi = (z) => interp(R.inner, z);
   const xo = (z) => {
@@ -743,8 +774,9 @@ function roof(out, R) {
     return side === 0 ? [x, y - 6.5, z] : [x + side * 1.6, y - 3, z];
   };
   for (let j = 0; j < N; j++) {
+    if (skyline) continue;
     strut(out, 'steel', tie(j, 0), tie(j + 1, 0), 1.0, col.steel);
-    for (const side of [-1, 1]) {
+    for (const side of chordSides) {
       strut(out, 'steel', tie(j, side), tie(j + 1, side), 0.8, col.steel);
       strut(
         out,
@@ -759,7 +791,7 @@ function roof(out, R) {
   // The arch: a tri-chord rib rising to about 200 ft over the field, hung with A-frames.
   const AZ0 = -101,
     AZ1 = 129;
-  const M = 16;
+  const M = skyline || district ? 10 : 16;
   const az = Array.from({ length: M + 1 }, (_, j) => AZ0 + ((AZ1 - AZ0) * j) / M);
   const ax = (z) => xi(Math.min(Z1, Math.max(Z0, z))) + s * 7;
   const ay = (z) => 41 + 21 * (1 - Math.pow((z - (AZ0 + AZ1) / 2) / ((AZ1 - AZ0) / 2), 2));
@@ -769,7 +801,8 @@ function roof(out, R) {
   };
   for (let j = 0; j < M; j++) {
     strut(out, 'steel', rib(j, 0), rib(j + 1, 0), 1.3, col.steel);
-    for (const side of [-1, 1]) {
+    if (skyline) continue;
+    for (const side of chordSides) {
       strut(out, 'steel', rib(j, side), rib(j + 1, side), 1.1, col.steel);
       strut(
         out,
@@ -784,17 +817,21 @@ function roof(out, R) {
   for (let j = 1; j < M; j++) {
     const z = az[j];
     if (z <= Z0 + 4 || z >= Z1 - 4) continue;
-    const foot = rib(j, 0).map((v, k) => (k === 1 ? ay(z) : v));
+    const foot = skyline ? rib(j, 0) : rib(j, 0).map((v, k) => (k === 1 ? ay(z) : v));
     const xa = xi(z) + s * 0.5,
       xb = xi(z) + s * 15;
     strut(out, 'steel', foot, [xa, yAt(z, xa), z], 0.7, col.steel);
-    strut(out, 'steel', foot, [xb, yAt(z, xb), z], 0.7, col.steel);
+    if (!skyline && !district) strut(out, 'steel', foot, [xb, yAt(z, xb), z], 0.7, col.steel);
   }
   // Concrete pylons at the arch springings.
   for (const z of [AZ0, AZ1]) {
     const x = ax(z);
     const F = facade([x - 5.5, z + (z < 0 ? 4 : -4)], [1, 0]);
     const d = z < 0 ? [-8, 0] : [0, 8];
+    if (skyline) {
+      fbox(out, 'concrete', F, 0, 11, -1, 42, d[0], d[1], col.salmon);
+      continue;
+    }
     fbox(out, 'concrete', F, 0, 11, -1, 24, d[0], d[1], col.salmon);
     fbox(out, 'concrete', F, 1, 10, 24, 40, d[0] + 1, d[1] - 1, col.salmon);
     fbox(out, 'concrete', F, 0.4, 10.6, 40, 42, d[0] + 0.4, d[1] - 0.4, col.salmonShade);
@@ -844,47 +881,185 @@ function pitch(out) {
     throw new Error('lumen: pitch cap failed');
 }
 
-await emitPlaceMaster({
-  generator: import.meta.url,
-  planId: 'A09',
-  title: 'Lumen Field, Seattle',
-  wikidataId: 'Q612736',
-  brief:
-    "U-shaped football and soccer stadium on its SoDo site: a ring of grey-blue seat bands round the green turf, club glazing and a steep cantilevered upper deck on the sidelines and the south end, an open north end toward downtown with the Hawks' Nest bleachers and the scoreboard tower, two long lens-shaped blue roofs over the sideline stands each carried by a light steel tied arch springing between concrete corner pylons, and a salmon-concrete masonry base with red brick on the west and a glass curtain wall on the east.",
-  surfaces,
-  build: layered((out) => {
-    pitch(out);
-    bowl(out);
-    northEnd(out);
-    southBoard(out);
-    for (const R of ROOFS) roof(out, R);
-  }),
-  dimensions: [
-    {
-      fact: "Plan: mapped OSM bowl 52776560439079 (outer edge and pitch hole), roofs 35184830296938/39 (= buildings 35185007241382/83), Hawks' Nest part 35184830296935 and north tower 35184830296944 (60 m)",
-      source: 'footprint.json',
-    },
-    {
-      fact: 'Roof covers about 70% of the seats and leaves the field open; 720 ft span between concrete pylons at the north and south ends; two arches rise about 200 ft over the field; painted blue in 2010',
-      source: 'https://en.wikipedia.org/wiki/Lumen_Field',
-    },
-    {
-      fact: 'Tied-arch roof: a lower tri-chord truss and a steel arch of 16 A-frame components acting together, on friction-pendulum bearings in the pylons',
-      source: 'https://www.bdcnetwork.com/nurturing-community',
-    },
-    {
-      fact: '85 ft masonry base of stained concrete and concrete masonry; 56 ft upper-bowl cantilever over the suite level; U-shaped bowl open to the north toward downtown',
-      source: 'https://www.bdcnetwork.com/nurturing-community',
-    },
-    {
-      fact: "Salmon-coloured concrete exterior, red brick on part of the west side, glass curtain wall on the east; 13-storey north tower with a vertical scoreboard above the Hawks' Nest; FieldTurf surface",
-      source: 'https://en.wikipedia.org/wiki/Lumen_Field',
-    },
-  ],
-  limitations: [
-    'Seat rakes, deck heights (lower bowl to 12 m, upper deck 20.6-37 m), the roof deck levels (39-46 m) and the arch crown (about 62 m) are estimated from the mapped 36 m roof height, the 200 ft arch figure and photographs.',
-    'Seat tiers are stepped bands of about 1.1-1.8 m per row with aisle strips; suites, concourses and the Toyota fan deck are reduced to glazing, decks and plain masses.',
-    'The roof deck is one sloped surface per side on the mapped lens outline; the tied arch, its tri-chord tie and the A-frame hangers are a few members per bay. Painted lettering and lights on the roof are omitted.',
-    'The north tower video board and the south-end board are plain dark screens of estimated size; the separate Event Center and garage to the south are not part of this model.',
-  ],
+/** Seating slopes and the mapped exterior stay legible at skyline distance. */
+function skylineBowl(out) {
+  const ring = outwardRing(OUTER);
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i];
+    const b = ring[(i + 1) % ring.length];
+    const west = (a[0] + b[0]) / 2 < -95;
+    const F = wallFace(a, b);
+    face(
+      out,
+      west ? 'brick' : 'concrete',
+      [p3(a, -1), p3(b, -1), p3(b, 12), p3(a, 12)],
+      west ? col.brick : col.salmon,
+      [F.normal[0], 0, F.normal[1]],
+    );
+  }
+  const lower = rays(0, 360, 36);
+  const lowerRadius = lower.map((th) => hit(FRONT_L, C, th));
+  const foot = lower.map((th, i) => along(C, th, lowerRadius[i]));
+  const lowerBack = lower.map((th, i) => along(C, th, lowerRadius[i] + LOWER_DEPTH(th)));
+  strip(out, 'seats', foot, lowerBack, 1.3, 12, col.seat, [0, 1, 0]);
+  const upper = rays(UP0, UP1, 32);
+  const inner = upper.map((th) => hit(FRONT_L, C, th));
+  const outer = upper.map((th) => hit(OUTER_L, C, th));
+  const edge = upper.map((th, i) => along(C, th, outer[i]));
+  const upperFoot = upper.map((th, i) => along(C, th, inner[i] + LOWER_DEPTH(th) - 8));
+  const upperBack = upper.map((th, i) =>
+    along(C, th, Math.min(inner[i] + UPPER_DEPTH(th), outer[i] - 6)),
+  );
+  strip(out, 'seats', upperFoot, upperBack, 20.6, 37, col.seat, [0, 1, 0]);
+  strip(out, 'plain', upperBack, edge, 37, 26, col.deck, [0, 1, 0]);
+  for (let i = 0; i + 1 < edge.length; i++) {
+    const a = edge[i];
+    const b = edge[i + 1];
+    const n = [
+      Math.cos(upper[i]) + Math.cos(upper[i + 1]),
+      0,
+      Math.sin(upper[i]) + Math.sin(upper[i + 1]),
+    ];
+    face(out, 'concrete', [p3(a, 12), p3(b, 12), p3(b, 26), p3(a, 26)], col.salmon, n);
+  }
+}
+
+export const buildSkyline = layered((out) => {
+  pitch(out);
+  skylineBowl(out);
+  northEnd(out, true);
+  southBoard(out);
+  for (const R of ROOFS) roof(out, R, 'skyline');
 });
+
+// OSM ways 164220874, 164221824 and 390277268 on the gate line.
+// Each first edge runs along the long axis in footprint.json. Keep
+// the public footway open under the centre of each roof. Heights and
+// spacing are estimated from the plaza grade and pedestrian scale.
+function gateRoofs(out, detail) {
+  for (const [a, b, depth, ground] of [
+    [[12.31, -153.73], [-0.38, -154.34], 3.83, 0.22],
+    [[-44.47, -129.57], [-44.47, -150.71], 3.62, 0.76],
+    [[65.06, -105.21], [71.91, -115.88], 3.35, 0.54],
+  ]) {
+    const F = wallFace(a, b),
+      L = F.length,
+      y = ground + 3.35;
+    fbox(out, 'membrane', F, 0, L, y, y + 0.32, 0, depth, col.roof, { bottom: true });
+    for (const u of [0.52, L - 0.52]) {
+      for (const d of [0.48, depth - 0.48]) {
+        fbox(
+          out,
+          'steel',
+          F,
+          u - 0.14,
+          u + 0.14,
+          -0.96,
+          y + 0.055,
+          d - 0.14,
+          d + 0.14,
+          col.steelShade,
+        );
+      }
+    }
+    if (detail === 'district') continue;
+    const bays = L > 16 ? 4 : 2;
+    for (let j = 0; j <= bays; j++) {
+      const x = 0.52 + (j * (L - 1.04)) / bays;
+      fbox(
+        out,
+        'steel',
+        F,
+        x - 0.115,
+        x + 0.115,
+        y - 0.225,
+        y + 0.06,
+        0.09,
+        depth - 0.09,
+        col.steel,
+      );
+      if (j > 0 && j < bays && j !== bays / 2) {
+        for (const d of [0.48, depth - 0.48])
+          fbox(
+            out,
+            'steel',
+            F,
+            x - 0.125,
+            x + 0.125,
+            -0.96,
+            y - 0.18,
+            d - 0.125,
+            d + 0.125,
+            col.steelShade,
+          );
+      }
+    }
+    for (const d of [0.48, depth - 0.48])
+      fbox(out, 'steel', F, 0.1, L - 0.1, y - 0.275, y - 0.065, d - 0.09, d + 0.09, col.frame);
+  }
+}
+
+function build(out, detail) {
+  gateRoofs(out, detail);
+  pitch(out);
+  bowl(out, detail);
+  northEnd(out);
+  southBoard(out);
+  for (const R of ROOFS) roof(out, R, detail);
+}
+
+export const buildDistrict = layered((out) => build(out, 'district'));
+export const buildStreet = layered((out) => build(out, 'street'));
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  await emitPlaceMaster({
+    generator: import.meta.url,
+    planId: 'A09',
+    title: 'Lumen Field, Seattle',
+    wikidataId: 'Q612736',
+    brief:
+      "U-shaped football and soccer stadium on its SoDo site: a ring of grey-blue seat bands round the green turf, club glazing and a steep cantilevered upper deck on the sidelines and the south end, an open north end toward downtown with the Hawks' Nest bleachers and the scoreboard tower, two long lens-shaped blue roofs over the sideline stands each carried by a light steel tied arch springing between concrete corner pylons, and a salmon-concrete masonry base with red brick on the west and a glass curtain wall on the east.",
+    surfaces,
+    build: layered((out) => build(out, 'closeup')),
+    runtimeLodOverlay: {
+      module: 'generate-lumen-field.mjs',
+      export: 'buildSkyline',
+      errorMeters: 4,
+      authoredLevels: {
+        district: { export: 'buildDistrict', errorMeters: 2.5 },
+        street: { export: 'buildStreet', errorMeters: 1.25 },
+      },
+    },
+    dimensions: [
+      {
+        fact: 'Northern entry covers on the three separate gate footprints. USGS King County 2021 bare earth gives relative grades of 0.22, 0.76 and 0.54 m north, northwest and northeast. Allow 3.35 m to the roof soffit before steelwork. The column grid and blue trim are estimates.',
+        source: 'footprint.json',
+      },
+      {
+        fact: "Plan: mapped OSM bowl 52776560439079 (outer edge and pitch hole), roofs 35184830296938/39 (= buildings 35185007241382/83), Hawks' Nest part 35184830296935 and north tower 35184830296944 (60 m)",
+        source: 'footprint.json',
+      },
+      {
+        fact: 'Roof covers about 70% of the seats and leaves the field open; 720 ft span between concrete pylons at the north and south ends; two arches rise about 200 ft over the field; painted blue in 2010',
+        source: 'https://en.wikipedia.org/wiki/Lumen_Field',
+      },
+      {
+        fact: 'Tied-arch roof: a lower tri-chord truss and a steel arch of 16 A-frame components acting together, on friction-pendulum bearings in the pylons',
+        source: 'https://www.bdcnetwork.com/nurturing-community',
+      },
+      {
+        fact: '85 ft masonry base of stained concrete and concrete masonry; 56 ft upper-bowl cantilever over the suite level; U-shaped bowl open to the north toward downtown',
+        source: 'https://www.bdcnetwork.com/nurturing-community',
+      },
+      {
+        fact: "Salmon-coloured concrete exterior, red brick on part of the west side, glass curtain wall on the east; 13-storey north tower with a vertical scoreboard above the Hawks' Nest; FieldTurf surface",
+        source: 'https://en.wikipedia.org/wiki/Lumen_Field',
+      },
+    ],
+    limitations: [
+      'Seat rakes, deck heights (lower bowl to 12 m, upper deck 20.6-37 m), the roof deck levels (39-46 m) and the arch crown (about 62 m) are estimated from the mapped 36 m roof height, the 200 ft arch figure and photographs.',
+      'Seat tiers are stepped bands of about 1.1-1.8 m per row with aisle strips; suites, concourses and the Toyota fan deck are reduced to glazing, decks and plain masses.',
+      'The roof deck is one sloped surface per side on the mapped lens outline; the tied arch, its tri-chord tie and the A-frame hangers are a few members per bay. Painted lettering and lights on the roof are omitted.',
+      'The north tower video board and the south-end board are plain dark screens of estimated size; the separate Event Center and garage to the south are not part of this model.',
+    ],
+  });

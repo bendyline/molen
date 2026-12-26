@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.liebermann_villa",
+  "inputHash": "sha256:bc39c7f19781eea50f225ed9de21882ca4fa786cb3206cb96fbd3520318cc792",
+  "sourceHash": "sha256:eafa71b2ffc3c0789569fe9111cfc2b99ef21eac0aa0fbc4f55b9cd6c8f69fb2",
+  "runtimeHash": "sha256:cd0487ec9451295085e7a6d52b5d369ea5423c4dfffd8a95d2050e88dd9ea23b",
+  "placementHash": "sha256:041d68c8a3f1302ae2472fe808f0e385fa902037418a835447a321a51dcc0d55",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "liebermann-villa",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "liebermann-villa",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -123.5,
+    "baseElevation": 36.17,
+    "groundAtAnchor": 35.88,
+    "siteGrades": [],
+    "planM2": 326,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.852,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/26836899",
+          "id": 35184398925731,
+          "areaM2": 278,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.82,
+      "gapP95": -0.55,
+      "gapMax": -0.52,
+      "zeroMin": 0.03,
+      "zeroP50": 0.38,
+      "zeroMax": 0.68,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 36.37,
+      "groundAtAnchor": 36.12,
+      "gapP50": -0.85,
+      "gapMax": -0.57,
+      "zeroMin": 0.03,
+      "zeroP50": 0.35,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped villa (way 26836899, 278 m²) goes and the model stands on the same rectangle, overlap 0.852, centres 0.1 m apart; the difference is the roof edge and the garden terrace on the southeast side. The front with the columns looks northwest toward the street, the terrace toward the garden and the lake. The larger building to the southwest and the other neighbors stay. The ground falls evenly from the street to 0.7 m below the floor at the east corner, and the base ends at least 0.5 m under it on every side, on both terrains."
+}

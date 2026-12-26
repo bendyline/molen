@@ -9,7 +9,7 @@
     "longitude": 74.2607716843486,
     "latitude": 31.46531695333102
   },
-  "visualBrief": "Two silver-roofed exhibition halls turn independently around the Johar Town ring. Hall 1 has paired glazed vestibules. Hall 2 has the distinctive projecting three-bay lobby.",
+  "visualBrief": "Two silver-brown tent halls turned against each other: each roof falls from a high ridge to a low eave and white braces on dark fins carry its slope on to the ground. Glazed boxes break the slope, a white zigzag truss rides the ridge, and Hall 2 has a wide glass entrance hall.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the outside Hall 2 public drive. Hall 1 turns independently 46.49 degrees counterclockwise from the Hall 2 long axis.",
@@ -33,7 +33,7 @@
       1.8061483318487093
     ]
   },
-  "geometrySource": "Operator photos and plans and the retained native Protomaps hall polygons (OpenStreetMap ways 620478066 and 620478069), which set each hall's centre and orientation.",
+  "geometrySource": "An openly licensed photograph of the garden side, the published length, width and height, and the mapped hall polygons (OpenStreetMap ways 620478066 and 620478069), which set each hall's centre and orientation.",
   "referencePages": [
     "https://www.pakexcel.com/exhibition-hall-1",
     "https://www.pakexcel.com/exhibition-hall-2",
@@ -51,9 +51,9 @@
     "groundModelY": 0,
     "elevation": 213.6,
     "datum": "sea-level",
-    "source": "https://www.pakexcel.com/exhibition-hall-2",
+    "source": "https://www.openstreetmap.org/way/620478069",
     "sourceDocument": "site-reference.json",
-    "note": "The two authored halls follow their measured positions and independent orientations in Johar Town. Hall 2 has the broad projecting visitor lobby. Verified approach elevations use locally corrected native terrain."
+    "note": "Both halls stand on their mapped outlines (OpenStreetMap ways 620478066 and 620478069), each turned as mapped; the feet of the white braces reach the outline. Hall 2 has the wide glass entrance hall toward the outer drive. Floor heights follow the graded terrain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -170,10 +170,24 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "Hall interiors, event signage and exact glazing reflections are outside the authored exterior.",
-    "The regional bare-earth elevation establishes surrounding height and broad slope. Modeled short entrance connections follow the photographed steps and grades."
+    "The garden side follows an openly licensed photograph; the outer side repeats its braces and glazed boxes. Hall interiors, signs and the letters on the ridge are left out.",
+    "Heights inside the published 23 m are read from that photograph, and floor heights from open terrain."
   ],
   "qaCameras": [
+    {
+      "name": "garden-side",
+      "position": [
+        82.6,
+        3.1,
+        -126.3
+      ],
+      "lookAt": [
+        8,
+        8,
+        -32
+      ],
+      "fov": 30
+    },
     {
       "name": "two-angled-halls-and-campus",
       "position": [
@@ -221,20 +235,20 @@
     "optimize": false
   },
   "size": [
-    219.7282943725586,
-    25.885000109672546,
-    165.34764099121094
+    219.52666473388672,
+    26.669999361038208,
+    158.19476318359375
   ],
   "actualBounds": {
     "min": [
-      -108.68933868408203,
-      -1.4199999570846558,
-      -92.14664459228516
+      -108.62930297851562,
+      -2.200000047683716,
+      -92.03376007080078
     ],
     "max": [
-      111.03895568847656,
-      24.46500015258789,
-      73.20099639892578
+      110.8973617553711,
+      24.469999313354492,
+      66.16100311279297
     ]
   },
   "sharedSurfaces": [
@@ -255,10 +269,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4162,
-    "vertices": 8328,
+    "triangles": 5116,
+    "vertices": 10370,
     "materials": 4,
-    "bytes": 352572,
-    "sha256": "sha256:67dd4ed92bdbebd4dab9e37b6a42bfed5b73e29920f16696ec9b509187e9dade"
+    "bytes": 437540,
+    "sha256": "sha256:62c169c4b2c4591aaa9c8d758fd6214edda554f9b2c9aaeb822205cf67f30dfa"
   }
 }

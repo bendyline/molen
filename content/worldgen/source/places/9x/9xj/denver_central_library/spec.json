@@ -9,35 +9,44 @@
     "longitude": -104.9881,
     "latitude": 39.73734
   },
-  "visualBrief": "Stepped ochre and pale-pink Graves volumes, a south rotunda and blue pointed crowns adjoin Hoyt’s lower rectangular limestone wing.",
+  "visualBrief": "Michael Graves’s cluster around a round terracotta tower: a square dark copper crown on slanting struts, pale limestone street blocks over an arcade with red lintels, a long terracotta slab, olive-gray blocks, a west tower with a stone pyramid, an east tower on legs, a small round stair tower, and the low limestone wing of 1956 with its rounded reading room and copper entrance pavilion to the north.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the modeled public approach. The draft bearing uses contemporary architectural views. Verify the actual perimeter and approach in Earth."
+    "origin": "Ground of the terrain at the placement anchor, inside the main slab",
+    "note": "Local +X is east, +Y up, +Z south towards West 13th Avenue. The walls are drawn in the frame of the mapped building parts, so the heading is 0."
   },
   "sourceFacts": {
     "grossFloorAreaSquareFeet": 540000,
-    "additionStoreys": 7
+    "additionStoreys": 7,
+    "pyramidTopMeters": 44.5,
+    "crownTopMeters": 40.9,
+    "slabRoofMeters": 30.5
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://michaelgraves.com/legacy-project/denver-central-library/",
-    "https://history.denverlibrary.org/building/denver-public-library",
-    "https://mapcarta.com/26598070",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/315707015",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CO_DRCOG_2_2020/ept.json",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://www.flickr.com/photos/edandeddie/7604289048",
+    "https://www.flickr.com/photos/designsbykari/4861986274",
+    "https://www.flickr.com/photos/wordcat/269034212",
+    "https://www.flickr.com/photos/chad_k/1352860394",
+    "https://www.flickr.com/photos/nat507/7154437395",
+    "https://www.flickr.com/photos/litandmore/14821298104",
+    "https://www.flickr.com/photos/juggernautco/10639728145"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -104.9881,
       39.73734
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/26598070",
+    "source": "https://www.openstreetmap.org/way/315707015",
     "sourceDocument": "site-reference.json",
-    "note": "Public library point beside Civic Center. The assembly midpoint needs confirmation against the full additions and actual frontage."
+    "note": "OpenStreetMap way 315707015 and its mapped building parts fix position, plan and heading: the walls are drawn on those outlines. Local +Z faces West 13th Avenue in the south."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,23 +65,23 @@
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "stone_limestone",
             "roughness": 0.88
+          },
+          "copper": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.77
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.82
           },
           "membrane": {
             "slot": "roof",
@@ -83,11 +92,6 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.24
-          },
-          "dark": {
-            "slot": "wall",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94
           }
         }
       }
@@ -96,86 +100,106 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Window counts on the walls that the photographs do not show (inner sides of the street blocks, east side of the old wing) repeat the visible ones.",
+    "The perforated drum under the crown is drawn as dark slots, and the equipment well in the crown roof is left closed.",
+    "Terraces, sculpture, signs and planting around the building are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "arrival-and-silhouette",
+      "name": "southwest-corner",
       "position": [
-        102.47999999999999,
-        30.959999999999997,
-        139.16
+        -95,
+        4,
+        95
       ],
       "lookAt": [
-        0,
-        18.06,
-        0
+        -8,
+        17,
+        20
       ],
-      "fov": 49
+      "fov": 42
     },
     {
-      "name": "street-and-envelope",
+      "name": "southeast-tower",
       "position": [
-        -75.64,
-        13.33,
-        101.92
+        95,
+        14,
+        100
       ],
       "lookAt": [
-        0,
-        17.2,
-        0
+        5,
+        16,
+        10
       ],
-      "fov": 55
+      "fov": 38
     },
     {
-      "name": "opposing-elevation",
+      "name": "northwest-entrance",
       "position": [
-        85.39999999999999,
-        39.56,
-        -132.3
+        -92,
+        4,
+        -66
+      ],
+      "lookAt": [
+        -25,
+        13,
+        -18
+      ],
+      "fov": 52
+    },
+    {
+      "name": "old-wing-and-slab",
+      "position": [
+        45,
+        55,
+        -125
       ],
       "lookAt": [
         0,
-        18.92,
+        10,
         0
       ],
-      "fov": 51
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    114,
-    43.24592208862305,
-    86.51000213623047
+    103.70000076293945,
+    46.90000009536743,
+    106.70000076293945
   ],
   "actualBounds": {
     "min": [
-      -57,
-      0,
-      -41.970001220703125
+      -61,
+      -2.4000000953674316,
+      -65.5
     ],
     "max": [
-      57,
-      43.24592208862305,
-      44.540000915527344
+      42.70000076293945,
+      44.5,
+      41.20000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -191,10 +215,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5374,
-    "vertices": 11106,
-    "materials": 6,
-    "bytes": 467996,
-    "sha256": "sha256:b85ec7be6a0149738d2358bc34a54019b90a8461c08be54f4867ec24691e4153"
+    "triangles": 13541,
+    "vertices": 27327,
+    "materials": 7,
+    "bytes": 1150432,
+    "sha256": "sha256:4d940f0687bb47978af98d5d78b716d21941261a297880db3f235942c7976c20"
   }
 }

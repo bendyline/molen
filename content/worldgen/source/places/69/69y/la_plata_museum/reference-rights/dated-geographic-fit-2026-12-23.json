@@ -1,0 +1,148 @@
+{
+  "format": "molen/structure-reference-observations@1",
+  "reviewedOn": "2026-12-23",
+  "representedDate": "1912-10-01",
+  "photograph": {
+    "url": "https://commons.wikimedia.org/wiki/File:MuseodeLaPlata1912.png",
+    "licence": "Public Domain Mark 1.0",
+    "originalPublication": "Holland, To the River Plate and back, New York and London, 1913, plate facing page 114",
+    "examinedPage": 177,
+    "observation": "A low open park and curved approaches surround the visible foundation band, projecting portico, statues and stairs. The plate does not measure pavement or establish absolute historic grades."
+  },
+  "bareEarth": {
+    "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+    "publisher": "OpenGeoHub",
+    "metadata": "https://doi.org/10.5281/zenodo.15645631",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "pixelWindow": [
+      488252,
+      475629,
+      15,
+      15
+    ],
+    "sourceWindowSha256": "sha256:c951a187644ab833bace796f6b2f195a78b0144a7771bd0b2c800f778cc0ade4",
+    "nativeVerticalDatum": "EGM2008 EPSG:3855",
+    "nativeSampleScale": 0.1,
+    "stairDatumMeters": 23.480601367293872,
+    "definition": {
+      "path": "terrain-bare-earth.terrain.json",
+      "sha256": "sha256:75185a71cb248a5f79cb28973f063a7363e69d3160ed5418950d771d58398418"
+    },
+    "heightmap": {
+      "path": "terrain-bare-earth.height.png",
+      "sha256": "sha256:d1ffe0355fbcb48ce8a8a4de00e1bb0e408797a58c7d8c40aff50f19dff2ed47"
+    },
+    "method": "Pixel-center bilinear interpolation of the filtered 30 m field in the signed OSM local frame. The 208 m review window is stored as 129 samples per side, with unsigned 16-bit heights between -6 and 2 m. Subtract the source value at the inherited mapped toe to define local zero. The native field resolves broad grade and approximate visual contact. Prefer portable flat ground to assess the unoccluded building body and use this fixture for contextual assessment.",
+    "limits": "The 2006–2015 field and its local vertical reference cannot establish a survey-grade or 1912 surface. The American terrain source and GEDTM30 absolute elevations use different references. Trial transitions to the original surface have abrupt uphill sections. The medium-fi fixture certifies contextual visibility only.",
+    "use": "The openly licensed 30 m field supplies relative park relief. Its datum is shifted at the existing model stair reference. The 1912 preview keeps the existing entrance and approximates the historical surface."
+  },
+  "nativeMap": {
+    "url": "https://www.openstreetmap.org/way/23592480/history/6",
+    "licence": "ODbL 1.0",
+    "version": 6,
+    "archive": "https://build.protomaps.com/20261217.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 11110,
+        "y": 19778,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/11110/19778.png",
+        "terrainSha256": "428711c99c230bf0baa851c1445aa5f18272d31e933fb3bdf17f16dbac1355f9",
+        "mapSha256": "11e7f03ecbf8bb05bba8caa0e2cdf6549f9abd6f9cb9d811972e782ba38a85ca"
+      },
+      {
+        "z": 15,
+        "x": 11111,
+        "y": 19778,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/11111/19778.png",
+        "terrainSha256": "284c35774859d8f2ce3356066f3987e535336fa5f1315be1d67fe389d7db22bb",
+        "mapSha256": "e405d70f49ac613c4508f98d19f8b9fdab617db2f5f34f0c4970f4b5a2929a04"
+      },
+      {
+        "z": 15,
+        "x": 11110,
+        "y": 19779,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/11110/19779.png",
+        "terrainSha256": "fc2d12a57a93b7f91cae1e44f260c0f62c3d20266b006e6eb40ddf4002b2b85d",
+        "mapSha256": "e572cb6f70afa847e23bc7f2c5d4b3f0034658f01fd522ded1ac24f65343e88f"
+      },
+      {
+        "z": 15,
+        "x": 11111,
+        "y": 19779,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/11111/19779.png",
+        "terrainSha256": "03b280e5aef844569ec46b79f5edbbbf0e2c7027644f3ac0533a3d294d7b815d",
+        "mapSha256": "808bc95eb2f6bd9b754683fc5a689dfe02a72ebaed6c99f175eaca31ff51f361"
+      },
+      {
+        "z": 14,
+        "x": 5555,
+        "y": 9889,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/5555/9889.png",
+        "terrainSha256": "7131c4dbf7a6ecbe84cdee05569828bcc68dcd8d5426da91590a5a2487e29d67",
+        "mapSha256": "ffe1a1e1170c10332e26b7e78d3e4bbf3338f9f5cb13c5767155aef729587144"
+      },
+      {
+        "z": 14,
+        "x": 5556,
+        "y": 9889,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/5556/9889.png",
+        "terrainSha256": "888a53d236a7baba39f52a8dc2b1b908617954416f399f4c23dfe1779e404bd7",
+        "mapSha256": "3152095baba609cb9cf25af565299e051699a3905e43c7024fbb3655a5b7c449"
+      },
+      {
+        "z": 14,
+        "x": 5555,
+        "y": 9890,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/5555/9890.png",
+        "terrainSha256": "acfb7e06542ad3d4c3ca177ad58a6a69d7473321cc6e147f9f6189d37dbc57fc",
+        "mapSha256": "1d97ed5a67233022c5f72fde228aa0c1d591062be9d4dcf9c851dc894c6d2119"
+      },
+      {
+        "z": 14,
+        "x": 5556,
+        "y": 9890,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/5556/9890.png",
+        "terrainSha256": "bfd8bd63a8f534fc0da02af532f02ade2fae0b8da2b2aaf95a99ee50248bb453",
+        "mapSha256": "93b318ad26297aaac9d3bbe9521c50321c3ae5cadd98b4b34743ea92fee40a69"
+      },
+      {
+        "z": 13,
+        "x": 2777,
+        "y": 4944,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/13/2777/4944.png",
+        "terrainSha256": "f3559c4f39e480933c06278014bd061e9984e250f43e2ea7a4372bfdc97c81ce",
+        "mapSha256": "fcb862cad1641493504771e9a2bf9d119cdc0d38340d87717f154a8dfb1bc83e"
+      },
+      {
+        "z": 13,
+        "x": 2778,
+        "y": 4944,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/13/2778/4944.png",
+        "terrainSha256": "be560abd8076c0a0bade050deab02bd9748141492df196f110c8c6997746e52e",
+        "mapSha256": "488dcd9b6167a36c04724dd7c81d1d7dbee7b19fa17b314e94e84ebffa9145c8"
+      },
+      {
+        "z": 13,
+        "x": 2777,
+        "y": 4945,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/13/2777/4945.png",
+        "terrainSha256": "71707d9bbea6296481ec41fdb85ae727570150fdc0c6975f276979c72ca6209b",
+        "mapSha256": "3e6c5dd64facc9b820e743b83e306482bed754b979b7e801d6cb5f0f34079c80"
+      },
+      {
+        "z": 13,
+        "x": 2778,
+        "y": 4945,
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/13/2778/4945.png",
+        "terrainSha256": "2b48561293648560988d18740eb3ebd38ab6de333ebdcc2fce312ac44f3a76b1",
+        "mapSha256": "2bed64aa3bf22be2b35b424f57fcf6f5522ab52dfb2adc45e0edca70ce839733"
+      }
+    ],
+    "originalControls": 17,
+    "coarseMuseumFragmentSquareMeters": 19.058,
+    "retainedCoarseNeighborComponents": 94
+  },
+  "terrainBoundary": "The 1912 grade is inactive before the start or at the exclusive end. The two exact 1913-01-01 frames match the unmodified outside-date views."
+}

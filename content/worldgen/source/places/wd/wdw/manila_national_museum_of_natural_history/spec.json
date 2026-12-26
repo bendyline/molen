@@ -9,21 +9,21 @@
     "longitude": 120.98220772105263,
     "latitude": 14.583291342105264
   },
-  "visualBrief": "Concave cream-colored neoclassical façade and six colossal Corinthian columns above broad stairs. A steel-and-glass Tree of Life canopy rises over the trapezoidal courtyard. The Kalaw guest entrance has two central arches and a raised pediment.",
+  "visualBrief": "White neoclassical block of 1940 with a hollow, raised front bay: six fluted Corinthian columns between two flat piers before a deep porch with four arched doors, the museum's name on the frieze, broad stairs between two flagpole pedestals. A pedimented entrance stands on the cut Kalaw corner. The rebuilding of 2018 adds a dark glass storey, a wide dark roof edge and a shallow dome of light and dark triangles.",
   "size": [
-    89.28894424438477,
-    34.52469348907471,
-    104.68300247192383
+    88.33871459960938,
+    46.30000019073486,
+    104.85281753540039
   ],
   "actualBounds": {
     "min": [
-      -50.31483840942383,
-      -5.050000190734863,
-      -44.233001708984375
+      -48.79707336425781,
+      -6.300000190734863,
+      -44.40281677246094
     ],
     "max": [
-      38.97410583496094,
-      29.474693298339844,
+      39.54164123535156,
+      40,
       60.45000076293945
     ]
   },
@@ -39,13 +39,25 @@
     "frontStairWidthMeters": 30.3,
     "publishedFrontElevationMeters": 24.3,
     "publishedSideEntranceWidthMeters": 10,
-    "rehabilitationArchitect": "Dominic Galicia"
+    "rehabilitationArchitect": "Dominic Galicia",
+    "entrancePiers": 2,
+    "heightBasis": "Levels measured in three open photographs with the mapped front width as scale, about 5 percent uncertain."
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -57,18 +69,29 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Front_view_of_National_Museum_of_Natural_History.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_of_the_National_Museum_of_Natural_History_(Manila),_2025_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History,_Manila_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History,_Manila_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_(Manila)_Facade_-_Oblique_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_(Manila)_Facade_-_Front_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History,_Manila,_May_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:9594National_Museum_of_Natural_History_Manila_25.jpg",
     "https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/",
     "https://www.dominicgaliciaarchitects.com/projects/national-museum-of-national-history",
-    "https://craft-group.com/project/tree-of-life-national-museum-of-natural-history/",
-    "https://commons.wikimedia.org/wiki/File:Front_view_of_National_Museum_of_Natural_History.jpg",
     "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History_(Manila)",
     "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2024/08/14130015/Bidding-Documents.pdf#page=36",
-    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_as_seen_from_Agrifina_Circle_(Ermita,_Manila,_Philippines)(06-12-2024).jpg",
     "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2025/04/07141728/Bidding-Documents-NMNH.pdf#page=29",
-    "https://whc.unesco.org/en/list/677/maps/"
+    "https://whc.unesco.org/en/list/677/maps/",
+    "https://www.openstreetmap.org/relation/4654295"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -80,56 +103,86 @@
     "groundModelY": 0,
     "source": "https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/",
     "orientationPolicy": "mapped-frontage",
-    "note": "Set from the retained Agrifina Circle frontage chord and georeferenced glazed courtyard canopy. The visual review checks the broad front stairs and lower rear entrance against the retained Mapzen terrain."
+    "note": "Set from the mapped front chord and the mapped dome center. The foot of the front stairs lies on the paving of the circle; photographs show the Kalaw entrance at the same level."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Building dimensions, pilaster positions and glazing detail are reconstructed from public references.",
-    "Gallery interiors and the modern central helix below the roof canopy are outside the scope."
+    "Levels were measured in three open photographs with the mapped front width as scale and are about 5 percent uncertain; the depth of the porch is estimated.",
+    "No open photograph shows the southeast side, the rear and its low hall. They repeat the order of the visible long side; the low hall follows the map.",
+    "The helical ramp and the lift tower called Tree of Life stand inside the court under the dome and are not modeled; the dome panels are opaque.",
+    "Leaves, wreaths, key pattern and window grilles are simplified."
   ],
   "qaCameras": [
     {
       "name": "museum-oblique",
       "position": [
-        94,
-        58,
-        125
+        -62,
+        34,
+        112
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        -2,
+        13,
+        8
       ],
-      "fov": 43
+      "fov": 45
     },
     {
       "name": "agrifina-front",
       "position": [
-        0,
-        12,
-        96
+        4.8,
+        1.7,
+        74
       ],
       "lookAt": [
-        0,
-        11,
-        2
+        4.6,
+        13.5,
+        24
       ],
-      "fov": 51
+      "fov": 56
     },
     {
-      "name": "courtyard-canopy",
+      "name": "porch",
       "position": [
-        62,
-        82,
-        -57
+        -7,
+        5.9,
+        45
       ],
       "lookAt": [
         0,
-        15,
+        10.5,
+        30
+      ],
+      "fov": 68
+    },
+    {
+      "name": "kalaw-entrance",
+      "position": [
+        -69,
+        3,
+        -45.5
+      ],
+      "lookAt": [
+        -26,
+        13,
+        -23
+      ],
+      "fov": 58
+    },
+    {
+      "name": "dome-and-roof",
+      "position": [
+        62,
+        72,
+        -77
+      ],
+      "lookAt": [
+        0,
+        18,
         0
       ],
-      "fov": 50
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -140,31 +193,42 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_limestone",
-        "roughness": 0.88
+        "graph": "plaster_lime",
+        "roughness": 0.86
       },
-      "concrete": {
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.83
+        "roughness": 0.88
+      },
+      "stairs": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.85
       },
       "roof": {
         "slot": "roof",
-        "localRef": "palette:#ffffff",
-        "name": "Pale roof deck",
-        "roughness": 0.88
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.55,
-        "metallic": 0.25
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Opaque museum glazing",
-        "roughness": 0.35
+        "name": "Window glass, door leaves and dome panels",
+        "roughness": 0.35,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -173,31 +237,42 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.88
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
-          "concrete": {
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.88
+          },
+          "stairs": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.85
           },
           "roof": {
             "slot": "roof",
-            "localRef": "palette:#ffffff",
-            "name": "Pale roof deck",
-            "roughness": 0.88
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.25
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque museum glazing",
-            "roughness": 0.35
+            "name": "Window glass, door leaves and dome panels",
+            "roughness": 0.35,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -207,31 +282,42 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.88
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
-          "concrete": {
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.88
+          },
+          "stairs": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.85
           },
           "roof": {
             "slot": "roof",
-            "localRef": "palette:#ffffff",
-            "name": "Pale roof deck",
-            "roughness": 0.88
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.25
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque museum glazing",
-            "roughness": 0.35
+            "name": "Window glass, door leaves and dome panels",
+            "roughness": 0.35,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -242,10 +328,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9192,
-    "vertices": 19722,
-    "materials": 5,
-    "bytes": 823484,
-    "sha256": "sha256:7a3419dd4504a3f2d85d4901182daa7733d429e3f656091f7f85359f74714750"
+    "triangles": 60935,
+    "vertices": 137631,
+    "materials": 7,
+    "bytes": 5690184,
+    "sha256": "sha256:b830732159a88400dd3b5a0934875acf8f9e9b0ca59b0a72e4d7b8d6410741ee"
   }
 }

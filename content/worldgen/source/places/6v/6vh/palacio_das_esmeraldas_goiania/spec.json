@@ -17,11 +17,11 @@
     "style": "Art Deco",
     "levels": 3,
     "primaryApproach": "Praça Cívica toward Monumento às Três Raças",
-    "material": "Green mineral exterior finish, regular dark framed windows, central baluster balcony",
+    "material": "Green plaster, white framed windows with pale shutters, stained glass over the entrance, balustraded terraces, granite steps",
     "architecturalHeightMeters": 13.68,
     "heightEstimated": true
   },
-  "visualBrief": "Emerald-green Art Deco civic palace with a central balconied frontage, flat roof setbacks and a small open courtyard.",
+  "visualBrief": "Long three-storey green Art Deco palace with thin ledges between the floors, a raised middle parapet and dark stained-glass lights over the entrance. A low pillared gallery with two slanting arms and broad steps closes a small court with a pool in front of it, and ground-floor wings carry balustraded terraces.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces north-northwest toward Praça Cívica and the Monumento às Três Raças.",
@@ -71,12 +71,12 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "plaster_lime",
             "roughness": 0.83
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
+            "graph": "membrane",
             "roughness": 0.91
           },
           "glass": {
@@ -85,10 +85,9 @@
             "metallic": 0.14,
             "roughness": 0.37
           },
-          "metal": {
+          "frame": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.46,
+            "localRef": "palette:#ffffff",
             "roughness": 0.72
           }
         }
@@ -109,12 +108,12 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "plaster_lime",
             "roughness": 0.83
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
+            "graph": "membrane",
             "roughness": 0.91
           },
           "glass": {
@@ -123,10 +122,9 @@
             "metallic": 0.14,
             "roughness": 0.37
           },
-          "metal": {
+          "frame": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.46,
+            "localRef": "palette:#ffffff",
             "roughness": 0.72
           }
         }
@@ -136,35 +134,50 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Medium-fi public exterior with regional viewer terrain. Rear and courtyard wall rhythms, canopy heights and main approach treads are simplified.",
-    "The palace is a single member of the protected ensemble. The civic park and the mapped components of the flanking buildings have independent placement scope."
+    "Heights are read from open photographs with the mapped plan as the scale. No measured drawing was used.",
+    "The rear, the triangular west wing and the ends of the upper floors are simplified, because the open photographs show mostly the plaza side.",
+    "Trees, the bust, the civic park and the neighbouring state buildings are not part of the model."
   ],
   "qaCameras": [
     {
       "name": "civic-front",
       "position": [
-        14,
-        12,
-        74
+        4,
+        3.5,
+        66
       ],
       "lookAt": [
-        -3,
-        5.6,
-        13
+        -1,
+        6,
+        10
       ],
-      "fov": 48
+      "fov": 50
     },
     {
-      "name": "courtyard",
+      "name": "court-from-above",
       "position": [
-        65,
         34,
-        -50
+        30,
+        62
       ],
       "lookAt": [
-        -3,
-        6,
-        5
+        -1,
+        3,
+        8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-and-west-wing",
+      "position": [
+        62,
+        30,
+        -52
+      ],
+      "lookAt": [
+        4,
+        4,
+        2
       ],
       "fov": 49
     }
@@ -173,20 +186,20 @@
     "optimize": false
   },
   "size": [
-    85.7402114868164,
+    85.58720397949219,
     16.230000257492065,
-    40.49615001678467
+    40.634156227111816
   ],
   "actualBounds": {
     "min": [
-      -33.20396041870117,
+      -33.11320495605469,
       -2.549999952316284,
-      -11.113842964172363
+      -11.020014762878418
     ],
     "max": [
-      52.536251068115234,
+      52.4739990234375,
       13.680000305175781,
-      29.382307052612305
+      29.6141414642334
     ]
   },
   "sharedSurfaces": [
@@ -196,17 +209,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -217,10 +225,10 @@
     }
   ],
   "mesh": {
-    "triangles": 12109,
-    "vertices": 24313,
+    "triangles": 4416,
+    "vertices": 8878,
     "materials": 6,
-    "bytes": 1024320,
-    "sha256": "sha256:8fd45683b63d9f2814c0ce0e930edba2d493671a9e3ddc0101a1fafa5ccdb3bd"
+    "bytes": 376216,
+    "sha256": "sha256:fd5306adbaa702f3f9e131f321ba6228bd87fc501708ca335be82920b2895583"
   }
 }

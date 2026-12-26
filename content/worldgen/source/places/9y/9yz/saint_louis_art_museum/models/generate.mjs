@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -77,6 +78,7 @@ async function emit(path, value) {
   else if (!previous?.equals(contents)) await writeIndex(file, contents);
 }
 const cameras = meta.cameras;
+const mapGeometryHash = hashEvidenceText(await readFile(resolve(dir, 'map-frame.json')));
 await emit('spec.json', {
   id,
   assetId,
@@ -103,6 +105,8 @@ await emit('spec.json', {
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
+    mapGeometrySource: 'map-frame.json',
+    mapGeometryHash,
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
@@ -110,6 +114,7 @@ await emit('spec.json', {
   fidelityStatus: 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
+  mediumFiContext: { groundY: -0.385, focus: { center: [0, 8, 3] } },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,

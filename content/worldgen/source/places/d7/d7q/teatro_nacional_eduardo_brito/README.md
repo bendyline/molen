@@ -1,5 +1,5 @@
 # Teatro Nacional Eduardo Brito
 
-Cream marble Modernist theatre with a low rhythmic arcaded overhang on pale piers, recessed shaded glazing, wide forecourt steps and a taller faceted auditorium mass behind.
+Modernist theatre of 1973 clad in pale travertine: a flat slab on two rows of tall columns wraps a three-storey glass foyer on the front and both flanks, a colonnaded upper hall steps up behind it, and a plain 28 m stage tower rises between lower blind wings.
 
-Local +Z is the principal patterned forecourt and repeated entrance arches. Building way is named. The facade's yaw relative to Plaza de la Cultura remains approximate. Pending native viewer footprint, terrain contact and overlap review.
+Local +Z is the public front with the entrance canopy and stair, toward Avenida Máximo Gómez. Plan, heights and columns follow the parts mapped in OpenStreetMap. No openly licensed photograph of the exterior was found; see [the open source review](reference-rights/open-review.md).

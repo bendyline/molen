@@ -1,7 +1,7 @@
 # The Rady Shell at Jacobs Park
 
-A sequence of widening white oval ribs frames an open waterfront stage with a dark acoustic interior.
+The open-air concert shell of the San Diego Symphony on the bay. A white elliptical rim leans out over the lawn; shells step back inside it to the stage, and low glazed wings curve round the back.
 
-The contractor reports 57 ft overall height and a 92 ft front width. The model covers the stage and attached rear rooms.
+The plan follows OpenStreetMap, the height the 57 ft given by a contractor, and the inside the open photographs.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [the sources](reference-rights/open-review.md).

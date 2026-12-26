@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_05",
-  "inputHash": "sha256:b5b84fa34f7a29f784f8ab61e236f27c01f914d776f65e498e195b0e49cc4561",
-  "placementHash": "sha256:df4e53e0d78a7c52c3382b5a9136d8057c2cdaffd7c3815bd2ead51640df188c",
+  "inputHash": "sha256:7c9764c7c518ff77170a1ead4b870170fd1663f456ed1996a806622dd77e7309",
+  "sourceHash": "sha256:97a631ab3134d08a5237cf45506ba6ec2153260fa5c9316e2a41aff453bd68d1",
+  "runtimeHash": "sha256:070de531d56773f4dcd966dcdc0325b056802dd51e3da68ada02b06988675a58",
+  "placementHash": "sha256:3fa8f5e3e5c94b93b591e184af572e27ead648d0d4a18c5f6535e37976cd7fda",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.05",
     "title": "Sheikh Jaber Causeway · Causeway interchange ramp 05",
@@ -151,8 +153,100 @@
           0.53625
         ]
       ],
+      "deckHeights": [
+        10.55,
+        0.29
+      ],
+      "deckEndpoints": [
+        [
+          -182.86,
+          -3.988
+        ],
+        [
+          182.849,
+          -3.988
+        ]
+      ],
+      "deckProfile": [
+        [
+          -182.86,
+          10.55,
+          -3.988
+        ],
+        [
+          -149.638,
+          9.64,
+          -2.315
+        ],
+        [
+          -116.417,
+          8.73,
+          -0.641
+        ],
+        [
+          -112.936,
+          8.61,
+          -0.466
+        ],
+        [
+          -83.158,
+          7.77,
+          -0.343
+        ],
+        [
+          -49.895,
+          6.84,
+          -0.206
+        ],
+        [
+          -16.632,
+          5.87,
+          -0.069
+        ],
+        [
+          16.632,
+          4.94,
+          0.069
+        ],
+        [
+          37.823,
+          4.35,
+          0.156
+        ],
+        [
+          49.877,
+          4.02,
+          -0.51
+        ],
+        [
+          83.089,
+          3.06,
+          -2.346
+        ],
+        [
+          102.238,
+          2.52,
+          -3.404
+        ],
+        [
+          116.323,
+          2.11,
+          -3.506
+        ],
+        [
+          149.586,
+          1.16,
+          -3.747
+        ],
+        [
+          182.849,
+          0.29,
+          -3.988
+        ]
+      ],
       "bridgeFeatureIds": [
-        35185010864840
+        35185010864840,
+        35185010864843
       ]
     },
     "minLevel": 13,
@@ -160,5 +254,67 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.05",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.05",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -21,
+    "baseElevation": 0,
+    "groundAtAnchor": -0.08,
+    "siteGrades": [],
+    "planM2": 3278,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184918180683,
+        "osm": "way/546091851",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 40
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.8,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.95,
+      "gapP95": 8.38,
+      "gapMax": 8.79,
+      "zeroMin": -0.08,
+      "zeroP50": -0.02,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.7
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 2.87,
+      "gapMax": 8.87,
+      "zeroMin": -0.03,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.7
+    }
+  },
+  "notes": "Plan opened: the link leaves the Doha Link, doha_07, at 10.59 m, 0.01 m from its deck, and comes down over the shore to 0.25 m on ground of 0.08 m, where the mapped link road, way 638776017, begins on its line. It follows way 638776008 within 0.26 m. The mapped branch that leaves it on the north side near the shore stays a mapped road. The 10 piers go 1.1 m or more into water or ground. No street runs under the piece."
 }

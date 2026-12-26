@@ -18,4 +18,4 @@ Original256m129x129 field/16641heights/1 raw tile/datum3.6712m frozen before geo
 
 All four LODs retain whole five-control body/full pitched roof/ridge/gables/all walls/base/pilasters/estimated closed doors and windows. Higher LODs add window frames/mullions/gutters/corrugation/doorflutes. Parent Pier2 remains unfinished.
 
-Build: `node content/worldgen/source/places/ws/wsj/dayi_c7_south_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3677 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/dayi_c7_south_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3693 triangles; 5 materials; no embedded photographs.

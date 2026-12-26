@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.abadan_refinery",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-19",
   "reviewedBy": "Codex",
   "inputHash": "sha256:d4f55ec45d2236a53a6b2c276c8c0c3a4c96a378bdf1e41352850ccdf94b86fb",
@@ -66,23 +66,19 @@
   },
   "captureReportHash": "sha256:3d26aa0aec0ce28f87f8fef25be604d58667c8b6cfc755be3efd9550ceaa332c",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:560f8f99692b0b94cdf614890af8bb41bfabe375cfb28fe63ba8e85af6e86e7a",
-    "mapGeometryHash": "sha256:1e360e23f2156e08421ccf72bb53904c7e0d8918449be4ef70d4b6fe76a97d19",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:9d9e8a1bc52a4bbd2ea47890f237f3abc7af3d9641c75e0c9eec6612b5a685a8",
-      "descriptorHash": "sha256:02caf21d6beb3d319fc99f9ae41686ceb4a241ac7336d9397278be2cd1b6c991",
-      "heightfieldHash": "sha256:de726765bb07626c3b233530b9ae19b2243bfdb4d19301313039ae80960953ab",
-      "providerDatumMeters": -0.031,
-      "siteBoundaryRelativeRangeMeters": [
-        -0.302,
-        4.892
-      ]
-    },
+    "inputHash": "sha256:ecc1ab6d64649463e56e171713ef935342c4d80edbc329fb0fc63ea402560233",
+    "sourceHash": "sha256:8611897796e0af7261499849ff45d087c95924cb69ccad799f1275aea3bd7034",
+    "runtimeHash": "sha256:4a72d7bd90df90d92a1ddf6d4e8d7683eaa43fe362da19cff4d161460cdd8b2a",
+    "placementHash": "sha256:d95ae4615c03822ec6455a27e749424550e3570d1d5b78a875f6109ca418991a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "abadan-refinery",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Complete named original OSM refinery site way203470198 and full original ways/nodes for278structures replace clipped/duplicate discovery-tile fragments. Native site area centroid defines the anchor and true-east frame.204explicitly tagged oil-storage tanks retain native centers/radii and supplied heights;74other mapped structures retain original outlines and supplied levels/heights. A native private service-road vertex near the story position fixes modelY0 before terrain acquisition. Shared native-plan overlay/off-origin reference and active placement pass. Source terrain is preserved; low-relief multi-kilometer foundation/ground contact is approximate. No whole-site platform, blanket cutout or terrain fitting."
+    "report": "placement-report.json",
+    "reportHash": "sha256:79fe84d83db3cb4293958f551d85ad94fe6b22907afd27210bca7d9bd672030a",
+    "notes": "All 265 mapped tanks, halls and sheds that the model rebuilds go, and nothing else does; no mapped building is left standing in the model. The three groups of columns and pipe racks, which the map does not have, stand on free ground. The height is wrong. The one common level was taken from a road corner in the south-west that lies in a hollow (0.1 m). Most of the yard is at 2 to 8 m, and round the tanks and halls the ground is about 4 m above the floor on every side of the site, on both terrains; low halls disappear half in the ground. At the same time a few tanks stand over pits in the planet terrain, down to -4 m, and hang up to 3.9 m in the air (3 % of the rim). The yard needs a level near 4 m, and with ground this uneven a site grade under the tank farms."
   },
   "fidelityReview": {
     "target": "medium-fi",

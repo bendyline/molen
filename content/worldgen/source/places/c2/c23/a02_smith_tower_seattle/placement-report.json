@@ -1,0 +1,245 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "status": "passed",
+  "assetId": "molen.worldgen.structure.a02_smith_tower_seattle",
+  "sourceHash": "sha256:a006d2563c2f80523aaa1c5c7a43b947ead1acafd5146a86fb05c1f6b0c9a6d7",
+  "runtimeHash": "sha256:9520dc9fa65929a1e9c9e5e5d3e5aeef8a24f83cbae9ee18cefa2e613cf6c41d",
+  "inputHash": "sha256:c7a34424acc73ca2671b808a48bf9df29ce75c2eb217476270bc17293a70645f",
+  "placementId": "seattle.smith-tower",
+  "placementHash": "sha256:0037940ccc60e95ee39c02435251ad361dda7b20696198f3696e8587a4a2b7cf",
+  "groundContactVerified": true,
+  "reviewedOn": "2026-12-24",
+  "notes": "The base follows W52781661. The longest tower edge gives the Second Avenue heading. The arch faces the street and the corner views show the uphill return. The centre sill previously sat 0.376 m below paving in High and 0.403 m below in Economy. The 0.45 m lift clears the sloping pavement at three points with all 13 base corners still embedded. Both first-person walks reach the closed entrance. Walk traces use a compact extent of the same terrain files. Start and end distances are normal to the door and lateral offset is relative to its centre.",
+  "limits": "Approximate exterior in the shipped Seattle package. A separate diagnostic terrain archive capped at zoom 14 shows an unrelated raised road. This change does not repair that alternate archive.",
+  "sources": {
+    "map": {
+      "url": "https://www.openstreetmap.org/way/52781661/history/23",
+      "license": "ODbL 1.0",
+      "query": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-122.3362,47.5888,-122.3267,47.6077",
+      "hash": "sha256:20ecf22c57d7a103f85c1b9d83cbc170de803af93fa42395f20556ee7ff531fa"
+    },
+    "elevation": {
+      "title": "USGS 1 Meter 10 x55y528 WA_KingCounty_2021_B21",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WA_KingCounty_2021_B21/TIFF/USGS_1M_10_x55y528_WA_KingCounty_2021_B21.tif",
+      "metadata": "https://www.sciencebase.gov/catalog/item/640825e2d34e76f5f75e421f",
+      "license": "US public domain",
+      "crop": "sha256:372ad4a27b400cfc41285f554452dc74bac52553174b81b9f3424ebae31d05af",
+      "anchorNAVD88": 13.219,
+      "sillGroundNAVD88": 12.388
+    },
+    "terrain": "examples/world-explorer/public/terrain/seattle-bellevue-sammamish/",
+    "files": [
+      {
+        "path": "elevation.pmtiles",
+        "sha256": "22c47858fb672a56d5ef09f45e244db8f054d97a34d6c84aa6196699446338f9"
+      },
+      {
+        "path": "world.pmtiles",
+        "sha256": "fc6817bd46fa3293fee33909dbf9b16d192b43338a2970953eca29a60db87cb0"
+      },
+      {
+        "path": "SOURCES.json",
+        "sha256": "c11bb249302c710bc4054294815c0d82df6770c2e08fdf283e65c4abfb2df4d3"
+      },
+      {
+        "path": "LICENSES.md",
+        "sha256": "936f86fbf3716cef547e7899cb821dd681cc2d51039b6a79bcff88c090134ff4"
+      }
+    ],
+    "tiles": [
+      {
+        "level": 15,
+        "x": 5248,
+        "y": 11444,
+        "tileHash": "sha256:d0f5839929ab2182d6e0d2ee82ceadea67dc0ab04bc2d49c9a429215f76221e6"
+      },
+      {
+        "level": 15,
+        "x": 5249,
+        "y": 11444,
+        "tileHash": "sha256:3f8149fbeec5f458671683b5393b6a7dd56d1cd22dee8862bb5e6a2503c5cdff"
+      }
+    ]
+  },
+  "method": "Metres. Compare the -0.75 m sill with the rendered pavement at centre, left and right at 1 m spacing. Footing cover uses the sampled surface at the 13 corners with local base -1.86 m. Approach probes are 0.7, 1.5, 3 and 5 m from the arch.",
+  "tiers": [
+    {
+      "mode": "high",
+      "elevation": 12.9024,
+      "footingCount": 13,
+      "minimumFoundationCover": 0.954,
+      "maximumFoundationCover": 6.1648,
+      "sillAbovePavement": [
+        0.0801,
+        0.0771,
+        0.0831
+      ],
+      "apron": [
+        12.0659,
+        12.0587,
+        12.2911,
+        12.0269
+      ],
+      "walk": {
+        "firstFeet": 12.29,
+        "lastFeet": 12.07,
+        "travel": 2.9875,
+        "startImageHash": "sha256:66ef025f3a2ebb9d6b54221a237add77aba1f5d4c695c473d2ae13a32042c060",
+        "routeHash": "sha256:2b5168c9909ac613ad5d040b5ed0acdb71a639b81617a535b1c82367420c93ff",
+        "startDistance": 3.2812,
+        "endDistance": 0.2937,
+        "lateral": 1.0672
+      }
+    },
+    {
+      "mode": "economy",
+      "elevation": 13.2889,
+      "footingCount": 13,
+      "minimumFoundationCover": 0.7777,
+      "maximumFoundationCover": 5.8882,
+      "sillAbovePavement": [
+        0.0363,
+        0.0588,
+        0.0138
+      ],
+      "apron": [
+        12.4648,
+        12.4215,
+        12.5864,
+        12.2323
+      ],
+      "walk": {
+        "firstFeet": 12.58,
+        "lastFeet": 12.5,
+        "travel": 2.9899,
+        "startImageHash": "sha256:5a90f77aec0d12dc7f820d8d8792c307bf70abf5a8f0e726f25f3ef313a4580f",
+        "routeHash": "sha256:f66b9a70f7df7c9e3d37e6dd5ef6c97baad97758792255513d4cbde7b0d074de",
+        "startDistance": 3.2838,
+        "endDistance": 0.2939,
+        "lateral": 1.043
+      }
+    }
+  ],
+  "frames": [
+    {
+      "mode": "high",
+      "name": "lip-approach",
+      "location": [
+        -122.33223928362958,
+        47.60181384930111,
+        15.07
+      ],
+      "angles": [
+        -0.49690173379245606,
+        0.05341628386576333
+      ],
+      "imageHash": "sha256:556b22d55a21f749b504f4410745bfa00dcc49826abeff7c00f4c917889d330a",
+      "triangles": 10482
+    },
+    {
+      "mode": "high",
+      "name": "lip-corner",
+      "location": [
+        -122.33204508454766,
+        47.60140049078987,
+        24.42
+      ],
+      "angles": [
+        -1.3675077696191469,
+        0.127733010525669
+      ],
+      "imageHash": "sha256:e23b4de0dc087c562db9b2552a448bef1f09a3d6d65c4870de4c04f7e1e713d8",
+      "triangles": 10482
+    },
+    {
+      "mode": "high",
+      "name": "lip-arch",
+      "location": [
+        -122.33202273987511,
+        47.60189099678223,
+        14.05
+      ],
+      "angles": [
+        -0.5366862302155239,
+        0.05
+      ],
+      "imageHash": "sha256:9c7117be22f9d939e4c77d5b3bbfff7baafc73de823926caf7fee443b218d76f",
+      "triangles": 10482
+    },
+    {
+      "mode": "high",
+      "name": "walk-arch",
+      "location": [
+        -122.33202273987511,
+        47.60189099678223,
+        14.05
+      ],
+      "angles": [
+        -0.5366862302155239,
+        0.05
+      ],
+      "imageHash": "sha256:176c98c0d163794f6fbabfa69cebd0b1e9c5abe3c9f884dce8f946dbf5d2e3ea",
+      "triangles": 10482
+    },
+    {
+      "mode": "economy",
+      "name": "lip-approach",
+      "location": [
+        -122.33223928362958,
+        47.60181384930111,
+        15.07
+      ],
+      "angles": [
+        -0.49690173379245606,
+        0.05341628386576333
+      ],
+      "imageHash": "sha256:3ce5a1240c58186f1a72de408d0afbc5366d40ad942ddea6a35e3e21999fc4b3",
+      "triangles": 10482
+    },
+    {
+      "mode": "economy",
+      "name": "lip-corner",
+      "location": [
+        -122.33204508454766,
+        47.60140049078987,
+        24.42
+      ],
+      "angles": [
+        -1.3675077696191469,
+        0.127733010525669
+      ],
+      "imageHash": "sha256:b61ea8ac3d521ff365eca5015a0b7d019f6eddd67f6c114979a03141a0dc7358",
+      "triangles": 10482
+    },
+    {
+      "mode": "economy",
+      "name": "lip-arch",
+      "location": [
+        -122.33202273987511,
+        47.60189099678223,
+        14.05
+      ],
+      "angles": [
+        -0.5366862302155239,
+        0.05
+      ],
+      "imageHash": "sha256:c2f4240c5b077b6209cf98bdb95a32a9806c3ea21ffd1e942faf7d6f00b3ad74",
+      "triangles": 10482
+    },
+    {
+      "mode": "economy",
+      "name": "walk-arch",
+      "location": [
+        -122.33202273987511,
+        47.60189099678223,
+        14.05
+      ],
+      "angles": [
+        -0.5366862302155239,
+        0.05
+      ],
+      "imageHash": "sha256:00a8ce4d33cc6b6bcbd3e346aa351df462f46e37abb1d5b2c997b19d734e5442",
+      "triangles": 10482
+    }
+  ]
+}

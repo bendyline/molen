@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.200_clarendon_boston",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:8d0174deb14b5049240d2b5e69211bcb184b9a972e3334bf284820221ff1f357",
+  "sourceHash": "sha256:a3fc7b5769a82e9471746d95985293a8829da4a5eb10762689ed139e2a5c2574",
+  "runtimeHash": "sha256:3de62855df437cd4d1e8b74cef44543eebd379cc07349314cf2c18f2be662ea2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:eb92bc0867831de4ebc96b9d3cb498b5e9338d4acdf694ff85589891df4e4ed7",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-charles-river.png",
+      "shots/notched-end.png",
+      "shots/clarendon-street-entrance.png",
+      "shots/roof.png"
+    ],
+    "notes": "A flat slab on a parallelogram plan with sharp corners, a level top and a deep dark notch down each narrow end, as on the 1973 photograph from the river. Thin joints divide the glass into sheets one story high. The roof lies behind its glass parapet, and the canopy stands on its posts in front of the lobby. No holes and no stray faces in any view."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:04077f103ef598b09ebbfde8b86ac728f692c20aac48a765647b365fda48e756",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-charles-river.png",
+      "shots/shared/notched-end.png",
+      "shots/shared/clarendon-street-entrance.png",
+      "shots/shared/roof.png"
+    ],
+    "notes": "With the shared materials the glass is a pale blue mirror with a soft highlight, the joints stay fine and even to the top, and the notch stays darker than the faces beside it. Nothing shimmers or overlaps in the stills."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f26d9f48d454643bc0428105132dae59b048580ccb6861c17fc6d42245629e36",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-charles-river.png",
+      "medium-fi/notched-end.png",
+      "medium-fi/clarendon-street-entrance.png",
+      "medium-fi/roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Close by and at street distance the joints are drawn; at district distance they give way to faint tone patches, and at skyline distance to plain glass with the dark notch, which is the visible change. Outline, height and notch hold in all four transitions, at noon and late, in both modes. The aimed frames show the base, since the tower is much taller than the frame."
+  },
+  "captureReportHash": "sha256:eb92bc0867831de4ebc96b9d3cb498b5e9338d4acdf694ff85589891df4e4ed7",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "200 Clarendon Street: the glass shaft with both notches, the lobby story, the canopy and the roof",
+    "notes": "Height, floors, pane size, notches and architect are published; the outline with both notches and the canopy follow OpenStreetMap; shape, top and notch match a public domain photograph from the Charles River. Canopy posts, doors and lobby glass are generic."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One public domain photograph opened for this review, published dimensions, and OpenStreetMap outlines and heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4d8fc36bf263f4e05ac9a1189641ed87f2f1e72223e96c4ccd4701edf6d1bc04",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c4d18dbc9a4b3fbb3859e2f57fca18fe7e68ccd525ad105446f96d1fa9c75db7",
+        "bytes": 32600,
+        "gzipBytes": 6083,
+        "triangles": 398,
+        "cpuBytes": 31188,
+        "gpuBytes": 31188,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:f15b14ae806b48adc6335d5c85d414e87f5dba6e96b1a7163ce40bc70b455df5",
+        "bytes": 202776,
+        "gzipBytes": 35204,
+        "triangles": 2542,
+        "cpuBytes": 197844,
+        "gpuBytes": 197844,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:90c74e64dec28e45e66c88d88c8a19de05da7aafc2a192d18f50451520e2ccee",
+        "bytes": 585164,
+        "gzipBytes": 122130,
+        "triangles": 12574,
+        "cpuBytes": 580308,
+        "gpuBytes": 580308,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:90c74e64dec28e45e66c88d88c8a19de05da7aafc2a192d18f50451520e2ccee",
+        "bytes": 585164,
+        "gzipBytes": 122130,
+        "triangles": 12574,
+        "cpuBytes": 580308,
+        "gpuBytes": 580308,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/notched-end.png, shots/shared/clarendon-street-entrance.png, medium-fi/transition-street.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Canopy posts, doors and lobby glass are generic.",
+    "The slight differences between sheets of glass have no meaning."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:8d0174deb14b5049240d2b5e69211bcb184b9a972e3334bf284820221ff1f357",
+    "sourceHash": "sha256:a3fc7b5769a82e9471746d95985293a8829da4a5eb10762689ed139e2a5c2574",
+    "runtimeHash": "sha256:3de62855df437cd4d1e8b74cef44543eebd379cc07349314cf2c18f2be662ea2",
+    "placementHash": "sha256:a1f9fe8fbebed917d2ec55b191390e1a41422605e83330ede6a194225251bcc3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "200.clarendon.boston",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f594cc8a5723500dad000bcc20e7514e70b4c34546b9d960ab5d1884fa666ae8",
+    "notes": "The plan drawing shows the shaft and the canopy exactly on their mapped outlines. The overlap value of 0.669 comes from the mapped parent outline, which also holds the low triangular wing southwest of the tower; that wing is a mapped building of its own and is not part of the model. The red dots mark only the open edges of the canopy, 4.5 m above the pavement; the shaft reaches the ground all round. One mapped footpath runs 9 m under the canopy to the doors, as it should."
+  }
+}

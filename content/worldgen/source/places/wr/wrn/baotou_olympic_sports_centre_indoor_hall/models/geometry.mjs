@@ -28,7 +28,16 @@ function perimeter(splits) {
   const points = [];
   for (const [i, a] of outline.entries()) {
     const b = outline[(i + 1) % outline.length];
-    for (let j = 0; j < splits; j++) points.push(mix(a, b, j / splits));
+    // The published plan is a circle; the arc between two mapped corners keeps their radii.
+    const [ra, rb] = [a, b].map(([x, z]) => Math.hypot(x - cx, z - cz));
+    const from = Math.atan2(a[1] - cz, a[0] - cx);
+    let turn = Math.atan2(b[1] - cz, b[0] - cx) - from;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    if (turn < -Math.PI) turn += 2 * Math.PI;
+    for (let j = 0; j < splits; j++) {
+      const [r, t] = [lerp(ra, rb, j / splits), from + (turn * j) / splits];
+      points.push(j === 0 ? a : [cx + r * Math.cos(t), cz + r * Math.sin(t)]);
+    }
   }
   let distance = 0;
   return points.map((a, i) => {
@@ -108,7 +117,7 @@ function roof(out, segments, tier, splits) {
           out,
           'seam',
           [point(a, p.r, p.y + 0.043), tip, next, point(a, q.r, q.y + 0.043)],
-          [0, 1, 0],
+          n,
           pale,
         );
       }
@@ -152,7 +161,9 @@ function corridor(out, segments, tier) {
         point(q, 0.874, 8.42),
         point(a, 0.874, 8.42),
       ];
-      quad(out, 'frame', points, [(a[0] + q[0]) / 2 - cx, 0, (a[1] + q[1]) / 2 - cz], trim);
+      const away = [(a[0] + q[0]) / 2 - cx, (a[1] + q[1]) / 2 - cz];
+      const length = Math.hypot(...away);
+      quad(out, 'frame', points, [away[0] / length, 0, away[1] / length], trim);
     }
   }
 }
@@ -189,6 +200,7 @@ function west(out, tier) {
       );
   };
   board(foot, first, toe, toe + 0.048);
+  quad(out, 'concrete', [[x0, footing, foot], [x1, footing, foot], [x1, toe, foot], [x0, toe, foot]], [0, 0, 1], foundation);
   const count = tier === 0 ? 3 : steps;
   for (let i = 0; i < count; i++) {
     const start = lerp(first, upper, i / count),

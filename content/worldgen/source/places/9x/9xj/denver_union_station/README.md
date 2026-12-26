@@ -1,7 +1,7 @@
 # Denver Union Station
 
-A long station with raised pale central train hall, monumental arches and a clock, flanked by warm masonry wings and hipped roofs.
+The head house on Wynkoop Street: a pale great hall of 1914 with three tall arched windows, clock and arched neon sign, between the two older stone wings with slate roofs.
 
-Planning records establish a historic frontage of about 500 ft and the 1914 replacement of the train hall. The current envelope is reconstructed from the report and building photographs.
+The plan follows the building parts mapped in OpenStreetMap, the heights come from USGS lidar, and openly licensed photographs give the fronts. The white canopy over the tracks is not part of the model. Run `node models/generate.mjs` to rebuild and add `--check` to verify.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

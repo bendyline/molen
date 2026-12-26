@@ -1,0 +1,328 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.veer_towers",
+  "placementId": "veer.towers",
+  "placementHash": "sha256:87290900cba808214c0b445db882949820670077a00432aae690870345e35637",
+  "inputHash": "sha256:8646604e630f94eca59853e5b6a21e96f8177f8e0186cba755a76accaf39596f",
+  "sourceHash": "sha256:e213825be621b477f237b38c85f3ef4cb25e1dd9e6bbe495c649f73c2e254f5e",
+  "runtimeHash": "sha256:db6fa946e52fcfa4f6677d351c8bf6978c7bd0024e77b008f21144141e8aa7fe",
+  "status": "passed",
+  "notes": "Two OSM footprints, fixed quarter-turn from model to east and south site axes. Both modes show the separated crowns, two covered runs and an unobstructed west sidewalk. The east passage meets the native Crystals shell at its indoor corridor. The mall interior is outside this exterior model. All 16 footing vertices are embedded in each mode. The two groups of four corners per tower lie on opposite sides of the respective OSM axes. The footprint and clearance are map estimates.",
+  "sources": [
+    "https://www.openstreetmap.org/way/52134834 (v10)",
+    "https://www.openstreetmap.org/way/52134835 (v10)"
+  ],
+  "terrain": {
+    "extent": [
+      -115.177,
+      36.103,
+      -115.163,
+      36.111
+    ],
+    "source": "https://build.protomaps.com/20261223.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 5900,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5900/12855.png",
+        "terrainSha256": "e5c073d8fab73af5036a6fbf448bc25247fc492d200dc6c75e0baad0a38f1eff",
+        "mapSha256": "48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2"
+      },
+      {
+        "z": 15,
+        "x": 5901,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5901/12855.png",
+        "terrainSha256": "9f8900d0c6d9c1180682ec686a4af47afa686958566f1f74779b45eed83baa82",
+        "mapSha256": "38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a"
+      }
+    ]
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 tiles. High and Economy, sunny on 2026-12-24. Contact measures the visible ground minus the corresponding model footing in metres. Positive cover means embedded.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 16,
+      "minimumCover": 0.49859,
+      "maximumCover": 1.1987
+    },
+    {
+      "mode": "economy",
+      "points": 16,
+      "minimumCover": 0.52238,
+      "maximumCover": 0.99718
+    }
+  ],
+  "paths": [
+    {
+      "osmWay": 1436983787,
+      "segment": [
+        [
+          -6.133733448106798,
+          -43.19224836118519
+        ],
+        [
+          -37.147426889743656,
+          42.67061370797455
+        ]
+      ],
+      "axisClearance": 2.17385
+    },
+    {
+      "osmWay": 469221423,
+      "segment": [
+        [
+          0.30056418059394163,
+          65.46964537724853
+        ],
+        [
+          42.925122539978474,
+          -37.903952257707715
+        ]
+      ],
+      "axisClearance": 2.14245
+    }
+  ],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            52134608,
+            20581,
+            0.053,
+            30
+          ],
+          [
+            52134834,
+            1101.28,
+            0.998,
+            132
+          ],
+          [
+            52134835,
+            1221.24,
+            0.998,
+            132
+          ]
+        ],
+        "added": [
+          [
+            52134608,
+            19479.73,
+            0,
+            30
+          ],
+          [
+            52134834,
+            0.01,
+            0.068,
+            132
+          ],
+          [
+            52134835,
+            0.01,
+            0.387,
+            132
+          ]
+        ],
+        "residual": [
+          [
+            52134834,
+            0.01,
+            0.068,
+            132
+          ],
+          [
+            52134835,
+            0.01,
+            0.387,
+            132
+          ]
+        ]
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            52134608,
+            20581,
+            0.053,
+            30
+          ],
+          [
+            52134834,
+            1101.28,
+            0.998,
+            132
+          ],
+          [
+            52134835,
+            1221.24,
+            0.998,
+            132
+          ]
+        ],
+        "added": [
+          [
+            52134608,
+            19479.25,
+            0,
+            30
+          ]
+        ],
+        "residual": []
+      }
+    ],
+    "notes": "Eliminated one thin 132 m fragment per tower using separate z15 rings expanded by 4 mm on each axis. Only the shared Crystals volume inside the replacement is cut. Its remaining building, paths and service route stay native."
+  },
+  "frames": [
+    {
+      "name": "veer_towers-approach",
+      "mode": "high",
+      "imageHash": "sha256:06267c82dddc8132984af619fb753874da3db376aa4cb876931a9cad9d830e18",
+      "location": [
+        -115.17520728130428,
+        36.10735150134264,
+        650.0400000000001
+      ],
+      "angles": [
+        0.339292614429687,
+        0.004160227470523431
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-east",
+      "mode": "high",
+      "imageHash": "sha256:2e13486274febe6b2f51c173dd4a58b790f3b8d9c0e8c90a9b69afa6ab1796fa",
+      "location": [
+        -115.1745512666008,
+        36.10759314670104,
+        650.19
+      ],
+      "angles": [
+        0.38050637703207846,
+        0.01497431116832923
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-oblique",
+      "mode": "high",
+      "imageHash": "sha256:68c92489049c7f74425c675698add090f1a9ed431fc4fc46fe34fd57b10bc9fb",
+      "location": [
+        -115.17300601228014,
+        36.10643465857607,
+        736.540003708601
+      ],
+      "angles": [
+        -2.5168101070831828,
+        -0.08904835733466565
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-roof",
+      "mode": "high",
+      "imageHash": "sha256:8bcab2913c215a9c16cf3a34ce79c50d6120020871b243fb5ad4077d260e09c1",
+      "location": [
+        -115.17561784042093,
+        36.107919570454804,
+        862.6900089979172
+      ],
+      "angles": [
+        0.5919708367004066,
+        -1.0141773789179553
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-approach",
+      "mode": "economy",
+      "imageHash": "sha256:0552fc40059a348b55bfd54e06c5166c385b1ad4927edbd0e7436663796d315b",
+      "location": [
+        -115.17520728130428,
+        36.10735150134264,
+        650.0400000000001
+      ],
+      "angles": [
+        0.339292614429687,
+        0.004160227470523431
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-east",
+      "mode": "economy",
+      "imageHash": "sha256:00eb6ca95f3d003008fb04348334ce38544ccee6562715cd753ee02f60936f3d",
+      "location": [
+        -115.1745512666008,
+        36.10759314670104,
+        650.19
+      ],
+      "angles": [
+        0.38050637703207846,
+        0.01497431116832923
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:6ddc66d3a39efb00342a5166e4f041ed3e06d014602f60c91fe0124ab9fe2de1",
+      "location": [
+        -115.17300601228014,
+        36.10643465857607,
+        736.540003708601
+      ],
+      "angles": [
+        -2.5168101070831828,
+        -0.08904835733466565
+      ],
+      "triangles": [
+        992
+      ]
+    },
+    {
+      "name": "veer_towers-roof",
+      "mode": "economy",
+      "imageHash": "sha256:6dd2f0822c18c0a57251d119ae319338eb4c98cea6644715e9be12ebba090081",
+      "location": [
+        -115.17561784042093,
+        36.107919570454804,
+        862.6900089979172
+      ],
+      "angles": [
+        0.5919708367004066,
+        -1.0141773789179553
+      ],
+      "triangles": [
+        992
+      ]
+    }
+  ]
+}

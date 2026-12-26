@@ -18,7 +18,7 @@
   "actualBounds": {
     "min": [
       -84.10997009277344,
-      -0.029398368671536446,
+      -2,
       -122.08999633789062
     ],
     "max": [
@@ -297,9 +297,9 @@
   ],
   "limitations": [
     "Approximate picture/standard PMTiles placement and exterior fit. Bespoke surveys and prior precise member-elevation research holds are superseded by the approved medium-fi scope.",
-    "Detailed original source assembly/hash/recipe preserved; skyline is separately authored and closer levels use bounded reductions.",
+    "Detailed original source assembly/hash/recipe preserved; skyline and district levels are separately authored and closer levels use bounded reductions.",
     "The twin roof/clock facade, western concourse/funnel and distinct range/shed volumes carry identity. Clock ticks stand for numerals; facade modules, diagrid pattern, glazing and platforms are interpretations rather than exact restoration inventories.",
-    "Shared procedural textures; no duplicated embedded images. Underground spaces, adjacent hotel/trains and exact station furniture/sign lettering are excluded. Reversible inset floor cutout leaves raw surrounding terrain; footprint replacement off; physical-device timing unmeasured."
+    "Shared procedural textures; no duplicated embedded images. Underground spaces, adjacent hotel/trains and exact station furniture/sign lettering are excluded. A reversible inset floor cutout leaves the surrounding terrain as it is; the mapped parts of the station give way to the model; physical-device timing unmeasured."
   ],
   "reviewStatus": "medium-fi; current hash-bound visual acceptance recorded in qa.json",
   "importOptions": {
@@ -428,7 +428,7 @@
   "appearance": {
     "identity": "Stock-brick twin-arch southern clock facade, two barrel train roofs, eastern/western ranges, tapering suburban shed and semicircular western concourse with central funnel.",
     "master": "Original detailed component assembly and source hash retained unchanged.",
-    "browser": "New recognizable skyline; closer levels retain source architecture with bounded reduction, shared materials and separate GPU streams.",
+    "browser": "Skyline and district levels are authored from the same volumes; street and close-up retain the source architecture with bounded reduction, shared materials and separate GPU streams.",
     "exclusions": "Precise shopfronts, sign lettering, Roman clock numerals, engineering joints and underground spaces are outside the medium-fi exterior scope."
   },
   "mediumFiContext": {
@@ -437,14 +437,14 @@
     "neighborStyle": "molen.worldgen.catalog.english_terrace"
   },
   "mesh": {
-    "triangles": 540926,
-    "vertices": 1021198,
+    "triangles": 540964,
+    "vertices": 1021274,
     "groups": 7,
-    "bytes": 10838624,
-    "sha256": "sha256:243fb45927fe51ccf98c6d1dc18ad7acd1bab563e0010b03cb187f115ccddac5",
+    "bytes": 10841944,
+    "sha256": "sha256:147b50ad1b8233800e3a5dd94d76b0d43fd63a482a62376d6d5010a529056a78",
     "min": [
       -84.10997009277344,
-      -0.029398368671536446,
+      -2,
       -122.08999633789062
     ],
     "max": [
@@ -458,14 +458,45 @@
     "module": "packages/worldgen/scripts/kings-cross-browser-model.mjs",
     "export": "buildKingsCrossSkyline",
     "errorMeters": 4,
-    "caps": {
+    "authoredLevels": {
       "district": {
-        "triangles": 4000,
-        "errorMeters": 2
-      },
+        "export": "buildKingsCrossDistrict",
+        "errorMeters": 1.5,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "limestone_raw": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          }
+        }
+      }
+    },
+    "caps": {
       "street": {
         "triangles": 16000,
-        "errorMeters": 1
+        "errorMeters": 1,
+        "prune": true
       },
       "closeup": {
         "triangles": 64000,

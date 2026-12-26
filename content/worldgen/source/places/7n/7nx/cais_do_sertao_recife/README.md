@@ -1,5 +1,7 @@
 # Cais do Sertão
 
-Long former port warehouse connected to an elevated ochre concrete addition. A pale abstract branching cobogó wraps the upper volume above a 65 m shaded public opening.
+The museum of the northeastern hinterland on the quay of Recife Antigo. A screen of cream concrete panels with a branching pattern wraps a new building that spans an open passage; an ochre concrete restaurant stands on its roof. Beside it lie the old white port warehouse and a concrete canopy with a great round opening.
 
-Local +X follows the long wharf approximately northward and local +Z faces the water. The selected federal registry point locates Armazém 10 by its street address. A second registry entry gives a different coordinate. Native vector review must establish the occupied ring, waterfront setbacks and exact yaw. Pending native viewer footprint, terrain contact and overlap review.
+The model stands on the mapped outlines of OpenStreetMap relations 8157732 and 9622318; +Z faces Avenida Alfredo Lisboa. Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
+
+Regenerate with `node content/worldgen/source/places/7n/7nx/cais_do_sertao_recife/models/generate.mjs`; add `--check` to verify.

@@ -1,0 +1,66 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.habib_bank_plaza",
+  "inputHash": "sha256:41069079c1b92f8f8464ff5817276dadc51c25bc32b544cf8157d4f8a6d44257",
+  "sourceHash": "sha256:d77c7356d6c156c1e6315aff98c632eba1ee272ef74238bb754ab72fa783302d",
+  "runtimeHash": "sha256:d3d5585340f73e130972ae56a9ffafa5966b40270771efa772884fc0c3cbe700",
+  "placementHash": "sha256:d53ec067282881eb3c909dbacb0dd71ceaa266df8e375bc09fd240e76a92039f",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "karachi.habib.bank.plaza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "karachi.habib.bank.plaza",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 6.2,
+    "baseElevation": 14.15,
+    "groundAtAnchor": 14,
+    "siteGrades": [
+      "Habib Bank Plaza Chundrigar Road threshold"
+    ],
+    "planM2": 941,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.985,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/479790517",
+          "id": 35184851879349,
+          "areaM2": 928,
+          "covered": 1
+        },
+        {
+          "osm": "way/692095519",
+          "id": 35185064184351,
+          "areaM2": 328,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.11,
+      "gapP95": -0.74,
+      "gapMax": -0.7,
+      "zeroMin": -0.19,
+      "zeroP50": 0.14,
+      "zeroMax": 0.55,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower and its low base cover the mapped building, way 479790517, almost exactly: overlap 0.985, offset 0.1 m. The front looks south to I. I. Chundrigar Road, and no street or neighbor cuts into the plan. The authored grade of the road threshold applies here. The base is 14.15 m, the ground along the walls is between 0.55 m below and 0.19 m above it, and the foundation is 0.7 m or more below the ground everywhere."
+}

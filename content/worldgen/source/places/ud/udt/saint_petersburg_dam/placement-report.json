@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.saint_petersburg_dam",
   "inputHash": "sha256:c2b941926c755416f3420c81f65b24e68a1ec15db12ee470fc8da76d9d3c40aa",
+  "sourceHash": "sha256:3829f2f1cebb6ebd4f2967e27c6c7946189c22a870b4e62b1dd05b654c009d5f",
+  "runtimeHash": "sha256:692cc1f206492be9b7cdbe77972359f6993828b3212bfeaa695dbf99e4ebb421",
   "placementHash": "sha256:edc895a5f6e0aacfb664a477774be7c87ca7ce62b7c359297df85e3b81829d5b",
   "entry": {
     "id": "saint.petersburg.dam",
@@ -2829,5 +2831,181 @@
     "source": "https://build.protomaps.com/20261031.pmtiles",
     "note": "Both maritime arms of the Saint Petersburg flood barrier, the six raised-gate sluice bridges, S-1 open navigation passage with parked sector gates and tunnel approaches, and the S-2 lift bridge and approach decks. The named A-118 carriageways and current PMTiles place the corridor and crossings. Official span and gate counts control the architecture. Width profiles and precise wall, gate housing and deck grades are visual estimates. Native Kotlin terrain and roads connect the two arms. Gates are static in the normal open position. The z12 regional field is coarser than a sluice opening. The operator section and centerline lengths describe different extents. Exact bathymetry, shoreline contact and hidden machinery are unverified. Physical-device and dense-scene timing remain unmeasured. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "saint.petersburg.dam",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saint.petersburg.dam",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 44.7,
+    "baseElevation": 0,
+    "groundAtAnchor": 11.98,
+    "siteGrades": [
+      "Saint Petersburg Flood Barrier Kotlin ramp join"
+    ],
+    "planM2": 2377025,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.001,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": 6353.4,
+      "buildings": [
+        {
+          "osm": "way/715025497",
+          "id": 35185087114329,
+          "areaM2": 2445,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/715025497",
+        "areaM2": 2445,
+        "coveredByModel": 1
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/715025497",
+        "areaM2": 2445,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184452979066,
+        "osm": "way/80890234",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 43
+      },
+      {
+        "id": 35184444100816,
+        "osm": "way/72011984",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 444
+      },
+      {
+        "id": 35184452979066,
+        "osm": "way/80890234",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 786
+      },
+      {
+        "id": 35184498920052,
+        "osm": "way/126831220",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 219
+      },
+      {
+        "id": 35184498920061,
+        "osm": "way/126831229",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 140
+      },
+      {
+        "id": 35184498920069,
+        "osm": "way/126831237",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184498920084,
+        "osm": "way/126831252",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 23
+      },
+      {
+        "id": 35184498920056,
+        "osm": "way/126831224",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 272
+      },
+      {
+        "id": 35184444100816,
+        "osm": "way/72011984",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 225
+      },
+      {
+        "id": 35184783665945,
+        "osm": "way/411577113",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 1060
+      },
+      {
+        "id": 35184560796198,
+        "osm": "way/188707366",
+        "kind": "unclassified",
+        "level": "bridge",
+        "insideM": 164
+      },
+      {
+        "id": 35184560796199,
+        "osm": "way/188707367",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 73
+      },
+      {
+        "id": 35184476271782,
+        "osm": "way/104182950",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 53
+      },
+      {
+        "id": 35184498920052,
+        "osm": "way/126831220",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 116
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.14,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.01,
+      "gapP95": -3.57,
+      "gapMax": 1.86,
+      "zeroMin": -23.38,
+      "zeroP50": 1.14,
+      "zeroMax": 13.86,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 12,
+      "gapP50": -8,
+      "gapMax": -3.5,
+      "zeroMin": -24.81,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Left as it is. The model is 24 km long and the simple setting would erase 35 real buildings along it. Measured at half a metre it touches only three mapped buildings and shows none of them: the two ventilation buildings over the tunnel portals (ways 124281542 and 167855092), which overlap the ends of the modelled ramps by about 8 m, and a hut of 60 m² on the embankment slope (way 704381107). Embankments, sluices, tunnel ramps and the lift bridge lie along the mapped carriageways in all nine sections I looked at. The ground is wrong. The model stands at sea level, but from 10.8 km east of the anchor on the published terrain reads about 15 m over open sea, so the last 1.8 km in the northeast lie under it, the road by 15 to 17 m. On the southern arm most of the road lies under the terrain between 4.5 and 6 km south of the anchor, by up to 3.5 m, and beyond 7.3 km, by up to 2.4 m. Regional terrain shows the same. Between Kotlin and that step in the north the road is clear. The terrain needs to be corrected there, or a site grade along the dam."
 }

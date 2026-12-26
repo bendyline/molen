@@ -20,4 +20,4 @@ Own original256m129x129 field acquired before initial floor and main sections. F
 
 Four complete authored levels retain every original corner, whole body/closed roof/foundation, estimated entrance and window census. Near levels add shallow recesses, frames and sparse bars. Every photograph, source pixel, map image, diagram, plan and photo texture remains unused. Qualla first single portrait is unrelated architecture evidence. Approximate2023preview/currentWorldEligiblefalse. Parent prison and adjacent roofs remain separate and unfinished.
 
-Build: `node content/worldgen/source/places/6p/6px/litoral_eastern_small_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 588 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6p/6px/litoral_eastern_small_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 616 triangles; 6 materials; no embedded photographs.

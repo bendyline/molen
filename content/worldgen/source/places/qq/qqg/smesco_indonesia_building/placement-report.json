@@ -1,0 +1,52 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.smesco_indonesia_building",
+  "inputHash": "sha256:b8d390326c9266672fe31526f96afd51a41fe3f7f51247c547cfe17cebaafd53",
+  "sourceHash": "sha256:7fc8cfc188bd33aab7ad11001e8d6fbea8002a7304b542e462f04177ce2d3254",
+  "runtimeHash": "sha256:1ae681529d42b129f05d65d71daf0d0c7024a52f20564162327ac046f76dea3d",
+  "placementHash": "sha256:e17db0797365e469d55a8fe88ae647b5606e7ad2806650916785b174a6870ff5",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jakarta.smesco.indonesia.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jakarta.smesco.indonesia.building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 156.2,
+    "baseElevation": 18.07,
+    "groundAtAnchor": 17.45,
+    "siteGrades": [],
+    "planM2": 4184,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.624,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 27,
+      "buildings": [
+        {
+          "osm": "way/484855155",
+          "id": 35184856943987,
+          "areaM2": 6559,
+          "covered": 0.63
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0.12,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.6,
+      "gapP95": 8.97,
+      "gapMax": 9.8,
+      "zeroMin": -1.99,
+      "zeroP50": 1.2,
+      "zeroMax": 6.54,
+      "floatingRimShare": 0.38
+    }
+  },
+  "notes": "The canopy edge lies on the mapped curve and the west wing and rear block on the mapped walls; only 1 percent of the plan falls outside the outline. The overlap of 0.62 is low because way 484855155 also holds the promenade and the office tower, which stay mapped outside the cutout. No road crosses the model. The red rim dots are the canopy, which hangs 9 m over the forecourt; the steps below it meet the graded forecourt, and the walls reach 8 m down to cover the ground that falls about 6 m behind the drum."
+}

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bceao_tower_bamako",
+  "inputHash": "sha256:df86bd4841e0f8437aa935eb76674b11a2c70b4855204045021fa0bb538b228e",
+  "sourceHash": "sha256:099cd543369ba7bfdf3cc7b6ccc99968771fee70bb65fe470fef76c7958c1b47",
+  "runtimeHash": "sha256:d4d7497758a99bd5093eb6a62d0044835aa5d1beb2f2d10417ea6303cf81d66e",
+  "placementHash": "sha256:5d05e010d6a24ecf246973dfe2889156d68f4ddbc5f598598f9bbbadf901bf85",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bceao.tower.bamako",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bceao.tower.bamako",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 32.5,
+    "baseElevation": 324.5,
+    "groundAtAnchor": 324.5,
+    "siteGrades": [
+      "BCEAO Tower, false hill under the tower, Bamako"
+    ],
+    "planM2": 7406,
+    "footprint": {
+      "mappedIdentity": "way/91360356",
+      "overlapIoU": 0.969,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "way/91360356",
+          "id": 35184463449188,
+          "areaM2": 7191,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3,
+      "gapP95": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 324.5,
+      "groundAtAnchor": 324.5,
+      "gapP50": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline agrees with the mapped building (overlap 0.97, middle 1 m off), the front looks to the forecourt and the river road, no road crosses it and no generic building is left inside. The false hill under the tower is gone: a site grade lays the plot at 324.5 m on both terrains, the level of the streets to the north, west and east. The ground now meets the podium at its own zero all round, and the foundation reaches 3 m deeper. Toward the river the lawn falls evenly to the road at about 322 m; the streets round the plot moved by less than 1 m on the planet terrain."
+}

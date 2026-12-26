@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.arena_cultural_fernando_torres",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3d7f71940acaf4ee2238c74a05d3fbe7a3ce9ff4bccf65b63c9398dabb9e87a2",
+  "sourceHash": "sha256:5f570bab04f9bd93f933d57b3cdb55dd279232f50494120d7e529a9920c9352a",
+  "runtimeHash": "sha256:26d4a1f201576522c9683560b17d2e9f81916281c0db935fe22a9767fbc2da55",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a1aca087b93e3619277e291284d5d51ac1e8d2ccd9518555ad392438ef4046c9",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/park-side.png",
+      "shots/facade-and-egress.png",
+      "shots/detached-gate.png",
+      "shots/roof-and-rear.png"
+    ],
+    "notes": "The hall is now 10.6 m high instead of 13.1 m, so it has the low, wide look of the photograph. The large dark banner with gold corners hangs on the gate side, the small one with the blue strips on the park side, and the canopied steel stair stands at the north-west end where the map shows a strip beside the wall. The flat paving slabs that used to float around the hall are gone. All four turntable frames are closed."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8c4ef764bfa642ec44fef42f8c81501a4e5f65e2c89991bafd682182f8917807",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/park-side.png",
+      "shots/shared/facade-and-egress.png",
+      "shots/shared/detached-gate.png",
+      "shots/shared/roof-and-rear.png"
+    ],
+    "notes": "White walls, the blue floor line and the cobalt panels stay clearly apart in sun and shade. In the gate view the pale frame, dark blue cheeks and thin green mesh gate read in the same order as in the photograph. The roof paving is a plain neutral gray."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a1ba5c5365f090c0b0aac77db599b9fcc7a00bb47ceed02c2b185d55e813c554",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/park-side.png",
+      "medium-fi/facade-and-egress.png",
+      "medium-fi/detached-gate.png",
+      "medium-fi/roof-and-rear.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance the banner, blue base and right-hand stair are easy to tell. At block distance the hall is a white polygon on a blue band with the gate beside it, and the skyline frames keep this in about 330 triangles. No surface flickers between the noon and late frames."
+  },
+  "captureReportHash": "sha256:a1aca087b93e3619277e291284d5d51ac1e8d2ccd9518555ad392438ef4046c9",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Hall, two stairs, ticket office and detached gate as they stood in October 2024, exterior only",
+    "notes": "Wall height comes from matching three wall corners in a photograph to the mapped outline, good to about 1 m. Panel colors, banner places and the gate follow the two photographs; the steel stair at the north-west end is seen only from its end, so its inner layout is assumed."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two Wikimedia Commons photographs of 3 October 2024 by Leone Melo under CC BY-SA 4.0, and OpenStreetMap ways 335753421 and 734841441 for both outlines."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:6a33ab1fabd464dbb05505504f4cb294ecd560b4af67ab298144064b66addab2",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e471e115516cb8fd3cec874736a00a42e1c2927909dc49b559e7cc5a0fb29ccf",
+        "bytes": 32868,
+        "gzipBytes": 7987,
+        "triangles": 330,
+        "cpuBytes": 25668,
+        "gpuBytes": 25668,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:36268c1fd61d27138f1865cb823dce4cdbf95d979bf6e73980f5a216d9c71b9a",
+        "bytes": 108768,
+        "gzipBytes": 25788,
+        "triangles": 1305,
+        "cpuBytes": 101540,
+        "gpuBytes": 101540,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ed3212f099ac37bcef8c2a5f87aad599454a288baef017f6202beb238a854efe",
+        "bytes": 132468,
+        "gzipBytes": 29024,
+        "triangles": 1521,
+        "cpuBytes": 129168,
+        "gpuBytes": 129168,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ed3212f099ac37bcef8c2a5f87aad599454a288baef017f6202beb238a854efe",
+        "bytes": 132468,
+        "gzipBytes": 29024,
+        "triangles": 1521,
+        "cpuBytes": 129168,
+        "gpuBytes": 129168,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/park-side.png, shots/shared/roof-and-rear.png, shots/shared/detached-gate.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph shows the north and north-east walls; they repeat plain panels.",
+    "The banners carry color fields and bars instead of the printed portraits and words.",
+    "The gate's width of 9.7 m is kept from the first version and was not measured again."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3d7f71940acaf4ee2238c74a05d3fbe7a3ce9ff4bccf65b63c9398dabb9e87a2",
+    "sourceHash": "sha256:5f570bab04f9bd93f933d57b3cdb55dd279232f50494120d7e529a9920c9352a",
+    "runtimeHash": "sha256:26d4a1f201576522c9683560b17d2e9f81916281c0db935fe22a9767fbc2da55",
+    "placementHash": "sha256:65017d4f9d95975297b60c7a44cf91d10ff44c1613f9f820e1f3b60610b0c4cc",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "arena.cultural.fernando.torres",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:9cf9185a31d7333b342aa4c1aa709447701d1be5403e5fa8890714b1ce642c7f",
+    "notes": "Hall and ticket office both sit on their mapped outlines, overlap 0.911 with the centre 0.9 m off. The parts outside the outlines are the front stair, the thin sill along the south-east wall and the gate frame, which the map does not draw. The base is below the terrain along nearly the whole rim; the highest point is 0.2 m above it. No mapped road or path passes through the hall or the gate frame."
+  }
+}

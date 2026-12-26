@@ -138,7 +138,7 @@ function stoneBlock(o, x, y, z, w, h, d, detail) {
   if (detail < 2) return;
   // Irregular individual ledges replace the old continuous concrete stripes.
   // The original HABS photographs show pronounced, thin horizontal sandstone courses.
-  const rowHeight = detail > 2 ? 0.21 : 0.65;
+  const rowHeight = detail > 2 ? 0.21 : 0.72;
   for (let row = 0; row < Math.floor(h / rowHeight); row++) {
     const yy = y + row * rowHeight + 0.025;
     for (const [axis, width, depth] of [
@@ -308,14 +308,17 @@ function stairRockFaces(o, detail) {
     ]) {
       const p = ids.map((i) => points[i]);
       if (normalFor(...p)[1] < 0) p.reverse();
-      o.addTriangle(
-        'bedrock',
-        'palette:#ffffff',
-        p,
-        normalFor(...p),
-        p.map(([x, , z]) => [x, z]),
-        rock,
-      );
+      // Up close the rock has a back too: from the slopes below and beside the house one sees the
+      // outside of the cut wherever the ground drawn round it lies a little lower than the survey.
+      for (const q of detail > 1 ? [p, p.slice().reverse()] : [p])
+        o.addTriangle(
+          'bedrock',
+          'palette:#ffffff',
+          q,
+          normalFor(...q),
+          q.map(([x, , z]) => [x, z]),
+          rock,
+        );
     }
   };
   if (detail < 2) {
@@ -614,11 +617,12 @@ function mainHouse(o, detail) {
   stoneBlock(o, -0.4, -2.5, 0, 1.35, level.roof + 2.5, 3.4, detail);
   glazing(o, [-5.45, -2.6], [-5.45, 2.2], 0.2, 7.7, detail);
   if (detail)
+    // The piers end inside the terrace slab they carry, below its walking surface.
     for (const [x, z, w, d] of [
       [10.3, 3.3, 2.1, 4.4],
       [-4.1, 5.7, 3.4, 3.3],
     ])
-      stoneBlock(o, x, -2.5, z, w, 2.55, d, detail);
+      stoneBlock(o, x, -2.5, z, w, 2.4, d, detail);
   if (detail) {
     // Open pergola alongside the south bedroom terrace; no solid roof closes its slots.
     for (let j = 0; j < 9; j++)

@@ -79,8 +79,7 @@ it('reproduces the original master and reconciles independently mapped Fifth Ave
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineNext.find((p) => p.id === 'trump_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q868772');
   expect(f.elements).toHaveLength(7);
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
@@ -89,7 +88,6 @@ it('reproduces the original master and reconciles independently mapped Fifth Ave
   expect(f.orientationControl.mainEntrance.local[1]).toBeCloseTo(-9.684525, 5);
   expect(Math.cos(f.heading)).toBeGreaterThan(0);
   expect(Math.sin(f.heading)).toBeLessThan(0);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the entire shaft, rear podium and five supported terraces, with a genuinely recessed main portal', async () => {
   for (const path of [

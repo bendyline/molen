@@ -1,5 +1,7 @@
 # Planetário Rubens de Azevedo
 
-A pale, faceted hemispherical dome sits on a round pavilion above a column-supported checkered terrace linked by a blue-railed access bridge.
+The planetarium of the Centro Dragão do Mar in Fortaleza. A geodesic dome of blue-gray mirror panels sits on a white drum and a raised ring with bands of dark concrete and white plaster. Round columns carry it over the garden, and a red foot bridge joins it to the upper terrace.
 
-The named planetarium node identifies the individual pavilion. The circular volume is axial only at its steps and approach bridge. Local positive Z faces the public checkered deck provisionally. Native review requires the immediate elevated plaza and grade. Pending native viewer footprint, terrain contact and overlap review.
+The model stands on the mapped circles of OpenStreetMap way 1170436270 and relation 15828990; +Z runs along the foot bridge. Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
+
+Regenerate with `node content/worldgen/source/places/7p/7pk/rubens_de_azevedo_planetarium_fortaleza/models/generate.mjs`; add `--check` to verify.

@@ -1,0 +1,103 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.naeba_ski_resort",
+  "inputHash": "sha256:f153ab554b2426c0758c9b6d9f02b700e0e9fc4032826e96461e70a15bb91382",
+  "sourceHash": "sha256:735c195bcffd287b092e1657aea441d41b8f81987114198859e964946adfe292",
+  "runtimeHash": "sha256:0bbf5d80bde15cecba27db96837f02e7e66280a527d93cd31952cd622617fd00",
+  "placementHash": "sha256:3eaa3b906a74288b8eb8bd2c2f7876e0061ddc59f309e1d356bc7d9f5fb916b7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "naeba-ski-resort",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "naeba-ski-resort",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 12.3,
+    "baseElevation": 907,
+    "groundAtAnchor": 902.3,
+    "siteGrades": [
+      "Naeba Prince Hotel bench and foot of the ski slope"
+    ],
+    "planM2": 15396,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.923,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/391118366",
+          "id": 35184763207198,
+          "areaM2": 7272,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887074",
+          "id": 35184763975906,
+          "areaM2": 3966,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887075",
+          "id": 35184763975907,
+          "areaM2": 1720,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887073",
+          "id": 35184763975905,
+          "areaM2": 1247,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887072",
+          "id": 35184763975904,
+          "areaM2": 2137,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185050943758,
+        "osm": "way/678854926",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2,
+      "gapP95": -1.58,
+      "gapMax": -0.19,
+      "zeroMin": -0.2,
+      "zeroP50": 3.94,
+      "zeroMax": 11.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 907,
+      "groundAtAnchor": 902.3,
+      "gapP50": -2,
+      "gapMax": -0.19,
+      "zeroMin": -0.2,
+      "zeroP50": 3.94,
+      "zeroMax": 11.41,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The five wings lie on their mapped outlines, overlap 0.92 and 0.3 m off centre. Tower and south wing stand at 907 m, the long wing falls from 905 to 897 m, the arrival hall stands at 896.5 m, all as in the laser survey. Before, a fifth of the walls hung over the ground; now none does, only the link between tower and south wing shows a slit of 7 cm at one point. The mapped porch road runs 20 m through the corner of building 4, as it did before. The slope behind the hotel is the surveyed one."
+}

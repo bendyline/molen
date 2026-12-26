@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.angola_national_assembly_building",
+  "inputHash": "sha256:eb29914b8c7c2f0a50e15fca5a5a89cd3c35148a2b2281cf330ed2ef3eb076ed",
+  "sourceHash": "sha256:44a25824e6d4a77a8acd92c836ceb7ecbce1a8723bb2c119bad2682f4359622a",
+  "runtimeHash": "sha256:8b04cceac2266a8f53201d6160d76efae6b4c887e9f3531d3dc7b9584463dc11",
+  "placementHash": "sha256:2655e6e4a1553b63eec3b70b05f25ab1b8cacdac6a2576202c8c83f1dcc7f98b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "angola.national.assembly.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "angola.national.assembly.building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -69.8,
+    "baseElevation": 24.12,
+    "groundAtAnchor": 25.73,
+    "siteGrades": [
+      "Angola National Assembly original rotunda apron"
+    ],
+    "planM2": 8787,
+    "footprint": {
+      "mappedIdentity": "relation/7647149",
+      "overlapIoU": 0.954,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/7647149",
+          "id": 52776565780397,
+          "areaM2": 8379,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -10.07,
+      "gapP95": -5.31,
+      "gapMax": -0.94,
+      "zeroMin": -11.39,
+      "zeroP50": -3.07,
+      "zeroMax": 2.79,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 24.12,
+      "groundAtAnchor": 25.23,
+      "gapP50": -9.73,
+      "gapMax": -0.94,
+      "zeroMin": -11.78,
+      "zeroP50": -2.73,
+      "zeroMax": 4.73,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped outline of relation 7647149 with an overlap of 0.954 and keeps both courts open; no street or other building lies inside. At the entrance stair the ground is level with the model's zero within 0.01 m, and 1.5 m lower beside the left wing end, where the foundation goes 7 m down. Behind the rotunda the open terrain rises 7 to 11 m and stays that high 40 m beyond the rear wall, so the rear wing stands in a slope with its lower storeys covered."
+}

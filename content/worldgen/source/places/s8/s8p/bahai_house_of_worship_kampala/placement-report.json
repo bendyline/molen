@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bahai_house_of_worship_kampala",
+  "inputHash": "sha256:9b4d945ab28125cab605ecdb1b5cbf2b4b3017672e827445303e4c2e4471c02b",
+  "sourceHash": "sha256:64db945ac137475a93850dc21944478800cd34941790b8712e065a9e624715bb",
+  "runtimeHash": "sha256:1d5984215a053bff627cc9e80eeebdd671c31cf62476e6955d82eeefaaeaba9c",
+  "placementHash": "sha256:af9b3457505778cafe29fbe50536ea92d9672cba0f0bebc931ea30bfe5afed86",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bahai.house.of.worship.kampala",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bahai.house.of.worship.kampala",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 1244.86,
+    "groundAtAnchor": 1244.86,
+    "siteGrades": [],
+    "planM2": 950,
+    "footprint": {
+      "mappedIdentity": "way/44111742",
+      "overlapIoU": 0.931,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/44111742",
+          "id": 35184416200574,
+          "areaM2": 1021,
+          "covered": 0.93
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.61,
+      "gapP95": -0.99,
+      "gapMax": -0.69,
+      "zeroMin": -1.11,
+      "zeroP50": 0.89,
+      "zeroMax": 3.57,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1244.86,
+      "groundAtAnchor": 1246.03,
+      "gapP50": -2.86,
+      "gapMax": -0.71,
+      "zeroMin": -1.14,
+      "zeroP50": -0.01,
+      "zeroMax": 2.11,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model stands on the mapped nine-sided outline of way 44111742 with an overlap of 0.93 and the same centre. No generic building is left inside and no road is touched; the path to the south stays clear of the turf apron. The hill falls away from the temple, so the floor stands between 1.1 m under and 3.6 m over the open terrain; the plinth and a sloping turf apron close that difference. The rim is under ground everywhere, by at least 0.69 m on the site terrain and 0.71 m on the regional terrain."
+}

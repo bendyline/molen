@@ -722,7 +722,8 @@ function base(out) {
     const o = edge(out, plan[k], plan[(k + 1) % plan.length]);
     backing(o, 0, o.length, 7.71, officeBase, -0.24);
     if (detail.level === 'skyline' || detail.level === 'district') {
-      panel(o, 0, o.length, 13.35, officeBase, trim);
+      // Ends under the dark recess slab, whose edge lies in the same plane.
+      panel(o, 0, o.length, 13.35, officeBase - 0.16, trim);
       pane(o, 0, o.length, 7.71, 13.35, -0.2, k);
       continue;
     }

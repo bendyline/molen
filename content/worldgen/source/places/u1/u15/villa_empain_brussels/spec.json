@@ -15,18 +15,18 @@
     "style": "Art Deco",
     "publicCulturalCentreSince": 2010,
     "mappedHeightMeters": 11,
-    "modelTopMeters": 10.7135,
-    "baseMinMeters": -1.089,
+    "modelTopMeters": 13.21,
+    "baseMinMeters": -1.15,
     "villaWay": 159475646,
     "attachedCanopyWay": 1089799188
   },
-  "visualBrief": "Three terraced granite levels with rounded corners, copper setback roof, bronze-framed bays and a geometric entry canopy.",
+  "visualBrief": "Gray polished granite house in stepped blocks: a low street block with windows round its corners, a main body with rounded street corners under a wide cornice, a set-back attic with a flat copper roof, gilded beads on edges and windows, a dark metal canopy with two stepped lanterns, and two salons with pergolas toward the garden.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces northeast toward Avenue Franklin Roosevelt. Local −Z faces the garden.",
     "origin": "Retained centre and terrain reference of W159475646."
   },
-  "geometrySource": "Original metre-scale interpretation of exact retained W159475646 and its attached front canopy, with proportions and materials from Brussels-Capital and the restoration team.",
+  "geometrySource": "Plan from OpenStreetMap ways 159475646 and 1089799188. Heights, openings and the attic were read from open photographs whose cameras were solved on that plan (reference-rights/open-review.md).",
   "referencePages": [
     "https://villaempain.com/en/the-boghossian-foundation/the-villa-empain/",
     "https://villaempain.com/en/the-boghossian-foundation/the-villa-empain/louis-empain-and-michel-polak/",
@@ -55,6 +55,59 @@
     "module": "content/worldgen/source/places/u1/u15/villa_empain_brussels/models/villa-empain.mjs",
     "export": "buildSkyline",
     "errorMeters": 1.35,
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.62
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.8
+      },
+      "paving": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "metallic": 0.33,
+        "roughness": 0.69
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0,
+        "roughness": 0.6
+      },
+      "bronze": {
+        "slot": "door",
+        "graph": "metal_bronze_cast",
+        "metallic": 0.38,
+        "roughness": 0.5
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#fffdf6",
+        "name": "gilded brass beads",
+        "metallic": 0.25,
+        "roughness": 0.42
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.15,
+        "roughness": 0.3
+      }
+    },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
@@ -63,23 +116,17 @@
           "granite": {
             "slot": "wall",
             "graph": "stone_granite",
-            "roughness": 0.78
-          },
-          "ashlar": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.81
+            "roughness": 0.62
           },
           "plinth": {
             "slot": "foundation",
-            "graph": "stone_basalt",
-            "roughness": 0.88
+            "graph": "stone_granite",
+            "roughness": 0.8
           },
-          "bronze": {
+          "paving": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "metallic": 0.38,
-            "roughness": 0.57
+            "graph": "stone_limestone",
+            "roughness": 0.86
           },
           "copper": {
             "slot": "roof",
@@ -92,11 +139,30 @@
             "graph": "wood_plain",
             "roughness": 0.9
           },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0,
+            "roughness": 0.6
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.38,
+            "roughness": 0.5
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#fffdf6",
+            "name": "gilded brass beads",
+            "metallic": 0.25,
+            "roughness": 0.42
+          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.22,
-            "roughness": 0.41
+            "metallic": 0.15,
+            "roughness": 0.3
           }
         }
       },
@@ -107,23 +173,17 @@
           "granite": {
             "slot": "wall",
             "graph": "stone_granite",
-            "roughness": 0.78
-          },
-          "ashlar": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.81
+            "roughness": 0.62
           },
           "plinth": {
             "slot": "foundation",
-            "graph": "stone_basalt",
-            "roughness": 0.88
+            "graph": "stone_granite",
+            "roughness": 0.8
           },
-          "bronze": {
+          "paving": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "metallic": 0.38,
-            "roughness": 0.57
+            "graph": "stone_limestone",
+            "roughness": 0.86
           },
           "copper": {
             "slot": "roof",
@@ -136,11 +196,30 @@
             "graph": "wood_plain",
             "roughness": 0.9
           },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0,
+            "roughness": 0.6
+          },
+          "bronze": {
+            "slot": "door",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.38,
+            "roughness": 0.5
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#fffdf6",
+            "name": "gilded brass beads",
+            "metallic": 0.25,
+            "roughness": 0.42
+          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.22,
-            "roughness": 0.41
+            "metallic": 0.15,
+            "roughness": 0.3
           }
         }
       }
@@ -149,35 +228,64 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Approximate medium-fi public exterior, including the attached northeast metal canopy, steps and house-side pergolas.",
-    "Brasswork, paving, bronze window proportions and multiple roof heights are simplified from the exterior references. The separate southwest terrace, pool, lodge and pergolas remain ordinary map features."
+    "Heights come from photographs and can be off by about 0.2 m; the attic's depth is uncertain by about 0.5 m.",
+    "The south side was seen only from inside (round salon and its terrace); the plain windows beside it follow the rhythm of the north side. The attic's side windows are assumed.",
+    "The low garden terrace with its steps belongs to the model. The pool, the garden pergolas, the lodge and the bronze street fence do not; pool and lodge come from the map."
   ],
   "qaCameras": [
     {
       "name": "roosevelt-entrance",
       "position": [
-        -13,
-        4.9,
-        32
+        -15,
+        3.2,
+        34
       ],
       "lookAt": [
-        2.3,
-        3.8,
-        10.5
+        1.5,
+        5.4,
+        8
       ],
-      "fov": 55
+      "fov": 48
+    },
+    {
+      "name": "street-corner-north",
+      "position": [
+        25,
+        2.6,
+        27
+      ],
+      "lookAt": [
+        7,
+        5.6,
+        6
+      ],
+      "fov": 56
+    },
+    {
+      "name": "garden-front",
+      "position": [
+        3,
+        4.2,
+        -40
+      ],
+      "lookAt": [
+        2.2,
+        5.6,
+        -8
+      ],
+      "fov": 46
     },
     {
       "name": "garden-massing",
       "position": [
-        27,
-        9.4,
-        -31
+        31,
+        15,
+        -34
       ],
       "lookAt": [
-        1.9,
-        4.7,
-        -2
+        2,
+        5,
+        -1
       ],
       "fov": 46
     }
@@ -186,20 +294,20 @@
     "optimize": false
   },
   "size": [
-    31.251147270202637,
-    11.802500009536743,
-    29.59200096130371
+    31.409737586975098,
+    14.360000014305115,
+    33.30399990081787
   ],
   "actualBounds": {
     "min": [
-      -14.428147315979004,
-      -1.0889999866485596,
-      -11.71500015258789
+      -14.409737586975098,
+      -1.149999976158142,
+      -15.029999732971191
     ],
     "max": [
-      16.822999954223633,
-      10.713500022888184,
-      17.87700080871582
+      17,
+      13.210000038146973,
+      18.27400016784668
     ]
   },
   "sharedSurfaces": [
@@ -214,7 +322,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -229,16 +337,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3386,
-    "vertices": 6820,
-    "materials": 7,
-    "bytes": 290336,
-    "sha256": "sha256:26bfe47649f3e0de4fdac212e475916ce1e4730aee9dc16eebb58746311c08b2"
+    "triangles": 11362,
+    "vertices": 23732,
+    "materials": 9,
+    "bytes": 995696,
+    "sha256": "sha256:f5568f4459ba0d64a0afb3570f1381dc00965dea23ff8cb7d7a314a6724b3a16"
   }
 }

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.cairo_tower",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:be7b91ba03fb005612117aad01652cf780a5d0cdd7428078bfbd0015f26d4209",
+  "sourceHash": "sha256:5413411f99b7351ce02d1e86aa22b12fc7f45f8ac1fba6657a31061f23b35d02",
+  "runtimeHash": "sha256:e7d15f091559792161de2ec5abc9a46e94aaf9a62e7ea4ff727f743a31d800cc",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5fa63567088bd8e95b6c6fee0099d63a68f340f305dd1bd9fc9bf3cfbabd07ae",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/full-tower.png",
+      "shots/lotus-observatory.png",
+      "shots/shaft-from-below.png"
+    ],
+    "notes": "The turntable and the three named views show one closed square block with its steps and eagle on the north side, an open net through which the sky and the inner core are seen, sixteen free points at the top, and the drum with two rows of windows under the mast. No holes, inside-out faces or flicker were seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:16b0a26541c8db1858c96cc793838c409e55dc187d4ce3b49c6e9b7e7212a045",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/full-tower.png",
+      "shots/shared/lotus-observatory.png",
+      "shots/shared/shaft-from-below.png"
+    ],
+    "notes": "With the shared materials the net reads as pale concrete against the darker core, the window rows stay dark blue between their upright bars, and the reddish block, its blue glass and the copper eagle keep their colours on the shaded north side."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:606a714e43693530041d4f2cdfb0e1a24916774c4db346b8de0a4caf1278120b",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/full-tower.png",
+      "medium-fi/lotus-observatory.png",
+      "medium-fi/shaft-from-below.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "From the street, block and skyline distance, at noon and late and in both modes, the diamond net, the spreading points and the red block remain. The district level draws the net on a closed shaft and the skyline level uses larger diamonds; in the four transitions the outline does not jump."
+  },
+  "captureReportHash": "sha256:5fa63567088bd8e95b6c6fee0099d63a68f340f305dd1bd9fc9bf3cfbabd07ae",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Cairo Tower exterior: granite entrance block with steps, open net, crown of free points, window drum, two small drums and mast",
+    "notes": "Beside the level view of the top and the views from below, the cells grow taller towards the crown, the points spread outside the drum, two window rows sit under two smaller drums and a flared mast with a disc, and the eagle stands over the glass entrance. The other three sides of the block are plain in the model because no open photograph of them was found."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven openly licensed photographs of 1979 to 2023 on Wikimedia Commons (CC BY-SA 2.0 and 4.0), OpenStreetMap for the outlines, and published heights of 187, 160 and 143 m."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2bcd4c1557887262cc52430e131fa12fb6c883903b57aa9b76fe925986571e1a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:97d0a256c835b0e469b6a9115787a8074345956b1f6a349d7508add08e143581",
+        "bytes": 89900,
+        "gzipBytes": 13991,
+        "triangles": 1000,
+        "cpuBytes": 88512,
+        "gpuBytes": 88512,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2715cd75ba80642396da20eb34cd3122b10eb0d25823bf112fc8fe2131ff7ebc",
+        "bytes": 252968,
+        "gzipBytes": 38532,
+        "triangles": 2762,
+        "cpuBytes": 245676,
+        "gpuBytes": 245676,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:0f27de0f7817e4878bae34b24ba7d4bb1f7bb7d6a7ca695a3f2a381b3c84f7ed",
+        "bytes": 1120960,
+        "gzipBytes": 246004,
+        "triangles": 13378,
+        "cpuBytes": 1117560,
+        "gpuBytes": 1117560,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:0f27de0f7817e4878bae34b24ba7d4bb1f7bb7d6a7ca695a3f2a381b3c84f7ed",
+        "bytes": 1120960,
+        "gzipBytes": 246004,
+        "triangles": 13378,
+        "cpuBytes": 1117560,
+        "gpuBytes": 1117560,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/full-tower.png, shots/shared/lotus-observatory.png, medium-fi/shaft-from-below.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The height of the landing (2.7 m) and the number of steps are estimates.",
+    "The south, east and west sides of the block are plain; no open photograph shows them.",
+    "Landings and core behind the net are simplified."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:be7b91ba03fb005612117aad01652cf780a5d0cdd7428078bfbd0015f26d4209",
+    "sourceHash": "sha256:5413411f99b7351ce02d1e86aa22b12fc7f45f8ac1fba6657a31061f23b35d02",
+    "runtimeHash": "sha256:e7d15f091559792161de2ec5abc9a46e94aaf9a62e7ea4ff727f743a31d800cc",
+    "placementHash": "sha256:0a4e8680e7e9e5e64caf6abc381dc9d138686b50634af1800b0d2192e286e4e4",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "cairo.tower",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:9f16bd7208b55083530ed20bf63ed303613c012e0428202623970674708b05d3",
+    "notes": "The block covers its mapped square (way 767933342) and the crown lies over the mapped circle (way 999697744). The overlap is 0.802 and the centre offset 2.4 m because the entrance steps north of the square are part of the model. The foundation goes below the ground on both terrains all round, with no floating rim. Six metres of a mapped footway and three metres of mapped steps end under the steps of the model."
+  }
+}

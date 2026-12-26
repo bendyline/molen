@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chateau_de_hautefort",
+  "inputHash": "sha256:23a44791c5ca619f2072ff5e7f64756427d3c9bebeea431f8f878bc11fc75240",
+  "sourceHash": "sha256:74e0aff68628261995740ad5ce80bceea1bc8d02e2c70c0111e2e9f1da40c764",
+  "runtimeHash": "sha256:858f86db2c7cb4f5bc48e2df9345a1c852de055597096bdf3a4587636ccfb82a",
+  "placementHash": "sha256:b6301115dbbc250e6db9657943f612d6fbd1c65759253c2fab67ec75a697854d",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chateau-de-hautefort",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chateau-de-hautefort",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -122.7,
+    "baseElevation": 236.24,
+    "groundAtAnchor": 227.98,
+    "siteGrades": [
+      "hautefort-surveyed-access-bearing"
+    ],
+    "planM2": 2231,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.859,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/61677832",
+          "id": 35184433766664,
+          "areaM2": 2114,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -0.42,
+      "gapMax": 9.31,
+      "zeroMin": 2.87,
+      "zeroP50": 8.4,
+      "zeroMax": 11.97,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 236.24,
+      "groundAtAnchor": 228.45,
+      "gapP50": -1.7,
+      "gapMax": 8.7,
+      "zeroMin": 2.87,
+      "zeroP50": 8.15,
+      "zeroMax": 10.96,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "Wings, pavilions and both round towers lie on way 61677832, IoU 0.86; the orange corners are two inner angles of the mapped outline that the court fills or leaves open. The corrected id 35184410046953 is the access bridge, way 37958121: it is taken away over the length of the drawbridge and stays outside it, joined to the footpath. The published terrain falls up to 0.9 m lower than the regional one on the south-east slope, and the south-east tower and the east wing stood up to 0.8 m above it. Their foundations now go 1.2 m deeper, and no wall floats on either terrain. What is still marked is the underside of the drawbridge, 0.4 to 1.0 m, and one point at the open inner angle by the south-east pavilion, where the court floor ends 9 m above the slope. Both sheets show the château otherwise unchanged."
+}

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sarvestan_palace",
+  "inputHash": "sha256:47f5cc7cfb51dc27e5477caeb05076e3caa8934e1afd6c97a25d19c2b548c824",
+  "sourceHash": "sha256:9186dd900f938f6f748c68dbeacd2ee2ed73c3e83a068d96289bd08b718704b0",
+  "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+  "placementHash": "sha256:afc0b7cc920d609025d1ae0e900d7dd23377de420bcc9a8f2ca8b5a62c188247",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sarvestan-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sarvestan-palace",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1546.9,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 1546.9,
+    "siteGrades": [],
+    "planM2": 1232,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.654,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/502859225",
+          "id": 35184874948057,
+          "areaM2": 1820,
+          "covered": 0.66
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.02,
+      "gapP95": -0.19,
+      "gapMax": -0.08,
+      "zeroMin": -1.05,
+      "zeroP50": -0.06,
+      "zeroMax": 0.93,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1547.04,
+      "groundAtAnchor": 1547.04,
+      "gapP50": -0.46,
+      "gapMax": -0.03,
+      "zeroMin": -0.38,
+      "zeroP50": 0.31,
+      "zeroMax": 1.31,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped ruin goes (way/502859225, 1820 m²); the model fills the same rectangle, with the dome in the middle and the halls round it. The overlap is only 65 % because the front iwans, the rear court and several rooms are open to the sky and have low floors there. The path in the east ends at its corner. The ground fits on both terrains: it lies between 0.9 m below and 1.1 m above the floor, and the foundation reaches 0.1 to 1.7 m into it on every side."
+}

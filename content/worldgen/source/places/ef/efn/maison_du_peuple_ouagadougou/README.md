@@ -1,9 +1,9 @@
 # Maison du Peuple
 
-A rounded low auditorium with a warm patterned brick entrance, two small stone elephants, and rows of pale ventilation pyramids over the concrete roof.
+The oval hall that René Faublée built in Ouagadougou (opened 1965): orange render with a chequered brick relief, an angular concrete attic, forty roof ventilators, an open entrance between two masts and two stone elephants.
 
-The model uses forty roof lanterns. Perimeter dimensions, porch heights, sculpture geometry and distribution of lanterns are interpreted from visible proportions.
+The model follows three openly licensed photographs and the outline that OpenStreetMap gives (59 m by 47 m). Heights are estimates from the photographs. The walls go 3.6 m below the floor because the open terrain slopes where the photographs show level ground. The rear and the middle of the roof are not visible in any open photograph and follow a regular rule. Sources and estimates: [open-review.md](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The placement rests on OpenStreetMap way 312542369; see [site-reference.json](site-reference.json).
 
 `node content/worldgen/source/places/ef/efn/maison_du_peuple_ouagadougou/models/generate.mjs`

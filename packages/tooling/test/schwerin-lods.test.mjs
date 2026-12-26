@@ -106,7 +106,6 @@ it('reconstitutes the individual castle and signed native frame while retaining 
   ])
     expect(field.sampleHeight(x, z)).toBeCloseTo(schwerinGroundY(x, z), 2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(47);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(50);

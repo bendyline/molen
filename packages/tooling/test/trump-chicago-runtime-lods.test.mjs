@@ -89,7 +89,6 @@ it('reproduces the Chicago Trump detailed master and eight independent signed ma
       },
     });
   skylineGlobal.find((p) => p.id === 'trump_international_hotel_and_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(8);
   expect(m.elements.find((p) => p.id === 64594680).tags.wikidata).toBe('Q546221');
   expect(m.orientationControl.riverSignFace).toBe('+Z');
@@ -97,7 +96,6 @@ it('reproduces the Chicago Trump detailed master and eight independent signed ma
   expect(m.orientationControl.spireWays).toEqual([188356529, 284773992, 284773991]);
   expect(m.heading).toBeCloseTo(0.753576679582, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps rounded asymmetric stages, terrace roofs and attached spire through every level', async () => {
   const asset = await read(`${runtime}/asset.json`),

@@ -1,53 +1,122 @@
-/** Cream entrance booths with terracotta trim and the separate memorial court. */
-import {
-  face,
-  transform,
-  triangle,
-} from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
+/** The stepped gate with its two propeller aircraft, and the ring of memorial pillars. */
+import { transform } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { disc, slab, solid } from './archives-gallery.mjs';
 
 const palette = {
-  cream: rgb('d8c197'),
-  oxide: rgb('9d513d'),
-  red: rgb('a84633'),
-  underline: rgb('ad7757'),
-  frame: rgb('685848'),
-  glass: rgb('4d6569'),
-  paved: rgb('aaa291'),
-  stone: rgb('c5c3b3'),
-  dark: rgb('575f60'),
-  plaque: rgb('aaaba0'),
-  memorial: rgb('556a7e'),
-  steel: rgb('879b9b'),
+  cream: rgb('d2bd86'),
+  oxide: rgb('8f4a37'),
+  red: rgb('b03a30'),
+  glass: rgb('3f4b4c'),
+  paved: rgb('a39a8a'),
+  camouflage: rgb('76877f'),
+  steel: rgb('9aa3a0'),
+  hub: rgb('a03a2c'),
+  emblem: rgb('2f6f9a'),
+  pillar: rgb('d8cda9'),
+  plaque: rgb('c0b48f'),
+  portrait: rgb('4a4236'),
+  step: rgb('b0a186'),
+  granite: rgb('20262f'),
+  plinth: rgb('15181c'),
+  gold: rgb('c8a44e'),
 };
-const mix = (a, b, t) => a + (b - a) * t;
 
-function fixedJet(out, x, y, z, lod) {
-  const mount = transform(out, -0.32, [x, y, z]);
-  box(mount, 'trim', [-0.07, -0.39, -0.09], [0.07, 0.39, 0.09], palette.frame);
-  const geometry = [
-    [
-      [0, 0.24, -1.13],
-      [-1.22, 0, 0.67],
-      [0, 0.2, 0.44],
-    ],
-    [
-      [0, 0.24, -1.13],
-      [0, 0.2, 0.44],
-      [1.22, 0, 0.67],
-    ],
-    [
-      [0, 0.52, -0.15],
-      [0, 0.21, 0.75],
-      [0, 0.21, 0.2],
-    ],
+/** One aircraft on two posts, its nose up and turned toward the road. */
+function aircraft(out, x, y, lod) {
+  const nose = [0.69, 0.452, -0.567],
+    wing = [-0.695, 0.397, -0.53],
+    up = [-0.015, 0.791, 0.612];
+  const at = (a, b, c) =>
+    [0, 1, 2].map((i) => [x, y + 1.12, 0][i] + nose[i] * a + wing[i] * b + up[i] * c);
+  const sides = lod > 2 ? 8 : 4;
+  const ring = (a, radius) => disc(0, 0, radius, sides).map(([b, c]) => at(a, b, c));
+  const hull = [
+    [-1.35, 0.05],
+    [-0.5, 0.16],
+    [0.45, 0.22],
+    [1.02, 0.2],
+    [1.16, 0.06],
   ];
-  for (const f of geometry) {
-    triangle(mount, 'trim', f, palette.steel);
-    triangle(mount, 'trim', f.toReversed(), palette.steel);
+  for (let i = 1; i < hull.length; i++)
+    solid(out, 'trim', ring(...hull[i - 1]), ring(...hull[i]), palette.camouflage);
+  const plate = (outline, low, high) =>
+    solid(
+      out,
+      'trim',
+      outline.map(([a, b]) => at(a, b, low)),
+      outline.map(([a, b]) => at(a, b, high)),
+      palette.camouflage,
+    );
+  plate(
+    [
+      [0.66, 0],
+      [0.56, -0.8],
+      [0.34, -1.36],
+      [0.16, -1.42],
+      [0.06, -0.85],
+      [0, 0],
+      [0.06, 0.85],
+      [0.16, 1.42],
+      [0.34, 1.36],
+      [0.56, 0.8],
+    ],
+    -0.13,
+    -0.07,
+  );
+  plate(
+    [
+      [-0.92, 0],
+      [-1.05, -0.46],
+      [-1.26, -0.46],
+      [-1.3, 0],
+      [-1.26, 0.46],
+      [-1.05, 0.46],
+    ],
+    0,
+    0.04,
+  );
+  const fin = [
+    [-0.92, 0.03],
+    [-1.12, 0.42],
+    [-1.32, 0.4],
+    [-1.34, 0.02],
+  ];
+  solid(
+    out,
+    'trim',
+    fin.map(([a, c]) => at(a, -0.02, c)),
+    fin.map(([a, c]) => at(a, 0.02, c)),
+    palette.camouflage,
+  );
+  if (lod > 2)
+    for (let i = 0; i < 3; i++) {
+      const t = 0.5 + (Math.PI * 2 * i) / 3,
+        b = Math.cos(t),
+        c = Math.sin(t);
+      const blade = [
+        [0.04, -0.04],
+        [0.42, -0.03],
+        [0.42, 0.03],
+        [0.04, 0.04],
+      ];
+      const turn = (a) => blade.map(([l, w]) => at(a, b * l - c * w, c * l + b * w));
+      solid(out, 'trim', turn(1.13), turn(1.16), palette.hub);
+    }
+  for (const [a, top] of [
+    [0.42, 0.92],
+    [-1.05, 0.55],
+  ]) {
+    const [px, , pz] = at(a, 0, 0);
+    box(
+      out,
+      'trim',
+      [px - 0.035, y - 0.05, pz - 0.035],
+      [px + 0.035, y + top, pz + 0.035],
+      palette.steel,
+    );
   }
-  if (lod > 2) box(mount, 'trim', [-0.38, 0.07, 0.32], [0.38, 0.16, 0.63], palette.dark);
 }
 
 export function buildPublicEntrance(
@@ -58,142 +127,179 @@ export function buildPublicEntrance(
   const r = transform(out, heading, [center[0], floor, center[1]]);
   const w = width / 2,
     d = depth / 2;
-  const post = w * 0.6;
-  const e = wallHeight;
-  box(r, 'stone', [-w - 0.76, -0.95, -d - 1.93], [w + 0.76, 0.08, d + 1.93], palette.paved);
-  for (const s of [-1, 1]) {
-    const x = s * w * 0.84;
-    box(r, 'wall', [x - 1.99, 0, -d], [x + 1.99, e - 0.44, d], palette.cream);
-    box(r, 'trim', [x - 2.11, e - 0.67, -d - 0.14], [x + 2.11, e - 0.36, d + 0.14], palette.oxide);
-    box(r, 'trim', [x - 1.98, -0.02, -d - 0.04], [x + 1.98, 0.35, d + 0.04], palette.red);
-    for (const direction of [-1, 1]) {
-      const z = direction * d;
-      box(r, 'trim', [x - 0.85, 1.46, z - 0.049], [x + 0.85, 2.93, z + 0.049], palette.glass);
-      if (lod > 1)
-        box(r, 'trim', [x - 0.034, 1.52, z - 0.078], [x + 0.034, 2.85, z + 0.078], palette.frame);
+  const crown = wallHeight;
+  box(r, 'stone', [-w - 0.7, -3, -d - 1.2], [w + 0.7, 0.02, d + 1.2], palette.paved);
+  // Layered terracotta edge that leans out over a cream beam or booth.
+  const edge = (left, right, deep, top, rise) => {
+    const steps = lod > 1 ? 3 : 1;
+    for (let i = 0; i < steps; i++) {
+      const lean = lod > 1 ? 0.08 + 0.07 * i : 0.18;
+      box(
+        r,
+        'trim',
+        [left - lean, top - rise + (rise * i) / steps, -deep - lean],
+        [right + lean, top - rise + (rise * (i + 1)) / steps, deep + lean],
+        palette.oxide,
+      );
     }
-  }
-  for (const t of [-1, -0.36, 0.36, 1]) {
-    const x = t * post;
-    box(r, 'wall', [x - 0.19, 0.08, -0.84], [x + 0.19, e - 0.51, 0.86], palette.cream);
-  }
-  box(r, 'wall', [-post - 0.25, e - 1.12, -1.02], [post + 0.25, e - 0.25, 1.04], palette.cream);
-  box(r, 'trim', [-w - 0.12, e - 0.31, -d - 0.05], [w + 0.12, e - 0.12, d + 0.08], palette.oxide);
-  box(
-    r,
-    'wall',
-    [-w - 0.16, e - 0.11, -d - 0.13],
-    [w + 0.16, e + 0.15, d + 0.15],
-    palette.underline,
-  );
-  if (lod > 0) {
-    for (const x of [-post * 0.67, post * 0.67]) {
-      box(r, 'trim', [x - 2.08, 0.56, -0.92], [x + 2.08, 0.68, -0.86], palette.oxide);
-      box(r, 'trim', [x - 2.08, 2.29, -0.92], [x + 2.08, 2.41, -0.86], palette.oxide);
-      const count = lod > 1 ? 14 : 7;
-      for (let i = 0; i < count; i++) {
-        const a = x + mix(-2.04, 2.04, i / (count - 1));
-        box(r, 'trim', [a - 0.034, 0.32, -0.96], [a + 0.034, 2.72, -0.82], palette.red);
+  };
+  for (const s of [-1, 1]) {
+    const range = (a, b) => [s * a, s * b].toSorted((p, q) => p - q);
+    const [left, right] = range(w - 2.8, w);
+    box(r, 'wall', [left, 0, -d], [right, crown - 1.38, d], palette.cream);
+    edge(left, right, d, crown - 0.93, 0.45);
+    if (lod > 0)
+      box(r, 'trim', [left - 0.03, 0, -d - 0.03], [right + 0.03, 0.2, d + 0.03], palette.oxide);
+    if (lod > 0)
+      for (const z of [-d, d]) {
+        const x = s * (w - 1.15);
+        box(r, 'trim', [x - 0.5, 1, z - 0.03], [x + 0.5, 2.05, z + 0.03], palette.glass);
+      }
+    const beam = range(3.3, 7.1);
+    box(r, 'wall', [beam[0], crown - 1.43, -0.75], [beam[1], crown - 0.9, 0.75], palette.cream);
+    edge(...beam, 0.75, crown - 0.46, 0.45);
+    for (const [x, half] of [
+      [3.02, 0.22],
+      [4.24, 0.18],
+    ])
+      for (const z of lod > 0 ? [-0.52, 0.52] : [0])
+        box(
+          r,
+          'wall',
+          [s * x - half, 0, z - (lod > 0 ? 0.22 : 0.7)],
+          [s * x + half, crown - 1.38, z + (lod > 0 ? 0.22 : 0.7)],
+          palette.cream,
+        );
+    if (lod > 1) {
+      for (const [a, b] of [
+        [0.06, 2.78],
+        [4.45, w - 2.82],
+      ]) {
+        const [x0, x1] = range(a, b);
+        for (const y of [0.15, 1.05, 2.05])
+          box(r, 'trim', [x0, y, -0.03], [x1, y + 0.06, 0.03], palette.red);
+        const bars = lod > 2 ? 16 : 8;
+        for (let i = 0; i <= bars; i++) {
+          const x = x0 + ((x1 - x0) * i) / bars;
+          box(r, 'trim', [x - 0.018, 0.1, -0.02], [x + 0.018, 2.12, 0.02], palette.red);
+        }
       }
     }
-    fixedJet(r, -2.61, e + 0.48, -0.13, lod);
-    fixedJet(r, 2.61, e + 0.5, -0.13, lod);
+  }
+  box(r, 'wall', [-3.28, crown - 1.4, -0.85], [3.28, crown - 0.2, 0.85], palette.cream);
+  edge(-3.28, 3.28, 0.85, crown, 0.24);
+  if (lod > 0) {
+    slab(r, 'trim', disc(0, crown - 0.75, 0.33, 14), 0.84, 0.9, palette.emblem);
+    aircraft(r, 1.55, crown, lod);
+    aircraft(r, -1.75, crown, lod);
   }
 }
 
-export function buildMartyrsMonument(out, { center, heading, floor, width, depth, crown }, lod) {
+/** Upper edge of a granite blade, rising in a curve from its low side to its high side. */
+const blade = (left, right, low, high, base, steps) => [
+  [left, base],
+  [right, base],
+  ...Array.from({ length: steps + 1 }, (_, i) => {
+    const t = 1 - i / steps;
+    return [left + (right - left) * t, low + (high - low) * (1 - (1 - t) * (1 - t))];
+  }),
+];
+
+export function buildMartyrsMonument(
+  out,
+  { center, heading, floor, pillars, radius, spread, wallHeight, crown, steps, platformRadius },
+  lod,
+) {
   const r = transform(out, heading, [center[0], floor, center[1]]);
-  const edge = width / 2;
-  const n = [6, 11, 19, 25][lod];
-  const front = (x) => -depth * 0.33 + depth * 0.31 * (x / edge) * (x / edge);
-  for (let i = 0; i < n; i++) {
-    const a = mix(-edge, edge, i / n),
-      b = mix(-edge, edge, (i + 1) / n);
-    const z = front(a),
-      q = front(b);
-    const y = 4.65 - (Math.abs(a + b) / (edge * 2)) * 0.21;
-    const ground = [a, 0.29, z],
-      p = [b, 0.29, q],
-      cap = [a, y, z],
-      e = [b, y, q];
-    face(r, 'wall', [p, ground, cap, e], palette.stone);
-    face(
+  const round = [12, 18, 40, 56][lod];
+  const drum = (size, low, high, slot, color) =>
+    solid(
       r,
-      'wall',
-      [
-        [a, 0.23, z + 0.78],
-        [b, 0.23, q + 0.78],
-        [b, y, q + 0.78],
-        [a, y, z + 0.78],
-      ],
-      palette.stone,
+      slot,
+      disc(0, 0, size, round).map(([x, z]) => [x, low, z]),
+      disc(0, 0, size, round).map(([x, z]) => [x, high, z]),
+      color,
     );
-    face(r, 'stone', [cap, [a, y, z + 0.78], [b, y, q + 0.78], e], palette.stone);
-    if (lod > 0 && Math.abs(a + b) > 4.5) {
-      const x = (a + b) / 2;
-      const off = (left, right, low, high) =>
-        face(
-          r,
-          'trim',
-          [
-            [right, low, front(right) - 0.052],
-            [left, low, front(left) - 0.052],
-            [left, high, front(left) - 0.052],
-            [right, high, front(right) - 0.052],
-          ],
-          palette.plaque,
-        );
-      for (const slot of [1.08, 2.62]) off(x - (b - a) * 0.4, x + (b - a) * 0.4, slot, slot + 0.95);
+  for (let i = 0; i < (lod > 1 ? steps : 1); i++)
+    drum(platformRadius + 0.4 * i, -1.6, -0.15 * i, 'stone', palette.step);
+  // The pillars stand on an open ring behind the stele, and a curved beam joins them.
+  const seat = (angle, out_, side = 0) => [
+    Math.sin(angle) * out_ + Math.cos(angle) * side,
+    Math.cos(angle) * out_ - Math.sin(angle) * side,
+  ];
+  const block = (angle, half, low, high, slot, color, near = -half, far = half) => {
+    const ring = [
+      [near, -half],
+      [near, half],
+      [far, half],
+      [far, -half],
+    ].map(([a, b]) => seat(angle, radius + a, b));
+    solid(
+      r,
+      slot,
+      ring.map(([x, z]) => [x, low, z]),
+      ring.map(([x, z]) => [x, high, z]),
+      color,
+    );
+  };
+  for (let i = 0; i < pillars; i++) {
+    const angle = -spread + (2 * spread * i) / (pillars - 1);
+    const half = i === 0 || i === pillars - 1 ? 0.76 : 0.66;
+    block(angle, half, 0, wallHeight - 0.62, 'wall', palette.pillar);
+    if (lod > 1) block(angle, half + 0.12, 0, 0.85, 'wall', palette.pillar);
+    if (lod > 1) {
+      block(angle, half + 0.08, wallHeight - 0.82, wallHeight - 0.62, 'wall', palette.pillar);
+      const inner = -half - 0.03;
+      block(angle, half - 0.12, 1.1, 3.55, 'trim', palette.plaque, inner, inner + 0.06);
+      if (lod > 2)
+        for (const side of [-0.24, 0.24]) {
+          const [x, z] = seat(angle, radius - half - 0.05, side);
+          box(r, 'trim', [x - 0.12, 3.75, z - 0.12], [x + 0.12, 4.15, z + 0.12], palette.portrait);
+        }
     }
   }
-  for (const x of [-edge, edge])
-    box(
-      r,
-      'stone',
-      [x - 0.22, -0.34, front(x) - 0.14],
-      [x + 0.22, 4.68, front(x) + 0.93],
-      palette.stone,
-    );
-  box(
-    r,
-    'stone',
-    [-edge - 1.13, -1.04, -depth * 0.58],
-    [edge + 1.13, 0.29, depth * 0.63],
-    palette.paved,
-  );
-  box(r, 'stone', [-3.5, 0.28, -depth * 0.48], [3.5, 1.0, depth * 0.3], palette.dark);
-  const low = 1.0,
-    broad = 2.57,
-    slim = 2.02,
-    z = -depth * 0.36;
-  box(r, 'trim', [-broad, low, z], [broad, crown - 2.04, z + 1.3], palette.memorial);
-  box(r, 'trim', [-slim, crown - 2.05, z + 0.12], [slim, crown - 0.7, z + 1.22], palette.memorial);
-  triangle(
+  const parts = [6, 9, 18, 27][lod],
+    reach = spread + 0.85 / radius;
+  const arc = (near, far, low, high) => {
+    for (let i = 0; i < parts; i++) {
+      const [a, b] = [i, i + 1].map((k) => -reach + (2 * reach * k) / parts);
+      const ring = [seat(a, near), seat(a, far), seat(b, far), seat(b, near)];
+      solid(
+        r,
+        'wall',
+        ring.map(([x, z]) => [x, low, z]),
+        ring.map(([x, z]) => [x, high, z]),
+        palette.pillar,
+      );
+    }
+  };
+  arc(radius - 0.74, radius + 0.74, wallHeight - 0.64, wallHeight - (lod > 1 ? 0.16 : 0));
+  if (lod > 1) arc(radius - 0.88, radius + 0.88, wallHeight - 0.18, wallHeight);
+  for (let i = 0; i < (lod > 1 ? 3 : 1); i++)
+    drum(4.75 - 0.4 * i, -0.1, 0.17 * (lod > 1 ? i + 1 : 3), 'stone', palette.plinth);
+  const curve = lod > 1 ? 6 : 2;
+  slab(
     r,
     'trim',
-    [
-      [slim, crown - 0.7, z + 0.12],
-      [-slim, crown - 0.7, z + 0.12],
-      [0, crown, z + 0.12],
-    ],
-    palette.memorial,
+    blade(-1.1, 1.1, crown - 1.05, crown, 0.45, curve).map(([x, y]) => [-x, y]),
+    -0.35,
+    0.35,
+    palette.granite,
   );
-  triangle(
-    r,
-    'trim',
-    [
-      [-slim, crown - 0.7, z + 1.22],
-      [slim, crown - 0.7, z + 1.22],
-      [0, crown, z + 1.22],
-    ],
-    palette.memorial,
-  );
+  for (const [s, low, high] of [
+    [1, 3.5, 4.3],
+    [-1, 5.1, 5.9],
+  ]) {
+    const wing = transform(r, s * -0.7, [s * 1.0, 0, 0.1]);
+    slab(wing, 'trim', blade(s * 1.35, 0, low, high, 0.45, curve), -0.3, 0.3, palette.granite);
+  }
   if (lod > 1) {
-    box(r, 'trim', [-1.42, 3.15, z - 0.05], [1.42, crown - 2.56, z + 0.08], palette.dark);
-    const n = lod > 2 ? 9 : 5;
-    for (let i = 0; i < n; i++) {
-      const y = mix(3.5, crown - 2.79, i / (n - 1));
-      box(r, 'trim', [-1.16, y, z - 0.078], [1.16, y + 0.045, z - 0.044], palette.plaque);
+    slab(r, 'trim', disc(0, crown - 1.55, 0.42, 10), -0.4, -0.33, palette.gold);
+    const lines = lod > 2 ? 7 : 4;
+    for (let i = 0; i < lines; i++) {
+      const y = 1.6 + (3.2 * i) / (lines - 1),
+        half = i % 2 ? 0.5 : 0.75;
+      box(r, 'trim', [-half, y, -0.38], [half, y + 0.12, -0.34], palette.gold);
     }
   }
 }

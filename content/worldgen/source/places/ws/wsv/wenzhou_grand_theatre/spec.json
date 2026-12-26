@@ -6,38 +6,38 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.69876,
-    "latitude": 27.99391
+    "longitude": 120.6987195,
+    "latitude": 27.9939168
   },
-  "visualBrief": "Two metallic angular concert volumes shaped like the bow and stern of a ship around a lower glazed connecting hall.",
+  "visualBrief": "Ten bronze portal shells one behind the other, swelling from the glazed west front to the middle and closing in a pointed stern like the scales of a fish, with green glass in every step and a flared granite stair up to a bronze porch.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the public forecourt side. Confirm the independent performance blocks and public-promenade target offsets."
+    "origin": "Level of the west square below the centroid of the mapped outline",
+    "note": "Local +Z is the west front with stair and doors; +X runs south."
   },
   "sourceFacts": {
     "mainVenueBlocks": 2,
-    "opened": 2009
+    "opened": 2009,
+    "mappedHeightTagMeters": 30
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.mbbm-bso.com/en/project/?id=M50095",
-    "https://you.ctrip.com/sight/wenzhou153/1488247.html",
-    "https://mapcarta.com/W175328116",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/175328116",
+    "https://commons.wikimedia.org/wiki/File:Wenzhou_Theatre_2016.5.6.jpg",
+    "https://www.mbbm-bso.com/en/project/?id=M50095"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.69876,
-      27.99391
+      120.6987195,
+      27.9939168
     ],
-    "heading": 0,
+    "heading": -1.3893,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/175328116",
     "sourceDocument": "site-reference.json",
-    "note": "The exact named theatre way marks the Carlos Ott complex. Wenzhou Museum several blocks southwest is independent."
+    "note": "Position, heading and size come from the mapped roof outline, OSM way 175328116 (大剧院, height tag 30): the anchor is its centroid, and the nine pairs of notches in the outline are the steps between the ten shells. +Z looks to the mapped pedestrian square in the west, where the open photograph shows the stair and doors. Model y 0 is 10.4 m, the level of both open terrains where the stair meets the square; they fall to 9 m along the sides and 7 to 8 m at the stern, where the plinth reaches 4.2 m down."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,32 +52,27 @@
           "cladding": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.81
+            "roughness": 0.62
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.78
+            "roughness": 0.7
           },
           "edge": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.81
+            "graph": "metal_painted",
+            "roughness": 0.7
           },
           "landing": {
             "slot": "foundation",
             "graph": "stone_granite",
             "roughness": 0.94
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.9
-          },
           "window": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.22
+            "roughness": 0.2
           }
         }
       }
@@ -86,71 +81,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The west front follows one open photograph; sides, roofs and the pointed east end follow the mapped outline and repeat the front's materials.",
+    "Shell heights are measured from the photograph for the four western shells; the six behind them are estimated."
   ],
   "qaCameras": [
     {
-      "name": "bow-and-stern",
+      "name": "west-front-and-stair",
       "position": [
-        170,
-        70,
-        229
+        2,
+        4,
+        142
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        -3,
+        14,
+        58
       ],
-      "fov": 46
+      "fov": 50
     },
     {
-      "name": "public-glass-lobby",
+      "name": "stepped-north-side",
       "position": [
-        51,
-        12,
-        93
+        -125,
+        48,
+        112
       ],
       "lookAt": [
         0,
-        16,
-        14
-      ],
-      "fov": 54
-    },
-    {
-      "name": "theatre-volume-sequence",
-      "position": [
-        -157,
-        113,
-        -171
-      ],
-      "lookAt": [
-        0,
-        17,
+        10,
         0
       ],
-      "fov": 46
+      "fov": 44
+    },
+    {
+      "name": "pointed-east-end",
+      "position": [
+        92,
+        40,
+        -128
+      ],
+      "lookAt": [
+        0,
+        11,
+        -14
+      ],
+      "fov": 42
+    },
+    {
+      "name": "porch-and-doors",
+      "position": [
+        -20,
+        8,
+        92
+      ],
+      "lookAt": [
+        -2,
+        8,
+        58
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    244.01138305664062,
-    39.28483581542969,
-    89.44031143188477
+    86.89020538330078,
+    37.749999046325684,
+    147.2008056640625
   ],
   "actualBounds": {
     "min": [
-      -119,
-      0,
-      -46.030311584472656
+      -43.2201042175293,
+      -4.199999809265137,
+      -71.58418273925781
     ],
     "max": [
-      125.01138305664062,
-      39.28483581542969,
-      43.40999984741211
+      43.670101165771484,
+      33.54999923706055,
+      75.61662292480469
     ]
   },
   "sharedSurfaces": [
@@ -160,17 +169,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -181,10 +185,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4012,
-    "vertices": 10148,
-    "materials": 6,
-    "bytes": 417192,
-    "sha256": "sha256:d4d9f928f7140a8b3baa1bc679c88677e98c57e49dad3c774ceaa1e9d311e5be"
+    "triangles": 5577,
+    "vertices": 13153,
+    "materials": 5,
+    "bytes": 543712,
+    "sha256": "sha256:9e95bdbe47294fc258e9aa4a2deffe63b48c4ec9b5fdd8e63d2c0eb3c0eb9ba1"
   }
 }

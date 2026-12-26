@@ -9,22 +9,22 @@
     "longitude": -74.77841556,
     "latitude": 10.986312570000004
   },
-  "visualBrief": "A pale, faceted museum volume with dark glazed cuts and warm horizontal louvers. Broad plaza steps lead to a recessed entrance beneath modest colored steel braces.",
+  "visualBrief": "A tall plain box of pale coursed stone that floats above a recessed, glazed entrance level. One deep vertical cut with pale cross beams splits the front wall right of center, the sides are set back under a roof slab, and a long paved ramp with dark benches climbs from the plaza to the doors.",
   "size": [
-    32.09499931335449,
-    31.5,
-    42.33169937133789
+    31.90590000152588,
+    34.39999961853027,
+    63.75
   ],
   "actualBounds": {
     "min": [
-      -17.927499771118164,
-      -4.25,
-      -17.871700286865234
+      -17.7632999420166,
+      -5,
+      -17.75
     ],
     "max": [
-      14.167499542236328,
-      27.25,
-      24.459999084472656
+      14.142600059509277,
+      29.399999618530273,
+      46
     ]
   },
   "nativeAxes": {
@@ -35,13 +35,13 @@
   "sourceFacts": [
     "Museo del Caribe opened in 2009 within Parque Cultural del Caribe, designed by Giancarlo Mazzanti.",
     "The museum has five exhibition levels and a separate public arrival level.",
-    "The public plaza adjoins the museum on the east. Photographs document warm stone faces, dark glass, horizontal louvers, a wide arrival stair and localized colored structural pieces.",
+    "The public plaza adjoins the museum on the east. Open photographs show the pale stone front, the vertical cut with its cross beams, the projecting lip, dark louvers, the raised name and the long ramp with benches.",
     "The retained map shows the separate museum footprint and a transverse footway connecting to steps at the southern end."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -52,11 +52,6 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -90,37 +85,37 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Building heights, louver counts and shape breakpoints approximate the photographed exterior.",
-    "The subject is the Museo del Caribe building and its entry structure. The adjacent museum and plaza are separate mapped features."
+    "The front follows one open photograph scaled by the mapped width. The north side is seen at an angle in two photographs; the south side repeats it and the rear wall is plain.",
+    "The subject is the Museo del Caribe building, its entrance level and its ramp. The adjacent museum and the plaza are separate mapped features."
   ],
   "qaCameras": [
     {
-      "name": "Entrance and plaza",
+      "name": "entrance-and-ramp",
       "position": [
-        36,
-        22,
-        65
+        14,
+        8,
+        66
       ],
       "lookAt": [
-        0,
-        9,
+        -1,
+        13,
         6
       ],
       "fov": 43
     },
     {
-      "name": "Rear massing and roof",
+      "name": "north-side-and-roof",
       "position": [
-        -43,
+        62,
         34,
-        -45
+        40
       ],
       "lookAt": [
-        -2,
-        11,
+        0,
+        13,
         0
       ],
-      "fov": 44
+      "fov": 38
     }
   ],
   "runtimeLodOverlay": {
@@ -130,9 +125,9 @@
     "errorMeters": 5,
     "surfaces": {
       "stone": {
-        "graph": "concrete_panel",
+        "graph": "stone_ashlar",
         "slot": "wall",
-        "roughness": 0.87
+        "roughness": 0.88
       },
       "footing": {
         "graph": "concrete_plain",
@@ -150,11 +145,6 @@
         "roughness": 0.71,
         "metallic": 0.07
       },
-      "wood": {
-        "graph": "wood_plain",
-        "slot": "trim",
-        "roughness": 0.84
-      },
       "glass": {
         "localRef": "palette:#ffffff",
         "slot": "window",
@@ -166,9 +156,9 @@
         "export": "buildDistrict",
         "surfaces": {
           "stone": {
-            "graph": "concrete_panel",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.87
+            "roughness": 0.88
           },
           "footing": {
             "graph": "concrete_plain",
@@ -185,11 +175,6 @@
             "slot": "trim",
             "roughness": 0.71,
             "metallic": 0.07
-          },
-          "wood": {
-            "graph": "wood_plain",
-            "slot": "trim",
-            "roughness": 0.84
           },
           "glass": {
             "localRef": "palette:#ffffff",
@@ -203,9 +188,9 @@
         "export": "buildStreet",
         "surfaces": {
           "stone": {
-            "graph": "concrete_panel",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.87
+            "roughness": 0.88
           },
           "footing": {
             "graph": "concrete_plain",
@@ -222,11 +207,6 @@
             "slot": "trim",
             "roughness": 0.71,
             "metallic": 0.07
-          },
-          "wood": {
-            "graph": "wood_plain",
-            "slot": "trim",
-            "roughness": 0.84
           },
           "glass": {
             "localRef": "palette:#ffffff",
@@ -242,10 +222,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1370,
-    "vertices": 3210,
-    "materials": 6,
-    "bytes": 135676,
-    "sha256": "sha256:917bcbef28260f11236c215a37c3eb23f9e2fca2b74f27893a029832f5c4944f"
+    "triangles": 2632,
+    "vertices": 5264,
+    "materials": 5,
+    "bytes": 224292,
+    "sha256": "sha256:f3e7c97c06c91ca358bd8880dca1734e4dcf7b4118f4a45aec0109e59716f06b"
   }
 }

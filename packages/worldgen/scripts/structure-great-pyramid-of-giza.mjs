@@ -15,6 +15,7 @@ const p = JSON.parse(
   ),
   A = p.parameters.architecturalSections,
   F = p.parameters.floorY,
+  FOOT = F - 3.5,
   P = p.outline.slice(0, -1),
   C = { stone: rgb('b9ad90'), dark: rgb('4c4c40'), wood: rgb('8a8270') },
   surfaces = {
@@ -223,7 +224,16 @@ function mass(o, d) {
       }
     }
   }
-  flat(o, 'stone', P, F, false);
+  // Plain footing under the lowest course: the plateau falls away at the northeast corner.
+  for (const e of edges)
+    Q(
+      o,
+      'stone',
+      [at(e, 0, FOOT, 1), at(e, 1, FOOT, 1), at(e, 1, F, 1), at(e, 0, F, 1)],
+      e.n,
+      rgb('b2a78d'),
+    );
+  flat(o, 'stone', P, FOOT, false);
   flat(
     o,
     'stone',

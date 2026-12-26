@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ricardo_brennand_institute_recife",
+  "inputHash": "sha256:40ce7c3475b163e48510fa13c04a39d0188e48a9f6eba4a9026a1848085c5ce1",
+  "sourceHash": "sha256:6daf3fd7698503ef6bd07f6de56d0ab480979a80c3a4b102fb810131117ee75f",
+  "runtimeHash": "sha256:e8335cddd6a3590b20535ef0948c6b46f0c3dbfb01bc80a90e733356a17e33b3",
+  "placementHash": "sha256:e034da4c374c4f5dd5af43892d87aa3a8a2fcbed28a0e863c85e314217f7ad3a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ricardo.brennand.institute.recife",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ricardo.brennand.institute.recife",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 124.5,
+    "baseElevation": 23.03,
+    "groundAtAnchor": 24.03,
+    "siteGrades": [],
+    "planM2": 494,
+    "footprint": {
+      "mappedIdentity": "way/249080161",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.52,
+      "gapP95": -1.86,
+      "gapMax": -1.52,
+      "zeroMin": -2.8,
+      "zeroP50": -0.52,
+      "zeroMax": 2.34,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 24.28,
+      "groundAtAnchor": 25.28,
+      "gapP50": -3.54,
+      "gapMax": -1.4,
+      "zeroMin": -3.52,
+      "zeroP50": -0.54,
+      "zeroMax": 2.53,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The anchor is the middle of the mapped castle, way 249080161, and +Z is the outward direction of its entrance front. The map data has no building shape there, only the castle outline, so the overlap figure is 0; drawn over the outline, hall, gate and wing lie on it. No road passes through and no generic building is left inside. The open terrain falls about 6 m across the site; no part of the rim floats, and at the far corner of the low wing the ground covers the lower part of the wall."
+}

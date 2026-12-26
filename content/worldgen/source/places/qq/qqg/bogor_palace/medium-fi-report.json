@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bogor_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bogor_palace",
-    "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0"
+    "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe"
   },
-  "sourceHash": "sha256:355c4ada3c3eccf613edf86141115ba6a0052ed9ba95743cf794f8b483e29d93",
-  "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:6a57b8204d808ebac6b57c56bba7b263302507a120f4e70f26695f4860ac1650",
+  "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
-      "bytes": 81272,
-      "gzipBytes": 18058,
+      "hash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
+      "bytes": 82356,
+      "gzipBytes": 18317,
       "triangles": 975,
-      "cpuBytes": 75008,
-      "gpuBytes": 75008,
+      "cpuBytes": 76088,
+      "gpuBytes": 76088,
       "errorMeters": 2.45,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
-      "bytes": 301004,
-      "gzipBytes": 66917,
-      "triangles": 3847,
-      "cpuBytes": 293624,
-      "gpuBytes": 293624,
+      "hash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
+      "bytes": 307080,
+      "gzipBytes": 67706,
+      "triangles": 3911,
+      "cpuBytes": 299696,
+      "gpuBytes": 299696,
       "errorMeters": 0.99,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0cce5262e0295bbe96e3424a374479bef5517b87d2d28e34312c482f89790805",
-      "bytes": 500400,
-      "gzipBytes": 118331,
-      "triangles": 6563,
-      "cpuBytes": 493016,
-      "gpuBytes": 493016,
+      "hash": "sha256:26d6cbbcd3b52d7188aaf9c922a7a1600dc827c27fdbafef6d5dcf0dbb352026",
+      "bytes": 507724,
+      "gzipBytes": 119276,
+      "triangles": 6643,
+      "cpuBytes": 500336,
+      "gpuBytes": 500336,
       "errorMeters": 0.32,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
-      "bytes": 634856,
-      "gzipBytes": 155242,
-      "triangles": 8435,
-      "cpuBytes": 627440,
-      "gpuBytes": 627440,
+      "hash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
+      "bytes": 642788,
+      "gzipBytes": 156759,
+      "triangles": 8523,
+      "cpuBytes": 635384,
+      "gpuBytes": 635384,
       "errorMeters": 0.11,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4b7a3b35b847d2671ac8a174bda1c54a98ce8b5c19c4d18b890b872f6ab11079",
+      "hash": "sha256:d47fb5f93cd8d9b366d778865feafcb5e57a68a32e5434f2faa90be0362b2e41",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9f6aa044e8fc742e1126140045bda14669dbe600955141737c4f746e99f6c8ed",
+      "hash": "sha256:dd4255182ddc6fba3a92f619dcefe2a33b0147df490a365f5f23cf176478db95",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2b8fdf3a76090a82cf683c5e8a1e4981898f9d9a13bd2f55489b7acbfeea5ecc",
+      "hash": "sha256:c287310b7014c665f99b85ed4b460e8347874fc9c09dac6f13331e5d5bc152f2",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4c96d98feacd1c4c44ef980ce77d38a1024c9f623a653cddec98bb696762bff4",
+      "hash": "sha256:783738493912bb544ee3ef0456ade8a76a4f5ac36e7bb0466f842fecd0a78123",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bbd51626c10f0d0a03aa80a2920a730805b7dd6224a67345c03ea3ceb046fa61",
+      "hash": "sha256:53df09ddb865c025e007a1250c158a87ce91fa2f8dec47f2b03843cb5eb459ae",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 141161,
+        "triangles": 141225,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fe32a92f89a2050aaf7781cbeeeba26ef5fce132396f1663a04d0a99b90cf4a2",
+      "hash": "sha256:65a2c4aeb7330ce80c49ebf9c2b41402cf8e3a6caa5a1d2ff9bec563f2912a58",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141161,
+        "triangles": 141225,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2fc49b3ced1bdeddc6965dd14ad37be9cfa853383aea2402426e50ba7e1386b4",
+      "hash": "sha256:a374c87441382ffd7b8ba5e87540f5a5414598593af2bd3ea988f580a370e476",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 141161,
+        "triangles": 141225,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:894cd8e5257e79684eb586f02dc26447b6e1adf5834ffc985dcbb58d51389d43",
+      "hash": "sha256:cc1a4d4589705f3a2a67ea2626577f578db04214984bb4d967d87a5770126586",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141161,
+        "triangles": 141225,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -515,16 +522,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3b913b69935f1a26c564a7deadccc57167a80554e36b74473357dbc87d95d793",
+      "hash": "sha256:15d0557fb6f513fd2556f97c661cff693799033e9cb110470af1abdfbb690860",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -567,16 +574,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e0ba0ef5e2bd97870f857e2e83893dea00a5ca792c149522519e864fc2e17a08",
+      "hash": "sha256:cd67e36f47287142ee904e3abf7409be52add1e0e54115b49d6ba7f848703942",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -619,16 +626,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8f8d97f74648423521fd182347e6f776beda6060fa9b4cb1e980cabd822d3fb5",
+      "hash": "sha256:38ba0fb1a71fb7bc7f3e11847f9f41ae24588b4040a832cb2df7a03f38b03c98",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -671,16 +678,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c6f9aadf91781159b74ef74d49ecfb77944378dcc4a681a4e25ffae4d1dd0c62",
+      "hash": "sha256:59c15c2dd2504856bdcfea5cd450ac334b45864e88be73f5c56c23b6aca6d586",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -723,16 +730,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7a2865b9a06862f017353f5affe7b43b3950099cdfd67d8f0ba6ff53d43ab32d",
+      "hash": "sha256:191fa2f916ef2bc18e5610f68e4fa3635aaabfc1488f75f65e1f0851fb2a7bf7",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-portico-and-two-wings.png",
-      "hash": "sha256:2a4a03bc77b1481b90a57b8e593f525a76a139303ee65bc11199a653fbe112d5",
+      "hash": "sha256:6f9fe49ca5118c46c7dbf7fe5d67b8c6c814fd071e3da468b91a2f03384f8028",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-columns-and-gold-cupola.png",
-      "hash": "sha256:93ecc47b07e87ead4ef7adba2664d70fc9bb8e39982c6bb19de38422a0e9c95a",
+      "hash": "sha256:b7d9f6cbdce762773f597758022d282c0358a9a9c66d3d68d0714f0acb97ea99",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-colonnade-and-roofs.png",
-      "hash": "sha256:64544b75a28c46c9269d4572dc35c1b0e8db8154fa3587ab2df253c6b1d8d5dc",
+      "hash": "sha256:0a8143f8967425ab8939960b1b1cf16e9f6b48931d5f1d35039d88826ad5d676",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -931,16 +938,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bogor-palace-skyline.png",
-      "hash": "sha256:36d77ef76771885fbe624c24f92baf555a706b67e86d53b28f6d4c3f2c3aedca",
+      "hash": "sha256:5551037d810afd915b12a424b28bb38370ccfd338032ed2ca68e3bf5a4ae08a7",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bogor-palace-district.png",
-      "hash": "sha256:f637c75874bea8d5aef60b7bb260180d090b8d489c3812f69d36e6e61459f909",
+      "hash": "sha256:5a604beba5f97a1e3f8032c3062797a265bc86ae03f591d3e646305e3ba65886",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141161,
+        "triangles": 141225,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bogor-palace-street.png",
-      "hash": "sha256:ccc829bae5024c018dbf660019044a9224d9894a04533217abf6845705127d3b",
+      "hash": "sha256:6e3ecd24e80f7906b59bbaf46eb8100109823f02a1ccc4342b90bceafbeabdb2",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:0cce5262e0295bbe96e3424a374479bef5517b87d2d28e34312c482f89790805",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:26d6cbbcd3b52d7188aaf9c922a7a1600dc827c27fdbafef6d5dcf0dbb352026",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143877,
+        "triangles": 143957,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bogor-palace-closeup.png",
-      "hash": "sha256:2215c9796f729bff60bbfad8f58dee84071a8ff1aa5188bea8018cd98a0af424",
+      "hash": "sha256:1d16ebae8d0a49e36bdfc718a6865f6cc6f11b20ed71a739d67f4caf741e04a5",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -1139,16 +1146,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:101a855428d1c5a7589e854e30f60f7d8e7962bd7868d787899887f8738a27c3",
+      "hash": "sha256:f36c9ed6b241bd155e1a3f68ed1537d71ea853c833ce9106f9510f31e72d9a51",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:e60bbc427c0421e73c36784d4a65e800b936be51322564cb54d3570fa959359d",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:7017191e88303ec28848ddd0551649ab8042943b3fa819557ee34f5e0d22d557",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fe32a92f89a2050aaf7781cbeeeba26ef5fce132396f1663a04d0a99b90cf4a2",
+      "hash": "sha256:65a2c4aeb7330ce80c49ebf9c2b41402cf8e3a6caa5a1d2ff9bec563f2912a58",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:f1d68785fc46c20a776275a0a10e6dcfc082dffde87efc3fa54d6a0227615c86",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:c960fb30869235a1fa5aa87844e9c34f1a8a902529b737c337c30852346f742b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141161,
+        "triangles": 141225,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c751ddcde45fe3abcd679506f1a45881e46a24cdda9bd3b269b3c6aadec0faaa",
+      "hash": "sha256:7cd18d91f0d5d4d67cafaef755d494c1095470cb21ba4ab4e989962ad8dde132",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:0cce5262e0295bbe96e3424a374479bef5517b87d2d28e34312c482f89790805",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:26d6cbbcd3b52d7188aaf9c922a7a1600dc827c27fdbafef6d5dcf0dbb352026",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143877,
+        "triangles": 143957,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:dee5a50109ad6fa1b8ac5a82dd4ab30435a2fa157a3a1f4402a743c8b972b8bf",
+      "hash": "sha256:5f202b0575168ef40675cc4ea13c07634d57ec14b06c2531297dc0cfe355da02",
       "state": {
         "assetId": "molen.worldgen.structure.bogor_palace",
-        "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-        "lodHash": "sha256:136035b7092d817d164c7d4ec6bfed7af9415bc6096609a106c5e48f82728209",
+        "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+        "lodHash": "sha256:057be69ea663ffa0c56541a8f09a606df1e753499e5433972021247e4dc5b080",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145749,
+        "triangles": 145837,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqg/bogor_palace/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -92,7 +92,7 @@ function buildPart(o, _frame, lod = 3, P) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.displayFit.foundationBottom, P.floor);
   cap(o, 'wall', R, P.floor, -1);
   polygon(o, 'roof', R, P.eave, P.roofTop);
   let recesses = 0,

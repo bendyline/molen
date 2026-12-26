@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.milad_tower",
   "inputHash": "sha256:0e55563b3f54797d6b97b3b05e4acd532f9cd635d51cd29fbc4befefe38d49f3",
+  "sourceHash": "sha256:01cc45879e1d7ddeb0b073cc3d7f6706e77e4be3e0857f2d379e8a6863316c91",
+  "runtimeHash": "sha256:07de524a16cec0e6ddc81d93faf33e94dd500f087ec6b35c902fa2e39201e375",
   "placementHash": "sha256:4919093b2e56a145eb743031423f268d5d9ad7c95e0d88ce59517b63e6861e87",
   "entry": {
     "id": "milad.tower",
@@ -149,5 +151,133 @@
     "source": "https://www.openstreetmap.org/way/531217153",
     "note": "The origin is on the axis of the shaft; +Z runs south and 20 degrees west. The terrace is graded level at 1442.5 m in terrain/site-grades.json, where the elevation data slopes from 1451 m in the north to 1433 m in the west. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "milad.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "milad.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -20,
+    "baseElevation": 1442.5,
+    "groundAtAnchor": 1442.5,
+    "siteGrades": [
+      "Milad Tower, Tehran: terrace round the lobby building"
+    ],
+    "planM2": 6584,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.963,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/7640764",
+          "id": 52776565774012,
+          "areaM2": 5708,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642449",
+          "id": 52776565775697,
+          "areaM2": 5564,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642450",
+          "id": 52776565775698,
+          "areaM2": 5514,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642451",
+          "id": 52776565775699,
+          "areaM2": 5292,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642452",
+          "id": 52776565775700,
+          "areaM2": 5155,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642453",
+          "id": 52776565775701,
+          "areaM2": 5022,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642454",
+          "id": 52776565775702,
+          "areaM2": 4885,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642455",
+          "id": 52776565775703,
+          "areaM2": 4755,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642456",
+          "id": 52776565775704,
+          "areaM2": 4625,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7642457",
+          "id": 52776565775705,
+          "areaM2": 3650,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8122456",
+          "id": 52776566255704,
+          "areaM2": 2623,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8122455",
+          "id": 52776566255703,
+          "areaM2": 2442,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3,
+      "gapP95": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1442.5,
+      "groundAtAnchor": 1442.5,
+      "gapP50": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Lobby ring, shaft and dome lie on their mapped outlines (overlap 0.963, centres 0.6 m apart) and replace all twelve mapped building parts. A site grade keeps the terrace level at the model zero, and the footing goes 3 m below it all round. The mapped water basins in the northeast begin just outside the terrace; no road or other building is touched."
 }

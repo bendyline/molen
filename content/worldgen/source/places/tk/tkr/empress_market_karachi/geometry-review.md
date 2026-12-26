@@ -1,14 +1,28 @@
 # Empress Market model and placement review
 
-Reviewed December 10, 2026. The existing model was refitted to the retained building and courtyard rings. The new position is approximately 22 m northeast of the federal inventory point, with the clock entrance facing southeast. The preserved site includes four single-story galleries and separate hipped corner pavilions around the open square. Open masonry arches now carry each approach through to the interior court. The southeast arch continues beneath a covered passage and the 42.67 m four-faced clock tower. [Measured plan and section](https://journals.umt.edu.pk/index.php/JAABE/article/download/551/451#page=15) · [June 2026 reopening](https://www.dawn.com/news/2007432)
+2026-12-24. The clock tower was built anew from four open photographs. The galleries, corner pavilions, gates and court of 10 December stay as they were, with a raised vent added along the roof ridges.
 
-The daylight comparison follows warm honey sandstone, light and grey cornice bands, dusty terracotta roofing and muted green shutters. The redesigned spire uses the proportions in the published elevation and the stronger vertical silhouette seen in photographs. Individual stone profiles, carved relief and the restored gallery interiors are simplified. [Southeast elevation](https://jrap.neduet.edu.pk/arch-journal/JRAP_2017%28SecondIssue%29/JRAP%202017%20Second%20Issue.pdf#page=53) · [2021 exterior photograph](https://amps-research.com/wp-content/uploads/2024/04/Amps-Proceedings-Series-35.1_2024.pdf#page=147)
+## Clock tower
 
-The model uses the retained terrain and a local 16.55 m reference plane with grade patches restricted to the building and its western approach. The documented low risers and photographs control relative grade. The absolute reference is fitted to viewer terrain. The final matched western view shows the path connecting to four shallow steps. The courtyard is stone-paved. Its narrow joins can show some generic paving or vegetation at the edge. Exactly one mapped building is replaced. The adjacent parking plaza and 306 other mapped building features remain, and the correction changed none of the 357 nearby road samples. [Native placement review](native-placement-review.json) · [Reference record](reference-rights/sources.json)
+Heights over the datum, read from the photographs against the published 140 feet (42.67 m):
 
-| Detail level | Triangles |
-| --- | ---: |
-| Skyline | 660 |
-| District | 3,689 |
-| Street | 9,801 |
-| Closeup | 9,833 |
+- three lights with a balcony on brackets from 10.4 to 16.8 m
+- ledge on small brackets from 17.6 to 19.7 m
+- battlements up to 25.5 m with a dial of 2.7 m in the stepped middle piece, and a slit window on each side
+- brackets and eaves from 27.4 to 30 m
+- flared roof with a gabled dormer on each side up to 39.7 m, then the finial
+
+The old tower had plain wide bands instead of brackets and battlements, pale dials and a thin pyramid.
+
+## Galleries and court
+
+The galleries follow the mapped outer and inner outline. Low gables mark three gates, the tower stands over the fourth on the southeast side. Open arches lead through to the paved court.
+
+## Photographs
+
+- [A sunny day over Empress market, Saddar](https://commons.wikimedia.org/wiki/File:A_sunny_day_over_Empress_market,_Saddar.jpg)
+- [A usual warm day in September. Tower of Empress market 01](https://commons.wikimedia.org/wiki/File:A_usual_warm_day_in_September._Tower_of_Empress_market,_located_at_Saddar,_Karachi._01.jpg)
+- [A usual warm day in September. Tower of Empress market 02](https://commons.wikimedia.org/wiki/File:A_usual_warm_day_in_September._Tower_of_Empress_market,_located_at_Saddar,_Karachi._02.jpg)
+- [A warm September day show tower of Empress Market](https://commons.wikimedia.org/wiki/File:A_warm_September_day_show_tower_of_Empress_Market_at_Saddar_Karachi.jpg)
+
+All by Ghazala Shah, CC BY-SA 4.0. Further sources are in [the reference record](reference-rights/sources.json).

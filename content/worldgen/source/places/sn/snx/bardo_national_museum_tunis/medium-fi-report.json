@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-    "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d"
+    "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865"
   },
-  "sourceHash": "sha256:0d335d9c54ba634664d41411d30891e9273bad3476ed23c89f1c4941112e12d0",
-  "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:1170504d842fc562ad73a06351017ebfd9e0e230ed55c2a6114836fa3f19a35b",
+  "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+      "hash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
       "bytes": 31944,
-      "gzipBytes": 7549,
+      "gzipBytes": 7539,
       "triangles": 332,
       "cpuBytes": 25824,
       "gpuBytes": 25824,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
-      "bytes": 175736,
-      "gzipBytes": 36046,
-      "triangles": 2192,
-      "cpuBytes": 168384,
-      "gpuBytes": 168384,
+      "hash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
+      "bytes": 178832,
+      "gzipBytes": 36746,
+      "triangles": 2264,
+      "cpuBytes": 171480,
+      "gpuBytes": 171480,
       "errorMeters": 0.91,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1d5d8ab9a7eddfa5fa672d5029de36557f10e809be395843cde0725438bce87a",
-      "bytes": 387852,
-      "gzipBytes": 81139,
-      "triangles": 4928,
-      "cpuBytes": 380496,
-      "gpuBytes": 380496,
+      "hash": "sha256:ae630e3b2e2630820ef4eabc44f909a3391bf5a45b2230376515318f5fb6126f",
+      "bytes": 392460,
+      "gzipBytes": 81673,
+      "triangles": 5036,
+      "cpuBytes": 385104,
+      "gpuBytes": 385104,
       "errorMeters": 0.32,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
-      "bytes": 461440,
-      "gzipBytes": 98457,
-      "triangles": 5888,
-      "cpuBytes": 454080,
-      "gpuBytes": 454080,
+      "hash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
+      "bytes": 467560,
+      "gzipBytes": 99916,
+      "triangles": 6032,
+      "cpuBytes": 460200,
+      "gpuBytes": 460200,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -84,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:58d3ad1475e1bb16c250f076daf86fee0ffe99bfb3c814122518afc4e61307da"
+      "hash": "sha256:85b26e4c64081010cb5e28b96a7acafc760e6d46e4fec17dea8184a00a85ac34"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:76f6635bb6acda3526f5bb35a4391f333896238cc747e762f67c5738c152c50b"
+      "hash": "sha256:8d78cde46678d8fb19b1d631f657cc6f697c2e33175b73796e5f47ba294f31e4"
     }
   },
   "focus": {
@@ -104,18 +111,18 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:bd497a0dec75d297f1503d0a1f7bf30e3399b12b15c47b0550c1fd2bafecaeda",
+      "hash": "sha256:f36aaae33496f9dcc60290f6139b84bd9f804ae9d42864e5666d1792fbfd3ad0",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -150,23 +157,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:67c986e91b6acb34f508a7a693395aaeb94430e87514a1f03d1c8a56da19d809",
+      "hash": "sha256:69cd647c81389c8d3e13ce74a7b37a036f06ba289f060a2952971ff112ab9d8a",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -201,23 +208,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f3f91ed09301400d2ad46a93b65b94f5dae983b0d783c71b51ed82bb0cb55c82",
+      "hash": "sha256:d8771869b928ef88ec51badc9bf726e7c95edfd4e775121514467fae5dd66f8d",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -252,23 +259,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f275c4968bedd56cb37562fd0fad0b1aaed9dae2549701c0a213715f89e4f0f4",
+      "hash": "sha256:8c815f3717b8b6d89316c50b55e2b4180129be04f7aebc84eb99d682f50a29d1",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -303,23 +310,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2c2ef7eb56231ea99f5e36ce80a9e6152e3ad58d7bd5b3e56c0d8f9f8cee0ca6",
+      "hash": "sha256:dcd7444c8ba40ef1f11999f543d7a380b96f817539ade180d818278421f75326",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 139506,
-        "groundY": -10,
+        "triangles": 139578,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -354,23 +361,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:06c09ab1aee738cb8133e9f8d9d44165aac498f3bf990c6e968eab82c83bd7e9",
+      "hash": "sha256:90e50eaa98412440d94afd32894676fea20fc5b83b20ae6c594b6b08f35aa2fe",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139506,
-        "groundY": -10,
+        "triangles": 139578,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -405,23 +412,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8f3b693ae5a49bf07bbd093359ccabc561bd888ebd06077bf7ff0c9cf189f571",
+      "hash": "sha256:14880471d3d23d43634ebdb94219eaf09e6e6df8eb839760c5f6975cb2dd399b",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 139506,
-        "groundY": -10,
+        "triangles": 139578,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -456,23 +463,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:482572e65dc17d8fc07fcea2f39f503697146110718e67bface6de68bef71f01",
+      "hash": "sha256:d87e737b15101b2476d42b66819eb54ebfc9672e5dccee719f282ee7c843c182",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139506,
-        "groundY": -10,
+        "triangles": 139578,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -507,23 +514,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:84199282e7d81f02156601cd2c6f6548f73d2792deb185d037b7e0fbf55e7a1b",
+      "hash": "sha256:91c74605fd6b899861a1d4ab8080165cfec1fc0032dd28234f6f44abbb732a35",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 137646,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -558,23 +565,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e77d5bab889385711532fcb0d2444ee154a2fc39ca529b8650a6f95120794ba3",
+      "hash": "sha256:b2eb7ff470c4edeffbc5b1a921a2f1305f807c085251c3bab6f21f168ce818e0",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 137646,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -609,23 +616,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8efc05bbca45834de5f0d2f4fe76714e4e09bb6989dbad1d6e08cc87efbd8a59",
+      "hash": "sha256:d38d3d1410cece627d7ef9aaa5da91239c232027fb99a31d869662822b7af015",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 137646,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -660,23 +667,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2efa3a88a50c089900dbf4f396e978d146b50b2e0a10a2cff02801765618a90a",
+      "hash": "sha256:0249086dd7215f4e1137b3175f49a0d947ea1fa8615975296133be4ff326ba70",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 137646,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -711,23 +718,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:374de155a777fb36a32672ae8f2898391aa138c4d5a6e81f6bf102dc1dffb38c",
+      "hash": "sha256:57570b16f4256a65c4399ff20f3114c80bf57ebd9a3d0f65e7df8ff09f25eca6",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
         "triangles": 131406,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -762,23 +769,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-and-attached-museum-wing.png",
-      "hash": "sha256:cc5c3d009e8c341b5ec8ad15d050fbda79cdee58e6c32e12051134e22b2314fc",
+      "hash": "sha256:2facc609bc24071a713b5499d6c9ccf309938ec0078f89c93a665b12df7af884",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -813,23 +820,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-arcade-and-blue-bays.png",
-      "hash": "sha256:a15f459322727c4dc67e2a881a4a8e5cc881b0ab9f2eaa95c0285f14757a1c05",
+      "hash": "sha256:b0b253c31fb284cba378250d7fa4b06cbd1056a22d2ed12034dd64de05065423",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -864,23 +871,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-museum-entry.png",
-      "hash": "sha256:6a4519736d8e60f231cb1807046cf019e4765cdad4987ba78d916cbbac2e06a2",
+      "hash": "sha256:834cbf778dd4d7e3f7308b17d31cc0fac1b7f6a62554caf09a064d253267bd2c",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -915,23 +922,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bardo-national-museum-tunis-skyline.png",
-      "hash": "sha256:d08ff7ab2b1430675e6163dbf146cf04f8d488cc3c2029a9a090e4a6d7bd2050",
+      "hash": "sha256:03022c45f6c3e46bf7634a2330ed56b809589c58a46b8170d68e973f31b6f723",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 137646,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -966,23 +973,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bardo-national-museum-tunis-district.png",
-      "hash": "sha256:9e54b51af5116ba2088269b6a275b690c32603936e6607a1a3f1ac33bdb15881",
+      "hash": "sha256:b838e33ca6ff365b6320774237ad95b6f9eadf7fc1d4992fdbeb4e4c39656f4c",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139506,
-        "groundY": -10,
+        "triangles": 139578,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1017,23 +1024,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bardo-national-museum-tunis-street.png",
-      "hash": "sha256:899ed32eb6f5cc0685ef7f44d5d5bdcec1760a0a6abd0372362851cc9307fe31",
+      "hash": "sha256:5c1f3865b73554d9b0ce9cdbd423253935d205bbb436fb3f8b10c58a0fced270",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:1d5d8ab9a7eddfa5fa672d5029de36557f10e809be395843cde0725438bce87a",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:ae630e3b2e2630820ef4eabc44f909a3391bf5a45b2230376515318f5fb6126f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142242,
-        "groundY": -10,
+        "triangles": 142350,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1068,23 +1075,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bardo-national-museum-tunis-closeup.png",
-      "hash": "sha256:a0cadc1dd261254b85e38c9cefe330df15abae1d285521ab1d6863d651c5099b",
+      "hash": "sha256:01af0d3c7eff9c90eca8b4c7bfe68cd18a893a4e1eaf867d3a6954297add91d4",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1119,23 +1126,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cd6876a8a698f4c33e89552cad39a48d097bb1c2ae2de33417a14399e9e8e58a",
+      "hash": "sha256:195f1ad71c5635abf7f7e62e8ab1bf6badc238bc528435da8f2324cdba4987a8",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:65a84643fbd418b04337caa4029d310c07fb0fdfdd7177e9d3673177b4f5ebd1",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:e979f4377fd6ca97e64a38fcd081a367f0ef0c0af4dddecdd1dbf3601e823647",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 137646,
-        "groundY": -10,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1170,23 +1177,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:06c09ab1aee738cb8133e9f8d9d44165aac498f3bf990c6e968eab82c83bd7e9",
+      "hash": "sha256:90e50eaa98412440d94afd32894676fea20fc5b83b20ae6c594b6b08f35aa2fe",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:07d4352479123cf84c497c399b1287a1efda4336904247db234679f24211128e",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:be9c0d8ff52018b83a875f1ae41d0a2206f3e40a375a34d8a8df1c928d707664",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139506,
-        "groundY": -10,
+        "triangles": 139578,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1221,23 +1228,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:430c17fc77206e5364d08cfabfdfa6523fb5bf07f95816d0cba6624c17bb0382",
+      "hash": "sha256:8d97fd566f02bc2f4db583419087d5fe39fc684ffc1224b64c3fd0c943855388",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:1d5d8ab9a7eddfa5fa672d5029de36557f10e809be395843cde0725438bce87a",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:ae630e3b2e2630820ef4eabc44f909a3391bf5a45b2230376515318f5fb6126f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142242,
-        "groundY": -10,
+        "triangles": 142350,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1272,23 +1279,23 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3e8a8f2e13e46413c1cd7e45ebe210422f351d85871ec0172be8ccc4e4d8205e",
+      "hash": "sha256:5280fb879117350edff63aa6c63a118e40c47c1af73a34e4d37570defc27201c",
       "state": {
         "assetId": "molen.worldgen.structure.bardo_national_museum_tunis",
-        "runtimeHash": "sha256:a16fe782a5e356e397181344fbf271335604e18d7595d1dff80ef1f2c91b978d",
-        "lodHash": "sha256:b1c356ca0cd17e7c5aac14ca59922ab72dc19163f7f5e8961b9d320add85964c",
+        "runtimeHash": "sha256:f47c9e2b437bcae625ae96f95fda225948ca8cdb71c546af879414bc3db99865",
+        "lodHash": "sha256:22c3d670cd7cd2f80403f52789afd49635efbed591fc933d7f8b99c0b6b9088e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 143202,
-        "groundY": -10,
+        "triangles": 143346,
+        "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/sn/snx/bardo_national_museum_tunis/terrain-review.height.png"
@@ -1323,7 +1330,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

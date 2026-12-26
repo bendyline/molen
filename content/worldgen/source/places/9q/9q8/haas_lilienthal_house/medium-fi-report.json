@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.haas_lilienthal_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-    "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc"
+    "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951"
   },
-  "sourceHash": "sha256:dd41ee5164956e9cef8ff07f3130cf1e464fbf9a8a805a9cccc0dcf0c6923cee",
-  "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:2587f93eb043bbffce33c0e20c47345a892b6acc2b82c8c263641338a53c8a9e",
+  "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
-      "bytes": 73836,
-      "gzipBytes": 17958,
-      "triangles": 878,
-      "cpuBytes": 66504,
-      "gpuBytes": 66504,
+      "hash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
+      "bytes": 78068,
+      "gzipBytes": 18308,
+      "triangles": 924,
+      "cpuBytes": 70740,
+      "gpuBytes": 70740,
       "errorMeters": 0.49,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
-      "bytes": 154780,
-      "gzipBytes": 39412,
-      "triangles": 1948,
-      "cpuBytes": 147444,
-      "gpuBytes": 147444,
+      "hash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
+      "bytes": 176240,
+      "gzipBytes": 43888,
+      "triangles": 2210,
+      "cpuBytes": 168888,
+      "gpuBytes": 168888,
       "errorMeters": 0.23,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:124fb2bcb753123d05b5f8906749e4e0e7ce03bd3a4c43062036b10db8404364",
-      "bytes": 248960,
-      "gzipBytes": 64111,
-      "triangles": 3170,
-      "cpuBytes": 241608,
-      "gpuBytes": 241608,
+      "hash": "sha256:35224211013babf588b65440f77ff5c7018dc8d540c575d13727dcffe1df5e77",
+      "bytes": 292868,
+      "gzipBytes": 73885,
+      "triangles": 3720,
+      "cpuBytes": 285516,
+      "gpuBytes": 285516,
       "errorMeters": 0.084,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
-      "bytes": 262784,
-      "gzipBytes": 68062,
-      "triangles": 3362,
-      "cpuBytes": 255432,
-      "gpuBytes": 255432,
+      "hash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
+      "bytes": 306700,
+      "gzipBytes": 77665,
+      "triangles": 3912,
+      "cpuBytes": 299340,
+      "gpuBytes": 299340,
       "errorMeters": 0.031,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cb706ebccfc4a26306320c85d03c38b97fc6510e7dfb239d704189d4430944f7",
+      "hash": "sha256:47f739ad1b289001781f9ec52bcaf5771f800578405e3dc2058bfa5a11fb1fef",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -116,12 +123,12 @@
         "position": [
           38.6183,
           29.75,
-          69.8036
+          66.5998
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c49930a8ff86998071936123bcf22e08c78d4b7bf8d3e8e3f63e9bf5c8c0873a",
+      "hash": "sha256:00869b0fb55eca8c174cf48450fc54d975195c3e59eab99f5b8766fcd54cc462",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -160,12 +175,12 @@
         "position": [
           38.6183,
           29.75,
-          69.8036
+          66.5998
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4f64c595f805613e032e57b976b556b8dea35afed2f7b9824858ca3d5ecea365",
+      "hash": "sha256:763dc809bb0cb4cc8be327464a3100dbdaf7a3057cefdbe2c1d830abad720143",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -204,12 +227,12 @@
         "position": [
           38.6183,
           29.75,
-          69.8036
+          66.5998
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:01858724ac2101c54717289cbe7de765735f13cbc8b0514a50add933c4dde133",
+      "hash": "sha256:b3c3ca7bc0e61d319b7fc807458a57d782664ff2f94916b4f5ee45d248aac772",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -248,12 +279,12 @@
         "position": [
           38.6183,
           29.75,
-          69.8036
+          66.5998
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:22768754ecf298835585680dbd257f162bbcdabab32e8594d1a767e1eca9ad70",
+      "hash": "sha256:5c7347e8a82cb361624d275dcb26766a83a93fd283bcdbbd8ccac75e43ce09a7",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40958,
+        "triangles": 41220,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -292,12 +331,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4083b26431d691cdc2fb5f9633b0e0e7d68728b2308db131d66e7d8fa40ffb6a",
+      "hash": "sha256:4b220a5c672c46cfc97741eb795029ca40dd554d4ccff04627617bdc17f2d79d",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40958,
+        "triangles": 41220,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -336,12 +383,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:879eb74b085d95216d24ee0748f92228c1bb0c7d9b7a2135f79edffd2bcf5f5a",
+      "hash": "sha256:2250f6fddb2dfe1101b759ebeda80b069ca9505a7c7c4521ae21c8f44832db6e",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40958,
+        "triangles": 41220,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -380,12 +435,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e43c5caad9692f5ddd29339397e068a26d2f4bfeb02942f080f635715a27f4dc",
+      "hash": "sha256:0e5af5ab4d0ed481f957501c2edc3bc21857ff2c55877dcf8a2fd6424073cd9f",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40958,
+        "triangles": 41220,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -424,12 +487,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c4c987acf598439e14c7099909707ba488bba3ba653ee12fdf6157dc0a896111",
+      "hash": "sha256:fb6a3cee2950aad19dc4099898fb4153179698bee2181ee5b7aedc2026f62a89",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39888,
+        "triangles": 39934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -468,12 +539,12 @@
         "position": [
           162.7183,
           92.65,
-          284.8536
+          281.64979999999997
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4409794f20916ed32065e36141784349cbec05f7367cb8f6eea508158dbdc09f",
+      "hash": "sha256:4dae60db84f0cfe12c9c06c91db88ef2c79715ad4f89038b469f7b7f806bd065",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39888,
+        "triangles": 39934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -512,12 +591,12 @@
         "position": [
           162.7183,
           92.65,
-          284.8536
+          281.64979999999997
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:46e92bb13e894f4d2a128cdcad337b8b25a5b7d97722f3d9b1563bf0cbe47d8e",
+      "hash": "sha256:0e786d85bd66ead5f13465956f225a1df12fe547318f437d66e7e6172422843d",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39888,
+        "triangles": 39934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -556,12 +643,12 @@
         "position": [
           162.7183,
           92.65,
-          284.8536
+          281.64979999999997
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:822c1ebfcc720228dc2995421c55d797ee07b37ad276f32aa6799939a0427057",
+      "hash": "sha256:67b2c1ccf7a360a52f462773a3332bdfb7d9449c4072718efe951f0b85190dcf",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39888,
+        "triangles": 39934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -600,12 +695,12 @@
         "position": [
           162.7183,
           92.65,
-          284.8536
+          281.64979999999997
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fde1084e42bebea23079b6f01a6708f76caedc97982c35c3a0934090c02d302f",
+      "hash": "sha256:78a78574f3c240710be99732867a7a2f5e9dcec07f58bd1d517a3e4eba066b94",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33648,
+        "triangles": 33694,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -644,12 +747,12 @@
         "position": [
           162.7183,
           92.65,
-          284.8536
+          281.64979999999997
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/franklin-porch-stairs-and-turret.png",
-      "hash": "sha256:6d0acb5031d65f3259418fab30a13c025bd65bb50a9fcc651cc9c6e8af065e4e",
+      "hash": "sha256:1ac3017d788981cd4c863ab393c141a1f3ff35a11b234d8f7fb82bae678b6444",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-gables-and-chimney.png",
-      "hash": "sha256:6df030c17307428ae995ed239cacdb7124051d89390f6047c2225ffb0e17ebff",
+      "hash": "sha256:63a324a8599f2801ce3394dd5e5f92c2b051926551cd779254f944aa0a495427",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-guest-wing-and-roof-plan.png",
-      "hash": "sha256:801159ba07a27732967f1f488ca3e11705eba8c8b27934a19577224883dad7bc",
+      "hash": "sha256:39eaa714ec7c3d6b7f4a31de5b4004bfd06136c918e125fce5515c07e521b331",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-haas-lilienthal-skyline.png",
-      "hash": "sha256:bea61ed9331868ece9b232887f396e0e84a3bc549314ecd5a5df74793b3dd47c",
+      "hash": "sha256:cd2355882b51a91060f9de2015a01d90d2114106b032fb7798b072f8b89d952a",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39888,
+        "triangles": 39934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-haas-lilienthal-district.png",
-      "hash": "sha256:9d17c7feca61a35f15314d3bfb3f5762b12dd5f2115aa87e513f6c879fa14ac5",
+      "hash": "sha256:5490ea801e2419204f14ae863924a4cddf05722087d6e17a4d96e68b62344ec1",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40958,
+        "triangles": 41220,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-haas-lilienthal-street.png",
-      "hash": "sha256:7a9bb5d59ffa4354c690068a1a3be7b0ac1d65d892507df2e9e32b941029022b",
+      "hash": "sha256:6143cbf737e2134a16df0c5bb251c775c4ba30fe6b1c3be60f75811c3e801554",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:124fb2bcb753123d05b5f8906749e4e0e7ce03bd3a4c43062036b10db8404364",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:35224211013babf588b65440f77ff5c7018dc8d540c575d13727dcffe1df5e77",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42730,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-haas-lilienthal-closeup.png",
-      "hash": "sha256:c837b3ffcbbb2d87e58e23a586307290acc69edeaf5712f3485346c0083c869b",
+      "hash": "sha256:ae27023b0548727f88b5a893a6a152b7b327fa45bd9e70ecc68df88a6b5c0174",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1647e4331f20ea108b7d1297f0968494001ed38ef8eb2ec3758a488df38b7ccf",
+      "hash": "sha256:f53ed8d21ec370159d9e2a0bd810ad820e8b3fca6bec01d9f2048bf66098ede0",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:f0248acc8cefe0693a70423e63d30fc91e0bb986db763c24667daf9f095da9ae",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:c24cff4986859fa3fc81cdcd3c5d554dd9735b408bafa850bc36f134fa917ccc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39888,
+        "triangles": 39934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -996,12 +1163,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4083b26431d691cdc2fb5f9633b0e0e7d68728b2308db131d66e7d8fa40ffb6a",
+      "hash": "sha256:4b220a5c672c46cfc97741eb795029ca40dd554d4ccff04627617bdc17f2d79d",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dfe237f643c97fccf30440338678987edb50ece2d75624c20347207980b2494e",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:abc086c9bcd6a401296d7cdfab4e2936cc641dca19f8e62ad0768dd138e702a3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40958,
+        "triangles": 41220,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -1040,12 +1215,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5d938365d64fb3130eb722d44b1240840be0755bf7b89e898cb3828196918f85",
+      "hash": "sha256:396dcdb9113c9a469cbce2d86cfc9d41f56107180c207de13d0ffc70c87c30a8",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:124fb2bcb753123d05b5f8906749e4e0e7ce03bd3a4c43062036b10db8404364",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:35224211013babf588b65440f77ff5c7018dc8d540c575d13727dcffe1df5e77",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42730,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -1084,12 +1267,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f549e02e5a745bdc0e7d07401a62a54143d2707e17ced5d9086e8040c27cdf2d",
+      "hash": "sha256:6af497cf67f93fa43dba32c5c7d63b7f57df3edfe9502e5b62cff31dac26950b",
       "state": {
         "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-        "runtimeHash": "sha256:2fde5b10c821fa7c65e07bda463e2594f435f46171c1db49c80feec27e5713fc",
-        "lodHash": "sha256:dca12a63a913003745e237478b6dd8289be40146854a9b9d07faa90d65f6fd37",
+        "runtimeHash": "sha256:64a9ee0a6790c0e1f0c99ea66521d16501fba7da72571384404ffd175259c951",
+        "lodHash": "sha256:3501aa1b02c421f2ce7ba338faac925324209fdbc8f3f49fd6b08805a4e83e3a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42372,
+        "triangles": 42922,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/haas_lilienthal_house/terrain-review.terrain.json",
@@ -1128,12 +1319,12 @@
         "position": [
           80.2683,
           60.349999999999994,
-          142.0536
+          138.8498
         ],
         "lookAt": [
           -2.1817,
           17,
-          -0.7464
+          -3.9502
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -2.1817,
+          7.65,
+          -3.9502
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

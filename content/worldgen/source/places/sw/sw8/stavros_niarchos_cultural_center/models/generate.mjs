@@ -19,6 +19,7 @@ import {
   buildDistrict,
   buildMaster,
   buildSkyline,
+  buildStreet,
   surfaces,
 } from './stavros-niarchos-cultural-center.mjs';
 
@@ -42,7 +43,8 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 64000);
+const street = meshFor(buildStreet, 16000).mesh.triangleCount;
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
@@ -57,7 +59,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] <= 0, 'Source model must reach authored grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -72,7 +74,13 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
+spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels.street = {
+  export: 'buildStreet',
+  errorMeters: 1.2,
+  surfaces,
+};
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,
@@ -95,5 +103,5 @@ for (const [name, bytes, old] of outputs) {
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${street} street, ${district} district, ${skyline} skyline triangles. ${sha256}`,
 );

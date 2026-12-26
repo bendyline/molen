@@ -24,4 +24,4 @@ Qualla-first38families/zero conflicts previously screened. Reused exact already-
 
 All four LODs retain whole body/full roof/ridge/all walls/base/gables/pilasters/window-roller panels/closed entries. Higher LODs restore mullions/frames/gutters/flutes/corrugation. Parent Pier2 ensemble unfinished; accepted neighboring assets preserved.
 
-Build: `node content/worldgen/source/places/ws/wsj/dayi_c8_south_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3982 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/dayi_c8_south_warehouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3998 triangles; 5 materials; no embedded photographs.

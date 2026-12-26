@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.central_embassy_bangkok",
+  "inputHash": "sha256:f94fd0e230cb41b13b5a27c621e47c51c9921e7a1c5baf71e543d7e3f8b7b70a",
+  "sourceHash": "sha256:2b9d5b415a9fbe8f590204d516f18c97df5b338211ccb3ab6384fbe38bcef23d",
+  "runtimeHash": "sha256:12a77b853ecf8ee4c44b7ce7c4c9c2af434104f989567a9f3a3322c751fa9edc",
+  "placementHash": "sha256:16757a1701d718636fc59828c8c7467ef83bbacd9d58ea2a51b2944932ee5c46",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bangkok.central.embassy",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bangkok.central.embassy",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -11.5,
+    "baseElevation": 8.15,
+    "groundAtAnchor": 8.1,
+    "siteGrades": [
+      "Central Embassy Bangkok, Phloen Chit Road and forecourt"
+    ],
+    "planM2": 10232,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/244115004",
+          "id": 35184616203836,
+          "areaM2": 10061,
+          "covered": 1
+        },
+        {
+          "osm": "way/536840064",
+          "id": 35184908928896,
+          "areaM2": 1250,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184555965737,
+        "osm": "way/183876905",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.2,
+      "gapP95": 0.05,
+      "gapMax": 0.05,
+      "zeroMin": -0.15,
+      "zeroP50": 0.05,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.15,
+      "groundAtAnchor": 8.1,
+      "gapP50": -5.2,
+      "gapMax": 0.05,
+      "zeroMin": -0.15,
+      "zeroP50": 0.05,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan and direction are right: overlap 0.98 with the mapped outline, 0.4 m between the centers, the long front on Phloen Chit Road and nothing generic left inside. The ground is mended: a site grade holds the lot, the forecourt and Phloen Chit Road before it level at 8.1 m, 5 cm under the pavement of the model, on both terrains; only the northwest corner is 0.15 m higher. Before, the ground climbed to 7 m above the pavement at the entrance and covered the bronze wing at the east end with 14 to 15 m. No part of the rim hangs in the air; the walls reach 5.2 m into the ground. The mapped footway through the plan is a raised walk. The real street lies at about 1.6 m; the whole quarter stands too high in the elevation data, and the site follows the street before the west half."
+}

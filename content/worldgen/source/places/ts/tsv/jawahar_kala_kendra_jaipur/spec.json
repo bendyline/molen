@@ -6,182 +6,312 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 75.8091,
-    "latitude": 26.8762
+    "longitude": 75.8091413,
+    "latitude": 26.8763371
   },
-  "visualBrief": "Correa’s low red sandstone arts center uses a nine-square mandala plan with an open central court, flanking roof cylinders and an offset entrance court.",
+  "visualBrief": "Low arts center made of eight walled squares, each about 31 m wide, around an open central court. The outer walls are 8.4 m high, clad in red sandstone slabs under a pale coping, and step down twice toward every corner. The ninth square is turned by about sixteen degrees and stands apart beyond the entrance garden, where a pale stepped gate carries nine white squares. Inside lie a round stage on a lawn with irregular stone tiers, a lane between red studios with a square tower, a crescent-shaped court, a court under a slatted roof with a curved glass front, and a round hall under a shallow dome.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional road approach through the displaced entrance square.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the garden and Jawaharlal Nehru Marg, to the east; +X points north",
+    "origin": "Middle of the central court at the level of the entrance"
   },
   "sourceFacts": {
-    "designYears": [
-      1986,
-      1992
-    ],
+    "modelTopMeters": 15.1,
+    "wallHeightMeters": 8.4,
+    "squares": 9,
+    "squareSideMeters": 30.6,
     "architect": "Charles Correa",
-    "squareOrganization": 9,
-    "centralCourt": true,
-    "displacedSquares": 1
+    "designed": "1986 to 1992"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://charlescorreafoundation.org/2022/02/23/jawahar-kala-kendra/",
-    "https://culturenow.org/site/5e5c42ce-25aa-474e-921e-f9844478ae82",
-    "https://architect-atlas.com/buildings/jawahar-kala-kendra-jaipur/",
-    "https://jkk.artandculture.rajasthan.gov.in/content/ArtandCulture/en/jawahar-kala-kendra/ContactUs.html",
-    "https://whc.unesco.org/en/documents/176277",
-    "https://whc.unesco.org/document/123790"
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_26.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_20.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_19.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_18.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_17.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:JKK_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:JKK_18.jpg",
+    "https://www.openstreetmap.org/way/1146531080",
+    "https://charlescorreafoundation.org/2022/02/23/jawahar-kala-kendra/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      75.8091,
-      26.8762
+      75.8091413,
+      26.8763371
     ],
-    "heading": 1.63,
+    "heading": 1.3336,
     "groundModelY": 0,
-    "source": "https://architect-atlas.com/buildings/jawahar-kala-kendra-jaipur/",
+    "source": "https://www.openstreetmap.org/way/1146531080",
     "sourceDocument": "site-reference.json",
-    "note": "Architect Atlas publishes a representative location for the complex. The approximate frontage heading follows the road approach and plan organization. The displaced entrance module and grouped squares require survey verification before activation."
+    "note": "Three sides of the mapped outline (OpenStreetMap way 1146531080) and the plan panel photographed in the foyer. The turned square of the panel falls within about three meters of the mapped one."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/ts/tsv/jawahar_kala_kendra_jaipur/models/jawahar-kala-kendra.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.6,
         "surfaces": {
-          "sandstone": {
+          "stone": {
             "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.97
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
           },
-          "pink": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
             "roughness": 0.92
           },
-          "lime": {
-            "slot": "foundation",
-            "graph": "plaster_lime",
-            "roughness": 0.94
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
-            "graph": "plaster_lime",
-            "roughness": 0.96
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.92
           },
-          "reveal": {
-            "slot": "wall",
-            "localRef": "palette:#ffffff",
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "metallic": 0,
             "roughness": 0.94
+          },
+          "lawn": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glass and dark openings",
+            "roughness": 0.5
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "lawn": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glass and dark openings",
+            "roughness": 0.5
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "coping": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "lawn": {
+        "slot": "foundation",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.97
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Glass and dark openings",
+        "roughness": 0.5
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model represents the original core organized around the open courtyard. Ancillary facilities, street furnishings, later art installations and the landscaped campus remain separate.",
-    "The plan organization is architect-sourced. Module span, wall height, entrance bearing and levels are visual estimates."
+    "Roofs, room heights behind the walls and the theater are not shown in open photographs; they are plain by rule.",
+    "Small windows in the outer walls and the windows of the inner courts follow the kind seen in the photographs, not their exact places.",
+    "The gate stands at a distance read from one photograph, uncertain by about five meters.",
+    "Paintings, signs, lawns and paths outside the walls are left out."
   ],
   "qaCameras": [
     {
-      "name": "open-courts-aerial",
+      "name": "garden-gate-and-entrance",
       "position": [
-        103,
-        122,
-        108
+        31.5,
+        1.8,
+        84
       ],
       "lookAt": [
-        5,
-        0,
-        7
+        31,
+        4,
+        20
       ],
-      "fov": 50
-    },
-    {
-      "name": "entrance-walls",
-      "position": [
-        64,
-        13,
-        86
-      ],
-      "lookAt": [
-        28,
-        3,
-        36
-      ],
-      "fov": 49
+      "fov": 62
     },
     {
       "name": "central-court",
       "position": [
-        2,
-        25,
-        23
+        12.4,
+        2.4,
+        0.6
       ],
       "lookAt": [
-        0,
-        2,
-        0
+        -15,
+        3.2,
+        -0.6
       ],
-      "fov": 70
+      "fov": 72
     },
     {
-      "name": "opposite-roofs",
+      "name": "lane-of-the-studios",
       "position": [
-        -81,
-        72,
-        -109
+        -27,
+        2,
+        2
       ],
       "lookAt": [
-        0,
-        1,
-        0
+        -21.5,
+        6,
+        -7
       ],
-      "fov": 51
+      "fov": 74
+    },
+    {
+      "name": "court-with-three-openings",
+      "position": [
+        44.2,
+        2.6,
+        -3.6
+      ],
+      "lookAt": [
+        32,
+        3.8,
+        -16
+      ],
+      "fov": 74
+    },
+    {
+      "name": "squares-from-above",
+      "position": [
+        70,
+        62,
+        96
+      ],
+      "lookAt": [
+        8,
+        0,
+        6
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    92.68962860107422,
-    10.34000015258789,
-    104.38961410522461
+    125.69779968261719,
+    19.300000190734863,
+    105.89788055419922
   ],
   "actualBounds": {
     "min": [
-      -43.650001525878906,
-      0,
-      -43.650001525878906
+      -46.75,
+      -4.199999809265137,
+      -46.75
     ],
     "max": [
-      49.03962707519531,
-      10.34000015258789,
-      60.7396125793457
+      78.94779968261719,
+      15.100000381469727,
+      59.14788055419922
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -189,13 +319,18 @@
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "foundation",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3208,
-    "vertices": 6336,
-    "materials": 5,
-    "bytes": 269840,
-    "sha256": "sha256:56abb830c0a901d7de0e74ba984798b1f42c0559389c84abfa0b4da8f5537fd0"
+    "triangles": 33287,
+    "vertices": 70849,
+    "materials": 6,
+    "bytes": 2953732,
+    "sha256": "sha256:86438b96d9e35f65d7a176fb0f037b5bc35b6fb66a06dcff11ca0c0466940d41"
   }
 }

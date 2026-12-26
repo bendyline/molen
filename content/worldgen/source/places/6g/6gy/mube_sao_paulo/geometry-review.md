@@ -1,7 +1,11 @@
 # MuBE geometry review
 
-The registered pier walls carry a 60.81 × 11.99 m board-formed concrete canopy over gridded sculpture courts. The open-air theater has six broad seating steps. The lower Rua Alemanha court has a pale mosaic floor, dark shallow basin and recessed glazing. The upper court meets Avenida Europa beside the triangular reflecting basin and the two planted areas. [Published site and section](https://arquimuseus.arq.br/w/wp-content/uploads/2020/11/2020-11-15-paula-zasnicoff-duarte-cardoso-da-silva.pdf#page=86)
+The beam is the mapped roof, 60.81 by 11.99 m. Its top stands 7.41 m and the upper terrace 3.02 m above the arrival court, as the city heights in OpenStreetMap give them, and photographs of the doors, railings and stage agree. An earlier version had the terrace at 7.4 m and the beam at 12.3 m to follow the coarse terrain. [Open sources](reference-rights/open-review.md)
 
-The exact exterior model and both thresholds passed four settled views in World Explorer. Modeled planting represents the principal garden beds. Terrain elevations describe the fitted scene and the architecture dimensions follow the published drawings and named OSM geometry. [Native placement review](native-placement-review.json)
+- **Arrival court:** light mosaic at the Rua Alemanha level, with a walkway that narrows to the doors between the stage and the terrace wall.
+- **Stage:** dark slabs 1.7 m above the court, with seven broad steps up to the terrace and a trench along the east side.
+- **Upper terrace:** dark slabs, retaining walls of board-marked concrete, the triangular pool and the ramp along the street.
+- **Carp pool:** a sunken strip of water between the ramp and the terrace wall, with papyrus, slabs, a band of gallery windows and the west pier standing in it, flush with the end of the beam. The strip lies inside the museum's own lot, up to 2 m from its west border.
+- **Railings:** two rust-brown bars on posts along every open edge.
 
-Skyline, district, street and close-up contain 424, 844, 1084 and 1084 triangles. Source `sha256:96e25bcb9406657b1b6209f4530486d1a30230aba28ac598904d5559cdac2bb0`. Runtime `sha256:ff0adfaf82c32522455c6693356a1430dfdcb58a6426f5a588f9a49cff8a29ca`.
+The generic trees of the earlier version are gone; they stood where no source showed them.

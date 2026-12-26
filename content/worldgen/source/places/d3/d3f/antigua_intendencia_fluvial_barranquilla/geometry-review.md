@@ -1,16 +1,27 @@
 # Antigua Intendencia Fluvial geometry review
 
-The two-storey building and its portico sit inside retained W676847544, independently confirmed by the named point. The broad balcony front faces Caño de las Compañías across the promenade, retaining the canal, public paths, roads and Transmetro. The closest mapped footway centerline clears by 5.21 m and Avenida Carrera 46 by 11.51 m. The 13 footing checks lie 0.74–1.71 m below ordinary displayed terrain. The front step clears the terrain by 0.34 m.
+The model was drawn again on 24 December 2026 from four open photographs. The version before it was 9.1 m high with a flat roof line, seven narrow bays and round columns; the photographs show five wide bays, a parapet and a steep roof with its ridge at about 14 m.
 
-The glazed bays, balcony detailing, lime-render colors and roof pitch are approximate medium-fi estimates. The rear ground is higher than the canal-facing threshold in the standard PMTiles and the review reflects the retained effective zoom-13 terrain.
+## Measures
 
-All four runtime levels preserve the pale-blue rendered exterior, white pilasters and cornices, red hipped roof and balcony above the four-column entry. Two shared-material views verified plaster, clay-toned tile, ashlar, window wood and painted metal. The footprint and site measurements use the ordinary retained PMTiles data.
+Sixty points in two photographs (plaza front, 2014, and south corner, 2020) were solved together for both cameras, the depth of the body and all heights. The mapped length of 21.9 m gives the scale. The mean error of the points is about 3 pixels.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 642 |
-| district | 1950 |
-| street | 4490 |
-| closeup | 4680 |
+| Part | Height or size |
+| --- | --- |
+| Belt between the floors | 4.9 m |
+| Top of the cornice | 9.3 m |
+| Parapet | 10.3 m, raised middle 10.7 m |
+| Ridge | 14.0 m |
+| Body | 21.9 m by 16.4 m |
+| Canal portico | 6.6 m wide, 2.5 m deep |
 
-Source sha256:80415c21b163230f0044eeadc53941e9d603892eeda0d6217c26f7420a00e7c3. Runtime sha256:34ee2bf1a01509f368a06a2292a0f0117159ae379d0da4336165c21c927d2d02.
+## Parts
+
+- Long fronts: two windows, middle bay, two windows. Barred openings with a pierced panel and a hood below, paned windows with sill and hood above.
+- Canal front: pairs of square pillars on pedestals, entablature with sunk blue fields, balcony with balusters, tall narrow lights beside the balcony door.
+- Plaza front: blue porch with the way in on the left and an open window on the right, balcony with small windows beside its door.
+- Short sides: door with a small balcony between two windows.
+
+## Placement
+
+The rectangle of W676847544 (18.7 m deep) fits the body and the canal portico together. The porch toward the plaza stands 1.4 m outside it. Walls reach 1.9 m under the plinth. The earlier [placement evidence](native-placement-review.json) describes the version before this one.

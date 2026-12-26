@@ -108,6 +108,7 @@ await emit('spec.json', {
     ...(frame.datum ? { datum: frame.datum, elevation: frame.elevation } : {}),
   },
   fidelityTarget: 'medium-fi',
+  ...(meta.mediumFiContext ? { mediumFiContext: meta.mediumFiContext } : {}),
   fidelityStatus: meta.fidelityStatus ?? 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,

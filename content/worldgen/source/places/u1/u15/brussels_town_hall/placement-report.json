@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.brussels_town_hall",
+  "inputHash": "sha256:1a05ca0ad58cb7f5b8e398e704a53e098e5c7e73c0740b92e4bfda1394a367b9",
+  "sourceHash": "sha256:1bdc3e4114dd5ab42d79215635d9221eb2ee05aa7e219d3b04e604729cec96f0",
+  "runtimeHash": "sha256:12b682596f16417735131f138c9aebf66bfa58cab4a22f6d71296e3bdd9c37d9",
+  "placementHash": "sha256:719a08140cad15bd673a8395593ac209c52055fb036700b73717b62e49b6d71c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "brussels-town-hall",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "brussels-town-hall",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 30.03,
+    "groundAtAnchor": 31.59,
+    "siteGrades": [],
+    "planM2": 2696,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.968,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1228487152",
+          "id": 35185600575984,
+          "areaM2": 1433,
+          "covered": 1
+        },
+        {
+          "osm": "way/13494346",
+          "id": 35184385583178,
+          "areaM2": 1332,
+          "covered": 1
+        },
+        {
+          "osm": "way/23770973",
+          "id": 35184395859805,
+          "areaM2": 1060,
+          "covered": 1
+        },
+        {
+          "osm": "way/721672322",
+          "id": 35185093761154,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "way/1228487154",
+          "id": 35185600575986,
+          "areaM2": 61,
+          "covered": 1
+        },
+        {
+          "osm": "way/1284891363",
+          "id": 35185656980195,
+          "areaM2": 59,
+          "covered": 1
+        },
+        {
+          "osm": "way/1284891362",
+          "id": 35185656980194,
+          "areaM2": 55,
+          "covered": 1
+        },
+        {
+          "osm": "way/1228487153",
+          "id": 35185600575985,
+          "areaM2": 37,
+          "covered": 1
+        },
+        {
+          "osm": "way/721672319",
+          "id": 35185093761151,
+          "areaM2": 33,
+          "covered": 1
+        },
+        {
+          "osm": "way/721672315",
+          "id": 35185093761147,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/721672324",
+          "id": 35185093761156,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/721672316",
+          "id": 35185093761148,
+          "areaM2": 3,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184444972149,
+        "osm": "way/72883317",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 30
+      },
+      {
+        "id": 35185435736055,
+        "osm": "way/1063647223",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 4
+      },
+      {
+        "id": 35185435736057,
+        "osm": "way/1063647225",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.29,
+      "gapP95": 0.55,
+      "gapMax": 4.1,
+      "zeroMin": -3.07,
+      "zeroP50": -1.34,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0.18
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 29.64,
+      "groundAtAnchor": 31.18,
+      "gapP50": -1.27,
+      "gapMax": 4.2,
+      "zeroMin": -3.19,
+      "zeroP50": -1.33,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0.19
+    }
+  },
+  "notes": "Both mapped halves of the town hall now go, the Gothic front (way 1228487152, 1,433 m2) and the rear wings (way 23770973, 1,060 m2), with the tower, its turrets and the two court porches, 17 mapped pieces in all. The model has all of them round the open court, overlap 0.97, centers 0.1 m apart; the guild houses and the streets around stay. The red dots in the court are the undersides of the two porches. The base is the fault: the floor lies flat at 30.03 m and has no foundation, so 45 m of the north-west wall stand 0.35 to 0.63 m above the street, while the square in front of the tower lies 0.4 to 2.3 m and the street in the south 2 to 3 m above the floor and covers the foot of the arcade. The regional terrain agrees. The walls need a foundation 1 m deep, and the floor would fit the square better about 1 m higher."
+}

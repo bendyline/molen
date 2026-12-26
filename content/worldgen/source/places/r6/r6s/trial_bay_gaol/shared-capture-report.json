@@ -1,18 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.trial_bay_gaol",
-  "inputHash": "sha256:ef58047023c7b0da520801f72475f4061f66baba5151bf7e98d3d0f5401153bc",
-  "sourceHash": "sha256:574cec6d2a9866d17bc7b28e43c3fb6756853bd55fee267296b246fb25538f33",
-  "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
+  "inputHash": "sha256:376d8ddc74c93b6e18ae548b898dd6a82358ad0be14f0407a237ab2263baa879",
+  "sourceHash": "sha256:7e82d2cf9a805037dd0b02b763f650a479dc079a9678bc0d37a5ec76009cfe78",
+  "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
   "reviewGroundY": 3.536,
-  "fixtureHash": "sha256:d57b2e4eb8f22e5d875b5cc6a91c350b7f3a59e3b15b54dd2f8daafe172d6ea7",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:297a66a4870ef60bc61d6c70ac9f40fa7a6e7c3fec0c2820b6fc9f2b419c387e",
   "footprintLabel": "Whole native physical prison compound: wall and individual building/ruin controls with open yard/cell/hall voids",
-  "reflectionMode": "none",
+  "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:a8a284e779425b9f564055f1df57253051ced546582063d84b23c6a2e5dd4a77",
+  "placementHash": "sha256:ba4ff6b6a71251ddaccf9a43b27f5b93b45f52093b8c4deea491f9d23abc7134",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -30,75 +28,46 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:1bf2c1b97e399f1fde2fa7fd8277fe54b5d391c4bdaca5aada4bdca10796c101",
+      "hash": "sha256:bdb8540d91452dfedeeed22c64b5bd0ab5bc4ae524c8d08795e0087d51a7816d",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -108,80 +77,51 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:c490eb340cbc8708e7b0417bfed4bba2efdc1c5fecfdc4b8ffd0084a56229791",
+      "hash": "sha256:8952802bee76aa9bc59930185b1aff684b8f09f94ac68e7d37afc7d285372ee9",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -191,80 +131,51 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:7dce8d228a2672e8dee901bfc71dbb5783635915cc6b122fb3da0c4853f4efff",
+      "hash": "sha256:a0ef328d2fba75bd08c4e09465b9b05cb0b8bb5fbe95865b387454315e32eaf6",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -274,80 +185,51 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:44a6f0b014fe97e557d16cb6dc5d0e34f8bea14f630ce54555b6431ca87ce2a5",
+      "hash": "sha256:37f4025b27c47c782aaf71275a38ffb1bb750da3b53b9d37d4f0793ae83ffd16",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -357,12 +239,12 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/whole-west-opposite-open-cell-aisles-and-ruined-hall.png",
-      "hash": "sha256:8b38a66d4a38a64eb1cc155579ad17c067dce1c51bb3f302dd6dad5d810aceb4",
+      "hash": "sha256:a88a1f30697754faa5e7127f89ee002f04cbf7a7ef890c48f2c4e54a4e7b0957",
       "camera": {
         "name": "whole-west-opposite-open-cell-aisles-and-ruined-hall",
         "position": [
@@ -378,68 +260,39 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -449,12 +302,12 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/east-gatehouse-full-depth-arch-barred-windows-and-stepped-pediment.png",
-      "hash": "sha256:442f16a63d076f58940b4f302dfcdb7c2b4632edff2e2d9d73e8ad206766a501",
+      "hash": "sha256:f005ad77c6e14c60bb497b36759cb63d53f5bb019dd23452a191a833eff94b4e",
       "camera": {
         "name": "east-gatehouse-full-depth-arch-barred-windows-and-stepped-pediment",
         "position": [
@@ -470,68 +323,39 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -541,12 +365,12 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/roofless-cell-blocks-and-open-yard-whole-plan.png",
-      "hash": "sha256:85a63665bf40fa5bee067f849ea0b232d4d302ef9682147a0b128d5a75cfb943",
+      "hash": "sha256:3349242f9cd27d99069031f2c1fb3a0bd5c0ba572aa75197f77306e7c0c7b804",
       "camera": {
         "name": "roofless-cell-blocks-and-open-yard-whole-plan",
         "position": [
@@ -562,68 +386,39 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -633,12 +428,12 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/mess-hall-three-archways-ruined-gables-and-two-wing-junction.png",
-      "hash": "sha256:7dadf08741d29495198974bdda95f88c0a4eb2273297eb4fe03e4994247bf72a",
+      "hash": "sha256:1fe7875fe8dad09a43396f6e8b8afcdcac601588724e53011cec4bf913407e49",
       "camera": {
         "name": "mess-hall-three-archways-ruined-gables-and-two-wing-junction",
         "position": [
@@ -654,68 +449,39 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -725,12 +491,12 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     },
     {
       "path": "shots/shared/low-south-support-archaeology-and-native-enclosing-wall.png",
-      "hash": "sha256:91e61c014f3a9f1631b5abccdbc947cca0e5bf347263846768dce98abf35a9ae",
+      "hash": "sha256:82af7c8785ed086cbb173da427f87df1cfa31557facf45604563aed1460004b7",
       "camera": {
         "name": "low-south-support-archaeology-and-native-enclosing-wall",
         "position": [
@@ -746,68 +512,39 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 57798,
+        "triangles": 59922,
         "bounds": {
           "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
+            -53.623878479003906,
+            -2.9140000343322754,
             -60.707157135009766
           ],
           "max": [
             54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
+            12.836000442504883,
+            59.76661682128906
           ]
         },
         "reviewGroundY": 3.536,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "1ab257bf-f611-4b97-97d1-6389faad6bf5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7409b4b2-0a78-46fd-a03a-b8a5190003a1",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a33fc274-d171-497f-84b2-b8383305eb5d"
         },
         "loads": [
           "molen.worldgen.structure.trial_bay_gaol"
         ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -817,90 +554,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 5,
-        "renderedTriangles": 57800
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:994460b5ae4f2af87d9246386caddb2cb206c8fc4c2de6003c8df24ed61b30a9",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.trial_bay_gaol",
-        "mode": "geographic-flat-terrain",
-        "placementId": "trial-bay-gaol",
-        "position": [
-          -128,
-          0,
-          -128
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 57798,
-        "bounds": {
-          "min": [
-            -53.62385559082031,
-            3.2160000801086426,
-            -60.7071533203125
-          ],
-          "max": [
-            54.55888366699219,
-            12.336000442504883,
-            59.76536560058594
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -53.62385940551758,
-            3.2160000801086426,
-            -60.707157135009766
-          ],
-          "max": [
-            54.55887985229492,
-            12.336000442504883,
-            59.7653694152832
-          ]
-        },
-        "reviewGroundY": 3.536,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4c70a0a3-17b4-4750-8418-d3452b99fe01",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "3e51d7ad-6b2e-47b9-9054-cfeb6857861c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b591a6df-4790-4dd6-b823-049229874897"
-        },
-        "loads": [
-          "molen.worldgen.structure.trial_bay_gaol"
-        ],
-        "selectionBounds": [
-          153.06884512452515,
-          -30.878478136664555,
-          153.07152457547483,
-          -30.87617844953731
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "trial-bay-gaol",
-            "coordinate": [
-              153.0693475254084,
-              -30.878046948939996
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "trial-bay-gaol"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 6,
-        "renderedTriangles": 57800
+        "renderedTriangles": 59924
       }
     }
   ],

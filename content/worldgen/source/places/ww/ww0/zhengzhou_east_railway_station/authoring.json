@@ -1,11 +1,144 @@
 {
- "id":"zhengzhou_east_railway_station","title":"Zhengzhou East Railway Station","category":"railway_station",
- "visualBrief":"A broad symmetrical city-gate station with a sweeping silver roof and projecting lip above the central glass concourse.",
- "axes":{"up":"+Y up","longitudinal":"+X south across the West Square front","front":"+Z west toward West Square arrival","origin":"Grade beneath the mapped train-station building center"},
- "facts":{"address":"199 Xinyi Road, Zhengdong","architect":"Central-South Architectural Design Institute","openingYear":2012,"overallExtentsIncludingShedsMeters":[502,450,52.3],"roofConcept":"city gate derived from regional bronze forms"},
- "geographic":{"status":"draft","anchor":[113.77306,34.76001],"heading":-1.5707963267948966,"groundModelY":0,"source":"https://mapcarta.com/W353650869","note":"OSM way 353650869 identifies the station building, distinct from rail-stop and nearby alternate entries. +Z points west to the documented West Square, with +X south along the frontage. Exact curvature, boundary and approach elevations remain draft. Terrain tile 15/26739/13005 is absent locally."},
- "limitations":["Reported overall dimensions include the platform canopies. The main roof, outer glazing and train-shed areas are simplified exterior interpretations.","Model represents the railway station, thresholds and immediate platform sheds. Longer rail approaches, road loops and interior floors are outside the scope.","Native plaza contact, station axes and vertical fit await review."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[388,292,538],"lookAt":[0,18,0],"fov":51},
- "cameras":[{"name":"west-square-and-city-gate","position":[3,14,331],"lookAt":[0,29,202],"fov":62},{"name":"wide-roof-and-sheds","position":[-295,253,-286],"lookAt":[0,19,0],"fov":63},{"name":"central-glazed-opening","position":[122,24,270],"lookAt":[2,29,181],"fov":62}]
+  "id": "zhengzhou_east_railway_station",
+  "title": "Zhengzhou East Railway Station",
+  "category": "railway_station",
+  "visualBrief": "A gold-brown roof like an upturned pyramid, cut by dark joints into bands, with a green glass gate in the middle of each front and four red characters on its edge. Four lower wings of the same shape stand at the corners. Pale stone piers and glass carry it over a long podium with small windows; folded canopies reach out over the platforms on both sides.",
+  "axes": {
+    "up": "+Y",
+    "longitudinal": "+X south across the West Square front",
+    "front": "+Z west toward the West Square",
+    "origin": "Level of the square at the middle of the station"
+  },
+  "facts": {
+    "architect": "Central-South Architectural Design Institute",
+    "openingYear": 2012,
+    "mainBuildingOuterWallsMeters": [
+      502.7,
+      245.2
+    ],
+    "highestPointAboveSquareMeters": 52.3,
+    "platforms": 16,
+    "canopyAreaSquareMeters": 80000,
+    "storeysAboveGround": 3,
+    "roofConcept": "city gate derived from regional bronze forms"
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [
+      113.7730474,
+      34.7601809
+    ],
+    "heading": -1.51023,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/353650869",
+    "note": "Shape and heading come from the mapped station, OSM way 353650869 (郑州东站): heading is the mean of its long sides, +Z looks to the West Square and +X runs south. The middle line is that of the ground works around it, which lies 9 m north of the drawn high roof: the two drop-off roads (ways 723960143 and 723960156), the sixteen platforms, the square's paths and the published camera points of two frontal photographs agree on it within 7 m. The mapper traced a 52 m roof from the air, and high roofs lean in such pictures. Model y 0 is the square at 86.2 m, the middle of both open terrains there; platforms and tracks are the map's own."
+  },
+  "limitations": [
+    "Both fronts are modelled alike, as the two open photographs show them. The long sides under the canopies and the hall over the tracks are plain, because no open photograph of them was read.",
+    "Heights between the square and the published 52.3 m are measured in two photographs and good to about 1.5 m. The canopies' columns are generic.",
+    "Platforms, tracks and the drop-off roads are left to the map. The metro station below is outside the scope."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "preview.png"
+  ],
+  "preview": {
+    "position": [
+      330,
+      190,
+      600
+    ],
+    "lookAt": [
+      0,
+      12,
+      20
+    ],
+    "fov": 46
+  },
+  "cameras": [
+    {
+      "name": "west-square-front",
+      "position": [
+        0,
+        5,
+        440
+      ],
+      "lookAt": [
+        0,
+        26,
+        240
+      ],
+      "fov": 64
+    },
+    {
+      "name": "roof-from-the-air",
+      "position": [
+        4,
+        109,
+        580
+      ],
+      "lookAt": [
+        0,
+        30,
+        60
+      ],
+      "fov": 56
+    },
+    {
+      "name": "gate-and-name",
+      "position": [
+        34,
+        12,
+        310
+      ],
+      "lookAt": [
+        4,
+        27,
+        240
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-wing-corner",
+      "position": [
+        215,
+        16,
+        330
+      ],
+      "lookAt": [
+        92,
+        26,
+        215
+      ],
+      "fov": 52
+    },
+    {
+      "name": "platform-canopies",
+      "position": [
+        -420,
+        74,
+        310
+      ],
+      "lookAt": [
+        -110,
+        18,
+        60
+      ],
+      "fov": 48
+    },
+    {
+      "name": "drop-off-side",
+      "position": [
+        160,
+        15,
+        262
+      ],
+      "lookAt": [
+        96,
+        18,
+        180
+      ],
+      "fov": 60
+    }
+  ]
 }

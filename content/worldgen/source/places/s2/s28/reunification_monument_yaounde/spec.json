@@ -9,136 +9,204 @@
     "longitude": 11.5134,
     "latitude": 3.85249
   },
-  "visualBrief": "Two sculpted concrete spirals converge above an open stair landing and a broad stepped plinth in Yaoundé.",
+  "visualBrief": "Two concrete ramps climb clockwise around one tapering cone, half a turn apart, above a round battered podium. Each ramp keeps a sloping dark underside, a pale concrete edge, a smooth guard panel and a pebble-dashed coping, and shows the soffit of the turn above through the open gap. After a little more than two turns both run into the skin of a concave concrete spire that is pierced by a ring of tall slots and ends in a thin rod. A fluted column carries the core, four broad carved piers stand on the podium, one flight of steps leads up from each end of the garden axis, and the old man with the torch and the children stands on the path in front.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points down the main stair in the study.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z points along the garden axis to the statue and the northwest stairs.",
+    "origin": "Centre of the podium at the level of the paved ring around it"
   },
   "sourceFacts": {
-    "inaugurationYear": 1974,
+    "constructionYears": "1973-1976",
     "spiralCount": 2,
-    "approximateStudyHeightMeters": 19.4
+    "spiralTurns": 2.19,
+    "architecturalHeightMeters": 25.1,
+    "statueHeightMeters": 6.75,
+    "heightBasis": "Estimated from the pinhole geometry of open photographs and the mapped plan; no published height was found"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs and the mapped plan.",
   "referencePages": [
-    "https://www.prc.cm/files/f6/9e/cd/9e544bcc6412dfd56317bb59a4623fb6.pdf#page=25",
-    "https://commons.wikimedia.org/wiki/File:Monument_Reunification_2.jpg",
-    "https://commons.wikimedia.org/wiki/File:Monument_Reunification_spirale_%26_spirale.jpg",
-    "https://www.openstreetmap.org/way/188121375"
+    "https://www.flickr.com/photos/fischerfotos/10007623093/",
+    "https://www.flickr.com/photos/fischerfotos/10008166485/",
+    "https://www.flickr.com/photos/fischerfotos/10008325254/",
+    "https://www.flickr.com/photos/fischerfotos/10007664485/",
+    "https://www.flickr.com/photos/fischerfotos/10007981765/",
+    "https://www.flickr.com/photos/fischerfotos/10008347163/",
+    "https://commons.wikimedia.org/wiki/File:Monument_Reunification_4.JPG",
+    "https://fr.wikipedia.org/wiki/Monument_de_la_R%C3%A9unification",
+    "https://www.openstreetmap.org/way/188121375",
+    "https://www.openstreetmap.org/node/2450876088"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       11.5134,
       3.85249
     ],
-    "heading": 0,
+    "heading": -2.321,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/188121375",
     "sourceDocument": "site-reference.json",
-    "note": "The named mapped monument establishes its draft center. Heading is a model convention until matched to the physical stairs and formal garden approach."
+    "note": "The centre comes from the mapped round monument. The heading turns the front to the mapped northwest stairs and the mapped statue on the garden axis."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s2/s28/reunification_monument_yaounde/models/double-spiral.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.6,
         "surfaces": {
           "concrete": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.87,
+            "roughness": 0.92,
             "metallic": 0
+          },
+          "guard": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "paving": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.93,
             "metallic": 0
-          },
-          "rail": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.62,
-            "metallic": 0.2
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "guard": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "guard": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "paving": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior uses approximate heights and radii from photography until drawings or surveyed measurements are available.",
-    "The separate figure group, engraved text and interior exhibition are outside the tower study. Native terrace grade, stairs and geographical orientation remain pending."
+    "Heights and radii come from the pinhole geometry of six photographs and the mapped plan, not from drawings.",
+    "The carving on the piers, the statue and the stele is simplified to its masses; the round hall under the podium is not built.",
+    "The mosaic floor of the ramps and the guard's metal posts are left out."
   ],
   "qaCameras": [
     {
-      "name": "stair-and-crown",
+      "name": "main-stairs",
       "position": [
-        28,
-        15,
-        42
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 44
-    },
-    {
-      "name": "open-spirals",
-      "position": [
-        -21,
-        17,
-        -35
-      ],
-      "lookAt": [
-        0,
-        10,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "concrete-from-the-terrace",
-      "position": [
-        6,
+        4,
         2.2,
-        22
+        27
       ],
       "lookAt": [
         0,
-        10,
+        10.5,
         0
       ],
-      "fov": 54
+      "fov": 60
+    },
+    {
+      "name": "side-with-hall-entrance",
+      "position": [
+        -24,
+        2.2,
+        3
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "statue-and-spiral",
+      "position": [
+        9,
+        2,
+        52
+      ],
+      "lookAt": [
+        -1,
+        9,
+        10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "spire-and-slots",
+      "position": [
+        15,
+        20,
+        17
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 38
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    16.70233917236328,
-    19.399999618530273,
-    19.77999973297119
+    30.200000762939453,
+    27.300000429153442,
+    46.45000076293945
   ],
   "actualBounds": {
     "min": [
-      -8.35116958618164,
-      0,
-      -8.479999542236328
+      -15.100000381469727,
+      -2.200000047683716,
+      -10.75
     ],
     "max": [
-      8.35116958618164,
-      19.399999618530273,
-      11.300000190734863
+      15.100000381469727,
+      25.100000381469727,
+      35.70000076293945
     ]
   },
   "sharedSurfaces": [
@@ -159,10 +227,15 @@
     }
   ],
   "mesh": {
-    "triangles": 1552,
-    "vertices": 3386,
+    "triangles": 9462,
+    "vertices": 24476,
     "materials": 3,
-    "bytes": 142948,
-    "sha256": "sha256:d82feeff2ab9e2247f858a946b89472520d8895033f20814c697febf4d8477d3"
+    "bytes": 997128,
+    "sha256": "sha256:1891ecb2b830d07d24a5953bf43feb07b09805e50857f926a6b40eaca274bd5d"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
   }
 }

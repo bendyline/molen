@@ -6,40 +6,43 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 31.0303,
-    "latitude": -29.82903
+    "longitude": 31.0303663,
+    "latitude": -29.8289948
   },
-  "visualBrief": "Wide white bowl with an open almond-shaped tensile roof and a sweeping 340 m central arch that forks into two feet at the south entrance. Radial ties support the membrane.",
+  "visualBrief": "White oval stadium on a raised platform that stands 5 m over the northern plaza and more than 7 m over the streets on its long sides. A steel arch of 340 m rises to 106 m on one northern foot and splits in two at the south, where the bowl stands open between its legs. Cables carry a folded white membrane that rises to a row of points short of its inner edge. Tall white columns and blades with light perforated screens form the facade, higher on the long sides than over the ends. The platform runs out in a broad arm with lawns to the road bridge in the north-west, and in the south over a street to six flights of broad steps.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named stadium location anchors the oval. Local positive X follows the arch toward the north cable car end. Its split springers extend south along local negative X. Exact springer and podium outlines remain draft."
+    "origin": "Center of the mapped roof at the level of the plaza at the northern foot of the arch, 7.3 m above the sea",
+    "note": "Local +X follows the arch to its single northern foot; +Z is the seaward east side. Bowl, roof opening and arch follow OpenStreetMap relation 318673 and way 172893308."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 105,
-    "publishedArchSpanMeters": 340,
+    "publishedArchHeightMeters": 104,
+    "gmpArchHeightMeters": 105,
     "municipalArchHeightMeters": 106,
+    "publishedArchSpanMeters": 340,
+    "publishedMembraneSquareMeters": 46000,
     "opened": 2009
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
+    "https://www.openstreetmap.org/relation/318673",
     "https://www.gmp.de/en/projects/547/moses-mabhida-stadium",
     "https://www.sbp.de/en/project/moses-mabhida-stadium/",
-    "https://mapcarta.com/26907480",
+    "https://commons.wikimedia.org/wiki/Category:Moses_Mabhida_Stadium",
     "https://www.durban.gov.za/storage/Tender%20Documents/Tenders_2025/5M.28392.pdf#page=39"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      31.0303,
-      -29.82903
+      31.0303663,
+      -29.8289948
     ],
-    "heading": 1.57,
+    "heading": 1.2306,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/26907480",
+    "source": "https://www.openstreetmap.org/relation/318673",
     "sourceDocument": "site-reference.json",
-    "note": "The named stadium location anchors the oval. Local positive X follows the arch toward the north cable car end. Its split springers extend south along local negative X. Exact springer and podium outlines remain draft. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Bowl and arch follow the mapped stadium relation and the mapped arch."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,10 +57,10 @@
         "metallic": 0
       },
       "rim": {
-        "graph": "metal_perforated_square",
+        "graph": "metal_painted",
         "slot": "wall",
-        "roughness": 0.74,
-        "metallic": 0.23
+        "roughness": 0.78,
+        "metallic": 0.05
       },
       "roof": {
         "graph": "membrane",
@@ -69,7 +72,7 @@
         "graph": "metal_painted",
         "slot": "trim",
         "roughness": 0.65,
-        "metallic": 0.18
+        "metallic": 0.1
       },
       "lawn": {
         "localRef": "palette:#ffffff",
@@ -91,10 +94,10 @@
             "metallic": 0
           },
           "rim": {
-            "graph": "metal_perforated_square",
+            "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.74,
-            "metallic": 0.23
+            "roughness": 0.78,
+            "metallic": 0.05
           },
           "roof": {
             "graph": "membrane",
@@ -106,7 +109,7 @@
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.65,
-            "metallic": 0.18
+            "metallic": 0.1
           },
           "lawn": {
             "localRef": "palette:#ffffff",
@@ -122,73 +125,104 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Levels of the platform, pitch, southern steps, rim and roof follow laser passes that cross the site on a few lines; between them the shape is evened out, and allow about 1 m for the roof.",
+    "Seat colors, the upper tiers and their steps are estimates.",
+    "The street that the map takes under the southern part of the platform has no opening; the dark set-back rooms under the platform edge stand for its mouths.",
+    "The cable car, the roof lights and the plazas on the ground are not part of the model.",
+    "The perforated metal screens between the columns are drawn as closed light panels, as they look from outside by day."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "northern-foot",
       "position": [
-        305,
-        144,
-        347
+        250,
+        3,
+        -6
+      ],
+      "lookAt": [
+        120,
+        34,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "southern-legs",
+      "position": [
+        -345,
+        14,
+        70
+      ],
+      "lookAt": [
+        -90,
+        30,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-side",
+      "position": [
+        120,
+        90,
+        330
       ],
       "lookAt": [
         0,
-        41,
+        34,
         0
       ],
-      "fov": 45
+      "fov": 48
     },
     {
-      "name": "reverse-overview",
+      "name": "roof-points",
       "position": [
-        -322,
-        155,
-        -332
+        30,
+        118,
+        -190
       ],
       "lookAt": [
-        0,
-        41,
-        0
+        10,
+        48,
+        -10
       ],
-      "fov": 45
+      "fov": 48
     },
     {
-      "name": "close-detail",
+      "name": "north-west-arm",
       "position": [
-        -146,
-        20,
-        130
+        330,
+        70,
+        -330
       ],
       "lookAt": [
-        -119,
-        38,
-        53
+        120,
+        14,
+        -80
       ],
-      "fov": 45
+      "fov": 50
     }
   ],
   "size": [
-    348.3999938964844,
-    105,
-    279.9075012207031
+    588.5,
+    113.46271276473999,
+    427.8999938964844
   ],
   "actualBounds": {
     "min": [
-      -174.1999969482422,
-      0,
-      -139.95375061035156
+      -322.29998779296875,
+      -6.3627142906188965,
+      -275.79998779296875
     ],
     "max": [
-      174.1999969482422,
-      105,
-      139.95375061035156
+      266.20001220703125,
+      107.0999984741211,
+      152.10000610351562
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -209,10 +243,15 @@
     }
   ],
   "mesh": {
-    "triangles": 4554,
-    "vertices": 9108,
+    "triangles": 11615,
+    "vertices": 24327,
     "materials": 5,
-    "bytes": 385788,
-    "sha256": "sha256:48317fa3a3498722b54a40aef379948f2a8c83be16af5868ac3d8941fd14efa7"
+    "bytes": 1018428,
+    "sha256": "sha256:539731ed05c564d3f3a316d22b9665bc3176ba8f1124dd5cf25254b4ab67d9f0"
+  },
+  "mediumFiContext": {
+    "groundY": -2.65,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+    "scale": 1
   }
 }

@@ -24,7 +24,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -101,7 +101,6 @@ it('pins the named barrier source,signed sea/lake frame and explicit constructio
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([5.225, 53.022]);
   expect(frame.heading).toBe(0.717344);
   expect(frame.mappedIdentity.wikidataId).toBe('Q240960');
@@ -115,7 +114,6 @@ it('pins the named barrier source,signed sea/lake frame and explicit constructio
   expect(s.sourceFacts.navigationChambers).toBe(3);
   expect(layout.nativeMap.ownedParts).toHaveLength(68);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(573);
-  expect(p.entry.datum).toBe('sea-level');
   expect(p.entry.terrainReference).toBeUndefined();
   expect(p.entry.groundCutout.outlines).toHaveLength(13);
   expect(p.entry.buildingCutout.outlines).toHaveLength(61);

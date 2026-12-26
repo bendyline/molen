@@ -35,7 +35,8 @@ const TUFA = rgb('a08d76'),
   TUFA2 = rgb('b09c82'),
   BRICK = rgb('ac8b70'),
   RED = rgb('ab7a5e'),
-  RUBBLE = rgb('8f7c68');
+  RUBBLE = rgb('8f7c68'),
+  MEND = rgb('c0a086');
 const PALE = rgb('d3c3a4'),
   BAND = rgb('cdbd8e'),
   GRAVEL = rgb('b9aa92'),
@@ -75,7 +76,7 @@ function ring(out, slot, r0, r1, a0, a1, y0, top, n, color, topColor = color, op
 }
 
 /** A flat bay with one arched opening through it: front, back, reveals and soffit. */
-function archBay(out, F, half, y0, y1, open, spring, sill, depth, detail, color) {
+function archBay(out, F, half, y0, y1, open, spring, sill, depth, detail, color, w = 0.42) {
   const steps = pick(detail, 2, 4, 8, 14),
     head = roundArch(open, steps);
   for (const s of [-1, 1]) fbox(out, 'brick', F, s < 0 ? -half : open, s < 0 ? -open : half, y0, y1, -depth, 0, color);
@@ -90,8 +91,7 @@ function archBay(out, F, half, y0, y1, open, spring, sill, depth, detail, color)
   }
   if (detail < 1) return;
   // The surround of new pale brick round the arch.
-  const w = 0.42,
-    big = roundArch(open + w, steps);
+  const big = roundArch(open + w, steps);
   for (const s of [-1, 1]) fbox(out, 'pale', F, s < 0 ? -open - w : open, s < 0 ? -open : open + w, sill, spring, 0, 0.16, PALE);
   for (let k = 0; k < steps; k++)
     quad4(out, 'pale', F.P(head[k][0], spring + head[k][1], 0.14), F.P(head[k + 1][0], spring + head[k + 1][1], 0.14), F.P(big[k + 1][0], spring + big[k + 1][1], 0.14), F.P(big[k][0], spring + big[k][1], 0.14), PALE);
@@ -119,6 +119,8 @@ function terrace(out, detail) {
       const c = (k * 7 + i * 5) % 6 < 2 ? DRY : GRASS;
       tri(out, 'green', q[0], q[1], q[2], c);
       tri(out, 'green', q[0], q[2], q[3], c);
+      // The earth's edge reaches down behind the broken top of the ring wall.
+      if (i === 0) quad4(out, 'green', [q[0][0], q[0][1] - 1.6, q[0][2]], [q[1][0], q[1][1] - 1.6, q[1][2]], q[1], q[0], c);
     }
 }
 
@@ -173,6 +175,13 @@ function outerWall(out, detail) {
   }
 }
 
+/** Mended and bare areas of the drum seen in the photographs: angles from the entrance, bottom, top, color. */
+const PATCHES = [
+  [-32, -9, 7.2, 12.1, RED], [-56, -36, 5, 9.4, RUBBLE], [9, 40, 4.4, 8.6, RUBBLE], [18, 31, 9.2, 11.8, MEND],
+  [44, 66, 6.2, 12.3, RED], [84, 112, 8, 11.6, MEND], [150, 186, 8, 12.2, RED], [218, 246, 8.2, 11.4, MEND], [262, 288, 8, 12, RUBBLE],
+  [9, 351, 13.2, 14.05, MEND],
+];
+
 function drum(out, detail) {
   const n = pick(detail, 14, 28, 48, 96),
     a = Math.asin(3.7 / R.drum);
@@ -180,13 +189,24 @@ function drum(out, detail) {
   ring(out, 'brick', R.court, R.drum, a, 2 * Math.PI - a, -1.2, top, n, BRICK, RUBBLE, { inner: TUFA2 });
   ring(out, 'brick', R.court - 0.02, R.upper, 0, 2 * Math.PI, H.drum - 0.4, (t) => H.upper + 0.45 * wear(t + 1), n, RED, TUFA2, { inner: BRICK });
   const F = facade([0, R.drum - 0.12], [1, 0]);
-  archBay(out, F, 3.72, -1.2, 9.6, 2.15, 6.6, -1.2, 8.4, detail, BRICK);
+  archBay(out, F, 3.72, -1.2, 9.6, 1.65, 7.1, -1.2, 8.4, detail, BRICK, 0.75);
   archBay(out, F, 3.72, 9.6, H.drum + 0.05, 1.3, 11.5, 9.9, 8.4, detail, BRICK);
   if (detail > 0) {
     fan(out, 'dark', [[-1.3, 9.9], [1.3, 9.9], ...roundArch(1.3, 6).slice().reverse().map(([x, y]) => [x, 11.5 + y])].filter((p, i, q) => i === 0 || Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) > 1e-3).map(([x, y]) => F.P(x, y, -1.4)), DARK);
     if (detail > 1) for (const y of [10.5, 11]) fbox(out, 'dark', F, -1.3, 1.3, y, y + 0.09, -0.5, -0.4, DARK, { bottom: true });
   }
   if (detail === 0) return;
+  // The drum is a patchwork: smooth red mends, bare rubble low on the east, paler courses under the ledge.
+  for (const [d0, d1, y0, y1, color] of PATCHES) {
+    const m = Math.max(1, Math.round(((d1 - d0) * DEG * n) / (2 * Math.PI)));
+    for (let k = 0; k < m; k++) {
+      const s = (d0 + ((d1 - d0) * k) / m) * DEG,
+        t = (d0 + ((d1 - d0) * (k + 1)) / m) * DEG,
+        up = y1 - (y1 < 12.5 && detail > 1 ? 0.55 * Math.abs(WEAR[(k * 5 + Math.round(d0 + 360)) % 24]) : 0),
+        r = R.drum + 0.07;
+      quad4(out, 'brick', P(r, s, y0), P(r, t, y0), P(r, t, up), P(r, s, up), color);
+    }
+  }
   // Square holes of the upper ring, windows of the court wall and its pale restored band.
   const holes = pick(detail, 0, 10, 22, 22);
   for (let i = 0; i < holes; i++) {

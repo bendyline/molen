@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.zhanqiao_pier",
+  "inputHash": "sha256:d69c18961491bd9872e526bc90e126de4efc8a9109c130ec2c9cd820ed6e93a1",
+  "sourceHash": "sha256:d0328a4f7c3f496697027d7739069275630d8cd2a20626676d9f81b370d7a870",
+  "runtimeHash": "sha256:2c85cdd751c9a507baef4d39f8c37487b34186f8a572cea9761b2d94eddcaac3",
+  "placementHash": "sha256:4f9a1e23a8461181109b0c793f9843991afc8015c4fc670ce5d5594079d80ca6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "zhanqiao-pier",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "zhanqiao-pier",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 15,
+    "baseElevation": 0.99,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 2388,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.112,
+      "modelOutsideMapped": 0.89,
+      "centroidOffsetM": 145.1,
+      "buildings": [
+        {
+          "osm": "way/131985941",
+          "id": 35184504074773,
+          "areaM2": 266,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184415365079,
+        "osm": "way/43276247",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 832
+      },
+      {
+        "id": 35184415365082,
+        "osm": "way/43276250",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 32
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.38,
+      "gapP95": 0.57,
+      "gapMax": 0.72,
+      "zeroMin": -3.86,
+      "zeroP50": 0.92,
+      "zeroMax": 1.07,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1.56,
+      "groundAtAnchor": 0.12,
+      "gapP50": -4.14,
+      "gapMax": 1.21,
+      "zeroMin": -4.1,
+      "zeroP50": 1.41,
+      "zeroMax": 1.56,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "The setting takes away way 131985941 (266 m2), the mapped pavilion at the sea end, which the model shows as the double-roofed octagon in exactly this place. The pier itself is not a mapped building, which is why the overlap is only 0.112; no other building stands within the plan. At sea all is well: the seabed is drawn 0.9 m under the base and the piles and the stone head reach 3.7 m down; the marks along the bridge are its open underside. Pending for the shore end: the deck lies only 1 m over the zero level, while the ground covers the first 120 m of the causeway by 1 to 3.9 m, so the walkway comes out of the slope well away from the promenade, where the ground stands at 4.9 to 5.1 m. The deck should start near the height of the promenade."
+}

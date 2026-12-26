@@ -7,16 +7,16 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 29.948515,
-    "latitude": 31.235023
+    "longitude": 29.9486204,
+    "latitude": 31.2350491
   },
-  "visualBrief": "A gently curved six-span concrete girder across Stanley Bay with four striped ornamental towers, arched openings and tiled pavilion roofs.",
+  "visualBrief": "A straight concrete bridge with six shallow haunched spans over the mouth of a bay, on wide platforms just above the water. Two pairs of belvedere towers stand over the sidewalks: stone corners, brick fields with pointed windows, a balcony, an open arcaded loggia, a broad tiled hip roof and a spire. Stepped pylons with brick panels mark the other piers; pale posts, iron railings and twin lanterns line the deck.",
   "sourceFacts": {
-    "heightMeters": 28.75,
-    "totalRoadLengthMeters": 400,
+    "heightMeters": 31.2,
+    "mappedLengthMeters": 292,
     "mainSpans": 6,
     "typicalSpanLengthMeters": 46,
-    "widthMeters": 30,
+    "widthMeters": 29,
     "publishedGirderDepthRangeMeters": [
       1.25,
       3
@@ -25,36 +25,41 @@
   },
   "actualBounds": {
     "min": [
-      -200.01065063476562,
-      0,
-      -20.695459365844727
+      -146,
+      -5,
+      -17.649999618530273
     ],
     "max": [
-      200.01065063476562,
-      28.75,
-      24.144540786743164
+      146,
+      31.200000762939453,
+      17.649999618530273
     ]
   },
   "size": [
-    400.02130126953125,
-    28.75,
-    44.84000015258789
+    292,
+    36.20000076293945,
+    35.29999923706055
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X follows the Corniche toward Montaza with the Mediterranean on the -Z side",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+X follows the bridge toward Montaza; +Z is the beach side, -Z the open sea",
+    "origin": "Sea level under the middle of the bridge"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -64,7 +69,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -75,24 +80,24 @@
     }
   ],
   "referencePages": [
-    "https://www.ace-mb.com/acepm/project/stanley-bridge.html",
-    "https://commons.wikimedia.org/wiki/File:Stanley_bridge_on_the_corniche_in_Alexandria,_Egypt.jpg",
-    "https://www.wikidata.org/wiki/Q10975989",
-    "https://en.wikipedia.org/wiki/Stanley,_Alexandria",
-    "https://egypter.com/en/places/stanley-bridge/",
-    "https://mapcarta.com/30529118",
-    "https://whc.unesco.org/en/statesparties/eg/"
+    "https://commons.wikimedia.org/wiki/File:Stanley_Bridge_-_Alexandria.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Bridge,_Alexandria,_Jan._2019-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Bridge,_Alexandria,_Sept._2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:AlexStanleyBridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stanley_Bridge,_Alexandria,_March_2018.jpg",
+    "https://www.openstreetmap.org/way/742969464",
+    "https://www.ace-mb.com/acepm/project/stanley-bridge.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      29.948515,
-      31.235023
+      29.9486204,
+      31.2350491
     ],
-    "heading": 0.4747072374325534,
+    "heading": 0.70783,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q10975989",
-    "note": "The independently published Stanley Bridge point fixes the midpoint draft. Western Stanley and eastern bridge-area references sign the Corniche axis toward Montaza at about 62.8 degrees. These markers are neighborhood and bridge reference pins. The two portal stations and exact chord remain to be measured."
+    "source": "https://www.openstreetmap.org/way/742969464",
+    "note": "Middle and direction of the two mapped bridge sidewalks, OpenStreetMap ways 522581342 and 541674348: 292 m long, 24 m apart, 40.6 degrees north of east. The two mapped carriageways run between them."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -103,25 +108,31 @@
       "concrete": {
         "slot": "wall",
         "graph": "concrete_panel",
-        "roughness": 0.87,
+        "roughness": 0.88,
         "metallic": 0
       },
       "stone": {
         "slot": "wall",
-        "graph": "stone_limestone",
+        "graph": "stone_ashlar",
         "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.9,
         "metallic": 0
       },
       "clay": {
         "slot": "roof",
         "graph": "tile_ceramic",
-        "roughness": 0.85,
-        "metallic": 0
-      },
-      "brick": {
-        "slot": "trim",
-        "graph": "brick_stack",
-        "roughness": 0.89,
+        "roughness": 0.84,
         "metallic": 0
       },
       "asphalt": {
@@ -133,14 +144,8 @@
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.75,
-        "metallic": 0.14
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.34,
-        "metallic": 0.1
+        "roughness": 0.7,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -151,25 +156,31 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
             "metallic": 0
           },
           "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85,
-            "metallic": 0
-          },
-          "brick": {
-            "slot": "trim",
-            "graph": "brick_stack",
-            "roughness": 0.89,
+            "roughness": 0.84,
             "metallic": 0
           },
           "asphalt": {
@@ -181,14 +192,8 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75,
-            "metallic": 0.14
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.1
+            "roughness": 0.7,
+            "metallic": 0.12
           }
         }
       },
@@ -199,25 +204,31 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
             "metallic": 0
           },
           "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85,
-            "metallic": 0
-          },
-          "brick": {
-            "slot": "trim",
-            "graph": "brick_stack",
-            "roughness": 0.89,
+            "roughness": 0.84,
             "metallic": 0
           },
           "asphalt": {
@@ -229,14 +240,8 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75,
-            "metallic": 0.14
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.1
+            "roughness": 0.7,
+            "metallic": 0.12
           }
         }
       },
@@ -247,25 +252,31 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
             "metallic": 0
           },
           "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85,
-            "metallic": 0
-          },
-          "brick": {
-            "slot": "trim",
-            "graph": "brick_stack",
-            "roughness": 0.89,
+            "roughness": 0.84,
             "metallic": 0
           },
           "asphalt": {
@@ -277,14 +288,8 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75,
-            "metallic": 0.14
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.1
+            "roughness": 0.7,
+            "metallic": 0.12
           }
         }
       }
@@ -293,74 +298,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The structural part is 276 metres, plus visible shoreline approaches to fit the commonly published 400 m figure. Approach length, camber, pavilion dimensions and sea-to-deck clearance are exterior working estimates."
+    "The deck stands 10 m above the sea; this height and the tower heights are read from photographs with people and the tower width as scale.",
+    "The towers stand at the second pier from each end, as in the photographs; the published 46 m spans set their distance.",
+    "The seabed, the abutments and the undersides of the platforms are generic."
   ],
   "qaCameras": [
     {
-      "name": "bay-span-and-two-pairs-of-towers",
+      "name": "beach-side-with-tower-pairs",
       "position": [
-        -186,
-        92,
-        309
+        -150,
+        62,
+        190
       ],
       "lookAt": [
-        0,
+        -14,
         8,
         0
       ],
-      "fov": 49
+      "fov": 46
     },
     {
-      "name": "corniche-curve-and-six-spans",
+      "name": "sea-side-along-the-deck",
       "position": [
-        116,
-        141,
-        -321
+        215,
+        48,
+        -120
       ],
       "lookAt": [
-        0,
-        4,
+        20,
+        8,
         0
       ],
-      "fov": 52
+      "fov": 44
     },
     {
-      "name": "tiled-tower-and-arched-kiosk",
+      "name": "tower-pair-over-the-sidewalks",
       "position": [
-        -104,
-        15.2,
-        55
+        -126,
+        24,
+        40
       ],
       "lookAt": [
         -92,
-        19,
-        13
+        17,
+        2
       ],
-      "fov": 55
+      "fov": 48
     },
     {
-      "name": "span-depth-and-approach",
+      "name": "platforms-and-haunched-spans",
       "position": [
-        81,
-        4.5,
-        122
+        -62,
+        7,
+        58
       ],
       "lookAt": [
-        53,
-        11,
-        0
+        -30,
+        8,
+        8
       ],
-      "fov": 54
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 11264,
-    "vertices": 22384,
+    "triangles": 28842,
+    "vertices": 58180,
     "materials": 7,
-    "bytes": 945056,
-    "sha256": "sha256:1ac585a2d13f43ab4c6567f414c5ef5549eb956a608b4a8367cb95afd0d60d6e"
+    "bytes": 2444716,
+    "sha256": "sha256:61d83165237c0c5dfbda4df1c2de9282e8d1ad4120fe4f8bc9416cfade1b6ec0"
   }
 }

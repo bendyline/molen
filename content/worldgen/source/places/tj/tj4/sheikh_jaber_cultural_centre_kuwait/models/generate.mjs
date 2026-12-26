@@ -8,7 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './geometry.mjs';
+import { buildDistrict, buildMaster, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
 
 const check = process.argv.includes('--check');
 const dir = new URL('..', import.meta.url);
@@ -29,7 +29,8 @@ function encode(build, maximum) {
   return { mesh, materials: resolved, bytes: Buffer.from(encodeGlb(mesh, resolved, spec.title)) };
 }
 
-const master = encode(buildMaster, 16_000);
+const master = encode(buildMaster, 64_000);
+const street = encode(buildStreet, 16_000);
 const district = encode(buildDistrict, 4_000);
 const skyline = encode(buildSkyline, 1_000);
 const min = [Infinity, Infinity, Infinity];
@@ -47,6 +48,11 @@ if (spec.sourceFacts.architecturalWidthMeters !== undefined) {
   assert(Math.abs(max[0] - min[0] - spec.sourceFacts.architecturalWidthMeters) < 0.01);
 }
 source.files.models[0].sha256 = hash(master.bytes);
+spec.runtimeLodOverlay.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels = {
+  district: { export: 'buildDistrict', errorMeters: 2, surfaces },
+  street: { export: 'buildStreet', errorMeters: 0.8, surfaces },
+};
 spec.size = max.map((v, i) => v - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = master.materials.flatMap((material) =>
@@ -76,5 +82,5 @@ for (const [name, bytes] of Object.entries(outputs)) {
   else await writeFile(file(name), bytes);
 }
 console.log(
-  `${spec.id}: master ${master.mesh.triangleCount}, district ${district.mesh.triangleCount}, skyline ${skyline.mesh.triangleCount} triangles. ${hash(master.bytes)}`,
+  `${spec.id}: master ${master.mesh.triangleCount}, street ${street.mesh.triangleCount}, district ${district.mesh.triangleCount}, skyline ${skyline.mesh.triangleCount} triangles. ${hash(master.bytes)}`,
 );

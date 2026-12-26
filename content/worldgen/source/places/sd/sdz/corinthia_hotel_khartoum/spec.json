@@ -6,40 +6,42 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.51365,
-    "latitude": 15.6064
+    "longitude": 32.5135567,
+    "latitude": 15.6065175
   },
-  "visualBrief": "Tapered egg-like sail tower with pale outer rails, curved blue glazing, visible simplified facade loss and lower lobby wings.",
+  "visualBrief": "A rounded sail of cream bands and blue ribbon windows on a pale stone base. A dark glass slit cuts the north and south sides, a curved rib stands beside it, a blue glass collar and a cream cap close the west part, and a low hall with a leaning glass front stands on the south.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z marks the modeled river-facing elevation, approximately north."
+    "origin": "Ground under the middle of the tower",
+    "note": "Local +Z looks south to the entrance hall and the drive. Local -X looks west to the Tuti bridge, where the hotel name stands."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 85,
-    "structuralProfileLevels": 18,
-    "facadeConditionRepresented": "schematic damage observed in published 2025 and 2026 imagery"
+    "architecturalHeightMeters": 80,
+    "publishedSteelHeightMeters": 85,
+    "publishedFloors": 18,
+    "ribbonWindowFloors": 11,
+    "opened": 2008,
+    "representedYear": 2016
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Meter-scale model from openly licensed photographs of 2009 to 2021, the mapped outline and open satellite scenes.",
   "referencePages": [
-    "https://www.maegspa.com/en/portfolio/corinthia-hotel",
-    "https://www.aljazeera.net/ebusiness/2025/7/23/%D8%A7%D9%84%D8%AE%D8%B1%D8%B7%D9%88%D9%85-%D9%85%D9%86%D8%B2%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9-%D9%87%D8%AF%D9%88%D8%A1-%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82",
-    "https://www.youtube.com/watch?v=U0L9EiU8yD0",
-    "https://mapcarta.com/W164057589",
-    "https://whc.unesco.org/en/statesparties/sd/"
+    "https://www.openstreetmap.org/way/164057589",
+    "https://www.flickr.com/photos/91352576@N06/29618968130/",
+    "https://www.flickr.com/photos/91352576@N06/28788024835/",
+    "https://www.flickr.com/photos/imosaad/5235214337/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      32.51365,
-      15.6064
+      32.5135567,
+      15.6065175
     ],
-    "heading": 3.141592653589793,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/164057589",
     "sourceDocument": "site-reference.json",
-    "note": "The named commercial building way on Nile Street identifies the Al-Mogran hotel beside the Tuti approach. The waterfront relation informs the rough bearing. Recent AP photography shows severe facade damage. Native polygon, exact glazing-loss distribution and construction grade need verification."
+    "note": "Position and heading: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,36 +53,36 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "frame": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.84
-          },
-          "edge": {
+          "shell": {
             "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.27,
-            "roughness": 0.66
+            "slot": "wall",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
-          "podium": {
-            "graph": "concrete_plain",
+          "stone": {
+            "graph": "stone_limestone",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.88
+            "roughness": 0.9
           },
-          "interior": {
-            "graph": "concrete_plain",
-            "slot": "wall",
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
             "metallic": 0,
-            "roughness": 0.97
+            "roughness": 0.85
           },
-          "glazing": {
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.35,
+            "roughness": 0.55
+          },
+          "glass": {
             "localRef": "palette:#ffffff",
-            "name": "original blue curtain wall",
+            "name": "blue ribbon windows and curtain wall",
             "slot": "window",
-            "metallic": 0.24,
-            "roughness": 0.28
+            "metallic": 0.25,
+            "roughness": 0.22
           }
         }
       }
@@ -89,77 +91,98 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview of the state of 2016, before the war that began in 2023. Later damage to the front is not shown, because no openly licensed photograph documents it.",
+    "The north side is seen only at a flat angle from the west. It repeats the south side.",
+    "No open photograph shows the terrace wing in the north, the east end or the north side of the entrance hall. They follow the mapped outline and are plain.",
+    "The raised drive, garden walls and steps round the hotel are left out."
   ],
   "qaCameras": [
     {
-      "name": "egg-silhouette",
+      "name": "sail-and-entrance-hall-from-the-south",
       "position": [
-        62,
-        46,
-        102
+        -5.5,
+        4,
+        92
       ],
       "lookAt": [
-        0,
-        41,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "lobby-and-damaged-façade",
-      "position": [
-        25,
-        6,
-        58
-      ],
-      "lookAt": [
-        0,
-        32,
+        3,
+        38,
         0
       ],
       "fov": 58
     },
     {
-      "name": "outer-sail-frame",
+      "name": "west-side-with-the-glass-collar",
       "position": [
-        -71,
-        71,
-        -85
+        -200,
+        6,
+        20
+      ],
+      "lookAt": [
+        -10,
+        36,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "slit-rib-and-balconies",
+      "position": [
+        14,
+        34,
+        86
       ],
       "lookAt": [
         0,
-        45,
-        0
+        42,
+        10
       ],
-      "fov": 49
+      "fov": 36
+    },
+    {
+      "name": "tower-and-hall-from-above",
+      "position": [
+        110,
+        105,
+        150
+      ],
+      "lookAt": [
+        5,
+        28,
+        10
+      ],
+      "fov": 40
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    69.29000091552734,
-    85,
-    46.35000038146973
+    85.29211616516113,
+    84,
+    107.49978256225586
   ],
   "actualBounds": {
     "min": [
-      -34.56999969482422,
-      0,
-      -23.450000762939453
+      -31.580297470092773,
+      -4,
+      -40.399227142333984
     ],
     "max": [
-      34.720001220703125,
-      85,
-      22.899999618530273
+      53.71181869506836,
+      80,
+      67.10055541992188
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -168,16 +191,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 10819,
-    "vertices": 21735,
-    "materials": 4,
-    "bytes": 915080,
-    "sha256": "sha256:53fa8c51d12f0fe2fc862ca6ae17484a5a829d53acfaf47c1517ab4967c88441"
+    "triangles": 12846,
+    "vertices": 25658,
+    "materials": 5,
+    "bytes": 1081100,
+    "sha256": "sha256:8ad11c1c4aa76d2c610a4bedbbfc31b39ab34ac0c8d37ff410b80bb4389c61e6"
   }
 }

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.estadio_serra_dourada_goiania",
+  "inputHash": "sha256:bd3fdfbfd22fd9447b5339d0ca388e68f625106a5a588a5724277e723c186477",
+  "sourceHash": "sha256:7d0cc0099eba3e5a3c5c72f63d43bd364e5a13126dcd4de40081cc686f385de8",
+  "runtimeHash": "sha256:31d1941af7f2c776d45d8fa3292f378cc39161cfb1d1ea18d0d977f4a49326cc",
+  "placementHash": "sha256:a77c15dd522acf70a24c226ac92ebf3a70f08f111d475712ba7bdce2eaff0bdc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "estadio.serra.dourada.goiania",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "estadio.serra.dourada.goiania",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -9.1,
+    "baseElevation": 805.02,
+    "groundAtAnchor": 817,
+    "siteGrades": [
+      "Estádio Serra Dourada, Goiânia, ground round the rim"
+    ],
+    "planM2": 43858,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.877,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/2512536",
+          "id": 52776560645784,
+          "areaM2": 38525,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -11.98,
+      "gapP95": -11.95,
+      "gapMax": -11.9,
+      "zeroMin": -12.03,
+      "zeroP50": -11.98,
+      "zeroMax": -11.9,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 805.02,
+      "groundAtAnchor": 817,
+      "gapP50": -11.98,
+      "gapMax": -11.9,
+      "zeroMin": -12.03,
+      "zeroP50": -11.98,
+      "zeroMax": -11.9,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan fills the mapped rim of relation 2512536 (overlap 0.877); the difference is the two end courts, which the mapped shape leaves out. No road or other building lies inside. A site grade now gives the outside of the stands an even level about 12 m above the pitch, where the open terrain swung between 10.8 and 22.5 m, so the open concourse stands some 0.6 m above the ground instead of being buried in places. The outer wall reaches about 11.8 m into the ground on both terrains, also as the viewer draws them, and no ground stands over the seats along the cutout that opens the bowl. West of the stadium the slope is steep, up to about 50 percent, because the elevation data have a bank there."
+}

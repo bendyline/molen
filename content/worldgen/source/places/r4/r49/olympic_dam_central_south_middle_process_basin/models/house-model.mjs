@@ -124,9 +124,24 @@ export function buildHouse(o, _frame, lod = 3) {
   wall(o, 'liner', I, P.floor, P.rimTop, true);
   annulus(o, 'rim', R, I, P.rimTop, 1);
   cap(o, 'contents', I, P.contentsY, 1);
-  const x0 = Math.min(...I.map((p) => p[0])) + 0.6,
-    x1 = Math.max(...I.map((p) => p[0])) - 0.6,
+  // Seat each bridge end on the actual crossing of the authored rim with the bridge axis.
+  const crossings = R.flatMap(([x, z], i) => {
+    const [u, v] = R[(i + 1) % R.length];
+    return z > 0 === v > 0 ? [] : [x - (z * (u - x)) / (v - z)];
+  });
+  const x0 = Math.min(...crossings) + P.rimThickness / 2,
+    x1 = Math.max(...crossings) - P.rimThickness / 2,
     y = P.bridgeDeckY;
+  for (const x of [x0, x1]) {
+    beam(o, 'steel', [x, P.rimTop - 0.02, 0], [x, y - 0.22, 0], 1.02, 0.24, colors.steel);
+  }
+  if (lod === 0) {
+    for (const z of [-0.62, 0.62])
+      for (let j = 0; j <= 4; j++) {
+        const x = x0 + ((x1 - x0) * j) / 4;
+        beam(o, 'steel', [x, y, z], [x, y + 1.05, z], 0.08, 0.08, colors.steel);
+      }
+  }
   beam(o, 'steel', [x0, y - 0.12, 0], [x1, y - 0.12, 0], 1.35, 0.24, colors.steel);
   hub(o, lod);
   for (const z of [-0.62, 0.62])

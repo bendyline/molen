@@ -304,7 +304,7 @@ export const physicalPlan = {
   partitionBasis:
     'Current whole native outline, attached central atrium separated along enduring inner diagonal0to6; roof subdivisions/modern profiles original estimates.',
 };
-function strip(o, k, a, b, y, Y, depth, outset = 0, col = C[k]) {
+function strip(o, k, a, b, y, Y, depth, outset = 0, bottom = false, col = C[k]) {
   const L = Math.hypot(...sub(b, a)),
     u = sub(b, a).map((v) => v / L),
     n = [u[1], -u[0]];
@@ -316,7 +316,7 @@ function strip(o, k, a, b, y, Y, depth, outset = 0, col = C[k]) {
     y,
     Y,
     col,
-    false,
+    bottom,
   );
 }
 function face(o, k, a, b, r, d, col = C[k]) {
@@ -628,15 +628,17 @@ function facades(o, lod) {
   }
 }
 function cornices(o, lod) {
+  // Courses and cornices stand out from the wall: their undersides show from the street.
+  const under = lod > 1;
   for (let i = 0; i < historic.length; i++) {
     const a = historic[i],
       b = historic[(i + 1) % historic.length];
-    strip(o, 'trim', a, b, A.stringCourseBottom, A.stringCourseTop, 0.85, 0.35);
-    strip(o, 'trim', a, b, A.entablatureTop, A.corniceTop, 0.95, 0.65);
-    strip(o, 'trim', a, b, A.corniceTop, A.parapetTop, 0.43, 0.08);
+    strip(o, 'trim', a, b, A.stringCourseBottom, A.stringCourseTop, 0.85, 0.35, under);
+    strip(o, 'trim', a, b, A.entablatureTop, A.corniceTop, 0.95, 0.65, under);
+    strip(o, 'trim', a, b, A.corniceTop, A.parapetTop, 0.43, 0.08, under);
     if (lod >= 2) {
-      strip(o, 'trim', a, b, A.entablatureTop - 0.2, A.entablatureTop, 0.7, 0.25);
-      strip(o, 'trim', a, b, A.corniceTop - 0.13, A.corniceTop, 0.95, 0.72);
+      strip(o, 'trim', a, b, A.entablatureTop - 0.2, A.entablatureTop, 0.7, 0.25, under);
+      strip(o, 'trim', a, b, A.corniceTop - 0.13, A.corniceTop, 0.95, 0.72, under);
     }
     if (lod === 3) {
       const L = Math.hypot(...sub(b, a));
@@ -945,6 +947,6 @@ export const bethlehemSteelAdministrationBuildingModel = {
     p.sectionBasis,
     'One exact cleared published2007creator-ownPDself nativeoriginal first/only. Primaryowner/operator/architect text supplies dimensions/restoration/newglassatrium/conservatoryfacts; protectedmodernimages/plans not adopted. No sourcepixels embedded, oldboards/graffiti/furniture/brands/people/vehicles/wires/fences/landscape excluded.',
     'Currentwhole20nativefootprint and enduring1917shell. New/hiddenatrium/conservatory/penthouseroofprofiles/supportcensus/cornice/flutes/rearwindows/fineornament/currentfinish are originalboundedestimates, not measuredsections or precise currentconditions. Actual7+7baystreetfacades photo-bounded, not nativewindowplan. Opaque representative glazing intentionallysimplifiestransmission/interiors.',
-    'Originalindependent256m129field/fourrawtiles/floor/sections fixed beforegeometry, nofitting/flattening/reacquire/reframe/lateraise. Exactentry/basement/foundation/streetcontact unverified, preview/replacementfalse. Flatgroundandcontextneighborhouses are fixtures.',
+    'Originalindependent256m129field/fourrawtiles/floor/sections fixed beforegeometry, nofitting/flattening/reacquire/reframe/lateraise. Exactentry/basement/foundation/streetcontact unverified, a preview that replaces the mapped building. Flatgroundandcontextneighborhouses are fixtures.',
   ],
 };

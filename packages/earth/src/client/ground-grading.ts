@@ -28,13 +28,32 @@ export function composeEarthGroundGrading(
           source,
         )
       : settled;
+    // Local detail must not change the road bench across the rest of the tile.
+    const roadContext = context.baseSurfaceResolution
+      ? { ...context, surfaceResolution: context.baseSurfaceResolution }
+      : context;
     const leveled = roads
       ? await roads.transformHeightfield(
-          ground === context.heightfield ? context : { ...context, heightfield: ground },
+          ground === context.heightfield ? roadContext : { ...roadContext, heightfield: ground },
           source,
         )
       : ground;
     const graded = sites ? await sites({ ...context, heightfield: leveled }, source) : leveled;
+    // Extra display vertices follow the old coarse triangles away from the surveyed site.
+    // Apply the same local edits to the full grid without that interpolation for sampleHeight.
+    if (
+      sites &&
+      graded !== leveled &&
+      context.baseSurfaceResolution &&
+      context.retainSampleHeightfield
+    ) {
+      const { baseSurfaceResolution, retainSampleHeightfield, ...raw } = context;
+      const input = { ...raw, heightfield: leveled, surfaceResolution: baseSurfaceResolution };
+      const field = await sites(input, source);
+      retainSampleHeightfield(
+        airports ? await airports({ ...input, heightfield: field }, source) : field,
+      );
+    }
     return airports ? airports({ ...context, heightfield: graded }, source) : graded;
   };
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.jumeirah_emirates_towers_hotel",
   "inputHash": "sha256:0e69e7dc0f1a9d71569b1bf894938fb5afb4853a956cc9624a970134c1533aff",
-  "placementHash": "sha256:fe9fe8b81b611537e76dcc1df51d9ff14b0ee4ae136ca18e81f5ac57bf773bec",
+  "sourceHash": "sha256:82a28e16c0b876ef6c88fe796bced55c10214699559ede43fc432871b35fc309",
+  "runtimeHash": "sha256:0fbacb0a19587485467a26230dc3aac71f0b1c357a5bb7bf16333c8fd19cd346",
+  "placementHash": "sha256:092d4fc6158a141b9d56225733ef01200db651066763ab469bd095179dfd30fd",
   "entry": {
     "id": "jumeirah.emirates.towers.hotel",
     "title": "Jumeirah Emirates Towers Hotel",
@@ -12,24 +14,177 @@
       25.217581566666667
     ],
     "heading": -0.5679485566001423,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 4.5,
+    "bounds": [
+      55.281966384,
+      25.217414242,
+      55.282658711,
+      25.217895481
+    ],
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q1049027",
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -37.4,
+          -16.2
+        ],
+        [
+          -16.1,
+          -28.3
+        ],
+        [
+          32.6,
+          0
+        ],
+        [
+          -16.1,
+          28.3
+        ],
+        [
+          -37.4,
+          16.2
+        ]
+      ],
+      "basis": "Outline of the authored model at ground level with its arrival apron, half a meter wider. The mapped shared podium around it is not part of the model and stays."
+    },
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/393391114",
-    "note": "Fresh2026-10-10 Jumeirah operator structured coordinates[55.281903,25.217773] identify the western hotel entrance independently of swapped map tags. The labelled2018 owner terrace plan page7 distinguishes hotel/west and office/east; architect-contributed site plan printed67 and hotel lobby plan printed74 corroborate the outer west-northwest arrival side. Raw way393391114 retains conflicting office Q845182/commercial/54floor/355m tags under explicit Q1049027 hotel override. Fresh2026-10-10 map geometry matches the original independent source-local ring exactly. Three triangle corners retain centroid[55.2823759,25.217581566666667] and directed heading-0.5679485566001423. Native+X follows the inward east-southeast high roof/apex/mast, -X the outer west-northwest glass lobby, +Z south-southwest. The published55.5m triangle governs the authored model over approximate54m map sides: accept1m principal triangle/1degree bearing allowance. Reconstructed bow projects5.5m beyond rear chord; canopy/apron project farther, and are attached unsurveyed exterior elements. GroundY0 is an unsurveyed reconstructed entrance datum. Shared retail/parking podium, office tower, changing landscape and neighboring Museum of the Future are excluded. No footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 Jumeirah operator structured coordinates[55.281903,25.217773] identify the western hotel entrance independently of swapped map tags. The labelled2018 owner terrace plan page7 distinguishes hotel/west and office/east; architect-contributed site plan printed67 and hotel lobby plan printed74 corroborate the outer west-northwest arrival side. Raw way393391114 retains conflicting office Q845182/commercial/54floor/355m tags under explicit Q1049027 hotel override. Fresh2026-10-10 map geometry matches the original independent source-local ring exactly. Three triangle corners retain centroid[55.2823759,25.217581566666667] and directed heading-0.5679485566001423. Native+X follows the inward east-southeast high roof/apex/mast, -X the outer west-northwest glass lobby, +Z south-southwest. The published55.5m triangle governs the authored model over approximate54m map sides: accept1m principal triangle/1degree bearing allowance. Reconstructed bow projects5.5m beyond rear chord; canopy/apron project farther, and are attached unsurveyed exterior elements. GroundY0 is an unsurveyed reconstructed entrance datum. Shared retail/parking podium, office tower, changing landscape and neighboring Museum of the Future are excluded. The building cutout follows the plan of the model with its arrival apron and takes away the mapped tower way/393391114 and its parts; the shared podium way/28743901 stays around it. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Height fixed at 4.5 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Emirates Towers, block and ring road\" changes the ground here. Reference point 55.2823759, 25.2175816, model height 0 m. The ground at the center of the mapped tower, where a site grade holds the block level."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "reviewCameraOnlyRebinding": {
-    "previousInputHash": "sha256:846d21c134d29bd9d36d2a0207970871566652d4b30ca6c986c2b44d0965ba3c",
-    "previousReviewInputHash": "sha256:5949f1a2bc3483b854f327e519bdfbef4438f2d3cac099834f82af0e5a185ab6",
-    "inputHash": "sha256:0e69e7dc0f1a9d71569b1bf894938fb5afb4853a956cc9624a970134c1533aff",
-    "reason": "The merged branch changed model geometry since the previous approval. The current source generator/import reproduced the currently declared master bytes, all six GLBs were validated, and fresh portable, shared-material/geographic-flat and Earth-context images were inspected. Existing focused tests verify the current distinguishing geometry, signed footprint and browser budgets. The current review supersedes the previous geometry/hash approval; it does not claim unchanged GLBs relative to that older approval. Existing reference/placement scope remains explicit."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jumeirah.emirates.towers.hotel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jumeirah.emirates.towers.hotel",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -32.5,
+    "baseElevation": 4.5,
+    "groundAtAnchor": 4.5,
+    "siteGrades": [
+      "Emirates Towers, block and ring road"
+    ],
+    "planM2": 1689,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.747,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 2.9,
+      "buildings": [
+        {
+          "osm": "way/28743901",
+          "id": 35184400832733,
+          "areaM2": 17667,
+          "covered": 0.1
+        },
+        {
+          "osm": "way/393391114",
+          "id": 35184765479946,
+          "areaM2": 1262,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192974",
+          "id": 35185373281806,
+          "areaM2": 1262,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192978",
+          "id": 35185373281810,
+          "areaM2": 1180,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192979",
+          "id": 35185373281811,
+          "areaM2": 1049,
+          "covered": 1
+        },
+        {
+          "osm": "way/1341517739",
+          "id": 35185713606571,
+          "areaM2": 1653,
+          "covered": 0.38
+        },
+        {
+          "osm": "way/1001192977",
+          "id": 35185373281809,
+          "areaM2": 571,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192976",
+          "id": 35185373281808,
+          "areaM2": 486,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192982",
+          "id": 35185373281814,
+          "areaM2": 98,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192981",
+          "id": 35185373281813,
+          "areaM2": 78,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192975",
+          "id": 35185373281807,
+          "areaM2": 57,
+          "covered": 1
+        },
+        {
+          "osm": "way/1001192980",
+          "id": 35185373281812,
+          "areaM2": 49,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 31.8,
+      "gapMax": 31.8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.08
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.5,
+      "groundAtAnchor": 4.5,
+      "gapP50": 0,
+      "gapMax": 31.8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "Plan opened: the triangle of the tower lies on way 393391114, which it covers entirely, with its glass lobby to the west-northwest; the round corner at the southeast stands a few metres outside the mapped triangle. No road runs through the model. A building cutout along the plan of the model and its arrival apron now takes away the mapped tower and its eleven mapped parts, which stood inside the model before; the shared podium way 28743901 is not modeled and stays around it as a plain block. The open terrain put the base at 14.5 m on one terrain and 15.7 m on the other, ten metres below the office tower on the same podium. A site grade now holds the whole block level at 4.5 m, an estimate from the bare-earth model GEDTM30, so both towers stand at one height and the base meets the ground all round on both terrains. The red marks on the plan are the open spans between the three legs, up to 31.8 m high, not a gap at the foot. The height is now fixed at 4.5 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap 31.8 m)."
 }

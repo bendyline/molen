@@ -71,30 +71,466 @@
   "captureReportHash": "sha256:c91140d39527511c687855c6e5de78f9d119b8c7e35984a32195004f98b4594e",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:d49c4a0b83ece6b847e3bf787eea6f6524be8c17c6ff02441bfb64c12b00f619",
-    "mapGeometryHash": "sha256:23c6a3643ea00e886c173015b11319f00b3bb318cf90e59d26ac652ca7cd5e14",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:71146db470a20c9ce458a399497f948fb6ae2bd29d0cea27851d8ba0e78a83e3",
-      "descriptorHash": "sha256:bb445d3061993eb78b4b8660e074dfe514e45d48f904807ceed6139cb480f67c",
-      "heightfieldHash": "sha256:20bda5e2ef3a3eb42d7eb4d77167a7fd3f323837224c244cf9f3b3bf7d9fadf7",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 28.4561,
-      "absoluteHeightRangeMeters": [
-        26.6881,
-        32.0412
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "reviewedOn": "2026-12-23",
+    "placementId": "stanford-clock-tower",
+    "placementHash": "sha256:ff10aca160a80546c060f1e0125bb29125538359e6ffb0227c9704329a1b6a4c",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The public-domain NAIP aerial and Stanford’s campus map place the tower at Escondido and Lasuen Malls. Escondido Mall’s measured bearing sets orientation. The original independent terrain was inspected, with the lowest step near its local approach grade."
+    "mapGeometryHash": "sha256:23c6a3643ea00e886c173015b11319f00b3bb318cf90e59d26ac652ca7cd5e14",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:d49c4a0b83ece6b847e3bf787eea6f6524be8c17c6ff02441bfb64c12b00f619",
+      "mapGeometryHash": "sha256:23c6a3643ea00e886c173015b11319f00b3bb318cf90e59d26ac652ca7cd5e14",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:71146db470a20c9ce458a399497f948fb6ae2bd29d0cea27851d8ba0e78a83e3",
+        "descriptorHash": "sha256:bb445d3061993eb78b4b8660e074dfe514e45d48f904807ceed6139cb480f67c",
+        "heightfieldHash": "sha256:20bda5e2ef3a3eb42d7eb4d77167a7fd3f323837224c244cf9f3b3bf7d9fadf7",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "datumElevationMeters": 28.4561,
+        "absoluteHeightRangeMeters": [
+          26.6881,
+          32.0412
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The public-domain NAIP aerial and Stanford’s campus map place the tower at Escondido and Lasuen Malls. Escondido Mall’s measured bearing sets orientation. The original independent terrain was inspected, with the lowest step near its local approach grade."
+    },
+    "references": "reference-rights/stanford-clock-tower-world-review.json",
+    "terrain": {
+      "siteGrade": "stanford-clock-tower-usgs-campus-ground",
+      "siteGradeHash": "sha256:676ded66a777c8754c1f92c4b96a467349d67c159443c64d7020d592fff7225f",
+      "datum": "NAVD88 anchored to 28.42 m",
+      "approximateVerticalRegistration": true,
+      "surveyControls": [
+        {
+          "name": "north-toe-left",
+          "local": [
+            -3.5,
+            -3.61
+          ],
+          "geographic": [
+            -122.16889994305733,
+            37.42599586909957
+          ],
+          "height": 28.351
+        },
+        {
+          "name": "north-toe-center",
+          "local": [
+            0,
+            -3.61
+          ],
+          "geographic": [
+            -122.1688616946572,
+            37.425987749670234
+          ],
+          "height": 28.451
+        },
+        {
+          "name": "north-toe-right",
+          "local": [
+            3.5,
+            -3.61
+          ],
+          "geographic": [
+            -122.16882344625708,
+            37.42597963024001
+          ],
+          "height": 28.465
+        },
+        {
+          "name": "west-toe",
+          "local": [
+            -3.61,
+            0
+          ],
+          "geographic": [
+            -122.1689116906732,
+            37.42596479510177
+          ],
+          "height": 28.457
+        },
+        {
+          "name": "east-toe",
+          "local": [
+            3.61,
+            0
+          ],
+          "geographic": [
+            -122.1688327896878,
+            37.42594804587104
+          ],
+          "height": 28.625
+        },
+        {
+          "name": "south-toe",
+          "local": [
+            0,
+            3.61
+          ],
+          "geographic": [
+            -122.1688827857038,
+            37.4259250912904
+          ],
+          "height": 28.626
+        },
+        {
+          "name": "southwest-toe",
+          "local": [
+            -3.56,
+            3.56
+          ],
+          "geographic": [
+            -122.16892154373092,
+            37.42593378383929
+          ],
+          "height": 28.605
+        },
+        {
+          "name": "southeast-toe",
+          "local": [
+            3.56,
+            3.56
+          ],
+          "geographic": [
+            -122.16884373555695,
+            37.42591726658555
+          ],
+          "height": 28.611
+        },
+        {
+          "name": "near-pergola-end",
+          "local": [
+            3.1,
+            -3.15
+          ],
+          "geographic": [
+            -122.1688291612537,
+            37.42597656609098
+          ],
+          "height": 28.527
+        },
+        {
+          "name": "far-pergola-end",
+          "local": [
+            3.1,
+            15.3
+          ],
+          "geographic": [
+            -122.16888305734925,
+            37.425816448634876
+          ],
+          "height": 28.844
+        },
+        {
+          "name": "west-pergola-end",
+          "local": [
+            -4.15,
+            4.35
+          ],
+          "geographic": [
+            -122.16893029906446,
+            37.42592829656958
+          ],
+          "height": 28.607
+        }
+      ]
+    },
+    "survey": {
+      "strongRoofReturns": 314,
+      "towerShiftMeters": [
+        -0.54,
+        2.17
+      ],
+      "capElevationMeters": 42.8,
+      "pergolaElevationMeters": 31.82,
+      "cutout": {
+        "fineArea": 82.78968404082401,
+        "coarseArea": 1009.4437943531477,
+        "fineCut": 82.78968404082401,
+        "coarseCut": 89.28107326815082,
+        "exactFineId": 232805683,
+        "coarseArchiveId": 14170698
+      }
+    },
+    "checkedModel": {
+      "sourceHash": "sha256:216eced4c0cbf48fd08ff2864b0df743599849c89bc97751e6549bc77cf54880",
+      "runtimeHash": "sha256:0a8a80a67cb93a54b2fa3cea49d2560b647c89bf6f1c5ad49d8f470ce5838950",
+      "previousKnownFault": "a61f1977e78f9121 flicker:closeup+street+district",
+      "stamp": "10b497ae4bd0f22c"
+    },
+    "nativeCapture": {
+      "reports": [
+        {
+          "folder": "capture-sealed",
+          "sha256": "sha256:6429ac501fb938662620d5d7f9d8998d7de71b5fdbc9392d0ae967eb8b34af4a"
+        },
+        {
+          "folder": "capture-sealed-skyline",
+          "sha256": "sha256:ea55a04772c2c98aa80a910e897adb7edc5f207393a46b9e9ee58c1dec5014d0"
+        }
+      ],
+      "inspectedFrames": [
+        {
+          "name": "intersection-stair",
+          "camera": {
+            "x": -10800114.125606999,
+            "y": 31.12,
+            "z": -3572565.827298153,
+            "yaw": 1.4271077446787461,
+            "pitch": -0.07286370486340896
+          },
+          "sha256": "sha256:107e8aeb08be24b5d575344c941bab6983b4434c0f42d58ad2a8a09b39f82351",
+          "level": "closeup",
+          "stepRiseMeters": [
+            0.366,
+            0.201,
+            0.175
+          ],
+          "surveyResidualMeters": [
+            -0.077,
+            -0.012,
+            0,
+            -0.011,
+            -0.01,
+            0.012,
+            -0.021,
+            0.014,
+            -0.017,
+            -0.03,
+            -0.036
+          ],
+          "observation": "The stair is seated, and the patterned risers and glazed display remain clear."
+        },
+        {
+          "name": "west-dial-and-belfry",
+          "camera": {
+            "x": -10800124.16910187,
+            "y": 35.42,
+            "z": -3572574.7226902815,
+            "yaw": 1.1233732588866931,
+            "pitch": 0.011484363069233637
+          },
+          "sha256": "sha256:a94b940ba80259d076448ceb2decc493f6a671c0696b12d54a42f1e4c9fa9429",
+          "level": "street",
+          "stepRiseMeters": [
+            0.366,
+            0.201,
+            0.175
+          ],
+          "surveyResidualMeters": [
+            -0.077,
+            -0.012,
+            0,
+            -0.011,
+            -0.01,
+            0.012,
+            -0.021,
+            0.014,
+            -0.017,
+            -0.03,
+            -0.036
+          ],
+          "observation": "Open bells, warm concrete, recessed clock rings and low canopy read in incident daylight."
+        },
+        {
+          "name": "courtyard-lattice-and-colonnade",
+          "camera": {
+            "x": -10800103.201579474,
+            "y": 34.42,
+            "z": -3572521.502776759,
+            "yaw": -1.9236669151329684,
+            "pitch": 0
+          },
+          "sha256": "sha256:3245c3fd3c76c5c390f15f6338ce4e66dd8f31bfb4932851694cbd4cdefdecb3",
+          "level": "street",
+          "stepRiseMeters": [
+            0.366,
+            0.201,
+            0.175
+          ],
+          "surveyResidualMeters": [
+            -0.077,
+            -0.012,
+            0,
+            -0.011,
+            -0.01,
+            0.012,
+            -0.021,
+            0.014,
+            -0.017,
+            -0.03,
+            -0.036
+          ],
+          "observation": "The open cross arm and long colonnade remain visible. The generic shed proxy is absent."
+        },
+        {
+          "name": "overhead-pergola-footprint",
+          "camera": {
+            "x": -10800081.795393495,
+            "y": 54.42,
+            "z": -3572555.1148780496,
+            "yaw": 2.795104018104342,
+            "pitch": -0.4753444290781838
+          },
+          "sha256": "sha256:5b6b87680236cab0809782fe8c79c258c319980aa9e3594fc385766fdf4613cc",
+          "level": "street",
+          "stepRiseMeters": [
+            0.366,
+            0.201,
+            0.175
+          ],
+          "surveyResidualMeters": [
+            -0.077,
+            -0.012,
+            0,
+            -0.011,
+            -0.01,
+            0.012,
+            -0.021,
+            0.014,
+            -0.017,
+            -0.03,
+            -0.036
+          ],
+          "observation": "The T-shaped pergola is distinct from the neighboring building and road junction."
+        },
+        {
+          "name": "terminal-stair",
+          "camera": {
+            "x": -10800114.125606999,
+            "y": 31.12,
+            "z": -3572565.827298153,
+            "yaw": 1.4271077446787461,
+            "pitch": -0.07286370486340896
+          },
+          "sha256": "sha256:e8b568a731883b9acc69e0a3de4e63050fc9acf98b0042ebdae6ed0f05cfdd97",
+          "level": "closeup",
+          "stepRiseMeters": [
+            0.39,
+            0.332,
+            0.279
+          ],
+          "surveyResidualMeters": [
+            -0.101,
+            -0.143,
+            -0.104,
+            -0.028,
+            -0.09,
+            -0.003,
+            -0.016,
+            0.025,
+            -0.148,
+            0.001,
+            -0.029
+          ],
+          "observation": "The lower terrain tier seats the step base and preserves the circulation boundary."
+        },
+        {
+          "name": "district-unobstructed",
+          "camera": {
+            "x": -10800130.520975394,
+            "y": 65.42,
+            "z": -3572616.78991738,
+            "yaw": 1.3249010265895411,
+            "pitch": -0.31926395139015584
+          },
+          "sha256": "sha256:11565f78ecd460255280366eb1b9e632dc00a633d72321ac46be18f6a5f2ab8a",
+          "level": "district",
+          "stepRiseMeters": [
+            0.39,
+            0.332,
+            0.279
+          ],
+          "surveyResidualMeters": [
+            -0.101,
+            -0.143,
+            -0.104,
+            -0.028,
+            -0.09,
+            -0.003,
+            -0.016,
+            0.025,
+            -0.148,
+            0.001,
+            -0.029
+          ],
+          "observation": "District-tier shaft and pergola remain clear of the neighboring building."
+        },
+        {
+          "name": "campus-skyline-clear",
+          "camera": {
+            "x": -10800249.944452012,
+            "y": 158.42000000000002,
+            "z": -3572686.752649568,
+            "yaw": 0.7780990229539482,
+            "pitch": -0.5656374287275895
+          },
+          "sha256": "sha256:6b388cdda758f985c731cdd78bb8b84fd9e45a366e32a32f418d2332441704f2",
+          "level": "skyline",
+          "stepRiseMeters": [
+            0.39,
+            0.332,
+            0.279
+          ],
+          "surveyResidualMeters": [
+            -0.101,
+            -0.143,
+            -0.104,
+            -0.028,
+            -0.09,
+            -0.003,
+            -0.016,
+            0.025,
+            -0.148,
+            0.001,
+            -0.029
+          ],
+          "observation": "The freestanding tower top reads from campus distance with the neighboring blocks retained."
+        },
+        {
+          "name": "campus-skyline-rear",
+          "camera": {
+            "x": -10799977.944610335,
+            "y": 132.42000000000002,
+            "z": -3572452.752785775,
+            "yaw": -2.5101391546530563,
+            "pitch": -0.5287916186618632
+          },
+          "sha256": "sha256:0176721df1df0755814deb66320f25e51d3be7fedf60f5691f9f4e4e4cdb07da",
+          "level": "skyline",
+          "stepRiseMeters": [
+            0.39,
+            0.332,
+            0.279
+          ],
+          "surveyResidualMeters": [
+            -0.101,
+            -0.143,
+            -0.104,
+            -0.028,
+            -0.09,
+            -0.003,
+            -0.016,
+            0.025,
+            -0.148,
+            0.001,
+            -0.029
+          ],
+          "observation": "The campus approach shows the tower and open belfry distinct from surrounding roofs."
+        }
+      ]
+    },
+    "notes": "The measured tower center moves 2.24 m in plan. The T-shaped colonnade and tower heights follow the 2020 public point survey and 2022 aerial image. The archived canopy proxy is removed, with the rest of the generalized block retained. Independent stair tread faces eliminate the resolved model flicker. The after-road grade seats the base while the road remains visible. The nearest center tread rises about 0.20 m at z15 and 0.33 m in terminal z14. The original pre-geometry portable terrain and 2009 facade review remain documentary records. Surrounding campus ground cover and concealed canopy details remain approximate."
   },
   "fidelityReview": {
     "target": "medium-fi",

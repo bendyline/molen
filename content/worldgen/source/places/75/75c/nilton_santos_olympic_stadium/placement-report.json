@@ -1,0 +1,94 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.nilton_santos_olympic_stadium",
+  "inputHash": "sha256:8ced85025b180b101b0e224c98e3cd2416ff407ca838de988aed2455e745ff8a",
+  "sourceHash": "sha256:0795c6e921aa31aaf8dd975453a924d026fda9e8fbb6a6567ff777c4a565d40a",
+  "runtimeHash": "sha256:816869d3e559318edf46c70c9f24a8ca878085ecb61405f369ea410b2353c5bd",
+  "placementHash": "sha256:9206e61a8d39e9b271ea58544a947beaf3dceb1fe75bebcd585306fdcc901fb9",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "nilton.santos.olympic.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "nilton.santos.olympic.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 64.4,
+    "baseElevation": 24.11,
+    "groundAtAnchor": 23.94,
+    "siteGrades": [
+      "Nilton Santos stadium bowl and athletics field",
+      "Nilton Santos northwest ramp landing",
+      "Nilton Santos western main stair apron",
+      "Nilton Santos southwest ramp landing",
+      "Nilton Santos east concourse ramp"
+    ],
+    "planM2": 51221,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.848,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "relation/2339171",
+          "id": 52776560472419,
+          "areaM2": 43926,
+          "covered": 0.99
+        },
+        {
+          "osm": "relation/11385220",
+          "id": 52776569518468,
+          "areaM2": 2534,
+          "covered": 1
+        },
+        {
+          "osm": "relation/11385224",
+          "id": 52776569518472,
+          "areaM2": 1182,
+          "covered": 0.99
+        },
+        {
+          "osm": "relation/11385223",
+          "id": 52776569518471,
+          "areaM2": 1159,
+          "covered": 0.91
+        },
+        {
+          "osm": "relation/11385221",
+          "id": 52776569518469,
+          "areaM2": 1087,
+          "covered": 0.91
+        },
+        {
+          "osm": "relation/11385222",
+          "id": 52776569518470,
+          "areaM2": 688,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.83,
+      "gapP95": 32.51,
+      "gapMax": 35.82,
+      "zeroMin": -7.19,
+      "zeroP50": -1.05,
+      "zeroMax": 2.42,
+      "floatingRimShare": 0.42
+    }
+  },
+  "notes": "The outline now covers the mapped stadium by 99 percent, both platforms by 99 percent or more and both ramps by 91 percent; overlap 0.848 because the map leaves the pitch opening out, centre offset 1.7 m. The red rim marks are the roof edge, which hangs 23 to 36 m up over open ground. Read at 35 points, the ground under walls, drums, ramps and platforms lies between 2.3 m below and 5.3 m above the model's zero, highest at the outer edge of the east platform, and the walls go down to 3.2 m below it. No mapped road runs through a wall or drum."
+}

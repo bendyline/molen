@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_peace",
   "inputHash": "sha256:f27f265a2e45d8e623ce71b92b11eab1d83280ba1ea0742f655942c05db7cc72",
+  "sourceHash": "sha256:db59e2b27fb51755c7dcf9a6a6742b475dd8692c5551daa1966cf8bd05a5a864",
+  "runtimeHash": "sha256:cb45a66917e49b63767d1a6f35bb45144c0058b756ed9ba9b8e5abbd8e4092c9",
   "placementHash": "sha256:8d1b2355b4b9883619ee01862d0ec286892d24302e98d2849661fb2435859ac0",
   "entry": {
     "id": "basilica.of.our.lady.of.peace",
@@ -373,5 +375,123 @@
     "source": "https://www.openstreetmap.org/way/89584501",
     "note": "The dome stands on the anchor; +Z runs along the axis from the church to the plaza, north-northeast. The outline follows the marble round the church and the plaza and takes in the mapped church, dome, lantern, colonnades and pavilions, two small mapped roofs beside the west-northwest arm and one on the plaza. The elevation data carries the buildings as hills of up to 50 m, so the site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "basilica.of.our.lady.of.peace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "basilica.of.our.lady.of.peace",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 149.3,
+    "baseElevation": 210.5,
+    "groundAtAnchor": 210.5,
+    "siteGrades": [
+      "Basilica of Our Lady of Peace, Yamoussoukro"
+    ],
+    "planM2": 36536,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.7,
+      "modelOutsideMapped": 0.29,
+      "centroidOffsetM": 7.6,
+      "buildings": [
+        {
+          "osm": "way/89584501",
+          "id": 35184461673333,
+          "areaM2": 19895,
+          "covered": 1
+        },
+        {
+          "osm": "way/120564183",
+          "id": 35184492653015,
+          "areaM2": 7529,
+          "covered": 1
+        },
+        {
+          "osm": "way/89584498",
+          "id": 35184461673330,
+          "areaM2": 3124,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/120562630",
+          "id": 35184492651462,
+          "areaM2": 3052,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/295958126",
+          "id": 35184668046958,
+          "areaM2": 218,
+          "covered": 1
+        },
+        {
+          "osm": "way/295958128",
+          "id": 35184668046960,
+          "areaM2": 224,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/295958125",
+          "id": 35184668046957,
+          "areaM2": 220,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/295958127",
+          "id": 35184668046959,
+          "areaM2": 220,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/295958129",
+          "id": 35184668046961,
+          "areaM2": 96,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184462544198,
+        "osm": "way/90455366",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.7,
+      "gapP95": -0.7,
+      "gapMax": -0.7,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 210.5,
+      "groundAtAnchor": 210.5,
+      "gapP50": -0.7,
+      "gapMax": -0.7,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Church, dome, both colonnades and all four pavilions lie on their mapped outlines. The overlap of 0.70 is low only because the round marble steps of the arms and the porch terrace belong to the model but not to the mapped building. The site is graded level, the base reaches 0.7 m into it everywhere, and no mapped block is left inside. One mapped footway ends 3 m inside the terrace edge."
 }

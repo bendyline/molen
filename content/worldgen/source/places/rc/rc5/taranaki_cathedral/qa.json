@@ -71,30 +71,54 @@
   "captureReportHash": "sha256:cdcb4fcf58566bb92492c329aa8e3261818e26e35ddecdb1489b0930a90e72a7",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:7cef0f6f9e9e8a8550cefa09af8b22009c1ff20d20a8432514312d2a9d37fa30",
-    "mapGeometryHash": "sha256:1e975b3ab3b65c7ada3865cb25fd8de37bc46b5da63f29073414f1bad5298a22",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:d401055b7731f32669d40ecb40a20bc64ed99b596ae92ef603838c1a474b7289",
-      "descriptorHash": "sha256:0989cb1e643ee3ca693e9c0a71ac99f06152900f773855e8e1740d54698f5540",
-      "heightfieldHash": "sha256:3a1428773e14ae641bbe1efe5d6690c42052222271e51034c26aa09b2d74440d",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 25.7062,
-      "absoluteHeightRangeMeters": [
-        15.272,
-        44.1601
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementHash": "sha256:25eb247e2ad57113e8fdd326dae04a6a1e4d8f5b87b4a009c83776a3629307eb",
+    "inputHash": "sha256:654b673ac900ed33f5e9447b6a5a067b7cbb44352e9f6c7757b82d3b5274d01a",
+    "sourceHash": "sha256:2c69d8e4b0d28a3cf66fd4c8eb8597a8975375f71600dceca93f0ffdce0a2e42",
+    "runtimeHash": "sha256:81d1341d55f620a629836a17154f1cdcda8404ac81b26ad7a1dfa0d1998a0c0d",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named cathedral footprint fixes the alignment of the nave, transepts, sanctuary and attached hall. The independently rendered original field retains the hillside rise. Vertical pavement registration is approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:c4af63968962d99cab8d2efb1dda2f25d5ba240836f25ccd451974167903fb00",
+    "notes": "Open source and stock runtime evidence verify the near-threshold approach to the north porch and Hatherly Hall, the seated memorial footing, and the stable mapped placement in Economy and High. The inspected view shows the July 2024 exterior on the current preview terrain.",
+    "previousPlacementReview": {
+      "status": "pending",
+      "placementHash": "sha256:69837442fe6c17934d4f39f0b742af91a9454863c558a40d3560d4959708c923",
+      "inputHash": "sha256:3184ab5913f6d2f0b78c421504e2d363598fe193f21d5b62bb86edd20e7ac8ae",
+      "sourceHash": "sha256:2569f5bd95011488991ac1847a50d49b246a2121bac614ed039fee8fbc33f9ff",
+      "runtimeHash": "sha256:d22a071e399e54ced07552f19c1db3fcdaa68afaee37149acfde34836c402fad",
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "report": "placement-report.json",
+      "reportHash": "sha256:464126d188959bd9568077e211502afe9f43b06a4b6766e005a4e9d9995c3904",
+      "notes": "The Hatherly Hall doorway and lancet use the photographed vertical relationship. A compact survey-based courtyard grade and paved strip create a usable approach in Economy and High in both the dated and default preview. The north porch and memorial contact remain unresolved, and the whole-bundle geographic review is pending.",
+      "previousPlacementReview": {
+        "status": "passed",
+        "placementHash": "sha256:7cef0f6f9e9e8a8550cefa09af8b22009c1ff20d20a8432514312d2a9d37fa30",
+        "mapGeometryHash": "sha256:1e975b3ab3b65c7ada3865cb25fd8de37bc46b5da63f29073414f1bad5298a22",
+        "terrain": {
+          "path": "terrain-grid.json",
+          "hash": "sha256:d401055b7731f32669d40ecb40a20bc64ed99b596ae92ef603838c1a474b7289",
+          "descriptorHash": "sha256:0989cb1e643ee3ca693e9c0a71ac99f06152900f773855e8e1740d54698f5540",
+          "heightfieldHash": "sha256:3a1428773e14ae641bbe1efe5d6690c42052222271e51034c26aa09b2d74440d",
+          "sourceFieldUnchanged": true,
+          "originalHeightValues": 16641,
+          "independentSpanMeters": 256,
+          "rawTiles": 2,
+          "datumElevationMeters": 25.7062,
+          "absoluteHeightRangeMeters": [
+            15.272,
+            44.1601
+          ],
+          "originalUnmaskedFieldPersonallyInspected": true,
+          "groundCutoutApplied": false,
+          "gradeApproximate": true,
+          "verticalRegistrationVerified": false
+        },
+        "groundContactVerified": false,
+        "approximateGeographicPreview": true,
+        "notes": "The named cathedral footprint fixes the alignment of the nave, transepts, sanctuary and attached hall. The independently rendered original field retains the hillside rise. Vertical pavement registration is approximate."
+      }
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -203,5 +227,31 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Codex",
+    "modelCheck": "c1cc3d64f4501124",
+    "previousModelCheck": "faa6652ea0d283d2",
+    "inputHash": "sha256:654b673ac900ed33f5e9447b6a5a067b7cbb44352e9f6c7757b82d3b5274d01a",
+    "sourceHash": "sha256:2c69d8e4b0d28a3cf66fd4c8eb8597a8975375f71600dceca93f0ffdce0a2e42",
+    "runtimeHash": "sha256:81d1341d55f620a629836a17154f1cdcda8404ac81b26ad7a1dfa0d1998a0c0d",
+    "scope": "North porch and memorial geometry only. All other faces and their materials match in the master and each runtime level.",
+    "report": "placement-report.json",
+    "reportHash": "sha256:c4af63968962d99cab8d2efb1dda2f25d5ba240836f25ccd451974167903fb00",
+    "previousSupplementalModelReview": {
+      "status": "passed",
+      "reviewedOn": "2026-12-24",
+      "reviewedBy": "Codex",
+      "modelCheck": "c9a24e3d9507e360",
+      "previousModelCheck": "faa6652ea0d283d2",
+      "inputHash": "sha256:3184ab5913f6d2f0b78c421504e2d363598fe193f21d5b62bb86edd20e7ac8ae",
+      "sourceHash": "sha256:2569f5bd95011488991ac1847a50d49b246a2121bac614ed039fee8fbc33f9ff",
+      "runtimeHash": "sha256:d22a071e399e54ced07552f19c1db3fcdaa68afaee37149acfde34836c402fad",
+      "scope": "Hatherly opening correction. Model shell outside its west wall matches in all four LODs.",
+      "report": "placement-report.json",
+      "reportHash": "sha256:464126d188959bd9568077e211502afe9f43b06a4b6766e005a4e9d9995c3904"
+    }
+  }
 }

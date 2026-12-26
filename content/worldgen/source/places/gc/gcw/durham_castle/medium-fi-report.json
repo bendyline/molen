@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.durham_castle",
-  "sourceHash": "sha256:73b88ba498c26a91599d7dd67edd01fb0919e4f691fa66cebde394c8eaf1d1b1",
-  "runtimeHash": "sha256:3a7ef3c94770bdcba30318a12d717a2326b9c841d51533fb3c51a08c7442e67f",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.durham_castle",
+    "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310"
+  },
+  "sourceHash": "sha256:ab2b5f4f4d56262843568e6cd7e81234d588dd4aad386afc1a9fd5439c93aae3",
+  "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a5cbbbc2f6689cdd4d1f2e7ee86be9769ca62d53a47556d0239eed6054f48d63",
-      "bytes": 81252,
-      "gzipBytes": 17159,
-      "triangles": 907,
-      "cpuBytes": 79820,
-      "gpuBytes": 79820,
+      "hash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
+      "bytes": 82068,
+      "gzipBytes": 17336,
+      "triangles": 917,
+      "cpuBytes": 80636,
+      "gpuBytes": 80636,
       "errorMeters": 1.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:be53ead305500bca88125794994d7f9d0bd67a332267a903a518ebdf4bb378bf",
-      "bytes": 203256,
-      "gzipBytes": 62629,
-      "triangles": 2815,
-      "cpuBytes": 198368,
-      "gpuBytes": 198368,
+      "hash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
+      "bytes": 203844,
+      "gzipBytes": 62815,
+      "triangles": 2829,
+      "cpuBytes": 198956,
+      "gpuBytes": 198956,
       "errorMeters": 0.7,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e1a839257c0a23c1a54c4cd4f6eac2050e13133c18379432c135509bc2446ec9",
-      "bytes": 1195876,
-      "gzipBytes": 290417,
-      "triangles": 15731,
-      "cpuBytes": 1189760,
-      "gpuBytes": 1189760,
+      "hash": "sha256:243833972f39765d58cbdce715594bd4e6f77306f3f584a7db6e207bdb54c237",
+      "bytes": 1196460,
+      "gzipBytes": 290300,
+      "triangles": 15745,
+      "cpuBytes": 1190348,
+      "gpuBytes": 1190348,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b94c2eb408dfcce42fd75706401e893ab206ece3788620cfb19c655e9888c47a",
-      "bytes": 2163256,
-      "gzipBytes": 524468,
-      "triangles": 29885,
-      "cpuBytes": 2155932,
-      "gpuBytes": 2155932,
+      "hash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
+      "bytes": 2163844,
+      "gzipBytes": 523936,
+      "triangles": 29899,
+      "cpuBytes": 2156520,
+      "gpuBytes": 2156520,
       "errorMeters": 0.15,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2ea9a2edf076cdccf7166fb86e745273ce06d4edc571eccb4ef73b1651edb18f",
+      "hash": "sha256:00c6a075755420eb2e7a185c1866667c24bda84f5e98050d3f1c04f5a97259a0",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -124,19 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b4819b15202b1914256e35d6515a7e4ad05d5d54efed670756cb13beed5babf3",
+      "hash": "sha256:f1e7cede1f0345a57207596bf766f3db2ec20f9ad5ec43ecb2427e181698ced7",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -163,19 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4ecb1605ee46f2c68482056ff75a1c8dca7eebce1d28bf2cc4855f32f9957147",
+      "hash": "sha256:356b95f5c82eb3ab10d319e027b3077a244f4f2e5ea836c94faf8b1473f3e72d",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -202,19 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:989ce05f554decad48a5f28fe81fd24f062b39e44fd6dcc39837b642cc8e9337",
+      "hash": "sha256:4eb875d05a637923da9c128ef453860d37cf709f8499e0f5dbce12fc8f46dab2",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -241,19 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:741bfcc18153c4a902a22869f832f7b31d228f7a11dec02cca9ccf8196640cf3",
+      "hash": "sha256:73835abb29b743da7d67b95c86d61ca2ebbef4c4d96edd6746c11e4594c00642",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42849,
+        "triangles": 42863,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -280,19 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:477382cdd9ee63376b3fd664a57d9afbd87219fd8d01ae2626f54d079294a879",
+      "hash": "sha256:28c9b8a676f9c3fe7ecdf384651100f482eda556bcfcdf427c4fc575dece772f",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42849,
+        "triangles": 42863,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -319,19 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6356b2176631c919ef7214dc41ef02a869f5d2295b942eecc83bd48e527ca02d",
+      "hash": "sha256:5a32f4a56d1348a06a7a975933c8fe435cf2639430555e7ad5db97d22a9777b6",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42849,
+        "triangles": 42863,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -358,19 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:da724a2556de5b6a7f2287a4bebdd75edc1b89db06168616b1e061d7bb3601db",
+      "hash": "sha256:6d950d5a3a28572550be23b1f9bfe61da57018267edd7cc8c67b065665f539bc",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42849,
+        "triangles": 42863,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -397,19 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2bc08f799aa561548fa2cab22afda68a2dd4ed7ae86670a7da79470510444059",
+      "hash": "sha256:9336b0a6e3b96234417f1cde53ba74ca805d685f1ec08101c684c55c73455d6f",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40941,
+        "triangles": 40951,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -436,19 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bf05c86f470311205b2926498aa48f75b12fd2874bb1fc3921aec941f935701a",
+      "hash": "sha256:cce7ef6a47d269434200f0ccc09f03de61d5ff351dfa2e3366d4ec22b53665c5",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40941,
+        "triangles": 40951,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -475,19 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a8cafa607d9ed133f07c63e442baaea81bfc335f49491d33df94035a628b1efc",
+      "hash": "sha256:84811537d4fcabe68bef32962a3e901286d2525e0e2f1bd4ffc304a8550e3d1c",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40941,
+        "triangles": 40951,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -514,19 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ed666336aeaecfae12671c2f13740ee15bf36c1a9c82c757aedbe94f000a8aac",
+      "hash": "sha256:d64a97a849d1fed2c2ccedd8eb78664efe35c1c872ed11ee494c20c7a9ba97e0",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40941,
+        "triangles": 40951,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -553,19 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:df3649be9521ce67c87fb9a71d8798f3c6738b1cbefd21a93e85470fd1075a9f",
+      "hash": "sha256:467c62c277e6eb5ac6033c7ee7fab016938613826cec402bd792016971a561b0",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34701,
+        "triangles": 34711,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -592,19 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/castle-and-open-bailey.png",
-      "hash": "sha256:db1d639f7c60690cd2b8075e8a31f32b81c7203fbdbfecf3d83ec170ad99531c",
+      "hash": "sha256:305bbb0e177b657e7dbc03b99fdd721d163040211d16aa9122e13450d12c3e01",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -631,19 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/great-hall-four-domed-turrets.png",
-      "hash": "sha256:278620b2eda172c37bf9d8ca84390ee48ffa92167fcf8f5839b2e6b9741ac0eb",
+      "hash": "sha256:10c40bc312d5262b6034875a4bd66f63ef11d510614da661e9e4cbaaedf16a56",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -670,19 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cosin-porch-and-oriel.png",
-      "hash": "sha256:e0296df2a670d42ffa90f6a3c3a9a0fab8e73b6fb1bc6f8ac71bb2ccc8dfc443",
+      "hash": "sha256:49e1107287ed7599b48848bed97d587c4beaa9a4721d482a74fcd19a5ea77c66",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -709,19 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tunstall-gallery-and-clock.png",
-      "hash": "sha256:e0987fd564993c048a1bdc5783d56bcf4833c52cffd6a9780c6c3622e41fe99e",
+      "hash": "sha256:7b824361af1e989a40181159e2367d996626d4325e0353215cc2d64e600091ed",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -748,19 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chapel-and-motte.png",
-      "hash": "sha256:d573b51d105a82b75f5c066466c3fec5717d6be40aeba2035b4e698cd2f07ced",
+      "hash": "sha256:42049f1c9471afb510920941d0f8413378e6842d277c0365cdad00e6061f16ac",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69871,
+        "triangles": 69885,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -787,19 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/octagonal-keep.png",
-      "hash": "sha256:16af438700462062ef7947d08292d8a0bd08e89fe6a98d3b7959081d0dea452b",
+      "hash": "sha256:2a5824b09c7158b64b0d0a1fffa9ca3a4d63448db2f6d2bafdb6f7a0954090a2",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -826,19 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gatehouse-open-passage.png",
-      "hash": "sha256:332bd3bc1a9df4ba18cf6ce65f761c72df0032a518a8624b17a9688008cd6f52",
+      "hash": "sha256:cd113b08da6eb0be467934c633bf92ee8e109e2354c519f8598b4fed68480022",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -865,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-and-west-ranges.png",
-      "hash": "sha256:7cd3637af8c7ad4b982f896365239166f9bf1dec1db77524b502786aea56c2cd",
+      "hash": "sha256:0dfc490258727fb40e7e4fae86299f17431f5ecffeac6fa5abbe47de8b4f6df8",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -904,19 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/motte-retaining-walls.png",
-      "hash": "sha256:46632e93159462a699fdd2b245eea895bbfc639b6d8a10dad7185d76a670be36",
+      "hash": "sha256:01255b77ab5895113904511331c582cc5cfb04bd0a4a7da640f6ad2fb60e6559",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -943,19 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-gatehouse-ground-ray.png",
-      "hash": "sha256:38e9c7fefa3d4b5cfa7b0de2dcdacec0faf36e09ab6d2728b82a0bad5a199879",
+      "hash": "sha256:12c90c27021cf69371bd869373610d5d7f84ffbdcc21c694ff6c8078195ae2bc",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -982,19 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-hall-feet.png",
-      "hash": "sha256:1e9d180bb025d945e4f55056a89b923eb30081b2b9f152fea4b824913a5e8b88",
+      "hash": "sha256:b9963d9a845b853b783ba5401367d11a661f1c985107950eb6335ad243dd53bb",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1021,19 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bounded-motte-and-retained-hill.png",
-      "hash": "sha256:fa905d77dfc128e393bd5f3a7b423d41b179c9c773e18b26f177bea2947ed18c",
+      "hash": "sha256:21593cece0d2217dbfc09e34a1b13d325fc27b7e39ab2251c307aafc45bb3f47",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1060,19 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-durham-skyline.png",
-      "hash": "sha256:6b01bd4686fe57567bf717c97e82fa7e0a778518876dcdc1c25cfe5fce143f34",
+      "hash": "sha256:60a40d1e39528775ac8050d1305342263ae9f8cfe27dbc564ab172939fda5e2f",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40941,
+        "triangles": 40951,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1099,19 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-durham-district.png",
-      "hash": "sha256:671136d3fbae4b74cb2b11057563d885265cc00443e54d6f61f741d7c3d42044",
+      "hash": "sha256:550bef62de4eb367aa39deaa8dc312893f9fa3d9afbf01ae18de1aafb9a3c0e0",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42849,
+        "triangles": 42863,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1138,19 +1467,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-durham-street.png",
-      "hash": "sha256:4b45f3fd107079b51cb1549c6730c2d3c499318c739a9667622f292800db0981",
+      "hash": "sha256:9e966769eb45a80654fcc2fdd495ab949eb66515e8744e36f895f2e0fc6b0580",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:243833972f39765d58cbdce715594bd4e6f77306f3f584a7db6e207bdb54c237",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55765,
+        "triangles": 55779,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1177,19 +1518,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-durham-closeup.png",
-      "hash": "sha256:4a7209e04a58eeae33c0eb96260507e0c3ddb4e920ac9fba0a61cb1bdd648c75",
+      "hash": "sha256:3c47659dee7235d56669d09acfdc023756df35720e28eb2ecc9ad93f8c7bfb32",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1216,19 +1569,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:44294a2bdcd28498922793d3880c344cdcbcb8f698b5626f64ae49f1022bcb03",
+      "hash": "sha256:e528ddef14cb297ef5ce82bd65b36584c2ffc9c8c2004298e633678cd1a3494e",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:f6268433802fe9872b402452ad71e428eb32d4735ac3d46234dc16b81cc2c8ff",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40941,
+        "triangles": 40951,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1255,19 +1620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:477382cdd9ee63376b3fd664a57d9afbd87219fd8d01ae2626f54d079294a879",
+      "hash": "sha256:28c9b8a676f9c3fe7ecdf384651100f482eda556bcfcdf427c4fc575dece772f",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:fed2fa05efc7047b92c85cd692fcdfa3dd5bbcbbd5ea5beb06c8a441bd842682",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42849,
+        "triangles": 42863,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1294,19 +1671,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a2ecba9189ad3a2100f8b716efb95d9713666873cd5c8f0ca0d1fe1313ecb0c1",
+      "hash": "sha256:c2a6ca68dcab8a66304f087cc6c95496a175a387873e1f64e89429ab0e67a0ca",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:243833972f39765d58cbdce715594bd4e6f77306f3f584a7db6e207bdb54c237",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55765,
+        "triangles": 55779,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1333,19 +1722,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2e9dd97114607405b92a9712a6fe28c7bb034f418a0811a865c0be9b069b4aac",
+      "hash": "sha256:9d6290a0803417d57da718f44cbc36b1ea1bd523f31cd84e6cbfabc67de681ad",
       "state": {
+        "assetId": "molen.worldgen.structure.durham_castle",
+        "runtimeHash": "sha256:4114a9ef851bd6af505f9625a07be0dc0857cf9fc230dfa8af007c82c2bea310",
+        "lodHash": "sha256:d55379899ee3b2fac12e9d26489898ea0da56072daae9cd51c3b6e465002078c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69919,
+        "triangles": 69933,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/durham_castle/terrain-review.terrain.json",
@@ -1372,7 +1773,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          9.261,
+          9.0543,
+          18.3309
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

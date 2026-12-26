@@ -1,0 +1,22 @@
+# Open sources, read 2026-12-24
+
+| Source | Licence | Facts taken |
+| --- | --- | --- |
+| [OpenStreetMap relation 5310369](https://www.openstreetmap.org/relation/5310369) with its rings, the theatre [way 1380038637](https://www.openstreetmap.org/way/1380038637) and the gate node 3612816608 | ODbL, © OpenStreetMap contributors | Outer wall, four round towers, gate block, both courts, outline of the theatre, a height of 11 m and two levels for the fort as a whole. |
+| [Fort-Zanzibar.jpg](https://commons.wikimedia.org/wiki/File:Fort-Zanzibar.jpg), Matthias Krämer, 19 July 2004 | Public domain | The gate block with two rows of openings and rounded merlons over a cornice, and the lower sea wall east of it. |
+| [Backyard view of the Old fort in Zanzibar.jpg](https://commons.wikimedia.org/wiki/File:Backyard_view_of_the_Old_fort_in_Zanzibar.jpg), Erasmus Kamugisha, 13 March 2021 | CC BY-SA 4.0 | The west court is level grass. A low bank lies only at the south wall and at the foot of the tower. Round towers stand above the walls; merlons, small openings. |
+| [Fort Stone Town.jpg](https://commons.wikimedia.org/wiki/File:Fort_Stone_Town.jpg), Inisheer, October 2007 | CC BY-SA 3.0 | Both courts from above: theatre with two aisles, benches on steps, rubble wall and low stage front; long tiled roof over the shops with a small upper room; wall behind it; arched passage; inner side of the gate block. |
+| [Beit al ajab and old fort in Zanzibar (3200138915).jpg](https://commons.wikimedia.org/wiki/File:Beit_al_ajab_and_old_fort_in_Zanzibar_(3200138915).jpg), mwanasimba, 16 January 2009 | CC BY-SA 2.0 | Sea front: heights of the gate block and of the sea walls on both sides, three windows in each row. |
+| [Entrance to the Old Fort of Zanzibar.jpg](https://commons.wikimedia.org/wiki/File:Entrance_to_the_Old_Fort_of_Zanzibar.jpg), Erasmus Kamugisha, 13 March 2021 | CC BY-SA 4.0 | Carved door, three steps from the street, windows with flat lintels, merlons. |
+| [Entrance view to the amphitheatre courtyard of the old fort.jpg](https://commons.wikimedia.org/wiki/File:Entrance_view_to_the_amphitheatre_courtyard_of_the_old_fort.jpg), Erasmus Kamugisha, 13 March 2021 | CC BY-SA 4.0 | Level paved east court, rubble wall around the theatre, four steps up to its rim. |
+| [Amphitheatre of the Old fort in Zanzibar.jpg](https://commons.wikimedia.org/wiki/File:Amphitheatre_of_the_Old_fort_in_Zanzibar.jpg), Erasmus Kamugisha, 13 March 2021 | CC BY-SA 4.0 | Bench slabs on blocks, shallow steps, raised stage with a curved rubble front. |
+| [Curio shops and amphitheatre of the old fort.jpg](https://commons.wikimedia.org/wiki/File:Curio_shops_and_amphitheatre_of_the_old_fort.jpg), Erasmus Kamugisha, 13 March 2021 | CC BY-SA 4.0 | Shop row with posts, lean-to roof, upper room with a gable, round tower behind. |
+| [Facade of Old Fort (8830732556).jpg](https://commons.wikimedia.org/wiki/File:Facade_of_Old_Fort_-_Stone_Town_-_Zanzibar_-_Tanzania_(8830732556).jpg), Adam Jones, 25 May 2013 | CC BY-SA 2.0 | The sea wall west of the gate block is as high as the block. |
+| [Old Fort of Zanzibar](https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar), English Wikipedia, revision 1344881795 | CC BY-SA 4.0 | High brown walls with merlons, a theatre added in the 1990s, curio shops in the court. |
+
+## Measures and their rule
+
+- Gate block and sea walls: the camera of the photograph of 16 January 2009 was worked out from five mapped corners, with an error of 1 pixel. It gives 8.1 to 9.1 m for the block to the top of its merlons, nearly the same for the wall west of it and 5.3 to 7.6 m for the wall east of it. The model has 9.3 m and 6.2 m.
+- Towers and rear walls: two photographs from the courts give 13 to 15 m for the southern middle tower and about 9 to 10 m for the south wall. The map has 11 m for the whole fort. The model has 13.0 m for the towers and 9.3 m for the walls. These numbers may be off by about a metre or more.
+- Theatre: radius from the mapped outline, nine rows from the photograph of October 2007. The rim is 0.95 m above the court, four steps in the photograph of 13 March 2021. The bowl below the court level is left out.
+- Level: both photographs from the courts show level ground, and the street lies three steps below the gate. The open world terrain rises 10 m between the sea front and the southeast tower, over dense roofs. Both terrains have about 7 m in the open ground west of the fort. A site grade in `content/earth/terrain/site-grades.json` therefore makes the fort level at 7.0 m. This level is not surveyed.

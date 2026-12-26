@@ -12,7 +12,9 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
+import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {
   abox,
   extrude,
@@ -30,8 +32,10 @@ const col = {
   shaft: rgb('a9a49a'),
   trim: rgb('c6c2b9'),
   roof: rgb('cdcbc4'),
+  eave: rgb('666a6a'),
   deck: rgb('aaa59a'),
   glass: rgb('7a8ea4'),
+  upperGlass: rgb('79878b'),
   door: rgb('4a4641'),
   planting: rgb('587548'),
 };
@@ -223,6 +227,31 @@ const shoelace = (ring) =>
     return s + p[0] * q[1] - q[0] * p[1];
   }, 0);
 
+function windowQuad(out, face, x0, x1, y0, y1, tint) {
+  quad4(out, 'glass', face.P(x0, y0, 0.03), face.P(x1, y0, 0.03),
+    face.P(x1, y1, 0.03), face.P(x0, y1, 0.03), tint);
+}
+
+/** Keep the residential concrete dominant. Narrow vertical divisions, small punched lites and
+ * glazed balcony doors are stylized from the two open exterior photographs. */
+function upperGlazing(out, face, edge) {
+  const { length } = face;
+  const longFace = Math.abs(face.normal[0]) > 0.9;
+  const panels = Math.max(1, Math.round(length / 5.5));
+  for (let floor = 4; floor <= 11; floor++) {
+    const y = floorY(floor);
+    const trays = balconyBays(face, edge, floor);
+    for (const { center } of trays) windowQuad(out, face, center - 0.72, center + 0.72, y + 0.16, y + 2.13, col.upperGlass);
+    for (let panel = 0; panel < panels; panel++) {
+      const tall = panel % 2 === 0 && length >= 6;
+      const center = (panel + (tall ? 0.26 : 0.62)) * length / panels;
+      if (trays.some((tray) => Math.abs(tray.center - center) < 1.22)) continue;
+      const half = tall ? 0.48 : longFace ? 0.52 : 0.37;
+      windowQuad(out, face, center - half, center + half, y + (tall ? 0.64 : 1.36), y + (tall ? 2.14 : 1.91), col.upperGlass);
+    }
+  }
+}
+
 /**
  * Board-formed walls are drawn by extrude(); this adds what makes them read as Brutalist floors:
  * a slab band at each floor line, one recessed window row per floor and concrete fins at the
@@ -245,6 +274,8 @@ function rhythm(
     minY,
     skip,
     glassFor,
+    upperPanels = false,
+    drawFins = true,
   },
 ) {
   const r = outwardRing(ring);
@@ -272,20 +303,13 @@ function rhythm(
           bottom: true,
         });
     // Short returns in the stepped plan stay blank concrete.
-    if (L >= 3)
+    if (L >= 3 && upperPanels) upperGlazing(out, F, i);
+    else if (L >= 3)
       for (const [g0, g1] of glassFor?.(a, b) ?? glass) {
         if (g0 < lo) continue;
-        quad4(
-          out,
-          'glass',
-          F.P(0.45, g0, 0.03),
-          F.P(L - 0.45, g0, 0.03),
-          F.P(L - 0.45, g1, 0.03),
-          F.P(0.45, g1, 0.03),
-          col.glass,
-        );
+        windowQuad(out, F, 0.45, L - 0.45, g0, g1, col.glass);
       }
-    if (L >= 4.5) {
+    if (drawFins && L >= 4.5) {
       const n = Math.round(L / pitch);
       for (let k = 1; k < n; k++) {
         const u = (k * L) / n;
@@ -370,7 +394,7 @@ function hash(n) {
   return (x ^ (x >>> 16)) >>> 0;
 }
 
-function towers(out) {
+function towers(out, detailed = true) {
   // Lower floors on the hillside (partly in the slope on the west, behind the commons on the east).
   extrude(out, 'concrete', lowerRing, -2, floorY(3), col.concrete, {
     topSlot: 'roof',
@@ -383,8 +407,9 @@ function towers(out) {
       [1.1, 2.7],
       [4.55, 6.15],
     ],
-    bands: [floorY(2), floorY(3)],
+    bands: detailed ? [floorY(2), floorY(3)] : [],
     minY: (a, b) => (behindPodium(a, b) ? PODIUM.roof : -2),
+    drawFins: detailed,
   });
   // Third floor: the bridge level, with the lobby set back behind the gallery.
   extrude(out, 'concrete', galleryRing, floorY(3), floorY(4), col.concrete, {
@@ -398,17 +423,13 @@ function towers(out) {
     glass: [[7.9, 9.3]],
     glassFor: (a, b) => (lobbyWall(a, b) ? [[7.1, 9.55]] : undefined),
     skip: undefined,
+    drawFins: detailed,
   });
   // Fourth to eleventh floors and the parapet.
   extrude(out, 'concrete', upperRing, floorY(4), PARAPET, col.concrete, {
-    topSlot: 'roof',
-    topColor: col.roof,
+    top: false,
   });
-  const upperFloors = [];
-  for (let n = 4; n <= 11; n++) upperFloors.push([floorY(n) + 0.9, floorY(n) + 2.3]);
-  const upperBands = [];
-  for (let n = 4; n <= 12; n++) upperBands.push(floorY(n));
-  rhythm(out, upperRing, { y0: floorY(4), y1: PARAPET, glass: upperFloors, bands: upperBands });
+  rhythm(out, upperRing, { y0: floorY(4), y1: PARAPET, upperPanels: true, pitch: 5.6, drawFins: detailed });
 
   // Undersides of the east cluster bays where they cantilever past the lower floors.
   for (const [xs, zs] of [
@@ -459,45 +480,79 @@ function towers(out) {
     });
 }
 
+function balconyBays(face, edge, floor) {
+  const length = face.length;
+  if (length < 7 || Math.abs(face.normal[0]) < 0.9) return [];
+  const count = length > 20 ? 2 : 1;
+  const width = length < 9 ? 3.2 : 3.8;
+  const span = length / count;
+  return Array.from({ length: count }, (_, bay) => {
+    const seed = hash(edge * 977 + floor * 131 + bay * 17);
+    const center = Math.min(
+      Math.max(span * bay + span * [0.22, 0.5, 0.78][seed % 3], span * bay + width / 2 + 0.5),
+      span * (bay + 1) - width / 2 - 0.5,
+    );
+    return { center, width, depth: [1.5, 2.1, 2.7][(seed >>> 4) % 3] };
+  });
+}
+
 /**
  * Cluster balconies on the long faces, one per cluster bay and floor, pulled out to one of three
  * depths at one of three places along the bay: the "dresser drawer" pattern.
  */
-function balconies(out) {
+function balconies(out, detailed = true) {
   const r = outwardRing(upperRing);
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length];
     const F = wallFace(a, b);
-    const L = F.length;
-    if (L < 7 || Math.abs(F.normal[0]) < 0.9) continue;
     const linkWest = a[0] === LINK_WEST && b[0] === LINK_WEST;
-    const count = L > 20 ? 2 : 1;
     for (let n = 3; n <= 11; n++) {
       if (n === 3 && linkWest) continue;
       const y = floorY(n);
-      for (let k = 0; k < count; k++) {
-        const h = hash(i * 977 + n * 131 + k * 17);
-        const w = L < 9 ? 3.2 : 3.8;
-        const span = L / count;
-        const uc = Math.min(
-          Math.max(span * k + span * [0.22, 0.5, 0.78][h % 3], span * k + w / 2 + 0.5),
-          span * (k + 1) - w / 2 - 0.5,
-        );
-        const depth = [1.5, 2.1, 2.7][(h >>> 4) % 3];
-        const u0 = uc - w / 2,
-          u1 = uc + w / 2;
-        // The tray starts at the slab band's face, so the two never share a surface.
-        fbox(out, 'trim', F, u0, u1, y - 0.42, y, 0.45, depth, col.trim, { bottom: true });
-        fbox(out, 'trim', F, u0, u1, y, y + 1.05, depth - 0.22, depth, col.trim);
-        fbox(out, 'trim', F, u0, u0 + 0.22, y, y + 1.05, 0.45, depth - 0.22, col.trim);
-        fbox(out, 'trim', F, u1 - 0.22, u1, y, y + 1.05, 0.45, depth - 0.22, col.trim);
+      for (const { center, width, depth } of balconyBays(F, i, n)) {
+        const u0 = center - width / 2;
+        const u1 = center + width / 2;
+        // The lower tray starts at the old gallery band; upper trays key directly into the wall.
+        const root = n === 3 ? 0.45 : -0.04;
+        if (detailed) {
+          fbox(out, 'trim', F, u0, u1, y - 0.42, y, root, depth, col.trim, { bottom: true });
+          fbox(out, 'trim', F, u0, u1, y, y + 1.05, depth - 0.22, depth, col.trim);
+          fbox(out, 'trim', F, u0, u0 + 0.22, y, y + 1.05, 0.45, depth - 0.22, col.trim);
+          fbox(out, 'trim', F, u1 - 0.22, u1, y, y + 1.05, 0.45, depth - 0.22, col.trim);
+        } else {
+          quad4(out, 'trim', F.P(u0, y - 0.42, depth), F.P(u1, y - 0.42, depth),
+            F.P(u1, y + 1.05, depth), F.P(u0, y + 1.05, depth), col.trim);
+          quad4(out, 'trim', F.P(u0, y - 0.42, root), F.P(u1, y - 0.42, root),
+            F.P(u1, y - 0.42, depth), F.P(u0, y - 0.42, depth), col.trim);
+          quad4(out, 'trim', F.P(u0, y, depth), F.P(u1, y, depth),
+            F.P(u1, y, root), F.P(u0, y, root), col.trim);
+        }
       }
     }
   }
 }
 
+/** Project a thin dark roof lip while leaving the mapped wall silhouette and shaft heights. */
+function eaves(out) {
+  const wall = outwardRing(upperRing);
+  const projection = 0.78;
+  const ring = wall.map(([x,z], i) => {
+    const before = wallFace(wall[(i + wall.length - 1) % wall.length], wall[i]).normal;
+    const after = wallFace(wall[i], wall[(i + 1) % wall.length]).normal;
+    const lineJoin = 1 + before[0] * after[0] + before[1] * after[1];
+    return [x + projection * (before[0] + after[0]) / lineJoin, z + projection * (before[1] + after[1]) / lineJoin];
+  });
+  extrude(out, 'roof', ring, PARAPET, PARAPET + 0.16, col.eave, { topColor: col.roof });
+  const under = ([x,z]) => [x, PARAPET, z];
+  for (let i = 0; i < ring.length; i++) {
+    const j = (i + 1) % ring.length;
+    quad4(out, 'roof', under(wall[i]), under(wall[j]), under(ring[j]), under(ring[i]), col.eave);
+  }
+}
+
 function roofline(out) {
+  eaves(out);
   // Stair shafts standing proud of both ends, with a slot window, and the penthouses.
   for (const [x0, x1, z0, z1, slotZ] of [
     [-2.6, 3, -55.3, -50.5, -55.3],
@@ -523,7 +578,7 @@ function roofline(out) {
     abox(out, 'concrete', lo, hi, color, { bottom: false });
 }
 
-function commons(out) {
+function commons(out, detailed = true) {
   extrude(out, 'concrete', podiumRing, PODIUM.base, PODIUM.roof, col.concrete, {
     topSlot: 'roof',
     topColor: col.deck,
@@ -535,13 +590,14 @@ function commons(out) {
       [-3.7, -0.9],
       [0.2, 2.6],
     ],
-    bands: [-0.5],
+    bands: detailed ? [-0.5] : [],
     pitch: 4,
     finWidth: 0.5,
     finDepth: 0.35,
     bandDepth: 0.35,
     bandHeight: 0.4,
     skip: ([ax], [bx]) => ax === 8 && bx === 8,
+    drawFins: detailed,
   });
   // Patio guard walls and planters on the roof.
   for (const [lo, hi] of [
@@ -559,14 +615,15 @@ function commons(out) {
     ],
   ])
     abox(out, 'trim', lo, hi, col.trim, { bottom: false });
-  for (const [x, z] of [
+  const planters = [
     [20, -27],
     [31, -27],
     [20, -8],
     [31, -8],
     [20, 13],
     [31, 13],
-  ]) {
+  ];
+  for (const [x, z] of detailed ? planters : []) {
     abox(
       out,
       'trim',
@@ -643,20 +700,40 @@ function bridge(out, zc, width, yStreet) {
   });
 }
 
-await emitPlaceMaster({
+function build(out, detailed) {
+  towers(out, detailed);
+  balconies(out, detailed);
+  roofline(out);
+  commons(out, detailed);
+  bridge(out, 1.2, 3.54, SIDEWALK.south);
+  bridge(out, -14.0, 4.0, SIDEWALK.north);
+}
+
+export function buildDistrict(out) {
+  build(withFootprintCaps(out), false);
+}
+
+export function buildSkyline(sink) {
+  const out = withFootprintCaps(sink);
+  extrude(out, 'concrete', lowerRing, -2, floorY(4), col.concrete, { top: false });
+  extrude(out, 'concrete', upperRing, floorY(4), PARAPET, col.concrete, { top: false });
+  roofline(out);
+  extrude(out, 'concrete', podiumRing, PODIUM.base, PODIUM.roof, col.concrete, { topColor: col.deck });
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await emitPlaceMaster({
   generator: import.meta.url,
   planId: 'mcmahon_hall_seattle',
   title: 'McMahon Hall, Seattle',
   brief:
-    'Brutalist 1965 residence hall by Kirk, Wallace, McKinley and Associates on the University of Washington North Campus hillside: two 11-storey board-formed concrete towers on the mapped stepped plan, joined at a lobby core that two covered concrete footbridges reach from Whitman Court at the third floor; floor-slab bands and concrete fins frame deep window rows, cluster balconies pull out like drawers on both faces, stair shafts and penthouses rise over the roof, and a low commons wing with a roof patio fills the downhill east side.',
+    'Brutalist 1965 residence hall by Kirk, Wallace, McKinley and Associates on the University of Washington North Campus hillside: two 11-storey board-formed concrete towers on the mapped stepped plan, joined at a lobby core that two covered concrete footbridges reach from Little Canoe Channel Northeast at the third floor. Heavy concrete panels, recessed windows, projecting balcony trays and a thin dark eave distinguish the towers. A low commons wing with a roof patio fills the downhill east side.',
   surfaces,
-  build(out) {
-    towers(out);
-    balconies(out);
-    roofline(out);
-    commons(out);
-    bridge(out, 1.2, 3.54, SIDEWALK.south);
-    bridge(out, -14.0, 4.0, SIDEWALK.north);
+  build: (out) => build(out, true),
+  runtimeLodOverlay: {
+    module: 'generate-mcmahon-hall.mjs',
+    export: 'buildSkyline',
+    errorMeters: 3,
+    authoredLevels: { district: { export: 'buildDistrict', errorMeters: 0.72 } },
   },
   camera: { position: [92, 40, 66], lookAt: [2, 14, -4] },
   dimensions: [
@@ -685,15 +762,15 @@ await emitPlaceMaster({
       source: 'footprint.json',
     },
     {
-      fact: 'The model is seated by the Whitman Court sidewalk between the bridge ends (placement terrainReference); the explorer draws the ground there 5.85 m above the model origin and the sidewalk at the bridge ends at 6.07 m (south) and 6.29 m (north)',
+      fact: 'The fixed elevation uses registered USGS bare earth and the paved north approach along Little Canoe Channel Northeast. Both covered walks slope up to the shared gallery. See placement-report.json for the measured street and deck levels.',
       source: 'content/earth/source/placements/c2/c23/seattle.mcmahon-hall.json',
     },
   ],
   limitations: [
     'Storey heights are estimated (3.5 m for the two hillside floors, 2.9 m above); the third floor at the bridge level is inferred from the mapped bridges and the DEM.',
-    'The DEM drops about 7 m between the street and the west face, but the explorer terrain there is level with the street, so the bridges ramp only about 0.8 m and the two lowest floors stand below its ground on the west.',
+    'The ground falls about seven metres below the bridges. The Seattle site uses USGS 3DEP King County 2021 bare earth registered to the sidewalk levels. Terrain beyond the surveyed patch and the exact transition under each abutment are approximate.',
     'The east faces of the towers are not mapped above the commons wing: their cluster bays, and the place and depth of each balcony, are a deterministic stand-in pattern, not a survey.',
     'The commons wing is modelled as two levels (dining below, lounges above) with a roof patio, from its footprint, the slope and the basement dining room; its height is estimated.',
-    'Windows are one recessed row per floor behind concrete fins; stair shafts and penthouses are estimated; the Halprin landscape and trees are not modelled.',
+    'Upper punched windows, recessed divisions, dark eaves and solid board-formed panels are simplified from the open 2016 and 2020 exterior photographs by Joe Mabel. Stair shafts and penthouses are estimated; the Halprin landscape and trees are not modelled.',
   ],
 });

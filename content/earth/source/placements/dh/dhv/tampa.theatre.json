@@ -1,16 +1,34 @@
 {
-  "id": "tampa.theatre",
-  "title": "Tampa Theatre and Office Building",
-  "asset": "molen.worldgen.structure.tampa_theatre",
-  "anchor": [
-    -82.45881,
-    27.95038
-  ],
-  "heading": -1.5708,
-  "orientation": "fixed",
-  "datum": "terrain",
-  "status": "draft",
-  "replaceFootprint": false,
-  "source": "https://mapcarta.com/W186133293",
-  "note": "Named W186133293 building. West façade based on National Register. Exact storefront access, sidewalk clearance and adjoining lot boundaries need native review."
+	"id": "tampa.theatre",
+	"title": "Tampa Theatre and Office Building",
+	"asset": "molen.worldgen.structure.tampa_theatre",
+	"anchor": [-82.45881, 27.95038],
+	"heading": 0.3674,
+	"orientation": "fixed",
+	"datum": "sea-level",
+	"status": "preview",
+	"replaceFootprint": false,
+	"source": "https://www.openstreetmap.org/way/186133293",
+	"note": "Position and heading come from the map: the model keeps the outlines of OSM ways 186133293, 186133303, 186133310 and 909318411 as one building. The main front looks to Franklin Street. The pavement is model height 0, at 6.1 m above the sea; the open terrain stays within 0.4 m of it.",
+	"elevation": 6.1,
+	"mapIdentity": {
+		"osmFeature": "way/186133293",
+		"wikidata": "Q7681738",
+		"names": ["Tampa Theatre"]
+	},
+	"minLevel": 12,
+	"buildingCutout": {
+		"outline": [
+			[-16.3, -33.6],
+			[48.9, -33.6],
+			[48.9, -0.7],
+			[16.9, -0.7],
+			[16.9, 9],
+			[-19.9, 9],
+			[-19.9, -9.1],
+			[-16.3, -9.1]
+		],
+		"basis": "The outline follows the four OpenStreetMap ways that the model replaces: 186133293, 186133303, 186133310 and 909318411."
+	},
+	"bounds": [-82.4590912, 27.9502418, -82.4583496, 27.9508188]
 }

@@ -101,8 +101,6 @@ it('reproduces the untouched historical draft and binds the signed land entrance
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(1.407879250402, 12);
   expect(live.anchor).toEqual([4.905663475, 52.372039158]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.featureIds).toEqual(['way/57864086']);
   const captured = sourceLocalFootprint(s, await readFile(`${source}/map-frame.json`));
   expect(frame.geometry.outline).toHaveLength(42);

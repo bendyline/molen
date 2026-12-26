@@ -10,6 +10,8 @@ const dir = new URL('../../../content/worldgen/source/places/6d/6d6/eden_hotel/'
   p = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
   A = p.parameters,
   ref = 'palette:#ffffff',
+  // The terrain falls up to 7.5 m below the common floor at the gallery and the south front.
+  FOUNDATION_BOTTOM_Y = -8,
   C = {
     wall: rgb('d4c7af'),
     trim: rgb('e4ddc9'),
@@ -347,8 +349,8 @@ function stairs(o, x, width, z, y, count, rise, run, d) {
         o,
         'base',
         [
-          [x - width / 2, yy - rise, zz],
-          [x + width / 2, yy - rise, zz],
+          [x - width / 2, k ? yy - rise : FOUNDATION_BOTTOM_Y, zz],
+          [x + width / 2, k ? yy - rise : FOUNDATION_BOTTOM_Y, zz],
           [x + width / 2, yy, zz],
           [x - width / 2, yy, zz],
         ],
@@ -356,7 +358,17 @@ function stairs(o, x, width, z, y, count, rise, run, d) {
         tint(C.trim, 0.93),
       );
     } else
-      box(o, 'base', x, y + k * rise, z + (k + 0.5) * run, width, rise, run, tint(C.trim, 0.93));
+      box(
+        o,
+        'base',
+        x,
+        FOUNDATION_BOTTOM_Y,
+        z + (k + 0.5) * run,
+        width,
+        y + (k + 1) * rise - FOUNDATION_BOTTOM_Y,
+        run,
+        tint(C.trim, 0.93),
+      );
     if (d > 1)
       box(o, 'trim', x, y + (k + 1) * rise - 0.025, z + k * run + 0.035, width + 0.05, 0.04, 0.1);
   }
@@ -403,7 +415,7 @@ function towers(o, d) {
 function principal(o, d) {
   const P = ring(p.outline),
     body = P.filter((_, i) => ![5, 6, 7, 8].includes(i)).map(([x, z]) => [x, Math.max(-10.9, z)]);
-  solid(o, 'base', P, A.plinthBottomY, A.floorY);
+  solid(o, 'base', P, FOUNDATION_BOTTOM_Y, A.floorY);
   for (const f of faces(P)) {
     if (d > 0 && f.w > 3) for (const w of regular(f, [0.55], d)) panel(o, 'door', f, w.poly, 0.02);
   }
@@ -426,7 +438,9 @@ function principal(o, d) {
   // Both veranda floors, genuine open colonnades, open railings and lean tiled canopies.
   for (const [x0, x1] of A.frontLoggiaRanges) {
     for (const y of [A.floorY, A.upperFloorY]) {
-      box(o, 'trim', (x0 + x1) / 2, y - 0.16, -13.8, x1 - x0, 0.16, 5.85);
+      // The lower floor lies on the plinth: 3 cm above its top, so the two do not flicker.
+      const thick = y === A.floorY ? 0.19 : 0.16;
+      box(o, 'trim', (x0 + x1) / 2, y - 0.16, -13.8, x1 - x0, thick, 5.85);
       if (y === A.upperFloorY)
         flat(o, 'trim', rectangle(x0, x1, -16.725, -10.875), y - 0.16, C.trim, true);
       const N = d === 0 ? 2 : 4;
@@ -530,10 +544,10 @@ function principal(o, d) {
     o,
     'base',
     (t.x0 + t.x1) / 2,
-    A.plinthBottomY,
+    FOUNDATION_BOTTOM_Y,
     (t.z0 + t.z1) / 2,
     t.x1 - t.x0,
-    A.floorY - A.plinthBottomY,
+    A.floorY - FOUNDATION_BOTTOM_Y,
     t.z1 - t.z0,
     tint(C.trim, 0.92),
   );
@@ -578,7 +592,7 @@ function galleryAndStage(o, d) {
   }
   const heightAt = (f, u) => ceilingY(f.a[0] + u * f.u[0], f.a[1] + u * f.u[1]);
   const wallTop = (f) => roofLine(f).map((u) => [u, heightAt(f, u)]);
-  flat(o, 'base', P, floor);
+  solid(o, 'base', P, FOUNDATION_BOTTOM_Y, floor);
   for (const f of walls) {
     if (openFaces.includes(f)) {
       const count = d === 0 ? 3 : Math.max(3, Math.round(f.w / 3.4));
@@ -643,7 +657,7 @@ function galleryAndStage(o, d) {
   }
   const S = A.courtyardAndStagePlan.stage,
     [x, z] = S.center;
-  box(o, 'base', x, A.plinthBottomY, z, S.width, S.floorY - A.plinthBottomY, S.depth);
+  box(o, 'base', x, FOUNDATION_BOTTOM_Y, z, S.width, S.floorY - FOUNDATION_BOTTOM_Y, S.depth);
   flat(
     o,
     'base',

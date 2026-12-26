@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pembroke_castle",
-  "inputHash": "sha256:f580da2222ebda8e3ca89ce4c517e09eaf62601ddeb909a502e1cff63bcbcae1",
-  "placementHash": "sha256:11e003370c0f25d551518cd7357e21f542f75de4a85a571e533782d48865d905",
+  "inputHash": "sha256:11228d945240acf2272fb28dabfe10bb23ca0530031a506e704b1e0d7ecfbfa3",
+  "sourceHash": "sha256:49d674e48c19598734af1c517d4f5e3fc843094c1c826756f468c51cc563a68c",
+  "runtimeHash": "sha256:88536f5d03757154a865440de16bf77b26bab1fe05004d88358b09616350861d",
+  "placementHash": "sha256:2eb8df53116c7fb1597a0e9931b60ec6ab90ea4043c3343aa18b8697177b337c",
   "entry": {
     "id": "pembroke.castle",
     "title": "Pembroke Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q1422235",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         -4.920555555,
@@ -33,5 +35,160 @@
     "source": "https://www.openstreetmap.org/node/1588254708",
     "note": "Reference picture shows the high round keep, roofless hall and gatehouse silhouettes above a bounded riverside cliff. Retained east/south mapped controls and standard viewer PMTiles set approximate location, scale, orientation and coarse ground. Reconstructed court floor atY8 stays above coarse terrain; the cliff base reaches the same PMTiles sampler at all levels. The Wogan mouth is an approximate exterior feature; the original detailed section and master remain preserved. Anchor -4.920555555,51.676944444; heading 0; standard PMTiles datum 10.602262091697735m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "pembroke.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pembroke.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 10.84,
+    "groundAtAnchor": 10.84,
+    "siteGrades": [],
+    "planM2": 14969,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.199,
+      "modelOutsideMapped": 0.8,
+      "centroidOffsetM": 3.5,
+      "buildings": [
+        {
+          "osm": "way/23086804",
+          "id": 35184395175636,
+          "areaM2": 270,
+          "covered": 1
+        },
+        {
+          "osm": "way/23086737",
+          "id": 35184395175569,
+          "areaM2": 257,
+          "covered": 1
+        },
+        {
+          "osm": "way/23085002",
+          "id": 35184395173834,
+          "areaM2": 205,
+          "covered": 1
+        },
+        {
+          "osm": "way/23086573",
+          "id": 35184395175405,
+          "areaM2": 222,
+          "covered": 0.87
+        },
+        {
+          "osm": "way/23086574",
+          "id": 35184395175406,
+          "areaM2": 162,
+          "covered": 1
+        },
+        {
+          "osm": "way/23087019",
+          "id": 35184395175851,
+          "areaM2": 135,
+          "covered": 1
+        },
+        {
+          "osm": "way/23075997",
+          "id": 35184395164829,
+          "areaM2": 114,
+          "covered": 1
+        },
+        {
+          "osm": "way/23086736",
+          "id": 35184395175568,
+          "areaM2": 111,
+          "covered": 1
+        },
+        {
+          "osm": "way/23087008",
+          "id": 35184395175840,
+          "areaM2": 108,
+          "covered": 1
+        },
+        {
+          "osm": "way/23086546",
+          "id": 35184395175378,
+          "areaM2": 82,
+          "covered": 1
+        },
+        {
+          "osm": "way/23086727",
+          "id": 35184395175559,
+          "areaM2": 77,
+          "covered": 1
+        },
+        {
+          "osm": "way/23086572",
+          "id": 35184395175404,
+          "areaM2": 71,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395175849,
+        "osm": "way/23087017",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184474378145,
+        "osm": "way/102289313",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35185686123540,
+        "osm": "way/1314034708",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 2
+      },
+      {
+        "id": 35185686130564,
+        "osm": "way/1314041732",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.44,
+      "gapP95": -0.17,
+      "gapMax": 15.97,
+      "zeroMin": -2.68,
+      "zeroP50": 4.72,
+      "zeroMax": 8.23,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.47,
+      "groundAtAnchor": 10.47,
+      "gapP50": -0.55,
+      "gapMax": 15.82,
+      "zeroMin": -3.22,
+      "zeroP50": 5.25,
+      "zeroMax": 7.95,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The 74 mapped walls, towers and halls of the castle now go, all of them under the model: the curtain walls, the round keep, the hall range in the north and the great gatehouse in the south-east. The overlap is only 0.20 because the model is the whole court on its rock platform while the map holds only the walls; the walls of the model lie on the mapped ones. The house outside the south-east wall (way/1465758915, touched by 14%) and the street of the town stay. Round the whole platform the foot ends at least 0.17 m in the ground. The four dots on the north-east side, 16 m above the ground, are the underside of a projecting part of the wall at 8 m height, not a foot; the wall under it stands in the slope. Regional terrain gives the same picture."
 }

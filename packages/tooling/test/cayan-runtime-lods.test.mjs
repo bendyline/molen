@@ -115,7 +115,6 @@ it('reproduces detailed original Cayan and independently signs the northeast pod
   expect(mesh.triangleCount).toBe(489408);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.anchor).toEqual(prior.anchor);
   expect(m.heading).toBeCloseTo(0.882804659892, 12);
   expect(m.geometry.outline).toEqual(prior.geometry.outline);

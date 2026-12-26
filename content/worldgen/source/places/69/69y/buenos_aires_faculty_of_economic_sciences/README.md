@@ -12,4 +12,4 @@ The 2010 west elevation is directly supported. Córdoba details, smaller court s
 
 The university’s attached volumes are modeled as one exterior asset. The museum galleries are below street level, and the story anchor identifies them within the building.
 
-Build: `node content/worldgen/source/places/69/69y/buenos_aires_faculty_of_economic_sciences/models/generate-buenos-aires-faculty-of-economic-sciences.mjs`. Add `--check` to verify exact regeneration. 25140 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/69/69y/buenos_aires_faculty_of_economic_sciences/models/generate-buenos-aires-faculty-of-economic-sciences.mjs`. Add `--check` to verify exact regeneration. 25152 triangles; 7 materials; no embedded photographs.

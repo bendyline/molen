@@ -79,7 +79,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+// The podium wall goes 8 m below the street, for sloping ground.
+assert.equal(min[1], -8);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,17 +120,17 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the north forecourt and Yarra River',
+    front: '+Z faces north to the Yarra River',
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
+    'Original deterministic exterior based on the mapped building parts, published dimensions and openly licensed photographs.',
   materialMethod:
     'Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.',
   sharedSurfaces: shared,
-  referencePages: references.references.map(({ url }) => url),
+  referencePages: references.openReview.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
@@ -148,6 +149,7 @@ await json('spec.json', {
         .map(({ name, export: fn, errorMeters }) => [name, { export: fn, errorMeters, surfaces }]),
     ),
   },
+  mediumFiContext: { scale: 3, groundY: 0 },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: limits,

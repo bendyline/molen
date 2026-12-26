@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.montreal_biosphere",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:16417710abb918c6ce96ddcaf964fd6102e04c6f3783ecdf7763bf832c3af86f",
+  "sourceHash": "sha256:9b11b345922c45378d535485808bd5af642808f447b809371ce33297aade258d",
+  "runtimeHash": "sha256:54a78f30ddee5d2c71efe06b0df5bc61be730fefc6e318a851f204a390b069e2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:98d71a911c6919fdb8f755c54937bbf3bf9c8c7c7aa5ebcf7095384902b49069",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/dome-from-the-south-walk.png",
+      "shots/decks-through-the-lattice.png",
+      "shots/eastern-bank.png",
+      "shots/north-side.png"
+    ],
+    "notes": "A bare gray lattice of three quarters of a sphere stands on a round concrete base. The museum shows through it: decks at three heights on columns, the tall stair and lift tower and the glazed block. The turntable shows the lattice closed on all sides, without its lost skin."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:af8586d39ae109dcb3438a3bf791b973f983689aef83c0bc94a47a26f84361da",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/dome-from-the-south-walk.png",
+      "shots/shared/decks-through-the-lattice.png",
+      "shots/shared/eastern-bank.png",
+      "shots/shared/north-side.png"
+    ],
+    "notes": "The lattice reads as two layers of bars with stars between them, as in the photographs. Decks, columns, the teal glass and the low sandstone-colored rooms with the entrance keep clear tones behind the bars. Nothing shimmers in the still frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:72e4f3f6b6a944989dd8e6f7b9b4a0a3d84f6a447ced797f988fdd7c47a5c8e7",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/dome-from-the-south-walk.png",
+      "medium-fi/decks-through-the-lattice.png",
+      "medium-fi/eastern-bank.png",
+      "medium-fi/north-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late, in both modes, the lattice stays gray and open and the decks stay readable. The street and district levels keep the lattice, the far level draws it as one patterned sheet; the four transition frames keep the same round outline and the decks inside."
+  },
+  "captureReportHash": "sha256:98d71a911c6919fdb8f755c54937bbf3bf9c8c7c7aa5ebcf7095384902b49069",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Montreal Biosphere exterior: open steel lattice of the dome, museum decks inside, low rooms and grass bank",
+    "notes": "The width of 76 m and the height of 62 m are published and agree with the Canadian laser survey. The decks agree with three open photographs to about one meter; the rooms and stairs on the north side are representative. The bank is a smooth shape after the survey, without trees."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Photographs on Wikimedia Commons under open licenses, listed in the bundle, OpenStreetMap outlines and the elevation model HRDEM (Open Government Licence - Canada)."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:3614acaf9f78dae655010f7837398eda6a5f9bd046be8d1574c8176db4ee6b8a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:75c216e70cc2d71743d8514ae2bc2d15bdef3df99907ae2ede9dc7565a7b051f",
+        "bytes": 86504,
+        "gzipBytes": 16918,
+        "triangles": 995,
+        "cpuBytes": 79376,
+        "gpuBytes": 79376,
+        "errorMeters": 6,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4b9161207cdb64b35fc931c41b4e72129c50903599776118341032ca45fb1259",
+        "bytes": 169836,
+        "gzipBytes": 31591,
+        "triangles": 2067,
+        "cpuBytes": 162704,
+        "gpuBytes": 162704,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:f33a3b9585bfa44142ca518941d85b135bb23b0de286e868134933fec68862cd",
+        "bytes": 345912,
+        "gzipBytes": 64489,
+        "triangles": 4323,
+        "cpuBytes": 338744,
+        "gpuBytes": 338744,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:eacee20e7ab84f228fcabf263b2035cde9bd4cc1cb8d2ef5ab1f7875dd0c263d",
+        "bytes": 3020956,
+        "gzipBytes": 1105779,
+        "triangles": 44637,
+        "cpuBytes": 3013988,
+        "gpuBytes": 3013988,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/dome-from-the-south-walk.png, medium-fi/eastern-bank.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The dome stands about 1.4 m too high above the sea, because the open terrain at the entrance does. A site grade of 13.7 m on the plaza would allow the true level.",
+    "Decks and rooms inside are good to about one meter; the north side inside is representative.",
+    "Trees, signs, the pond and the park paths are not part of the model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:16417710abb918c6ce96ddcaf964fd6102e04c6f3783ecdf7763bf832c3af86f",
+    "sourceHash": "sha256:9b11b345922c45378d535485808bd5af642808f447b809371ce33297aade258d",
+    "runtimeHash": "sha256:54a78f30ddee5d2c71efe06b0df5bc61be730fefc6e318a851f204a390b069e2",
+    "placementHash": "sha256:31f07bef3e53bdb3d4100b4d78279a26a01d80cc1b6cb56893fd359ebf29450d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "montreal.biosphere",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2817f354195162441cef8d684d8f7843001b2f8e7d14adf6cbc717bf288d4e2b",
+    "notes": "The dome covers the mapped round outline and the four mapped low rooms; the lower overlap of 0.73 comes from the grass bank, which the map does not count as building. The viewer removes only these mapped parts. Dome and ground now stand at their true height: a site grade follows the Canadian lidar model, plaza 13.4 to 14 m, bank 16 to 18 m, shore road 12 to 13 m, and the model zero went from 13.2 down to 11.8 m, so the top of the dome lies at 73.8 m as in the lidar. Before, the open terrain fell from 17.4 m in the west to 12.8 m in the east under the dome. The bank of the model lies 0.5 to 0.8 m over the ground up to 43 m from the middle and runs into the ground farther out. The red marks in the west are the overhang of the dome, not a gap: its foot reaches the ground. The pool in front is drawn at 13.7 m, level with the paving. Paths of the park cross the bank."
+  }
+}

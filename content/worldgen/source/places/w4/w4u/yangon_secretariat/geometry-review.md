@@ -1,5 +1,9 @@
 # The Secretariat Yangon geometry review
 
+## Fresh exterior review · 2026-12-25
+
+The exterior was rebuilt from openly licensed photographs of 1910 to 2026. The earlier model had steep pyramid roofs on every pavilion and a base bent to the terrain. The photographs show square towers with ribbed domes on the two north pavilions only, gate pavilions with a giant arch, clock and lantern, a south center with two gables, and level belts and cornices. The sections below describe the earlier model.
+
 Reviewed December 1, 2026. The open court, red-brick arcades, sandstone bands, shallow south portico and roof masses read in the portable views and World Explorer. The signed U-plan follows OpenStreetMap way 264732913. The grade fit tapers below the eaves and keeps the roof profile.
 
 | Runtime level | Triangles |

@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shahrestan_bridge_isfahan",
+  "inputHash": "sha256:36fb4cb80b8dea3d139670f566e7b8d5da3cbe65927e39dc76998f2d61a2e4cc",
+  "sourceHash": "sha256:50b94feb26e8cb44c84ef76105455f72fe2380378368d2cc35b84631e4399392",
+  "runtimeHash": "sha256:42eb272558a6062cb468183c657550f7cc72dfcdbd3f5b0cd03f98ff5431840a",
+  "placementHash": "sha256:5fff2f347992b4e7a7303e42bf54e5762ef31ab2d9bbb73f56fd9c4484ba4194",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shahrestan.bridge.isfahan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shahrestan.bridge.isfahan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 53.9,
+    "baseElevation": 1565,
+    "groundAtAnchor": 1561.49,
+    "siteGrades": [],
+    "planM2": 566,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.95,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.59,
+      "gapP95": -4.27,
+      "gapMax": -4.15,
+      "zeroMin": -0.96,
+      "zeroP50": 2.61,
+      "zeroMax": 4.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1565,
+      "groundAtAnchor": 1561.86,
+      "gapP50": -5.55,
+      "gapMax": -3.98,
+      "zeroMin": -0.81,
+      "zeroP50": 2.65,
+      "zeroMax": 4.22,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The deck follows the mapped footway way/938685509 with its bend, from the south bank to the paths at the north landing, and replaces that way. No mapped building exists, so there is no outline to compare. Piers and both abutments end 4 m or more below the river bed of the terrain. The terrain bed lies about 3.5 m below the deck foot, so more of the piers shows than in the photographs."
+}

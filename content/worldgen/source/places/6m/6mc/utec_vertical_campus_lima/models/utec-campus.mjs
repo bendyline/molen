@@ -1,13 +1,24 @@
-/** UTEC's 2015 Vertical Campus: exposed inclined ribs, open galleries and planted terraces. */
-import {
-  beam,
-  normalFor,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
-import { tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { armendarizProfile, facadeBands } from './campus-profile.mjs';
+/** UTEC's 2015 campus: leaning cross walls over the ravine, one roof slab, stepped rooms to the street. */
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  CANOPY,
+  endWall,
+  LEAN,
+  LEANING_WALL,
+  northFoot,
+  PLINTH,
+  pairs,
+  rooms,
+  STOREY,
+  setbacks,
+  southLine,
+} from './campus-profile.mjs';
 
 export const surfaces = {
   foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
@@ -18,37 +29,44 @@ export const surfaces = {
   garden: { localRef: 'palette:#ffffff', slot: 'roof', roughness: 0.94, metallic: 0 },
 };
 
-const concrete = [0.77, 0.759, 0.725];
-const pale = [0.844, 0.825, 0.783];
-const pavement = [0.705, 0.68, 0.627];
-const window = [0.182, 0.249, 0.257];
-const rail = [0.406, 0.441, 0.414];
-const plant = [0.263, 0.359, 0.204];
-const darkPlant = [0.214, 0.307, 0.181];
-const terraceY = [0.45, 4.68, 10.65, 14.35, 18.05, 21.75, 25.45, 29.15, 32.85, 36.55, 40.25];
+const concrete = rgb('b0ada6');
+const wall = rgb('a6a39c');
+const plinth = rgb('a3a099');
+const deck = rgb('9b9790');
+const window = rgb('39444a');
+const plant = rgb('56683f');
+const sign = rgb('24272a');
+const ROOF = 43;
+/** The recess wall behind the cross walls, meters from the foot. */
+const RECESS = 9;
+const FOOTING = -6;
+/** How far the foot of the retaining wall comes out below the plinth. */
+const BATTER = 1.3;
 const tint = (color, m) => color.map((v) => v * m);
-const interpolate = (a, b, f) => a + (b - a) * f;
-const ribs = [-57.2, -38.4, -19.5, -0.1, 19.3, 38.7, 58];
+
+/** The ravine edge at x: its foot, and the wall line that leans out above the plinth. */
+function foot(x) {
+  const i = Math.max(
+    1,
+    northFoot.findIndex(([station]) => station >= x),
+  );
+  const [a, za] = northFoot[i - 1],
+    [b, zb] = northFoot[i];
+  return za + ((zb - za) * (x - a)) / (b - a);
+}
+const edge = (x, y) => foot(x) - (LEAN * Math.max(0, y - PLINTH)) / (CANOPY - PLINTH);
+const recess = (x) => foot(x) + RECESS;
 
 function panel(out, slot, points, color) {
   quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
 }
 
-function northEdge(x, level) {
-  const index = Math.max(
-    1,
-    armendarizProfile.findIndex(([station]) => station >= x),
-  );
-  const [x0, b0, t0] = armendarizProfile[index - 1];
-  const [x1, b1, t1] = armendarizProfile[index];
-  const f = (x - x0) / (x1 - x0);
-  return interpolate(interpolate(b0, b1, f), interpolate(t0, t1, f), Math.max(0, level) / 43);
-}
-
-function slab(out, slot, outline, bottom, top, color) {
+/** An upright block on any plan outline; `under` draws its underside. */
+function slab(out, slot, outline, bottom, top, color, { under = true, topColor = color } = {}) {
   for (let i = 0; i < outline.length; i++) {
-    const [x, z] = outline[i];
-    const [u, v] = outline[(i + 1) % outline.length];
+    const [x, z] = outline[i],
+      [u, v] = outline[(i + 1) % outline.length];
+    if (Math.abs(x - u) + Math.abs(z - v) < 0.02) continue;
     panel(
       out,
       slot,
@@ -63,311 +81,495 @@ function slab(out, slot, outline, bottom, top, color) {
   }
   const indices = earcut(outline.flat());
   for (let i = 0; i < indices.length; i += 3) {
-    const [a, b, c] = indices
-      .slice(i, i + 3)
-      .map((index) => [outline[index][0], top, outline[index][1]]);
-    const visible = normalFor(a, b, c)[1] > 0 ? [a, b, c] : [a, c, b];
-    tri(out, slot, ...visible, color);
-    if (slot === 'concrete') {
-      const underside = visible.toReversed().map(([x, , z]) => [x, bottom, z]);
-      tri(out, slot, ...underside, color);
-    }
+    const at = (y) => indices.slice(i, i + 3).map((k) => [outline[k][0], y, outline[k][1]]);
+    const [a, b, c] = at(top);
+    const up = normalFor(a, b, c)[1] > 0;
+    tri(out, slot, ...(up ? [a, b, c] : [a, c, b]), topColor);
+    if (!under) continue;
+    const [d, e, f] = at(bottom);
+    tri(out, slot, ...(up ? [d, f, e] : [d, e, f]), color);
   }
 }
 
-function terraceOutline(left, right, south, height, sky) {
-  const between = armendarizProfile
-    .filter(([x], i) => x > left && x < right && (!sky || i % 2 === 1))
-    .map(([x]) => x);
-  return [left, ...between, right]
-    .map((x) => [x, northEdge(x, height)])
-    .concat([
-      [right, south - 5.5],
-      [right - 10, south - 2.1],
-      [left + 15, south],
-      [left, south - 3.4],
-    ]);
+/** A wall across the building: an outline in z and y, `thick` meters wide at x. */
+function crossWall(out, x, thick, section, color) {
+  const at = (side) => section.map(([z, y]) => [x + (side * thick) / 2, y, z]);
+  const [west, east] = [at(-1), at(1)];
+  const indices = earcut(section.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3);
+    const t = [west[a], west[b], west[c]];
+    const out0 = normalFor(...t)[0] < 0;
+    tri(out, 'concrete', ...(out0 ? t : [t[0], t[2], t[1]]), color);
+    const s = [east[a], east[b], east[c]];
+    tri(out, 'concrete', ...(out0 ? [s[0], s[2], s[1]] : s), color);
+  }
+  for (let i = 0; i < section.length; i++) {
+    const j = (i + 1) % section.length;
+    panel(out, 'concrete', [west[i], east[i], east[j], west[j]], color);
+  }
 }
 
-function retainingBase(out, tier) {
-  const section =
-    tier === 'skyline'
-      ? armendarizProfile.filter((_, i) => i % 2 === 0 || i === armendarizProfile.length - 1)
-      : armendarizProfile;
-  for (let i = 1; i < section.length; i++) {
-    const [x, z] = section[i - 1],
-      [u, v] = section[i];
+const stations = (x0, x1) => [
+  x0,
+  ...northFoot.map(([x]) => x).filter((x) => x > x0 + 0.5 && x < x1 - 0.5),
+  x1,
+];
+
+/** Battered retaining wall over the ravine and the plinth that meets the street. */
+function base(out, tier) {
+  const line = stations(-59.6, 60.4);
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]];
+    const at = (x, y, d) => [x, y, foot(x) - d];
+    panel(
+      out,
+      'foundation',
+      [at(a, PLINTH, 0), at(b, PLINTH, 0), at(b, -1, BATTER), at(a, -1, BATTER)],
+      plinth,
+    );
+    panel(
+      out,
+      'foundation',
+      [at(a, -1, BATTER), at(b, -1, BATTER), at(b, FOOTING, BATTER), at(a, FOOTING, BATTER)],
+      plinth,
+    );
+  }
+  for (const x of [-59.6, 60.4])
     panel(
       out,
       'foundation',
       [
-        [x, -6, z - 0.65],
-        [x, 4.45, z + 2.16],
-        [u, 4.45, v + 2.16],
-        [u, -6, v - 0.65],
+        [x, PLINTH, foot(x)],
+        [x, -1, foot(x) - BATTER],
+        [x, FOOTING, foot(x) - BATTER],
+        [x, FOOTING, foot(x)],
       ],
-      pale,
+      plinth,
     );
-    panel(
-      out,
-      'concrete',
-      [
-        [x, 4.45, z + 2.16],
-        [x, 4.45, z + 3.65],
-        [u, 4.45, v + 3.65],
-        [u, 4.45, v + 2.16],
-      ],
-      pavement,
-    );
-  }
-  slab(out, 'foundation', terraceOutline(-59, 60, 25, 0, tier === 'skyline'), -0.5, 0.18, pavement);
-}
-
-function bridgeFronts(out, tier) {
-  const skyline = tier === 'skyline';
-  for (const [i, rows] of facadeBands.entries()) {
-    const [x0, x1] = [ribs[i] + 1.2, ribs[i + 1] - 0.86];
-    for (const [j, [y, height]] of rows.entries()) {
-      if (skyline && j % 2 === 0) continue;
-      const bottom = y - height / 2,
-        top = y + height / 2;
-      const at = (x, y) => [x, y, northEdge(x, y) + 1.16 + ((j + i) % 3) * 0.45];
-      const a = at(x0, bottom),
-        b = at(x1, bottom),
-        c = at(x1, top),
-        d = at(x0, top);
-      panel(out, 'concrete', [a, d, c, b], tint(pale, 0.91 + (i % 3) * 0.036));
-      if (!skyline) {
-        const rear = (p) => [p[0], p[1], p[2] + 0.97];
-        panel(out, 'concrete', [d, c, rear(c), rear(d)], pavement);
-      }
-    }
-  }
-}
-
-function rectangularRib(out, y0, y1, x, z0, z1, width, span0, span1, color) {
-  const section = (y, z, span) => [
-    [x - width / 2, y, z + span / 2],
-    [x + width / 2, y, z + span / 2],
-    [x + width / 2, y, z - span / 2],
-    [x - width / 2, y, z - span / 2],
-  ];
-  const low = section(y0, z0, span0),
-    high = section(y1, z1, span1);
-  panel(out, 'concrete', high, color);
-  panel(out, 'concrete', [...low].reverse(), color);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    panel(out, 'concrete', [low[i], low[j], high[j], high[i]], color);
-  }
-}
-
-function volume(out, x0, x1, z0, z1, y0, y1, tier, index) {
-  box(out, 'glass', [x0, y0, z0], [x1, y1, z1], tint(window, 0.86 + (index % 5) * 0.065));
-  const count = tier === 'skyline' ? 0 : tier === 'district' ? 3 : 9;
-  if (count > 0) {
-    box(out, 'concrete', [x0, y0, z1 - 0.29], [x1, y0 + 0.75, z1 + 0.32], pale);
-    box(out, 'concrete', [x0, y1 - 0.47, z1 - 0.33], [x1, y1, z1 + 0.28], pale);
-    box(out, 'concrete', [x0, y0, z1 - 0.35], [x0 + 0.45, y1, z1 + 0.25], concrete);
-  }
-  for (let i = 1; i < count; i++) {
-    const x = x0 + ((x1 - x0) * i) / count;
-    for (const z of [z0, z1]) {
-      box(out, 'tube', [x - 0.071, y0, z - 0.066], [x + 0.071, y1, z + 0.066], rail);
-    }
-  }
-  if (count > 0) box(out, 'tube', [x0, y0 + 1.06, z1 - 0.047], [x1, y0 + 1.14, z1 + 0.083], rail);
-}
-
-function plantedEdge(out, x0, x1, z, y, tier, index) {
-  box(out, 'concrete', [x0, y, z], [x1, y + 0.63, z + 1.42], tint(concrete, 1.03));
-  box(
-    out,
-    'garden',
-    [x0 + 0.17, y + 0.6, z + 0.17],
-    [x1 - 0.17, y + 0.75, z + 1.26],
-    tint(plant, 0.84 + (index % 4) * 0.065),
-  );
-  if (tier === 'skyline') return;
-  const count = tier === 'district' ? 2 : 5;
-  for (let i = 0; i < count; i++) {
-    const x = x0 + ((x1 - x0) * (i + 0.56)) / count;
-    const d = 0.42 + ((i + index) % 3) * 0.09;
-    box(
-      out,
-      'garden',
-      [x - d, y + 0.73, z - 0.12],
-      [x + d, y + 1.04 + 0.07 * ((i + index) % 4), z + 1.37],
-      darkPlant,
-    );
-  }
-}
-
-function campus(out, tier) {
-  const sky = tier === 'skyline';
-  retainingBase(out, tier);
-  bridgeFronts(out, tier);
-  for (let i = 0; i < ribs.length; i++) {
-    const x = ribs[i];
-    const color = tint(pale, 0.937 + (i % 4) * 0.027);
-    const width = i === 0 || i === ribs.length - 1 ? 3.2 : 2.28;
-    rectangularRib(
-      out,
-      3.6,
-      42.95,
-      x,
-      northEdge(x, 3.6) + 3.7,
-      northEdge(x, 42.95) + 2.2,
-      width,
-      6.4,
-      4.4,
-      color,
-    );
-    if (!sky || i % 2 === 0)
-      rectangularRib(out, 0.17, 40.45, x, 14.2, -13.5, 1.68, 3.6, 2.6, tint(concrete, 1.07));
-    if (!sky && i % 2 === 0)
-      rectangularRib(out, 11.3, 26.4, x, northEdge(x, 11.3) + 7.4, 0.7, 1.13, 2.5, 2.1, concrete);
-  }
-
-  for (let level = 0; level < terraceY.length - 1; level++) {
-    const y = terraceY[level],
-      next = terraceY[level + 1];
-    const drift = y / 43;
-    const south = [25.2, 25.2, 23.1, 20.3, 17.6, 12.5, 8.2, 3.4, -0.4, -4.5][level];
-    const west = -58.8 + 4.6 * drift;
-    const east = 59.1 - 7.2 * drift;
-    const plate = level < 2 ? 0.82 : 0.51;
-    const step = 0.06 + 0.86 * (level % 3);
-    if (level > 0)
-      slab(
-        out,
-        'concrete',
-        terraceOutline(west, east, south - step, y, sky),
-        y,
-        y + plate,
-        tint(pale, 0.94 + (level % 4) * 0.022),
-      );
-    if (sky && level % 2 !== 0) continue;
-    const retreat = [5.5, 8.2, 5.1, 10.6, 6.6, 10.3, 4.9, 7.2, 4.2, 6.9][level];
-    const split = 39.8 + ((level * 3) % 7) * 1.26;
-    if (![0, 3, 5].includes(level)) {
-      const left = west + 4.8;
-      volume(
-        out,
-        left,
-        west + split,
-        northEdge(left, y) + 4.8,
-        south - retreat,
-        y + plate,
-        next,
-        tier,
-        level,
-      );
-    }
-    if (![0, 4, 7].includes(level)) {
-      const left = east - 53.5 + ((level * 2) % 5) * 2.6;
-      volume(
-        out,
-        left,
-        east - 3.1,
-        northEdge(left, y) + (level === 4 ? 9.4 : 5.8),
-        south - 7.5,
-        y + plate,
-        next,
-        tier,
-        level + 1,
-      );
-    }
-    const plantZ = south - 3.1;
-    if ([0, 2, 4, 7, 9].includes(level)) {
-      if (level === 0) plantedEdge(out, -38.7, -24.8, plantZ, 0.19, tier, level);
-      else plantedEdge(out, west + 3, west + 17.3, plantZ, y + plate, tier, level);
-      plantedEdge(
-        out,
-        east - 28.3,
-        east - 4.4,
-        plantZ - 0.2 - (level % 3) * 0.37,
-        level === 0 ? 0.19 : y + plate,
-        tier,
-        level + 1,
-      );
-    }
-    if (!sky && level > 0) {
-      const posts = ribs.filter((x) => x > west && x < east);
-      for (let i = 1; i < posts.length; i++) {
-        const a = posts[i - 1],
-          b = posts[i];
-        beam(
-          out,
-          'tube',
-          [a, y + plate + 1.07, northEdge(a, y) + 0.63],
-          [b, y + plate + 1.07, northEdge(b, y) + 0.63],
-          0.07,
-          0.12,
-          rail,
-        );
-      }
-    }
-  }
-
+  const rows = tier === 'skyline' ? farLine : southLine;
+  const south = rows.toReversed().flatMap(([a, b, z]) => [
+    [b, z],
+    [a, z],
+  ]);
   slab(
     out,
-    'roof',
-    terraceOutline(-57.5, 58, -6.08, 40.5, sky),
-    40.21,
-    42.23,
-    tint(concrete, 0.84),
+    'foundation',
+    [...line.map((x) => [x, foot(x)]), [60.4, 15], ...south, [-51, 18.3], [-59.6, 18.3]],
+    FOOTING,
+    PLINTH,
+    plinth,
+    { under: false, topColor: deck },
   );
-  const canopy = armendarizProfile.map(([x]) => [x, northEdge(x, 43) - 0.75]);
+  // Street rooms: dark glazing under the plain upper half of the plinth.
+  for (const [a, b, z] of [
+    [-49.6, -31, 24.2],
+    [-27.4, -4, 26.6],
+    [0.4, 12.4, 21],
+    [29.4, 37.8, 21.5],
+  ]) {
+    panel(
+      out,
+      'glass',
+      [
+        [a, 0.35, z + 0.07],
+        [b, 0.35, z + 0.07],
+        [b, 3.9, z + 0.07],
+        [a, 3.9, z + 0.07],
+      ],
+      window,
+    );
+    if (tier === 'skyline') continue;
+    const count = Math.round((b - a) / (tier === 'master' ? 2.4 : 7));
+    for (let i = 0; i <= count; i++) {
+      const x = a + ((b - a) * i) / count;
+      box(out, 'tube', [x - 0.08, 0.35, z], [x + 0.08, 3.9, z + 0.18], tint(wall, 0.6));
+    }
+  }
+  // Landings at the two street entrances.
+  box(out, 'foundation', [-57, -0.76, 18.35], [-51.05, 0.21, 26.5], deck);
+  box(out, 'foundation', [-51.05, -0.76, 24.25], [-44, 0.21, 26.5], deck);
+  box(out, 'foundation', [4.5, -0.76, 21.05], [18.5, 0.21, 29.2], deck);
+}
+
+/** The far level joins neighboring rooms and the storeys that share a street line. */
+const farLine = [
+  [-51, -29.1, 24.2],
+  [-29.1, -1.7, 26.6],
+  [-1.7, 24.1, 19.8],
+  [24.1, 38.9, 19.5],
+  [38.9, 59, 15],
+];
+const farStoreys = new Map([
+  [0, 1],
+  [1, 2],
+  [3, 2],
+  [5, 1],
+  [6, 1],
+  [7, 1],
+]);
+
+/** Street line of one storey, stepped back and pushed in and out room by room. */
+function streetEdge(storey, i, rows) {
+  const [x0, x1, z] = rows[i];
+  const push = storey < 3 ? ((storey + i) % 3) * 0.7 : ((storey * 5 + i * 3) % 4) * 1.1 - 1.6;
+  return Math.max(z - setbacks[storey] + push, Math.max(recess(x0), recess(x1)) + 5.5);
+}
+
+function streetSide(out, tier) {
+  const skyline = tier === 'skyline';
+  const rows = skyline ? farLine : southLine;
+  for (let storey = 0; storey < setbacks.length; storey++) {
+    if (skyline && !farStoreys.has(storey)) continue;
+    const y = PLINTH + storey * STOREY,
+      top = y + STOREY * (skyline ? farStoreys.get(storey) : 1);
+    const line = stations(-51, 59);
+    const south = rows
+      .map(([a, b], i) => [
+        [b, streetEdge(storey, i, rows)],
+        [a, streetEdge(storey, i, rows)],
+      ])
+      .toReversed()
+      .flat();
+    slab(
+      out,
+      'concrete',
+      [...line.map((x) => [x, recess(x)]), ...south],
+      y,
+      top,
+      tint(concrete, 0.95 + (storey % 3) * 0.04),
+      { topColor: deck },
+    );
+    for (const [i, [x0, x1]] of rows.entries()) {
+      const z = streetEdge(storey, i, rows),
+        [a, b] = [x0 + (i === 0 ? 1.4 : 0.6), x1 - 0.6];
+      if (b - a < 4) continue;
+      const [low, high] = storey === 0 ? [y + 0.5, y + 3.6] : [y + 1.35, y + 3.3];
+      panel(
+        out,
+        'glass',
+        [
+          [a, low, z + 0.07],
+          [b, low, z + 0.07],
+          [b, high, z + 0.07],
+          [a, high, z + 0.07],
+        ],
+        tint(window, 0.9 + ((storey + i) % 3) * 0.14),
+      );
+      if (skyline && farStoreys.get(storey) === 2)
+        panel(
+          out,
+          'glass',
+          [
+            [a, low + STOREY, z + 0.07],
+            [b, low + STOREY, z + 0.07],
+            [b, high + STOREY, z + 0.07],
+            [a, high + STOREY, z + 0.07],
+          ],
+          window,
+        );
+      if (skyline) continue;
+      // The parapet of the terrace above throws the shadow over the windows.
+      if (storey > 0)
+        box(
+          out,
+          'concrete',
+          [x0 + 0.05, high, z - 0.4],
+          [x1 - 0.05, top + 0.9, z + 0.55],
+          concrete,
+        );
+      const count = Math.round((b - a) / (tier === 'master' ? 1.75 : 5.2));
+      for (let k = 1; k < count; k++) {
+        const x = a + ((b - a) * k) / count,
+          half = tier === 'master' ? 0.17 : 0.3;
+        panel(
+          out,
+          'concrete',
+          [
+            [x - half, low, z + 0.42],
+            [x + half, low, z + 0.42],
+            [x + half, high, z + 0.42],
+            [x - half, high, z + 0.42],
+          ],
+          wall,
+        );
+        for (const side of [-1, 1])
+          panel(
+            out,
+            'concrete',
+            [
+              [x + side * half, low, z + 0.07],
+              [x + side * half, low, z + 0.42],
+              [x + side * half, high, z + 0.42],
+              [x + side * half, high, z + 0.07],
+            ],
+            wall,
+          );
+      }
+      if (storey > 0 && storey < 5 && (storey * 2 + i) % 3 !== 0)
+        box(
+          out,
+          'garden',
+          [a + 0.4, top + 0.7, z - 1.5],
+          [b - 0.6, top + 1.35, z + 0.2],
+          tint(plant, 0.85 + ((storey + i) % 4) * 0.1),
+        );
+    }
+  }
+}
+
+/** Open floors with solid parapets in the bays, seen between the cross walls. */
+function openFloor(out, x0, x1, y, front, height = 1.55) {
+  const at = (x) => [x, Math.max(edge(x, y) + front, edge(x, y) + 0.5)];
   slab(
     out,
     'concrete',
-    canopy.concat(canopy.toReversed().map(([x, z]) => [x, z + 4.6])),
-    41.75,
-    43,
-    pale,
+    [at(x0), at(x1), [x1, recess(x1) + 0.2], [x0, recess(x0) + 0.2]],
+    y - 0.45,
+    y - 0.45 + height,
+    wall,
+    { topColor: deck },
   );
-  box(out, 'concrete', [-60.2, 41.75, -13.3], [-54.9, 43, -4.1], pale);
-  box(out, 'concrete', [52.8, 41.75, -31.3], [59.9, 43, -4.1], pale);
-  box(out, 'concrete', [-54.9, 42.38, -7], [52.8, 43, -4.1], pale);
-
-  for (const [left, right, back, front] of [
-    [-57, -44, 20.5, 26.5],
-    [4.5, 18.5, 22.1, 29.2],
-  ]) {
-    box(out, 'foundation', [left, -0.76, back], [right, 0.21, front], pavement);
-    box(out, 'glass', [left + 0.85, 0.22, back + 0.06], [right - 0.86, 3.77, back + 0.27], window);
-    box(out, 'concrete', [left, 3.63, back - 0.42], [right, 4.07, front - 1.4], pale);
-    if (!sky) {
-      for (const f of [0.1, 0.33, 0.55, 0.77, 0.9]) {
-        const x = interpolate(left, right, f);
-        box(out, 'tube', [x - 0.052, 0.25, back + 0.26], [x + 0.052, 3.63, back + 0.38], rail);
-      }
-    }
-  }
-  if (tier !== 'master') return;
-
-  const runs = [
-    [4.8, 10.65, -2.2, 15.1],
-    [14.4, 18.05, 3.2, 6.2],
-    [21.75, 25.45, -3, 2.7],
-  ];
-  for (const [y0, y1, z0, z1] of runs) {
-    const count = 18;
-    for (let i = 0; i < count; i++) {
-      const z = z0 + ((z1 - z0) * i) / count;
-      const y = y1 - ((y1 - y0) * (i + 1)) / count;
-      box(out, 'concrete', [-12.35, y, z], [-8.75, y + 0.19, z + (z1 - z0) / count], pale);
-    }
-  }
 }
 
-export const buildMaster = outward((out) => campus(out, 'master'), { grade: -4 });
-export const buildDistrict = outward((out) => campus(out, 'district'), {
-  grade: -4,
-  maxTriangles: 4000,
-});
-export const buildSkyline = outward((out) => campus(out, 'skyline'), {
-  grade: -4,
-  maxTriangles: 1000,
-});
+function ravineSide(out, tier) {
+  const skyline = tier === 'skyline';
+  // The dark open storeys on the recess wall.
+  for (let storey = 0; storey < setbacks.length; storey++) {
+    const y = PLINTH + storey * STOREY;
+    for (const [x0, x1] of [
+      [-50.8, -36],
+      [-22.7, -0.7],
+      [4.7, 26.3],
+      [31.7, 53.5],
+    ]) {
+      const line = stations(x0, x1);
+      for (let i = 1; i < line.length; i++) {
+        const [a, b] = [line[i - 1], line[i]];
+        panel(
+          out,
+          'glass',
+          [
+            [b, y + 1.1, recess(b) - 0.07],
+            [a, y + 1.1, recess(a) - 0.07],
+            [a, y + 3.75, recess(a) - 0.07],
+            [b, y + 3.75, recess(b) - 0.07],
+          ],
+          tint(window, 0.8),
+        );
+      }
+      if (skyline || storey === 0) continue;
+      openFloor(out, x0, x1, y, 5.2 + ((storey * 2 + Math.round(x1)) % 3) * 0.9);
+    }
+    if (storey === 0 || (skyline && storey % 2)) continue;
+    // Stairs and landings fill the slot of each pair, and the bay behind the end wall.
+    for (const [a, b] of pairs) openFloor(out, a + 0.45, b - 0.45, y, 1.5);
+    const [low, high] = [
+      [endWall[5], endWall[4]],
+      [endWall[5], endWall[4]],
+    ];
+    const slope = Math.min(12.6, low[0][0] + ((y - low[0][1]) * (high[1][0] - low[0][0])) / 28.4);
+    const south = slope + (storey % 2 ? 2.4 : 0.9);
+    slab(
+      out,
+      'concrete',
+      [
+        [-58.5, edge(-58.5, y) + 1.2],
+        [-50.4, edge(-50.4, y) + 1.6],
+        [-50.4, south + 0.8],
+        [-58.5, south],
+      ],
+      y - 0.45,
+      y + 1.1,
+      wall,
+      { topColor: deck },
+    );
+  }
+  for (const [x0, x1, y0, y1, back, glazed] of rooms) {
+    const mid = (y0 + y1) / 2,
+      at = (x) => [x, edge(x, mid) + back];
+    slab(
+      out,
+      'concrete',
+      [at(x0), at(x1), [x1, recess(x1) + 0.2], [x0, recess(x0) + 0.2]],
+      y0,
+      y1,
+      concrete,
+      { topColor: deck },
+    );
+    const [low, high] = [y0 + 0.9, Math.min(y1 - 1, y0 + 3.9)];
+    if (glazed) {
+      const inner = (x, y, d) => [x, y, at(x)[1] - d];
+      const [a, b] = [x0 + 0.7, x1 - 0.7];
+      panel(
+        out,
+        'glass',
+        [inner(b, low, 0.07), inner(a, low, 0.07), inner(a, high, 0.07), inner(b, high, 0.07)],
+        window,
+      );
+      const count = skyline ? 0 : Math.round((b - a) / (tier === 'master' ? 1.5 : 4.5));
+      for (let k = 1; k < count; k++) {
+        const x = a + ((b - a) * k) / count;
+        box(out, 'concrete', [x - 0.16, low, at(x)[1] - 0.36], [x + 0.16, high, at(x)[1]], wall);
+      }
+    }
+    if (!skyline && y1 < 20)
+      slab(
+        out,
+        'garden',
+        [
+          [x0 + 0.5, at(x0 + 0.5)[1] + 0.3],
+          [x1 - 0.5, at(x1 - 0.5)[1] + 0.3],
+          [x1 - 0.5, at(x1 - 0.5)[1] + 2],
+          [x0 + 0.5, at(x0 + 0.5)[1] + 2],
+        ],
+        y1 - 0.1,
+        y1 + 1.1,
+        plant,
+        { under: false },
+      );
+  }
+  // The blind wall, the slim pier and its beams beside the leaning wall.
+  slab(
+    out,
+    'concrete',
+    [
+      [-36, foot(-36) + 6.6],
+      [-28.6, foot(-28.6) + 6.6],
+      [-28.6, recess(-28.6) + 0.2],
+      [-36, recess(-36) + 0.2],
+    ],
+    PLINTH,
+    CANOPY,
+    concrete,
+    { under: false },
+  );
+  box(out, 'concrete', [-42.4, 14, foot(-41.5) + 2.4], [-41, 33.1, foot(-41.5) + 5], concrete);
+  if (!skyline)
+    for (const y of [20.2, 26.4])
+      slab(
+        out,
+        'concrete',
+        [
+          [-49, foot(-49) + 1.6],
+          [-42.4, foot(-42.4) + 2.8],
+          [-42.4, foot(-42.4) + 3.8],
+          [-49, foot(-49) + 2.6],
+        ],
+        y,
+        y + 1.1,
+        concrete,
+      );
+  // Cross walls lean out over the ravine and carry the roof slab.
+  for (const x of pairs.flat())
+    crossWall(
+      out,
+      x,
+      0.95,
+      [
+        [foot(x) + 0.15, PLINTH - 0.1],
+        [edge(x, CANOPY) + 0.15, CANOPY + 0.1],
+        [recess(x) + 0.4, CANOPY + 0.1],
+        [recess(x) + 0.4, PLINTH - 0.1],
+      ],
+      concrete,
+    );
+  const x = LEANING_WALL;
+  crossWall(
+    out,
+    x,
+    2.2,
+    [
+      [foot(x) + 0.15, PLINTH - 0.1],
+      [edge(x, CANOPY) + 0.15, CANOPY + 0.1],
+      [edge(x, CANOPY) + 4.4, CANOPY + 0.1],
+      [foot(x) + 5.4, PLINTH - 0.1],
+    ],
+    concrete,
+  );
+}
+
+function roof(out) {
+  const line = stations(-59.6, 60.4);
+  slab(
+    out,
+    'concrete',
+    [
+      ...line.map((x) => [x, edge(x, CANOPY) - 0.45]),
+      ...line.toReversed().map((x) => [x, foot(x) + 4.8]),
+    ],
+    CANOPY,
+    ROOF - 0.04,
+    concrete,
+    { topColor: deck },
+  );
+  // Lift and stair heads on the top terrace.
+  box(out, 'concrete', [-45, 41, -4.6], [-39.5, ROOF - 0.04, 0.4], concrete);
+  box(out, 'concrete', [8, 41, -15.6], [15, ROOF - 0.4, -11], concrete);
+}
+
+/** Dark "UTEC" letters on the end wall, read from the west with north on the left. */
+function lettering(out) {
+  const x = -59.68,
+    [y0, y1, w, bar] = [30.4, 32.7, 1.55, 0.46];
+  const strokes = {
+    U: [
+      [0, y0, bar, y1],
+      [w - bar, y0, w, y1],
+      [bar, y0, w - bar, y0 + bar],
+    ],
+    T: [
+      [0, y1 - bar, w, y1],
+      [(w - bar) / 2, y0, (w + bar) / 2, y1 - bar],
+    ],
+    E: [
+      [0, y0, bar, y1],
+      [bar, y0, w, y0 + bar],
+      [bar, y1 - bar, w, y1],
+      [bar, (y0 + y1 - bar) / 2, w * 0.85, (y0 + y1 + bar) / 2],
+    ],
+    C: [
+      [0, y0, bar, y1],
+      [bar, y0, w, y0 + bar],
+      [bar, y1 - bar, w, y1],
+    ],
+  };
+  for (const [i, letter] of [...'UTEC'].entries())
+    for (const [a, low, b, high] of strokes[letter]) {
+      const z = -3 + i * 2.05;
+      panel(
+        out,
+        'tube',
+        [
+          [x, low, z + a],
+          [x, low, z + b],
+          [x, high, z + b],
+          [x, high, z + a],
+        ],
+        sign,
+      );
+    }
+}
+
+function campus(out, tier) {
+  base(out, tier);
+  streetSide(out, tier);
+  ravineSide(out, tier);
+  roof(out);
+  crossWall(out, -59.05, 1.14, endWall, concrete);
+  if (tier !== 'skyline') lettering(out);
+}
+
+const LAYERS = { over: ['roof', 'garden', 'glass', 'tube'], grade: 0 };
+export const buildMaster = layered(
+  outward((out) => campus(out, 'master'), { grade: 0 }),
+  LAYERS,
+);
+export const buildDistrict = layered(
+  outward((out) => campus(out, 'district'), { grade: 0, maxTriangles: 4000 }),
+  LAYERS,
+);
+export const buildSkyline = layered(
+  outward((out) => campus(out, 'skyline'), { grade: 0, maxTriangles: 1000 }),
+  LAYERS,
+);

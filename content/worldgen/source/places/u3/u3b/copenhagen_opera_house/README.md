@@ -1,6 +1,6 @@
 # Copenhagen Opera House
 
-Denmark's national opera house, by Henning Larsen, opened in 2005 on the Dokoen in line with Amalienborg and the Marble Church across the harbour. A flat grey roof the length of a football field and a half reaches 60 m past the walls towards the water, its metal underside sweeping up to a thin bright edge. Under it the glass foyer swells between two wings of yellow Jura limestone, held by a dozen horizontal steel bands, with a set-back glass storey above; the wings carry three rows of broken ribbon windows over a recessed ground floor. A crescent of glass and the ribbed metal box of the stage tower stand on the roof.
+Denmark's national opera house, by Henning Larsen, opened in 2005 on the Dokoen in line with Amalienborg and the Marble Church across the harbour. A flat grey roof the length of a football field and a half reaches 60 m past the stone wings and 26 m past the glass front towards the water, its metal underside sweeping up to a thin bright edge. Under it the glass foyer swells between two wings of yellow Jura limestone, held by a dozen horizontal steel bands, with a set-back glass storey above; the wings carry three rows of broken ribbon windows over a recessed ground floor. A crescent of glass and the ribbed metal box of the stage tower stand on the roof.
 
 ## Dimensions and sources
 

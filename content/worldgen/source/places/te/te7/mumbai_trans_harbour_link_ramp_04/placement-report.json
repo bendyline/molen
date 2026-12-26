@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_04",
-  "inputHash": "sha256:160bde9be71d38bd066930d61831ebd95e1476eed72380e022c29477f9c85648",
+  "inputHash": "sha256:77e282e329154cb3472ddf471f44ed2b3df161b330b56890cbf1d03105943123",
+  "sourceHash": "sha256:8b905e7561c44a6617fcd0f31bbb99fefae92d721abb61e59167e89f45beae7c",
+  "runtimeHash": "sha256:14f97dc7ea240215edff5d3d5867a2701560e4c1b4bbb79a05ce48fd695d2965",
   "placementHash": "sha256:f82c52743b47156ac569dbf5e063bfd511c27cadef18aae81a5ee08ca9679efc",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.04",
@@ -288,5 +290,123 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.04",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.04",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 33,
+    "baseElevation": 0,
+    "groundAtAnchor": 4.04,
+    "siteGrades": [],
+    "planM2": 8814,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184638028057,
+        "osm": "way/265939225",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 94
+      },
+      {
+        "id": 35185382031683,
+        "osm": "way/1009942851",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 31
+      },
+      {
+        "id": 35185456396182,
+        "osm": "way/1084307350",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 54
+      },
+      {
+        "id": 35184394940394,
+        "osm": "way/22851562",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 34
+      },
+      {
+        "id": 35185711914434,
+        "osm": "way/1339825602",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35185819162876,
+        "osm": "way/1447074044",
+        "kind": "tertiary_link",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35184421281027,
+        "osm": "way/49192195",
+        "kind": "disused",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184421281253,
+        "osm": "way/49192421",
+        "kind": "disused",
+        "level": "ground",
+        "insideM": 129
+      },
+      {
+        "id": 35184427885767,
+        "osm": "way/55796935",
+        "kind": "disused",
+        "level": "ground",
+        "insideM": 21
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 7.53,
+      "gapP95": 8.9,
+      "gapMax": 9.47,
+      "zeroMin": -6.03,
+      "zeroP50": -4.03,
+      "zeroMax": -2.06,
+      "floatingRimShare": 0.95
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 3.96,
+      "gapP50": 7.64,
+      "gapMax": 9.53,
+      "zeroMin": -6,
+      "zeroP50": -3.9,
+      "zeroMax": -2,
+      "floatingRimShare": 0.95
+    }
+  },
+  "notes": "Both open heights are settled. The south-west end now begins at 10.08 m, 0.06 m above the southbound carriageway drawn there on the planet terrain (before 1.4 m above it), and for its first 165 m the ramp keeps to the height of that carriageway, with which it shares the ground plan. Ramp 01 now crosses 7.1 m clear above it at about 200 m, where only half a metre was left. From 465 m on the two ramps overlap and lie in one surface up to the joint with ramp 05. The mapped way/1084307357 is taken away in full; the long building beside the start stays more than 2 m away from the deck. Three piers went a few metres along the ramp out of streets; all 25 are at least 0.42 m deep on both terrains, so the dots are open spans. Three piers near the start stand on the line of a disused railway, way/49192421. At the very end of the shared stretch, from 163 m to 169 m, the freeway on the regional terrain is drawn 0.6 to 0.8 m higher than this ramp, and the road of ramp 06 runs close beside the last 60 m, at least 3.6 m below this girder."
 }

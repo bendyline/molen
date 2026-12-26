@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-10",
+  "date": "2026-12-24",
   "model": "baron_empain_palace",
   "cell": "st/stq",
   "title": "Baron Empain Palace",
@@ -7,63 +7,153 @@
   "representedDate": "2024-11-27",
   "validFrom": "2024-01-01",
   "validUntil": "2025-01-01",
-  "geometryBasis": "The 22-vertex palace envelope sets the stepped basement and two entrances. The restored garden elevation shows the tall sculpted tower, lower dome, two floors of arcades and the raised rooftop pavilion.",
-  "sectionBasis": "The source photograph fixes relative silhouette heights and decorative rhythms. The independent unmodified GEDTM30 sample constrains the platform registration. Tower, body, and stair heights are photographic working estimates. Runtime uses the mapped entrance terrain reference.",
+  "geometryBasis": "The palace stands on the axes of its 22 mapped walls. The entrance, the garden block and the garden stairs share one mapped axis. The tower axis, the garden dome, the pavilions and the pier positions were measured in the open garden photograph, whose camera was found from six mapped points (mean error 4 pixels, 0.2 m at the palace).",
+  "sectionBasis": "Heights were measured in the same photograph, from the top of the basement, at the depth of each part. The street arch and the street wings were measured in the street photograph of 2025 against the same levels. They are estimates good to about half a metre at the garden front and one metre at the top of the tower. No published height was found. Model height 0 is the ground beside the basement.",
   "section": {
-    "plinthTop": 1.57,
-    "groundFloor": 2.08,
-    "firstFloor": 7.25,
-    "roofFloor": 12.66,
-    "body": [
-      -8.85,
-      13.08,
-      -8.17,
-      5.27
-    ],
-    "arcade": [
-      -6.88,
-      3.64,
-      6.77
-    ],
-    "tower": {
-      "center": [
-        -11.16,
-        -3.6
+    "axis": 6.05,
+    "plinthTop": 3.2,
+    "firstFloor": 9.8,
+    "eaves": 14.7,
+    "roofDeck": 15.4,
+    "parapetTop": 17.1,
+    "streetArch": {
+      "radius": 2.5,
+      "spring": 10.6
+    },
+    "pavilion": {
+      "towers": [
+        1.65,
+        11.45
       ],
-      "radius": 3.1,
-      "galleryTop": 17.4,
-      "height": 34.2
+      "front": 10.95,
+      "streetFront": -7.2,
+      "depth": 4.6,
+      "rail": 18.0,
+      "opening": 20.05,
+      "ridge": 21.3,
+      "pinnacleTop": 23.7
+    },
+    "pergola": {
+      "rows": [
+        2.75,
+        9.35
+      ],
+      "frames": [
+        [
+          -1.9,
+          0.9
+        ],
+        [
+          2.1,
+          4.9
+        ]
+      ],
+      "top": 19.7
     },
     "dome": {
       "center": [
-        -3.97,
-        8.74
+        -6.0,
+        7.9
       ],
-      "radius": 2.46,
-      "drumTop": 16.12,
-      "height": 21.15
+      "radius": 2.36,
+      "base": 17.4,
+      "drumTop": 19.1,
+      "shoulder": 22.8,
+      "height": 24.6
     },
-    "gardenPavilion": {
-      "bounds": [
-        3.43,
-        12.27,
-        3.74,
-        8.12
+    "stairBay": {
+      "center": [
+        -8.0,
+        1.5
       ],
-      "roofDeck": 13.12,
-      "cornice": 18.44,
-      "pinnacleTop": 20.85
+      "radius": 3.6,
+      "top": 13.6
     },
-    "entranceCenters": [
-      [
-        4.33,
-        -8.1
+    "tower": {
+      "center": [
+        -9.93,
+        -6.61
       ],
-      [
-        -8.69,
-        -6.95
-      ]
-    ]
+      "baseHalf": 4.3,
+      "shaftHalf": 3.8,
+      "levels": {
+        "hall": 11.6,
+        "tiers": [
+          [
+            11.95,
+            15.3,
+            5.3,
+            2.3
+          ],
+          [
+            15.55,
+            18.8,
+            5.0,
+            1.95
+          ],
+          [
+            19.1,
+            22.35,
+            4.75,
+            1.75
+          ]
+        ],
+        "cornice": 22.5
+      },
+      "spire": [
+        [
+          22.9,
+          3.85
+        ],
+        [
+          24.5,
+          3.8
+        ],
+        [
+          26.4,
+          3.62
+        ],
+        [
+          28.1,
+          3.4
+        ],
+        [
+          30.4,
+          3.1
+        ],
+        [
+          32.2,
+          2.72
+        ],
+        [
+          33.6,
+          2.41
+        ],
+        [
+          34.6,
+          2.0
+        ],
+        [
+          35.25,
+          1.55
+        ]
+      ],
+      "faceSpire": 27.7,
+      "cornerSpire": 25.9,
+      "crowns": [
+        [
+          36.4,
+          2.39,
+          1.2
+        ],
+        [
+          38.7,
+          1.16,
+          0.6
+        ]
+      ],
+      "height": 41.6
+    }
   },
   "terrainFrozenBeforeGeometry": {
     "map-frame.json": "sha256:1b823838092cbbc52298e348faa5466c84c2219294da9ac2dec6b1ba8a3848a7",
@@ -94,8 +184,9 @@
     "terrain-sources/gedtm30-heliopolis-window.tif"
   ],
   "limitations": [
-    "The 2024 reconstruction follows the restored garden elevation and exact outer mapped perimeter. Minor fenestration and the unphotographed northwest decoration are estimates.",
-    "Carved relief is represented by simplified molded bands, piers, corbels, panels and finials. Gardens, freestanding statuary and interiors are outside the structure scope.",
-    "Ground controls come from the independent GEDTM30 bare-earth window. The original Terrarium field remains unchanged and can obscure the palace on hosts that use that coarse surface raster."
+    "The garden side, the street side, the tower and the roof follow open photographs of 2020, 2024 and 2025. The northeast side and the back rooms of the galleries are estimates in the same rhythm.",
+    "Carved figures and reliefs are simplified to piers, cups, bands, corbels and finials. The raised garden terraces, their balustrades and statues are not part of the model, so the street stair starts at garden level.",
+    "The mapped outline draws the tower 6 m wide. The photograph shows a hall of about 8.6 m under it with porches in front, and a round stair bay on the southwest side; the model follows the photograph there.",
+    "A site grade gives the palace its ground at 59.6 m. The raw terrain here is a blurred model of the roofs around the garden."
   ]
 }

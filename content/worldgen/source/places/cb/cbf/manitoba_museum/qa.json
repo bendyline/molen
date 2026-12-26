@@ -71,30 +71,613 @@
   "captureReportHash": "sha256:eac0698dcf0ad8d5aff3ce1c472c7adea0ff3310ddc58575b29540db8aee2ba3",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f59782b7687a7f31f7b286a76dfd2b0de882e34e65cd7dfffe0c25c331cd4fe1",
-    "mapGeometryHash": "sha256:6b0f23b6a39bdad199a301bf54158084242f306ae7007988efd974f860026f7e",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:13cd6fb79d8ca99150b236d536bc1c186f8065b1f7c20b6fc8dded55c5582024",
-      "descriptorHash": "sha256:3cb508ad01f6c334cccfec02ecf81976619c2beceea4c2d8dfd655c1353e8798",
-      "heightfieldHash": "sha256:8575e7961453068b8e643b985547e7f9e9a96018ea44485b6fc5009a0d8e9bab",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 227.3594,
-      "absoluteHeightRangeMeters": [
-        226.3594,
-        229.6122
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "reviewedOn": "2026-12-23",
+    "placementId": "manitoba-museum",
+    "placementHash": "sha256:23f6ed49d8779ec5b7e7a74ca1f29ec35b0ae9e50ba718d5d62d400097e63e47",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The model follows the four mapped museum components. The independent original field shows the museum at the level downtown parcel; the exact threshold and exterior stairs remain approximate."
+    "mapGeometryHash": "sha256:6b0f23b6a39bdad199a301bf54158084242f306ae7007988efd974f860026f7e",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:f59782b7687a7f31f7b286a76dfd2b0de882e34e65cd7dfffe0c25c331cd4fe1",
+      "mapGeometryHash": "sha256:6b0f23b6a39bdad199a301bf54158084242f306ae7007988efd974f860026f7e",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:13cd6fb79d8ca99150b236d536bc1c186f8065b1f7c20b6fc8dded55c5582024",
+        "descriptorHash": "sha256:3cb508ad01f6c334cccfec02ecf81976619c2beceea4c2d8dfd655c1353e8798",
+        "heightfieldHash": "sha256:8575e7961453068b8e643b985547e7f9e9a96018ea44485b6fc5009a0d8e9bab",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 1,
+        "datumElevationMeters": 227.3594,
+        "absoluteHeightRangeMeters": [
+          226.3594,
+          229.6122
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The model follows the four mapped museum components. The independent original field shows the museum at the level downtown parcel; the exact threshold and exterior stairs remain approximate."
+    },
+    "references": "reference-rights/manitoba-museum-site-review.json",
+    "terrain": {
+      "siteGrade": "manitoba-museum-red-river-ground",
+      "siteGradeHash": "sha256:9dcc71996113c1b969e357089cec5899286094a4c0171b09384436efd25c68b6",
+      "datum": "CGVD2013",
+      "survey": "Natural Resources Canada HRDEM Manitoba Red River, 2020, 1 m",
+      "foundationDatumMeters": 231.114,
+      "measuredDomeTopMeters": 241.904,
+      "blendMeters": 37,
+      "gradeApproximate": true,
+      "maximumObservedNativeResidualMeters": 0.137,
+      "foundations": "terrain-site-survey.json"
+    },
+    "buildingMask": {
+      "museum": "OSM relation 19755567 v2",
+      "exactCoarseComponentsRemoved": 16,
+      "additionalFineFeatureGroupsRemoved": 9,
+      "protectedMixedComponent": {
+        "level": 14,
+        "id": 35184474999500,
+        "polygonIndex": 1,
+        "surveyedMuseumFraction": 0.9258298638307103,
+        "outsideExactFootprintSquareMeters": 74.01643121169046,
+        "retainedSquareMeters": 74.01641370987932,
+        "basis": "The component is partly within the exact museum outline. The portion outside the accepted exact and near-exact generalized museum boundaries stays in the tile."
+      },
+      "unrelatedSiblingGroupsAffected": 0,
+      "concertHallUnchanged": true
+    },
+    "checkedModel": {
+      "sourceHash": "sha256:2eafa75b0f773718ef65778a6add0e9259cbe742546fc6f762f4214ec0cadd70",
+      "runtimeHash": "sha256:ad812842497e55356a6e862f963c0ae438c30731a1d53a192001ca25722a62c1",
+      "standingModelStamp": "3a51098a9f99596f",
+      "reviewedModelStamp": "89762a930cd2f0f0",
+      "sourceInputHash": "sha256:3f72e5b7ed2d0d7d41b1383a2878919f2f4e41131dc63dc7b98985292999b7d8",
+      "levels": [
+        {
+          "name": "skyline",
+          "triangles": 373,
+          "hash": "sha256:a750b764eadb54609d9b471784ce800447b6e92b95e5c277d3ad8fa00578a8f2"
+        },
+        {
+          "name": "district",
+          "triangles": 683,
+          "hash": "sha256:45dd68d4d69265fe443c7e565427a2a838017f0bcaef59257d311fcdd4fb5d83"
+        },
+        {
+          "name": "street",
+          "triangles": 1434,
+          "hash": "sha256:764820d85c5ecb02283066b9cd6eb80cf54a2e931104b453796772dba9d6c528"
+        },
+        {
+          "name": "closeup",
+          "triangles": 1681,
+          "hash": "sha256:f28a10c8d6cf865d15186cc370cc80bc38c4d76a1176232afb09cf1ddbcd7266"
+        }
+      ],
+      "modelGate": "Passed targeted model and strict medium-fi checks."
+    },
+    "nativeCapture": {
+      "reports": [
+        {
+          "folder": "native-conserved",
+          "sha256": "sha256:ed2c90b0d2f82966936a12187c2f9e4c32f679aafce5bff5ce8b0bda29ce8bb7"
+        },
+        {
+          "folder": "native-transition",
+          "sha256": "sha256:cecab0b3e06a72b763e275280aec7cb29dd21a87b99b216cb74d21423db2ff1d"
+        }
+      ],
+      "inspectedFrames": [
+        {
+          "name": "cc0-2012-frontage",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965050.1706649875,
+            "y": 239.114,
+            "z": -4141066.477229791,
+            "yaw": 0.32773850677888583,
+            "pitch": 0.07559808486058492
+          },
+          "sha256": "sha256:42f6a65aa54e83b0678117f69658abd53f933434dbbf78c95ad65edb3d52f52f",
+          "level": "closeup",
+          "samples": [
+            {
+              "location": [
+                -66,
+                -51
+              ],
+              "surveyed": 231.271,
+              "rendered": 231.267,
+              "residual": -0.004
+            },
+            {
+              "location": [
+                -70,
+                -40
+              ],
+              "surveyed": 231.226,
+              "rendered": 231.228,
+              "residual": 0.002
+            },
+            {
+              "location": [
+                -74,
+                -31
+              ],
+              "surveyed": 231.255,
+              "rendered": 231.291,
+              "residual": 0.036
+            },
+            {
+              "location": [
+                -66,
+                -45
+              ],
+              "surveyed": 231.289,
+              "rendered": 231.283,
+              "residual": -0.006
+            },
+            {
+              "location": [
+                -58,
+                -10
+              ],
+              "surveyed": 232.066,
+              "rendered": 232.057,
+              "residual": -0.009
+            },
+            {
+              "location": [
+                -57,
+                4
+              ],
+              "surveyed": 231.85,
+              "rendered": 231.821,
+              "residual": -0.029
+            },
+            {
+              "location": [
+                -23,
+                42
+              ],
+              "surveyed": 230.898,
+              "rendered": 230.929,
+              "residual": 0.031
+            },
+            {
+              "location": [
+                3,
+                53
+              ],
+              "surveyed": 232.142,
+              "rendered": 232.09,
+              "residual": -0.052
+            },
+            {
+              "location": [
+                66,
+                26
+              ],
+              "surveyed": 231.199,
+              "rendered": 231.195,
+              "residual": -0.004
+            },
+            {
+              "location": [
+                84,
+                14
+              ],
+              "surveyed": 231.106,
+              "rendered": 231.115,
+              "residual": 0.009
+            }
+          ],
+          "observation": "The pale entrance grid, dark recessed glazing, broad stairs and copper dome sit at Main Street. A foreground tree partly obscures the facade."
+        },
+        {
+          "name": "main-street-stairs",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965032.170810281,
+            "y": 233.514,
+            "z": -4141067.477221719,
+            "yaw": 0.21406068356718372,
+            "pitch": 0.025486243469836696
+          },
+          "sha256": "sha256:1e5cabb336cba2b9de37ff58f024d0eb654fa3292f0f6d25d6fe037ab8a0c26b",
+          "level": "closeup",
+          "observation": "The broad stair treads lead to the dark entry, with the lowest tread transitioning to the rendered sidewalk."
+        },
+        {
+          "name": "planetarium-forecourt",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965039.170753781,
+            "y": 235.514,
+            "z": -4141020.477601101,
+            "yaw": -0.1697782739605835,
+            "pitch": -0.011263868875075304
+          },
+          "sha256": "sha256:71aa459571061aa19924418404256c0ff948ec62ea37ce1a05bd2b01c8b0b55c",
+          "level": "closeup",
+          "observation": "The green copper dome and low concrete podium meet a continuous plaza surface."
+        },
+        {
+          "name": "rupert-street-side",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965009.170995939,
+            "y": 238.41400000000002,
+            "z": -4141104.4769230545,
+            "yaw": 1.1597317794109496,
+            "pitch": -0.0070514474657514745
+          },
+          "sha256": "sha256:dc523870b507c2552594a0ab0264ba8092286946793770dc0acdad19a6ea0fdc",
+          "level": "closeup",
+          "observation": "The tall concrete block, lower gallery walls and streetside foundation read in the native context."
+        },
+        {
+          "name": "south-alloway-side",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965036.170777995,
+            "y": 247.114,
+            "z": -4140978.4779401245,
+            "yaw": -0.6747409422134569,
+            "pitch": -0.18861171072882968
+          },
+          "sha256": "sha256:e4e926b238848387822e7af4fc2394cf2c40dc414bdb621801b36011b382f740",
+          "level": "closeup",
+          "observation": "A neighboring street building blocks the near Alloway view. The visible planetarium and concrete wing remain seated."
+        },
+        {
+          "name": "historic-museum-district",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965127.170043445,
+            "y": 335.11400000000003,
+            "z": -4140882.4787150333,
+            "yaw": -0.6733692009724663,
+            "pitch": -0.38398504945089185
+          },
+          "sha256": "sha256:b7576f0cf60243b20566cd641b9c6991e8ccd4e7fbcf87cce37dd9c963d946fe",
+          "level": "skyline",
+          "observation": "The main concrete frame, connected galleries and dome read at block distance."
+        },
+        {
+          "name": "museum-complex-skyline",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965365.168122317,
+            "y": 379.11400000000003,
+            "z": -4141253.4757203306,
+            "yaw": 0.4991798881807012,
+            "pitch": -0.2789238407754878
+          },
+          "sha256": "sha256:c287203ff870d4b017100ea58ed5cb7d0adb830c058dd69afe6eba8034ddc6dd",
+          "level": "skyline",
+          "observation": "The museum and neighboring Centennial Concert Hall retain separate outlines."
+        },
+        {
+          "name": "late-day-main-street",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965060.170584268,
+            "y": 252.114,
+            "z": -4141055.477318583,
+            "yaw": 0.08599429119479035,
+            "pitch": -0.15338591866985585
+          },
+          "sha256": "sha256:6bdc1286cbaf1ae11d65e0b01ef2fba514f20bcc0f493562189241802770fe37",
+          "level": "street",
+          "observation": "October daylight distinguishes pale concrete and green copper against the dark glazing."
+        },
+        {
+          "name": "district-roof-fit",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965096.170293675,
+            "y": 293.11400000000003,
+            "z": -4140953.478141923,
+            "yaw": -0.460542028922181,
+            "pitch": -0.3526633346781089
+          },
+          "sha256": "sha256:3a0b118c3ff734e592845b26112765688a50b54b0358494fc83310a305e79e46",
+          "level": "district",
+          "samples": [
+            {
+              "location": [
+                -66,
+                -51
+              ],
+              "surveyed": 231.271,
+              "rendered": 231.267,
+              "residual": -0.004
+            },
+            {
+              "location": [
+                -70,
+                -40
+              ],
+              "surveyed": 231.226,
+              "rendered": 231.228,
+              "residual": 0.002
+            },
+            {
+              "location": [
+                -74,
+                -31
+              ],
+              "surveyed": 231.255,
+              "rendered": 231.291,
+              "residual": 0.036
+            },
+            {
+              "location": [
+                -66,
+                -45
+              ],
+              "surveyed": 231.289,
+              "rendered": 231.283,
+              "residual": -0.006
+            },
+            {
+              "location": [
+                -58,
+                -10
+              ],
+              "surveyed": 232.066,
+              "rendered": 232.057,
+              "residual": -0.009
+            },
+            {
+              "location": [
+                -57,
+                4
+              ],
+              "surveyed": 231.85,
+              "rendered": 231.821,
+              "residual": -0.029
+            },
+            {
+              "location": [
+                -23,
+                42
+              ],
+              "surveyed": 230.898,
+              "rendered": 230.929,
+              "residual": 0.031
+            },
+            {
+              "location": [
+                3,
+                53
+              ],
+              "surveyed": 232.142,
+              "rendered": 232.09,
+              "residual": -0.052
+            },
+            {
+              "location": [
+                66,
+                26
+              ],
+              "surveyed": 231.199,
+              "rendered": 231.195,
+              "residual": -0.004
+            },
+            {
+              "location": [
+                84,
+                14
+              ],
+              "surveyed": 231.106,
+              "rendered": 231.115,
+              "residual": 0.009
+            }
+          ],
+          "observation": "The short arched Alloway roof and round copper dome contrast with the rectangular galleries."
+        },
+        {
+          "name": "district-library-side",
+          "daylight": "2012-10-06T20:58:08Z",
+          "camera": {
+            "x": -6965075.170463187,
+            "y": 290.11400000000003,
+            "z": -4141087.477060279,
+            "yaw": 0.49445977219078713,
+            "pitch": -0.3655126687203735
+          },
+          "sha256": "sha256:9e387aebbaf724f309fdd9b1e8aeb22ec472a2220a115abeedc13a0112992ad2",
+          "level": "street",
+          "observation": "The angular corner and tall historic grid read beside independently mapped buildings."
+        }
+      ]
+    },
+    "supplementaryVisualReview": [
+      {
+        "kind": "portable",
+        "captureReportHash": "sha256:b4f250c964a03ee32e0fd212009de620570ef182db750d89b4fbfef54b016131",
+        "inspectedFrames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:99a402aff049714f4d3336f61b816fc827615e3ce1fdc423d0ee1030bbb3cec1"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:63ee51753e80450f60b30c4259bdeedbd7ba79194e6a4e734db6f623a3c284e9"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:5e3a9c459c6a4f4123d41195671444b1b2da265c2901eaacefe378bccecb42ac"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:a0fd2d44fb32c7ec26360c484602b1264fb799be3654eb4ee5fcbdc318944412"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:2d0e70b81740c2d32c230246982ce3c9d1b6cecc20152773b42089192e1a7acd"
+          },
+          {
+            "path": "shots/main-street-dome-and-grid.png",
+            "hash": "sha256:6a3b63b7d606c92ece9e1da07fe8cb4255a950d215b27a8d2c098a40bbec4a16"
+          },
+          {
+            "path": "shots/copper-planetarium-and-plaza.png",
+            "hash": "sha256:e950e94d5077bbfd5f616626aaed34070f667cb2ffde03a511ae2c2e54101365"
+          },
+          {
+            "path": "shots/mapped-wings-and-festival-hall.png",
+            "hash": "sha256:6a679ff044c3c1f7e7367158ac078da6a9f44c567d26ce519fe8bad1e4b661bc"
+          }
+        ]
+      },
+      {
+        "kind": "shared",
+        "captureReportHash": "sha256:4bc7a7eb18733ea30d40fbc08d518ffed4abd92e15a39d4dd651e47f96ec3793",
+        "inspectedFrames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:2def7d3baf7bde10928f29ba6d70eabacd43d2401d02f140461815245678009c"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:f5b95caf71a7f41e58325e4a3007ff81d87ad67d10e3861fe3de66855eb2f187"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:5b44ba9addde78a38d3f9f5f9ea98874411d82ba6650daaeba4db085af21cb26"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:5daa3f93f5627bef059be85b9fbd7bc528f18c0f79bd2cba729eab62f8d36d35"
+          },
+          {
+            "path": "shots/shared/main-street-dome-and-grid.png",
+            "hash": "sha256:c1a15cd347bcb95713c46c08272ff33e29e9f4e3368c69c63f7fb939c3c0b3ff"
+          },
+          {
+            "path": "shots/shared/copper-planetarium-and-plaza.png",
+            "hash": "sha256:aff413ee3dc5c7f1f223e7075ac0e027efabe5e8ce06a230aff8e49c062a6365"
+          },
+          {
+            "path": "shots/shared/mapped-wings-and-festival-hall.png",
+            "hash": "sha256:b6bf5fe5067fadf758ee5b80ae84ec1dd5d667e6c0ec0240ecc821899e63e528"
+          }
+        ]
+      },
+      {
+        "kind": "medium-fi",
+        "captureReportHash": "sha256:fe4afff25662bbc2fbaad604a3a15a76c77b704011474b4af625545eb1cf846f",
+        "inspectedFrames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:fe790cfa612bf9c3e22182c3f0a1d898bc7721d7cc3047065cfc5064e9880f89"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:23882f7a62e08e0545297ac033826d7483bf250371c80de2cc0883a72323938f"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:63657d7a195fe5d8797b3e6f0c8c07087505c01694a519cfb82a8e664fdd93a2"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:e44785cb3d9251eb440dabba1f0dec56de3c1a446899ef2bec0528d7a81dc7ad"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:2dfa4cc158c0c3732188bd39a7800325362420e55dd573ff14102a9429890afa"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:16ed0e46fba2dc134403f17c0b189a4100582a82f275c971fc6fc05a4c63896a"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:34085be3d298fb68dadd21ce7bdbf4df08bc2b41f3de746e71fb41d764f7c321"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:b81a303fcfa65ea347c8421640c98082e6b7228d1d976b314967d8f6f40dbc57"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:c0e11785fb15fb9855de30838819a696f5657a034c4faa7f95227aa826681615"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:58163596700c6b7336b9de20af0f20b4cf45a9ab08da07b989eb5f9b34cb0323"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:efd04efe3ab7bf6d0112af218eb44bbf697ad7af7852d3ee571755f082b70d2f"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:ee24d63b16ba35330101364437144dc22880e2c2c21d862bd3f4a364c1ab0cfd"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:9bf38a955f562baf99a705bce42fbf94b66386f1176f47c90f91a63ccba5bee9"
+          },
+          {
+            "path": "medium-fi/main-street-dome-and-grid.png",
+            "hash": "sha256:741fb4baa7283c416d855408c505b51ad2b2db196bf33c8937e9badeb6b3f51a"
+          },
+          {
+            "path": "medium-fi/copper-planetarium-and-plaza.png",
+            "hash": "sha256:34a227c3ae1b2869ab82caecf221107497ef770c72046968a8008b2653feadc1"
+          },
+          {
+            "path": "medium-fi/mapped-wings-and-festival-hall.png",
+            "hash": "sha256:4ade00725b50d990424f95cea649e8c14f50c6211b1604acc386969f0a47b25a"
+          },
+          {
+            "path": "medium-fi/museum-skyline.png",
+            "hash": "sha256:e9757f44521fe7022904f91452111d52c1a9071bf9db9f1dcaaa99455af370ae"
+          },
+          {
+            "path": "medium-fi/museum-district.png",
+            "hash": "sha256:dcdbc516e56858b657a33ff50ce0c375047f29aa2d274768f51be79b84a4bd61"
+          },
+          {
+            "path": "medium-fi/museum-street.png",
+            "hash": "sha256:84434513fca59487d1c28327fa87bd1ba7bcd37e4e91dfb76a4144a71e56e14d"
+          },
+          {
+            "path": "medium-fi/museum-closeup.png",
+            "hash": "sha256:2838b1f2e03094afe03113407bdca9941c012fe1b3c7f7f48426ed33d13e1541"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:bb03e59b115cf258775260261db4a442889dae384832874707325605b4f717b6"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:16ed0e46fba2dc134403f17c0b189a4100582a82f275c971fc6fc05a4c63896a"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:e5a507723fd4a88dfc1f3703264e6a458ee6cdc02bdbd7f97a1372bcaf913443"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:d5981f53b56dbbdd885bbde4bc96f2e10c139ee3cc3fc075ad58244cc7190dd3"
+          }
+        ]
+      }
+    ],
+    "notes": "The source represents the October 2012 Manitoba Museum and Planetarium exterior. Earlier OpenStreetMap geometry constrains the original Alloway Hall. The curved cap and paving are approximate. Public lidar seats the Main Street steps and the concrete planetarium podium. Native daylight shows the pale concrete frame, dark window bands and weathered green copper observed in the 2012 photo. The duplicate-building mask retains the non-museum portion of the mixed coarse polygon and the separate Centennial Concert Hall. The current context includes later development around the historical preview."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,14 +1,10 @@
 # Dream Island indoor theme park geometry review
 
-The warm stone west front and muted red roofs face the photographed approach. The square clock tower anchors the entrance. Seven blue skylights are spaced along the mapped hall's principal axis inside the irregular hall envelope. The adjacent park, pools, waterfront and roads remain independently mapped.
+2026-12-24. The exterior was rebuilt from openly licensed photographs. The former model had seven oval skylights spaced by rule on a flat roof, plain hall walls and a castle with single roofs; none of its shapes remain.
 
-The castle geometry and local elevation are visual fits using public photographs, mapped controls and the terrain provider; dome positions, sizes and rises follow a stated rule. Commercial imagery references were removed on 2026-12-15. Skylight positions and sizes were re-derived by rule from the OSM outline and published dome areas, and the raised rear roof block was removed.
+- Castle front, side gates and ranges: positions and heights measured in five photographs solved together on the mapped plan.
+- Glazed roofs: three almond-shaped domes and four curved vaults in two rings, as in the aerials of 2019.
+- Rear hall: walls to 36.6 m with eleven towers along the mapped outline, a recess where the rear dome meets the front wall.
+- The foundation goes 7 m below the entrance level, because the terrain falls toward the river.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 991 |
-| district | 3,299 |
-| street | 8,011 |
-| closeup | 8,011 |
-
-Source sha256:0600009b81fbbae244bb345d15bc21510aa607078e9da8ab8e248ff1b93351a2. Runtime sha256:e8a9044589ddd834fd93ab860a3ada7fa6fcd871a75870a4ca7784615e9dbca8. [Native World Explorer review](native-placement-review.json).
+The older [native placement review](native-placement-review.json) of 2026-12-11 belongs to the former model.

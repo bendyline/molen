@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-    "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8"
+    "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5"
   },
-  "sourceHash": "sha256:523427a87b1687832c101b16c33dbf1f4731941d9ced778ff9a5076808dc38c2",
-  "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:c3b0e8414b69b1c575ab0c22701d321547e14da2f1e9b73b276a2b0c2a292da2",
+  "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
-      "bytes": 4444,
-      "gzipBytes": 1699,
-      "triangles": 26,
-      "cpuBytes": 1740,
-      "gpuBytes": 1740,
+      "hash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
+      "bytes": 8952,
+      "gzipBytes": 2347,
+      "triangles": 90,
+      "cpuBytes": 6300,
+      "gpuBytes": 6300,
       "errorMeters": 0.72,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6111e2f123269c251ed4de85e14f20c7a6f754265700447cf005658772ef3c17",
-      "bytes": 7292,
-      "gzipBytes": 2491,
-      "triangles": 68,
-      "cpuBytes": 4584,
-      "gpuBytes": 4584,
+      "hash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
+      "bytes": 8952,
+      "gzipBytes": 2347,
+      "triangles": 90,
+      "cpuBytes": 6300,
+      "gpuBytes": 6300,
       "errorMeters": 0.27,
       "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6cbf28bbd767577e8a09697696c2ba0c6687722bb34bfa531fc8c72af7570f87",
-      "bytes": 11408,
-      "gzipBytes": 3898,
-      "triangles": 128,
-      "cpuBytes": 8688,
-      "gpuBytes": 8688,
+      "hash": "sha256:30b63c2edaf4b6916a4284c3721b21b997b60a75978ea61970c02897704b60e3",
+      "bytes": 13040,
+      "gzipBytes": 3264,
+      "triangles": 170,
+      "cpuBytes": 10380,
+      "gpuBytes": 10380,
       "errorMeters": 0.1,
       "drawCalls": 2
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
-      "bytes": 14520,
-      "gzipBytes": 4983,
-      "triangles": 178,
-      "cpuBytes": 11796,
-      "gpuBytes": 11796,
+      "hash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
+      "bytes": 16092,
+      "gzipBytes": 4070,
+      "triangles": 234,
+      "cpuBytes": 13428,
+      "gpuBytes": 13428,
       "errorMeters": 0.045,
       "drawCalls": 2
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6d9e279fc5459cf1693754a5f2a10818be173b609ddb15f48636f615cd35044a",
+      "hash": "sha256:86cc1444c79551c7bc6c0075a8b34a27379e0577eea529c33f3f1f5c1b82c608",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -153,17 +160,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e0222c40eb238f0a342d33fde7ee8ff73f33a7848e57dbe6f76c398ae82286f0",
+      "hash": "sha256:82650ec933725f60145e5af499cf2c17a3502dc1babc33ec2f0a2731d7ef7a3b",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -202,17 +209,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:119e2cb25e90910b25b96326e1e3936b2088af73e04a25feb58567efbc441d8a",
+      "hash": "sha256:b7d35685cc3a5d7fdee5d4f01152d2adb0bf3287100553a6ebe6dbbc9db9f908",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -251,17 +258,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4cd9a954eb5ccc6adff8b6888b28bc50d5cf7b49256f956fe7bae12b178d0896",
+      "hash": "sha256:7c8732f035023c10f995f0757981bf25e750b3bab194e3770702e36d729fbad0",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -300,17 +307,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6de95755976ffb479987b8afa11f140d58c7e37af2c1052caff6950ba1e98b7d",
+      "hash": "sha256:af098f1fca8e031d311a195db8ac2f80e71dc08811cbf143c24e46e21df94d5f",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:6111e2f123269c251ed4de85e14f20c7a6f754265700447cf005658772ef3c17",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14502,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -349,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e0afef96c05b0a039f5def10ba085bc486f63934b3f7a0b61f43528bea6e9b0a",
+      "hash": "sha256:d14426c2e8b92dda5806162058cb821989bd9a0bce28c8180fc2a03f684ccd92",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:6111e2f123269c251ed4de85e14f20c7a6f754265700447cf005658772ef3c17",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14502,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -398,17 +405,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:08cabb72bf280f953467695a1c14d278ff700424d76e2e89a84209050bf0ad09",
+      "hash": "sha256:702b9f17e4841e7916601225dacb1e947de2f4350efaf33017b3f998e681de6c",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:6111e2f123269c251ed4de85e14f20c7a6f754265700447cf005658772ef3c17",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14502,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -447,17 +454,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:15a60f164adecf1499b7f3362abf39c8b4a1ab7785cb825b3c79e65b19ae54e0",
+      "hash": "sha256:611cf12a5f456856f0cbe324bd9f50a5d4c0fb22501ccbfd1ef27521ff2bcfe1",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:6111e2f123269c251ed4de85e14f20c7a6f754265700447cf005658772ef3c17",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14502,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -496,17 +503,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e623872070693e31433d28780ae8833baa6c42a1139122f2548c4ed375e08279",
+      "hash": "sha256:200ae7046288d7ac22aee0b386140583efff85abbdc119a626ef7b24b8c70398",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -545,17 +552,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5a4983a9e15780ba76f36e6176bf504c4cf5b0e089efcc66f985023d466a90c7",
+      "hash": "sha256:e7bbc137a3597e8a908c81215f91517fef6c9f9ba1e828350e77d2eef7c5d285",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -594,17 +601,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:efedcae9b59f9e35e5c82ee1790e9fbfdebf3fa0660445d3e0713d0f3d4f0566",
+      "hash": "sha256:cd06fcc6a198665ec574a206e66ec89f4124cbcac2185c9056e83ab0d2111a23",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -643,17 +650,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0044034c56c52f12c8ec2bc2d5c91742ac0f192941ce32c103a76dec83548c9b",
+      "hash": "sha256:438b6c7edd0546449070c6ed7a69faf1226d48a8900663a6f04ffb5ade372bce",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -692,17 +699,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:65c2033de90e9eee7d1a7c60a27aa5ff1e12d10bcef06369d46cf76daa0be8bb",
+      "hash": "sha256:c27e5c225f283a276c7c3a8fca6c6c045e2a3fb3eb4cad156e2c16254e44604c",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8220,
+        "triangles": 8284,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -741,31 +748,31 @@
     },
     {
       "path": "medium-fi/the-arcade-in-context.png",
-      "hash": "sha256:8b04df6f1a98f8eb98ce514b35ba9c3c9a80676323fc38c0fc6c3468f47a41d8",
+      "hash": "sha256:7dc78ccef82b4d4a14109ada5b000b28256ef4d209f22dcb159b0b91e206de50",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.height.png"
         },
         "position": [
-          -45.70629,
-          17,
-          -17.490658
+          -30,
+          12,
+          -17
         ],
         "lookAt": [
-          -13.078716,
-          1,
-          12.029528
+          0,
+          1.5,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -790,31 +797,31 @@
     },
     {
       "path": "medium-fi/masonry-channel-and-abutments.png",
-      "hash": "sha256:96c255e4289467f81af520d4f3661b2be0e2ba956462f021746420b8b3b89ad3",
+      "hash": "sha256:fa1d9027ba4c52c0e3d8020ec754c21db705fd1e98221658f81138fca0dffc5f",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.height.png"
         },
         "position": [
-          -24.915287,
-          9.029961,
-          2.754471
+          -12,
+          8.5,
+          -12
         ],
         "lookAt": [
-          -7.083117,
-          2.009961,
-          5.402813
+          0,
+          2.4,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -839,31 +846,31 @@
     },
     {
       "path": "medium-fi/low-arch-and-stone-approach.png",
-      "hash": "sha256:c3a366089098d926f5907f4611a1624ace40846b3f6182c1d5ebfc34c3967214",
+      "hash": "sha256:cea2e3bba9eb4c7adfa7c9aaa890b8d12726011782f4d2ca6a9f374f6d346ea7",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.height.png"
         },
         "position": [
-          -24.103128,
-          1.592837,
-          4.837833
+          -13,
+          3.4,
+          5
         ],
         "lookAt": [
-          -11.77951,
-          2.442837,
-          10.593563
+          0,
+          1.8,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -888,17 +895,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8c672a8bb0d62e1a537d9bc8b9c03e0d3b24d8bdf495c3ac5213e2a719c03b61",
+      "hash": "sha256:5fdb5f3d6aeba1e5eb824425c6794fed6ccb237626ac716499678b28cf7153f4",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:903fc6ff47365f904562fa564c4c9cd36e7b257a050cb69f54d86910fdb49e5c",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -937,17 +944,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e0afef96c05b0a039f5def10ba085bc486f63934b3f7a0b61f43528bea6e9b0a",
+      "hash": "sha256:d14426c2e8b92dda5806162058cb821989bd9a0bce28c8180fc2a03f684ccd92",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:6111e2f123269c251ed4de85e14f20c7a6f754265700447cf005658772ef3c17",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:0d70326253459827d2170a3e1fae59f5e84e2d129725a6f09bca06757db9ef9d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14502,
+        "triangles": 14524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -986,17 +993,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ef6628b36d004604812338411a6c98967e0670a623199f9f3ee0de44a1980c14",
+      "hash": "sha256:057473f243213ae4be1c89e3f135e7ef2bd27d0906c1a57e7a741ff8be2b5e26",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:6cbf28bbd767577e8a09697696c2ba0c6687722bb34bfa531fc8c72af7570f87",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:30b63c2edaf4b6916a4284c3721b21b997b60a75978ea61970c02897704b60e3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14562,
+        "triangles": 14604,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",
@@ -1035,17 +1042,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0b99685ea16c7274e67198f3112eb85efc0fbeeb720f64bd032c55b6417d21dc",
+      "hash": "sha256:7e46089351064cf63364fbcc3bee481bdb5fbcd21a36f7a11159b2a9e03f2760",
       "state": {
         "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
-        "runtimeHash": "sha256:46a766af48ddcce851cc760f2c22e53c0307ac942d959efd998f67cf6c2d24c8",
-        "lodHash": "sha256:61d3548287e450649d242155ccd8dd5b9390a9016dc030246c7cd5385881b603",
+        "runtimeHash": "sha256:aaf91bc54e6278f7d7b06cf79c91e37eb423c959c81d405ee86c106ca2e856f5",
+        "lodHash": "sha256:6172cbad82818fcccde493a336d0546e7f65d35e6f06909a8d43bc57de930e24",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14612,
+        "triangles": 14668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/padre_tembleque_san_marcos_arcade/terrain-review.terrain.json",

@@ -1,5 +1,9 @@
 # The Nexus geometry review
 
+## Exterior review · 2026-12-24
+
+The two prisms, their proportion, the slate-blue glass and the dark fins agree with an open photograph from the south-west along the river. The review added the name THE NEXUS in white capitals at the top of the inland tower’s river side. The foot of both towers is not visible in the open photograph and was not checked again.
+
 ## Native preview review · 2026-12-11
 
 The two 3A–3B office towers follow the named OpenStreetMap outlines. Riverfront Financial Centre is the shorter tower on Tôn Đức Thắng, and The Nexus stands inland beside Le Loi Extension. The model uses the mapped 97.5 m and 137 m heights as built-form estimates. The environmental filing records the 141 m and 160 m design figures.

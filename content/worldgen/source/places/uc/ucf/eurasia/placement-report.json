@@ -1,57 +1,83 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "eurasia",
+  "assetId": "molen.worldgen.structure.eurasia",
+  "inputHash": "sha256:8e3e5f130faa7f09234ecc6ff047d712589ee912568032fc34e3cc6a2ef17cc5",
+  "sourceHash": "sha256:92c3c731d936349ec23f003ef4f20adc8d9671264886dec3ef24ad081fb2fe3a",
+  "runtimeHash": "sha256:0737710944d47cd5b7a21ad79059c7fab90116abd23c8d83868a7e739c60005e",
+  "placementHash": "sha256:070d37529c60a2a81e9335abec9172a2e17ae67fe7d407dc8f52f89cf746b36d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "eurasia",
-  "placementHash": "sha256:742bac0b42bff92fe48d293853d6922a4a37ba329790f3667771444d16dbba07",
-  "anchor": [
-    37.535304,
-    55.748823
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19800,
-        "y": 10244,
-        "hash": "sha256:a8c71b21ad4dd11c7f93308d559078b62d0c9ff8f86bdc719e7149e9b7f8835e"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "eurasia",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 127.6,
+    "groundAtAnchor": 127.29,
+    "siteGrades": [
+      "Moscow City central core, former building pit"
+    ],
+    "planM2": 6043,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.975,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
         {
-          "id": 20250742,
-          "coverage": 0.9985
+          "osm": "way/67194438",
+          "id": 35184439283270,
+          "areaM2": 2357,
+          "covered": 1
         },
         {
-          "id": 20250743,
-          "coverage": 0.9991
+          "osm": "way/781833190",
+          "id": 35185153922022,
+          "areaM2": 2148,
+          "covered": 1
         },
         {
-          "id": 20250744,
-          "coverage": 0.9985
-        },
-        {
-          "id": 20250745,
-          "coverage": 0.9981
+          "osm": "way/390050999",
+          "id": 35184762139831,
+          "areaM2": 1385,
+          "covered": 1
         }
-      ],
-      "preserved": 45
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.64,
+      "gapP95": -7.6,
+      "gapMax": -7.53,
+      "zeroMin": -2.18,
+      "zeroP50": -0.12,
+      "zeroMax": 0.98,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 127.6,
+      "groundAtAnchor": 127.29,
+      "gapP50": -8.64,
+      "gapMax": -7.53,
+      "zeroMin": -2.28,
+      "zeroP50": -0.12,
+      "zeroMax": 0.98,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 67194438,
-  "namedArea": 67194438,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19800,
-        "y": 10244
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19800/10244.png",
-      "sha256": "sha256:de381608db64c0cc478a90ec8ee474a205d1ec80963be0dcf860bb5571da6f8a"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 125.198112,
-  "notes": "The podium follows the complete mapped relation. The rising tower follows the bowed eastern portion of that footprint."
+  },
+  "notes": "The plan shows the podium and the tower on the mapped complex (overlap 0.975, offset 0.1 m), and the same three mapped pieces are taken away by the cutout and the footprint rule. No street runs through the model. A site grade now closes the building pit that the elevation data had on the south-east side, where the ground used to fall to 101 to 105 m. Both terrains now run evenly from 129.6 m at the west tip to 126.3 m at the south-east corner. The model zero went up from 125.2 to 127.6 m, the level of the street on the north side, so the ground lies between 1 m below and 2.3 m above it along the rim. No rim point floats: the stone base reaches at least 7.5 m into the ground."
 }

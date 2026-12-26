@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 14.33111,
-    "latitude": 40.93139
+    "longitude": 14.3311575,
+    "latitude": 40.9317952
   },
   "sourceFacts": {
     "centralBodyMeters": 400,
@@ -16,67 +16,81 @@
     "publishedStationAreaSquareMeters": 30000,
     "opened": 2017
   },
-  "visualBrief": "Long white curving bridge over railway platforms. Central glazed skylight and tapering two-ended concourse. Sculpted end entrances around ground-level supports.",
+  "visualBrief": "A long white S-shaped hall crosses the tracks as a bridge. Its roof is a pale band with rounded edges and one long ridged skylight that jumps sideways in the middle. The walls are smooth white panels with slanted parallelogram windows; the far wall leans outward. Both ends taper into open canopies with glass between white ribs. Below, four platforms with thick white roofs on V-shaped supports run along the tracks, and sloping housings bring the escalators up into the hall.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +X is the principal bridge span and +Z follows the rail approaches. Anchor and rotation are provisional pending mapped tracks, building outline and exact approach profile.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z runs along the tracks toward the south-southwest, +X across them toward the east-southeast.",
+    "origin": "Ground between the platforms, near the middle of the mapped bridge outline"
   },
   "referencePages": [
     "https://www.fsitaliane.it/en/innovation/transport-technology/main-hs-stations/naples-afragola-station.html",
     "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4091",
-    "https://www.webuildgroup.com/en/projects/railways-underground/naples-afragola-high-speed-railway-station/",
-    "https://www.aitecweb.com/Portals/1/Repository/Pubblico/Area%20Tecnica/Pubblicazioni/Numero_speciale_IIC_Italian_National_Report_Research_and_construction.pdf#page=188",
     "https://en.wikipedia.org/wiki/Napoli_Afragola_railway_station",
-    "https://whc.unesco.org/en/list/726/maps/"
+    "https://www.openstreetmap.org/way/833167538"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model from the mapped outline and platforms, open photographs and the published height. Sources: reference-rights/open-review.md.",
   "limitations": [
-    "The exterior section shape and individual support positions are medium-fi interpretations of architectural and construction references.",
-    "The asset includes the passenger bridge and entrance infrastructure required to read the bridge. Long-distance platform canopy, rail alignment and parking remain geographic context."
+    "Heights come from two open photographs fitted to the mapped plan. They carry about one and a half meters of uncertainty.",
+    "The glazed ground floors under both ends are hidden in shadow in the open photographs. Their depth, doors and mullions are assumed.",
+    "The wall that leans outward on the far side is seen from above only. Its single window stands for more openings.",
+    "Overhead line gantries, tracks, parking and access roads are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "white railway bridge and central glazing",
+      "name": "skylight-from-the-air",
       "position": [
-        212,
-        151,
-        339
+        216.7,
+        186.5,
+        -87.7
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        83,
+        40.5,
+        -59.4
       ],
       "fov": 48
     },
     {
-      "name": "curved roof from rear oblique",
+      "name": "platform-under-the-bridge",
       "position": [
-        -214,
-        252,
-        -264
+        26.3,
+        3.7,
+        122
       ],
       "lookAt": [
-        0,
+        -10,
         13,
         0
       ],
-      "fov": 50
+      "fov": 54
     },
     {
-      "name": "bridge aperture and platform clearance",
+      "name": "east-tip-and-glass-hall",
       "position": [
-        40,
-        9,
-        67
+        186,
+        16,
+        -216
       ],
       "lookAt": [
-        0,
-        10,
-        4
+        112,
+        13,
+        -112
       ],
-      "fov": 51
+      "fov": 46
+    },
+    {
+      "name": "west-tip-over-the-square",
+      "position": [
+        -150,
+        34,
+        250
+      ],
+      "lookAt": [
+        -55,
+        12,
+        90
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -85,77 +99,120 @@
     "export": "buildSkyline",
     "errorMeters": 6,
     "authoredLevels": {
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "hull": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "shade": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray hall glazing",
+            "slot": "window",
+            "roughness": 0.22,
+            "metallic": 0.08
+          }
+        }
+      },
       "district": {
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cladding": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.72,
-            "metallic": 0.08
+          "hull": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0
           },
           "roof": {
-            "graph": "metal_standing_seam",
+            "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.76,
-            "metallic": 0.11
+            "roughness": 0.72,
+            "metallic": 0
           },
           "concrete": {
-            "graph": "concrete_boardformed",
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.88,
+            "roughness": 0.86,
             "metallic": 0
           },
-          "platform": {
-            "graph": "concrete_plain",
+          "shade": {
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.82,
-            "metallic": 0
+            "roughness": 0.8,
+            "metallic": 0.05
           },
           "frame": {
-            "graph": "metal_stainless_beadblasted",
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.58,
-            "metallic": 0.24
+            "roughness": 0.5,
+            "metallic": 0.1
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "blue-gray concourse glazing",
+            "name": "blue-gray hall glazing",
             "slot": "window",
-            "roughness": 0.31,
-            "metallic": 0.05
+            "roughness": 0.22,
+            "metallic": 0.08
           }
         }
       }
     }
   },
   "size": [
-    414,
-    26.475000381469727,
-    78.27000045776367
+    241.6536636352539,
+    28.52474355697632,
+    449.6000061035156
   ],
   "actualBounds": {
     "min": [
-      -207,
-      0,
-      -42.334999084472656
+      -110.4000015258789,
+      -2.5999999046325684,
+      -207
     ],
     "max": [
-      207,
-      26.475000381469727,
-      35.935001373291016
+      131.253662109375,
+      25.92474365234375,
+      242.60000610351562
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "trim",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -164,21 +221,20 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1590,
-    "vertices": 3210,
-    "materials": 6,
-    "bytes": 138392,
-    "sha256": "sha256:c098294620cd0a751f925ef7dfd23ffc567c4ce88db34397371932bf848394c5"
+    "triangles": 9166,
+    "vertices": 23612,
+    "materials": 5,
+    "bytes": 963300,
+    "sha256": "sha256:e828ce74adcfcef7e46e7ff94877ec8c1b2744e7e50e001fb153ef56422e2358"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
   }
 }

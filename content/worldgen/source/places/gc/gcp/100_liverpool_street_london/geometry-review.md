@@ -1,5 +1,9 @@
 # 100 Liverpool Street geometry review
 
+The recipe was written anew on 2026-12-24 from the mapped building parts, an open photograph and open lidar readings; see [open-review.md](reference-rights/open-review.md). The notes below describe the model of 2026-12-01, which it replaces.
+
+## Superseded review of 2026-12-01
+
 Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The aerial and approach views check the round glazed south wing, recessed connection, slimmer long wing and planted upper terraces. The model excludes Liverpool Street Station and the neighboring 135 Bishopsgate property.
 
 Hopkins reports 69,000 m² and 2020 completion. RIBA documents three added office floors, rounded glazing and terraces. Archived mapping adds 29–53 m stepped parts and a varying compound plan; the simplified model follows these controls.

@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.khalid_ibn_al_walid_mosque",
+  "inputHash": "sha256:4251b1c880c35dbe7f11361a01d1151ba964ac8fc89a99ef2dc86652d5bd4bbd",
+  "sourceHash": "sha256:3c4e83939a04868f408fe9ac7805b734fa7856c86b37a19a4ac30a40f6223c8b",
+  "runtimeHash": "sha256:5b8f2ee7d7229aea662ba064276c260e569303c2bcd7b53e770ce9867d2de9ec",
+  "placementHash": "sha256:4ac1a50811bfcdbabe4773d0deed062e37fe65ccd0360d322d96d77b7f66653f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "khalid-ibn-al-walid-mosque",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "khalid-ibn-al-walid-mosque",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 501.12,
+    "groundAtAnchor": 503.01,
+    "siteGrades": [],
+    "planM2": 2425,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.496,
+      "modelOutsideMapped": 0.5,
+      "centroidOffsetM": 15.4,
+      "buildings": [
+        {
+          "osm": "way/1235112950",
+          "id": 35185607201782,
+          "areaM2": 1203,
+          "covered": 1
+        },
+        {
+          "osm": "way/1235112951",
+          "id": 35185607201783,
+          "areaM2": 928,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.91,
+      "gapP95": 1.43,
+      "gapMax": 1.63,
+      "zeroMin": -2.26,
+      "zeroP50": -1.33,
+      "zeroMax": -0.83,
+      "floatingRimShare": 0.92
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 500.71,
+      "groundAtAnchor": 503.08,
+      "gapP50": 0.4,
+      "gapMax": 1.05,
+      "zeroMin": -2.46,
+      "zeroP50": -2.04,
+      "zeroMax": -1.03,
+      "floatingRimShare": 0.5
+    }
+  },
+  "notes": "The mapped prayer hall goes (way/1235112950, 1203 m²); the model has it on the same outline, with the arcaded court to the north, which the map does not draw. The long building to the east (way/1235112951) stays; it touches the model on 15 m² only. The base is not right: the walls end 1.9 to 2.5 m above the model's zero level, where the south-west corner outside the precinct was taken, and have no foundation below that. So nearly the whole rim (92 %) hangs in the air on the planet terrain: 0.4 to 0.6 m on the south and west, 0.7 to 1.4 m round the court, 1.4 to 1.6 m on the east; on the regional terrain it is 0.1 to 1.0 m. A foundation 2 m deep would close it on both."
+}

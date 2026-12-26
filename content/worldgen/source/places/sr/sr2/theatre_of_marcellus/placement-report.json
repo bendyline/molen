@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.theatre_of_marcellus",
-  "inputHash": "sha256:0a41234f71f883d537f5bd85ea7b22866295322614840bf4399f39f69ba8de43",
+  "inputHash": "sha256:4cfb70922c7c26b9b13ab69c04a715360e0b974a259b3563b3a6aa5552bd35ed",
+  "sourceHash": "sha256:d23d0e9b35c3c558a559a9dda6ed256e188a5587fe8cc70791b3dbd889a0ef52",
+  "runtimeHash": "sha256:45f2006d057e636edde572acc2cdfdf9e9f18dd3de2784ec67951126a7c4cf01",
   "placementHash": "sha256:86a1c8f6e31d39fe48ef153834db5ee1a868ca4778f80e4796b93d6eaa7487a2",
   "entry": {
     "id": "theatre.of.marcellus",
@@ -193,5 +195,93 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The model takes the place of the mapped theatre and the mapped Palazzo Orsini. The outline follows both with a margin and leaves the car park court open. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "theatre.of.marcellus",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "theatre.of.marcellus",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 26,
+    "groundAtAnchor": 26,
+    "siteGrades": [
+      "Theatre of Marcellus, Rome"
+    ],
+    "planM2": 4633,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.77,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "relation/1689647",
+          "id": 52776559822895,
+          "areaM2": 2339,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/86217821",
+          "id": 35184458306653,
+          "areaM2": 1388,
+          "covered": 1
+        },
+        {
+          "osm": "way/123530524",
+          "id": 35184495619356,
+          "areaM2": 480,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/123530552",
+          "id": 35184495619384,
+          "areaM2": 127,
+          "covered": 0.05
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184495619315,
+        "osm": "way/123530483",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.2,
+      "gapP95": -2.6,
+      "gapMax": -2.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 26,
+      "groundAtAnchor": 26,
+      "gapP50": -3.2,
+      "gapMax": -2.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Checked again after the rebuild, the place itself is unchanged. The plan covers the curved palace, relation 1689647, by 96 percent and the ranges behind it, way 86217821, completely, with an overlap of 0.77 and an offset of 0.7 m; most of the rest is the two gardens, which the map leaves open. The curve faces north-east. One site grade levels the ground, and the walls reach at least 2.6 m under it on the whole rim. No generic building is left inside, and no road crosses."
 }

@@ -1,0 +1,114 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.castro_theatre",
+  "inputHash": "sha256:e3ec850608e72ce4d70560ffb12831ed4b4c5190516e2681b10d7b35147b639b",
+  "sourceHash": "sha256:1fcfa86ba8e8d6e97eaf9d1e61de8c4e3891d33432a01108bbe9151845b62fd9",
+  "runtimeHash": "sha256:9b3b6a7291c7b69db09821da7d72458734b9a7df9dccf7b2a43e907ef73ffc86",
+  "placementHash": "sha256:b2e2fbf413b23485b4bcc2f365c2b647465a12151f981c83f09289a86a04de84",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "castro-theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "castro-theatre",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -86,
+    "baseElevation": 43.18,
+    "groundAtAnchor": 42.6,
+    "siteGrades": [],
+    "planM2": 1391,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.96,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/1206216224",
+          "id": 35185578305056,
+          "areaM2": 1334,
+          "covered": 1
+        },
+        {
+          "osm": "way/1237048319",
+          "id": 35185609137151,
+          "areaM2": 717,
+          "covered": 1
+        },
+        {
+          "osm": "way/1237048318",
+          "id": 35185609137150,
+          "areaM2": 572,
+          "covered": 1
+        },
+        {
+          "osm": "way/99776277",
+          "id": 35184471865109,
+          "areaM2": 47,
+          "covered": 1
+        },
+        {
+          "osm": "way/222862966",
+          "id": 35184594951798,
+          "areaM2": 193,
+          "covered": 0.04
+        },
+        {
+          "osm": "way/222862951",
+          "id": 35184594951783,
+          "areaM2": 91,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184409813570,
+        "osm": "way/37724738",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184809289975,
+        "osm": "way/437201143",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.6,
+      "gapP95": 3.29,
+      "gapMax": 3.71,
+      "zeroMin": -0.07,
+      "zeroP50": 1.35,
+      "zeroMax": 2.74,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 43.59,
+      "groundAtAnchor": 42.92,
+      "gapP50": -3.62,
+      "gapMax": 3.78,
+      "zeroMin": -0.1,
+      "zeroP50": 1.34,
+      "zeroMax": 2.28,
+      "floatingRimShare": 0.07
+    }
+  },
+  "notes": "The five mapped shapes of the theatre go (the building way 1206216224 with 1334 m², its two 17 m high parts, the 47 m² canopy and a sliver of 1 m²), and the model covers them with its broad front on Castro Street and the narrower auditorium behind, overlap 0.96, centers 0.4 m apart. The row houses to the north and south stay and are only touched along the party walls. The front faces the street (266 degrees) with the ground 0 to 0.8 m below the floor on the street side; the hill covers the rear wall up to 2.7 m below ground level, where there is no floor to see. The only free rim, up to 3.7 m, is the marquee over the sidewalk; the walls behind it go 3.6 m and more into the ground."
+}

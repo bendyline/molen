@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.syrian_national_library_damascus",
+  "inputHash": "sha256:a6390fe1fbf4d4769bf0dcc2d42f837e0a18d386f1264005e1ff2c47b6233a98",
+  "sourceHash": "sha256:82c05d39e0183450e23239482c7afe9036c53df72fb9416d3a3f8de008a2b718",
+  "runtimeHash": "sha256:20cc75185a5dd8890f1f5f1868a624eb6cf39a2279b68e0ae8cfadef71bed5fd",
+  "placementHash": "sha256:06ea9988691adcea0e0cba12d9334f683fdc5915074e540fd4300a8c9e94a760",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "damascus.syrian.national.library",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "damascus.syrian.national.library",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -61.5,
+    "baseElevation": 697,
+    "groundAtAnchor": 698.43,
+    "siteGrades": [
+      "Syrian National Library and the slope above Umayyad Square, Damascus"
+    ],
+    "planM2": 4698,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.887,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 2.6,
+      "buildings": [
+        {
+          "osm": "way/564818331",
+          "id": 35184936907163,
+          "areaM2": 3690,
+          "covered": 1
+        },
+        {
+          "osm": "way/1076370789",
+          "id": 35185448459621,
+          "areaM2": 480,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.25,
+      "gapP95": -4,
+      "gapMax": -3.97,
+      "zeroMin": -3.39,
+      "zeroP50": -0.25,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 697,
+      "groundAtAnchor": 698.43,
+      "gapP50": -4.25,
+      "gapMax": -3.97,
+      "zeroMin": -3.39,
+      "zeroP50": -0.25,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped block and annex, both fully replaced, with overlap 0.887 because the steps reach past the outline; no road crosses the model. Two site grades now replace the false bump in front of the west half: the pavement lies level at 697 m along the steps and the ground behind rises to 700 to 702 m. The heights come from Copernicus GLO-30, lowered by its difference to ICESat-2 laser heights in the valley, because the open terrain and GEDTM30 stand 3 to 4 m too high there. No part of the rim floats on either terrain; the ground covers up to 3.4 m of the plain rear wall and in front meets the street level of the model within 0.03 m. In the daylight explorer steps, planters, cascade and annex stand on the paved forecourt, the avenue passes the annex on an even slope, and the ground falls to Umayyad Square without a step. The slope itself has no laser height, so the level may be 1.5 m off."
+}

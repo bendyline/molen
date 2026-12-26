@@ -1,7 +1,7 @@
 # Stavros Niarchos Foundation Cultural Center
 
-A floating solar canopy crowns the opera and library at the head of a sloping park. Transparent galleries and slim columns frame the esplanade and Agora.
+Opera house and national library in Kallithea, south of Athens, by Renzo Piano, finished in 2016. One roof plane climbs from the park over the library and the opera to the sea; a thin solar canopy floats above its high end.
 
-The owner records a 100 m square energy canopy carried on 30 supports. The architect describes a 1:20 planted site slope to about 30 m and separate building and canopy datums. The recreation uses a simplified short slope at the immediate roof interface.
+The canal side, the agora and the canopy follow measured open photographs, the plan OpenStreetMap. The sea end and details of the gardens are estimates.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Sources: `reference-rights/open-review.md`.

@@ -6,35 +6,36 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -103.46267,
-    "latitude": 20.68176
+    "longitude": -103.4626722,
+    "latitude": 20.6817702
   },
-  "visualBrief": "Raised white roof encircling open stadium bowl · Grass-covered outer embankment · Broad ceremonial approach",
+  "visualBrief": "White ring roof on sixteen columns floating over a bank of grass, like a cloud over a volcano; red two-tier bowl with two white galleries and a sunken pitch",
   "size": [
-    268,
-    43,
-    234
+    261.9717102050781,
+    50.670000076293945,
+    295.55712890625
   ],
   "actualBounds": {
     "min": [
-      -134,
-      -2,
-      -117
+      -130.98585510253906,
+      -9.600000381469727,
+      -147.778564453125
     ],
     "max": [
-      134,
-      41,
-      117
+      130.98585510253906,
+      41.06999969482422,
+      147.778564453125
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal north toward the named JOVEM approach side",
-    "origin": "Building center at assumed grade"
+    "front": "+Z points along the pitch to the north end, 9.4 degrees west of north; +X is the west side with the lounge.",
+    "origin": "Midway between the centres of the mapped pitch and roof ring, at the level of the entrance plaza; the pitch lies at y=-9.6."
   },
   "sourceFacts": [
-    "The designer study and technical overview describe the green volcano embankment and elliptical raised white roof. Published diagram labels 268 × 234 m body, 41 m height, 16 macro columns and nominal 105 × 68 m pitch.",
-    "Operator identifies the venue separately at Cto. JVC 2800, Zapopan."
+    "OpenStreetMap way 133439454 maps the stadium as an oval of 267.4 by 233.4 m around an opening of 141.6 by 107.6 m, and its pitch 9.4 degrees west of north.",
+    "A published technical drawing gives 268 by 234 m for the body, a height of 41 m, 16 columns and a pitch of 105 by 68 m.",
+    "The operator gives the address Circuito JVC 2800, Zapopan."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -49,82 +50,83 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/133439454",
+    "https://commons.wikimedia.org/wiki/Category:Estadio_Omnilife",
     "https://www.elfinanciero.com.mx/graficos/edicion-impresa/edicion-digital.pdf?0.01595561020076275=#page=23",
-    "https://tesiunamdocumentos.dgb.unam.mx/ptd2021/junio/0813433/0813433_A9.pdf#page=11",
     "https://estadioakron.mx/Como-llegar-al-estadio",
-    "https://mapcarta.com/W133439454",
     "https://whc.unesco.org/en/list/815/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -103.46267,
-      20.68176
+      -103.4626722,
+      20.6817702
     ],
-    "heading": 3.141592653589793,
+    "heading": -2.9779,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W133439454",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The stadium way anchors the rebuilt roof and volcano-shaped embankment. Its position is independent of the nearby museum and transportation stops."
+    "source": "https://www.openstreetmap.org/way/133439454",
+    "orientationPolicy": "mapped-outline",
+    "note": "The mapped roof ring fixes the size, the mapped pitch position and heading. The main entrance faces the mapped paths and gates in the northwest."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Pitch and terraces are clear exterior cues. The grade ramps, actual roof profile and stand tiers are visually estimated. No stadium graphics, neighboring museum or parking mass are modeled."
+    "Rings, heights and columns were measured in two open photographs whose cameras were fitted to the pitch markings, and one view from the road; expect errors of one or two meters.",
+    "The south end repeats the north end. Rows and stairs are simplified, and lettering, advertising, gates and the plaza are left out."
   ],
   "qaCameras": [
     {
-      "name": "oval-roof-berm-and-pitch",
+      "name": "roof-and-bowl",
       "position": [
-        231,
-        178,
-        213
+        205,
+        150,
+        190
       ],
       "lookAt": [
         0,
-        14,
+        2,
         0
       ],
-      "fov": 47
+      "fov": 44
     },
     {
-      "name": "main-approach-and-berm",
+      "name": "main-entrance",
       "position": [
-        49,
-        29,
-        155
-      ],
-      "lookAt": [
-        0,
+        132,
         14,
-        60
-      ],
-      "fov": 47
-    },
-    {
-      "name": "west-stand-and-roof",
-      "position": [
-        -194,
-        212,
-        -166
+        128
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        66,
+        16,
+        58
       ],
-      "fov": 47
+      "fov": 58
+    },
+    {
+      "name": "lounge-side-inside",
+      "position": [
+        -62,
+        24,
+        -86
+      ],
+      "lookAt": [
+        40,
+        2,
+        30
+      ],
+      "fov": 62
     }
   ],
   "runtimeLodOverlay": {
@@ -133,86 +135,72 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "ground": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.89
-      },
-      "lawn": {
-        "slot": "wall",
-        "localRef": "palette:#657f4b",
-        "name": "Grass-covered exterior volcano berm",
-        "roughness": 0.94
-      },
-      "bowl": {
+      "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.84
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "seats": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.74
-      },
-      "seats": {
-        "slot": "trim",
-        "localRef": "palette:#995751",
-        "name": "Terracotta red seating zones",
-        "roughness": 0.8
+        "roughness": 0.7,
+        "metallic": 0
       },
       "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.61
+        "roughness": 0.55,
+        "metallic": 0.2
       },
-      "markings": {
-        "slot": "trim",
-        "localRef": "palette:#d5d3c1",
-        "name": "Football field markings",
-        "roughness": 0.79
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "grass bank, pitch and field markings",
+        "roughness": 0.94,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "ground": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89
-          },
-          "lawn": {
-            "slot": "wall",
-            "localRef": "palette:#657f4b",
-            "name": "Grass-covered exterior volcano berm",
-            "roughness": 0.94
-          },
-          "bowl": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.74
-          },
-          "seats": {
-            "slot": "trim",
-            "localRef": "palette:#995751",
-            "name": "Terracotta red seating zones",
-            "roughness": 0.8
+            "roughness": 0.7,
+            "metallic": 0
           },
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.61
+            "roughness": 0.55,
+            "metallic": 0.2
           },
-          "markings": {
-            "slot": "trim",
-            "localRef": "palette:#d5d3c1",
-            "name": "Football field markings",
-            "roughness": 0.79
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "grass bank, pitch and field markings",
+            "roughness": 0.94,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -220,43 +208,36 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "ground": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89
-          },
-          "lawn": {
-            "slot": "wall",
-            "localRef": "palette:#657f4b",
-            "name": "Grass-covered exterior volcano berm",
-            "roughness": 0.94
-          },
-          "bowl": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.74
-          },
-          "seats": {
-            "slot": "trim",
-            "localRef": "palette:#995751",
-            "name": "Terracotta red seating zones",
-            "roughness": 0.8
+            "roughness": 0.7,
+            "metallic": 0
           },
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.61
+            "roughness": 0.55,
+            "metallic": 0.2
           },
-          "markings": {
-            "slot": "trim",
-            "localRef": "palette:#d5d3c1",
-            "name": "Football field markings",
-            "roughness": 0.79
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "grass bank, pitch and field markings",
+            "roughness": 0.94,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -267,10 +248,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 13760,
-    "vertices": 27520,
-    "materials": 7,
-    "bytes": 1159748,
-    "sha256": "sha256:c004c66525100000f96e41418792a581c8f322ee1411384ed7a799c8f22ef3c5"
+    "triangles": 28694,
+    "vertices": 57024,
+    "materials": 5,
+    "bytes": 2400464,
+    "sha256": "sha256:862d554af3d1402ce14c2de31a3a35975521bd82622bfd80247ec93fc450afa0"
   }
 }

@@ -6,10 +6,11 @@
     -3.68396,
     40.368955
   ],
-  "heading": -1.1682806831668548,
-  "datum": "terrain",
+  "heading": 0.4035,
+  "datum": "sea-level",
   "orientation": "fixed",
   "mapIdentity": {
+    "osmFeature": "way/28816128",
     "featureIds": [
       "1095415226",
       "28816128",
@@ -23,7 +24,37 @@
     ]
   },
   "replaceFootprint": false,
-  "status": "draft",
-  "source": "https://mapcarta.com/es/W28816128",
-  "note": "Three individually mapped arena ways give their relative offsets. Projecting Stadium 3 to Arantxa Sánchez Vicario into the local tangent plane gives +X at compass 156.94 degrees. Madrid Destino's labeled plan puts both on the east side of the principal stadium, so +Z faces the opposite (246.94 degree) direction. The proposed origin is the midpoint of the principal stadium and pair of eastern stadiums. No exact local tile or venue outline was retained. The model's internal design datum is the lake-level plinth; the real lake-to-sidewalk offset and publicly visible court center fit need Earth verification."
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/way/28816128",
+  "note": "OpenStreetMap fixes the place: the three mapped stadiums (ways 28816128, 1278602947 and 1278602948) form one box of 171.6 by 164.5 m, whose edges give the heading, and three mapped courts give the middle of each roof. Model level 0 is the lake at 563 m in the terrain model MDT05 of the Spanish National Geographic Institute (CC BY 4.0 scne.es); the engineers publish the entrance floor 8 m above the lake, and that floor meets the entrance bridge from Camino de Perales, where the same model reads 570 to 571 m. The elevation data of the viewer rise to 569 m over the northwest corner; a site grade after MDT05 mends the ground, and the lake is drawn at 563.0 m.",
+  "elevation": 563,
+  "minLevel": 14,
+  "buildingCutout": {
+    "basis": "Outline of the three mapped stadiums of the Caja Mágica (ways 28816128, 1278602947 and 1278602948), which together form the box, grown by 0.6 m; the indoor tennis hall and the west range stay.",
+    "minimumCoverage": 0.9,
+    "outline": [
+      [
+        -97.6,
+        -84.4
+      ],
+      [
+        75.2,
+        -84.4
+      ],
+      [
+        75.2,
+        81.3
+      ],
+      [
+        -97.6,
+        81.3
+      ]
+    ]
+  },
+  "bounds": [
+    -3.6855124,
+    40.36793,
+    -3.682762,
+    40.3700886
+  ]
 }

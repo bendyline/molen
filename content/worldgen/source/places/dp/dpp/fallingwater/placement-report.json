@@ -1,0 +1,91 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fallingwater",
+  "inputHash": "sha256:ba4182312a4b89dba23d0057dbd0bf216ae7086829477e1fa08ab12c443c7054",
+  "sourceHash": "sha256:5d6cc07da79bbb592f355b9e78144e15782b0541035b30eb4d77b0b43984981f",
+  "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+  "placementHash": "sha256:33ac5a77a2ebf8b5a531d5cd969e3e952499ce7b4b6878f967edfaba4ad62a0e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fallingwater",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fallingwater",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 45,
+    "baseElevation": 403.29,
+    "groundAtAnchor": 402.9,
+    "siteGrades": [
+      "Fallingwater, slopes on both banks of Bear Run, Mill Run"
+    ],
+    "planM2": 936,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.575,
+      "modelOutsideMapped": 0.34,
+      "centroidOffsetM": 4.3,
+      "buildings": [
+        {
+          "osm": "way/354728127",
+          "id": 35184726816959,
+          "areaM2": 415,
+          "covered": 0.73
+        },
+        {
+          "osm": "way/354728128",
+          "id": 35184726816960,
+          "areaM2": 267,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/354728129",
+          "id": 35184726816961,
+          "areaM2": 84,
+          "covered": 0.85
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184383925587,
+        "osm": "way/11836755",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.29,
+      "gapP95": 1.86,
+      "gapMax": 3.85,
+      "zeroMin": -14.31,
+      "zeroP50": -1.25,
+      "zeroMax": 8.63,
+      "floatingRimShare": 0.11
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 403.29,
+      "groundAtAnchor": 402.9,
+      "gapP50": -1.29,
+      "gapMax": 3.85,
+      "zeroMin": -14.31,
+      "zeroP50": -1.25,
+      "zeroMax": 8.63,
+      "floatingRimShare": 0.11
+    }
+  },
+  "notes": "The house, the covered way and the guest house replace the three mapped buildings, and the hanging terraces face down the stream as in the photographs. Overlap is 0.575, because the model also holds the rock channel of the stream and the forecourt of the guest house; the mapped service road passes behind the house under the trellis. Before, the drawn hillside missed the model: gaps up to 5.39 m over 29 percent of the rim (3.47 m and 12 percent on the regional terrain). Two site grades now follow the public-domain USGS survey on both banks of Bear Run, about 403.5 m at the entrance and 390 m below the falls, and the ground meets the rock channel within 0.67 m. What still stands free, up to 3.85 m over 11 percent of the rim on both terrains, are the real overhanging terraces, the trellis and the stairs above the stream. In the explorer pictures the walls and the guest house stand in the slope and the falls keep their drop. Not caused by this record: the viewer infers a car park from the loop of service roads around the house, so asphalt and parked cars are drawn on the slope and over part of the channel; no such car park is mapped."
+}

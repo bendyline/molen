@@ -1,81 +1,83 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "ctf_finance_centre",
+  "assetId": "molen.worldgen.structure.ctf_finance_centre",
+  "inputHash": "sha256:c22e11347334e1ed56365882b33a68bd113f826243695e61f511df8d2b5ec8e0",
+  "sourceHash": "sha256:9318c75aabab5f87371a90988612abe5637912ff852d135088561d155ce41c7b",
+  "runtimeHash": "sha256:263ebaa9426ded654fa8f64830102aec7a9fa9751009cde4d7d5ca12ccca854a",
+  "placementHash": "sha256:31eadd83c7e4cb6710931b5c08f195bd9e07a13064fb3f63a22f5156c5521758",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "ctf-finance-centre",
-  "placementHash": "sha256:094160869cd27783c3aef387a2bc19d37170f094dfa363b0bd7c444c47db995d",
-  "anchor": [
-    113.320728,
-    23.120579
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26698,
-        "y": 14219,
-        "hash": "sha256:d877041f31446df8c6e2012a304e04747c6c92a1431653cde4847e357eeb78d3"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ctf-finance-centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 4.9,
+    "groundAtAnchor": 4.9,
+    "siteGrades": [
+      "CTF Finance Centre, Zhujiang East Road to Xiancun Road"
+    ],
+    "planM2": 11262,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
         {
-          "id": 299687657,
-          "coverage": 0.9992
+          "osm": "way/299687657",
+          "id": 35184671776489,
+          "areaM2": 11044,
+          "covered": 1
         },
         {
-          "id": 511404888,
-          "coverage": 0.9986
+          "osm": "way/511404888",
+          "id": 35184883493720,
+          "areaM2": 3552,
+          "covered": 1
         },
         {
-          "id": 511404889,
-          "coverage": 0.9996
+          "osm": "way/511404889",
+          "id": 35184883493721,
+          "areaM2": 3517,
+          "covered": 1
         }
-      ],
-      "preserved": 26
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26698,
-        "y": 14220,
-        "hash": "sha256:b0e2831cccd86d620b7955978987d425b56312bfd653f2cdb9807126d29bc0f3"
-      },
-      "replaced": [
-        {
-          "id": 299687657,
-          "coverage": 0.9991
-        },
-        {
-          "id": 511404889,
-          "coverage": 0.9989
-        }
-      ],
-      "preserved": 22
-    }
-  ],
-  "osmId": 299687657,
-  "namedArea": 299687657,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26698,
-        "y": 14219
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26698/14219.png",
-      "sha256": "sha256:3d95085b888df10bdac245090c3070728e248b28564784b76ecef302a8ad0247"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26698,
-        "y": 14220
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26698/14220.png",
-      "sha256": "sha256:5fe4e108b4fc9f8f6e8f1bd3cf771edfe2d60c47f6e76788a35dbe0d86d0bab7"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.88,
+      "gapP95": -5.88,
+      "gapMax": -5.88,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.9,
+      "groundAtAnchor": 4.9,
+      "gapP50": -5.88,
+      "gapMax": -5.88,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 1.736354,
-  "notes": "Three mapped footprints set the retail base, pavilion and tower orientation. The crown peak uses the 530-metre architectural height published by KPF and the mapped tower part. The exterior photo from the Pearl River fixes the direction of the crown slope."
+  },
+  "notes": "The plan covers the three mapped parts of the tower and its podium (overlap 0.981, center offset 0.2 m), inside its cutout, with no street through it. The elevation data under it ran from -5 to 4 m, so the southeast corner hung 2.2 m in the air. A site grade from laser heights of the surrounding streets now makes the ground level at 4.9 m under the whole podium on both terrains, the model zero stands at that height, and the foundation goes 5.9 m into the ground along the entire rim. The laser reads 4.1 to 4.4 m on the streets beside the block and about 6 m on the paving at the north and south ends, so 4.9 m is a level between them, good to about 1 m."
 }

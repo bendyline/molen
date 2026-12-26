@@ -60,7 +60,7 @@ mesh.positions.forEach((value, i) => {
   actualBounds.max[axis] = Math.max(actualBounds.max[axis], value);
 });
 
-const [camera] = brief.cameras;
+const [{ position, lookAt, fov }] = brief.cameras;
 const spec = {
   id,
   planId: id,
@@ -77,7 +77,7 @@ const spec = {
   actualBounds,
   size: actualBounds.max.map((value, axis) => value - actualBounds.min[axis]),
   geometrySource:
-    'Original deterministic geometry fitted to PMTiles building and path features and standard Terrarium elevations, with visible structures reconstructed from photographs.',
+    'Original deterministic geometry fitted to PMTiles building and path features and to ICESat-2 and GEDTM30 ground heights, with visible structures reconstructed from photographs.',
   materialMethod:
     'Eight shared graphs cover gray and blue roof tile, timber, painted trim, granite, plaster, weathered limestone and gravel.',
   sharedSurfaces: materials.flatMap((m) => (m.sharedSurface ? [m.sharedSurface] : [])),
@@ -94,8 +94,8 @@ const spec = {
     groundModelY: 0,
     groundContactReviewed: true,
     groundContactBasis:
-      'The palace and Secret Garden retain standard Terrarium terrain and the native ponds, stream and approaches. The floor at each hall or pavilion follows local samples in the site frame.',
-    replaceFootprint: true,
+      'Four site grades set the ground of the courts, the garden and the hill between them from ICESat-2 laser lines and GEDTM30; the native ponds and paths stay. The floor of each hall or pavilion stands on its court.',
+    replaceFootprint: placement.replaceFootprint,
 
     buildingCutout: placement.buildingCutout,
     replaceRoads: placement.replaceRoads,
@@ -123,6 +123,8 @@ const spec = {
       closeup: { export: 'buildCloseup', errorMeters: 0.09, surfaces },
     },
   },
+  // The review ground lies at the throne court; the front court is lower, the garden higher.
+  mediumFiContext: { groundY: -4.2 },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   reviewStatus: 'Current visual and geographic acceptance is recorded separately in qa.json.',
@@ -143,29 +145,13 @@ const scene = {
   seed: id,
   tickRate: 30,
   physics: { engine: 'none' },
-  camera: { mode: 'fixed', ...camera },
+  camera: { mode: 'fixed', position, lookAt, fov },
   entities: [
     {
       id: 'palace',
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
         renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
-      },
-    },
-    {
-      id: 'ground',
-      components: {
-        transform: {
-          pos: [0, -0.18, 0],
-          scale: [1, 0.15, 1],
-          rot: [0, 0, 0, 1],
-        },
-        renderable: {
-          kind: 'primitive',
-          ref: 'box',
-          materialRef: 'palette:#8a8b71',
-          shadows: { receive: true },
-        },
       },
     },
     {

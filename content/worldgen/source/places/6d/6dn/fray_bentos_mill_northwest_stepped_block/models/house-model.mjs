@@ -18,7 +18,7 @@ export const surfaces = {
 };
 const colors = {
   wall: rgb('d5d9d8'),
-  roof: rgb('a8b4b6'),
+  roof: rgb(P.roofTint),
   foundation: rgb('a9aaa4'),
   trim: rgb('7a8d96'),
   door: rgb('9aaeb4'),
@@ -27,17 +27,17 @@ const colors = {
 export const componentEvidence = [];
 export const roofY = ([, z]) =>
   P.roofTop - (P.roofRise * Math.abs(z - P.roofMidZ)) / P.roofHalfWidth;
-function face(o, k, p, n) {
+function face(o, k, p, n, tint = colors[k]) {
   let normal = normalFor(...p);
   if (n && normal.reduce((s, v, i) => s + v * n[i], 0) < 0) {
     p = [...p].reverse();
     normal = normalFor(...p);
   }
-  o.addConvexPolygon(k, 'palette:#ffffff', p, normal, (q) => [q[0], q[1]], colors[k]);
+  o.addConvexPolygon(k, 'palette:#ffffff', p, normal, (q) => [q[0], q[1]], tint);
 }
-function cap(o, k, r, height, up) {
+function cap(o, k, r, height, up, tint = colors[k], holes = []) {
   const b = new MeshBufferBuilder();
-  if (!b.addCap(k, 'palette:#ffffff', r, [], height, [0, up, 0], (p) => p, colors[k]))
+  if (!b.addCap(k, 'palette:#ffffff', r, holes, height, [0, up, 0], (p) => p, tint))
     throw Error('Invalid hall cap');
   const m = b.finalize();
   for (let i = 0; i < m.indices.length; i += 3)
@@ -48,6 +48,7 @@ function cap(o, k, r, height, up) {
         Array.from(m.positions.slice(j * 3, j * 3 + 3)),
       ),
       [0, up, 0],
+      tint,
     );
 }
 function clip(r, sign) {
@@ -65,7 +66,7 @@ function clip(r, sign) {
   }
   return out;
 }
-function solid(o, k, r, y0, y1) {
+function solid(o, k, r, y0, y1, tint = colors[k]) {
   const sg = Math.sign(
     r.reduce((s, a, i) => {
       const b = r[(i + 1) % r.length];
@@ -85,10 +86,37 @@ function solid(o, k, r, y0, y1) {
         [a[0], y1, a[1]],
       ],
       [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
+      tint,
     );
   }
-  cap(o, k, r, () => y0, -1);
-  cap(o, k, r, () => y1, 1);
+  cap(o, k, r, () => y0, -1, tint);
+  cap(o, k, r, () => y1, 1, tint);
+}
+
+function rooftop(o, lod) {
+  const part = P.raisedRoof;
+  if (part) {
+    solid(o, 'wall', part.ring, part.bottom, part.top - 0.15);
+    cap(o, 'roof', part.ring, () => part.top, 1, rgb(part.roofTint));
+    const lip = part.ring;
+    const sign = Math.sign(lip.reduce((sum, [x, z], i) => {
+      const [nx, nz] = lip[(i + 1) % lip.length];
+      return sum + x * nz - nx * z;
+    }, 0));
+    for (let i = 0; i < lip.length; i++) {
+      const [a, b] = [lip[i], lip[(i+1) % lip.length]];
+      face(o, 'roof', [[a[0], part.top - 0.15, a[1]], [b[0], part.top - 0.15, b[1]],
+        [b[0], part.top, b[1]], [a[0], part.top, a[1]]], [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign], rgb(part.roofTint));
+    }
+  }
+  const sides = [10, 14, 20, 24][lod];
+  for (const unit of P.roofUnits ?? []) {
+    const ring = Array.from({length:sides}, (_, n) => {
+      const angle = n * 2 * Math.PI / sides;
+      return [unit.x + unit.radius * Math.cos(angle), unit.z + unit.radius * Math.sin(angle)];
+    });
+    solid(o, 'trim', ring, unit.bottom, unit.top, rgb('bdb9a8'));
+  }
 }
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
@@ -106,6 +134,7 @@ export function buildHouse(o, _frame, lod = 3) {
     cap(o, 'roof', r, roofY, 1);
     cap(o, 'roof', r, (p) => roofY(p) - 0.15, -1);
   }
+  rooftop(o, lod);
   let louvers = 0,
     entries = 0,
     recesses = 0;
@@ -142,15 +171,15 @@ export function buildHouse(o, _frame, lod = 3) {
     if (i === P.entryEdge) {
       openings.push(
         {
-          x0: L * 0.46 - 2.4,
-          x1: L * 0.46 + 2.4,
+          x0: L * P.serviceDoorCenterFraction - P.serviceDoorWidth / 2,
+          x1: L * P.serviceDoorCenterFraction + P.serviceDoorWidth / 2,
           y0: P.floor,
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        { x0: L * P.personnelDoorCenterFraction - 0.6, x1: L * P.personnelDoorCenterFraction + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
       );
-    } else if (L >= 12) {
+    } else if (P.louverCensus && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);

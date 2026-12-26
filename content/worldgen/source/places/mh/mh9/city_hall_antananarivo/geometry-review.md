@@ -1,16 +1,11 @@
 # Hôtel de Ville d’Antananarivo geometry review
 
-The earlier draft pointed the civic frontage toward the school and hospital side. The September 2024 photograph puts the city sign and fountain in front of the entrance, matching retained object geometry southwest of W315568540. The corrected portico and front windows face that plaza while the geometry follows the asymmetric mapped outline at 98.53% intersection over union. Nine foundation controls and three stair probes seat the exterior on the retained cross-slope. Every native and standalone view was personally inspected.
+The recipe was rewritten on 24 December 2026. The earlier model had flat-topped pink roofs, single windows and no columns, pediment, loggias, prow windows or balconies. An open photograph of the front shows all of these.
 
-The main building is a medium-fi exterior. The retained regional z13 terrain gives an approximate cross-slope and the masonry base is taller on its lower side. The model simplifies the rear walls, and World Explorer supplies the existing plaza, fountain and neighboring streets.
+- **Plan.** Overall length and depth follow OpenStreetMap way 315568540. In the photograph the end pavilions are about 15.6 m and 16.9 m wide, narrower than mapped, so the wings between them and the entrance are longer than on the map.
+- **Levels.** The camera fit gives a band from 12.3 m to 13.3 m, a ridge of the long roof at 18.2 m, pavilion roofs up to 19.75 m, the entrance band at 9.05 m to 10.1 m, its pediment at 12.55 m and its roof at 16.6 m.
+- **Bays.** Each pavilion has a middle bay between two columns and a prow window on each side. Each wing has two arches, a column between them and pairs of windows behind.
+- **Sides and rear.** Plain windows at the storey heights of the front. They are estimates.
+- **Foundation.** The base goes 4.6 m below the pavement because the open terrain falls about 4 m toward the west end.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 565 |
-| district | 1381 |
-| street | 3091 |
-| closeup | 3772 |
-
-Source sha256:15806ddded7aca73f92836bef65330205c19c76bd537c7f1597d853fe01465c3. Runtime sha256:cf0ac6cc09320db39905ef1efb4f0ae99c618dddc5aac1cb08066b4867cac77f.
-
-[Native geographic placement review](native-placement-review.json)
+The [placement review of 2 December 2026](native-placement-review.json) was made with the earlier model.

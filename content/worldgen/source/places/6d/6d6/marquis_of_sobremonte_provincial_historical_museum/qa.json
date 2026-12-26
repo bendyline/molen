@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-  "status": "pending",
+  "status": "completed",
   "reviewedBy": "OpenAI Codex",
   "reviewedOn": "2026-12-17",
   "inputHash": "sha256:9f999fef2b384163403980620b2972bf1d59b55b7bd55ffcd4e1d0bc198b107c",
@@ -281,11 +281,11 @@
     "notes": "Inspected the noon and late street, district and skyline views in both modes, the silhouette, four detail views, four forced levels and all four transitions. The courtyard pattern and two street frontage silhouettes remain legible."
   },
   "geographicReview": {
-    "status": "pending",
+    "status": "passed",
     "placementId": "marquis-of-sobremonte-provincial-historical-museum",
-    "placementHash": "sha256:fd9dd025ae1ea236f54debc1e6db15db649ddef7d3f11a03958eb27da478fac6",
+    "placementHash": "sha256:757f86647b0db77e112673c8bb9d173609b8c728e3e96cded488448c74fe2600",
     "mapGeometryHash": "sha256:d2024b1f0ff07c5b57581d65ae24b5e3cbb7b014edda61302098cc1d61477019",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:ea466b015251cf9afbfaca3c14926a67dd68fe043cf668c5da768a6ef3683e2b",
@@ -318,7 +318,172 @@
       "license": "CC BY 4.0",
       "sourceWindowHash": "sha256:22b77793d794d15cafbb6b1014bf25461677eb006f58237a0c5a5f97ed7d294b"
     },
-    "notes": "The open municipal outlines match exactly and current ODbL controls agree within 0.30 mm of the recorded frame. Native relative grade and GEDTM30 give opposite slopes across the Rosario façade. The unmasked original and settled street views show different ground levels at the two ends. The historic sidewalk and courtyard contact are unresolved. The current geographic preview is retained."
+    "notes": "The land-backed footprint and heading are supported by OpenStreetMap and municipal parcels. The uphill Rosario reference is a fitted relative seat, with independent 5 m street trends and actual native heights. Matched street views show both low shop sills. The 1.56 square metre cap stays inside the modeled stair footprint, and the shallow stair noses carry the on-foot route from Rosario sidewalk to its closed door in Economy and High. Mapped roads, independent neighbors and the patio field are verified outside the small cap. Approval covers the January 2009 approximate exterior placement. Underspecified interior levels and the separate chapel facade station remain historically approximate.",
+    "currentModelInputHash": "sha256:fda813d91ef27385dc3c9bcde7424ce8379b851b05c79e2fc002f7a4d7589ac4",
+    "currentSourceHash": "sha256:5e28bebb24c61ebc5cf3b3c5bd903e86fe6613b2691c6af23854b8eced78bf81",
+    "currentRuntimeHash": "sha256:ed3efd2c029e5cefcc3ffac17b24e4dbf7f19db0c7269bb2c312584ad14fe198",
+    "previousReviewHash": "sha256:b2904d0a0296eebf25846a42f9d40e8091fadd2984e4472e1ac32cf04ac4c3bb",
+    "currentNativeReports": [
+      {
+        "level": 14,
+        "scopes": [
+          {
+            "label": "nose-static",
+            "receiptHash": "sha256:858c14fef9b10b15555a4d8079b0eeb796683b8464e5989f4d0e942eb11f5b73",
+            "frames": [
+              {
+                "name": "rosario-main-entry",
+                "hash": "sha256:c34fb85acac7784c5f5e63b2bf5e909061a7b409e65b8ac5df09d09d2fe7cc2b"
+              },
+              {
+                "name": "rosario-toe-oblique",
+                "hash": "sha256:ff00bb97238d1010f7f5fe278eaaa0d57bcfc9f594dd21fac5feff042768991b"
+              }
+            ]
+          },
+          {
+            "label": "nose-walk",
+            "receiptHash": "sha256:d84e7bc8f17a6e28eea88f7aa1212f53cda310db714a81f8c2bc6204405c97f4",
+            "frames": [
+              {
+                "name": "rosario-center-approach-z14",
+                "hash": "sha256:acea22fefd59e855786ab6af09ebe42d2a3e43af3ba1e703443a8415ba58d218"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "scopes": [
+          {
+            "label": "nose-static",
+            "receiptHash": "sha256:30aec712efe8b14050d91b8861df2f1978eacd2b7a2ea91a3b040ce097099403",
+            "frames": [
+              {
+                "name": "rosario-main-entry",
+                "hash": "sha256:a19cfd975ed72c2925b19dfd20859a1bbb2ab96aeaa19465cc773048dc19c8e2"
+              },
+              {
+                "name": "rosario-toe-oblique",
+                "hash": "sha256:6e4076a2abc62741225db85168e5e6bf28b6758037fdcfaf2dad29d8ce6b9488"
+              }
+            ]
+          },
+          {
+            "label": "nose-walk",
+            "receiptHash": "sha256:f39871bef6fecc29702e87f1f78d4efc41b63bf448117991ad5f77b2b496006d",
+            "frames": [
+              {
+                "name": "rosario-center-approach-z15",
+                "hash": "sha256:734ff2c9e648e0c34354702f07307ff3bc8af856007b4696f5f87a235b8c1dc6"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "approximateGeographicPreview": true,
+    "approvedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "nativeApproach": [
+      {
+        "level": 14,
+        "pass": true,
+        "start": [
+          8.293689690521521,
+          35.3890561492341
+        ],
+        "finish": [
+          8.2946446477052,
+          34.09754680457887
+        ],
+        "traveled": 1.2915093446552341,
+        "feetStart": 400.62,
+        "feetFinish": 400.89,
+        "expected": 400.89,
+        "initialFrameHash": "sha256:34e4f7254607f51acd9c4043aa446771b172e323cf5cccb0c814358187050e8e",
+        "routeHash": "sha256:9c215b0b34d0c8cb1a5bd907a6862e154f8b3e2fa75bba7eddd7948b3a51650c"
+      },
+      {
+        "level": 15,
+        "pass": true,
+        "start": [
+          8.304894113820865,
+          35.37179363737211
+        ],
+        "finish": [
+          8.30747558716748,
+          34.09754680456495
+        ],
+        "traveled": 1.274246832807164,
+        "feetStart": 401.04,
+        "feetFinish": 401.07,
+        "expected": 401.07294104767203,
+        "initialFrameHash": "sha256:83973dff270d68c6a4bc97817fcc5d33df2013087e2a78f90415c3e446897fd8",
+        "routeHash": "sha256:d3b0f001393713b5c38b243f727d024285d45e5cd47a191d9913ad8d240dba31"
+      }
+    ],
+    "sourceComparison": {
+      "independentProfile": "IDECOR/IGN 5 m photogrammetric relative neighborhood control only",
+      "priorReferenceIsHistorical": true,
+      "sourceNote": {
+        "path": "reference-rights/placement-sources.md",
+        "hash": "sha256:e8ade1100de59e7dcf4d0dc37f9789cb62598bb62c300889ddf5d03c8b7522f5"
+      },
+      "rayProtection": [
+        {
+          "level": 14,
+          "probes": [
+            {
+              "label": "protected-road",
+              "count": 13,
+              "max": 0
+            },
+            {
+              "label": "outside-neighbor",
+              "count": 8,
+              "max": 0.0000026227845637549763
+            },
+            {
+              "label": "foundation-and-court",
+              "count": 11,
+              "max": 0
+            },
+            {
+              "label": "court",
+              "count": 5,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "level": 15,
+          "probes": [
+            {
+              "label": "protected-road",
+              "count": 13,
+              "max": 0
+            },
+            {
+              "label": "outside-neighbor",
+              "count": 8,
+              "max": 0
+            },
+            {
+              "label": "foundation-and-court",
+              "count": 11,
+              "max": 0
+            },
+            {
+              "label": "court",
+              "count": 5,
+              "max": 0
+            }
+          ]
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -411,5 +576,328 @@
     "The model depicts the January 2009 exterior of the museum on Rosario de Santa Fe and Ituzaingó.",
     "The municipal parcels constrain the street corner and total extent. The Qualla photo controls the principal portal, barred windows and whitewashed eave. The heritage records inform the corner balcony and five patios. The exact interior roof divisions and unseen elevations are estimates.",
     "The original Terrarium field is preserved. Pavement registration and terrace height are approximate."
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Bundle-local two shallow lower treads and retained sill at the Rosario museum entrance, with two closed historical shop doors below the corner balcony. The skyline GLB stays identical. Later photograph supports the surviving historic arrangement and the 2009 public-domain photograph fixes the primary stair form.",
+    "inputHash": "sha256:834662ad71c313f81c12b937b19a0eca38cc47d43a15e0b5346b457b05cf337d",
+    "sourceHash": "sha256:8af99181ef00d5e18a1e33cae0429e5d1212a1fc97a73aba35d3725a3405b645",
+    "runtimeHash": "sha256:99b91fad1d890a1903445f6ebb231087582241240af0da03fc4ba2bb9b28eacd",
+    "firstModelCheck": "18e346efe464f5e4",
+    "modelCheck": "189f29dc77e205a5",
+    "rights": {
+      "path": "reference-rights/placement-sources.md",
+      "hash": "sha256:1adb9657cbd092b3a5d433039c62114108f87e26a684a8fcd2ed0256a2006bf3"
+    },
+    "reports": [
+      {
+        "scope": "portable",
+        "hash": "sha256:73b642c60dc70c09fc61b80d2c5344d0d48cc7f220c12092cc0d81ba91024329",
+        "frames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:93417b3f76d29fb2353d92a1063e1af7ae7be67e954adb6014022aaef16957fd"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:004c0a144acbf748a6dee8b94f3ba46145896f251f921aa8916d9fed1133f2f7"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:1091adf33908a2370032b7295edca72b5186aaaac3d325b3e649fcf763407c6b"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:c47ddb5b570c371a3fa70542438bce7bdb4664add3fee4d75cbc34e4e54af39e"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:3a19a3891f16d150c0e896fb184c46e58a343ede5126fffa901b2115e0182971"
+          },
+          {
+            "path": "shots/rosario-entrance-and-portal-balcony.png",
+            "hash": "sha256:cbb265eb31901d6201ea78888eaf0c1bf0cd44ef9c70d301ac56afe1abcde906"
+          },
+          {
+            "path": "shots/rosario-stone-portal-and-barred-windows.png",
+            "hash": "sha256:3a74fbe9d3fc7c57c0d42486d9601d65e1b8df3a664fa508a150b2e5ee55a4cc"
+          },
+          {
+            "path": "shots/ituzaingo-and-wrapped-timber-balcony.png",
+            "hash": "sha256:f940947b0872dc43e24c4902143198a55e88616de04000fd1a81522eeee44d39"
+          },
+          {
+            "path": "shots/clay-roofs-and-open-patios.png",
+            "hash": "sha256:a17bdca9d8afc41e3721e8d0867a88c36185902ae144eeab32738ea45c211f1c"
+          }
+        ]
+      },
+      {
+        "scope": "shared",
+        "hash": "sha256:991b2c0b471b21bd6006066acad829f5777d927d4f4fc835d73007963bb5cfe3",
+        "frames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:cb9f1a2ba61ac9cb4da71fd57347840ad503e4f81fdc01210bab768c257fdde5"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:30aabdc28c863944b2470d9c988ee46016e290db7c9d18155d318b8c812ebd06"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:2d866bc548bfe7bd0b4393b95822156449b6f5bd27a726f317318a53e2ac937a"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:53d1f8500e90eb90d381838ea5a0dcac53907f3018fef18f9a68cb2bd385b8a1"
+          },
+          {
+            "path": "shots/shared/rosario-entrance-and-portal-balcony.png",
+            "hash": "sha256:9fd014025f75e7a00b787693d6851b52cc1201c741ce57bcf4a3270939b54b2e"
+          },
+          {
+            "path": "shots/shared/rosario-stone-portal-and-barred-windows.png",
+            "hash": "sha256:80f367dde692d2baa9c2b9f20b2222f15a2ff3e350731d779a8d7b82899c478b"
+          },
+          {
+            "path": "shots/shared/ituzaingo-and-wrapped-timber-balcony.png",
+            "hash": "sha256:a0b6b902781236507782ce0087b02982b23b99dfe73f3ad0bdd26828798cb7b4"
+          },
+          {
+            "path": "shots/shared/clay-roofs-and-open-patios.png",
+            "hash": "sha256:ac81caa50e2c7261cb8ac683d3fca96d40c82bb2b119bf1b87450b9eea9b0aed"
+          },
+          {
+            "path": "shots/shared/placement.png",
+            "hash": "sha256:3a04d3fb4300ce5183e0a2e760e589afe0f3d73d89e9582be8901c6682da3f4b"
+          }
+        ]
+      },
+      {
+        "scope": "medium-fi",
+        "hash": "sha256:ee59473a30c0a306b2bae9bdf850567ad3259c61cb83cfa48b289dc6d2672e1e",
+        "frames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:a588a4329fd1140422443d43637c98c0791786fc6039cfe81fb7957845f1ded5"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:b167b6ee52e1fa1470398defa8d4c75bdbaa91e263e47241e2374f97f0c5d73b"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:c7f822c1d87fe6d437b0a826f05a118bb17ace0d68a7c3be92ecec8dab4370bd"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:8558905487063c62427920bb9d6852df1cefe6874aff93570b492bb3260dfb4c"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:5fb2a6c0bc81e12637f288122799c9f282c061b793a045b10b269697a4d614f7"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:c1863c6fa3420156f3bbfa392abef4e4a7aa49745701e2a9d8915c27acd7c8f9"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:600e897832b9b618e892308fff6b4ffec50d6cf2b921336fbd780567115f0ff6"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:20a995e24887480f7816d5d9cf8642d7d6d6ee93fc71a0ed6b570a07f62bc3c8"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:44da11a4236462fb037d7e650a09096306427bec8087ae8d041df10fd8a712cd"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:12b498ae7076c9752cd27075a2c696cf4e0d789e31c1330826dd7a3d778ad785"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:9a4d23b01c34ee144a9fbf2f6c473329a8b48b6f08940f06f6ac8cb35ec1fbfe"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:2957f6620c2bf906dfe6de52b20e07ecc1d686c01e231e10585e8cf2f7deaa11"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:4402063fb372b97606f7bf042b88fb582f42f17fa83b1afbaa075dce11030a3c"
+          },
+          {
+            "path": "medium-fi/rosario-entrance-and-portal-balcony.png",
+            "hash": "sha256:4a6e85e5e69df34964fe761262d1abf79e73555aef508b357c8888c2f2fabd95"
+          },
+          {
+            "path": "medium-fi/rosario-stone-portal-and-barred-windows.png",
+            "hash": "sha256:147ad316a49f315fefa0f5f0000e6d25aecfc61e280874be76c9feccd5761d2d"
+          },
+          {
+            "path": "medium-fi/ituzaingo-and-wrapped-timber-balcony.png",
+            "hash": "sha256:1271c28e5f5c9f9dc3b26d188c4de012ba958ec440380d1e22a90c16224dacf8"
+          },
+          {
+            "path": "medium-fi/clay-roofs-and-open-patios.png",
+            "hash": "sha256:f67770dfb29a1385b178811960864799355eabb557a0d9f38ab0651d9116af3d"
+          },
+          {
+            "path": "medium-fi/whole-sobremonte-museum-skyline.png",
+            "hash": "sha256:444c07c7d7f2210cc51c2393258547760603ad35fa9d5f391f6310350f192aa4"
+          },
+          {
+            "path": "medium-fi/whole-sobremonte-museum-district.png",
+            "hash": "sha256:f7196d94a2264d74906229dc0f0f360ed2fed63aea804326c5fa96200e5872be"
+          },
+          {
+            "path": "medium-fi/whole-sobremonte-museum-street.png",
+            "hash": "sha256:e6f698a9c3634739e90d7827be87d64b63346499224fce51267f79d19f44f9e2"
+          },
+          {
+            "path": "medium-fi/whole-sobremonte-museum-closeup.png",
+            "hash": "sha256:496f52eb18b3e90535ce093ebe179e53f0a3473deea94ce4d7d26d249efb3ca6"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:32f8bb1a100b3b9ecab606a86c6733f552788ee264d0b48509037f9032213272"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:c1863c6fa3420156f3bbfa392abef4e4a7aa49745701e2a9d8915c27acd7c8f9"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:8f76c77598c0ce1048abad789c769336879046ee755f76530f844c9268401651"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:5236c3166b2e34a686e6c049118722ba4f57969b22d5235830cc353f907c16ab"
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "level": 14,
+        "modelSeat": 400.7627547356283,
+        "nearEntranceDrapeOffset": -0.28940617115955547,
+        "nearestCurbDrapeOffset": -0.19440516578208644,
+        "compareControls": 75,
+        "hash": "sha256:060fb9738592d9868dbe1d169c4424f7a2c4d926d485784423d9031b1a2ccdd3",
+        "baselineHash": "sha256:b429e13823c3886678a4aa6086139f88cdb971fb3f056a33aa2721040fc1cde2",
+        "frames": [
+          {
+            "name": "rosario-main-entry",
+            "imageHash": "sha256:513613e05792e8937caee66e9db094d322999f68d23d117f62865b6ab35221f7",
+            "previousHash": "sha256:3e896cafe5de835aedba9d3a7ac79667cef71137c191ba7411dcbb06786d360c"
+          },
+          {
+            "name": "rosario-ituzaingo-corner",
+            "imageHash": "sha256:e971209ba9c2f88866cd2b360061196b2a5d658595817e7a137d563ae98faade",
+            "previousHash": "sha256:73a5cdd5dc2d10cd9b0a052e7177b9a7aabe0c754a6fa9ea7bbdc1d6b7a6e6e7"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "modelSeat": 400.4959195853067,
+        "nearEntranceDrapeOffset": 0.4111753475420983,
+        "nearestCurbDrapeOffset": 0.5134061657781785,
+        "compareControls": 75,
+        "hash": "sha256:b6ff8537c72eae0dfc53fb30767ae7c0251aaf94a1b7ce0103a897c6deb81eb3",
+        "baselineHash": "sha256:efa33856736b7f7b7a297fe3f25f9fca092b120732b073bc54b1c5aed0823731",
+        "frames": [
+          {
+            "name": "rosario-main-entry",
+            "imageHash": "sha256:f0daa7d18b8ac4368919136ce7ac92a57d25a302bc7d37247faeaf18ef974fc5",
+            "previousHash": "sha256:ed16de527f448853bc41e6c2de2b510428309ab4f115775521dee251ed3d0277"
+          },
+          {
+            "name": "rosario-ituzaingo-corner",
+            "imageHash": "sha256:b9825d343481ab44b520895710118ec0ca6d21cea3393e83c27398eab5a2383f",
+            "previousHash": "sha256:3b6915bc9dab50f674c38cdf7190a17f4403f24ad0830c1ba832338a1ecf2884"
+          }
+        ]
+      }
+    ],
+    "observations": "The exact portable photo-matched portal shows two continuous treads and a grounded stone footing against the isolated terrain. Neutral shared and context views show the two dark shop door volumes, independent of the retained upper guard. Skyline, roofs, patios and surrounds remain readable. Model review is confined to these exterior corrections. The native street geometry remains in geographic review.",
+    "geometry": {
+      "gateHash": "sha256:67803d80630425183bd362bbb41215e31218d3c37562164c5850641fc0cdc284",
+      "mediumFiHash": "sha256:8505eb3922808da19aea2f9f83860589081fc65a8d344800335762628f2b5566",
+      "khronosHash": "sha256:3caca474dbd4dbf991435e0c08e72595b349d1396bbf53e60e6ef90ff131d4ac",
+      "levels": [
+        {
+          "name": "skyline",
+          "file": "model.skyline.glb",
+          "hash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
+          "bytes": 43316,
+          "gzipBytes": 9831,
+          "triangles": 460,
+          "cpuBytes": 38256,
+          "gpuBytes": 38256,
+          "errorMeters": 0.78,
+          "drawCalls": 4
+        },
+        {
+          "name": "district",
+          "file": "model.district.glb",
+          "hash": "sha256:f69124b3ad7c81618d4a4b1c1c6a3bc6ebbecbd4b9583878b8606a804a43e24f",
+          "bytes": 166612,
+          "gzipBytes": 31324,
+          "triangles": 2060,
+          "cpuBytes": 159244,
+          "gpuBytes": 159244,
+          "errorMeters": 0.3,
+          "drawCalls": 6
+        },
+        {
+          "name": "street",
+          "file": "model.street.glb",
+          "hash": "sha256:76508111922328ef53e5a2c29d56c8e3e00e8ec42121fe2c3702dd185dc4aef4",
+          "bytes": 489108,
+          "gzipBytes": 85448,
+          "triangles": 6392,
+          "cpuBytes": 481696,
+          "gpuBytes": 481696,
+          "errorMeters": 0.12,
+          "drawCalls": 6
+        },
+        {
+          "name": "closeup",
+          "file": "model.closeup.glb",
+          "hash": "sha256:aa4b00e8165e49317b47016af2f757e1de79fd04e879d3fff81608174cf619d9",
+          "bytes": 548076,
+          "gzipBytes": 93900,
+          "triangles": 7148,
+          "cpuBytes": 540664,
+          "gpuBytes": 540664,
+          "errorMeters": 0.04,
+          "drawCalls": 6
+        }
+      ]
+    }
+  },
+  "supplementalPlacementModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Lowered the two licensed-photo-supported shop sills and refined the two lower stone treads to shallow beveled noses at the existing Rosario threshold.",
+    "inputHash": "sha256:fda813d91ef27385dc3c9bcde7424ce8379b851b05c79e2fc002f7a4d7589ac4",
+    "sourceHash": "sha256:5e28bebb24c61ebc5cf3b3c5bd903e86fe6613b2691c6af23854b8eced78bf81",
+    "runtimeHash": "sha256:ed3efd2c029e5cefcc3ffac17b24e4dbf7f19db0c7269bb2c312584ad14fe198",
+    "modelCheck": "fdf7529d881845e2",
+    "firstModelCheck": "18e346efe464f5e4",
+    "previousSupplementalModelCheck": "189f29dc77e205a5",
+    "nativeProofHash": "sha256:1cd4100537be8198a281a966bb5efbd4e3232c24d41946bbd9da76db3a539c37",
+    "geometryGateHash": "sha256:67803d80630425183bd362bbb41215e31218d3c37562164c5850641fc0cdc284",
+    "strictMediumFiAuditHash": "sha256:8505eb3922808da19aea2f9f83860589081fc65a8d344800335762628f2b5566",
+    "khronosReportHash": "sha256:4ded8716654e77b341fc88806178a52538c183786c474ecae3325cd5513c5243"
+  }
 }

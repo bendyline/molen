@@ -1,0 +1,134 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_taipei",
+  "inputHash": "sha256:bcd3759232cae5040529910ed349eccef092f08e6ef6b26e017a3a36651d3bfe",
+  "sourceHash": "sha256:09da275b59e66670137957afd7498584aef1af7ba71d343200cc53b792ec0b5e",
+  "runtimeHash": "sha256:a73841d2361cf3f40833f756fad478951bc0148e897214d0d2c6215bd4e9c516",
+  "placementHash": "sha256:e70b9e265fa21ff6d5d039ff71c4f1a55bdf03a1ad579322a16a0bf18ef0723e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sun-yat-sen-memorial-hall-taipei",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sun-yat-sen-memorial-hall-taipei",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -1.9,
+    "baseElevation": 8.6,
+    "groundAtAnchor": 8.6,
+    "siteGrades": [
+      "Sun Yat-sen Memorial Hall Taipei, Zhongxiao East Road to Renai Road"
+    ],
+    "planM2": 12381,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.881,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/189788192",
+          "id": 35184561877024,
+          "areaM2": 10908,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268840",
+          "id": 35185677357672,
+          "areaM2": 2692,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268839",
+          "id": 35185677357671,
+          "areaM2": 2007,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268837",
+          "id": 35185677357669,
+          "areaM2": 2005,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268838",
+          "id": 35185677357670,
+          "areaM2": 1992,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268835",
+          "id": 35185677357667,
+          "areaM2": 655,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268836",
+          "id": 35185677357668,
+          "areaM2": 551,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268834",
+          "id": 35185677357666,
+          "areaM2": 549,
+          "covered": 1
+        },
+        {
+          "osm": "way/1305268833",
+          "id": 35185677357665,
+          "areaM2": 449,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184601011616,
+        "osm": "way/228922784",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 77
+      },
+      {
+        "id": 35184684263668,
+        "osm": "way/312174836",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.4,
+      "gapP95": -0.25,
+      "gapMax": -0.25,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.6,
+      "groundAtAnchor": 8.6,
+      "gapP50": -0.4,
+      "gapMax": -0.25,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan shows the model over the mapped hall (way 189788192) with an overlap of 0.881; its terrace and the four flights of stairs reach 3 to 5 m beyond the mapped roof on every side, and the front stairs face the fountain in the south. No street runs through it; the footway counted as crossing (way 228922784) is a mapped bridge at the north door, and the steps (way 312174836) are the hall's own north stairs. The terrain held the roof of the hall as ground, so the terrace hung up to 12.4 m in the air. A new site grade, read from the 20 m ground model of Taiwan's Ministry of the Interior and from laser heights of the paving beside the hall (8.6 to 8.7 m), makes the park level at 8.6 m, and the model zero, the foot of the terrace, now has that fixed height. On both terrains the whole edge reaches 0.25 to 0.4 m into the ground and nothing floats; the ground as drawn at the coarsest budget gives the same. The level under the hall itself is taken from the paving round it."
+}

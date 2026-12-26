@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_harmonious_pleasures",
   "inputHash": "sha256:a6162de160f26de4570bd2a4b10d99267f660bdebbe8630d8987cbc28fe6b865",
-  "placementHash": "sha256:cad26dbe29849ccd9ded2ab8a650057458a20c43b7215f82c22fa08848875c71",
+  "sourceHash": "sha256:a60c4a3003086b9e2ffb30f8cee8aa95b1e4e5e3c8c79d5977127a22b56021a6",
+  "runtimeHash": "sha256:b8327724480162dd1f6c1feec392bd1438a782eb5185a0797016e89ee1a67d15",
+  "placementHash": "sha256:ca72a8f8050a80d4cc09a7e4f2001d00e4ff3fd0ffeedc817e7c86d8084fbc5e",
   "entry": {
     "id": "summer.palace.harmonious.pleasures",
     "title": "Summer Palace · Garden of Harmonious Pleasures",
@@ -456,7 +458,8 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184713446807
+        35184713446807,
+        35184396576461
       ],
       "outline": [
         [
@@ -482,5 +485,116 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "The pond follows its native vector shoreline. The Bridge of Knowing the Fish includes a tiled stone gate, seven low beam openings and its balustrades. Covered walks and terrace heights are interpreted from the visible ranges and the standard terrain. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "summer.palace.harmonious.pleasures",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "summer.palace.harmonious.pleasures",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 79.1,
+    "baseElevation": 56,
+    "groundAtAnchor": 54.68,
+    "siteGrades": [],
+    "planM2": 1819,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.619,
+      "modelOutsideMapped": 0.38,
+      "centroidOffsetM": 3.6,
+      "buildings": [
+        {
+          "osm": "way/412745920",
+          "id": 35184784834752,
+          "areaM2": 368,
+          "covered": 1
+        },
+        {
+          "osm": "way/1409207394",
+          "id": 35185781296226,
+          "areaM2": 150,
+          "covered": 1
+        },
+        {
+          "osm": "way/412745921",
+          "id": 35184784834753,
+          "areaM2": 120,
+          "covered": 1
+        },
+        {
+          "osm": "way/412745923",
+          "id": 35184784834755,
+          "areaM2": 118,
+          "covered": 1
+        },
+        {
+          "osm": "way/1409207396",
+          "id": 35185781296228,
+          "areaM2": 117,
+          "covered": 1
+        },
+        {
+          "osm": "way/412745919",
+          "id": 35184784834751,
+          "areaM2": 114,
+          "covered": 1
+        },
+        {
+          "osm": "way/1409207395",
+          "id": 35185781296227,
+          "areaM2": 84,
+          "covered": 1
+        },
+        {
+          "osm": "way/727039766",
+          "id": 35185099128598,
+          "areaM2": 59,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184397303004,
+        "osm": "way/25214172",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 87
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.54,
+      "gapP95": 0.67,
+      "gapMax": 1.33,
+      "zeroMin": -2.06,
+      "zeroP50": 0,
+      "zeroMax": 4.04,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 56,
+      "groundAtAnchor": 55.75,
+      "gapP50": -1.13,
+      "gapMax": 0.89,
+      "zeroMin": -2,
+      "zeroP50": -0.67,
+      "zeroMax": 3.73,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The garden stands at the northeast corner of the park, its covered walks and pavilions round the mapped pond; the eight mapped buildings (59 to 368 m2) are replaced without remainder, and the stone footbridge lies on the mapped bridge way 341357975 (17.0 m), which is left out. Pending because the heights do not fit together. The base of 56 m puts the model's pond at 54.23 m; the pond is drawn at 53.68 m on the planet terrain and at 51.54 m on the regional one. Beside the water the viewer lowers the ground, so the covered walk and the pond hall in the north hang up to 1.9 m, the hall in the northwest 1.2 m, and the west end of the footbridge stands 2.4 m over the ground without a path that joins it. On the regional terrain nearly the whole garden hangs, by up to 4.1 m. No single base height helps: at 54.6 m nothing would hang more than 0.5 m, but the pond would stand 0.85 m too high at the quays. The site needs ground of its own. The bare-ground model GEDTM30 has 51 m at the pond and 52 to 54 m around it; the base would then be about 52.8 m."
 }

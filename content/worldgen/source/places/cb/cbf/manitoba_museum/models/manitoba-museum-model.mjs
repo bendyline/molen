@@ -11,8 +11,11 @@ import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-tr
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
   S = plan.section,
-  grid = read('terrain-grid');
-const [gallery, alloway, festival, dome] = read('map-frame').geometry.polygons;
+  grid = plan.siteSurvey
+    ? read(plan.siteSurvey.ground.replace(/\.json$/, ''))
+    : read('terrain-grid');
+const [gallery, mappedAlloway, festival, dome] = read('map-frame').geometry.polygons;
+const alloway = plan.alloway2012?.outline ?? mappedAlloway;
 const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_panel', roughness: 0.94, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
@@ -251,13 +254,21 @@ function tower(out, lod) {
     }
   }
   const p = (x, y, d) => front.p(x, y, d);
-  const length = lod === 0 ? 2 : 4;
-  for (let j = 0; j < length; j++) {
-    const lo = 0.4 + 0.41 * j,
-      hi = lo + 0.43,
-      y = 0.56 - 0.2 * j;
+  const count = lod === 0 ? 2 : 5;
+  const depth = 2.05 / count;
+  const top = 1.08;
+  const bottom = 0.22;
+  const rise = (top - bottom) / count;
+  for (let j = 0; j < count; j++) {
+    const lo = 0.28 + depth * j;
+    const hi = lo + depth;
+    const y = top - rise * j;
     draw(out, 'trim', [p(0, y, lo), p(w, y, lo), p(w, y, hi), p(0, y, hi)], up, tone.shade);
-    panel(out, 'trim', front, 0, w, y - 0.2, y, hi, tone.base);
+    const baseY =
+      j === count - 1
+        ? Math.min(ground([p(0, 0, hi)[0], p(0, 0, hi)[2]]), bottom) - 0.12
+        : y - rise;
+    panel(out, 'trim', front, 0, w, baseY, y, hi, tone.base);
   }
 }
 function planetarium(out, lod) {
@@ -270,7 +281,15 @@ function planetarium(out, lod) {
     const a = dome[j],
       b = dome[(j + 1) % dome.length],
       f = edge(a, b, sign);
-    panel(out, 'concrete', f, 0, f.L, base, eave, 0, j % 3 === 0 ? tone.base : tone.darker);
+    const y0 = plan.siteSurvey ? Math.min(base, ground(a) - 0.32) : base;
+    const y1 = plan.siteSurvey ? Math.min(base, ground(b) - 0.32) : base;
+    draw(
+      out,
+      'concrete',
+      [f.p(0, y0), f.p(f.L, y1), f.p(f.L, eave), f.p(0, eave)],
+      f.n,
+      j % 3 === 0 ? tone.base : tone.darker,
+    );
     if (lod >= 1) panel(out, 'steel', f, 0, f.L, eave - 0.07, eave + 0.075, 0.025, tone.shadow);
   }
   const rows =
@@ -312,9 +331,72 @@ function planetarium(out, lod) {
     }
   }
 }
+function allowayRoof(out, lod) {
+  const ring = alloway;
+  const f = edge(ring[0], ring[1], winding(ring));
+  const axis = [f.u[1], -f.u[0]];
+  const cross = (p) => p[0] * axis[0] + p[1] * axis[1];
+  const lanes = ring.map(cross);
+  const from = Math.min(...lanes),
+    to = Math.max(...lanes);
+  const size = to - from;
+  const capY = (p) => {
+    const fraction = Math.max(0, Math.min(1, (cross(p) - from) / size));
+    return S.allowayHeight - 1.25 + 1.15 * Math.sin(Math.PI * fraction);
+  };
+  const eave = S.allowayHeight - 1.3;
+  envelope(out, ring, eave, lod, tone.light);
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    const side = edge(a, b, winding(ring));
+    const count = lod ? 4 : 2;
+    for (let k = 0; k < count; k++) {
+      const a0 = interpolate(a, b, k / count),
+        b0 = interpolate(a, b, (k + 1) / count);
+      draw(
+        out,
+        'concrete',
+        [point(a0, eave), point(b0, eave), point(b0, capY(b0)), point(a0, capY(a0))],
+        side.n,
+        tone.concrete,
+      );
+    }
+  }
+  const clip = (points, bound, keep) => {
+    const result = [];
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i],
+        b = points[(i + 1) % points.length];
+      const u = cross(a),
+        v = cross(b);
+      if (keep(u, bound)) result.push(a);
+      if (keep(u, bound) !== keep(v, bound)) result.push(interpolate(a, b, (bound - u) / (v - u)));
+    }
+    return result;
+  };
+  const count = lod === 0 ? 2 : 6;
+  for (let i = 0; i < count; i++) {
+    const p = clip(
+      clip(ring, from + (size * i) / count, (a, b) => a >= b),
+      from + (size * (i + 1)) / count,
+      (a, b) => a <= b,
+    );
+    const tris = earcut(p.flat());
+    for (let j = 0; j < tris.length; j += 3)
+      draw(
+        out,
+        'roof',
+        tris.slice(j, j + 3).map((k) => point(p[k], capY(p[k]))),
+        up,
+        tone.metalLight,
+      );
+  }
+}
 function build(out, lod) {
   envelope(out, gallery, S.galleryHeight, lod, tone.concrete);
-  envelope(out, alloway, S.allowayHeight, lod, tone.light);
+  if (plan.alloway2012) allowayRoof(out, lod);
+  else envelope(out, alloway, S.allowayHeight, lod, tone.light);
   tower(out, lod);
   planetarium(out, lod);
 }

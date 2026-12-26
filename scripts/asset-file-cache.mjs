@@ -82,6 +82,10 @@ export async function createAssetFileCache(root, { force = false } = {}) {
       const entry = start(path, kind);
       return entry.current ? entry.value : finish(path, entry, calculate());
     },
+    /** Note a value the caller has just calculated from exactly these bytes. */
+    set(path, kind, value) {
+      finish(path, start(path, kind), value);
+    },
     async save() {
       await mkdir(dirname(file), { recursive: true });
       await replaceFile(file, `${JSON.stringify({ format: FORMAT, entries: [...entries] })}\n`);

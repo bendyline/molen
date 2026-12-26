@@ -1,7 +1,9 @@
 # Grand Karavia Hotel
 
-The low white Lake Kipopo hotel has a wide projecting arrival canopy, dressed-stone piers, continuous glazing bands, and a garden-facing hospitality wing.
+The hotel on the lake at the golf course of Lubumbashi: a long guest-room slab that bends toward the water. Three floors of paired windows stand between cream fins; beige concrete tubs with upswept corners hang under the blank panels, over a recessed glass floor and a terrace.
 
-The long three-storey mass and estimated 84 by 43 m hotel footprint are interpreted from facade photography. Model covers the main building and immediate terraces.
+The plan is the outline of OpenStreetMap way 52173055. The front follows one openly licensed photograph of 2010, the only one known. The land side repeats the lake front, and the low public block in the west is a plain two-storey volume on its mapped outline. Sources and estimates: [open-review.md](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The placement rests on the same OpenStreetMap way; see [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/kt/ktg/grand_karavia_hotel_lubumbashi/models/generate.mjs`

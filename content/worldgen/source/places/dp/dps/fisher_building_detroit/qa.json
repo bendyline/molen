@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.fisher_building_detroit",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:08fef2842daf45223a8eca5207c82940b8bb323812fc12689b4a8a8fc9be0193",
+  "sourceHash": "sha256:1be938325cb9faa2878f75c62177e0de534c94572a636b513403deecbfafa8f8",
+  "runtimeHash": "sha256:023c65863c0de2e3b63a278104cb01ed5d73d2a48081813d93a23681f733e3c4",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:627a72db18cd7ec7765221566965a71c11b0c7fbbc6fd7fad9ce7c9948932a1a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/boulevard-and-green-crown.png",
+      "shots/west-wing-end.png",
+      "shots/roofs-from-the-northwest.png",
+      "shots/boulevard-portal.png"
+    ],
+    "notes": "The four stepped tiers, the sunk middle of the boulevard front, the three tall arched windows under the top, the green hipped roof with yellow ridge and hips and the red and white mast agree with the photographs of 2008 and 2015. Wings show paired windows between piers that end above the parapet, a round-headed row and an attic row, over a granite base with shop arches and paired upper windows on both street fronts."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:99256ff8946d21d84e82b1d33086f5d28519bc5b942d5bc9bd706656cc551a4d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/boulevard-and-green-crown.png",
+      "shots/shared/west-wing-end.png",
+      "shots/shared/roofs-from-the-northwest.png",
+      "shots/shared/boulevard-portal.png"
+    ],
+    "notes": "With the shared materials the marble reads warm and pale against the gray granite base, the roof green, the portal darker with green bronze figures. No flicker, missing face or floating part in the eight shared views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2c9d97dc6a46ed7edafc915725e6b380f3cf89877cacb24d81127bfe79b02891",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/boulevard-and-green-crown.png",
+      "medium-fi/west-wing-end.png",
+      "medium-fi/roofs-from-the-northwest.png",
+      "medium-fi/boulevard-portal.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames at street, block and skyline distance keep the same outline and colors. The district level joins the paired windows and the skyline level turns bays into strips without a visible jump in mass."
+  },
+  "captureReportHash": "sha256:627a72db18cd7ec7765221566965a71c11b0c7fbbc6fd7fad9ce7c9948932a1a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole mapped building: tower, both eleven-storey wings, arcade, theatre and the covered way over the service lane. The garage in the inner corner is a separate building and is left out.",
+    "notes": "Heights of all tiers follow the lidar within about half a meter. Bay counts were taken from the photographs of the boulevard front and the west end. The roof is green tile with yellow ridge, not a golden top."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap plan, USGS lidar of 2017, NAIP and five openly licensed photographs, listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:cdea1a30dbbfd78afe79a3c911849abed7ea7c977772f5a7712f072a2856911d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:065461f3d40d3ab1c45429b82dfaf32bfc7f9888b790c5438b436d83b24628cd",
+        "bytes": 74004,
+        "gzipBytes": 11264,
+        "triangles": 928,
+        "cpuBytes": 72600,
+        "gpuBytes": 72600,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2a82fb47df159c7420e9f384bbd7ed102835fb7289f56e9a7a139ac28303b745",
+        "bytes": 294728,
+        "gzipBytes": 54542,
+        "triangles": 3821,
+        "cpuBytes": 287420,
+        "gpuBytes": 287420,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c2bc9269f22fb9b87d0652b93f46035a4de73ee4b9f24d47b1c11c1fc2f8b907",
+        "bytes": 585636,
+        "gzipBytes": 132318,
+        "triangles": 10973,
+        "cpuBytes": 578444,
+        "gpuBytes": 578444,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:c2bc9269f22fb9b87d0652b93f46035a4de73ee4b9f24d47b1c11c1fc2f8b907",
+        "bytes": 585636,
+        "gzipBytes": 132318,
+        "triangles": 10973,
+        "cpuBytes": 578444,
+        "gpuBytes": 578444,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/boulevard-and-green-crown.png, shots/shared/boulevard-portal.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Courtyard walls and the north end have no open photograph; their bays repeat the street sides.",
+    "Carved eagles, figures and finials are plain blocks."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:08fef2842daf45223a8eca5207c82940b8bb323812fc12689b4a8a8fc9be0193",
+    "sourceHash": "sha256:1be938325cb9faa2878f75c62177e0de534c94572a636b513403deecbfafa8f8",
+    "runtimeHash": "sha256:023c65863c0de2e3b63a278104cb01ed5d73d2a48081813d93a23681f733e3c4",
+    "placementHash": "sha256:355fc13be6994286dc4c75f1253443ad143cdcb4cd61ddad15a6a320ea09729a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "fisher.building.detroit",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:630c880ca7d1819d8b2da8ddc98c3739d64ecd1535f756ba869bd99e900b9a9e",
+    "notes": "Plan overlap with the mapped building is 0.95 and the front lies along West Grand Boulevard. Model zero is within 0.6 m of the open terrain on the whole rim and the foundation reaches below it everywhere. The service lane on the west side passes under the covered way with 4.4 m clearance. The mapped building is replaced."
+  }
+}

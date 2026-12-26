@@ -1,5 +1,5 @@
 # City Hall at The Crystal
 
-The existing Royal Victoria Dock City Hall includes two sharply folded glazed wings and a level entrance facing the water.
+Two glazed wings at the west end of Royal Victoria Dock lean outward above slanting waists. Glass of different tint and sheen meets along diagonal lines, so that each façade reads as facets. The roofs are folded planes of pale metal, and the entrance lies in the recess between the wings, facing the water.
 
-[Geometry review](geometry-review.md) · [Native placement review](native-placement-review.json)
+[Open sources and estimates](reference-rights/open-review.md) · [Earlier geometry review](geometry-review.md) · [Earlier placement review](native-placement-review.json)

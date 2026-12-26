@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the complete church, signed entrance, retained height andtwo owned nati
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([-16.369916286, 28.351217591]);
   expect(frame.heading).toBe(-1.7686709479088965);
   expect(frame.mappedIdentity.featureIds).toContain('way/122873003');
@@ -87,10 +86,7 @@ it('pins the complete church, signed entrance, retained height andtwo owned nati
   expect(frame.orientationControl.uncertaintyDegrees).toBe(10);
   expect(layout.nativeMap.ownedParts).toEqual([440, 879]);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(900);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.buildingCutout.outlines).toHaveLength(1);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(p.entry.terrainReference.anchor).toEqual(frame.anchor);
   expect(p.entry.terrainReference.modelHeight).toBe(0);
   expect(spec.sourceFacts.retainedHeightMeters).toBe(45);

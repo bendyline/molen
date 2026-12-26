@@ -1,0 +1,64 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_northern_western_east_low_annex",
+  "inputHash": "sha256:e81a31a39166e1c334f59cfcf9496a1e6e7a341f3f3f27d831e243583d11ff1c",
+  "sourceHash": "sha256:a45de9d5d03d020dabca2eacdbc5d72e092d73d2571d3987e10ec7f44f27dacb",
+  "runtimeHash": "sha256:0104b01dbf5d5cfd841b55ad65663d1e2dd2d61298d9ccfc33e3021eb27de327",
+  "placementHash": "sha256:cae9e2beed502a953ab7e2ccc06643119b420c6e1b6fdd7f2e57447d81c82cbe",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-northern-western-east-low-annex",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-northern-western-east-low-annex",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -76,
+    "baseElevation": 9.93,
+    "groundAtAnchor": 9.93,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 34,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.19,
+      "gapMax": -1.19,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.93,
+      "groundAtAnchor": 9.93,
+      "gapP50": -1.2,
+      "gapMax": -1.19,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "A narrow annex of 34 m2, 13 m long, standing north to south beside its western twin and 14 m from the road to its south. The door is in the east side, sill 0.26 m above the ground, and the base is 1.2 m in the ground on both terrains. The height is now fixed at 9.93 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.02 to 0.01 m, largest gap -1.19 m)."
+}

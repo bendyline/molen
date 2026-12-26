@@ -9,7 +9,7 @@
     "longitude": 28.05716,
     "latitude": -26.11195
   },
-  "visualBrief": "Interlocking rounded blue-gray office blocks, with dark floor ribbons, large glazed walls and a recessed slate-clad base.",
+  "visualBrief": "An upper block of four storeys floats over a dark recessed storey and ends in a sharp overhanging prow. Below it stand separate lower blocks with a deep dark cleft between them, and round-ended wings. All fronts are level bands of pale panel and blue glass whose edges step up and down in soft curves. A high level terrace with slate walls carries them over the falling streets.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+X runs transverse to the public frontage. +Z faces the published Katherine Street visitor point.",
@@ -17,18 +17,14 @@
     "note": "Local +Z faces the documented Katherine Street approach roughly north-northeast."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 47,
     "officeFloors": 10,
-    "completed": 2016
+    "completed": 2016,
+    "publishedHeightMeters": 47
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Drawn from openly licensed photographs, published facts and the mapped OpenStreetMap building parts.",
   "referencePages": [
-    "https://www.sasol.com/sites/default/files/2025-10/2022-06-30%20-%20Notice%20of%20AGM.pdf#page=39",
-    "https://www.rlb.com/africa/projects/sasol-place/",
-    "https://www.archdaily.com/873726/sasol-place-paragon-architects",
-    "https://dove-round-y4lb.squarespace.com/projects/sasol-place",
-    "https://mapcarta.com/W768077061",
-    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://commons.wikimedia.org/wiki/File:Sasol_Building_-_Sandton.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sasol_Place_-_Sandton.jpg",
     "https://www.openstreetmap.org/way/768077061",
     "https://www.openstreetmap.org/way/851816370"
   ],
@@ -67,7 +63,7 @@
             "graph": "metal_painted",
             "slot": "wall",
             "metallic": 0.22,
-            "roughness": 0.64
+            "roughness": 0.5
           },
           "reveals": {
             "graph": "metal_painted",
@@ -95,70 +91,74 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The glazed panel rhythm, roof deck slopes and steps use medium-fi exterior proportions. The podium fit follows elevation at the retained viewer resolution."
+    "Two open photographs show the building, from Katherine Street in the north-west and from the street corner in the east. The southern and northern sides repeat the same bands without a cleft and are estimates.",
+    "Terrace level, storey height, the dark storey and the clefts are measured in the photographs against the mapped plan, to about a metre. The roof stands 46 m over Katherine Street, the mapped height.",
+    "The steps in the glass bands follow the photographs in rhythm, not one by one. The slanting end walls of the lower blocks are drawn upright, except for the step under the prow.",
+    "The vehicle entrance under the terrace is drawn as four dark openings. The forecourt, stairs and planting along Katherine Street are left out or simplified.",
+    "The company sign is left out."
   ],
   "qaCameras": [
     {
-      "name": "curved-katherine-frontage",
+      "name": "katherine-street-prow",
       "position": [
-        136,
-        46,
-        143
+        118,
+        14,
+        -10
       ],
       "lookAt": [
-        0,
-        20,
-        5
+        50,
+        31,
+        -2
       ],
-      "fov": 49
+      "fov": 62
     },
     {
-      "name": "glazing-and-slate",
+      "name": "terrace-corner",
       "position": [
-        30,
-        6,
-        88
+        -125,
+        4,
+        16
       ],
       "lookAt": [
-        0,
-        19,
-        13
+        -40,
+        28,
+        0
       ],
       "fov": 58
     },
     {
       "name": "interlocking-roofs",
       "position": [
-        -116,
+        120,
         110,
-        -99
+        120
       ],
       "lookAt": [
         0,
-        15,
-        0
+        20,
+        -10
       ],
-      "fov": 50
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    158.7585678100586,
-    47.8984169960022,
-    157.77488708496094
+    158.9959945678711,
+    59.599998474121094,
+    157.9705581665039
   ],
   "actualBounds": {
     "min": [
-      -82.99903869628906,
-      -0.8984169960021973,
-      -92.90435028076172
+      -83.11896514892578,
+      -3,
+      -92.99932098388672
     ],
     "max": [
-      75.75952911376953,
-      47,
-      64.87053680419922
+      75.87702941894531,
+      56.599998474121094,
+      64.97123718261719
     ]
   },
   "sharedSurfaces": [
@@ -184,10 +184,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6979,
-    "vertices": 15143,
+    "triangles": 7983,
+    "vertices": 16271,
     "materials": 5,
-    "bytes": 632124,
-    "sha256": "sha256:5294357892c132b80524f3c66b3ea9adaae721989025d1b257e40e30ecd2e0b7"
+    "bytes": 684780,
+    "sha256": "sha256:e8a535ed75da0104c9a1a2800d2f4c107e37c38202ce1468a9a15bf27e0558b8"
   }
 }

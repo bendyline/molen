@@ -9,22 +9,22 @@
     "longitude": 113.253959,
     "latitude": 23.052860351
   },
-  "visualBrief": "Paired gold lattice discs over gray-green glazing, a 48 m through-opening, stepped office blocks and a gold entrance arch.",
+  "visualBrief": "Two pale gold lattice discs cut off by the ground, a round 48 m opening, staggered blocks of golden glass between the discs, columns under both ends and two crossing entrance arches.",
   "size": [
-    137,
-    139.45000004768372,
-    64.9000015258789
+    146.8000030517578,
+    140.59999990463257,
+    35.54999923706055
   ],
   "actualBounds": {
     "min": [
-      -68.5,
-      -1.4500000476837158,
-      -30
+      -73.4000015258789,
+      -2.5999999046325684,
+      -14.5
     ],
     "max": [
-      68.5,
+      73.4000015258789,
       138,
-      34.900001525878906
+      21.049999237060547
     ]
   },
   "nativeAxes": {
@@ -39,13 +39,13 @@
     "completionYear": 2013
   },
   "referencePages": [
+    "https://zh.wikipedia.org/wiki/%E5%B9%BF%E5%B7%9E%E5%9C%86",
     "https://architectures.jidipi.com/j00062164/en/guangzhou-circle",
-    "https://www.metalocus.es/en/news/doughnut-guanghzou",
     "https://commons.wikimedia.org/wiki/File:Guangzhou_Circle_3.jpg",
-    "https://www.archdaily.com/464054/guangzhou-circle-joseph-di-pasquale-architect/52cb42eae8e44e1bc800001e-guangzhou-circle-joseph-di-pasquale-architect-section",
-    "https://dp.pconline.com.cn/photo/list_4995282.html",
+    "https://commons.wikimedia.org/wiki/File:Guangzhou_Circle_Building_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guangzhou_Circle_Building_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guangzhou_Circle_Building_3.jpg",
     "https://www.openstreetmap.org/way/520960738",
-    "https://en.wikipedia.org/wiki/Guangzhou_Circle",
     "https://whc.unesco.org/en/statesparties/cn/"
   ],
   "sharedSurfaces": [
@@ -57,11 +57,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -88,26 +83,20 @@
           "gold": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.39,
-            "metallic": 0.32
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "bronze": {
             "slot": "window",
             "localRef": "palette:#fffefd",
-            "roughness": 0.26,
-            "metallic": 0.28
+            "roughness": 0.42,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.29,
-            "metallic": 0.2
-          },
-          "concrete": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.88,
-            "metallic": 0
+            "roughness": 0.32,
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
@@ -122,7 +111,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Overall height and aperture diameter follow the architect. Depth, panel layout, entrance canopy and tier profiles are simplified from the published sections and views.",
+    "Overall height and opening follow published values. The diameter and depth of the discs, the lattice and the blocks were measured on open photographs, to about a metre. The far end and the land side repeat what the photographs show of the others.",
     "Exterior only. Interior floors, surrounding roads and grounds, signs and corporate marks are omitted."
   ],
   "qaCameras": [
@@ -143,13 +132,13 @@
     {
       "name": "side-cantilevers",
       "position": [
-        205,
-        103,
-        -118
+        235,
+        40,
+        60
       ],
       "lookAt": [
         0,
-        68,
+        66,
         0
       ],
       "fov": 42
@@ -157,14 +146,14 @@
     {
       "name": "entry",
       "position": [
-        17,
-        2.4,
-        70
+        22,
+        3,
+        78
       ],
       "lookAt": [
         0,
-        14,
-        25
+        15,
+        14
       ],
       "fov": 49
     }
@@ -173,10 +162,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3548,
-    "vertices": 7124,
-    "materials": 5,
-    "bytes": 302144,
-    "sha256": "sha256:d445897b26b1ccbd959dd43fc644ca784417e2236090e68a8872b71d1afa30d9"
+    "triangles": 5948,
+    "vertices": 14568,
+    "materials": 4,
+    "bytes": 598496,
+    "sha256": "sha256:fda3a9b7d0af611826d312fa97b99bd95e8440c6e89d963a95d204f7de350cf3"
   }
 }

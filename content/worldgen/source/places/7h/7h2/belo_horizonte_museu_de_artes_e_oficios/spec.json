@@ -6,35 +6,36 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -43.93305,
-    "latitude": -19.91645
+    "longitude": -43.9334456,
+    "latitude": -19.9169458
   },
-  "visualBrief": "Two former railway station houses with pale masonry and patterned arches, led by the broad Classical Central station frontage and its central clock pavilion.",
+  "visualBrief": "Railway station of 1922 in yellow plaster on a grey stone ground floor, now a museum. A clock tower with a square curved dome stands over the stone porch in the middle. Two wings with open column halls, seven red-shuttered windows and white balustrades end in corner pavilions. Low glazed halls run along the platform, and a lower second station with arched windows stands across the tracks.",
   "size": [
-    101.4000015258789,
-    21.780000388622284,
-    94.66000175476074
+    236,
+    39,
+    112.50000381469727
   ],
   "actualBounds": {
     "min": [
-      -50.70000076293945,
-      -0.18000000715255737,
-      -74.9000015258789
+      -177,
+      -9,
+      -90.30000305175781
     ],
     "max": [
-      50.70000076293945,
-      21.600000381469727,
-      19.760000228881836
+      59,
+      30,
+      22.200000762939453
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the west-southwest Praça da Estação approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces west to Praça da Estação, +X south along the tracks.",
+    "origin": "Middle of the main station building at ground level, 10 m behind its front wall"
   },
   "sourceFacts": [
-    "Belo Horizonte lists the surviving Estação Central building as a 1922 adaptation by Luiz Olivieri and Caetano Lopes with stone lower level, pilasters, cornices and roofline balustrade.",
-    "BNDES and the museum operator document the restoration of two former station structures for the museum, inaugurated in 2005. The UFMG study identifies Central station as A and Oeste de Minas as B, across the rail zone."
+    "The present Estação Central was opened in 1922 and holds the museum since 2005 together with the second station across the tracks.",
+    "OpenStreetMap maps both stations and the platform halls as one outline.",
+    "The photographs show six columns and seven windows in each wing."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -49,7 +50,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -59,87 +60,102 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://mapcarta.com/W218522889",
-    "https://visite.museus.gov.br/instituicoes/museu-de-artes-e-oficios-mao/",
-    "https://portalbelohorizonte.com.br/o-que-fazer/arte-e-cultura/museus/sesi-museu-de-artes-e-oficios",
-    "https://repositorio.ufmg.br/bitstream/1843/ISMS-8JGSRS/1/disserta__o.60.ivana_amorim.2011.pdf#page=85",
-    "https://commons.wikimedia.org/wiki/File:Museu_de_Artes_e_Of%C3%ADcios_-_Pra%C3%A7a_da_Esta%C3%A7%C3%A3o_BH.jpg",
-    "https://whc.unesco.org/en/list/1493/maps/"
+    "https://www.openstreetmap.org/way/218522889",
+    "https://commons.wikimedia.org/wiki/Category:Museu_de_Artes_e_Of%C3%ADcios"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -43.93305,
-      -19.91645
+      -43.9334456,
+      -19.9169458
     ],
-    "heading": -1.193605,
+    "heading": -1.82766,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/pt/W218522889",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Named W218522889 anchors the historic Estação Central building. The geotagged square view controls its west-southwest orientation. The restored Oeste de Minas companion sits across the track corridor, with its local offset held as an approximation."
+    "source": "https://www.openstreetmap.org/way/218522889",
+    "note": "OpenStreetMap way 218522889 (Museu de Artes e Ofícios) gives the outline of the station, of the halls along the platform and of the second station, and so the position and the turn: +Z faces the square Praça da Estação."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Clock, crest, historic facade pattern and the companion dimensions are representative exterior geometry. The secondary location and orientation need native building footprint corroboration. Rails, platforms, tunnel and adjoining galleries are outside the model."
+    "The rear, the second station and the platform halls are simplified. The passage below the tracks, the platforms and the metro station between the two buildings are left out.",
+    "Sculptures on the tower are plain figures, and the group above the front gable is missing."
   ],
   "qaCameras": [
     {
-      "name": "central-station-and-secondary-building",
+      "name": "square-front",
       "position": [
-        116,
-        65,
-        136
+        2,
+        1.8,
+        66
       ],
       "lookAt": [
         0,
+        10,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "corner-and-porch",
+      "position": [
+        -47,
+        1.8,
+        31
+      ],
+      "lookAt": [
+        -9,
         8,
-        -19
+        11
       ],
-      "fov": 47
+      "fov": 48
     },
     {
-      "name": "station-square-clock-and-arches",
+      "name": "clock-tower",
       "position": [
-        12,
-        6,
-        74
+        -16,
+        14,
+        42
       ],
       "lookAt": [
         0,
-        9,
-        14
+        17,
+        17
       ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "space-through-the-rail-corridor",
+      "name": "halls-and-second-station",
       "position": [
-        -104,
-        62,
-        -129
+        84,
+        58,
+        -168
       ],
       "lookAt": [
-        0,
-        9,
-        -22
+        -12,
+        3,
+        -36
       ],
-      "fov": 47
+      "fov": 46
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/7h/7h2/belo_horizonte_museu_de_artes_e_oficios/models/geometry.mjs",
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
+      "stone": {
         "slot": "wall",
         "graph": "stone_granite",
         "roughness": 0.9
@@ -147,35 +163,35 @@
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.83
+        "roughness": 0.84
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone",
-        "roughness": 0.79
+        "graph": "plaster_lime",
+        "roughness": 0.82
       },
       "roof": {
         "slot": "roof",
         "graph": "tile_flat",
-        "roughness": 0.82
+        "roughness": 0.84
       },
-      "metal": {
+      "shed": {
         "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.72
+        "graph": "metal_standing_seam",
+        "roughness": 0.74
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#5d5851",
-        "name": "Arched station windows and doors",
-        "roughness": 0.52
+        "localRef": "palette:#4b5456",
+        "name": "Hall glazing and dark openings",
+        "roughness": 0.5
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
+          "stone": {
             "slot": "wall",
             "graph": "stone_granite",
             "roughness": 0.9
@@ -183,28 +199,28 @@
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.83
+            "roughness": 0.84
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.79
+            "graph": "plaster_lime",
+            "roughness": 0.82
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_flat",
-            "roughness": 0.82
+            "roughness": 0.84
           },
-          "metal": {
+          "shed": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.72
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#5d5851",
-            "name": "Arched station windows and doors",
-            "roughness": 0.52
+            "localRef": "palette:#4b5456",
+            "name": "Hall glazing and dark openings",
+            "roughness": 0.5
           }
         },
         "errorMeters": 2.2
@@ -212,7 +228,7 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
+          "stone": {
             "slot": "wall",
             "graph": "stone_granite",
             "roughness": 0.9
@@ -220,28 +236,28 @@
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.83
+            "roughness": 0.84
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.79
+            "graph": "plaster_lime",
+            "roughness": 0.82
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_flat",
-            "roughness": 0.82
+            "roughness": 0.84
           },
-          "metal": {
+          "shed": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.72
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#5d5851",
-            "name": "Arched station windows and doors",
-            "roughness": 0.52
+            "localRef": "palette:#4b5456",
+            "name": "Hall glazing and dark openings",
+            "roughness": 0.5
           }
         },
         "errorMeters": 1.2
@@ -252,10 +268,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8542,
-    "vertices": 16752,
+    "triangles": 10247,
+    "vertices": 19267,
     "materials": 6,
-    "bytes": 709304,
-    "sha256": "sha256:79992b746145bf97c14f059254695d785efb853d72def76edfeaad6a3201d05d"
+    "bytes": 820248,
+    "sha256": "sha256:8ef782e817e4261e8e7f578c21a8e334f2fac2c6fd8badf803a40a1c8516f396"
   }
 }

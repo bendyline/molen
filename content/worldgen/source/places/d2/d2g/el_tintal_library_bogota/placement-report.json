@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.el_tintal_library_bogota",
+  "inputHash": "sha256:ebd97bf227441abac1ee6ac49b95f07520a947a53657aed2ecdc4efa0fd4b2c6",
+  "sourceHash": "sha256:8c09859636c75008e2b703dbd6c10a4ee13b24acd1af2daa09e2c99e0cf6aa4f",
+  "runtimeHash": "sha256:41991dd0a37d078e365bc1af826a4ada6d63f472a90e5a76e8c0f10b54125154",
+  "placementHash": "sha256:0bd549fdeefe0bdc4c52fcf3850e9b29dc27bccc3884c877ca6225d576974ed1",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "el.tintal.library.bogota",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "el.tintal.library.bogota",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 123.4,
+    "baseElevation": 2542,
+    "groundAtAnchor": 2542.14,
+    "siteGrades": [
+      "El Tintal library historic hall and adjoining paving",
+      "El Tintal library landscaped viaduct arrival",
+      "El Tintal library lower plaza and viaduct plinths"
+    ],
+    "planM2": 4595,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.678,
+      "modelOutsideMapped": 0.32,
+      "centroidOffsetM": 10.2,
+      "buildings": [
+        {
+          "osm": "way/252078999",
+          "id": 35184624167831,
+          "areaM2": 3145,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184422431830,
+        "osm": "way/50342998",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.57,
+      "gapP95": 5.37,
+      "gapMax": 6.44,
+      "zeroMin": -4,
+      "zeroP50": 0,
+      "zeroMax": 0.25,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The hall now fills the mapped outline of way 252078999 from end to end; the light pockets hang about three meters past it on both sides, high above the ground. The record named way 252079999, which is not this library; it now names 252078999. The overlap of 0.678 and the red dots come from the viaduct, which is not part of the mapped building: it stands on piers up to 6.4 m over the plaza and follows the mapped footbridge, way 625569904. The hall and block walls end below the graded ground. The mapped service road beside the southwest side stays clear of the walls and of the pockets above them; one mapped ground footway crosses 14 meters of the model where the viaduct leaves the entrance block."
+}

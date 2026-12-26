@@ -6,10 +6,11 @@
   "cell": "dj/djm",
   "wikidataId": "Q816516",
   "geometryBasis": "Native stadium and playing field identities plus mapped component footprints. A USDA aerial confirms seating zones, the two spiral ramps and the club deck.",
-  "sectionBasis": "USGS 1 m elevation and current stadium photos constrain the recessed bowl. Deck and skybox heights are approximate.",
+  "sectionBasis": "USGS 1 m elevation gives the sunken field and the ground outside. Heights of the decks, the west building, the boards and the light masts were read on 2026-12-25 from two aerial photographs on Wikimedia Commons (2015 from the north, 2026 from the south), whose cameras were fitted to the mapped plan; the two agree within about 1 m.",
   "limitations": [
     "The model depicts the stadium before the announced future renovation.",
-    "Mapped plan and surveyed grade set the placement. Stand heights, individual seat count, roofing divisions and glazing are approximate. Painted field graphics are shown at model scale."
+    "Mapped plan and surveyed grade set the placement. Heights read from fitted photographs are good to about 1 m. The number of rows, the galleries behind the outer columns, the roof plant and the back of the west building are simplified, and the pictures on the score boards are left dark.",
+    "The numbers on the entrances, the slogans on the orange walls and small signs are left out."
   ],
   "dimensions": {
     "mappedStadiumLengthM": 279.97,
@@ -47,5 +48,50 @@
     "terrain-review.terrain.json",
     "terrain-review.height.png",
     "terrain-sources/ben-hill-griffin-usgs-native-crop.tif"
-  ]
+  ],
+  "decks": {
+    "lowerFrontM": 1.2,
+    "lowerSlope": 0.382,
+    "upperFrontM": 13.4,
+    "upperSlope": 0.618,
+    "southMiddleFrontM": 11.4,
+    "southUpperFrontM": 17.5,
+    "southSlope": 0.567,
+    "terraceFrontM": 11.2,
+    "northUpperFrontM": 18.6,
+    "northSlope": 0.655
+  },
+  "north": {
+    "boardFootM": 38.4,
+    "boardTopM": 50,
+    "nameBandCenterX": 2.5,
+    "nameBandWidthM": 41.5,
+    "nameBandFootM": 33.2,
+    "nameBandTopM": 36.3,
+    "rampInnerM": 8,
+    "rampOuterM": 14.8,
+    "rampTopM": 25.5,
+    "rampFallPerTurnM": 7.2
+  },
+  "south": {
+    "boardFootM": 30.4,
+    "boardTopM": 40.2,
+    "roofM": 26,
+    "hallTopM": 20
+  },
+  "east": {
+    "mastsZ": [
+      -43.7,
+      0,
+      42.6
+    ],
+    "mastTopM": 45
+  },
+  "west": {
+    "fieldRoofM": 50.9,
+    "rearRoofM": 47,
+    "clubFrontM": 31.1,
+    "clubSlope": 0.68,
+    "stairTowerM": 56
+  }
 }

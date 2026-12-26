@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jubilee_house_accra",
+  "inputHash": "sha256:958a2c77479348319fd6244a59b10498053a1e09d423f636d90fd2aa2b5a7a19",
+  "sourceHash": "sha256:aac13f489fb821160f71f6ac056e99d4d205ed3f0487a532e0c3974f307c77c0",
+  "runtimeHash": "sha256:7254b6fd8f76f349eea499a8e9b5054360c9f9742ba69df65017cb0e92af54c9",
+  "placementHash": "sha256:061537e3080b9a307def28408582bc1e6ef7c6e1d4f82a0b28197a101392c1ec",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jubilee.house.accra",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jubilee.house.accra",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 61,
+    "baseElevation": 53.75,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 53.92,
+    "siteGrades": [],
+    "planM2": 9622,
+    "footprint": {
+      "mappedIdentity": "relation/7892588",
+      "overlapIoU": 0.845,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/7892588",
+          "id": 52776566025836,
+          "areaM2": 8134,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.26,
+      "gapP95": -2.25,
+      "gapMax": 5.28,
+      "zeroMin": -3.92,
+      "zeroP50": -1.26,
+      "zeroMax": 1.24,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 53.64,
+      "groundAtAnchor": 54.88,
+      "gapP50": -4.55,
+      "gapMax": 4.86,
+      "zeroMin": -4.89,
+      "zeroP50": -1.55,
+      "zeroMax": 0.88,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline follows the mapped palace: middle 0.2 m off, overlap 0.85, where the difference is the courts and the roof eaves. No road crosses it and no generic building is left inside. The base meets the ground everywhere. The open terrain rises to the rear, so the rear wings stand up to about 4 m deep in the ground, near the sills of their windows."
+}

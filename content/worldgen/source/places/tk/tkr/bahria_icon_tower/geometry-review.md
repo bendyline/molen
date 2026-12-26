@@ -1,16 +1,10 @@
 # Bahria Icon Tower geometry review
 
-Reviewed December 10, 2026. The current model uses dark, nearly continuous glazing and a larger pale crown sail with lower glazed flanks. Dated photographs and the facade consultant’s close-up show the glass bands, high crown and lower stone podium. The folded entrance stays on the northwest side. [Facade consultant](https://hsfacade.com/projects/commercial/bahria-icon-karachi/) · [Daylight photograph](https://commons.wikimedia.org/wiki/File:Bahria_Icon_Tower.jpg).
+Reviewed December 24, 2026. The model was rebuilt from open photographs. The earlier one had one dark shaft on all sides with a slab on top.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 730 |
-| District | 1,722 |
-| Street | 3,514 |
-| Closeup | 5,170 |
+- The position of the pictures and the mapped outlines show which side is which: dark glass toward the streets in the northwest and northeast, bands toward the sea.
+- Podium to 25 m, dark glass to 191 m, banded sides to 232 m, open floors to 243.6 m, core walls up to 254.6 m, post to 266.3 m, lattice to the published 273 m.
+- Louvred storeys at 98.5 and 142 m, on the sea side also at 189.5 m.
+- The far level keeps the cut corners, the fold of the core and coarse bands.
 
-Deterministic source, runtime file hashes, geometry checks, scene validation and a 30-tick simulation passed.
-
-The primary mapped footprint sets the center and northwest orientation. The model moves 24.48 m from the original geotag and leaves the adjacent mapped tower and road approaches in place. At 128 samples on the current footing, z15 terrain ranges from 15.34 to 20.38 m. The podium foundation reaches 13.80 m. Six exact World Explorer views show the dark shaft, angled crown, grade contact and a compact paved apron at the northwest pavilion. [Native placement evidence](native-placement-review.json).
-
-Master hash `sha256:06a38c680901c74d6dcf67d8df18fb34c49fc9a7abb93926d69bc3fbde8f0a80`. Runtime hash `sha256:6878cb5cf3abb03c6cc306b85f634785d3a33539309a73b169eb250aedc7f971`.
+The native placement evidence from December 10 describes the earlier model. The current placement check is in [Open review](reference-rights/open-review.md).

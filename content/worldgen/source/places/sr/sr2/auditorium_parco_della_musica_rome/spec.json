@@ -7,75 +7,104 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 12.474557,
-    "latitude": 41.929075
+    "longitude": 12.4747089,
+    "latitude": 41.9291576
   },
   "sourceFacts": {
     "completed": 2002,
     "indoorConcertHalls": 3,
-    "separateOutdoorCavea": true
+    "separateOutdoorCavea": true,
+    "seatRowsDrawn": 14
   },
-  "visualBrief": "Three independent concert halls with softly curved dark roofs. Terracotta-colored hall bases around a fan-shaped cavea. Low connecting terraces beside the outdoor stage.",
+  "visualBrief": "Three separate concert halls like beetles, each a grey lead shell of several curved plates on a body of orange plaster, standing on planted banks round an open-air theatre. The front plate of every hall hangs between two slits with a concrete strut; a brown edge runs between walls and roof. The theatre has rows of brick with pale stone seats in twelve-sided plan, an orange slab with a steel rail and a glazed foyer below it, and steps down to the paved square.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The draft positive local Z faces the public cavea opening and the approach from Viale Pietro de Coubertin to the south.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "The theatre opens to local -Z; the Santa Cecilia hall lies toward +X, the Petrassi hall toward -X and the Sinopoli hall toward +Z.",
+    "origin": "Middle of the open-air theatre at the level of its paved square"
   },
   "referencePages": [
-    "https://fondazionerenzopiano.org/en/project/auditorium-parco-della-musica/",
-    "https://www.fondazionerenzopiano.org/en/project/auditorium-parco-della-musica/drawing-189.pdf#page=1",
-    "https://atlantearchitetturacontemporanea.cultura.gov.it/en/auditorium-parco-della-musica/",
-    "https://turismoroma.it/en/node/3264",
-    "https://whc.unesco.org/en/list/091/maps/",
-    "https://en.wikipedia.org/wiki/Auditorium_Parco_della_Musica",
-    "https://whc.unesco.org/en/list/091/maps/"
+    "https://www.openstreetmap.org/way/1009564564",
+    "https://commons.wikimedia.org/wiki/File:WTTC_-_Auditorium_Parco_della_Musica_-_GS_Rome_(54819520486).jpg",
+    "https://commons.wikimedia.org/wiki/File:WTTC_-_29_September_2025_GS_Rome_(54820453745).jpg",
+    "https://commons.wikimedia.org/wiki/File:Auditorium_Parco_della_Musica_a_Parioli.JPG",
+    "https://atlantearchitetturacontemporanea.cultura.gov.it/en/auditorium-parco-della-musica/"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Outlines of OpenStreetMap; heights and shell edges measured in open photographs.",
   "limitations": [
-    "The authored hall proportions and arrangement follow published roof plans. The draft anchor still needs alignment of all three mapped building footprints."
+    "Heights are good to about 1 m; the Petrassi hall and the rear of all three halls are known only from a distant view.",
+    "The planted banks round the halls are simplified; where a mapped path runs close to a hall, a plain brick wall stands in for them.",
+    "The block with shops and offices, the excavated Roman villa, trees and stage equipment are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "three halls and open cavea",
+      "name": "theatre-and-sinopoli-hall-from-the-square",
       "position": [
-        182,
-        153,
-        201
+        0.17,
+        2.2,
+        -15.15
       ],
       "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 41
-    },
-    {
-      "name": "three lead roofs and rear terrace",
-      "position": [
-        -144,
-        101,
-        -163
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
+        0.47,
+        7.26,
+        14.85
       ],
       "fov": 44
     },
     {
-      "name": "cavea and public entry",
+      "name": "theatre-toward-the-santa-cecilia-hall",
       "position": [
-        51,
-        24,
-        117
+        -15.5,
+        2.5,
+        13
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        12.3,
+        5.2,
+        2
       ],
-      "fov": 49
+      "fov": 63
+    },
+    {
+      "name": "slit-and-strut-of-the-sinopoli-hall",
+      "position": [
+        8,
+        5.6,
+        10
+      ],
+      "lookAt": [
+        16,
+        14,
+        34
+      ],
+      "fov": 52
+    },
+    {
+      "name": "three-halls-from-above",
+      "position": [
+        -60,
+        75,
+        -120
+      ],
+      "lookAt": [
+        10,
+        5,
+        10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-of-the-halls-from-the-southwest",
+      "position": [
+        -95,
+        48,
+        130
+      ],
+      "lookAt": [
+        5,
+        8,
+        25
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -89,41 +118,45 @@
         "errorMeters": 3,
         "surfaces": {
           "brick": {
-            "graph": "brick_longformat",
             "slot": "wall",
+            "graph": "brick_longformat",
             "roughness": 0.86,
             "metallic": 0
           },
           "pale": {
-            "graph": "stone_limestone",
             "slot": "trim",
+            "graph": "stone_limestone",
             "roughness": 0.8,
             "metallic": 0
           },
           "lead": {
-            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.71,
+            "graph": "metal_painted",
+            "roughness": 0.62,
             "metallic": 0.12
           },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "blue-green entrance glazing",
-            "slot": "window",
-            "roughness": 0.43,
-            "metallic": 0.07
-          },
-          "green": {
-            "localRef": "palette:#ffffff",
-            "name": "roof garden surface",
-            "slot": "roof",
-            "roughness": 0.96,
+          "hull": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9,
             "metallic": 0
           },
           "step": {
-            "graph": "concrete_plain",
             "slot": "foundation",
+            "graph": "concrete_plain",
             "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.1
+          },
+          "lawn": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 1,
             "metallic": 0
           }
         }
@@ -131,25 +164,30 @@
     }
   },
   "size": [
-    201.98365783691406,
-    32.085662841796875,
-    149.2337875366211
+    224.22784423828125,
+    38.380008697509766,
+    154.19717025756836
   ],
   "actualBounds": {
     "min": [
-      -107.76634216308594,
-      0,
-      -91.7337875366211
+      -95.07325744628906,
+      -3,
+      -49.71799087524414
     ],
     "max": [
-      94.21731567382812,
-      32.085662841796875,
-      57.5
+      129.1545867919922,
+      35.380008697509766,
+      104.47917938232422
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -170,10 +208,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9120,
-    "vertices": 17804,
-    "materials": 6,
-    "bytes": 754020,
-    "sha256": "sha256:d88a69a6dbd8c8fe173b3d8bda515cdecfe8a63c0990709f668f69bc07ceddc6"
+    "triangles": 16000,
+    "vertices": 41262,
+    "materials": 7,
+    "bytes": 1681556,
+    "sha256": "sha256:8626bb50900fbbfcfb594708ff1958b6056a7de1c8054b1849b36ab4e1628117"
   }
 }

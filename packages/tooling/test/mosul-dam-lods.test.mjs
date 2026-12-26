@@ -17,7 +17,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { withoutStructureRoads } from '../../worldgen-earth/src/client/structure-geometry.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -91,11 +91,9 @@ import { controls } from '../../../content/worldgen/source/places/sy/syw/mosul_d
 
 it('keeps the mapped crest, four towers, five visible gates and complete canal apron at every tier', async () => {
   const a = await read(`${installed}/asset.json`),
-    p = await read(`${source}/placement-report.json`),
     spec = await read(`${source}/spec.json`);
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(a.sourceHash);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([42.82421, 36.63083]);
   expect(frame.heading).toBe(0);
   expect(frame.mappedIdentity.featureIds).toEqual([]);

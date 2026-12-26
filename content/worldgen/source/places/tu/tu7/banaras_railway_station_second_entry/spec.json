@@ -2,43 +2,46 @@
   "id": "banaras_railway_station_second_entry",
   "assetId": "molen.worldgen.structure.banaras_railway_station_second_entry",
   "title": "Banaras Railway Station Second Entry",
-  "category": "railway station headhouse",
+  "category": "railway station",
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 82.97222,
-    "latitude": 25.28472
+    "longitude": 82.9710387,
+    "latitude": 25.2992151
   },
-  "visualBrief": "The modern second-entry building has a warm red-brown frontage and pale columns around broad glazing. A curved concourse roof rises behind the entry and its quieter side structures.",
+  "visualBrief": "Entry building beside platform 8: a 200 m range clad in terracotta panels and dark glass. Three great shallow arches rise over the hall in the middle, five smaller arches crown the porch in front of it, the beam of the porch carries the name in four scripts, and a pale tiered pyramid stands on the roof on either side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the photographed passenger forecourt. Compass heading is pending a verified second-entrance outline.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z looks west over the forecourt; +X runs south along the platforms.",
+    "origin": "Middle of the mapped range, forecourt at zero"
   },
   "sourceFacts": {
-    "secondEntryUpgradeYear": 2019,
-    "reportedNewBuildingAreaSquareMeters": 3600
+    "lengthMeters": 201,
+    "greatArches": 3,
+    "porchBays": 5,
+    "roofPyramids": 2,
+    "platform": 8
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://ner.indianrailways.gov.in/uploads/files/1628600334563-Banaras%20Manduadih.pdf",
-    "https://timesofindia.indiatimes.com/city/varanasi/manduadih-rly-stn-gets-a-new-look/articleshow/68191435.cms",
-    "https://swarajyamag.com/insta/in-pictures-the-land-of-shiva-goes-regal-modernised-manduadih-may-soon-be-renamed-banaras-railway-station",
-    "https://en.wikipedia.org/wiki/Banaras_railway_station",
-    "https://whc.unesco.org/en/tentativelists/6526",
-    "https://whc.unesco.org/en/list/927/maps/"
+    "https://www.openstreetmap.org/way/813153071",
+    "https://commons.wikimedia.org/wiki/File:Banaras_railwaystation_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Banaras_railwaystation_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Banaras_railwaystation_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Manduadih_Railway_Station_at_night.jpg",
+    "https://www.indiancementreview.com/projects/swanky-station"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      82.97222,
-      25.28472
+      82.9710387,
+      25.2992151
     ],
-    "heading": 0,
+    "heading": -1.76592,
     "groundModelY": 0,
-    "source": "https://www.railopedia.com/stations/banaras",
+    "source": "https://www.openstreetmap.org/way/813153071",
     "sourceDocument": "site-reference.json",
-    "note": "The published Banaras station point locates the rail complex, distinct from Varanasi Junction. Official railway documentation identifies a second entry at platform eight. Confirm that entry’s separate outline, facing and track clearance in native context."
+    "note": "The range fills the mapped strip of way 813153071 beside the westernmost platform. A night photograph shows the sign of platform 8 there and both pyramids above it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,148 +53,186 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cream": {
+          "panel": {
+            "graph": "metal_painted",
             "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.8
+            "roughness": 0.62,
+            "metallic": 0.08
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Dark tinted glass",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0
           },
           "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.84
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.15
-          },
-          "concrete": {
-            "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.86
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "roof": {
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.79
+            "roughness": 0.7,
+            "metallic": 0.12
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "panel": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.62,
+        "metallic": 0.08
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Dark tinted glass",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.7,
+        "metallic": 0.12
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Only the renewed second-entry building and a short approach apron are included. The original entry, development extensions and tracks are outside the model. Height and footprint are photo-informed estimates.",
-    "Native site orientation, contact and surrounding overlap remain pending."
+    "The outer ends beyond the pyramids and the platform side are not shown in open photographs; they are plain clad walls by rule.",
+    "Heights are read from one photograph and may be off by about a meter.",
+    "The station building on the other side of the tracks, with the dome, is not part of this model."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "arched-front",
       "position": [
-        86,
-        35,
-        104
+        2.5,
+        1.7,
+        38
       ],
       "lookAt": [
-        0,
-        9,
-        3
-      ],
-      "fov": 43
-    },
-    {
-      "name": "Opposite aerial view",
-      "position": [
-        -89,
-        52,
-        88
-      ],
-      "lookAt": [
-        0,
-        9,
+        1,
+        6,
         0
       ],
-      "fov": 42
+      "fov": 52
     },
     {
-      "name": "Facade and footing",
+      "name": "porch-and-name",
       "position": [
-        27,
-        10,
-        61
+        -9,
+        2,
+        30
       ],
       "lookAt": [
-        0,
-        9,
-        16
+        -4,
+        5.6,
+        0
       ],
-      "fov": 45
+      "fov": 36
+    },
+    {
+      "name": "whole-range-from-the-southwest",
+      "position": [
+        95,
+        34,
+        90
+      ],
+      "lookAt": [
+        6,
+        6,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "platform-side",
+      "position": [
+        -62,
+        26,
+        -60
+      ],
+      "lookAt": [
+        2,
+        7,
+        0
+      ],
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    100,
-    20.30997009575367,
-    50.10499954223633
+    201.0399932861328,
+    30.600000023841858,
+    26.389999389648438
   ],
   "actualBounds": {
     "min": [
-      -50,
-      -0.20000000298023224,
-      -23
+      -100.5199966430664,
+      -1.600000023841858,
+      -8.649999618530273
     ],
     "max": [
-      50,
-      20.109970092773438,
-      27.104999542236328
+      100.5199966430664,
+      29,
+      17.739999771118164
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2626,
-    "vertices": 5210,
-    "materials": 6,
-    "bytes": 222872,
-    "sha256": "sha256:ac7907435ab102304ea1f64bb023b2761aff1f52b6fa1a1af02e37e4160e6d74"
+    "triangles": 4498,
+    "vertices": 13494,
+    "materials": 5,
+    "bytes": 543036,
+    "sha256": "sha256:0955e9ab03619c7fa436e35ccb27575143a88809ac000c1367f6ccdffc81725d"
   }
 }

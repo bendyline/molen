@@ -1,0 +1,111 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tower_of_the_winds",
+  "inputHash": "sha256:d9b97fa2d3adb2d840b54febbca5707316d0d08e19453f6fa0ace8c206188fa0",
+  "sourceHash": "sha256:4d858161b89d97a16c06d1869b5f5c4a9329a5638a29ddd8e7b436cee9d4c322",
+  "runtimeHash": "sha256:88a3e1b5fe53c809d547bd2803e3dbe09686d547f8773a70aaae34ef0f7ae4be",
+  "placementHash": "sha256:7dd2688142009bf18efbfa4ad55499c6eeb01cad53c88737ce3b3739d005e7e1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tower-of-the-winds",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tower-of-the-winds",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 180,
+    "baseElevation": 73.84,
+    "groundAtAnchor": 74.46,
+    "siteGrades": [],
+    "planM2": 64,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.659,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/11199493",
+          "id": 52776569332741,
+          "areaM2": 97,
+          "covered": 0.66
+        },
+        {
+          "osm": "way/976244073",
+          "id": 35185348332905,
+          "areaM2": 83,
+          "covered": 0.77
+        },
+        {
+          "osm": "way/976244069",
+          "id": 35185348332901,
+          "areaM2": 95,
+          "covered": 0.67
+        },
+        {
+          "osm": "way/976244074",
+          "id": 35185348332906,
+          "areaM2": 72,
+          "covered": 0.84
+        },
+        {
+          "osm": "way/976244068",
+          "id": 35185348332900,
+          "areaM2": 53,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13125962",
+          "id": 52776571259210,
+          "areaM2": 12,
+          "covered": 1
+        },
+        {
+          "osm": "way/976244078",
+          "id": 35185348332910,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/976244076",
+          "id": 35185348332908,
+          "areaM2": 3,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.14,
+      "gapP95": -0.33,
+      "gapMax": -0.28,
+      "zeroMin": -1.29,
+      "zeroP50": -0.69,
+      "zeroMax": 0.17,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 72.91,
+      "groundAtAnchor": 73.28,
+      "gapP50": -0.87,
+      "gapMax": -0.31,
+      "zeroMin": -0.88,
+      "zeroP50": -0.42,
+      "zeroMax": 0.14,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped tower goes with its steps, shaft, roof and porch parts (relation/11199493, 97 m²); the model stands on it with the two porches to the north and the round annex to the south, a little smaller than the mapped steps (overlap 66 %, centres almost together). The mapped agora walls to the south and east stay. Nothing floats: the footing is 0.3 to 1.7 m below the ground all round. On the north, where the two entrances are, the ground is within 0.3 m of the floor; on the south it covers the lowest steps by up to 1.3 m, because the terrain does not show the dug-out hollow around the tower."
+}

@@ -1,30 +1,45 @@
-/** Square glazed library, shaped white textile shade and roof lanterns. */
+/** King Fahad National Library: a glazed square block behind a net of four-cornered fabric sails. */
 import {
-  beam,
+  loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.84 },
-  cloth: { slot: 'roof', graph: 'membrane', roughness: 0.93 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.47, metallic: 0.36 },
+  wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.84, metallic: 0 },
+  cloth: { slot: 'roof', graph: 'metal_painted', roughness: 0.92, metallic: 0 },
+  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.15 },
   glass: {
     slot: 'window',
     localRef: 'palette:#ffffff',
-    name: 'Blue-grey shadow glazing behind textile',
-    roughness: 0.39,
-    metallic: 0.31,
+    name: 'Grey-green glazing behind the sails',
+    roughness: 0.3,
+    metallic: 0.12,
   },
 };
-const stone = rgb('bab5a7'),
-  pale = rgb('d6d2c0'),
-  steel = rgb('aaa99d'),
-  dark = rgb('4e656b'),
-  glass = rgb('688088'),
-  roof = rgb('babbb0');
-const whites = ['e1ded3', 'd6d5c8', 'e5e0d4', 'dcd9cd', 'cdcfc7'].map(rgb);
+const cloth = ['efe8d8', 'e9e1cf', 'f1ebdd', 'e4dcc9'].map(rgb);
+const lining = rgb('c3b69f');
+const netMean = rgb('e8e0cf');
+const steel = rgb('a3a5a2');
+const slab = rgb('b9b6ac');
+const paving = rgb('b7ada0');
+const roof = rgb('cdc8ba');
+const coping = rgb('ddd5c1');
+const glass = rgb('4a5653');
+const pane = rgb('55625f');
+const shed = rgb('8fa0a8');
+const domeGlass = [rgb('7f9896'), rgb('8ca4a1')];
+
+// Mapped outline (way 53447619): 146.2 m along the avenue (x), 138.4 m towards the park (z).
+const X = 73.1;
+const Z = 69.2;
+const DEPTH = 3; // net to glazing
+const NET = 5.5; // lowest cable nodes
+const HALF = 20.5 / 8; // half a sail height; the net is four sails high
+const TOP = NET + 20.5;
+
+const add = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 function tri(out, slot, a, b, c, tint) {
   out.addTriangle(
     slot,
@@ -39,134 +54,280 @@ function tri(out, slot, a, b, c, tint) {
     tint,
   );
 }
-function quad(out, slot, a, b, c, d, tint) {
+function four(out, slot, a, b, c, d, tint) {
   tri(out, slot, a, b, c, tint);
   tri(out, slot, a, c, d, tint);
 }
-function mix(a, b, t) {
-  return a.map((v, i) => v + (b[i] - v) * t);
+function rod(out, slot, a, b, w, tint, cap = false) {
+  const axis = b.map((v, i) => v - a[i]);
+  const len = Math.hypot(...axis);
+  const u = Math.abs(axis[1]) / len > 0.95 ? [1, 0, 0] : [-axis[2], 0, axis[0]];
+  const n = Math.hypot(...u);
+  const s = u.map((v) => (v / n) * (w / 2));
+  const t = [
+    axis[1] * s[2] - axis[2] * s[1],
+    axis[2] * s[0] - axis[0] * s[2],
+    axis[0] * s[1] - axis[1] * s[0],
+  ].map((v) => v / len);
+  const ring = (p) =>
+    [
+      [-1, -1],
+      [-1, 1],
+      [1, 1],
+      [1, -1],
+    ].map(([i, j]) => p.map((v, k) => v + s[k] * i + t[k] * j));
+  const lower = ring(a);
+  const upper = ring(b);
+  const flip =
+    normalFor(lower[0], lower[1], upper[1]).reduce(
+      (sum, v, k) => sum + v * (lower[0][k] + lower[1][k] - 2 * a[k]),
+      0,
+    ) < 0;
+  loft(out, slot, flip ? [upper, lower] : [lower, upper], tint, { cap });
 }
-function elevation(side, p) {
-  const [x, y, z] = p;
-  return [
-    [x, y, z],
-    [z, y, -x],
-    [-x, y, -z],
-    [-z, y, x],
-  ][side];
+
+/** The four façades. at(i, y, back) is a point on the net: i in half modules from the left corner. */
+const sides = [
+  { n: 30, at: (s, y, d) => [-X + s * 2 * X, y, Z - d], inset: X },
+  { n: 28, at: (s, y, d) => [X - d, y, Z - s * 2 * Z], inset: Z },
+  { n: 30, at: (s, y, d) => [X - s * 2 * X, y, -Z + d], inset: X },
+  { n: 28, at: (s, y, d) => [-X + d, y, -Z + s * 2 * Z], inset: Z },
+].map((side) => ({
+  ...side,
+  // Points set back at a corner stay on the corner's diagonal.
+  point(i, y, d) {
+    const m = d / (2 * side.inset);
+    return side.at(Math.min(1 - m, Math.max(m, i / (2 * side.n))), y, d);
+  },
+}));
+
+/** A sail stretched over left, bottom, right (outer nodes) and top (inner node), with sagging edges. */
+function sail(out, corners, detail, tint) {
+  const [l, b, r, t] = corners;
+  const c = [0, 1, 2].map((k) => (l[k] + b[k] + r[k] + t[k]) / 4);
+  const edge = (p, q, s, sag) => {
+    const mid = add(p, q, 0.5);
+    return add(p, q, s).map((v, k) => v + 4 * s * (1 - s) * sag * (c[k] - mid[k]));
+  };
+  if (detail === 2) {
+    const m = [
+      edge(l, b, 0.5, 0.36),
+      edge(b, r, 0.5, 0.36),
+      edge(r, t, 0.5, 0.28),
+      edge(t, l, 0.5, 0.28),
+    ];
+    const faces = [
+      [l, m[0], m[3]],
+      [m[0], b, m[1]],
+      [m[1], r, m[2]],
+      [m[2], t, m[3]],
+      [m[0], m[1], m[2]],
+      [m[0], m[2], m[3]],
+    ];
+    for (const [p, q, s] of faces) {
+      tri(out, 'cloth', p, q, s, tint);
+      tri(out, 'cloth', p, s, q, lining);
+    }
+    return;
+  }
+  const N = 3;
+  const grid = [];
+  for (let u = 0; u <= N; u++)
+    for (let v = 0; v <= N; v++) {
+      const s = u / N;
+      const w = v / N;
+      const e0 = edge(l, b, s, 0.36);
+      const e1 = edge(t, r, s, 0.28);
+      const f0 = edge(l, t, w, 0.28);
+      const f1 = edge(b, r, w, 0.36);
+      grid.push(
+        [0, 1, 2].map(
+          (k) =>
+            (1 - w) * e0[k] +
+            w * e1[k] +
+            (1 - s) * f0[k] +
+            s * f1[k] -
+            ((1 - s) * (1 - w) * l[k] + s * (1 - w) * b[k] + (1 - s) * w * t[k] + s * w * r[k]),
+        ),
+      );
+    }
+  const g = (u, v) => grid[u * (N + 1) + v];
+  for (let u = 0; u < N; u++)
+    for (let v = 0; v < N; v++) {
+      four(out, 'cloth', g(u, v), g(u + 1, v), g(u + 1, v + 1), g(u, v + 1), tint);
+      four(out, 'cloth', g(u, v), g(u, v + 1), g(u + 1, v + 1), g(u + 1, v), lining);
+    }
 }
-function textile(out, detail) {
-  const cells = [8, 13, 19, 22][detail],
-    rows = [2, 3, 3, 4][detail],
-    spacing = 117 / cells;
-  for (let side = 0; side < 4; side++) {
-    const loc = (p) => elevation(side, p);
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cells; col++) {
-        const x = -58.5 + spacing * (col + 0.5);
-        if (side === 0 && row === 0 && Math.abs(x) < 15.4) continue;
-        const y = 4.83 + ((20.82 - 4.83) * (row + 0.32)) / rows;
-        const h = 8.7 / rows,
-          w = spacing * 0.47;
-        const a = loc([x, y + h, 60.26]),
-          b = loc([x - w, y, 61.13]),
-          c = loc([x, y - h, 60.3]),
-          d = loc([x + w, y, 60.79]);
-        const p = loc([x + w * 0.14, y + h * 0.19, 62.84]);
-        for (const [i, l, r] of [
-          [0, a, b],
-          [1, b, c],
-          [2, c, d],
-          [3, d, a],
-        ]) {
-          if (detail < 2) tri(out, 'cloth', l, r, p, whites[(i + row) % 5]);
-          else {
-            const bent = mix(l, r, 0.51).map((v, k) => v + (p[k] - v) * 0.095);
-            tri(out, 'cloth', l, bent, p, whites[(i + row) % 5]);
-            tri(out, 'cloth', bent, r, p, whites[(i + row + 1) % 5]);
+
+function net(out, detail) {
+  for (const { n, point } of sides) {
+    const node = (i, j, d = 0) => point(i, NET + j * HALF, d);
+    for (let j = 0; j <= 8; j++)
+      for (let i = 0; i <= 2 * n; i++) {
+        if ((i + j) % 2 === 0) {
+          // A strut carries each node out from the block; the lowest ones are the stout brackets.
+          if (detail === 3 || j === 0)
+            rod(out, 'trim', node(i, j, DEPTH), node(i, j), j ? 0.16 : 0.3, steel, j === 0);
+          continue;
+        }
+        const tint = cloth[(i * 3 + j * 5) % 4];
+        const left = node(Math.max(0, i - 1), j);
+        const right = node(Math.min(2 * n, i + 1), j);
+        const bottom = j
+          ? node(i, j - 1)
+          : add(left, right, 0.5).map((v, k) => (k === 1 ? v + 0.35 : v));
+        const top = j === 8 ? point(i, TOP + 0.1, DEPTH) : node(i, j + 1, DEPTH - 0.4);
+        if (i === 0 || i === 2 * n) {
+          // Half a sail meets its other half round the corner.
+          const bow = node(i, j, 0.55);
+          const set = i ? [left, bottom, bow] : [bow, bottom, right];
+          const upper = i ? [left, bow, top] : [bow, right, top];
+          for (const [p, q, s] of [set, upper]) {
+            tri(out, 'cloth', p, q, s, tint);
+            tri(out, 'cloth', p, s, q, lining);
           }
-        }
-        if (detail >= 1 && (detail >= 2 || col % 2 === 0)) {
-          const before = loc([x - 0.51 * spacing, y + h * 0.93, 60.02]),
-            after = loc([x + 0.51 * spacing, y - h * 0.93, 60.02]);
-          beam(out, 'trim', before, after, 0.075, 0.085, steel);
-          if (detail === 3) beam(out, 'trim', b, d, 0.056, 0.06, steel);
-        }
+        } else sail(out, [left, bottom, right, top], detail, tint);
       }
-    }
-    if (detail) {
-      const posts = [0, 7, 12, 16][detail];
-      for (let i = 0; i < posts; i++) {
-        const x = -58.4 + (116.8 * i) / (posts - 1);
-        beam(out, 'trim', loc([x, 1.8, 60.22]), loc([x, 23.1, 60.28]), 0.15, 0.15, steel);
-      }
-    }
   }
 }
-function roofline(out, detail) {
-  box(out, 'wall', [-59.86, 20.6, -59.84], [59.86, 22.75, 59.85], roof);
-  const bays = [4, 7, 9, 11][detail];
-  for (let i = 0; i < bays; i++) {
-    const x = -46 + (92 * i) / (bays - 1);
-    if (Math.abs(x) < 9) continue;
-    box(out, 'glass', [x - 1.3, 22.74, -42.7], [x + 1.3, 23.49, 42.4], glass);
-    if (detail >= 2)
-      for (const z of [-37, -19, 2, 21, 38])
-        beam(out, 'trim', [x - 1.4, 23.46, z], [x + 1.4, 23.46, z], 0.12, 0.13, steel);
-  }
-  for (const [x, z] of [
-    [-17, -10],
-    [16, 7],
-  ]) {
-    const a = [x - 5.3, 22.76, z - 9],
-      b = [x + 5.3, 22.76, z - 9],
-      c = [x + 5.3, 22.76, z + 9],
-      d = [x - 5.3, 22.76, z + 9];
-    const p = [x - 1.4, 26, z - 7.5],
-      q = [x - 1.4, 26, z + 7.5];
-    quad(out, 'glass', a, d, q, p, glass);
-    quad(out, 'glass', c, b, p, q, dark);
-    tri(out, 'trim', a, p, b, steel);
-    tri(out, 'trim', c, q, d, steel);
-  }
+
+/** Far levels: the net as a pale wall whose openings are dark lozenges on the same grid. */
+function flatNet(out, step) {
+  box(out, 'cloth', [-X, NET - 0.2, -Z], [X, TOP, Z], netMean);
+  for (const { n, point } of sides)
+    for (let j = step; j <= 8; j += step)
+      for (let i = 0; i <= 2 * n; i += step) {
+        if ((i / step + j / step) % 2) continue;
+        const y = NET + (j - 0.52 * step) * HALF;
+        const a = 0.62 * step;
+        const lo = Math.max(0, i - a);
+        const hi = Math.min(2 * n, i + a);
+        const h = 0.56 * HALF * step;
+        const p = (s, v) => point(s, v, -0.06);
+        if (lo < hi) four(out, 'glass', p(lo, y), p(i, y - h), p(hi, y), p(i, y + h), pane);
+      }
 }
-function library(out, detail) {
-  box(out, 'wall', [-63.5, -0.42, -64.3], [63.7, 0.64, 70], stone);
-  box(out, 'glass', [-59.78, 0.61, -59.78], [59.78, 21.15, 59.78], dark);
-  box(out, 'wall', [-59.88, 9.28, -59.88], [59.88, 9.72, 59.88], steel);
-  box(out, 'wall', [-59.9, 15.12, -59.9], [59.9, 15.53, 59.9], steel);
-  for (const side of [0, 1, 2, 3]) {
-    const n = [4, 7, 11, 16][detail];
-    for (let i = 0; i < n; i++) {
-      const x = -57.8 + (115.6 * i) / (n - 1);
-      beam(
+
+function block(out, detail) {
+  const near = detail >= 2;
+  box(out, 'wall', [-X, -4.6, -Z], [X, 0.12, Z], paving);
+  // Recessed ground floor, columns under the edge, and the block above.
+  box(out, 'glass', [-X + 6.6, 0.1, -Z + 6.6], [X - 6.6, 4.5, Z - 6.6], glass);
+  box(
+    out,
+    'trim',
+    [-X + DEPTH - 0.1, 4.3, -Z + DEPTH - 0.1],
+    [X - DEPTH + 0.1, 5.35, Z - DEPTH + 0.1],
+    steel,
+  );
+  if (near) {
+    box(out, 'glass', [-X + DEPTH, 5.3, -Z + DEPTH], [X - DEPTH, TOP - 0.3, Z - DEPTH], pane);
+    for (const y of [9.6, 14.7, 19.8])
+      box(
         out,
         'trim',
-        elevation(side, [x, 0.65, 60]),
-        elevation(side, [x, 21.4, 60]),
-        0.15,
-        0.17,
-        steel,
+        [-X + DEPTH - 0.08, y, -Z + DEPTH - 0.08],
+        [X - DEPTH + 0.08, y + 0.55, Z - DEPTH + 0.08],
+        slab,
+      );
+  }
+  // The skyline level keeps only the dark recess under the net.
+  for (const { n, point } of detail ? sides : []) {
+    const bays = Math.round((n * 4.9) / (near ? 7.7 : 15.4));
+    for (let k = 0; k <= bays; k++) {
+      const s = 2 * n * (0.026 + (0.948 * k) / bays);
+      const foot = point(s, 0.1, DEPTH + 0.55);
+      if (k < bays) rod(out, 'trim', foot, [foot[0], 4.4, foot[2]], near ? 0.72 : 1.1, steel);
+    }
+    if (detail === 3)
+      for (let k = 1; k < n * 2; k++) {
+        const foot = point(k, 5.3, DEPTH - 0.06);
+        rod(out, 'trim', foot, [foot[0], TOP - 0.4, foot[2]], 0.09, steel);
+      }
+  }
+}
+
+function roofscape(out, detail) {
+  const near = detail >= 2;
+  const e = near ? DEPTH - 0.12 : 0.08;
+  box(out, 'wall', [-X + e, TOP - 0.35, -Z + e], [X - e, TOP + (near ? 0.1 : 0.05), Z - e], roof);
+  for (const { n, point } of sides) {
+    const p = (s, y, d) => point(s * 2 * n, y, d);
+    const y0 = TOP + 0.08;
+    const y1 = TOP + 0.75;
+    four(out, 'cloth', p(0, y0, DEPTH), p(1, y0, DEPTH), p(1, y1, DEPTH), p(0, y1, DEPTH), coping);
+    four(
+      out,
+      'cloth',
+      p(0, y1, DEPTH),
+      p(1, y1, DEPTH),
+      p(1, y1, DEPTH + 0.6),
+      p(0, y1, DEPTH + 0.6),
+      coping,
+    );
+    four(
+      out,
+      'cloth',
+      p(1, y0, DEPTH + 0.6),
+      p(0, y0, DEPTH + 0.6),
+      p(0, y1, DEPTH + 0.6),
+      p(1, y1, DEPTH + 0.6),
+      coping,
+    );
+    // Trestles tie the net back every second module.
+    if (near)
+      for (let k = 2; k < 2 * n; k += 4) {
+        const head = point(k, TOP + 2.6, DEPTH + 1);
+        rod(out, 'trim', point(k, TOP, DEPTH + 1), head, 0.2, steel);
+        if (detail === 3)
+          for (const i of [k - 2, k + 2]) rod(out, 'trim', head, point(i, TOP, 0.1), 0.08, steel);
+      }
+    // Roof lights stand in a row 18 m inside each edge.
+    const count = Math.floor((n - 8) / 2) - 1;
+    for (let k = 0; k <= count; k++) {
+      if (!near && k % 2) continue;
+      const mid = n + (k - count / 2) * 4;
+      const w = near ? 1.5 : 3;
+      const [a, b] = [point(mid - w, TOP, 17.8), point(mid + w, TOP, 20.2)];
+      box(
+        out,
+        'glass',
+        [Math.min(a[0], b[0]), TOP, Math.min(a[2], b[2])],
+        [Math.max(a[0], b[0]), TOP + 3.1, Math.max(a[2], b[2])],
+        shed,
       );
     }
   }
-  textile(out, detail);
-  roofline(out, detail);
-  box(out, 'trim', [-20.5, 3.6, 59.6], [20.5, 4.22, 65.8], pale);
-  box(out, 'glass', [-13.3, 0.66, 59.82], [13.3, 3.79, 60.29], glass);
-  for (let i = 0; i < (detail >= 2 ? 11 : 5); i++) {
-    const n = detail >= 2 ? 11 : 5;
-    const x = -12.8 + (25.6 * i) / (n - 1);
-    beam(out, 'trim', [x, 0.63, 60.36], [x, 3.8, 60.36], 0.12, 0.13, steel);
+  // The dome of the first library, seen over the roof edge.
+  const seg = [12, 16, 24, 32][detail];
+  const rings = [1, 2, 3, 4][detail];
+  const R = 24.3;
+  const base = 9.2;
+  const ring = (k) => {
+    const h = base * Math.sin(((k / (rings + 1)) * Math.PI) / 2);
+    const r = Math.sqrt(R * R - (R - base + h) ** 2);
+    return Array.from({ length: seg }, (_, i) => {
+      const a = (-i / seg) * Math.PI * 2;
+      return [r * Math.cos(a), TOP + h, r * Math.sin(a)];
+    });
+  };
+  for (let k = 0; k < rings; k++) {
+    const [p, q] = [ring(k), ring(k + 1)];
+    for (let i = 0; i < seg; i++) {
+      const j = (i + 1) % seg;
+      four(out, 'glass', p[i], p[j], q[j], q[i], domeGlass[(i + k) % 2]);
+    }
   }
-  for (let i = 0; i < 4; i++)
-    box(
-      out,
-      'wall',
-      [-17.55, 0.12, 69.86 - 1.2 * i],
-      [17.55, 0.21 + 0.16 * i, 71.2 - 1.2 * i],
-      pale,
-    );
+  const last = ring(rings);
+  for (let i = 0; i < seg; i++)
+    tri(out, 'glass', last[i], last[(i + 1) % seg], [0, TOP + base, 0], domeGlass[i % 2]);
+}
+
+function library(out, detail) {
+  block(out, detail);
+  if (detail >= 2) net(out, detail);
+  else flatNet(out, detail ? 1 : 2);
+  roofscape(out, detail);
 }
 export const buildSkyline = (out) => library(out, 0);
 export const buildDistrict = (out) => library(out, 1);

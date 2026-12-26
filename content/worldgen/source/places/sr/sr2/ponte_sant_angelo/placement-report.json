@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ponte_sant_angelo",
-  "inputHash": "sha256:d7045241257fefcbda410de1db27a163d0c3a50445fba189db4b509913540d91",
+  "inputHash": "sha256:5ab3de405a7a394c27140488b1d6a364d76da8a1579421ac6777bd017af56b2e",
+  "sourceHash": "sha256:9108b2c55e91941794f92e0d9d1c5a987c467f6328089db41ea5a0e62b61c75d",
+  "runtimeHash": "sha256:920332db93e00d136fdeef0f06c08f0ac871042292fc11ad987326cc5c5d6faa",
   "placementHash": "sha256:4bdd8ae7019c18ec4ca451d3da426bdbe70653bbbf355d8a854faf9308ba441c",
   "entry": {
     "id": "ponte.sant.angelo",
@@ -159,5 +161,126 @@
     "source": "https://www.openstreetmap.org/way/134399943",
     "note": "Origin at the middle of the bridge, +X to Castel Sant'Angelo. replaceRoads takes the mapped walk over the bridge and its first metres on the quays off and hands the deck's height to the paths beyond. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ponte.sant.angelo",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ponte.sant.angelo",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 93.7,
+    "baseElevation": 7.6,
+    "groundAtAnchor": 10.46,
+    "siteGrades": [
+      "Ponte Sant'Angelo, Rome: castle bank",
+      "Ponte Sant'Angelo, Rome: city bank"
+    ],
+    "planM2": 3375,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395262234,
+        "osm": "way/23173402",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184400181348,
+        "osm": "way/28092516",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184456292657,
+        "osm": "way/84203825",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 64
+      },
+      {
+        "id": 35184548977594,
+        "osm": "way/176888762",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184395185972,
+        "osm": "way/23097140",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184395186081,
+        "osm": "way/23097249",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 44
+      },
+      {
+        "id": 35184602133233,
+        "osm": "way/230044401",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 65
+      },
+      {
+        "id": 35184404655478,
+        "osm": "way/32566646",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184500473979,
+        "osm": "way/128385147",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 58
+      }
+    ],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.5,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.55,
+      "gapP95": 6.01,
+      "gapMax": 7.95,
+      "zeroMin": -12.1,
+      "zeroP50": -3.85,
+      "zeroMax": -1.86,
+      "floatingRimShare": 0.15
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.6,
+      "groundAtAnchor": 10.23,
+      "gapP50": -4.54,
+      "gapMax": 7.95,
+      "zeroMin": -12.1,
+      "zeroP50": -4.21,
+      "zeroMax": -1.86,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The bridge lies along the mapped line from the castle's quay to the city's quay, with all four platforms in the drawn river and both quay walls on the banks. The rim is above the ground only under the open arches, by up to 7.95 m, as it must be. The footway over it is taken over by the model's deck; riverside paths and a ferry line pass under it. There is no mapped building at the place, so the overlap measure is 0 by nature."
 }

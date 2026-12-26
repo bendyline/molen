@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
@@ -68,6 +69,9 @@ spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+if (spec.geographicProposal?.mapGeometrySource === 'map-frame.json') {
+  spec.geographicProposal.mapGeometryHash = hashEvidenceText(await read('map-frame.json'));
+}
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,

@@ -1,0 +1,138 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.de_young_museum",
+  "inputHash": "sha256:31b262a6a90d16a79f8c5f21836200cbd46a7bb8b7499de3b2d19d86819bd3d0",
+  "sourceHash": "sha256:763a39c3d3dcc2108f9c612177898a9d0579484598dff0edf6fcb0580fddc33e",
+  "runtimeHash": "sha256:ce3aeb9d79fa28705590ba7dde18b71d88a83308bc88c43723adc076983676b6",
+  "placementHash": "sha256:a4c579512e222dc5b4d65e0a04e9b8148e94f368e4e370584556cb8d300b27a9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "de.young.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "de.young.museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 42,
+    "baseElevation": 76.27,
+    "groundAtAnchor": 76.27,
+    "siteGrades": [],
+    "planM2": 10302,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.952,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "relation/1652482",
+          "id": 52776559785730,
+          "areaM2": 9759,
+          "covered": 1
+        },
+        {
+          "osm": "way/444230154",
+          "id": 35184816318986,
+          "areaM2": 430,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418972816",
+          "id": 35185791061648,
+          "areaM2": 285,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418750073",
+          "id": 35185790838905,
+          "areaM2": 256,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418750069",
+          "id": 35185790838901,
+          "areaM2": 254,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418750068",
+          "id": 35185790838900,
+          "areaM2": 253,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418750070",
+          "id": 35185790838902,
+          "areaM2": 253,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418750072",
+          "id": 35185790838904,
+          "areaM2": 250,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418750071",
+          "id": 35185790838903,
+          "areaM2": 246,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418972817",
+          "id": 35185791061649,
+          "areaM2": 219,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184381005480,
+        "osm": "way/8916648",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 118
+      },
+      {
+        "id": 35184395955892,
+        "osm": "way/23867060",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.2,
+      "gapP95": 9.91,
+      "gapMax": 32.21,
+      "zeroMin": -1.02,
+      "zeroP50": 0.65,
+      "zeroMax": 6.4,
+      "floatingRimShare": 0.17
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 76.11,
+      "groundAtAnchor": 76.11,
+      "gapP50": -6.15,
+      "gapMax": 30.29,
+      "zeroMin": -3.28,
+      "zeroP50": 0.38,
+      "zeroMax": 6.24,
+      "floatingRimShare": 0.17
+    }
+  },
+  "notes": "The model lies on the mapped museum with an overlap of 0.952 and turned like its long walls, and the generic buildings go, the mapped tower parts included. The marked rim on the plan is the west roof overhang and the top of the leaning tower, which hang free in reality. The concourse side is level with the terrain within about 1 m on the world release; at the rear the foundation reaches 7 m down to the service yard, which lies up to 6.4 m lower. A mapped footway runs 118 m through the plan and is hidden by the building."
+}

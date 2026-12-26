@@ -1,79 +1,62 @@
-/** The pale glass vesica, curving timber profiles and low cathedral plaza. */
+/**
+ * The Cathedral of Christ the Light: two leaning glass shells on a battered concrete base, a pointed
+ * window between them at each end, a roof that folds down to the middle, and the raised plaza.
+ *
+ * Frame: +Z runs south-southeast along the nave to the vestibule, Y = 0 is the ground at the anchor
+ * and the plaza lies at `terraceHeight`. Each shell is a strip of a cone about its own upright axis
+ * on the far side of the nave, so every mullion is a straight meridian that leans in toward the
+ * top. The shells end short of each other; between their ends stands the arch, whose apex lies
+ * further in than its foot, and the roof runs from the shells' high corners down to those apexes.
+ * Sizes come from the mapped outline and from open photographs (reference-rights/open-review.md).
+ */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
+  beam,
   beamPath,
-  chamferedRectangle,
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import {
+  extrude,
+  quad4,
+  rgb,
+  tri,
+  wallFace,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
+const white = 'palette:#ffffff';
 export const surfaces = {
   stone: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.87, metallic: 0 },
   concrete: { slot: 'wall', graph: 'concrete_panel', roughness: 0.78, metallic: 0.04 },
-  timber: {
-    slot: 'trim',
-    localRef: 'palette:#966d43',
-    name: 'Douglas-fir ribs',
-    roughness: 0.7,
-    metallic: 0,
-  },
-  frit: {
+  timber: { slot: 'door', localRef: white, name: 'Timber', roughness: 0.7, metallic: 0 },
+  glass: {
     slot: 'window',
-    localRef: 'palette:#93ac9a',
+    localRef: white,
     name: 'Fritted glazing',
-    roughness: 0.35,
-    metallic: 0.14,
-    alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.86],
+    roughness: 0.32,
+    metallic: 0.12,
   },
-  crown: {
-    slot: 'roof',
-    localRef: 'palette:#668589',
-    name: 'Glazed oculus',
-    roughness: 0.27,
-    metallic: 0.09,
-  },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.63, metallic: 0.18 },
-  entry: {
-    slot: 'door',
-    localRef: 'palette:#565047',
-    name: 'Recessed entrance',
-    roughness: 0.62,
-    metallic: 0.17,
-  },
+  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.18 },
 };
-const glass = [
-  [0.34, 0.48, 0.43],
-  [0.39, 0.51, 0.47],
-  [0.32, 0.44, 0.41],
-  [0.41, 0.52, 0.46],
-  [0.37, 0.48, 0.44],
-];
-const warm = [0.54, 0.34, 0.16],
-  bronze = [0.3, 0.29, 0.23],
-  steel = [0.48, 0.52, 0.49],
-  stone = [0.49, 0.46, 0.4];
-const shape = [
-  [3.1, 16.1, 25.7],
-  [8.0, 19.1, 28.7],
-  [15.0, 21.2, 30.7],
-  [23.0, 21.65, 31.33],
-  [31.0, 21.1, 31.0],
-  [37.4, 19.3, 29.3],
-  [41.0, 17.0, 27.1],
-];
-function lens(w, l, y, t) {
-  const c = (l * l - w * w) / (2 * w);
-  const r = w + c;
-  const side = t < 0.5 ? -1 : 1;
-  const fraction = t < 0.5 ? t * 2 : (1 - t) * 2;
-  const theta = Math.asin(l / r) * (2 * fraction - 1);
-  return [side * (r * Math.cos(theta) - c), y, r * Math.sin(theta)];
-}
-function ring([y, w, l], n, offset = 0) {
-  return Array.from({ length: n }, (_, i) => lens(w + offset, l + offset, y, i / n));
-}
+
+const SHELL = ['84a9a1', '90b5ac', '7b9f98', '9cbdb4', '88aca6'].map(rgb),
+  WINDOW = ['b4d3c5', 'a3c6b7', 'bddacd'].map(rgb),
+  ROOF = ['5f7f7e', '6d8d8a'].map(rgb),
+  DUSK = rgb('4d5f58'), // the glass of the end bays, dark against the timber behind it
+  TIMBER = rgb('8a6440'),
+  DOOR = rgb('a8683a'),
+  CROSS = rgb('6d4b34'),
+  MULLION = rgb('d3dad7'),
+  FIN = rgb('e6e9e8'),
+  RIB = rgb('b7bbb8'),
+  CONCRETE = rgb('a7a297'),
+  CANOPY = rgb('b3aea3'),
+  DARK = rgb('2c3436');
+const stone = rgb('aca598');
+
 function face(out, material, points, color) {
   quad(out, material, points, normalFor(...points.slice(0, 3)), color);
 }
@@ -277,9 +260,12 @@ function podium(out, tier) {
   for (let i = 1; i < pilgrimApproach.length; i++) {
     const [upperLeft, upperRight] = pilgrimApproach[i - 1];
     const [lowerLeft, lowerRight] = pilgrimApproach[i];
-    face(out, 'concrete', [upperRight, upperLeft, lowerLeft, lowerRight], [0.54, 0.51, 0.43]);
+    face(out, 'concrete', [upperRight, upperLeft, lowerLeft, lowerRight], rgb('bdb8aa'));
   }
-  const points = tier === 0 ? deckFooting.filter((_, i) => i % 3 === 0) : deckFooting;
+  // The sampled foot of the wall, carried 2 m down so that it also meets the lower ground of the planet terrain.
+  const points = (tier === 0 ? deckFooting.filter((_, i) => i % 3 === 0) : deckFooting).map(
+    ([x, y, z]) => [x, y - 2, z],
+  );
   for (let i = 0; i < points.length; i++) {
     const bottom = points[i],
       next = points[(i + 1) % points.length];
@@ -291,110 +277,255 @@ function podium(out, tier) {
     );
   }
 }
-function cathedral(out, tier) {
-  const n = tier === 2 ? 52 : tier === 1 ? 26 : 16;
-  const shells = tier === 0 ? [shape[0], shape[2], shape[4], shape[6]] : shape;
-  const levels = shells.map((section) => ring(section, n));
-  podium(out, tier);
-  const base = chamferedRectangle(0, terraceHeight - 0.02, 0, 38, 55.2, 7.2);
-  loft(out, 'concrete', [base, base.map(([x, , z]) => [x, 4.14, z])], [0.57, 0.54, 0.46]);
-  for (let y = 1; y < levels.length; y++) {
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n;
-      const q = [levels[y - 1][i], levels[y - 1][j], levels[y][j], levels[y][i]];
-      const tip = (i + 0.5) % (n / 2);
-      face(
-        out,
-        'frit',
-        q,
-        tip < 1.7 || tip > n / 2 - 1.7 ? [0.47, 0.52, 0.48] : glass[(i * 7 + y) % glass.length],
-      );
-    }
+// Heights above the plaza: the concrete base 4.5 m, the high edge of the glass 36.9 m, the fins
+// 41.45 m (the published 136 ft).
+const BASE_TOP = terraceHeight + 4.5;
+const GLASS_FOOT = BASE_TOP - 0.1;
+const CREST = terraceHeight + 36.9;
+const FIN_TOP = terraceHeight + 41.45;
+/** Half axes of the mapped base, and its batter toward the glass. */
+const BASE = [21.7, 31.3];
+const BATTER = 0.976;
+/** A shell's upright axis across the nave, its radius at the foot, lean, bulge and half angle. */
+const AXIS = 17.6,
+  RADIUS = 38.2,
+  LEAN = 5,
+  BULGE = 0.4,
+  SPAN = Math.asin(27.6 / 38.2);
+/** The end arch: half width and distance out at its foot, and how far its apex draws back in. */
+const ARCH = { half: 6.9, foot: 27.2, recess: 10.4, top: CREST - 4.3 };
+const VALLEY = CREST - 3.7;
+/** Its outline from foot to apex: [height, half width, recess], each as a share. */
+const ARCH_LINE = [
+  [0, 1, 0],
+  [0.2, 0.975, 0.08],
+  [0.415, 0.866, 0.2],
+  [0.56, 0.723, 0.33],
+  [0.71, 0.53, 0.46],
+  [0.86, 0.3, 0.67],
+  [1, 0, 1],
+];
+/** The fold down the middle of the end window stands this far out at its foot. */
+const FOLD_FOOT = 21.4;
+
+const mix = (a, b, t) => a + (b - a) * t;
+const steps = (n) => Array.from({ length: n + 1 }, (_, i) => i / n);
+
+/** A point of a shell: side 1 east, -1 west; angle from abreast (radians, + toward the entry). */
+function shell(side, angle, y, proud = 0) {
+  const t = (y - GLASS_FOOT) / (CREST - GLASS_FOOT);
+  const bulge = t < 1 ? 4 * BULGE * t * (1 - t) : 0;
+  const r = RADIUS - LEAN * t + bulge + proud;
+  return [side * (r * Math.cos(angle) - AXIS), y, r * Math.sin(angle)];
+}
+/** A point of the arch at one end; side 1 or -1, t from foot to apex. */
+function arch(end, side, t) {
+  const k = Math.max(1, ARCH_LINE.findIndex(([h]) => h >= t));
+  const [a, b] = [ARCH_LINE[k - 1], ARCH_LINE[k]];
+  const u = (t - a[0]) / (b[0] - a[0]);
+  return [
+    side * ARCH.half * mix(a[1], b[1], u),
+    mix(GLASS_FOOT, ARCH.top, t),
+    end * (ARCH.foot - ARCH.recess * mix(a[2], b[2], u)),
+  ];
+}
+const apexOut = ARCH.foot - ARCH.recess;
+const fold = (end, t) => [0, mix(GLASS_FOOT, ARCH.top, t), end * mix(FOLD_FOOT, apexOut, t)];
+const valley = (angle) => [0, VALLEY, (apexOut * Math.sin(angle)) / Math.sin(SPAN)];
+
+/** Two triangles over four corners in order round the patch, turned to face `toward`. */
+function patch(out, slot, [a, b, c, d], toward, color) {
+  for (const p of [
+    [a, b, c],
+    [a, c, d],
+  ]) {
+    const n = normalFor(...p);
+    if (!n.every(Number.isFinite)) continue;
+    if (n[0] * toward[0] + n[1] * toward[1] + n[2] * toward[2] < 0) p.reverse();
+    tri(out, slot, ...p, color);
   }
-  const top = shape.at(-1);
-  loft(
-    out,
-    'crown',
-    [ring([40.62, top[1] - 1, top[2] - 1], n), ring([40.82, top[1], top[2]], n)],
-    [0.23, 0.34, 0.33],
-  );
-  const ocular = ring([41.45, top[1] * 0.73, top[2] * 0.83], n);
-  loft(out, 'crown', [ocular.map(([x, , z]) => [x, 40.7, z]), ocular], [0.36, 0.56, 0.53]);
-  if (tier > 0) {
-    for (let i = -4; i <= 4; i++) {
-      const z = i * 3.55;
-      const w = top[1] * 0.73 * (1 - 0.65 * (z / (top[2] * 0.83)) * (z / (top[2] * 0.83)));
-      beamPath(
+}
+
+/** The two glass shells with their mullions, and the fins that carry the mullions past the edge. */
+function shells(out, tier) {
+  const bays = [8, 12, 36][tier],
+    rows = [2, 5, 10][tier];
+  const angles = steps(bays).map((t) => mix(-SPAN, SPAN, t)),
+    heights = steps(rows).map((t) => mix(GLASS_FOOT, CREST, t));
+  for (const side of [1, -1]) {
+    // A strip on the shell between two angles and two heights, facing out of the nave.
+    const strip = (slot, a0, a1, y0, y1, proud, color) =>
+      patch(
         out,
-        'trim',
+        slot,
         [
-          [-w, 41.44, z],
-          [w, 41.44, z],
+          shell(side, a0, y0, proud),
+          shell(side, a1, y0, proud),
+          shell(side, a1, y1, proud),
+          shell(side, a0, y1, proud),
         ],
-        0.12,
-        0.02,
-        steel,
+        [side * Math.cos((a0 + a1) / 2), 0, Math.sin((a0 + a1) / 2)],
+        color,
       );
-    }
-  }
-  beamPath(out, 'trim', ring([41.16, top[1] + 0.16, top[2] + 0.16], n), 0.36, 0.42, steel, true);
-  const pairs = tier === 0 ? 8 : 26;
-  for (let i = 0; i < pairs; i++) {
-    const t = (i + 0.5) / pairs;
-    const outer = shells.map(([y, w, l]) => lens(w + 0.12, l + 0.12, y, t));
-    beamPath(out, 'timber', outer, tier === 0 ? 0.44 : 0.3, 0.34, warm);
-    if (tier === 2) {
-      const slant = shells.map(([y, w, l], j) =>
-        lens(w + 0.27, l + 0.24, y + 0.02, t + 0.01 * (j / 3 - 1)),
-      );
-      beamPath(out, 'trim', slant, 0.095, 0.14, steel);
-    }
-  }
-  const rows = tier === 2 ? 32 : tier === 1 ? 6 : 0;
-  for (let row = 0; row < rows; row++) {
-    const y = 5.5 + (row * 34.5) / rows;
-    const i = shape.findIndex(([by]) => by > y);
-    const [y1, a, b] = shape[i - 1],
-      [y2, c, d] = shape[i];
-    const u = (y - y1) / (y2 - y1);
-    beamPath(
-      out,
-      row % 8 === 0 ? 'trim' : 'timber',
-      ring([y, a + (c - a) * u, b + (d - b) * u], 26, 0.092),
-      0.13,
-      row % 8 === 0 ? 0.2 : 0.074,
-      row % 8 === 0 ? steel : warm,
-      true,
-    );
-  }
-  const pad0 = chamferedRectangle(-2.7, terraceHeight - 0.02, 33.0, 24.0, 12.9, 2.2);
-  const pad1 = pad0.map(([x, , z]) => [x, 6.11, z]);
-  loft(out, 'concrete', [pad0, pad1], [0.44, 0.43, 0.37]);
-  box(out, 'entry', [-11.12, terraceHeight + 0.01, 39.43], [5.9, 6.05, 39.62], [0.27, 0.25, 0.22]);
-  if (tier === 2) {
-    for (const x of [-10.9, -8.1, -5.3, -2.5, 0.3, 3.1, 5.9])
-      box(out, 'trim', [x - 0.07, terraceHeight + 0.03, 39.62], [x + 0.07, 6.1, 39.76], bronze);
-    for (const y of [8.5, 15.6, 22.6, 29.1, 35.1]) {
-      const i = shape.findIndex(([by]) => by > y);
-      const [y1, , a] = shape[i - 1],
-        [y2, , b] = shape[i];
-      const l = a + ((b - a) * (y - y1)) / (y2 - y1);
-      for (const sign of [-1, 1])
-        beamPath(
-          out,
-          'trim',
-          [
-            [-4.5, y, sign * (l - 4.1)],
-            [0, y, sign * (l + 0.15)],
-            [4.5, y, sign * (l - 4.1)],
-          ],
-          0.12,
-          0.15,
-          steel,
-        );
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < bays; i++)
+        strip('glass', angles[i], angles[i + 1], heights[j], heights[j + 1], 0, SHELL[(i * 7 + j * 3) % 5]);
+    if (tier > 0)
+      for (const y of heights.slice(1, -1))
+        for (let i = 0; i < bays; i++)
+          strip('trim', angles[i], angles[i + 1], y - 0.12, y + 0.12, 0.09, MULLION);
+    if (tier === 2)
+      for (const a of angles)
+        for (let j = 0; j < rows; j += 2)
+          strip('trim', a - 0.0024, a + 0.0024, heights[j], heights[j + 2], 0.05, MULLION);
+    beamPath(out, 'trim', angles.map((a) => shell(side, a, CREST, -0.1)), 0.5, 0.45, RIB);
+    for (const a of angles) {
+      const size = [0.45, 0.34, 0.22][tier];
+      beam(out, 'trim', shell(side, a, CREST - 0.3, 0), shell(side, a, FIN_TOP, 0), size, size, FIN);
     }
   }
 }
-export const buildModel = (out) => cathedral(out, 2);
-export const buildDistrict = (out) => cathedral(out, 1);
-export const buildSkyline = (out) => cathedral(out, 0);
+
+/** One end between the shells: bays of glass over timber louvers, the arch and its folded window. */
+function end(out, at, tier) {
+  const rows = [6, 10, 20][tier];
+  const ts = steps(rows);
+  for (const side of [1, -1]) {
+    const edge = (y) => shell(side, at * SPAN, y);
+    for (let j = 0; j < rows; j++) {
+      const lo = arch(at, side, ts[j]),
+        hi = arch(at, side, ts[j + 1]);
+      if (tier === 0) {
+        patch(out, 'glass', [edge(lo[1]), lo, hi, edge(hi[1])], [0, 0, at], j % 2 ? DUSK : TIMBER);
+        continue;
+      }
+      // Two courses a row: dark glass, then the louver behind it.
+      const m = arch(at, side, mix(ts[j], ts[j + 1], 0.62));
+      patch(out, 'glass', [edge(lo[1]), lo, m, edge(m[1])], [0, 0, at], DUSK);
+      patch(out, 'timber', [edge(m[1]), m, hi, edge(hi[1])], [0, 0, at], TIMBER);
+    }
+    const apex = arch(at, side, 1);
+    patch(out, 'glass', [edge(apex[1]), apex, valley(at * SPAN), edge(CREST)], [0, 0, at], DUSK);
+    // The window folds inward along the middle of the nave.
+    const panes = [1, 2, 4][tier],
+      courses = [3, 5, 10][tier];
+    const pane = (u, t) => {
+      const a = fold(at, t),
+        b = arch(at, side, t);
+      return a.map((v, k) => mix(v, b[k], u));
+    };
+    const facing = [-side * 0.6, 0, at];
+    for (let j = 0; j < courses; j++)
+      for (let i = 0; i < panes; i++) {
+        const [u0, u1, t0, t1] = [i / panes, (i + 1) / panes, j / courses, (j + 1) / courses];
+        const p = [pane(u0, t0), pane(u1, t0), pane(u1, t1), pane(u0, t1)];
+        patch(out, 'glass', p, facing, WINDOW[(i + j * 2 + (side > 0 ? 1 : 0)) % 3]);
+      }
+    if (tier === 2) {
+      const proud = (p) => [p[0] - side * 0.1, p[1], p[2] + at * 0.16];
+      for (let j = 1; j < courses; j++)
+        beam(out, 'trim', proud(pane(0.02, j / courses)), proud(pane(0.98, j / courses)), 0.14, 0.14, RIB);
+      // Slanting rods between the courses.
+      for (let j = 0; j < courses - 2; j++)
+        for (let i = 0; i < panes; i++) {
+          const rod = [pane(i / panes, j / courses), pane((i + 1) / panes, (j + 1) / courses)];
+          beam(out, 'trim', proud(rod[0]), proud(rod[1]), 0.09, 0.09, RIB);
+        }
+    }
+    beamPath(
+      out,
+      'timber',
+      steps(tier === 0 ? 1 : 4).map((t) => edge(mix(GLASS_FOOT, CREST - 0.2, t))),
+      0.5,
+      0.4,
+      TIMBER,
+    );
+    beam(out, 'trim', edge(CREST), valley(at * SPAN), 0.55, 0.5, RIB);
+  }
+  const line = steps(tier === 0 ? 5 : 12);
+  const rib = [
+    ...line.map((t) => arch(at, -1, t)),
+    ...line.slice(0, -1).reverse().map((t) => arch(at, 1, t)),
+  ].map(([x, y, z]) => [x, y, z + at * 0.12]);
+  beamPath(out, 'trim', rib, 0.9, 0.7, RIB);
+}
+
+/** The glass roof: from the high edge of each shell down to the fold over the nave. */
+function roof(out, tier) {
+  const bays = [8, 12, 36][tier];
+  const angles = steps(bays).map((t) => mix(-SPAN, SPAN, t));
+  for (const side of [1, -1])
+    for (let i = 0; i < bays; i++)
+      patch(
+        out,
+        'glass',
+        [
+          shell(side, angles[i], CREST),
+          shell(side, angles[i + 1], CREST),
+          valley(angles[i + 1]),
+          valley(angles[i]),
+        ],
+        [0, 1, 0],
+        ROOF[i % 2],
+      );
+}
+
+/** The mapped front of the vestibule, west to east; it is closed inside the base. */
+const VESTIBULE = [
+  [-9.1, 28.3],
+  [-15.5, 34.7],
+  [-12.2, 37],
+  [-4.8, 39.7],
+  [-1.3, 40],
+  [3.1, 39.5],
+  [7.9, 38.1],
+  [10.5, 36.5],
+  [6.1, 29.7],
+  [4, 26],
+  [-7, 26],
+];
+
+/** The battered concrete base, the vestibule in front of the arch and the cross on its roof. */
+function base(out, tier) {
+  const n = [16, 24, 40][tier];
+  const ring = (y, scale) =>
+    Array.from({ length: n }, (_, i) => {
+      const a = (-2 * Math.PI * i) / n;
+      return [BASE[0] * scale * Math.cos(a), y, BASE[1] * scale * Math.sin(a)];
+    });
+  loft(out, 'concrete', [ring(terraceHeight - 0.05, 1), ring(BASE_TOP, BATTER)], CONCRETE);
+  extrude(out, 'concrete', VESTIBULE, terraceHeight - 0.05, terraceHeight + 5, CANOPY);
+  // Openings on a wall of the vestibule: shares of its length, heights above the plaza.
+  const hole = (i, slot, u0, u1, y0, y1, d, color) => {
+    const F = wallFace(VESTIBULE[i], VESTIBULE[i + 1]);
+    const corner = (u, y) => F.P(u * F.length, terraceHeight + y, d);
+    quad4(out, slot, corner(u0, y0), corner(u1, y0), corner(u1, y1), corner(u0, y1), color);
+  };
+  // The open portal with its timber doors, the long window beside it and a slit further east.
+  hole(2, 'glass', 0.06, 0.94, 0, 4.1, 0.05, DARK);
+  if (tier > 0) for (const u of [0.2, 0.52]) hole(2, 'timber', u, u + 0.27, 0, 3.7, 0.1, DOOR);
+  hole(3, 'glass', 0.12, 1, 0.8, 4, 0.05, DARK);
+  hole(4, 'glass', 0, 0.96, 0.8, 4, 0.05, DARK);
+  if (tier > 0) hole(5, 'glass', 0.72, 0.84, 0.4, 4.1, 0.05, DARK);
+  if (tier > 0) {
+    const post = [-5, terraceHeight + 4.9, 36.6],
+      arm = terraceHeight + 13.7;
+    beam(out, 'timber', post, [post[0], terraceHeight + 16, post[2]], 0.36, 0.36, CROSS);
+    beam(out, 'timber', [post[0] - 3, arm, post[2]], [post[0] + 3, arm, post[2]], 0.34, 0.34, CROSS);
+  }
+}
+
+function cathedral(out, tier) {
+  podium(out, tier);
+  base(out, tier);
+  shells(out, tier);
+  roof(out, tier);
+  for (const at of [1, -1]) end(out, at, tier);
+}
+const level = (tier, maxTriangles) =>
+  layered(outward((out) => cathedral(out, tier), { maxTriangles }), {
+    over: ['stone', 'concrete', 'glass', 'timber', 'trim'],
+  });
+export const buildModel = level(2, 16000);
+export const buildDistrict = level(1, 4000);
+export const buildSkyline = level(0, 1000);

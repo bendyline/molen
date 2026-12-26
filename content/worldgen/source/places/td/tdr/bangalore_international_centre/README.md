@@ -1,7 +1,7 @@
 # Bangalore International Centre
 
-A long three-storey concrete colonnade frames the glazed Domlur frontage, timber doors and balconies beneath a raised solar terrace.
+A three-storey concrete frame of eleven equal bays stands before a glass front on 4th Main Road in Domlur. The back and the ends are concrete above a brick ground storey, and a large solar roof shades the terrace.
 
-The mapped Domlur site includes two door approaches on 4th Main Road. The reviewed roof and door details follow the architect’s plan, section and daylight photographs.
+OpenStreetMap gives the outline, the two doors and the lifts. Published texts give the three storeys, the concrete portals, the glass front and the solar roof. The bay rhythm, the heights and the back are plain rules, because no openly licensed photograph was found.
 
-See [geometry review](geometry-review.md) and [map frame](map-frame.json).
+See [open review](reference-rights/open-review.md), [geometry review](geometry-review.md) and [map frame](map-frame.json).

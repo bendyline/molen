@@ -33,8 +33,9 @@ function prism(o, rings, y0, y1, color = stone, capColor = roofColor, slot = 'st
     for (let i = 0; i < r.length; i++) {
       const a = r[i],
         b = r[(i + 1) % r.length],
-        dx = b[0] - a[0],
-        dz = b[1] - a[1];
+        length = Math.hypot(b[0] - a[0], b[1] - a[1]),
+        dx = (b[0] - a[0]) / length,
+        dz = (b[1] - a[1]) / length;
       quad(
         o,
         slot,
@@ -143,7 +144,7 @@ function pitched(o, a, b, w, eave, rise, detail, lights = true) {
       stone,
     );
   if (!detail || !lights) return;
-  const count = Math.max(1, Math.floor(len / (detail === 1 ? 13 : 6.4)));
+  const count = Math.max(1, Math.floor(len / (detail === 1 ? 18 : 6.4)));
   for (let i = 0; i < count; i++) {
     const t = (i + 0.55) / count,
       x = a[0] + dx * t,
@@ -164,30 +165,167 @@ function pitched(o, a, b, w, eave, rise, detail, lights = true) {
     }
   }
 }
+/**
+ * Heights are metres above the Fairmount Avenue pavement at the gate (27.45 m). Roof lines, widths, walls and towers
+ * follow the United States Geological Survey laser points of 2015 (Delaware Valley, public domain).
+ */
 const wings = [
-  { name: 'Cellblock 1', a: [7, 5], b: [82, 80], w: 21, e: 5.2, r: 4.1 },
-  { name: 'Cellblock 2', a: [11, -1], b: [91, -1], w: 20, e: 5.1, r: 3.9 },
-  { name: 'Cellblock 3 / hospital', a: [10, -17], b: [88, -87], w: 18, e: 7.5, r: 4.4 },
-  { name: 'Cellblock 4', a: [4, -20], b: [5, -94], w: 18, e: 5.4, r: 4 },
-  { name: 'Cellblock 5', a: [-18, -18], b: [-76, -88], w: 23, e: 7.4, r: 4.6 },
-  { name: 'Cellblock 6', a: [-17, -8], b: [-85, -8], w: 22, e: 6.7, r: 4.4 },
-  { name: 'Cellblock 7', a: [-7, 8], b: [-79, 74], w: 22, e: 7.3, r: 4.6 },
+  { name: 'Cellblock 1', a: [26.1, 19.8], b: [82.7, 79.2], w: 22.4, e: 5.6, r: 3.2 },
+  { name: 'Cellblock 2', a: [35, -3.6], b: [91, -2.6], w: 12.6, e: 5.6, r: 2.8 },
+  { name: 'Cellblock 3 / hospital', a: [26.1, -26], b: [88.8, -86.4], w: 12.6, e: 5.7, r: 2.7 },
+  { name: 'Cellblock 4', a: [3.6, -21], b: [5.5, -94], w: 12.6, e: 9.2, r: 3 },
+  { name: 'Cellblock 5', a: [-10.4, -19.1], b: [-76.2, -87.9], w: 12, e: 9.7, r: 2.7 },
+  { name: 'Cellblock 6', a: [-11.5, -4.7], b: [-85, -6.3], w: 12, e: 9.3, r: 2.9 },
+  { name: 'Cellblock 7', a: [-8.6, 7], b: [-78.9, 74.6], w: 14.6, e: 9.6, r: 3.6 },
 ];
 const added = [
-  { a: [8, 12], b: [55, 79], w: 14, e: 4.6, r: 1.8 }, // Cellblock 9
-  { a: [-3, 13], b: [-51, 78], w: 13, e: 4.6, r: 1.8 }, // Cellblock 8
-  { a: [15, 6], b: [86, 31], w: 14, e: 4.6, r: 2.2 }, // Cellblock 10
-  { a: [16, -8], b: [87, -44], w: 14, e: 4.6, r: 2.4 }, // Cellblock 11
-  { a: [17, -15], b: [89, -66], w: 11, e: 5.2, r: 2.3 }, // Cellblock 14
-  { a: [-25, 9], b: [-83, 28], w: 11, e: 6.3, r: 3.5 }, // Cellblock 12
-  { a: [22, 19], b: [87, 51], w: 9, e: 4.8, r: 2.4 }, // Cellblock 13
+  { a: [-0.1, 25.4], b: [55.5, 83.1], w: 15, e: 5.6, r: 1.55 }, // Cellblock 9
+  { a: [5.6, 25.9], b: [-52.8, 81.1], w: 15, e: 5.65, r: 1.4 }, // Cellblock 8
+  { a: [27.7, 6], b: [84.2, 35.2], w: 14.6, e: 5.8, r: 1.5 }, // Cellblock 10
+  { a: [20.3, -8.3], b: [90.5, -44.6], w: 14.6, e: 6, r: 1.2 }, // Cellblock 11
+  { a: [-26.7, 6.9], b: [-81.8, 28.3], w: 14, e: 11.5, r: 0.7 }, // Cellblock 12
+  { a: [-38.3, -80.5], b: [-17.4, -90.2], w: 12.3, e: 11, r: 2.6 }, // Building between Cellblocks 4 and 5
 ];
+/** Flat-roofed blocks [outline, top]. */
+const blocks = [
+  // Cellblock 14, three storeys
+  [
+    [
+      [38.3, -28.3],
+      [44.2, -34],
+      [60.5, -49],
+      [78, -62.5],
+      [92.3, -73.3],
+      [92.3, -59],
+      [85, -52.9],
+      [65.8, -41.6],
+      [48.4, -28.2],
+      [47.5, -23.5],
+      [43.5, -22.5],
+    ],
+    11.7,
+  ],
+  // Raised part of Cellblock 3 and the lower block at its inner end
+  [
+    [
+      [59.7, -72.5],
+      [67.5, -78.3],
+      [80, -67.5],
+      [71.7, -59.2],
+    ],
+    11.75,
+  ],
+  [
+    [
+      [29.2, -48.3],
+      [35.8, -43.7],
+      [19, -26.5],
+      [14.5, -30.5],
+    ],
+    8,
+  ],
+  // Cellblock 15
+  [
+    [
+      [78.7, -30.8],
+      [92, -36.7],
+      [92, -8.3],
+      [78.7, -8.3],
+    ],
+    7.9,
+  ],
+  // Block beside Cellblock 7
+  [
+    [
+      [-87.5, 46.7],
+      [-75.8, 38.3],
+      [-68.3, 45.8],
+      [-80, 55.8],
+    ],
+    7.95,
+  ],
+];
+/** Passages between the hub and the cellblocks [from, to, width, top]. */
+const links = [
+  [[3.4, -9], [3.6, -21.5], 4.6, 13.5],
+  [[0, -8], [-10.8, -19.5], 4.6, 13.4],
+  [[-1.5, -5], [-12, -5], 4.6, 13.5],
+  [[0, -1], [-9, 7.4], 4.6, 13.4],
+  [[3.2, 0], [2.8, 27], 5, 6.9],
+  [[7.5, 1], [27, 20.7], 4.6, 6.8],
+  [[9, -2.5], [28.2, 6.3], 5, 6.95],
+  [[9, -4.5], [36, -3.6], 5, 7],
+  [[9, -6.5], [21, -8.7], 5, 6.85],
+  [[7.5, -9.5], [27, -26.9], 4.6, 6.75],
+];
+/** Flat roofs of the cell yards and later infill between the wings. */
+const infill = 5.4;
+/** Small buildings in the yard: wall top and roof rise of each part that `ridges` returns. */
+const outbuildings = {
+  'buildings/35184447538975': [
+    [11.3, 2.8],
+    [9.3, 2.4],
+  ],
+  'buildings/35185780674594': [[5, 0.2]],
+  'buildings/35184447538972': [[4.5, 0.4]],
+  'buildings/35184447538971': [[4.4, 1.8]],
+  'buildings/35185874880453': [[4.4, 1]],
+};
+/** Ridge lines [from, to, width] that keep the roof of a small outbuilding on its own walls. */
+function ridges(ring) {
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2],
+    far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  if (ring.length === 8) {
+    // The L-shaped building in the north-west yard: a long wing and a short one beside it.
+    const [p0, p1, p2, p3, p4, p5] = ring,
+      t = (p3[0] - p0[0]) / (p1[0] - p0[0]),
+      corner = [p3[0], p0[1] + (p1[1] - p0[1]) * t];
+    return [
+      [mid(p0, corner), mid(p4, p5), far(p0, corner)],
+      [mid(corner, p3), mid(p1, p2), far(corner, p3)],
+    ];
+  }
+  const edges = ring.map((p, i) => [p, ring[(i + 1) % ring.length]]),
+    [a, b] = edges.sort((e, f) => far(f[0], f[1]) - far(e[0], e[1]))[0],
+    length = far(a, b),
+    t = [(b[0] - a[0]) / length, (b[1] - a[1]) / length],
+    along = ring.map((p) => (p[0] - a[0]) * t[0] + (p[1] - a[1]) * t[1]),
+    across = ring.map((p) => (p[1] - a[1]) * t[0] - (p[0] - a[0]) * t[1]),
+    n0 = Math.min(...across),
+    n1 = Math.max(...across),
+    at = (u) => [
+      a[0] + t[0] * u - (t[1] * (n0 + n1)) / 2,
+      a[1] + t[1] * u + (t[0] * (n0 + n1)) / 2,
+    ];
+  return [[at(Math.min(...along)), at(Math.max(...along)), n1 - n0]];
+}
+/** Corners of the outer wall [x, z], its top there, and the tops of the round tower and of the watch box on it. */
 const corners = [
-  [-97.1, 91.3],
-  [99.8, 96.1],
-  [104, -101],
-  [-91.2, -104.4],
+  { at: [-97.1, 91.3], wall: 11.1, drum: 13.9, box: 16.9 },
+  { at: [99.8, 96.1], wall: 11.1, drum: 13.9, box: 16.9 },
+  { at: [104, -101], wall: 12.9, drum: 13.1, box: 16.1 },
+  { at: [-91.2, -104.4], wall: 12.9, drum: 13.1, box: 16 },
 ];
+/** A wall whose foot and top may slope from one end to the other. */
+function slopingWall(o, a, b, foot, top, w, color, slot = 'stone') {
+  const [p, q, r, t] = rect(a, b, w),
+    at = (point, y) => [point[0], y, point[1]],
+    faces = [
+      [at(p, top[0]), at(q, top[0]), at(r, top[1]), at(t, top[1])],
+      [at(p, foot[0]), at(t, foot[1]), at(r, foot[1]), at(q, foot[0])],
+      [at(p, foot[0]), at(p, top[0]), at(t, top[1]), at(t, foot[1])],
+      [at(q, foot[0]), at(r, foot[1]), at(r, top[1]), at(q, top[0])],
+      [at(p, foot[0]), at(q, foot[0]), at(q, top[0]), at(p, top[0])],
+      [at(t, foot[1]), at(t, top[1]), at(r, top[1]), at(r, foot[1])],
+    ],
+    middle = [(a[0] + b[0]) / 2, (foot[0] + foot[1] + top[0] + top[1]) / 4, (a[1] + b[1]) / 2];
+  for (const face of faces) {
+    const n = normalFor(...face),
+      out = n.reduce((sum, v, i) => sum + v * (face[0][i] - middle[i]), 0);
+    if (out < 0) face.reverse();
+    quad(o, slot, face, normalFor(...face), color);
+  }
+}
 function castleBlock(o, x, z, w, d, height, detail) {
   B(o, 'stone', x, -3, z, w, height + 3, d, stone);
   B(o, 'concrete', x, height - 0.4, z, w + 0.5, 0.4, d + 0.5, pale);
@@ -253,10 +391,10 @@ function barbican(o, x, detail) {
       o,
       'stone',
       x + (side * (opening + jamb)) / 2,
-      0,
+      -3,
       (front + back) / 2,
       jamb,
-      height,
+      height + 3,
       front - back,
       weather,
     );
@@ -345,17 +483,40 @@ function barbican(o, x, detail) {
 }
 function gatehouse(o, frame, detail) {
   const f = frame.features.find((f) => f.id === 'buildings/35184422281912');
-  if (detail) prism(o, f.rings, -3, 9.5, stone);
-  else B(o, 'stone', 1, -3, 91, 63, 13.5, 12, stone);
+  if (detail) prism(o, f.rings, -3, 3.9, stone);
+  // The two-storey front building; its roof falls from the parapet to the yard side.
+  const back = 85.6,
+    front = 96.6;
+  prism(
+    o,
+    [
+      [
+        [-20.8, back],
+        [22.4, back],
+        [22.4, front],
+        [-20.8, front],
+      ],
+    ],
+    -3,
+    11,
+    stone,
+  );
+  const roof = [
+    [-20.8, 11.05, back],
+    [-20.8, 12.5, front],
+    [22.4, 12.5, front],
+    [22.4, 11.05, back],
+  ];
+  quad(o, 'roof', roof, normalFor(...roof), roofColor);
   // Projecting towers flank the low, crenellated entrance elevation.
   for (const x of [-25.5, 27]) {
-    castleBlock(o, x, 91, 8.2, 12.7, 14.5, detail);
+    castleBlock(o, x, 92.2, 9.4, 10.4, 16.2, detail);
     if (detail)
-      for (const yy of [1.2, 6.2, 11.2])
+      for (const yy of [1.3, 6.9, 12.5])
         for (const dx of [-2, 0, 2])
           planeWindow(o, x + dx, yy, 97.4, 0.7, yy > 10 ? 1.8 : 3.2, 0, 1, detail);
   }
-  bar(o, [-21.5, 96.9], [23, 98], 0, 12.4, 1.2, stone);
+  bar(o, [-21.5, 96.9], [23, 98], -3, 15.4, 1.2, stone);
   if (detail) {
     bar(o, [-22, 96.9], [23, 98], 12.2, 0.45, 1.7, pale, 'concrete');
     for (let i = 0; i < 15; i++) {
@@ -365,7 +526,7 @@ function gatehouse(o, frame, detail) {
     for (const x of [-18, -12, -6, 9, 15, 21])
       planeWindow(o, x, 3.1, 97.55 + ((x + 21.5) / 44.5) * 1.1, 0.85, 6.4, -0.0247, 0.9997, detail);
   }
-  castleBlock(o, 2.3, 85.8, 7.8, 8.6, 22.5, detail);
+  castleBlock(o, 2.3, 85.8, 7.8, 8.6, 23.4, detail);
   if (detail) {
     planeWindow(o, 2.3, 15.3, 90.15, 0.8, 4.8, 0, 1, detail);
     planeWindow(o, 6.25, 15.3, 85.8, 0.8, 4.8, 1, 0, detail);
@@ -398,99 +559,206 @@ function gatehouse(o, frame, detail) {
         B(o, 'metal', x, y, 98.23, half * 2, 0.05, 0.05, pale);
       }
     for (const sign of [-1, 1]) {
-      bar(o, [x + sign * 3, 97.5], [x + sign * 3, 100.2], 0, 12.8, 0.8, weather);
+      bar(o, [x + sign * 3, 97.5], [x + sign * 3, 100.2], -3, 15.8, 0.8, weather);
       beam(o, 'stone', [x + sign * 3, 12.8, 98.5], [x + sign * 3, 14.7, 98.5], 0.65, 0.65, pale);
     }
     for (const sign of [-1, 1])
       beam(o, 'stone', [x + sign * 2.25, 8, 98.9], [x, 10.5, 98.9], 0.4, 0.4, pale);
     barbican(o, x, detail);
-    for (const xx of [-14, 16])
-      for (const zz of [84, 90]) B(o, 'stone', xx, 10, zz, 1.1, 2.3, 1.3, weather);
   } else barbican(o, 1.5, detail);
 }
-function build(o, frame, detail) {
-  if (detail) prism(o, frame.features[0].rings, -3, 4.2, weather);
-  for (const w of wings) {
-    prism(o, [rect(w.a, w.b, w.w)], detail ? 4.1 : -3, w.e, stone);
-    pitched(o, w.a, w.b, w.w + 0.6, w.e, w.r, detail);
-    if (detail > 1) {
-      const dx = w.b[0] - w.a[0],
-        dz = w.b[1] - w.a[1],
-        len = Math.hypot(dx, dz),
-        nx = dz / len,
-        nz = -dx / len,
-        n = Math.floor(len / 4.7);
-      for (let i = 1; i < n; i++)
-        for (const sign of [-1, 1]) {
-          const t = i / n,
-            x = w.a[0] + dx * t + nx * sign * (w.w / 2 + 0.02),
-            z = w.a[1] + dz * t + nz * sign * (w.w / 2 + 0.02);
-          planeWindow(o, x, 1.6, z, 0.65, 1.5, nx * sign, nz * sign, detail === 3 ? 2 : 1);
-        }
-    }
-  }
-  for (const w of added) {
-    prism(o, [rect(w.a, w.b, w.w)], detail ? 4.1 : -3, w.e, weather);
-    pitched(o, w.a, w.b, w.w, w.e, w.r, detail > 1 ? 1 : 0);
-  }
-  // Hub roof and its low surveillance lantern; the tall historic illustration turret is not restored.
-  const hub = radialRing(0, 8.4, 8.4, 8, [-2, -5]).map((p) => [p[0], p[2]]);
-  prism(o, [hub], 4, 9.2, stone);
-  loft(
-    o,
+/** The stone hub with the wooden guard tower on its roof; the tall turret of the historic lithograph is not restored. */
+function hub(o, detail) {
+  const centre = [3.5, -4.6],
+    ring = (y, r) => radialRing(y, r, r, 8, centre, Math.PI / 8),
+    part = (slot, levels, color) =>
+      loft(
+        o,
+        slot,
+        levels.map(([y, r]) => ring(y, r)),
+        color,
+      );
+  part(
+    'stone',
+    [
+      [-3, 7],
+      [11.5, 7],
+    ],
+    stone,
+  );
+  part(
     'roof',
-    [radialRing(9.2, 9, 9, 8, [-2, -5]), radialRing(11.3, 2.7, 2.7, 8, [-2, -5])],
+    [
+      [11.5, 7.35],
+      [11.8, 7.35],
+      [13.2, 2.7],
+    ],
     roofColor,
   );
-  B(o, 'metal', -2, 11.2, -5, 3.5, 0.7, 3.5, weather);
-  if (detail)
-    for (const f of frame.features.slice(1, 7)) {
-      if (f.id === 'buildings/35184422281912') continue;
-      prism(o, f.rings, -3, 5, stone);
-      const r = f.rings[0],
-        min = [0, 1].map((k) => Math.min(...r.map((p) => p[k]))),
-        max = [0, 1].map((k) => Math.max(...r.map((p) => p[k])));
-      pitched(
-        o,
-        [(min[0] + max[0]) / 2, min[1]],
-        [(min[0] + max[0]) / 2, max[1]],
-        max[0] - min[0],
-        5,
-        2,
-        0,
-        false,
-      );
+  if (!detail) {
+    B(o, 'metal', centre[0], 12.5, centre[1], 4, 8.2, 4, weather);
+    return;
+  }
+  part(
+    'metal',
+    [
+      [12.9, 2.27],
+      [17.45, 2.27],
+    ],
+    weather,
+  );
+  part(
+    'metal',
+    [
+      [17.45, 3.45],
+      [17.7, 3.45],
+    ],
+    weather,
+  );
+  part(
+    'metal',
+    [
+      [17.7, 2.15],
+      [18.7, 2.15],
+    ],
+    pale,
+  );
+  part(
+    'glass',
+    [
+      [18.7, 2.08],
+      [20.05, 2.08],
+    ],
+    c.dark,
+  );
+  part(
+    'metal',
+    [
+      [20.05, 2.15],
+      [20.4, 2.15],
+    ],
+    pale,
+  );
+  part(
+    'roof',
+    [
+      [20.4, 2.95],
+      [20.6, 2.95],
+      [21.1, 0.4],
+    ],
+    roofColor,
+  );
+  if (detail < 2) return;
+  const posts = ring(17.7, 3.35),
+    corners = ring(18.7, 2.1);
+  for (let i = 0; i < 8; i++) {
+    const [x, y, z] = posts[i],
+      next = posts[(i + 1) % 8],
+      [u, v, w] = corners[i];
+    beam(o, 'metal', [x, y, z], [x, y + 1, z], 0.08, 0.08, c.dark);
+    beam(o, 'metal', [u, v, w], [u, v + 1.35, w], 0.16, 0.16, pale);
+    for (const h of [0.55, 1])
+      beam(o, 'metal', [x, y + h, z], [next[0], y + h, next[2]], 0.06, 0.06, c.dark);
+  }
+}
+function build(o, frame, detail) {
+  if (detail) prism(o, frame.features[0].rings, -3, infill, weather);
+  for (const w of wings) {
+    prism(o, [rect(w.a, w.b, w.w)], -3, w.e, stone);
+    pitched(o, w.a, w.b, w.w + 0.6, w.e, w.r, detail);
+  }
+  for (const w of added) {
+    prism(o, [rect(w.a, w.b, w.w)], -3, w.e, weather);
+    pitched(o, w.a, w.b, w.w, w.e, w.r, detail > 1 ? 1 : 0);
+  }
+  for (const [ring, top] of blocks) prism(o, [ring], -3, top, weather);
+  for (const [a, b, width, top] of links) {
+    prism(o, [rect(a, b, width)], -3, top, weather);
+    // Only the passages of the two-storey wings have windows; the long walls of the cellblocks are blank.
+    if (detail < 2 || top < 10) continue;
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      t = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+    for (const side of [-1, 1])
+      for (const along of [0.62, 0.84])
+        for (const [y, h] of [
+          [7.1, 1.7],
+          [10.6, 1.5],
+        ])
+          planeWindow(
+            o,
+            a[0] + t[0] * length * along + t[1] * side * (width / 2),
+            y,
+            a[1] + t[1] * length * along - t[0] * side * (width / 2),
+            0.9,
+            h,
+            t[1] * side,
+            -t[0] * side,
+            detail,
+          );
+  }
+  hub(o, detail);
+  // The far level keeps these too: the explorer takes the ground plan that replaces mapped buildings from it.
+  for (const f of frame.features.slice(1, 7)) {
+    if (f.id === 'buildings/35184422281912') continue;
+    const parts = outbuildings[f.id];
+    if (!detail) {
+      const [top, rise] = parts[0];
+      prism(o, f.rings, -3, top + rise / 2, stone);
+      continue;
     }
-  // Separate 30-foot perimeter follows three mapped corner towers; northeast closure is an interpreted continuation.
+    prism(o, f.rings, -3, Math.min(...parts.map(([top]) => top)), stone);
+    ridges(f.rings[0]).forEach(([a, b, width], i) => {
+      const [top, rise] = parts[i];
+      if (i === 0 && parts.length > 1) prism(o, [rect(a, b, width)], -3, top, stone);
+      pitched(o, a, b, width, top, rise, 0, false);
+    });
+  }
+  // The outer wall follows three mapped corner towers; it stays level along the front and rises to the north with the street.
   for (let i = 0; i < 4; i++) {
     const a = corners[i],
-      b = corners[(i + 1) % 4];
-    if (i === 0) {
-      bar(o, a, [-30.5, 92.9], -3, 12.1, 1.8, stone);
-      bar(o, [31.7, 94.6], b, -3, 12.1, 1.8, stone);
-    } else bar(o, a, b, -3, 12.1, 1.8, stone);
-    if (detail && i !== 0) bar(o, a, b, 9.05, 0.3, 2.15, pale, 'concrete');
+      b = corners[(i + 1) % 4],
+      runs =
+        i === 0
+          ? [
+              [a.at, [-30.5, 92.9]],
+              [[31.7, 94.6], b.at],
+            ]
+          : [[a.at, b.at]];
+    for (const [from, to] of runs) {
+      slopingWall(o, from, to, [-3, -3], [a.wall - 0.3, b.wall - 0.3], 1.8, stone);
+      slopingWall(
+        o,
+        from,
+        to,
+        [a.wall - 0.3, b.wall - 0.3],
+        [a.wall, b.wall],
+        detail ? 2.15 : 1.8,
+        pale,
+        'concrete',
+      );
+    }
   }
-  for (const [x, z] of corners) {
-    const n = detail ? 8 : 6;
+  for (const { at, drum, box } of corners) {
+    const n = detail ? 8 : 6,
+      [x, z] = at;
     loft(
       o,
       'stone',
-      [radialRing(-3, 3.75, 3.75, n, [x, z]), radialRing(10.4, 3.75, 3.75, n, [x, z])],
+      [radialRing(-3, 3.75, 3.75, n, at), radialRing(drum - 0.4, 3.75, 3.75, n, at)],
       stone,
     );
     if (detail) {
       loft(
         o,
         'concrete',
-        [radialRing(10.4, 4.1, 4.1, 8, [x, z]), radialRing(10.8, 4.1, 4.1, 8, [x, z])],
+        [radialRing(drum - 0.4, 4.1, 4.1, 8, at), radialRing(drum, 4.1, 4.1, 8, at)],
         pale,
       );
-      B(o, 'brick', x, 10.8, z, 3.6, 3.1, 3.6, 'brick');
-      B(o, 'roof', x, 13.9, z, 4, 0.25, 4, 'dark');
+      B(o, 'brick', x, drum, z, 3.6, box - drum - 0.25, 3.6, 'brick');
+      B(o, 'roof', x, box - 0.25, z, 4, 0.25, 4, 'dark');
       for (const sign of [-1, 1]) {
-        planeWindow(o, x, 11.4, z + sign * 1.82, 2.5, 1.7, 0, sign, detail);
-        planeWindow(o, x + sign * 1.82, 11.4, z, 2.5, 1.7, sign, 0, detail);
+        planeWindow(o, x, drum + 0.6, z + sign * 1.82, 2.5, 1.6, 0, sign, detail);
+        planeWindow(o, x + sign * 1.82, drum + 0.6, z, 2.5, 1.6, sign, 0, detail);
       }
     }
   }
@@ -555,7 +823,7 @@ export const easternStateModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   groundContactBasis:
-    'Fairmount Avenue entry [0,99] defines the 27.45 m Terrarium datum. Preserved coarse host elevations span -1.512113..3.535385 m across the mapped footprint; lower closures extend to -3 m. These are not surveyed pavement levels.',
+    'Fairmount Avenue entry [0,99] defines the 27.45 m Terrarium datum. Preserved coarse host elevations span -1.512113..3.535385 m across the mapped footprint; lower closures extend to -3 m. The yard inside the walls lies about 2.3 m above the entry in the United States Geological Survey bare-ground model (public domain): 29.3 to 30.1 m around the hub and cellblocks, 27.4 m at the gatehouse. Roof, wall and tower heights are given above the entry after its laser points of 2015.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-eastern-state-penitentiary.mjs',
     level: 'skyline',
@@ -567,10 +835,10 @@ export const easternStateModel = {
     },
   },
   limitations: [
-    'Original medium-fi surviving exterior now controlled by four individually inspected original HABS government photographs:1998front/barbican/reverse gate and2003aerial. Earlier CC photographs,museum visitor map and lithograph are excluded as current imagery controls. Not a measured survey or exact2026condition inventory.',
-    'Seven original radial wings, later infill and separate gatehouse are differentiated. Detailed decay, exact skylight counts, hidden roof joins, smaller yard partitions and service fixtures are generalized.',
+    'Original medium-fi surviving exterior now controlled by individually inspected original HABS government photographs:1998front/barbican/reverse gate,1998hub with guard tower and2003aerial. Earlier CC photographs,museum visitor map and lithograph are excluded as current imagery controls. Not a measured survey or exact2026condition inventory.',
+    'Seven original radial wings, later infill and separate gatehouse are differentiated. Detailed decay, exact skylight counts, the windows of the passages at the hub, hidden roof joins, smaller yard partitions and service fixtures are generalized.',
     'The 1855 hero lithograph is rejected as current form evidence; its historic central turret and rows of separate exercise yards are not restored.',
-    'Three mapped corner controls establish the perimeter; northeast corner closure, roof heights and unseen rear details remain photographic interpretations. Ground contact uses coarse host terrain, not surveyed pavement levels.',
+    'Three mapped corner controls and the surveyed northeast corner establish the perimeter. Roof lines, widths and the heights of wings, hub, walls and towers follow the United States Geological Survey laser points of 2015 (public domain); unseen wall details remain photographic interpretations, and the entrance barbican stands about 2.5 m further out than surveyed. Ground contact uses coarse host terrain, not surveyed pavement levels.',
     'No interiors, surrounding streets, temporary visitor attractions or reference-photo textures are included. Research images remain local and are not embedded in runtime packs.',
     'The barbican has real floor,jambs,chamfered lintel,recess and barred gate. It terminates at an opaque inner boundary;cell interiors and a navigable prison passage are excluded. Existing footprint/levels are retained;recess depth,bar spacing,vent/hatch proportions and unseen details are estimates. Monochrome originals do not establish material color.',
   ],

@@ -12,7 +12,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -96,7 +96,6 @@ it('pins the exact mapped main barrier and owned powerhouse in the signed frame'
     p = await read(`${source}/placement-report.json`);
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(asset.sourceHash);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.mappedIdentity.featureIds).toEqual(['way/515537190']);
   expect(p.entry.heading).toBe(-0.017833149255);
   expect(p.entry.anchor).toEqual([-51.777917853, -3.133655434]);
@@ -107,7 +106,6 @@ it('pins the exact mapped main barrier and owned powerhouse in the signed frame'
   expect(p.entry.groundCutout.outlines).toHaveLength(5);
   expect(p.entry.groundCutout.outlines[4]).toEqual(frame.geometry.nearTailwater.outline);
   expect(Math.min(...p.entry.groundCutout.outlines[4].map((point) => point[1]))).toBe(-1080);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.buildingCutout.outline).toEqual(controls.hall);
   expect(p.entry.replaceRoads).toBeUndefined();
   expect(

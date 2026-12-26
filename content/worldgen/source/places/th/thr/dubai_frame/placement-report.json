@@ -1,0 +1,102 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dubai_frame",
+  "inputHash": "sha256:98c23a9834c5e4fe3a02f58767e41262641fd3465391edf5b4472aa639fc8a35",
+  "sourceHash": "sha256:4ed8d4c00ec73a673f8f260c9af0262c5ce9a3015602d57870fac1b79ac1ccce",
+  "runtimeHash": "sha256:85863f882360e22bdbebb2b680c28a0f925870fa8d6075c7752285ecbf4cd869",
+  "placementHash": "sha256:3e4047bbe8b58623f6ab71fb07ae19032c7a567bbbc7d3be816dcbd009c780c7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "dubai.frame",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dubai.frame",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -21.5,
+    "baseElevation": 0,
+    "groundAtAnchor": 2.6,
+    "siteGrades": [
+      "Dubai Frame, park and garden round the frame",
+      "Dubai Frame northeast entrance apron"
+    ],
+    "planM2": 1476,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.977,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/386649647",
+          "id": 35184758738479,
+          "areaM2": 1438,
+          "covered": 1
+        },
+        {
+          "osm": "way/1333261519",
+          "id": 35185705350351,
+          "areaM2": 1395,
+          "covered": 1
+        },
+        {
+          "osm": "way/1333261520",
+          "id": 35185705350352,
+          "areaM2": 848,
+          "covered": 1
+        },
+        {
+          "osm": "way/1333261518",
+          "id": 35185705350350,
+          "areaM2": 273,
+          "covered": 1
+        },
+        {
+          "osm": "way/1333261517",
+          "id": 35185705350349,
+          "areaM2": 270,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279029923",
+          "id": 35185651118755,
+          "areaM2": 43,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.6,
+      "gapP95": -2.59,
+      "gapMax": -2.59,
+      "zeroMin": -2.6,
+      "zeroP50": -2.6,
+      "zeroMax": -2.59,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 2.6,
+      "gapP50": -2.6,
+      "gapMax": -2.59,
+      "zeroMin": -2.6,
+      "zeroP50": -2.6,
+      "zeroMax": -2.59,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers all six mapped buildings of the frame (overlap 0.977, center offset 0 m) and no road runs through it. The new site grade for the park and garden round the frame fills the false pit, and the corrected entry for the northeast entrance apron no longer follows the false elevation data: both feet, the gallery and the vestibule stand in level ground at 2.5 to 2.6 m on both terrains, just under the threshold at 2.63 m. Before, 57 percent of the rim floated, by up to 22.7 m. The walls start at 0 m, so they reach about 2.6 m into the ground along the whole rim."
+}

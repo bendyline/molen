@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.high_museum_of_art_atlanta",
+  "inputHash": "sha256:10bd377ef0bae8f8be24226119eb6fe0ce977ef5fa910a81b80c7dd776df3c2f",
+  "sourceHash": "sha256:719f3ed795b82dcc9a45dc7f2d7280ea1bd97891401b9c150ba03ceeea8702e3",
+  "runtimeHash": "sha256:8eb7464d0ead25ac8db99d311b0efb26a7f2408bdebff9d2ec861f5e682e2204",
+  "placementHash": "sha256:f56098577bbf5d8bd2bdbb5431ff11273ec3537683852f0ac100c0c7422ab91b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "atlanta.high.museum.stent.wing",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "atlanta.high.museum.stent.wing",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 29.2,
+    "baseElevation": 291.78,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 294.18,
+    "siteGrades": [],
+    "planM2": 6923,
+    "footprint": {
+      "mappedIdentity": "way/28961738",
+      "overlapIoU": 0.922,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 2.3,
+      "buildings": [
+        {
+          "osm": "way/28961738",
+          "id": 35184401050570,
+          "areaM2": 6464,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1424891448",
+          "id": 35185796980280,
+          "areaM2": 2225,
+          "covered": 1
+        },
+        {
+          "osm": "way/1453239398",
+          "id": 35185825328230,
+          "areaM2": 2023,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1424891450",
+          "id": 35185796980282,
+          "areaM2": 1013,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424891449",
+          "id": 35185796980281,
+          "areaM2": 638,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424891402",
+          "id": 35185796980234,
+          "areaM2": 372,
+          "covered": 1
+        },
+        {
+          "osm": "way/1453239397",
+          "id": 35185825328229,
+          "areaM2": 158,
+          "covered": 1
+        },
+        {
+          "osm": "way/1453239393",
+          "id": 35185825328225,
+          "areaM2": 74,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424891388",
+          "id": 35185796980220,
+          "areaM2": 54,
+          "covered": 1
+        },
+        {
+          "osm": "way/1453239394",
+          "id": 35185825328226,
+          "areaM2": 66,
+          "covered": 0.5
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185796980250,
+        "osm": "way/1424891418",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 31
+      },
+      {
+        "id": 35184787625155,
+        "osm": "way/415536323",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35185213568505,
+        "osm": "way/841479673",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185796980250,
+        "osm": "way/1424891418",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 15
+      },
+      {
+        "id": 35184787625180,
+        "osm": "way/415536348",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 53
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.85,
+      "gapP95": -1.65,
+      "gapMax": 7.99,
+      "zeroMin": -3.41,
+      "zeroP50": 0.11,
+      "zeroMax": 3.15,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 291.63,
+      "groundAtAnchor": 294.03,
+      "gapP50": -3.05,
+      "gapMax": 9.47,
+      "zeroMin": -3.01,
+      "zeroP50": 1.14,
+      "zeroMax": 4.33,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The museum lies on way 28961738 and the mapped parts around it, with an overlap of 0.92; what lies outside is the ramp, the portal and the granite wall, which the map does not show as buildings. The generic buildings it replaces are all covered. The ground falls several metres toward Peachtree Street and the walls reach below it everywhere; the one red dot is the glass bridge, which hangs free on purpose. Only footpaths and steps cross the plan."
+}

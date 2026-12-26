@@ -9,22 +9,22 @@
     "longitude": 37.67669838,
     "latitude": 55.69351622
   },
-  "visualBrief": "A warm limestone castle entrance with red hipped roofs and a square clock tower fronts an asymmetrical indoor hall. Seven blue skylights follow the promenade behind it.",
+  "visualBrief": "A castle front of pale stone with red pointed roofs, stained glass arches and a tall clock tower opens a broad mall. Behind it seven blue glazed roofs lie in two rings, long side walls carry gates of their own, and the high theme park hall at the rear is ringed by eleven square towers with red caps.",
   "size": [
-    425.47999572753906,
-    80.5,
-    574.2599792480469
+    431.1500015258789,
+    87.4000015258789,
+    580.5
   ],
   "actualBounds": {
     "min": [
-      -313.8399963378906,
-      -5.5,
-      -269.4599914550781
+      -319,
+      -7,
+      -273
     ],
     "max": [
-      111.63999938964844,
-      75,
-      304.79998779296875
+      112.1500015258789,
+      80.4000015258789,
+      307.5
     ]
   },
   "nativeAxes": {
@@ -35,10 +35,10 @@
   },
   "sourceFacts": {
     "openedYear": 2020,
-    "publishedIndoorAreaSquareMetersApprox": 300000,
     "glazedDomeCount": 7,
     "publishedDomeGlazingSquareMetersApprox": 28000,
-    "centralDomeAreaSquareMetersApprox": 8000
+    "centralDomeAreaSquareMetersApprox": 8000,
+    "measuredClockTowerRoofHeightMeters": 74.6
   },
   "sharedSurfaces": [
     {
@@ -73,14 +73,20 @@
     }
   ],
   "referencePages": [
-    "https://dreamisland.ru/en/about",
-    "https://archstr.ru/work/dreamisland-ext/",
-    "https://www.interfax-russia.ru/realty/news/gigantskie-kupola-iz-stekla-nakroyut-park-razvlecheniy-v-nagatinskoy-poyme",
-    "https://blog.idn500.ru/obustroystvo-parkinga-ostrov-mechty/",
+    "https://commons.wikimedia.org/wiki/File:Island_of_Dreams2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Island_of_Dreams1.jpg",
     "https://commons.wikimedia.org/wiki/File:Dream_Island_amusement_park43.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dream_Island_amusement_park44.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dream_Island_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dream_Island_32.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow,_Nagatino_to_South_Port_April_2025_19.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow,_Nagatino_to_South_Port_April_2025_43.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow,_Kozhukhovsky_Bridge,_May_2025_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow,_Dream_Island_-_Bobrovy_Island_April_2025_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow,_Dream_Street_office_redevelopment_Sept_2026_08.jpg",
     "https://www.openstreetmap.org/way/589096510",
-    "https://en.wikipedia.org/wiki/Dream_Island_(amusement_park)",
-    "https://whc.unesco.org/en/statesparties/RU/"
+    "https://www.interfax-russia.ru/realty/news/gigantskie-kupola-iz-stekla-nakroyut-park-razvlecheniy-v-nagatinskoy-poyme",
+    "https://en.wikipedia.org/wiki/Dream_Island_(amusement_park)"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -93,56 +99,72 @@
     "datum": "sea-level",
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/589096510",
-    "note": "The west castle line and irregular indoor hall match the mapped building. The seven glazed modules are spaced by rule along the mapped hall's principal axis behind the entry. The pools, waterfront and outdoor park use separate native context."
+    "note": "The west castle line, the side walls and the hall match the mapped building; the entrance gate stands 6.6 m in front of the mapped line, as in the photographs. The seven glazed roofs stand where two aerial photographs of 2019 show them. The pools, waterfront and outdoor park use separate native context."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Turret sizes and entrance levels are visual fits from the public exterior and native map. Skylight positions and sizes follow a stated rule from the OSM outline and the published dome areas; the hall roof is one flat level.",
-    "The model covers the castle exterior, indoor hall envelope, public entry platform and skylights. The rest of the park uses the native map."
+    "Positions and heights of the castle, the glazed roofs and the roof boxes come from five photographs solved together on the mapped plan, with errors of about 1 m at the front and several meters at the rear hall.",
+    "The two gates and the ranges of the south side follow aerial photographs of 2019; their windows repeat the ones of the north side.",
+    "The stained glass follows the colors and the order of the photographs, not every pane. Roof plant is representative.",
+    "The outdoor park, the hotel site and the fountain square are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "castle-entry",
+      "name": "castle-front",
       "position": [
-        37,
-        11,
-        362
+        0,
+        3,
+        402
       ],
       "lookAt": [
         0,
-        24,
-        299
+        29,
+        300
       ],
-      "fov": 59
+      "fov": 66
     },
     {
-      "name": "glazed-roof-plan",
+      "name": "glazed-roofs",
       "position": [
-        -110,
-        794,
-        115
+        -70,
+        190,
+        470
       ],
       "lookAt": [
-        -110,
-        20,
-        57
+        -62,
+        14,
+        130
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "facade-and-dome-row",
+      "name": "north-side-gate",
       "position": [
-        -175,
-        133,
-        516
-      ],
-      "lookAt": [
-        -35,
-        31,
+        -300,
+        16,
         235
       ],
-      "fov": 53
+      "lookAt": [
+        -160,
+        14,
+        175
+      ],
+      "fov": 58
+    },
+    {
+      "name": "rear-hall-towers",
+      "position": [
+        -470,
+        40,
+        -330
+      ],
+      "lookAt": [
+        -250,
+        16,
+        -190
+      ],
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -177,10 +199,10 @@
       },
       "glaze": {
         "slot": "window",
-        "localRef": "palette:#85a8ba",
-        "name": "blue promenade skylight glass",
-        "roughness": 0.25,
-        "metallic": 0.16
+        "localRef": "palette:#ffffff",
+        "name": "blue glazed promenade roofs",
+        "roughness": 0.22,
+        "metallic": 0.12
       },
       "tiles": {
         "slot": "roof",
@@ -197,7 +219,7 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "vestibule and colored entrance glass",
+        "name": "windows and stained entrance glass",
         "roughness": 0.37,
         "metallic": 0.15
       }
@@ -233,10 +255,10 @@
           },
           "glaze": {
             "slot": "window",
-            "localRef": "palette:#85a8ba",
-            "name": "blue promenade skylight glass",
-            "roughness": 0.25,
-            "metallic": 0.16
+            "localRef": "palette:#ffffff",
+            "name": "blue glazed promenade roofs",
+            "roughness": 0.22,
+            "metallic": 0.12
           },
           "tiles": {
             "slot": "roof",
@@ -253,7 +275,7 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "vestibule and colored entrance glass",
+            "name": "windows and stained entrance glass",
             "roughness": 0.37,
             "metallic": 0.15
           }
@@ -265,10 +287,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7987,
-    "vertices": 16265,
-    "materials": 8,
-    "bytes": 685940,
-    "sha256": "sha256:346ec31b40dce3f07f5ef6a2a2900a9d2d6b8a0bf72000c5c8300bcb00ea5042"
+    "triangles": 15094,
+    "vertices": 35138,
+    "materials": 7,
+    "bytes": 1450260,
+    "sha256": "sha256:94424d743154c1c51e180a9d816cefe30a71ee8f39cc7dca04d2d4ff61ad4549"
   }
 }

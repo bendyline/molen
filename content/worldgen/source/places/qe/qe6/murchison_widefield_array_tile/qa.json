@@ -38,34 +38,19 @@
   },
   "captureReportHash": "sha256:07f9c9e34e9ba0492be00717d29dfcb9fb47ba5a3b9a84201020e7382c83554e",
   "geographicReview": {
+    "inputHash": "sha256:eede52130a2ad8a5ff0707138f9edf81bab1b7d14bec3203113981f2d86b3041",
+    "sourceHash": "sha256:f7a79b73a3d08b23e178ebbb3ccfec9766b9d92313fae29cc41b25c021b948b6",
+    "runtimeHash": "sha256:444ca58982d92383462d0a60fa3aaf625bce00bd26041bc36a95c4e8ef3fefc7",
+    "placementHash": "sha256:6f65de8469586b08a1418faf90c6f80431773f7272ab7b226721f13a9ce63f63",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:2040952a82c42f06a894fe758e4b652211305a4de2bcfe48144f7557941dc909",
-    "mapGeometryHash": "sha256:2c3dddfa73a0072e2e5d397824d97b667395eccae3847d2d62d3f6acb6b4bf32",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:b53e06c8a436c177beaf9280b2c787040d5682c0da5bc0116ad6c52d74bfa645",
-      "descriptorHash": "sha256:1e9fcc65d323825cdf60a46dadb94e5424807ea876118afa0aba9fd531bd9a24",
-      "heightfieldHash": "sha256:fc40d3324c58a9f9254292c6d14fd80ffc382f94e6758e5cc541cc09be388d2b",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 4,
-      "datumElevationMeters": 378.9421,
-      "absoluteHeightRangeMeters": [
-        377.6174,
-        383.3519
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.000053566837323160144,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "murchison-widefield-array-tile",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "All128 originalPhase-I operator Lat/Long southwestcorner rows retain their exact parsed coordinates in distinct placements. Original workbook/cells and explicit southwestcorner note are bound to provenance; laterPhase-II tiles excluded. Cardinal5m envelope is derived from written dimensions, not a surveyed boundary. Original256m129x129 field/16641 values/four rawtiles,datum378.9421m/range377.6174..383.3519m frozen before heights/sections/geometry and unchanged. Personally inspected original unmasked field: complete tile visible; thin screen and supports have approximate grade exposure. ScreenY.06m/elementbottom.16m/top.71m fixed once. No ground cutout/refit or surveyed contact/vertical-registration claim."
+    "report": "placement-report.json",
+    "reportHash": "sha256:84a78b376379245fec8dc3c405ef4159d0101d8ecbd7969777d95d40aaea94b9",
+    "notes": "All 128 placements of the tile were checked, not only this one. Each anchor equals the southwest corner in the operator's own coordinate table saved with the model, and the 5 m screen runs east and north from it. No mapped building or road lies in any of them; the closest two tiles stand 0.6 m apart. The height was read at the southwest corner; it is now read at the middle of the screen, which halves the error on sloping ground. On the published planet terrain the ground is now within 0.13 m of the base under every screen. The screen is an open flat wire mesh without a foundation, 6 cm above the base. On the finer regional terrain, which is uneven at this scale, some tiles have one edge up to 0.47 m above the ground and the opposite one as far below it; eight tiles pass 0.4 m. Raising or tilting them has no source. The facing is the stated cardinal grid."
   },
   "fidelityReview": {
     "target": "medium-fi",

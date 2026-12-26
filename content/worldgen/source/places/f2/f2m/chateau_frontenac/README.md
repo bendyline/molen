@@ -16,8 +16,8 @@ Central tower height follows the 77 m architectural record approximately; offici
 
 Later western ranges are represented by massing; interiors, whole Dufferin promenade, separate kiosks, landscaping and later unverified rooftop changes are excluded.
 
-Independent NRCan DTM retains real southwest rise and river cliff. Small hotel terraces are simplified; runtime terrain may differ. Footprint suppression remains disabled.
+Independent NRCan DTM retains real southwest rise and river cliff. Small hotel terraces are simplified; runtime terrain may differ. The viewer takes the mapped hotel away and shows this model in its place.
 
 No photograph pixels embedded; roof colors preserve the differing copper patina visible in the dated references.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_frontenac`. Add `--check` to verify exact regeneration. 49126 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_frontenac`. Add `--check` to verify exact regeneration. 49156 triangles; 4 materials; no embedded photographs.

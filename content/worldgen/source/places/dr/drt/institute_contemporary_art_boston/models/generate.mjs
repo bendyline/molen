@@ -37,6 +37,8 @@ const {
   limits,
   cameras,
   mapSource,
+  nativeAxes,
+  groundY = 0,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -74,7 +76,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+// Foundations may reach below the ground or the water; nothing hangs above it.
+assert(min[1] <= groundY && min[1] >= groundY - 8);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -112,11 +115,7 @@ await json('spec.json', {
   sourceFacts: facts,
   actualBounds: { min, max },
   size: max.map((value, i) => value - min[i]),
-  nativeAxes: {
-    up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
-  },
+  nativeAxes,
   geometrySource:
     'Original deterministic exterior based on the published dimensions and credited views.',
   materialMethod:
@@ -124,10 +123,10 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
-    groundModelY: 0,
+    groundModelY: groundY,
     source: mapSource,
     note: headingBasis,
   },
@@ -147,6 +146,7 @@ await json('spec.json', {
   fidelityStatus: 'pending',
   limitations: limits,
   qaCameras: cameras,
+  mediumFiContext: { groundY },
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,
@@ -174,7 +174,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [255, 0.2, 255] },
+        transform: { pos: [0, groundY - 0.11, 0], rot: [0, 0, 0, 1], scale: [255, 0.2, 255] },
         renderable: {
           kind: 'primitive',
           ref: 'box',

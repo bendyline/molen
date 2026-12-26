@@ -48,7 +48,11 @@ const GOLD = rgb('e6bf57'),
   OLIVE = rgb('8f9567'),
   RED = rgb('7d4838'),
   DARK = rgb('43302a'),
-  SHADE = rgb('2f4a44');
+  SHADE = rgb('2f4a44'),
+  NICHE = rgb('5e9583'),
+  LACQUER = rgb('97382c'),
+  STUCCO = rgb('e8d8b4'),
+  INK = rgb('2a2624');
 const ROOFS = [GREEN, GREEN, OLIVE, GREEN, RED];
 const HALLS = [[-90.5,23.5,83,17,1.57],
   [-84,-34,33,13,-1.4],
@@ -195,7 +199,9 @@ const PROFILE = [
   [57.6, 7.2, DEEP],
   [58.3, 7.1, BRIGHT],
   [58.5, 6.6, GOLD],
-  [61.3, 6.4, GOLD],
+  [60.1, 6.5, DEEP],
+  [60.8, 6.4, BRIGHT],
+  [61, 6.1, GOLD],
   [62.6, 7, BRIGHT],
   [63.6, 7, DEEP],
   [63.9, 6.2, GOLD],
@@ -240,7 +246,7 @@ function spin(out, [x, z], layers, sides, scale = 1, base = 0, foot = 0) {
   }
 }
 
-const profileOf = (detail) => (detail === 3 ? PROFILE.filter(([y]) => ![36, 36.9, 40, 57.6, 58.3, 55.7, 61.3, 107.4, 108.6, 70.6].includes(y)) : PROFILE.filter(([y]) => KEEP[detail].includes(y)));
+const profileOf = (detail) => (detail === 3 ? PROFILE.filter(([y]) => ![36, 36.9, 40, 107.4, 108.6, 70.6].includes(y)) : PROFILE.filter(([y]) => KEEP[detail].includes(y)));
 
 function stupa(out, detail) {
   // The white plinth and its four bays.
@@ -317,7 +323,7 @@ function stupa(out, detail) {
     for (let i = 0; i < m; i++) {
       const a = (i / m) * 2 * Math.PI;
       const at = (da, y, r) => [r * Math.cos(a + da), y, r * Math.sin(a + da)];
-      tri(out, 'gold', at(0.15, 45, 14.42), at(-0.15, 45, 14.42), at(0, 40.6, 15.55), BRIGHT);
+      tri(out, 'gold', at(0.075, 45, 14.42), at(-0.075, 45, 14.42), at(0, 40.6, 15.55), BRIGHT);
     }
   }
 }
@@ -335,7 +341,7 @@ function zedi(out, [x, , z], y, h, detail, shrine = false, color = GOLD, body = 
     if (detail > 1) {
       if (detail === 3 || h > 12) for (const [nx, nz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
         const F = facade([x + nx * w, z + nz * w], [nz, -nx]);
-        quad4(out, 'dark', F.P(-w * 0.5, y + 0.25, 0.06), F.P(w * 0.5, y + 0.25, 0.06), F.P(w * 0.5, y + h * 0.19, 0.06), F.P(-w * 0.5, y + h * 0.19, 0.06), SHADE);
+        quad4(out, 'dark', F.P(-w * 0.5, y + 0.25, 0.06), F.P(w * 0.5, y + 0.25, 0.06), F.P(w * 0.5, y + h * 0.19, 0.06), F.P(-w * 0.5, y + h * 0.19, 0.06), NICHE);
         if (detail === 3) {
           tri(out, 'gold', F.P(-w * 0.8, y + h * 0.18, 0.3), F.P(w * 0.8, y + h * 0.18, 0.3), F.P(0, y + h * 0.34, 0.3), BRIGHT);
           tri(out, 'gold', F.P(w * 0.8, y + h * 0.18, 0.3), F.P(w * 0.8, y + h * 0.18, -0.1), F.P(0, y + h * 0.34, 0.3), GOLD);
@@ -468,12 +474,12 @@ function roofs(out, F, w, l, eave, detail, color) {
   return top;
 }
 
-function hall(out, [x, z, w, l, turn], index, detail, { height, spire = false, lift = 0 } = {}) {
+function hall(out, [x, z, w, l, turn], index, detail, { height, spire = false, lift = 0, foot = lift - 1 } = {}) {
   const F = facade([x, z], [Math.cos(turn), Math.sin(turn)]);
   const eave = lift + (height ?? 4.2 + Math.min(l, 18) * 0.11);
   const color = ROOFS[index % ROOFS.length];
   const cream = index % 3 !== 1;
-  fbox(out, cream ? 'white' : 'gold', F, -w / 2 + 0.4, w / 2 - 0.4, lift - 1, eave + 0.1, -l / 2 + 0.4, l / 2 - 0.4, cream ? CREAM : DEEP);
+  fbox(out, cream ? 'white' : 'gold', F, -w / 2 + 0.4, w / 2 - 0.4, foot, eave + 0.1, -l / 2 + 0.4, l / 2 - 0.4, cream ? CREAM : DEEP);
   if (detail > 1) {
     // Open bays between gilded columns.
     for (const [G, len] of [
@@ -559,7 +565,8 @@ function stairway(out, { path, gate }, index, detail) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]),
       W = m[2] / 2,
       floor = m[3] + (a[3] - b[3]) * 0.25,
-      low = Math.min(a[3], b[3]) - 5;
+      // The north flank falls faster on some terrains, so its bays share one deep foot.
+      low = index === 3 ? -28 : Math.min(a[3], b[3]) - 5;
     const e0 = floor + 4.4,
       e1 = e0 + Math.min(W, 9) * 0.26,
       e2 = e1 + (detail > 0 ? 1.1 : 0.1),
@@ -611,6 +618,13 @@ function stairway(out, { path, gate }, index, detail) {
         for (const [p, q] of [[[-half - 0.2, e2 - 0.2], [0, e3 + 0.1]], [[0, e3 + 0.1], [half + 0.2, e2 - 0.2]], [[-W - o, e0 - 0.3], [-in1, e1 - 0.1]], [[in1, e1 - 0.1], [W + o, e0 - 0.3]]])
           quad4(out, 'gold', G.P(p[0], p[1], 0.12), G.P(q[0], q[1], 0.12), G.P(q[0], q[1] + 0.9, 0.12), G.P(p[0], p[1] + 0.9, 0.12), BRIGHT);
     }
+    if (detail > 1 && i === n - 1) {
+      // The way in at the foot: a wide dark opening between red lacquered columns.
+      const G = facade([F.P(L, 0, 0)[0], F.P(L, 0, 0)[2]], F.normal.map((v) => -v));
+      const half = W * 0.78;
+      quad4(out, 'dark', G.P(-half, b[3] - 0.2, 0.05), G.P(half, b[3] - 0.2, 0.05), G.P(half, e0 - 0.5, 0.05), G.P(-half, e0 - 0.5, 0.05), DARK);
+      for (const u of [-half, -half * 0.4, half * 0.4, half]) fbox(out, 'gold', G, u - 0.42, u + 0.42, low, e0 + 0.05, 0, 0.85, LACQUER);
+    }
     if (detail > 1 && i % 3 === 1) pyatthat(out, [m[0], m[1]], Math.atan2(F.along[1], F.along[0]), Math.min(9, W * 1.1), e2 + 0.2, Math.min(9, W * 1.1) * 1.75 + 2, 5, detail, GREEN);
   }
   // The gate at the foot, and its pair of chinthe.
@@ -620,15 +634,15 @@ function stairway(out, { path, gate }, index, detail) {
   const turn = Math.atan2(F.along[1], F.along[0]);
   const g = [F.P(gate, 0, 0)[0], F.P(gate, 0, 0)[2]];
   if (detail === 0) return;
-  const top = hall(out, [g[0], g[1], w + 1, 13, turn + Math.PI / 2], 10, detail, { height: 7.4, lift: y });
+  const top = hall(out, [g[0], g[1], w + 1, 13, turn + Math.PI / 2], 10, detail, { height: 7.4, lift: y, foot: y - 7 });
   pyatthat(out, g, turn, 9.5, top - 3.4, 18, 7, detail, GOLD);
   if (detail < 2) return;
   for (const s of [-1, 1]) chinthe(out, facade([F.P(gate + 13, 0, s * (w / 2 - 1))[0], F.P(gate + 13, 0, s * (w / 2 - 1))[2]], F.along), y - 0.3, detail);
 }
 
-/** A seated lion of brick and stucco, nine metres tall, facing +u of its frame. */
+/** A standing lion of brick and stucco, about ten metres tall, facing +u of its frame. */
 function chinthe(out, F, y, detail) {
-  fbox(out, 'white', F, -4, 4, y - 2.5, y + 1, -2.2, 2.2, WHITE);
+  fbox(out, 'white', F, -4, 4, y - 6.5, y + 1, -2.2, 2.2, WHITE);
   const box = (a, b, u, U, v, c = WHITE, top = [0, 0]) => {
     const r = (k, yy) => [F.P(a + top[0] * k, yy, v), F.P(b + top[0] * k + top[1] * k, yy, v), F.P(b + top[0] * k + top[1] * k, yy, -v), F.P(a + top[0] * k, yy, -v)];
     const A = r(0, u),
@@ -637,13 +651,34 @@ function chinthe(out, F, y, detail) {
     fan(out, 'white', B, c);
     fan(out, 'white', A.slice().reverse(), c);
   };
-  box(-3.4, 1.4, y + 1, y + 6.2, 1.7, WHITE, [1.6, -0.4]);
-  box(0.8, 2.6, y + 1, y + 4.6, 1.5, WHITE, [-0.2, 0]);
-  box(-0.6, 2.8, y + 6, y + 9, 1.55, GOLD, [0.1, -0.3]);
+  const face = (u, u2, v, V, p, q, c, slot = 'white') => quad4(out, slot, F.P(u, p, v), F.P(u, p, V), F.P(u2, q, V), F.P(u2, q, v), c);
+  box(-3.4, 1.4, y + 1, y + 6.2, 1.7, STUCCO, [1.6, -0.4]);
+  box(0.8, 2.6, y + 1, y + 4.6, 1.5, STUCCO, [-0.2, 0]);
+  box(-0.6, 2.8, y + 6, y + 9, 1.55, STUCCO, [0.1, -0.3]);
   if (detail === 3) {
-    box(2.2, 3.5, y + 6.2, y + 7.6, 1.05, GOLD);
+    // The mane in gilded rows, the forelegs apart, the open red mouth, the black beard and the crest.
+    for (const [p, q] of [[4.75, 5.15], [5.5, 5.9]]) {
+      const at = (yy) => {
+        const k = (yy - 1) / 5.2,
+          a = -3.46 + 1.6 * k,
+          b = 1.46 + 1.2 * k;
+        return [[a, 1.76], [b, 1.76], [b, -1.76], [a, -1.76]].map(([u, v]) => F.P(u, y + yy, v));
+      };
+      const A = at(p),
+        B = at(q);
+      for (let i = 0; i < 4; i++) quad4(out, 'gold', A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i], GOLD);
+    }
+    box(2.2, 3.5, y + 6.2, y + 7.7, 1.05, STUCCO);
+    box(2.3, 3.1, y + 3.7, y + 6.25, 0.6, INK, [0, 0.2]);
+    face(2.65, 2.53, 0.4, -0.4, y + 1.05, y + 3.2, INK, 'dark');
+    face(3.55, 3.55, 0.85, -0.85, y + 6.45, y + 7.3, LACQUER);
+    face(3.55, 3.55, 0.85, -0.85, y + 7.34, y + 7.56, WHITE);
+    for (const v of [-1, 1]) {
+      const e = [F.P(1.5, y + 7.9, v * 1.6), F.P(2.3, y + 7.9, v * 1.6), F.P(2.3, y + 8.6, v * 1.6), F.P(1.5, y + 8.6, v * 1.6)];
+      quad4(out, 'dark', ...(v > 0 ? e : e.reverse()), INK);
+    }
     box(-0.4, 1.8, y + 9, y + 10.4, 0.8, GOLD, [0.4, -1.2]);
-    box(-3.9, -2.9, y + 1, y + 4.4, 0.6, WHITE, [-0.2, 0]);
+    box(-3.9, -2.9, y + 1, y + 4.4, 0.6, GOLD, [-0.2, 0]);
   }
 }
 
@@ -684,7 +719,7 @@ function ringOfStupas(out, detail) {
   const row = [[14, 57.6], [19.4, 57.4], [24.8, 57], [30.4, 56], [35.8, 54.6], [41.2, 53], [46.4, 51]];
   for (const [i, [a, b]] of row.entries())
     for (const [x, z] of i === 6 ? [[48.6, 48.6]] : [[a, b], [b, a]])
-      for (const [s, t] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) if (detail > 1 || i % 3 === 0) zedi(out, [x * s, 0, z * t], 0.35, i % 2 ? 9.6 : 11.6, detail, true, GOLD, i % 3 === 2 ? WHITE : GOLD);
+      for (const [s, t] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) if (detail > 1 || i % 3 === 0) zedi(out, [x * s, 0, z * t], 0.35, i % 2 ? 9.6 : 11.6, detail, true);
   if (detail < 2) return;
   const wall = [[61, 12.5], [60.4, 30], [57.4, 44], [51.8, 51.8], [44, 57.4], [30, 60.4], [12.5, 61]];
   for (const [s, t] of [[1, 1], [1, -1], [-1, 1], [-1, -1]])

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.baron_empain_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.baron_empain_palace",
-    "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15"
+    "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a"
   },
-  "sourceHash": "sha256:de7e729c5fe8f497b9821adb44ba38f967547d6d6c9f91db7be765495cc86100",
-  "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:f2ebba0f055322e7c1cfb8688633a072b5bf54f9da870575fc1306affbdea993",
+  "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,93 +42,81 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
-      "bytes": 66772,
-      "gzipBytes": 15797,
-      "triangles": 794,
-      "cpuBytes": 60600,
-      "gpuBytes": 60600,
+      "hash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
+      "bytes": 78860,
+      "gzipBytes": 19883,
+      "triangles": 996,
+      "cpuBytes": 73908,
+      "gpuBytes": 73908,
       "errorMeters": 0.78,
-      "drawCalls": 5
+      "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
-      "bytes": 292068,
-      "gzipBytes": 67837,
-      "triangles": 3756,
-      "cpuBytes": 285876,
-      "gpuBytes": 285876,
+      "hash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
+      "bytes": 306748,
+      "gzipBytes": 68165,
+      "triangles": 3984,
+      "cpuBytes": 300600,
+      "gpuBytes": 300600,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:85250bf169fc0e507685aa5330890b86a04fa2bf49ceb8eb6f7828516f45014c",
-      "bytes": 1070644,
-      "gzipBytes": 230980,
-      "triangles": 13824,
-      "cpuBytes": 1064412,
-      "gpuBytes": 1064412,
+      "hash": "sha256:efb22fa6cfe98e1110840e95882d7776e43b10e63879073a8f70f20e6d2db5a1",
+      "bytes": 1216588,
+      "gzipBytes": 257845,
+      "triangles": 15956,
+      "cpuBytes": 1210368,
+      "gpuBytes": 1210368,
       "errorMeters": 0.16,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
-      "bytes": 1372280,
-      "gzipBytes": 291652,
-      "triangles": 17776,
-      "cpuBytes": 1366044,
-      "gpuBytes": 1366044,
+      "hash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
+      "bytes": 1933836,
+      "gzipBytes": 415179,
+      "triangles": 25456,
+      "cpuBytes": 1927608,
+      "gpuBytes": 1927608,
       "errorMeters": 0.06,
       "drawCalls": 5
     }
   ],
-  "terrainFixture": {
-    "descriptor": {
-      "path": "terrain-ground-review.terrain.json",
-      "hash": "sha256:436aec8ee93948c76d49c0fc92604940e8833beb00426cfd4bb061b427bbac3d"
-    },
-    "heightmap": {
-      "path": "terrain-ground-review.height.png",
-      "hash": "sha256:3075d2d050a75c359c961573990f00eb231f01085d53fd3d0eed0c63a1a0622e"
-    }
-  },
+  "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:598fd7344e968e38719f016423ed1678e134bda7be99b914dd37a4089c2af49a",
+      "hash": "sha256:b492685bbc2a20c775bc40ed21b8d1d51768ea032fbd527439273097041a3c50",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          43.8219,
-          39.9895,
-          74.15700000000001
+          42.72,
+          23.14,
+          73.87
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -129,42 +124,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:962bb87bbada7d0dfb498f810bf1b46025a4bcd9e9cbf53bb6ae98c847bf99c0",
+      "hash": "sha256:4393584e04324cbcf61fdddc6f414b785d40aa6a88983d71112360007cf95cd8",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          43.8219,
-          39.9895,
-          74.15700000000001
+          42.72,
+          23.14,
+          73.87
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -172,42 +171,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b12e6cbcc163ddbca5f816f914b3f8e7af9cb50b27cf9cde183f12ffb56eb15b",
+      "hash": "sha256:25a7f99631665dbcccad291e8d0a1f5fb506646285a85729656ec460fb637588",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          43.8219,
-          39.9895,
-          74.15700000000001
+          42.72,
+          23.14,
+          73.87
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -215,42 +218,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a015475a02d3e38ee8e72a2fd8a70ceb54782f355a0e32f84d6f15ef715a869f",
+      "hash": "sha256:618ce6d8e4a3f44f926fcda0ece9f4a9671d52ebb6bd3cf7e7ab9c6f2c086cdd",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          43.8219,
-          39.9895,
-          74.15700000000001
+          42.72,
+          23.14,
+          73.87
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -258,42 +265,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9836d4a5379d0dc2d17d64ef1fb9e4779c51d528023ed0d95f0607637c807f5d",
+      "hash": "sha256:095022863e21335a8a7bef3165acebb29a471286c60a40f172e5265819af1e59",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 42766,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 10226,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -301,42 +312,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c447529a4e6211979348ee800ff23004a4e1be16d9c897157e6b86f205f9de17",
+      "hash": "sha256:bfa0f3dc396793af265d48f53ef68cdb98c82a1d8bcade85c3c6e5e3d156ee69",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 42766,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 10226,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -344,42 +359,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:193ef87d4c6c040ff1676b590c0191d6cea862c392f03981e66986b9343ceeb2",
+      "hash": "sha256:8cb312425ecb0f8010fa33e0703211dfc022bf4574b4ef22ea0f76a3863bddeb",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 42766,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 10226,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -387,42 +406,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5c78fc7832da2f3c404d2bce4e8e942dc21adce4f2157757fdc4375aa9362a13",
+      "hash": "sha256:95fac9cc1e2c269228c788151de8b47d944bcd77ec062e724b64dccb47b42244",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 42766,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 10226,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -430,42 +453,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:52aa19032e258e9100fdf4962af6c6a74422c3f9cc53c37606c565d6f2b436bb",
+      "hash": "sha256:c931fa38b869f2ecbde1537a492a4f0b4144eb78e5d1815dd6ff80facb81e51d",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 39804,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7238,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          173.7619,
-          105.8495,
-          299.327
+          172.66,
+          89,
+          299.04
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -473,42 +500,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e90d47922b90bcd1e3534936cb88d6400192775b10920e37b1ac9c45ec1909c8",
+      "hash": "sha256:4cdfeac077a2a9f8b698053a2aa602917c23543e59559db780b69dfca854d950",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 39804,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7238,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          173.7619,
-          105.8495,
-          299.327
+          172.66,
+          89,
+          299.04
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -516,42 +547,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f858583fc79898e52bef1fee42a556703a258c34fba7ebab4b392228dd0c551b",
+      "hash": "sha256:084da6dab6850361622e34e934a5752438838feae38eb5fa87424b2eb6ca81bd",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 39804,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7238,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          173.7619,
-          105.8495,
-          299.327
+          172.66,
+          89,
+          299.04
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -559,42 +594,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6d25bdd0fcafdab43d4fc77340656b12fbe0d6432c16d939ce8f263983cc6b8b",
+      "hash": "sha256:d7acd5a883ab5f2067cb2dc229c94a98bffa09a88b03da7ac4399c00bd2c3c7f",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 39804,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7238,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          173.7619,
-          105.8495,
-          299.327
+          172.66,
+          89,
+          299.04
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -602,42 +641,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b074c7d95f6bd0bc1bb833cb84deb4968384fed9894340f184a79465b76fdf83",
+      "hash": "sha256:80161a4e839589dbf54ceda85e550c89c920339b95e2c20dc3a39352fe08a513",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 33564,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 5,
+        "triangles": 998,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          173.7619,
-          105.8495,
-          299.327
+          172.66,
+          89,
+          299.04
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -645,42 +688,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/restored-garden-elevation-and-spire.png",
-      "hash": "sha256:c6b27dddc03f52db41677d7c0281e87e1cfae6e276247d4af000781d1399f1f3",
+      "hash": "sha256:3dd97f08f69a7aec81b5a827453757617a3d269fd42cbbcd09f20b520ed96109",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          2.4,
-          18.2,
-          72
+          -10,
+          15,
+          78
         ],
         "lookAt": [
-          -0.6,
-          14.6,
-          1.6
+          0.4,
+          19.6,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -688,42 +735,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carved-galleries-dome-and-roof-pavilion.png",
-      "hash": "sha256:5afbb6e1be4a18cf4cccf217f4a968bc61b6046b3d6948f29460891b5098a616",
+      "hash": "sha256:a876e4c93c3d37261a7fa3af5da02eecffda02cc4fcc116d52d01a8b5e64e1c5",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          22,
-          19.8,
-          32
+          -17,
+          21,
+          38
         ],
         "lookAt": [
-          1.4,
-          12.5,
-          6.1
+          0.6,
+          13.2,
+          6
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -731,42 +782,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northwest-entrances-and-tower.png",
-      "hash": "sha256:452a1b1e27365f10d86d44330bdc722ea1b640cef246aa92ee98bd95bb6bb5e5",
+      "hash": "sha256:8776e8e642d67f4091342f2ebc62c8c204305eb4bca4b0f238a0fafc8fff21df",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          31,
-          21,
-          -53
+          22,
+          13,
+          -56
         ],
         "lookAt": [
-          -1.3,
-          11.3,
-          -3.7
+          -0.6,
+          17.6,
+          -5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -774,42 +829,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-baron-empain-palace-skyline.png",
-      "hash": "sha256:adab4bd9f765e90566e3fdfcae4011df4d3264fadba3028563d5a8b211087048",
+      "hash": "sha256:a122088c5f34d9d996712a86d2bebbeaf239a0dd5548fffde51085dc8289a353",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 39804,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7238,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          39,
-          34,
-          73
+          40,
+          38,
+          84
         ],
         "lookAt": [
-          -1.8,
-          12.6,
-          1.7
+          -1.2,
+          16.4,
+          0.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -817,42 +876,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-baron-empain-palace-district.png",
-      "hash": "sha256:70deff28305d44b16e13f5ad4e925ac88dcbab393a9257c65f011e531435de10",
+      "hash": "sha256:7e9a115e6949e19e962e9716215f0e6ec6b9f1a1df73aba403dcdbab4ab3f033",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 42766,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 10226,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          39,
-          34,
-          73
+          40,
+          38,
+          84
         ],
         "lookAt": [
-          -1.8,
-          12.6,
-          1.7
+          -1.2,
+          16.4,
+          0.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -860,42 +923,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-baron-empain-palace-street.png",
-      "hash": "sha256:2f9b91748f0b9088808c085f34b9030a948e3969bd2417ddd932405d7a85a2c7",
+      "hash": "sha256:673e30919d94799637b7f4bcec3e4d7e310bbd28a0a14a558f46d325f791df9a",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:85250bf169fc0e507685aa5330890b86a04fa2bf49ceb8eb6f7828516f45014c",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:efb22fa6cfe98e1110840e95882d7776e43b10e63879073a8f70f20e6d2db5a1",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52834,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 22198,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          39,
-          34,
-          73
+          40,
+          38,
+          84
         ],
         "lookAt": [
-          -1.8,
-          12.6,
-          1.7
+          -1.2,
+          16.4,
+          0.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -903,42 +970,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-baron-empain-palace-closeup.png",
-      "hash": "sha256:bb3c44d649ddfdeded95b139497fc7034e6cf5c7fffcc5a14c1f6c3cb660cbbc",
+      "hash": "sha256:00a9d8ca2a93c757d3cf84d1f16ebfe026bab587b67657997a8af5ccc4751715",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          39,
-          34,
-          73
+          40,
+          38,
+          84
         ],
         "lookAt": [
-          -1.8,
-          12.6,
-          1.7
+          -1.2,
+          16.4,
+          0.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -946,42 +1017,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7a99ef815ddd6cde20e4ee1d2c2143ddaebab3e50036d2f52971538109bcd4fa",
+      "hash": "sha256:288538840fad82470e2467f9f60faa22d81bbdab918bc8cebc25876075ae3ad5",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fb4ce58b8c91744d33ddd230413d2053ca7efbdbf4d09dff855a3696b254a3a8",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:4560bbd31b01825b40637ac3b1031634269deaeb7d0969fa619016878b0f60fa",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 39804,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7238,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -989,42 +1064,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c447529a4e6211979348ee800ff23004a4e1be16d9c897157e6b86f205f9de17",
+      "hash": "sha256:bfa0f3dc396793af265d48f53ef68cdb98c82a1d8bcade85c3c6e5e3d156ee69",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:fd7c29241a628355009f47419b84ab9ee9aabbffc61927d4d8864001bcbc750d",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:dd2bfc589ecfad5b1890c8492d2d47624d3c170cbadf642d34d44a6239920bdd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 42766,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 10226,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1032,42 +1111,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:bdf0c297417502655e8bb05fcd6c1d669e8f01425e9ff955bcbb95df128bcc56",
+      "hash": "sha256:fc39af0c91f2048b0929e1d8603ca7463974f076aea37e7aa7f7663c6215b40b",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:85250bf169fc0e507685aa5330890b86a04fa2bf49ceb8eb6f7828516f45014c",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:efb22fa6cfe98e1110840e95882d7776e43b10e63879073a8f70f20e6d2db5a1",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52834,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 22198,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1075,42 +1158,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7287e237da262f270d2b4e7891fbb4ca67f81257001e6a4cda237e91d8323bf2",
+      "hash": "sha256:9cb0df908330149e134a7090ac84de5e806e9e45926aa9e488dcd9d0bff01ce8",
       "state": {
         "assetId": "molen.worldgen.structure.baron_empain_palace",
-        "runtimeHash": "sha256:6c4a29558a026417792976db190f9b66b7c3d89679cef4a4c2b176b687cb4c15",
-        "lodHash": "sha256:3b24691cfdab67d728c204aab8e86cce49560fc1e818e1e14460616bba2ddd32",
+        "runtimeHash": "sha256:8d8e901fa022fe49b764719079b4460ad3695e323a661fa9a6340a90421b931a",
+        "lodHash": "sha256:c2215e04a7a68c82263e7b1eb00a324825b965159631867601295cb2b94dc12f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 56786,
-        "groundY": -7,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/st/stq/baron_empain_palace/terrain-ground-review.height.png"
-        },
+        "drawCalls": 10,
+        "triangles": 31698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          87.4319,
-          72.0295,
-          149.80700000000002
+          86.33,
+          55.18,
+          149.52
         ],
         "lookAt": [
-          1.1019,
-          26.639499999999998,
-          0.287
+          0,
+          9.790000000000001,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1118,13 +1205,20 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.89,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

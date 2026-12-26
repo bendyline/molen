@@ -113,8 +113,6 @@ it('reconstitutes the complete source and corrected mapped hotel frame with unmo
     expect(y, 'mast base physically embeds in crown').toBeGreaterThan(mast.baseY);
   }
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(10);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
   expect(

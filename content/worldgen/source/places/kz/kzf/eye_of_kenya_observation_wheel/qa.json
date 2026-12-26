@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.eye_of_kenya_observation_wheel",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:93486fb61703acc754ca938d63893edeab75b9fdcef2dcbce5b3c88b867a7022",
+  "sourceHash": "sha256:bb904e6b7d416b1dca86f8c966c8e8ec4ec7b7fb4324b6fbbfc1a255c22de45f",
+  "runtimeHash": "sha256:973922cfcd1fea908354187e7f5679c040d4951ee5322e3bfc232afd3c4871c3",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:57510ebc42c8e599c31e02273b2445f4198c67be57e022fe7caf4c056a51c192",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-park.png",
+      "shots/towers-and-drive-units.png",
+      "shots/hub-and-cabins.png"
+    ],
+    "notes": "The view from the park repeats the photograph closely: twenty lattice spokes, four rings of double ties, the front leg in red, white and red on the right, four parallel legs on the left, and red drive units where the rim passes the legs. The cabins hang upright outside the rim on double arms, also at the top, where they come down to the rim. The turntable shows the wheel as a narrow disc between two towers that spread toward the ground."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2727bdc53a0b0d4ad67401e0dafe71b7006fa2b48c9f9af0d02ee2e533261bba",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-park.png",
+      "shots/shared/towers-and-drive-units.png",
+      "shots/shared/hub-and-cabins.png"
+    ],
+    "notes": "The painted parts are clean white and red, and the shaded sides of the legs stay red. The cabins read as dark green cups with gray-green glass above them. The lattice of the spokes stays thin and does not flicker into bands in the stills."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7c00cd84475e8b9c43f93650059338c189d5f3581ed56477d65129da23d15d91",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-park.png",
+      "medium-fi/towers-and-drive-units.png",
+      "medium-fi/hub-and-cabins.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "In the street and block views the red and white legs, the ring of cabins and the spokes are clear at noon and late, and the shadow of the wheel falls on the ground as a thin ring. The skyline level keeps one flat rim, the spokes and all cabins as small dark drops. The transition frames show the same outline in all four levels."
+  },
+  "captureReportHash": "sha256:57510ebc42c8e599c31e02273b2445f4198c67be57e022fe7caf4c056a51c192",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The wheel with rims, spokes, rings, forty cabins, both towers, drive units, boarding deck and footings",
+    "notes": "Height and number of cabins are published, and all proportions were measured in one public-domain photograph. The distance of the outer feet from the wheel comes from perspective and may be 2 m off. The boarding deck is an estimate, because the photograph does not show it."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC0 photograph from Wikimedia Commons, the height and cabin count of the operator, and the OpenStreetMap outline. Pages of the first draft without an open licence were not used for the shape."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:663439d70840030fae0e8755c5358788161dda2d59771e23738e887592f6aabd",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:1be62892a831a0122ea9608e93f9ee5e82cf14b05d58520561bc68f5c885b329",
+        "bytes": 87376,
+        "gzipBytes": 18480,
+        "triangles": 1000,
+        "cpuBytes": 82464,
+        "gpuBytes": 82464,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:5093a66e49dfc06e338dc183083451351c6fd36c14a20669b3aec18cef6b2676",
+        "bytes": 300776,
+        "gzipBytes": 58754,
+        "triangles": 4000,
+        "cpuBytes": 295800,
+        "gpuBytes": 295800,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d13566705e380fb5e7de019f9e8a3ed1a71d38bfa7a1a3b26aa8149ae24567fd",
+        "bytes": 962180,
+        "gzipBytes": 180744,
+        "triangles": 11574,
+        "cpuBytes": 959544,
+        "gpuBytes": 959544,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d13566705e380fb5e7de019f9e8a3ed1a71d38bfa7a1a3b26aa8149ae24567fd",
+        "bytes": 962180,
+        "gzipBytes": 180744,
+        "triangles": 11574,
+        "cpuBytes": 959544,
+        "gpuBytes": 959544,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/from-the-park.png, shots/shared/towers-and-drive-units.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The wheel does not turn.",
+    "The boarding deck and footings are plain estimates.",
+    "The feet stand a few metres outside the mapped rectangle, which covers only the wheel itself."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:93486fb61703acc754ca938d63893edeab75b9fdcef2dcbce5b3c88b867a7022",
+    "sourceHash": "sha256:bb904e6b7d416b1dca86f8c966c8e8ec4ec7b7fb4324b6fbbfc1a255c22de45f",
+    "runtimeHash": "sha256:973922cfcd1fea908354187e7f5679c040d4951ee5322e3bfc232afd3c4871c3",
+    "placementHash": "sha256:d152a349f60f0372608cccc3995ea32534261405d2c132b6ef99614f4f8aac33",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "eye.of.kenya.observation.wheel",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:cd97440ab946a16e29e71072cbfd3ee532a95d2f0fc991e503cb9544e1f8e2e8",
+    "notes": "The disc of the wheel lies along the long side of the mapped rectangle and is centered on it, and the mapped plaza meets the boarding side in the south-southwest. No building stands inside. The ground falls by about 3 m from the east feet to the west feet; the footings reach into it on both terrains. The dots above the ground in the plan are the leaning legs and the outer cabins, which hang in the air as they should."
+  }
+}

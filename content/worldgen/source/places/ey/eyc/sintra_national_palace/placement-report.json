@@ -1,0 +1,111 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sintra_national_palace",
+  "inputHash": "sha256:7db9fcf0dc4bd83c5cd00b33865ab2c887f0900c86a097b027c5ee8143db0110",
+  "sourceHash": "sha256:6d2e16fdf618cf4678fbc3653b39f5e8e23e6d2d580629c8ee0362630f0c3f94",
+  "runtimeHash": "sha256:e7e1df69fe1e67dfb35db9d49bec4b6349acdd21f51b5cd6bb70b1456a76a72c",
+  "placementHash": "sha256:8f881ae8cdc955138362d66a804effc2baae2a6d45a7209019143c59c26467d5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sintra-national-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sintra-national-palace",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 25.5,
+    "baseElevation": 210.55,
+    "groundAtAnchor": 223,
+    "siteGrades": [
+      "Sintra National Palace, terraces and forecourt"
+    ],
+    "planM2": 4547,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.767,
+      "modelOutsideMapped": 0.23,
+      "centroidOffsetM": 3.3,
+      "buildings": [
+        {
+          "osm": "relation/1633002",
+          "id": 52776559766250,
+          "areaM2": 3141,
+          "covered": 1
+        },
+        {
+          "osm": "way/172718762",
+          "id": 35184544807594,
+          "areaM2": 228,
+          "covered": 1
+        },
+        {
+          "osm": "way/172718756",
+          "id": 35184544807588,
+          "areaM2": 63,
+          "covered": 1
+        },
+        {
+          "osm": "way/172718755",
+          "id": 35184544807587,
+          "areaM2": 56,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184523751203,
+        "osm": "way/151662371",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184468605170,
+        "osm": "way/96516338",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 23
+      },
+      {
+        "id": 35184468605237,
+        "osm": "way/96516405",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.06,
+      "gapP95": -0.48,
+      "gapMax": 0.85,
+      "zeroMin": -14.75,
+      "zeroP50": -8.2,
+      "zeroMax": 8.36,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 210.55,
+      "groundAtAnchor": 223,
+      "gapP50": -1.06,
+      "gapMax": 0.85,
+      "zeroMin": -14.75,
+      "zeroP50": -8.2,
+      "zeroMax": 8.36,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The palace stands at a fixed 210.55 m above the sea, the surveyed height of the landing before the arcade, on two new site grades after the July 2024 laser survey. Before, both terrains made a smooth slope of the castle rock and 74 % of the foot hung in the air, by up to 18 m; now the foot stands about 1 m in the ground on both, 1 % of it shows a gap, and those are arches, a light well and the foot of a stair. The mapped palace (relation/1633002) and three small mapped parts beside it (way/172718762, 172718756, 172718755) go near and far; model and outline overlap by 0.77, because the model leaves out courts and small rear buildings. Streets within 115 m moved with the ground, one of them by 18 m, and from there to 190 m the ground runs evenly out to the old one, so the edge of the town there is a transition and no survey."
+}

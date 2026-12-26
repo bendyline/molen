@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bostanli_footbridge_izmir",
+  "inputHash": "sha256:2be9601577a816f3aa45a942d90197e6afcff21b02dd48bc177a1b258df55f0d",
+  "sourceHash": "sha256:8520ae13ceb404d1f6e3ecb61aee1affc8d4bb0bd68914a62508a8df1d661ede",
+  "runtimeHash": "sha256:67d8330db2688af25964c2e245952ce55d4ba4329242cb254d9f48dac28133b4",
+  "placementHash": "sha256:f3270aa260f5ec12f761ae05e471bed576e048129f8b306dbec53cd7c9424e82",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "izmir.bostanli.footbridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "izmir.bostanli.footbridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -24,
+    "baseElevation": 3.73,
+    "groundAtAnchor": 3.36,
+    "siteGrades": [],
+    "planM2": 131,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.87,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.75,
+      "gapP95": 0.88,
+      "gapMax": 0.97,
+      "zeroMin": 0.24,
+      "zeroP50": 0.38,
+      "zeroMax": 0.45,
+      "floatingRimShare": 0.24
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.73,
+      "groundAtAnchor": 3.3,
+      "gapP50": -0.65,
+      "gapMax": 1.04,
+      "zeroMin": 0.01,
+      "zeroP50": 0.46,
+      "zeroMax": 0.56,
+      "floatingRimShare": 0.22
+    }
+  },
+  "notes": "The deck lies along the mapped footpath and spans the mapped creek from bank to bank; both bulkheads and paved approaches stand on the banks. The only parts above the ground are the span over the water. There is no mapped building or road under it, and the walkable deck heights in the record were set to the new surface."
+}

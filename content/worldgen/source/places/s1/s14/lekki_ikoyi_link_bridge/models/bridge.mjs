@@ -9,6 +9,7 @@ import {
   B,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -16,10 +17,14 @@ export const surfaces = {
   deck: { slot: 'trim', graph: 'concrete_plain', roughness: 0.98, metallic: 0 },
 };
 
-const concrete = rgb('d0ccc0');
+const concrete = rgb('c5c1b5');
+const pylonConcrete = rgb('b9b4a6');
 const foundation = rgb('a89f90');
 const walkway = rgb('b6b3a7');
 const metal = rgb('8d9495');
+const stay = rgb('d3d6d4');
+const black = rgb('2c2e2f');
+const white = rgb('dcdcd6');
 const asphalt = rgb('4e5354');
 const stripe = rgb('d2cfc1');
 const tollRoof = rgb('aaaeb0');
@@ -182,20 +187,58 @@ function strip(out, slot, xs, limits, bottom, top, tint) {
   );
 }
 
+/** One flat sheet lying on the deck, facing up. */
+function sheetAlong(out, slot, xs, limits, lift, tint) {
+  for (let i = 1; i < xs.length; i++) {
+    const corner = (x, k) => deckPoint(x, limits(x, between(stations, x)[1])[k], lift);
+    const points = [corner(xs[i - 1], 1), corner(xs[i], 1), corner(xs[i], 0), corner(xs[i - 1], 0)];
+    quad(out, slot, points, normalFor(...points.slice(0, 3)), tint);
+  }
+}
+
 function deck(out, detail) {
   const keep = new Set([
     -323.4, -283, -35, 0, 35, 294, 335, 385, 711, 752, 791, 825, 828, 890, 897.11,
   ]);
   const xs = detail ? stationXs : stationXs.filter((x, i) => keep.has(x) || i % 3 === 0);
-  strip(out, 'concrete', xs, (_x, width) => [-width, width], -2.14, -0.06, concrete);
-  if (!detail) return;
+  if (!detail) {
+    strip(out, 'concrete', xs, (_x, width) => [-width, width], -2.4, -0.06, concrete);
+    sheetAlong(out, 'deck', xs, (_x, width) => [-width + 1.9, width - 1.9], 0.1, asphalt);
+    return;
+  }
+  // The road slab cantilevers over a narrower girder.
+  strip(out, 'concrete', xs, (_x, width) => [-width, width], -0.95, -0.06, concrete);
+  strip(out, 'concrete', xs, (_x, width) => [-width + 2.9, width - 2.9], -2.7, -0.9, concrete);
+  strip(out, 'concrete', xs, () => [-0.26, 0.26], 0.0, 0.8, white);
+  const beside = (side, a, b) => (_x, width) =>
+    side < 0 ? [-width + a, -width + b] : [width - b, width - a];
+  if (detail < 2) {
+    sheetAlong(out, 'deck', xs, (_x, width) => [-width + 1.9, width - 1.9], 0.04, asphalt);
+    for (const side of [-1, 1]) {
+      sheetAlong(out, 'tower', xs, beside(side, 0.3, 1.9), 0.06, walkway);
+      strip(out, 'concrete', xs, beside(side, 0.03, 0.31), -0.05, 1, concrete);
+    }
+    return;
+  }
   strip(out, 'deck', xs, (_x, width) => [-width + 1.9, width - 1.9], -0.063, 0.035, asphalt);
-  strip(out, 'tower', xs, (_x, width) => [-width, -width + 1.92], -0.07, 0.125, walkway);
-  strip(out, 'tower', xs, (_x, width) => [width - 1.92, width], -0.07, 0.125, walkway);
-  strip(out, 'concrete', xs, () => [-0.24, 0.24], 0.035, 0.65, concrete);
-  strip(out, 'trim', xs, (_x, width) => [-width + 0.11, -width + 0.29], 0.113, 0.91, metal);
-  strip(out, 'trim', xs, (_x, width) => [width - 0.29, width - 0.11], 0.113, 0.91, metal);
-  if (detail < 2) return;
+  // Walkways, and the parapet: a low concrete wall with a thick rail above it.
+  for (const side of [-1, 1]) {
+    strip(out, 'tower', xs, beside(side, 0.04, 1.92), -0.07, 0.165, walkway);
+    strip(out, 'concrete', xs, beside(side, 0.08, 0.34), 0.13, 0.62, concrete);
+    strip(out, 'concrete', xs, beside(side, 0.03, 0.31), 0.82, 1.06, concrete);
+  }
+  // Every second length of the median barrier is painted black.
+  for (let x = -321; x < 730; x += 4.4) {
+    const at = (u, offset, lift) => deckPoint(x + u, offset, lift);
+    for (const [a, b, low, high] of [
+      [-0.31, -0.31, 0.08, 0.84],
+      [0.31, 0.31, 0.84, 0.08],
+      [-0.31, 0.31, 0.84, 0.84],
+    ]) {
+      const points = [at(0, a, low), at(2.2, a, low), at(2.2, b, high), at(0, b, high)].reverse();
+      quad(out, 'concrete', points, normalFor(...points.slice(0, 3)), black);
+    }
+  }
   for (let x = -307; x < 884; x += 16) {
     for (const side of [-1, 1]) {
       const width = between(stations, x)[1];
@@ -210,27 +253,64 @@ function deck(out, detail) {
       );
     }
   }
+  // Lamps with a curved arm over the road, in pairs.
+  for (let x = -306; x < 890; x += 38) {
+    if (Math.abs(x - pylonX) < 8 || Math.abs(x - 750) < 24) continue;
+    for (const side of [-1, 1]) {
+      const edge = between(stations, x)[1] - 0.5;
+      const at = (inset, lift) => deckPoint(x, side * (edge - inset), lift);
+      beam(out, 'trim', at(0, 0.1), at(0, 8.6), 0.17, 0.17, metal);
+      beam(out, 'trim', at(0, 8.6), at(0.8, 9.9), 0.13, 0.13, metal);
+      beam(out, 'trim', at(0.8, 9.9), at(2.5, 10.3), 0.13, 0.13, metal);
+      beam(out, 'trim', at(2.5, 10.3), at(3.3, 10.25), 0.3, 0.16, metal);
+    }
+  }
+}
+
+/** An eight-sided pile cap, long in Z, with its corners cut. */
+function pileCap(out, x, z, width, length, bottom, top, tint) {
+  const [a, b] = [width / 2, length / 2];
+  const cut = Math.min(a, b) * 0.55;
+  const ring = (y) =>
+    [
+      [-a, -b + cut],
+      [-a, b - cut],
+      [-a + cut, b],
+      [a - cut, b],
+      [a, b - cut],
+      [a, -b + cut],
+      [a - cut, -b],
+      [-a + cut, -b],
+    ].map(([u, v]) => [x + u, y, z + v]);
+  loft(out, 'tower', [ring(bottom), ring(top)], tint);
 }
 
 function piers(out, detail) {
   const small = detail ? approachSupports : approachSupports.filter((_x, index) => index % 3 === 0);
-  for (const x of [...westSupports, ...small]) {
+  for (const x of westSupports) {
+    const y = elevation(x) - 2.4;
+    if (!detail) {
+      B(out, 'tower', x, -3.5, 0, 3.4, y + 3.5, 15, foundation);
+      continue;
+    }
+    // Two columns on one long cap that stands just clear of the creek.
+    pileCap(out, x, 0, 6.4, 21, -3.5, 3, foundation);
+    for (const side of [-1, 1]) B(out, 'tower', x, 2.9, side * 5, 2.4, y - 2.9, 5, foundation);
+  }
+  for (const x of small) {
     const y = elevation(x) - 2.01;
-    const wide = x < 325;
-    const shaft = detail && wide ? 3.9 : 3.26;
     const z = deckPoint(x, 0)[2];
-    B(out, 'tower', x, -3.5, z, shaft, y + 3.65, wide ? 7.35 : 4.9, foundation);
-    if (detail) {
+    B(out, 'tower', x, -3.5, z, 3.26, y + 3.65, 4.9, foundation);
+    if (detail)
       beam(
         out,
         'concrete',
-        deckPoint(x, -6.15, -2.49),
-        deckPoint(x, 6.15, -2.49),
-        wide ? 3.9 : 3.38,
+        deckPoint(x, -6.15, -2.79),
+        deckPoint(x, 6.15, -2.79),
+        3.38,
         1.04,
         concrete,
       );
-    }
   }
   for (const x of [-321.65, 894.75]) {
     const bearing = elevation(x);
@@ -247,37 +327,56 @@ function piers(out, detail) {
   }
 }
 
+// One leg of the pylon, read from photographs taken along and beside the bridge and scaled to the
+// published 90 m: height, inner face, outer face, half depth along the bridge. The legs lean in
+// from outside the deck, run nearly parallel past the cross ties and part again as two horns.
+const legProfile = [
+  [2.5, 14, 17.9, 2.9],
+  [17.7, 11, 14.8, 2.7],
+  [54, 3.6, 6.4, 2.2],
+  [60, 2.35, 4.95, 2.1],
+  [66, 1.7, 4.1, 2],
+  [72, 1.5, 3.85, 1.95],
+  [78.6, 1.55, 4.05, 1.9],
+  [83, 1.8, 4.65, 1.85],
+  [86.6, 2.05, 5.2, 1.85],
+];
+const crossTies = [
+  [57.9, 60.7],
+  [64, 66.8],
+  [70, 72.8],
+  [75.8, 78.6],
+];
+
 function tower(out, detail) {
-  const legProfile = [
-    [0.9, 12.6],
-    [20.2, 11.9],
-    [34.4, 9.25],
-    [49.8, 5.62],
-    [61.9, 2.7],
-    [75.3, 2.16],
-    [88.9, 2.15],
-  ];
+  const rows = detail ? legProfile : legProfile.filter((_row, i) => [0, 3, 5, 8].includes(i));
   for (const side of [-1, 1]) {
-    B(out, 'tower', pylonX, -6.3, side * 12.6, 13.2, 8.0, 9.9, foundation);
+    pileCap(out, pylonX, side * 16.2, 17, 15, -6.3, 2.6, foundation);
+    const ring = ([y, inner, outer, half], tip = y) =>
+      [
+        [-half, tip, outer],
+        [half, tip, outer],
+        [half, y, inner],
+        [-half, y, inner],
+      ].map(([x, h, z]) => [pylonX + x, h, side * z]);
+    const rings = rows.map((row) => ring(row));
+    // The outer edge of each horn runs on to a point.
+    rings.push(ring([86.7, 2.06, 5.65, 1.85], 90));
     loft(
       out,
       'concrete',
-      legProfile.map(([y, z], i) => {
-        const center = side * z;
-        const xWidth = i < 2 ? 2.79 : i < 4 ? 2.37 : 1.86;
-        const zWidth = i < 2 ? 2.52 : i < 4 ? 1.86 : 1.44;
-        return [
-          [pylonX - xWidth, y, center - zWidth],
-          [pylonX - xWidth, y, center + zWidth],
-          [pylonX + xWidth, y, center + zWidth],
-          [pylonX + xWidth, y, center - zWidth],
-        ];
-      }),
-      concrete,
+      side > 0 ? rings : rings.map((points) => points.reverse()),
+      pylonConcrete,
     );
   }
-  B(out, 'concrete', pylonX, 60.85, 0, 4.1, 2.23, 7.08, concrete);
-  B(out, 'concrete', pylonX, 88.95, 0, 4.04, 1.05, 7.3, concrete);
+  B(out, 'tower', pylonX, -6.3, 0, 6, 8.1, 20, foundation);
+  for (const [low, high] of crossTies) {
+    const inner = between(
+      legProfile.map(([y, z]) => [y, z]),
+      (low + high) / 2,
+    )[0];
+    B(out, 'concrete', pylonX, low, 0, 3, high - low, inner * 2 + 0.9, pylonConcrete);
+  }
   const cableStations =
     detail === 2
       ? [24.5, 36, 47.5, 59, 70.5, 82, 93.5]
@@ -290,15 +389,29 @@ function tower(out, detail) {
       for (const distance of cableStations) {
         const t = (distance - 24.5) / 69;
         const x = pylonX + direction * distance;
+        const edge = between(stations, x)[1] + 0.35;
+        const high = 62.4 + t * 17.9;
+        const [inner, outer] = between(legProfile, high);
         beam(
           out,
           'stays',
-          [pylonX + direction * 1.8, 64.25 + t * 22.15, side * 2.17],
-          deckPoint(x, side * 8.27, 0.79),
+          [pylonX + direction * 1.6, high, (side * (inner + outer)) / 2],
+          deckPoint(x, side * edge, 0.1),
           w,
           w,
-          metal,
+          stay,
         );
+        // The stays end in brackets outside the parapet.
+        if (detail === 2)
+          beam(
+            out,
+            'concrete',
+            deckPoint(x + direction * 0.5, side * (edge - 0.1), 0.5),
+            deckPoint(x + direction * 0.5, side * (edge - 0.1), -1.5),
+            0.9,
+            1.1,
+            foundation,
+          );
       }
     }
   }
@@ -335,6 +448,23 @@ function toll(out, detail) {
 }
 
 function westApproach(out, detail) {
+  // The slab behind the deck end, below both road feeders, closes the wedge between them.
+  if (detail)
+    loft(
+      out,
+      'concrete',
+      [
+        [-337.5, 8.4],
+        [-329.5, 10.1],
+        [-323.35, 10.5],
+      ].map(([x, z]) => [
+        [x, 5.9, z],
+        [x, 5.9, -z],
+        [x, 7.04, -z],
+        [x, 7.04, z],
+      ]),
+      concrete,
+    );
   for (const road of westFeeders) {
     beamPath(out, 'deck', road, 8.55, 0.09, asphalt);
   }
@@ -351,6 +481,6 @@ function build(out, detail) {
   toll(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

@@ -1,84 +1,105 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "main_tower",
+  "assetId": "molen.worldgen.structure.main_tower",
+  "inputHash": "sha256:dd94538211da6001cacf5be5e54808a206b6897fd448acc74eb33f1f76bb4278",
+  "sourceHash": "sha256:c000712a813c88f68839c9337faef24869b5901ac118db5ee8df29d7965149ce",
+  "runtimeHash": "sha256:097a76ad0f40701352fa1f316b6827d09c1f58d579f8a21473d3fb392fea69fa",
+  "placementHash": "sha256:65c001efc531dc28bde48ce489954cadfcc2cb0c99b5e9b67ccb2204b112749f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "main-tower",
-  "placementHash": "sha256:de21644f46e7b5fd56075754d2f81bb79b31771247236fcc4d481c2c0627a323",
-  "anchor": [
-    8.672208,
-    50.112428
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 17173,
-        "y": 11096,
-        "hash": "sha256:46087b2088ff17e943281a0efd8b0e9fc5a6060103833c89599e63e22fe9454f"
-      },
-      "replaced": [],
-      "preserved": 134
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 17173,
-        "y": 11097,
-        "hash": "sha256:13f8e508160015e7e1b766190cd1c9c95b00fdf6ae32f005d1e29ea45ed6098e"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "main-tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 113.87,
+    "groundAtAnchor": 113.9,
+    "siteGrades": [],
+    "planM2": 1499,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.965,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
         {
-          "id": 11526963,
-          "coverage": 0.9983
+          "osm": "way/11526963",
+          "id": 35184383615795,
+          "areaM2": 1445,
+          "covered": 1
         },
         {
-          "id": 183071928,
-          "coverage": 1
+          "osm": "way/183071934",
+          "id": 35184555160766,
+          "areaM2": 894,
+          "covered": 1
         },
         {
-          "id": 183071934,
-          "coverage": 0.9994
+          "osm": "way/183071941",
+          "id": 35184555160773,
+          "areaM2": 641,
+          "covered": 1
         },
         {
-          "id": 183071941,
-          "coverage": 0.9992
+          "osm": "way/1299371966",
+          "id": 35185671460798,
+          "areaM2": 551,
+          "covered": 1
         },
         {
-          "id": 183072519,
-          "coverage": 1
+          "osm": "way/183071928",
+          "id": 35184555160760,
+          "areaM2": 265,
+          "covered": 1
         },
         {
-          "id": 1299371966,
-          "coverage": 0.9964
+          "osm": "way/174789449",
+          "id": 35184546878281,
+          "areaM2": 1010,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/174789461",
+          "id": 35184546878293,
+          "areaM2": 618,
+          "covered": 0.03
         }
-      ],
-      "preserved": 206
-    }
-  ],
-  "osmId": 11526963,
-  "namedArea": 11526963,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 17173,
-        "y": 11096
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17173/11096.png",
-      "sha256": "sha256:99c71ead975f895a540fcc90c4fe569e7681aee86b0547d855a0934aa649f871"
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 17173,
-        "y": 11097
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17173/11097.png",
-      "sha256": "sha256:1873440a1c9495eb12c270099dc37f2c73ed8d4fb3689261538209ae4adc9be2"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.74,
+      "gapP95": -1.35,
+      "gapMax": -1.2,
+      "zeroMin": 0.05,
+      "zeroP50": 0.28,
+      "zeroMax": 0.81,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 113.87,
+      "groundAtAnchor": 113.85,
+      "gapP50": -1.59,
+      "gapMax": -0.83,
+      "zeroMin": -0.01,
+      "zeroP50": 0.42,
+      "zeroMax": 1.18,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 113.868611,
-  "notes": "Five mapped parts set the glazed base, roof terraces and antenna position. The depicted tall shaft is round and the side wing is square in profile."
+  },
+  "notes": "The round and the square tower and the low front building fill the mapped outline (overlap 0.97, 0.1 m offset); all 6 mapped parts go and no road crosses the model. The base is at 113.87 m, the drawn ground lies 0.05 to 0.81 m below it, and the walls reach at least 1.2 m into the ground everywhere (0.83 m on the regional heights). Of the record only the smallest map level changed (14 to 11)."
 }

@@ -9,11 +9,11 @@
     "longitude": 47.52372663580001,
     "latitude": -18.905239973900002
   },
-  "visualBrief": "Rebuilt Art Deco city hall with a cream three-storey façade and taller red-roofed end pavilions. Shallow arched windows, a raised central entry and repeated facade pilasters.",
+  "visualBrief": "Cream city hall of three storeys with orange tiled hipped roofs over a broad white band. Two end pavilions with tall round columns, prow windows and a bowed balcony, open loggias in the wings, and a projecting entrance with columns, a white pediment and its own lower roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces southwest toward the retained fountain and the Avenue de l’Indépendance civic plaza.",
-    "origin": "Retained viewer elevation adjusted 0.27 m at the outside step."
+    "origin": "Pavement in front of the entrance."
   },
   "sourceFacts": {
     "currentOpeningYear": 2010,
@@ -24,12 +24,11 @@
     "mappedWidthMeters": 74.02,
     "mappedDepthMeters": 29.32
   },
-  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "geometrySource": "Original geometry in meters. Overall plan from OpenStreetMap way 315568540; bays, storeys and roofs measured with a camera fitted to an open photograph of 2024.",
   "referencePages": [
     "https://fr.wikipedia.org/wiki/H%C3%B4tel_de_ville_d%27Antananarivo",
     "https://www.openstreetmap.org/way/315568540",
     "https://whc.unesco.org/en/statesparties/mg",
-    "https://french.xinhuanet.com/20260125/a8c2fd0b575a4babbab20b4f52c0db0f/c.html",
     "https://whc.unesco.org/en/tentativelists/6078",
     "https://commons.wikimedia.org/wiki/File:Antananarivo_City_Hall_on_Avenue_de_l%27Ind%C3%A9pendance_street.jpg"
   ],
@@ -77,7 +76,7 @@
             "metallic": 0
           },
           "limestone": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "trim",
             "roughness": 0.88,
             "metallic": 0
@@ -103,7 +102,7 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.43,
+            "roughness": 0.35,
             "metallic": 0.12
           }
         }
@@ -119,7 +118,7 @@
             "metallic": 0
           },
           "limestone": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "trim",
             "roughness": 0.88,
             "metallic": 0
@@ -145,94 +144,135 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.43,
+            "roughness": 0.35,
             "metallic": 0.12
           }
         }
+      }
+    },
+    "surfaces": {
+      "body": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "limestone": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "clay_fired",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "joinery": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.69,
+        "metallic": 0.21
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "trim",
+        "roughness": 0.35,
+        "metallic": 0.12
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Civic building exterior. Vertical dimensions are photo-based estimates. Movable flags, reflecting pool and plaza furniture are excluded."
+    "Heights come from one photograph and can be wrong by about half a meter; no published height was found.",
+    "No open photograph shows the sides or the rear. Their windows are plain estimates.",
+    "The mapped outline has wider end pavilions than the photograph. The model follows the photograph there, inside the same overall length.",
+    "Flags, fence, gate, fountain and the city sign on the plaza are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "plaza-front",
       "position": [
-        50,
-        28,
-        62
+        -12.1,
+        2,
+        80.5
       ],
       "lookAt": [
-        0,
-        9,
+        -1,
+        8.5,
         0
       ],
-      "fov": 47
+      "fov": 40
     },
     {
-      "name": "street-front",
+      "name": "end-pavilion",
       "position": [
-        0,
-        11,
-        82
+        -30,
+        3,
+        34
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -25,
+        8.5,
+        6
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "rear-quarter",
+      "name": "entrance-and-loggia",
+      "position": [
+        14,
+        2.2,
+        38
+      ],
+      "lookAt": [
+        1,
+        7.5,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roofs-from-the-rear",
       "position": [
         -52,
-        31,
-        -63
+        36,
+        -62
       ],
       "lookAt": [
         0,
-        9,
+        7,
         0
       ],
-      "fov": 47
-    },
-    {
-      "name": "roof-and-plan",
-      "position": [
-        8,
-        112,
-        13
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 47
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    74.5199966430664,
-    21.549999952316284,
-    31.780000686645508
+    77.12000274658203,
+    24.34999990463257,
+    31.449999809265137
   ],
   "actualBounds": {
     "min": [
-      -37.2599983215332,
-      -3.799999952316284,
-      -14.760000228881836
+      -38.560001373291016,
+      -4.599999904632568,
+      -16.059999465942383
     ],
     "max": [
-      37.2599983215332,
-      17.75,
-      17.020000457763672
+      38.560001373291016,
+      19.75,
+      15.390000343322754
     ]
   },
   "sharedSurfaces": [
@@ -252,7 +292,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -263,10 +303,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3772,
-    "vertices": 7894,
+    "triangles": 15526,
+    "vertices": 30130,
     "materials": 6,
-    "bytes": 333164,
-    "sha256": "sha256:15806ddded7aca73f92836bef65330205c19c76bd537c7f1597d853fe01465c3"
+    "bytes": 1274724,
+    "sha256": "sha256:019460fd51d61eeaa29aa55fab02371815070693c6a81dec14787d2148b92970"
   }
 }

@@ -9,7 +9,7 @@
     "longitude": 55.271889,
     "latitude": 25.195611
   },
-  "visualBrief": "Long dhow-inspired low theatre beneath a pale thin sweeping roof, with a tall canted glass bow, fine vertical glazing fins and a receding layered stern.",
+  "visualBrief": "Long dhow-inspired theatre, glazed on all sides. The dark glass walls lean outward and rake toward the bow, behind mullions, dark columns and, above the second floor, dense bronze louvers. A deep grey-bronze roof edge rises from the rounded stern to the high bow and overhangs it far. One leaning fin parts the glass at the bow and passes through the roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -45,12 +45,6 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "plaster": {
-        "graph": "concrete_panel",
-        "slot": "wall",
-        "metallic": 0,
-        "roughness": 0.81
-      },
       "limestone": {
         "graph": "stone_limestone",
         "slot": "foundation",
@@ -58,23 +52,23 @@
         "roughness": 0.87
       },
       "canopy": {
-        "graph": "metal_stainless",
+        "graph": "metal_painted",
         "slot": "roof",
-        "metallic": 0.35,
-        "roughness": 0.54
+        "metallic": 0.12,
+        "roughness": 0.58
       },
       "frame": {
-        "graph": "metal_bronze_cast",
+        "localRef": "palette:#ffffff",
         "slot": "trim",
-        "metallic": 0.53,
-        "roughness": 0.57
+        "metallic": 0.12,
+        "roughness": 0.6
       },
       "glass": {
         "localRef": "palette:#ffffff",
-        "name": "warm blue-gray glazing",
+        "name": "dark reflective glazing",
         "slot": "window",
-        "metallic": 0.17,
-        "roughness": 0.26
+        "metallic": 0.16,
+        "roughness": 0.24
       }
     },
     "authoredLevels": {
@@ -82,12 +76,6 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "plaster": {
-            "graph": "concrete_panel",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.81
-          },
           "limestone": {
             "graph": "stone_limestone",
             "slot": "foundation",
@@ -95,23 +83,23 @@
             "roughness": 0.87
           },
           "canopy": {
-            "graph": "metal_stainless",
+            "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.35,
-            "roughness": 0.54
+            "metallic": 0.12,
+            "roughness": 0.58
           },
           "frame": {
-            "graph": "metal_bronze_cast",
+            "localRef": "palette:#ffffff",
             "slot": "trim",
-            "metallic": 0.53,
-            "roughness": 0.57
+            "metallic": 0.12,
+            "roughness": 0.6
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "warm blue-gray glazing",
+            "name": "dark reflective glazing",
             "slot": "window",
-            "metallic": 0.17,
-            "roughness": 0.26
+            "metallic": 0.16,
+            "roughness": 0.24
           }
         }
       }
@@ -120,8 +108,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Medium-fi exterior after two openly licensed photographs, one from each long side. Heights were measured from them against the mapped outline and are uncertain by about 1.5 m; no published height was found.",
+    "The stern face and the top of the roof are not visible in the photographs. The stern repeats the side walls, and the roof surface is plain and slightly crowned.",
+    "The louvers and transoms repeat at an even pitch. The interior that shines through at night, the floor bands apart, and the exact door positions are not modeled.",
+    "The low stone base below the plaza is a terrain foundation, not a visible part of the building."
   ],
   "qaCameras": [
     {
@@ -168,36 +158,26 @@
     }
   ],
   "size": [
-    76.20000076293945,
-    38.97999954223633,
-    129.5999984741211
+    77.4810676574707,
+    41.099998474121094,
+    131.0999984741211
   ],
   "actualBounds": {
     "min": [
-      -38.20000076293945,
+      -38.72415542602539,
       -4.5,
-      -64.69999694824219
+      -65.5999984741211
     ],
     "max": [
-      38,
-      34.47999954223633,
-      64.9000015258789
+      38.75691223144531,
+      36.599998474121094,
+      65.5
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -207,10 +187,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1414,
-    "vertices": 2818,
-    "materials": 5,
-    "bytes": 121652,
-    "sha256": "sha256:66be8e5f58d467886850baa7898d89d8c3896344414cd90f59b07a9a4aa5f805"
+    "triangles": 12806,
+    "vertices": 36366,
+    "materials": 4,
+    "bytes": 1465540,
+    "sha256": "sha256:31be2ac448692d64bf8bdea22331e4321959904cf713ad8c6b18df27bf415b39"
   }
 }

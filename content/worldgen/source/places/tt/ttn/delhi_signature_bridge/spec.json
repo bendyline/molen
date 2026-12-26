@@ -9,39 +9,41 @@
     "longitude": 77.235900299,
     "latitude": 28.704720554
   },
-  "visualBrief": "Low dual carriageways on concrete piers, a bent two-leg steel pylon, a westward harp of stays, backstays and a blue observation crown.",
+  "visualBrief": "Low dual carriageways on concrete piers; a steel pylon whose two legs lean away from the river, join at half height and rise straight to a glazed crown; fifteen pairs of stays over the river and four close pairs behind.",
   "size": [
-    643.322998046875,
-    164,
-    45.400001525878906
+    637.1029968261719,
+    175,
+    48.79999923706055
   ],
   "actualBounds": {
     "min": [
       -565.072998046875,
       -10,
-      -22.700000762939453
+      -24.399999618530273
     ],
     "max": [
-      78.25,
-      154,
-      22.700000762939453
+      72.02999877929688,
+      165,
+      24.399999618530273
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+X along the deck toward Khajuri Khas, +Z toward the southern side of the deck",
-    "origin": "Approximate pylon footing from the two extracted carriageways and the published two eastern approach spans"
+    "origin": "A point on the bridge axis 72 m west of the mapped east end of the deck. The pylon stands at X = -179 m."
   },
   "sourceFacts": {
     "nominalLengthMeters": 575,
     "mainSpanMeters": 251,
-    "easternApproaches": 2,
-    "westernApproaches": 7,
+    "easternApproaches": 7,
+    "westernApproaches": 2,
     "approachSpanMeters": 36,
     "nominalDeckWidthMeters": 35.2,
-    "referencedPylonHeightMeters": 154,
     "mainStayPairs": 15,
-    "backStayPairs": 4
+    "backStayPairs": 4,
+    "pylonHeightAboveGroundMeters": 165,
+    "viewingBoxHeightMeters": 154,
+    "publishedCrownHeightMeters": 30
   },
   "referencePages": [
     "https://delhitourism.gov.in/dttdc/pdf/Invitation%20for%20Creative%20Agencies-Signature%20Bridge.pdf#page=3",
@@ -69,11 +71,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
       "slot": "foundation",
       "uv": "repeats"
@@ -87,27 +84,28 @@
     ],
     "heading": -0.333473089,
     "elevationMeters": 205,
-    "source": "https://mapcarta.com/W1162564498",
-    "note": "The registered Protomaps carriageways set the axis. The 205 m terrain datum seats the supports. The western transition follows the mapped OpenStreetMap ramp centrelines and split, with generic widths blended to the deck."
+    "source": "https://www.openstreetmap.org/way/1162564498",
+    "note": "The registered Protomaps carriageways set the axis. The bridge outline of OpenStreetMap way 1162564498 widens round X = -178 m and gives the pylon's place; 251 m of main span and two side spans of 36 m west of it, and seven side spans east of it, add up to the 575 m crossing. The 205 m terrain datum seats the supports. The western transition follows the mapped ramp centrelines and split, with generic widths blended to the deck."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The surveyed span schedule describes the 575 m crossing. A 62 m modeled transition joins the first mapped ramp split west of the crossing. Map terrain and the retained centerlines provide a fitted grade for that short transition.",
-    "The information sources use different pylon datums and extents. The reconstruction follows the 154 m tourism fact file and the technical paper’s 575 m span schedule.",
-    "Exact bridge deck levels, reinforcement, bolt plates and railing dimensions are estimated. The tilt, fork and crown are based on the documented silhouette."
+    "The span schedule describes the 575 m crossing. A 62 m modeled transition joins the first mapped ramp split west of the crossing.",
+    "The pylon's outline is measured on an open aerial photograph of 2018 and scaled to the published 165 m; the crown, the joints and the colors follow an open photograph of the finished pylon from 2024. Edges are good to about 2 m.",
+    "The glazed crown is drawn 22 to 23 m high as the 2024 photograph shows it; the engineers' page gives its tip 30 m.",
+    "Deck levels, piers below the deck, railings, stay anchorages and the glazing pattern of the crown are estimated."
   ],
   "qaCameras": [
     {
       "name": "yamuna-overview",
       "position": [
-        -350,
-        180,
-        440
+        -330,
+        150,
+        -420
       ],
       "lookAt": [
-        -195,
-        42,
+        -235,
+        55,
         0
       ],
       "fov": 55
@@ -115,27 +113,27 @@
     {
       "name": "asymmetric-pylon",
       "position": [
-        -112,
-        87,
-        -158
+        -60,
+        95,
+        -230
       ],
       "lookAt": [
-        -2,
-        75,
+        -155,
+        82,
         0
       ],
-      "fov": 59
+      "fov": 52
     },
     {
       "name": "deck-axis",
       "position": [
-        -355,
-        35,
+        -400,
+        34,
         24
       ],
       "lookAt": [
-        -7,
-        65,
+        -160,
+        66,
         0
       ],
       "fov": 51
@@ -176,9 +174,9 @@
           },
           "stays": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.65,
-            "metallic": 0.2
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
@@ -208,10 +206,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2846,
-    "vertices": 5692,
-    "materials": 7,
-    "bytes": 243124,
-    "sha256": "sha256:11bfab8d5fcf2cfcd79593e284187899169b21d0c03054c14123cea927585bf7"
+    "triangles": 3230,
+    "vertices": 6460,
+    "materials": 6,
+    "bytes": 274924,
+    "sha256": "sha256:b30d384280ac83d69782c6b5caad5809b3d71d6bba63428a5f6dc9ccb8be8cf1"
   }
 }

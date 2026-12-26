@@ -204,8 +204,12 @@ export function buildHouse(o, _frame, lod = 3) {
       if (lod > 1) {
         recesses++;
         const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];
-        for (let j = 0; j < 4; j++)
-          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]]);
+        for (let j = 0; j < 4; j++) {
+          // The four reveal normals face into the opening, independent of ring winding.
+          const side = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L];
+          const inward = [[0, 1, 0], side.map((x) => -x), [0, -1, 0], side][j];
+          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]], inward);
+        }
         for (const t of [w.x0, w.x1])
           beam(o, 'trim', at(t, w.y0, 0.02), at(t, w.y1, 0.02), 0.07, 0.07, colors.trim);
         for (const y of [w.y0, w.y1])

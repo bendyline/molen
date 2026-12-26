@@ -114,7 +114,6 @@ it('rebuilds the individual source and signed current temple frame on unchanged 
       ),
   ).toBe(true);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(193);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(1);

@@ -242,7 +242,7 @@ function rail(out, s, side, lod) {
 }
 function supports(out, s, lod) {
   if (lod === 0) return;
-  for (const p of s.supports.filter((p, i) => lod !== 1 || i % 2 === 0)) {
+  for (const [i, p] of s.supports.entries()) {
     const n = norm(s.a, s.b);
     for (const [side, idx] of [
       [-1, 0],
@@ -250,7 +250,7 @@ function supports(out, s, lod) {
     ]) {
       const [x, y, z] = p.center,
         off = side * s.width * 0.4,
-        g = Math.min(y - 0.25, p.ground[idx] - 0.07);
+        g = Math.min(y - 0.25, p.ground[idx] - 1.15);
       const bottom = [x + n[0] * off, g, z + n[1] * off],
         top = [bottom[0], y - 0.1, bottom[2]];
       beam(out, 'steel', bottom, top, 0.12, 0.12, colors.steel);
@@ -263,6 +263,8 @@ function supports(out, s, lod) {
           colors.footing,
         );
     }
+    // The district level keeps every post but only every other cross beam.
+    if (lod === 1 && i % 2 === 1) continue;
     const [x, y, z] = p.center;
     beam(
       out,

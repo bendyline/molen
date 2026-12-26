@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_03",
-  "inputHash": "sha256:24e729499915874924fde085448c7f946058bddf3d4192ca3ca93c2298a5ed91",
+  "inputHash": "sha256:daa6f0a726a8ee8a3d32c1ebdf77ada206c649dff1d8d9e7bd057da1b3c09f70",
+  "sourceHash": "sha256:39a34eed3a8af6cbb720c510d06bf4c317d1afe5526f5985f19ef0dd91ee0485",
+  "runtimeHash": "sha256:1dfac0221b3f83ad3639c6e1dc77dcbad0bf044be22e7d8b02e0eb498b0333fd",
   "placementHash": "sha256:4e42df7b7d88d7fa28222f4b9033df7034857e813a4a11c8ea67b31a332d45d0",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.03",
@@ -456,5 +458,151 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.03",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.03",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 36.9,
+    "baseElevation": 0,
+    "groundAtAnchor": 2.21,
+    "siteGrades": [],
+    "planM2": 15590,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184638028057,
+        "osm": "way/265939225",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 96
+      },
+      {
+        "id": 35185382031683,
+        "osm": "way/1009942851",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 20
+      },
+      {
+        "id": 35185456396181,
+        "osm": "way/1084307349",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 123
+      },
+      {
+        "id": 35185456396186,
+        "osm": "way/1084307354",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 56
+      },
+      {
+        "id": 35184394940394,
+        "osm": "way/22851562",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 121
+      },
+      {
+        "id": 35185610434858,
+        "osm": "way/1238346026",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35185711914434,
+        "osm": "way/1339825602",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184524342122,
+        "osm": "way/152253290",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184770383785,
+        "osm": "way/398294953",
+        "kind": "rail",
+        "level": "bridge",
+        "insideM": 29
+      },
+      {
+        "id": 35184421281027,
+        "osm": "way/49192195",
+        "kind": "disused",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184421281253,
+        "osm": "way/49192421",
+        "kind": "disused",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35184427885767,
+        "osm": "way/55796935",
+        "kind": "disused",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35185456396179,
+        "osm": "way/1084307347",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 28
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.94,
+      "gapP95": 22.84,
+      "gapMax": 25.45,
+      "zeroMin": -6.32,
+      "zeroP50": -3.76,
+      "zeroMax": -0.34,
+      "floatingRimShare": 0.82
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 2.54,
+      "gapP50": 8.78,
+      "gapMax": 24.56,
+      "zeroMin": -6.85,
+      "zeroP50": -3.88,
+      "zeroMax": -0.48,
+      "floatingRimShare": 0.82
+    }
+  },
+  "notes": "It leaves the freeway in the south-west 0.06 m above the carriageway drawn there (it stood 1.5 to 1.9 m too high before) and ends out on the water beside the main deck, level with it. At the crossing it now passes 5.5 m clear above ramp 01 and more than 12 m above both carriageways on either terrain; before, ramp 01 cut into this road. To keep out of the freeway, which is drawn 11 m wide, the deck stands up to 3.75 m beside its mapped line between 25 m and 368 m, and up to 1.4 m beside it from 606 m to 829 m to pass ramp 02. The mapped way/1084307356 is still taken away in full, since it stays inside the outline. All 39 piers are at least 0.88 m deep; the dots are open spans up to 25 m high. One pier, at 356 m, stands in the middle of the mapped street way/22851562, which passes there at a slant. On the regional terrain the freeway lies about 0.3 m above the first metres."
 }

@@ -30,14 +30,13 @@ export const podiumOutline = [
   [3.763, 17.003],
 ];
 // Generic garage block: the area bounded by the mapped OSM service roads (ways 725317126, 725317132
-// and 725317133) behind the tower, inset 4 m from their centrelines, closed along the line joining the
-// west and east roads through the tower.
+// and 725317133) behind the tower, inset 4 m from their centrelines. It ends just short of the tower's
+// northern point, where the open photograph shows the block's stair pier.
 export const garageOutline = [
-  [28.831, -11.765],
+  [29.73, -28],
   [32.972, -85.452],
   [-24.135, -86.153],
   [-24.984, -71.948],
   [-22.078, -50.251],
-  [-15.377, -28.116],
-  [-15.723, -19.233],
+  [-15.38, -28],
 ];

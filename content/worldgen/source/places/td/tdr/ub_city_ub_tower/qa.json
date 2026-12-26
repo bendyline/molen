@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ub_city_ub_tower",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ed01ff3b18505faec27f7dfa69f31a057e80dc5f3e64e56dbf32caab49f51d66",
+  "sourceHash": "sha256:e2b784e1c8c096bcb8205e9a54b1b25b7bded239fec77b5e628523b47566103b",
+  "runtimeHash": "sha256:8a8d0c1bcd52a7c921f9f0cd9e58f940371b7433fec554e6bd9cdc5e5e35bba7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:bb70380776cc9a21f036ef52c5d9c00e63da3f6fe3970b48eeaefefc4a31f2b3",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/ub-tower-oblique.png",
+      "shots/south-terrace-entrance.png",
+      "shots/spire-and-emblem.png"
+    ],
+    "notes": "All fifteen portable and shared frames were opened. The tower reads as the photographed one: dark granite base with a low side wing, white piers over blue glass, a deep granite-edged slot on the entrance face, two cornices on the upper block, two setbacks, a stepped tan spire with dark collar and antenna, and the blue UB emblem on two faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a984de80837e62d9f531914e9982061b077aa5cf0b7a9b39adda4b02dc019493",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/ub-tower-oblique.png",
+      "shots/shared/south-terrace-entrance.png",
+      "shots/shared/spire-and-emblem.png"
+    ],
+    "notes": "In the shared viewer materials the spire-and-emblem frame shows each spire step, the collar and both emblems cleanly, with no flicker, holes or open backs on the setbacks; the four orbit angles show the slot on one side only and the plain granite bays on the other three."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9fdc95b09f00f29162c6dbabe26a21c0988cce51a729064e86c1838453b87138",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/ub-tower-oblique.png",
+      "medium-fi/south-terrace-entrance.png",
+      "medium-fi/spire-and-emblem.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The street frames keep the granite portal, the terrace rail and the viaduct legible in noon and late light. The four transition frames hold the same outline from closeup to skyline; the far level now keeps its white piers and no longer turns dark, although it drops the low wing and thins the emblem."
+  },
+  "captureReportHash": "sha256:bb70380776cc9a21f036ef52c5d9c00e63da3f6fe3970b48eeaefefc4a31f2b3",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "UB Tower with its round terrace and the entry viaduct; the other UB City blocks stay with the map.",
+    "notes": "Compared with six open photographs of the south-southwest and east-southeast faces. Heights between base and tip are scaled from one near-level view and may be a metre or two off; the two unphotographed faces repeat the east-southeast one. None of the photographs shows a helipad, so none is modelled."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Commons photographs by Shyamal, IM3847, Deepak-nsk, Manoharhd and SerChevalerie under CC BY-SA 4.0 or CC0, the operator's published 123 m, and OpenStreetMap outlines."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:df6f745c1216fc90e10161b8b6bde4558a7d3a0c10a5c3aaec6a83912ae705d9",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d208ee9d9315845ff6504624f0342e5bf74e94fb08b1e1a179977bd671a4730b",
+        "bytes": 79556,
+        "gzipBytes": 14914,
+        "triangles": 952,
+        "cpuBytes": 72388,
+        "gpuBytes": 72388,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2e5a9f7883b922bb50159dc5f5f14f425cbeb22f0ab161e6a22851c5efa93961",
+        "bytes": 237204,
+        "gzipBytes": 38867,
+        "triangles": 3004,
+        "cpuBytes": 229992,
+        "gpuBytes": 229992,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d0aeec99c1e9f1ab01dc7ba921d0463e376479f7711967a8d04b1755a2978fd1",
+        "bytes": 337560,
+        "gzipBytes": 54764,
+        "triangles": 4320,
+        "cpuBytes": 330336,
+        "gpuBytes": 330336,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:606666929fbfadc3a5ae04561507d76f36170ec263db95c7bebe87b450f946cb",
+        "bytes": 406688,
+        "gzipBytes": 76758,
+        "triangles": 4892,
+        "cpuBytes": 403008,
+        "gpuBytes": 403008,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/spire-and-emblem.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Heights of the setbacks and spire steps are scaled from one distant photograph.",
+    "The north-northeast and west-northwest faces are inferred from the opposite ones.",
+    "Door, window and base openings are generic."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ed01ff3b18505faec27f7dfa69f31a057e80dc5f3e64e56dbf32caab49f51d66",
+    "sourceHash": "sha256:e2b784e1c8c096bcb8205e9a54b1b25b7bded239fec77b5e628523b47566103b",
+    "runtimeHash": "sha256:8a8d0c1bcd52a7c921f9f0cd9e58f940371b7433fec554e6bd9cdc5e5e35bba7",
+    "placementHash": "sha256:afd902e2b7bc20d10b66ea9e260c9ffcf0794c41b29466a66616f4e33fc490d4",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "bengaluru.ub.city.ub.tower",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2d98450f2611ae51365252bbf6755bffd6e26f784699511f04b48d3a5b139b20",
+    "notes": "The round terrace covers its mapped outline and the tower stands on the mapped square shaft at the mapped angle, with no generic mapped building left inside. The terrace foot is below ground all round; only the raised viaduct deck stands clear of the terrain, by up to 3.1 m on the planet terrain, and it runs along the mapped service roads down to its graded toe."
+  }
+}

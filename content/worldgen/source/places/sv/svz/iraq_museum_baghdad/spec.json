@@ -6,51 +6,57 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 44.38604,
-    "latitude": 33.32878
+    "longitude": 44.3858056,
+    "latitude": 33.3284138
   },
-  "visualBrief": "Warm limestone entrance block with broad horizontal windows, a two-story recessed portal, green marble-clad columns and an adjoining restrained wing.",
+  "visualBrief": "Copy of an Assyrian city gate with two battlemented towers, blue tile bands and winged bulls under a tiled arch, in front of long brick wings with a dark window band under a thin eave; at their corner a white windowless block and a limestone entrance pavilion on green marble pillars, set diagonally.",
   "size": [
-    90.79000091552734,
-    15.409999996423721,
-    57.64999961853027
+    214.0999984741211,
+    16.880000352859497,
+    237.36000061035156
   ],
   "actualBounds": {
     "min": [
-      -45.38999938964844,
-      -0.4099999964237213,
-      -29.959999084472656
+      -102.19999694824219,
+      -1.2000000476837158,
+      -120.9000015258789
     ],
     "max": [
-      45.400001525878906,
-      15,
-      27.690000534057617
+      111.9000015258789,
+      15.680000305175781,
+      116.45999908447266
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the south-southwestern photographed forecourt",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward Museum Square, across the south wing; +X along the wings toward east",
+    "origin": "x = 10, z = -45 in the grid of the wings; y = 0 at the ground before the entrance"
   },
   "sourceFacts": [
-    "The museum history distinguishes the 1964–66 original buildings from 1983 and 2006 additions.",
-    "The 2025 Baghdad visitor guide photographs the beige entrance block, three groups of upper windows and shaded ground-floor porch. David Stanley’s geotagged image establishes materials and the front approach."
+    "The museum moved to this two-story building in 1966, according to published text.",
+    "OpenStreetMap maps the wings with three courtyards (way 82805772), the entrance pavilion (way 846307269) and the gate (way 82958761).",
+    "Open photographs of 2016, 2018, 2019 and 2025 show the gate, the south wing, the white block and the pavilion."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.gravel",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -60,73 +66,93 @@
     }
   ],
   "referencePages": [
-    "https://www.theiraqmuseum.com/pages/about-the-museum.html",
-    "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/products/exh-2ff46834-1e32-466b-ab86-74d0675481ca/product-documents/pro-6272d6c8-b826-42e5-befe-d09408133805/ed261604-428b-436a-bf34-a56702ed66e5.pdf#page=9",
+    "https://commons.wikimedia.org/wiki/File:Entrance_into_the_Iraq_Museum,_Baghdad,_Iraq._God_Nabu_stands_before_the_facade.jpg",
     "https://commons.wikimedia.org/wiki/File:Iraq_National_Museum.jpg",
-    "https://vici.org/vici/19001?lang=en",
-    "https://mapcarta.com/Iraq_Museum_R1242962",
-    "https://whc.unesco.org/en/statesparties/iq/"
+    "https://commons.wikimedia.org/wiki/File:Iraq_museum_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:001126-IraqMuseum-IMG_8269-2.jpg",
+    "https://www.openstreetmap.org/relation/1242962",
+    "https://en.wikipedia.org/wiki/Iraq_Museum",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      44.38604,
-      33.32878
+      44.3858056,
+      33.3284138
     ],
-    "heading": -0.415053,
+    "heading": -0.274017,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/Iraq_Museum_R1242962",
+    "source": "https://www.openstreetmap.org/relation/1242962",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named Iraq Museum relation anchors the draft address and coverage cluster. A geotagged entrance photograph signs the front. Front building survey, exterior work changes and elevation remain pending."
+    "note": "Middle, heading and extent follow the mapped wings, pavilion and gate (ways 82805772, 846307269 and 82958761)."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Height, wings, envelope thickness and window subdivision are visual estimates. Historical items and signage are omitted.",
-    "Models the photographed entry block and immediately attached low wings, separate from the museum archive buildings and annexes. Excludes the Baghdadi Museum, statuary and collections."
+    "Only the south wing is shown in open photographs. The other wings repeat its brick, window band and eave.",
+    "The white block is not on the map; its place and height were found from two photographs and may be off by 2 m. The link between it and the pavilion is an estimate.",
+    "The rear of the gate repeats the front without the bulls. Reliefs, bulls, statue and lettering are simplified.",
+    "Fence, palms, pool and the separate buildings of the grounds are left out."
   ],
   "qaCameras": [
     {
-      "name": "limestone-and-green-colonnade",
+      "name": "gate-from-museum-square",
       "position": [
-        85,
-        48,
-        104
+        -88.9,
+        1.7,
+        166.8
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -74,
+        10,
+        68
       ],
-      "fov": 47
+      "fov": 36
     },
     {
-      "name": "recessed-entrance",
+      "name": "gate-and-south-wing",
       "position": [
-        3,
-        6,
-        57
+        -106.2,
+        1.7,
+        156.4
       ],
       "lookAt": [
-        0,
-        7,
-        21
+        -52.4,
+        12,
+        72.1
       ],
-      "fov": 47
+      "fov": 34
     },
     {
-      "name": "side-roof-and-window-rhythm",
+      "name": "entrance-pavilion",
       "position": [
-        -73,
-        49,
-        -63
+        44,
+        2.2,
+        72
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        4,
+        5.6,
+        70
       ],
-      "fov": 47
+      "fov": 42
+    },
+    {
+      "name": "wings-and-courtyards",
+      "position": [
+        95,
+        120,
+        215
+      ],
+      "lookAt": [
+        -10,
+        0,
+        5
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -135,68 +161,84 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
+      "brick": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "stone": {
         "slot": "wall",
         "graph": "stone_limestone",
-        "roughness": 0.88
+        "roughness": 0.85
       },
-      "marble": {
-        "slot": "trim",
-        "graph": "stone_marble",
-        "roughness": 0.51,
-        "metallic": 0.12
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "membrane",
+      "render": {
+        "slot": "wall",
+        "graph": "concrete_plain",
         "roughness": 0.9
       },
       "trim": {
         "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.61,
-        "metallic": 0.28
+        "localRef": "palette:#ffffff",
+        "name": "Glazed tile, frames and carving",
+        "roughness": 0.6
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.45
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "gravel",
+        "roughness": 0.95
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Muted window and dark door glazing",
-        "roughness": 0.42,
-        "metallic": 0.21
+        "roughness": 0.25,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
+          "brick": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.88
+            "roughness": 0.85
           },
-          "marble": {
-            "slot": "trim",
-            "graph": "stone_marble",
-            "roughness": 0.51,
-            "metallic": 0.12
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
+          "render": {
+            "slot": "wall",
+            "graph": "concrete_plain",
             "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.61,
-            "metallic": 0.28
+            "localRef": "palette:#ffffff",
+            "name": "Glazed tile, frames and carving",
+            "roughness": 0.6
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.45
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Muted window and dark door glazing",
-            "roughness": 0.42,
-            "metallic": 0.21
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -204,34 +246,42 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
+          "brick": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.88
+            "roughness": 0.85
           },
-          "marble": {
-            "slot": "trim",
-            "graph": "stone_marble",
-            "roughness": 0.51,
-            "metallic": 0.12
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
+          "render": {
+            "slot": "wall",
+            "graph": "concrete_plain",
             "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.61,
-            "metallic": 0.28
+            "localRef": "palette:#ffffff",
+            "name": "Glazed tile, frames and carving",
+            "roughness": 0.6
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.45
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Muted window and dark door glazing",
-            "roughness": 0.42,
-            "metallic": 0.21
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -242,10 +292,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2320,
-    "vertices": 4680,
-    "materials": 5,
-    "bytes": 199560,
-    "sha256": "sha256:8b4833a69414247f45a4c9b7c05bca7faaed7558608c171d851d0c41d9837e9b"
+    "triangles": 21874,
+    "vertices": 43068,
+    "materials": 7,
+    "bytes": 1817016,
+    "sha256": "sha256:7ed4b87292f8aec906d8848cd6efac81893c6ff55efa60059526393cb3e6eed9"
   }
 }

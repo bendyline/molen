@@ -1,16 +1,18 @@
 # Geometry review
 
-The 71.35 m Art Deco station frontage follows the genuine retained W993337266 roof outline. The clock, gridded glazing, cream stucco and tile roofs use the published restoration references. The raised rail-side canopy and separate glass shelter leave both the retained footway and disused track clear.
+2026-12-24. The building was made again from open photographs over the outline of OSM way 993337266. The earlier model had a square tower with a flat cap, no glass-block panels and a shelter roof only 1.5 m above the platform.
 
-The clock height, exterior detail and slope under the plinth approximate the real site. The ordinary viewer draws the adjacent plaza as green space and uses regional z13 terrain. The separately preserved locomotive and interior artworks are outside this exterior model.
+- Tower: ribbed shaft with stepped side fins, a square white clock, a sharp point over the clock and a deep fin that falls away to the rear.
+- Centre: glass-block panels in white frames on both sides of the tower, five tall gridded doors, and a thick canopy on two tapering arms.
+- Ranges: two-storey blocks with three wide windows each, a rooftop room with a rounded rear corner, and low end pavilions with terracotta hips behind a parapet.
+- Base: dark brown stone up to 2.45 m, cream wall above, one thin canopy along the whole front.
+- Platform side: open roof on the mapped line, nine posts, and the locomotive shelter in the mapped north-east corner.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 784 |
-| district | 1664 |
-| street | 2572 |
-| closeup | 3284 |
+| skyline | 684 |
+| district | 1094 |
+| street | 1352 |
+| closeup | 1452 |
 
-Source sha256:df052fa73acc7229d12457438383252f80babeb934fa7fe168e33ab37193e1a7. Runtime sha256:28d34308eeb84546cf226eff8cad5f4d5e1fa80051d2550bcb9e86b384f3fb8b.
-
-[Native geographic placement review](native-placement-review.json)
+Heights are shares of the mapped front width read from the photographs, with the tower at the 25 m of the earlier record. No published height was found. The rear wall and its windows are generic. [Reference notes and estimates](reference-rights/open-review.md).

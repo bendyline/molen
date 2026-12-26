@@ -1,0 +1,51 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fray_bentos_mill_north_east_boundary_block",
+  "inputHash": "sha256:68a53f06abc46cd7933d5f375a2087c57edad7f6dc58c3f0bb69dac23a9cc0a9",
+  "sourceHash": "sha256:9efeb3f768edfac126e37f7c3fa9c321a749739bfe6d9766b2d7a71fe4fce692",
+  "runtimeHash": "sha256:c99481b904d79b7166a353c91248b1a64992169744b1d915b62404493349da4d",
+  "placementHash": "sha256:252792046687d4291126b1c4bffb8b736ad2ce666b970fb5b9f7c01797913cba",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fray-bentos-mill-north-east-boundary-block",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fray-bentos-mill-north-east-boundary-block",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 99.9,
+    "baseElevation": 8.55,
+    "groundAtAnchor": 8.55,
+    "siteGrades": [],
+    "planM2": 132,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.16,
+      "gapP95": -0.8,
+      "gapMax": -0.79,
+      "zeroMin": -0.31,
+      "zeroP50": 0.04,
+      "zeroMax": 0.41,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "OpenStreetMap has no building here, so the fit itself has nothing to compare. Against the block's own recorded outline (Overture, ODbL) the plan of 132 m2 overlaps 0.912; the difference is the eaves that stand out evenly on all sides, and the notch at the southwest corner matches. It stands alone on open ground with its front to the east, no road or other mill part near. The floor is at 8.55 m and the foundation ends at least 0.79 m below the ground."
+}

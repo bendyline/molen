@@ -2,16 +2,10 @@
   "id": "bangalore_international_exhibition_centre",
   "title": "Bangalore International Exhibition Centre",
   "category": "exhibition-centre",
-  "targetHeight": 25.1,
-  "visualBrief": "Five exhibition halls with three distinct shallow barrel-roof treatments, original glazed and ochre hall entries, two green conference roofs and a freestanding scalloped white arrival canopy.",
+  "targetHeight": 30.2,
+  "visualBrief": "Five exhibition halls under shallow barrel roofs: Halls 1 and 2 climb the slope in two steps, with grey ribbed metal over cream walls, ochre entrance blocks between white masts, curved loading bays and black numbers; two green conference roofs and a scalloped white arrival canopy.",
   "facts": {
     "operator": "Indian Machine Tool Manufacturers' Association",
-    "publishedCoveredExhibitAreaSquareMeters": 77200,
-    "publishedCeilingHeightsMeters": {
-      "center": 15,
-      "sides": 9
-    },
-    "publishedHallFourExhibitionSpaceMeters": [235, 75],
     "mappedHallOutsideRoofSpansMeters": [
       {
         "hall": 1,
@@ -39,29 +33,91 @@
         "length": 239.681
       }
     ],
-    "exteriorModelScope": "Five original commissioned halls, conference centre and original tensile entrance canopy."
+    "exteriorModelScope": "Five halls, conference centre and tensile entrance canopy.",
+    "solvedHeightsAboveSeaLevel858Meters": {
+      "hallOneFrontEave": 15,
+      "hallOneFrontCrown": 22.8,
+      "hallOneRearStep": 6.75,
+      "hallTwoFrontEave": 15.3,
+      "hallTwoFrontCrown": 23.5,
+      "hallTwoRearStep": 4.8
+    }
   },
   "limitations": [
-    "Doorway and plinth levels use terrain samples and the visible exterior approaches. Heights above those levels and the canopy framework use photographic estimates.",
-    "Exhibition interiors, service annex details and individual signs are simplified. Independent buildings, campus roads, ponds and landscape use the Earth view."
+    "Heights of Halls 1 and 2 come from one solved aerial photograph, about 1 m either way; the step of Hall 2 and the places of its loading bays are less certain.",
+    "Halls 3, 4 and 5 have no open exterior photograph: outline and position are mapped, roof heights, colors and entrances are typical. The site plan names three parts of Hall 3, which are not told apart here.",
+    "The conference centre is simplified: its open ground floor, winding stair and dark pergola are left out.",
+    "The food court, technology centre, campus roads, ponds and planting use the Earth view."
   ],
   "cameras": [
     {
       "name": "five-hall-campus",
-      "position": [455, 238, 446],
-      "lookAt": [4, 10, -21],
+      "position": [
+        455,
+        238,
+        446
+      ],
+      "lookAt": [
+        4,
+        10,
+        -21
+      ],
       "fov": 40
     },
     {
+      "name": "hall-2-front",
+      "position": [
+        51.8,
+        9,
+        75
+      ],
+      "lookAt": [
+        88.2,
+        13,
+        -7.3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "halls-1-and-2",
+      "position": [
+        20,
+        70,
+        190
+      ],
+      "lookAt": [
+        180,
+        10,
+        -40
+      ],
+      "fov": 45
+    },
+    {
       "name": "entrance-and-conference",
-      "position": [328, 22, 226],
-      "lookAt": [199, 5, 108],
+      "position": [
+        328,
+        22,
+        226
+      ],
+      "lookAt": [
+        199,
+        5,
+        108
+      ],
       "fov": 51
     },
     {
       "name": "barrel-roofs-and-monitor-rows",
-      "position": [-382, 213, -375],
-      "lookAt": [0, 16, -17],
+      "position": [
+        -382,
+        213,
+        -375
+      ],
+      "lookAt": [
+        0,
+        16,
+        -17
+      ],
       "fov": 44
     }
   ]

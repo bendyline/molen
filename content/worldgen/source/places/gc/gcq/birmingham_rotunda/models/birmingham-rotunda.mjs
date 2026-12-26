@@ -24,7 +24,7 @@ const ring=outwardRing(shaftPlan);
 const podium=outwardRing(podiumPlan);
 const dock=wallFace(podiumPlan[4],podiumPlan[3]);
 const terrace=[
-  [4.05,-.047],[5.4773,.105],[9.4773,.592],[13.4773,.855],[14.82,.945],
+  [4.05,1.54],[5.4773,1.53],[9.4773,1.50],[13.4773,1.53],[14.82,1.54],
 ];
 function pavementY(u){
   const index=terrace.findIndex(p=>p[0]>=u);
@@ -61,7 +61,7 @@ function retailPortal(out,detail){
  const len=right-left;
  const bays=detail===0?4:7;
  for(let i=0;i<bays;i++){
-  const a=.08+i*len/bays,b=(i+1)*len/bays-.08;
+  const a=i*len/bays,b=(i+1)*len/bays;
   const aSill=pavementY(left+a)+.058,bSill=pavementY(left+b)+.058;
   quad4(out,'glass',face.P(a,aSill,.015),face.P(b,bSill,.015),face.P(b,8.28,.015),face.P(a,8.28,.015),glaze[(i+2)%glaze.length]);
   if(detail>0)fbox(out,'metal',face,b-.052,b+.044,bSill,8.29,-.008,.064,aluminum);

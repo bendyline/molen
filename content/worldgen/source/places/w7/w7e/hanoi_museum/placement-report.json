@@ -1,0 +1,76 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hanoi_museum",
+  "inputHash": "sha256:481f6eb7433789adb9d7badba986ce6e1c58229d75678124c7a2adf25ec203af",
+  "sourceHash": "sha256:49db9006b0ddfa44bace94e15379d49a7d07f99ba8e73633bc48840f39f96f40",
+  "runtimeHash": "sha256:1326b53adfb49dfe2870bc39a91ece3c7e673993a65a1efbd0307780cd53db68",
+  "placementHash": "sha256:6e7da5f0281692223873cd8ecbb058bcb138444c35fd77cc95781c7ca29e2ed3",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hanoi.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hanoi.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 37.4,
+    "baseElevation": 10,
+    "groundAtAnchor": 10.57,
+    "siteGrades": [],
+    "planM2": 12220,
+    "footprint": {
+      "mappedIdentity": "way/208255133",
+      "overlapIoU": 0.985,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/208255133",
+          "id": 35184580343965,
+          "areaM2": 3452,
+          "covered": 1
+        },
+        {
+          "osm": "way/1328336057",
+          "id": 35185700424889,
+          "areaM2": 3452,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18211852",
+          "id": 52776576345100,
+          "areaM2": 3373,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18211853",
+          "id": 52776576345101,
+          "areaM2": 3110,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18211851",
+          "id": 52776576345099,
+          "areaM2": 2097,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0.02,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 30.41,
+      "gapP95": 32.8,
+      "gapMax": 33.25,
+      "zeroMin": -0.6,
+      "zeroP50": 1.22,
+      "zeroMax": 3.83,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "The brim covers the largest mapped square and the galleries the three smaller ones of way 208255133, with an overlap of 0.985. The whole rim counts as floating because it is the brim, 28 to 33 m above the ground; the plinth underneath goes 4.7 m below the datum, deeper than the lowest sampled ground at 2.1 m, and each flight of stairs ends below the terrain. No road crosses the model; the south corner of the brim hangs over the edge of the mapped pond."
+}

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.tower_of_david",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:b4628b8cea6c62c3a1eaa330ef21d4f84a2859689572f8b3c16f5b82aaa2d2a0",
@@ -38,27 +38,19 @@
   },
   "captureReportHash": "sha256:a8239bccf46044abfab7b1d2e2dbd9f61b2a83f7be9c608fc96f3d016ac61870",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:198df7f1d1c49b25e043268da297d1b2210ef55c09231b1d2ddaa95eb4e384c1",
-    "mapGeometryHash": "sha256:1c4207adc35bc831e3d3afa6f072a9c0a08149379b4a5ffb8e1bbc9f73a099b8",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:766bd0bed9d9def508fda8d437f0166e6d38b7fd75cffcae2efc86961ec42678",
-      "descriptorHash": "sha256:54f3e3584d007e9b3eb300c997656f1bd091f3c7d8229e2256465f08fa076254",
-      "heightfieldHash": "sha256:3ee22adab43a69e45216f951865aa47689bf58525f4b4f895fa4e474eca9238d",
-      "gridHash": "sha256:766bd0bed9d9def508fda8d437f0166e6d38b7fd75cffcae2efc86961ec42678",
-      "samples": 16641,
-      "rawTiles": 2,
-      "datumElevationMeters": 768.7548,
-      "sourceValuesUnchanged": true,
-      "absoluteRangeMeters": [
-        742.4144,
-        788.334
-      ]
-    },
+    "inputHash": "sha256:b4628b8cea6c62c3a1eaa330ef21d4f84a2859689572f8b3c16f5b82aaa2d2a0",
+    "sourceHash": "sha256:5f5da57d2e14ff445ce99e7aff954f455ffa79243f6832f5956d48fc3e713eaa",
+    "runtimeHash": "sha256:1cfb04940ae99ddfef135ae5925c6e9ad964803f63f60e1882dca19b66c248aa",
+    "placementHash": "sha256:42b4f66c4a1da2b1ba75c47d54c265f455adc07759c33b55cc774535cef04c6d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "tower-of-david-jerusalem-citadel",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Complete exactnamedrelation136164/Q1177765, originalouterway126781855/34vertices andcourtyardway54484258/18vertices. Anchor[35.22795,31.77595]/heading0/northup fixedbeforeindependentterrain. Wholefortandcourtyards retained; minaretlocation/towerpartpartitions/batterwidths/12mcurtain/26mkeep/37.5mminaret photographicestimates.400m129x129field16641values/2rawtiles unchanged, westapproach[-42,4]datum768.7548m, absolute742.4144..788.334m. Ordinarynativepreview/replaceFootprint=false; truehostgrade/threshold/moat/courtyardattachment unverified."
+    "report": "placement-report.json",
+    "reportHash": "sha256:5dbadf7db56d5999989b4303501c98c9e973386ce63280f801f446fb8d6d5bee",
+    "notes": "The mapped citadel (relation/136164, 3174 m²) goes by a cutout that leaves its courtyard out, because the plain setting would also have removed a mapped building of 75 m² in the courtyard (way/1392276721) that the model does not show; it stays, with one modelled ruin wall running through it. The model follows the outer outline and the open courtyard, and is wider only by the sloping wall feet (overlap 75 %, centres 1.6 m apart). The buildings to the south and east stay. The height is wrong: the floor is set to 769.4 m, the height of the road below the west wall, but the terrain under the citadel is 775 to 779 m. All round, the walls start 1.4 to 10 m below the ground, 7 m in the middle, so more than half of the 12 m curtain walls and the whole courtyard are buried; the regional terrain says the same. Only the south-west corner stands clear, by up to 1.2 m. The model should stand about 6 to 7 m higher, near 776 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

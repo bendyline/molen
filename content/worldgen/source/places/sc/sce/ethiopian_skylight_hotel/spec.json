@@ -9,43 +9,38 @@
     "longitude": 38.78912,
     "latitude": 8.98693
   },
-  "visualBrief": "Cream and terracotta room wings enclose stepped green terraces above a wide arrivals canopy and circular drive.",
+  "visualBrief": "Three room wings in cream and terracotta on one terracotta base. Every room window is a deep square niche with a cheek in orange, yellow, cream or terracotta. A glazed lobby lies behind a curved canopy between the north and the east wing, and two yellow mushroom canopies stand on the drive.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the south airport-road side of the Phase II property.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Ground in the court between the three wings",
+    "note": "Local -Z looks north and local +X looks east. The entrance faces northeast to the drive, and the end wall with the hotel name faces south."
   },
   "sourceFacts": {
-    "opening": "2023-05-05",
-    "phase2Rooms": 651,
-    "phase1Rooms": 373,
-    "plannedSiteAreaSquareMeters": 17319,
-    "plannedBuildingAreaSquareMeters": 79081,
-    "plannedAboveGradeAreaSquareMeters": 53127,
-    "designSlabs": 3
+    "architecturalHeightMeters": 41.1,
+    "publishedRooms": 651,
+    "publishedUpperFloors": 9,
+    "opened": 2023,
+    "representedYear": 2025
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Meter-scale model from openly licensed photographs of 2021, 2023 and 2025, the mapped outline and open satellite scenes.",
   "referencePages": [
-    "https://corporate.ethiopianairlines.com/docs/default-source/annual-performance-reports/et-annual-report-2023-24.pdf#page=33",
-    "https://www.ena.et/web/eng/w/eng_2765290",
-    "https://anyflip.com/ntbkr/avyc/basic",
-    "https://www.scribd.com/document/680854189/EIA-Sky-Light-Five-star-Hotel",
-    "https://dev.ethiopianskylighthotel.com/gallery",
-    "https://mapcarta.com/W963995768",
-    "https://mapcarta.com/W674289542",
-    "https://whc.unesco.org/en/statesparties/et/"
+    "https://www.openstreetmap.org/way/963995768",
+    "https://commons.wikimedia.org/wiki/File:Ethiopian_Skylight_Hotel.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skylight_20250731_155723.jpg",
+    "https://www.ena.et/web/eng/w/eng_2765290"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       38.78912,
       8.98693
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W963995768",
+    "source": "https://www.openstreetmap.org/way/963995768",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap way W963995768 is described as hotel blocks C, D and E. The Phase II hotel factsheet identifies those as the 2023 651-room building. The project assessment locates the airport road on the south side. The draft places the modeled main drive southward. Exact façades, ring-road offset, and grade require native review."
+    "note": "Position and heading: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,44 +55,33 @@
           "base": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.86
           },
-          "terracotta": {
-            "graph": "brick",
+          "panel": {
+            "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "cream": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "roughness": 0.84,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.82
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.84,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.92
           },
-          "metal": {
+          "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.54,
-            "metallic": 0.15
+            "metallic": 0.1,
+            "roughness": 0.6
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "hotel glass",
             "slot": "window",
-            "roughness": 0.33,
-            "metallic": 0.15
-          },
-          "planted": {
-            "localRef": "palette:#ffffff",
-            "slot": "roof",
-            "roughness": 0.95,
-            "metallic": 0
+            "metallic": 0.12,
+            "roughness": 0.24
           }
         }
       }
@@ -106,95 +90,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model represents the 2023 Phase II building and its landscaped entrance drive. The lighter Phase I hotel and Skylight In-Terminal Hotel are separate buildings.",
-    "The Phase II planning documents establish three parallel slabs and a glazed atrium. Exact dimensions, individual room counts per level, courtyard landscape and arrival-curve width are visual estimates."
+    "Exterior preview of the second phase of the hotel (blocks C, D and E, opened in 2023). The white first phase of 2019 to the east is another building and is not part of the model.",
+    "The court between the wings and the north and west end walls appear in no open photograph. They follow the seen walls and the mapped outline.",
+    "The order of the niche colors follows no exact plan. The Amharic half of the sign is left out.",
+    "Planting, drives, steps and the lower garden are left out. Plant rooms on the roofs are assumed."
   ],
   "qaCameras": [
     {
-      "name": "terraced-entrance",
+      "name": "entrance-from-the-northeast",
       "position": [
-        81,
-        66,
-        138
+        55.6,
+        1.7,
+        -103.5
       ],
       "lookAt": [
-        0,
-        11,
-        8
-      ],
-      "fov": 52
-    },
-    {
-      "name": "three-hotel-slabs",
-      "position": [
-        -51,
-        138,
-        -69
-      ],
-      "lookAt": [
-        0,
-        16,
-        -5
-      ],
-      "fov": 53
-    },
-    {
-      "name": "arrivals-canopy",
-      "position": [
-        -28,
-        6,
-        81
-      ],
-      "lookAt": [
-        7,
-        10,
-        41
-      ],
-      "fov": 66
-    },
-    {
-      "name": "west-window-rhythm",
-      "position": [
-        -125,
-        42,
-        10
-      ],
-      "lookAt": [
-        0,
+        43.5,
         13,
+        -55
+      ],
+      "fov": 32
+    },
+    {
+      "name": "sign-tower-from-the-south",
+      "position": [
+        -14,
+        1.7,
+        112
+      ],
+      "lookAt": [
+        -6,
+        20,
+        60
+      ],
+      "fov": 55
+    },
+    {
+      "name": "niches-and-canopy",
+      "position": [
+        70,
+        14,
+        -62
+      ],
+      "lookAt": [
+        34,
+        12,
+        -22
+      ],
+      "fov": 42
+    },
+    {
+      "name": "three-wings-from-above",
+      "position": [
+        105,
+        95,
+        -125
+      ],
+      "lookAt": [
+        0,
+        12,
         0
       ],
-      "fov": 56
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    147.5999984741211,
-    36.90999984741211,
-    125.44999694824219
+    122.72998046875,
+    47.099998474121094,
+    127.47952270507812
   ],
   "actualBounds": {
     "min": [
-      -74,
-      0,
-      -51
+      -60.52997970581055,
+      -6,
+      -63.71814727783203
     ],
     "max": [
-      73.5999984741211,
-      36.90999984741211,
-      74.44999694824219
+      62.20000076293945,
+      41.099998474121094,
+      63.761375427246094
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -215,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6538,
-    "vertices": 13048,
-    "materials": 7,
-    "bytes": 552216,
-    "sha256": "sha256:0c4aed4b7d5f63fb6d268a1f7385c75b6e2eaf8cc0f0bf2125c61980b83f6a46"
+    "triangles": 19745,
+    "vertices": 39461,
+    "materials": 5,
+    "bytes": 1660780,
+    "sha256": "sha256:971e71219e2f5c0ca8494e23280b9f45be9d0dd0819f86469e59dd7980c44bdd"
   }
 }

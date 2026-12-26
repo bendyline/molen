@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 4.47113,
-    "latitude": 51.91395
+    "longitude": 4.471221,
+    "latitude": 51.9138026
   },
   "sourceFacts": {
     "opened": 2021,
@@ -17,67 +17,83 @@
     "roofDiameterMeters": 60,
     "mirrorPanels": 1664
   },
-  "visualBrief": "Mirrored vessel expanding from foot to roof. Gridded convex mirror panels and a recessed base entry. Low roof pavilion and green terrace with birch groups.",
+  "visualBrief": "A mirrored bowl, 40 m wide on the ground and 60 m at the roof, with nearly upright sides that turn in quickly near the ground, a glass railing round the rim and a birch wood on the roof.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The trial entrance faces the Museumpark approach. The rounded footprint has a localized recessed portal to orient in imagery.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces the main entrance, 13 degrees east of north.",
+    "origin": "Middle of the mapped circle, on the paving."
   },
   "referencePages": [
-    "https://www.boijmans.nl/en/about-us/buildings-of-boijmans/the-depot",
-    "https://www.boijmans.nl/en/news/design-by-mvrdv",
-    "https://www.boijmans.nl/en/visit/getting-here",
-    "https://mapcarta.com/N4879969842",
-    "https://whc.unesco.org/en/list/1441/maps/",
-    "https://mapcarta.com/N4879969842",
-    "https://whc.unesco.org/en/list/1441/maps/"
+    "https://www.openstreetmap.org/way/496290580",
+    "https://commons.wikimedia.org/wiki/File:Rotterdam_Depot_Boijmans_Van_Beuningen_seen_from_the_south.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rotterdam_Depot_Boijmans_Van_Beuningen_seen_from_the_northeast.jpg",
+    "https://commons.wikimedia.org/wiki/File:Boijmans_Depot_Rotterdam_in_de_sneeuw.jpg",
+    "https://commons.wikimedia.org/wiki/File:Boijmans_Depot,_Rotterdam,_September_2024_02.jpg",
+    "https://www.boijmans.nl/en/news/design-by-mvrdv"
   ],
   "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
   "limitations": [
-    "Published geometry controls the shell. The mirror panel cadence and roof vegetation are simplified for distance readability. Roof planting above the measured envelope represents height separately."
+    "The reflections are painted: open sky above, a band of towers at mid height and the park's ground below. They do not follow the real surroundings.",
+    "Windows are drawn where three photographs show them. Their directions are right to about five degrees.",
+    "The rooms on the roof follow the mapped solar panels; their walls and height are estimates.",
+    "The birches are simple crowns, about 70 of them."
   ],
   "qaCameras": [
     {
-      "name": "vessel profile and roof trees",
+      "name": "south-lawn",
       "position": [
-        72,
-        54,
-        86
-      ],
-      "lookAt": [
-        0,
-        21,
-        0
-      ],
-      "fov": 41
-    },
-    {
-      "name": "reflective rear shell",
-      "position": [
-        -68,
-        58,
-        -83
+        -73,
+        3,
+        -85
       ],
       "lookAt": [
         0,
         20,
         0
       ],
-      "fov": 41
+      "fov": 36
     },
     {
-      "name": "entrance and mirror joints",
+      "name": "north-square",
       "position": [
-        13,
-        13,
-        64
+        24,
+        3,
+        88
       ],
       "lookAt": [
         0,
         19,
-        7
+        0
       ],
-      "fov": 49
+      "fov": 40
+    },
+    {
+      "name": "main-entrance",
+      "position": [
+        -3,
+        1.8,
+        40
+      ],
+      "lookAt": [
+        0,
+        5,
+        20
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-wood",
+      "position": [
+        66,
+        72,
+        74
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 40
     }
   ],
   "runtimeLodOverlay": {
@@ -91,17 +107,11 @@
         "errorMeters": 3,
         "surfaces": {
           "mirror": {
-            "localRef": "palette:#d7dce0",
-            "name": "reflective convex mirror panels",
+            "localRef": "palette:#ffffff",
+            "name": "Mirror panels with painted reflections",
             "slot": "wall",
-            "roughness": 0.115,
-            "metallic": 0.98,
-            "baseColorFactor": [
-              0.84,
-              0.88,
-              0.91,
-              1
-            ]
+            "roughness": 0.2,
+            "metallic": 0.4
           },
           "joint": {
             "graph": "metal_painted",
@@ -123,14 +133,14 @@
           },
           "lobby": {
             "localRef": "palette:#ffffff",
-            "name": "clear entrance and rooftop glass",
+            "name": "Windows and entrance glass",
             "slot": "window",
-            "roughness": 0.33,
+            "roughness": 0.3,
             "metallic": 0.07
           },
           "foliage": {
             "localRef": "palette:#ffffff",
-            "name": "roof birches and grasses",
+            "name": "Roof birches",
             "slot": "roof",
             "roughness": 0.95,
             "metallic": 0
@@ -146,20 +156,20 @@
     }
   },
   "size": [
-    60.066001892089844,
-    46.72999954223633,
-    60.066001892089844
+    60.08747482299805,
+    48.996946692466736,
+    60.09644317626953
   ],
   "actualBounds": {
     "min": [
-      -30.033000946044922,
-      0,
-      -30.033000946044922
+      -30.043737411499023,
+      -0.8999999761581421,
+      -30.052705764770508
     ],
     "max": [
-      30.033000946044922,
-      46.72999954223633,
-      30.033000946044922
+      30.043737411499023,
+      48.096946716308594,
+      30.043737411499023
     ]
   },
   "sharedSurfaces": [
@@ -185,10 +195,25 @@
     }
   ],
   "mesh": {
-    "triangles": 12036,
-    "vertices": 23560,
+    "triangles": 15538,
+    "vertices": 30820,
     "materials": 7,
-    "bytes": 996616,
-    "sha256": "sha256:f42a243c50b695c0a70a8b280b3c25a5955ff7b0f1fc78465e4d8633a204c98a"
+    "bytes": 1300000,
+    "sha256": "sha256:e754cef7cf8251f4c9db2eaa02b64086c435e47b0db360fb11a45459fcc58b32"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      4.471221,
+      51.9138026
+    ],
+    "heading": 2.9147,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/496290580",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped outline is a circle of 60 m, the rim of the bowl; the anchor is its middle. Two photographs with positions show the main entrance on the north by east side, where the mapped path meets the building."
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

@@ -20,4 +20,4 @@ New full original polygon has no numerical overlap with the first five mill hall
 
 Four authored LODs retain all original corners and the complete body/roof/base/two closed entries/louver cues. Near levels restore physical recesses/blades/frames. Qualla-first26families; exactly three previously cleared public-domain federal originals reused without new imagery or rights review. Source satellite images, map images, owner report images/figures, restricted local photos and photographic textures unused. Historical2023 preview/current-world eligible false; whole factory remains unfinished.
 
-Build: `node content/worldgen/source/places/6d/6dn/fray_bentos_mill_west_hall/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1576 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6d/6dn/fray_bentos_mill_west_hall/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1612 triangles; 6 materials; no embedded photographs.

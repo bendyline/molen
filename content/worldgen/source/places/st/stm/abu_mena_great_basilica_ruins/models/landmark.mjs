@@ -35,6 +35,9 @@ const floor = floorSampler({
   modelDatumElevationMeters: 0,
 });
 const { east, south } = site.axes;
+// Least depth of every stone that starts below ground: the coarser planet terrain lies up to 0.9 m
+// under the sampled ground.
+const FOOTING = 1.2;
 
 function noise(key, index) {
   const num = Math.imul(key + 69971, 150407) ^ Math.imul(index + 179369, 2654435761);
@@ -119,7 +122,8 @@ function stone(out, slot, local, range, shape, tint, seed, detail) {
       const [wx, wz, wallHeight] = local(p, q);
       const rough = slot === 'rubble' ? 0.12 : 0.05;
       const wear = regular ? 1 : 1 - rough + rough * noise(seed, i + 27);
-      return position(wx, floor([wx, wz]) + wallHeight * height * wear, wz);
+      const y = height < 0 ? Math.min(-FOOTING, wallHeight * height) : wallHeight * height * wear;
+      return position(wx, floor([wx, wz]) + y, wz);
     });
   const rings = [ring(bottom, 1, true)];
   if (detail > 1) rings.push(ring(mix(bottom, top, 0.62), 1.027, true));

@@ -1,4 +1,8 @@
-/** Whole Ou Raadsaal: native courtyard building and its three-capped, clock-topped portico. */
+/**
+ * Whole Ou Raadsaal: the mapped courtyard building, its pavilion with porch, giant order and loggia,
+ * and the three slate caps with the clock tower. Heights are read from two open photographs of 2013
+ * whose camera was solved against the mapped 55.6 m front.
+ */
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -17,29 +21,35 @@ const p = JSON.parse(
   ref = 'palette:#ffffff',
   tau = Math.PI * 2,
   C = {
-    wall: rgb('bc8f66'),
+    wall: rgb('d2a474'),
+    brick: rgb('b5694a'),
     trim: rgb('d3b58a'),
-    roof: rgb('d3dad5'),
+    roof: rgb('a9bac4'),
+    white: rgb('efe9dc'),
     glass: rgb('35454d'),
     metal: rgb('726957'),
     clock: rgb('e3dcc3'),
   },
   surfaces = {
-    wall: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.96, metallic: 0 },
+    wall: { slot: 'wall', graph: 'stone_limestone', roughness: 0.96, metallic: 0 },
+    brick: { slot: 'wall', graph: 'stone_limestone', roughness: 0.96, metallic: 0 },
     trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
+    white: { slot: 'trim', localRef: ref, roughness: 0.9, metallic: 0 },
     roof: { slot: 'roof', graph: 'slate', roughness: 0.87, metallic: 0 },
     glass: { slot: 'window', localRef: 'palette:#feffff', roughness: 0.42, metallic: 0.05 },
     metal: { slot: 'trim', graph: 'metal_bronze_cast', roughness: 0.8, metallic: 0.2 },
     clock: { slot: 'trim', localRef: ref, roughness: 0.94, metallic: 0 },
   },
-  core = [p.outline[0], p.outline[1], ...p.outline.slice(4)],
-  portico = [p.outline[2], p.outline[3], p.outline[4], p.outline[1]],
+  // The front is one straight line between its mapped ends; the pavilion stands before its middle.
+  core = [p.outline[0], ...p.outline.slice(6)],
   x0 = p.outline[0][0],
   x1 = p.outline[6][0],
   front = (p.outline[0][1] + p.outline[6][1]) / 2,
-  px0 = p.outline[2][0],
-  px1 = p.outline[3][0],
-  pcx = (px0 + px1) / 2;
+  // Six equal bays on both sides of the pavilion in the photographs put it in the middle of the front.
+  pcx = (x0 + x1) / 2,
+  PV = p.pavilion,
+  // Walls and flat roof meet here.
+  TOP = p.parameters.wallHeightMeters;
 function T(o, s, q, n, col = C[s]) {
   q = q.map((v) => v.map(Math.fround));
   const c = cross(
@@ -77,16 +87,28 @@ function cap(o, s, rings, y, up = true) {
 function prism(o, s, r, y0, y1) {
   cap(o, s, [r], y0, false);
   cap(o, s, [r], y1);
+  const side = area(r) > 0 ? 1 : -1;
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length];
-    Q(o, s, [
-      [a[0], y0, a[1]],
-      [b[0], y0, b[1]],
-      [b[0], y1, b[1]],
-      [a[0], y1, a[1]],
-    ]);
+    Q(
+      o,
+      s,
+      [
+        [a[0], y0, a[1]],
+        [b[0], y0, b[1]],
+        [b[0], y1, b[1]],
+        [a[0], y1, a[1]],
+      ],
+      [(b[1] - a[1]) * side, 0, (a[0] - b[0]) * side],
+    );
   }
+}
+/** One facet between two radii of a round, upright solid, looking away from its axis. */
+function facet(o, s, x, z, q) {
+  const mx = q.reduce((sum, v) => sum + v[0], 0) / 4,
+    mz = q.reduce((sum, v) => sum + v[2], 0) / 4;
+  Q(o, s, q, [mx - x, 0, mz - z]);
 }
 function box(o, s, x, y, z, w, h, l) {
   const r = [
@@ -123,24 +145,34 @@ function strip(o, s, f, x, y, w, h, z = 0) {
     f.n,
   );
 }
-function rail(o, f, y, d, start = 0, end = f.len) {
+/** Balustrade along a frame, standing on `y`. */
+function rail(
+  o,
+  f,
+  y,
+  d,
+  { start = 0, end = f.len, z = 0, h = 0.85, s = 'trim', gap = 0.62 } = {},
+) {
+  const mid = (start + end) / 2,
+    along = (a, b, y0, dy, w) => {
+      const q = [
+        f.P(a, 0, z - w / 2),
+        f.P(b, 0, z - w / 2),
+        f.P(b, 0, z + w / 2),
+        f.P(a, 0, z + w / 2),
+      ].map((v) => [v[0], v[2]]);
+      prism(o, s, area(q) > 0 ? q : q.reverse(), y0, y0 + dy);
+    };
   if (d < 2) {
-    strip(o, 'trim', f, (start + end) / 2, y, end - start, 0.32, 0.2);
+    if (d === 1) along(start, end, y, h, 0.2);
     return;
   }
-  beam(o, 'trim', f.P(start, y + 0.7, 0.15), f.P(end, y + 0.7, 0.15), 0.18, 0.2, C.trim);
-  const count = Math.max(2, Math.floor((end - start) / (d === 3 ? 0.63 : 1.1)));
-  for (let i = 0; i <= count; i++) {
-    const x = start + ((end - start) * i) / count;
-    beam(
-      o,
-      'trim',
-      f.P(x, y, 0.15),
-      f.P(x, y + 0.65, 0.15),
-      d === 3 ? 0.16 : 0.2,
-      d === 3 ? 0.2 : 0.2,
-      C.trim,
-    );
+  along(start, end, y, 0.16, 0.3);
+  along(start, end, y + h - 0.16, 0.16, 0.3);
+  const count = Math.max(1, Math.round((end - start) / (d === 3 ? gap : gap * 2.4)));
+  for (let i = 0; i < count; i++) {
+    const x = mid + (i + 0.5 - count / 2) * ((end - start) / count);
+    beam(o, s, f.P(x, y + 0.14, z), f.P(x, y + h - 0.14, z), 0.15, 0.15, C[s]);
   }
 }
 function hole(x, y, w, h, steps, arched) {
@@ -162,104 +194,136 @@ function hole(x, y, w, h, steps, arched) {
         [x - w / 2, y + h],
       ];
 }
-function wall(o, f, count, d, courtyard = false) {
-  const windows = [],
-    frontFace = f.n[2] < -0.8 && !courtyard,
-    rows = d === 0 ? (frontFace ? [1.2, 7.3, 13.4] : [7.3]) : [1.2, 7.3, 13.4],
-    w = Math.min(1.65, (f.len / count) * 0.57),
-    h = 4.1;
-  if (d < 2) Q(o, 'wall', [f.P(0, 0), f.P(f.len, 0), f.P(f.len, 18.5), f.P(0, 18.5)], f.n);
-  for (let i = 0; i < count; i++)
-    for (const y of rows) {
-      const x = ((i + 0.5) * f.len) / count,
-        r = hole(x, y, w, h, [3, 3, 4, 8][d], y < 2);
-      windows.push(r);
-      if (d < 2) {
-        const ix = earcut(r.flat());
-        for (let j = 0; j < ix.length; j += 3)
-          T(
-            o,
-            'glass',
-            ix.slice(j, j + 3).map((k) => f.P(...r[k], 0.015)),
-            f.n,
-          );
-      } else {
-        const ix = earcut(r.flat());
-        for (let j = 0; j < ix.length; j += 3)
-          T(
-            o,
-            'glass',
-            ix.slice(j, j + 3).map((k) => f.P(...r[k], -0.42)),
-            f.n,
-          );
-        for (let j = 0; j < r.length; j++) {
-          const a = r[j],
-            b = r[(j + 1) % r.length];
-          Q(o, 'trim', [f.P(...a), f.P(...b), f.P(...b, -0.42), f.P(...a, -0.42)]);
-        }
-      }
-      if (d > 1 || (d === 1 && frontFace)) {
-        strip(o, 'trim', f, x, y - 0.18, w + 0.36, 0.18, 0.06);
-        strip(o, 'trim', f, x - w / 2 - 0.1, y, 0.12, h, 0.06);
-        strip(o, 'trim', f, x + w / 2 + 0.1, y, 0.12, h, 0.06);
-        if (y > 2) {
-          strip(o, 'trim', f, x, y + h, w + 0.4, 0.18, 0.08);
-          if (frontFace) {
-            const roof = [
-              f.P(x - w * 0.75, y + h + 0.15, 0.12),
-              f.P(x, y + h + 0.8, 0.12),
-              f.P(x + w * 0.75, y + h + 0.15, 0.12),
-            ];
-            T(o, 'trim', roof, f.n);
-          }
-        }
-      }
-      if (d >= 2) {
-        strip(o, 'metal', f, x, y, 0.07, h, -0.35);
-        strip(o, 'metal', f, x, y + h * 0.62, w, 0.07, -0.35);
-        if (d === 3)
-          for (const q of [-1 / 6, 1 / 6]) strip(o, 'metal', f, x + q * w, y, 0.035, h, -0.34);
-      }
+/** A string course with a top, a front and an underside, mitred into its neighbors at the corners. */
+function band(o, f, y, [start, end], h = 0.28) {
+  const z = 0.25,
+    a = -start * z,
+    b = f.len + end * z,
+    top = y + h;
+  Q(o, 'trim', [f.P(a, y, z), f.P(b, y, z), f.P(b, top, z), f.P(a, top, z)], f.n);
+  Q(o, 'trim', [f.P(0, top), f.P(f.len, top), f.P(b, top, z), f.P(a, top, z)], [0, 1, 0]);
+  Q(o, 'trim', [f.P(0, y), f.P(f.len, y), f.P(b, y, z), f.P(a, y, z)], [0, -1, 0]);
+}
+/** Tangent of half the turn at a corner: 1 at a square outer corner, -1 at a square inner one. */
+function miter(a, b, c) {
+  const u = [b[0] - a[0], b[1] - a[1]],
+    v = [c[0] - b[0], c[1] - b[1]],
+    k = Math.hypot(...u) * Math.hypot(...v);
+  return (u[0] * v[1] - u[1] * v[0]) / (k + u[0] * v[0] + u[1] * v[1]);
+}
+/** Glazed openings of one wall: each row has a sill, a height, a width and round or straight heads. */
+const ROWS = [
+  { y: 1.75, h: 2.9, w: 1.35, arched: true },
+  { y: 7.03, h: 2.85, w: 1.3 },
+  { y: 11.96, h: 2.36, w: 1.25 },
+];
+/** A wall between two heights with real openings: reveals look into the opening, glass stands behind. */
+function pierced(o, f, [a, b, y0, y1], openings, d, s = 'wall', depth = 0.42, back = 'glass') {
+  const rings = openings.map((q) =>
+      q.round
+        ? Array.from({ length: [6, 8, 12, 16][d] }, (_, i, _a, n = [6, 8, 12, 16][d]) => [
+            q.x + (q.w / 2) * Math.cos((i / n) * tau),
+            q.y + q.w / 2 + (q.w / 2) * Math.sin((i / n) * tau),
+          ])
+        : hole(q.x, q.y, q.w, q.h, [2, 3, 5, 8][d], q.arched && d > 0),
+    ),
+    face = (r, slot, z) => {
+      const ix = earcut(r.flat());
+      for (let j = 0; j < ix.length; j += 3)
+        T(
+          o,
+          slot,
+          ix.slice(j, j + 3).map((k) => f.P(...r[k], z)),
+          f.n,
+        );
+    },
+    outline = [
+      [a, y0],
+      [b, y0],
+      [b, y1],
+      [a, y1],
+    ];
+  if (d < 2) {
+    face(outline, s, 0);
+    for (const r of rings) face(r, back, 0.03);
+    return;
+  }
+  const pts = [outline, ...rings].flat(),
+    holes = rings.map((_, i) => 4 + rings.slice(0, i).reduce((n, r) => n + r.length, 0)),
+    ix = earcut(pts.flat(), holes);
+  for (let i = 0; i < ix.length; i += 3)
+    T(
+      o,
+      s,
+      ix.slice(i, i + 3).map((k) => f.P(...pts[k])),
+      f.n,
+    );
+  rings.forEach((r, i) => {
+    const q = openings[i],
+      middle = f.P(q.x, q.y + (q.h ?? q.w) / 2);
+    face(r, back, -depth);
+    for (let j = 0; j < r.length; j++) {
+      const u = r[j],
+        v = r[(j + 1) % r.length],
+        edge = f.P((u[0] + v[0]) / 2, (u[1] + v[1]) / 2);
+      Q(
+        o,
+        s === 'wall' ? 'trim' : s,
+        [f.P(...u), f.P(...v), f.P(...v, -depth), f.P(...u, -depth)],
+        middle.map((n, k) => n - edge[k]),
+      );
     }
-  if (d >= 2) {
-    const outline = [
-        [0, 0],
-        [f.len, 0],
-        [f.len, 18.5],
-        [0, 18.5],
-      ],
-      pts = [outline, ...windows].flat(),
-      holes = windows.map((_, i) => 4 + windows.slice(0, i).reduce((s, r) => s + r.length, 0)),
-      ix = earcut(pts.flat(), holes);
-    for (let i = 0; i < ix.length; i += 3)
+  });
+}
+/** Frame, sash bars and hood of one window. */
+function dress(o, f, q, d, hood) {
+  const { x, y, w, h, arched } = q;
+  strip(o, 'trim', f, x, y - 0.16, w + 0.36, 0.16, 0.06);
+  const jamb = arched ? h - w / 2 : h;
+  for (const k of [-1, 1]) strip(o, 'trim', f, x + k * (w / 2 + 0.09), y, 0.14, jamb, 0.05);
+  if (!arched) {
+    strip(o, 'trim', f, x, y + h, w + 0.4, 0.2, 0.08);
+    if (hood)
       T(
         o,
-        'wall',
-        ix.slice(i, i + 3).map((k) => f.P(...pts[k])),
+        'trim',
+        [
+          f.P(x - w * 0.72, y + h + 0.2, 0.1),
+          f.P(x, y + h + 0.62, 0.1),
+          f.P(x + w * 0.72, y + h + 0.2, 0.1),
+        ],
         f.n,
       );
   }
-  if (d > 0 && !courtyard)
-    for (const y of [0.45, 6.1, 12.2, 18.2]) {
-      strip(o, 'trim', f, f.len / 2, y, f.len, 0.28, 0.18);
-      if (d >= 2)
-        Q(
-          o,
-          'trim',
-          [
-            f.P(0, y + 0.28),
-            f.P(f.len, y + 0.28),
-            f.P(f.len, y + 0.28, 0.35),
-            f.P(0, y + 0.28, 0.35),
-          ],
-          [0, 1, 0],
-        );
+  strip(o, 'metal', f, x, y, 0.07, arched ? h - 0.05 : h, -0.36);
+  strip(o, 'metal', f, x, y + h * 0.6, w, 0.07, -0.36);
+  if (d === 3) strip(o, 'metal', f, x, y + h * 0.3, w, 0.045, -0.355);
+}
+function wall(o, f, centers, d, courtyard = false, ends = [0, 0]) {
+  const frontFace = f.len > 50 && f.n[2] < -0.8,
+    openings = centers.flatMap((x) =>
+      ROWS.map((q) => ({ ...q, x, w: Math.min(q.w, (f.len / centers.length) * 0.6) })),
+    );
+  // The courts are seen from above only until one stands close: flat windows before the last level.
+  const flat = courtyard && d === 2;
+  pierced(o, f, [0, f.len, 0, TOP], openings, flat ? 1 : d);
+  if (d >= 2 && !flat) for (const q of openings) dress(o, f, q, d, frontFace || d === 3);
+  if (d > 0 && !courtyard) {
+    for (const [y, h] of [
+      [1.2, 0.2],
+      [6.03, 0.28],
+      [11.46, 0.28],
+      [TOP - 0.42, 0.42],
+    ]) {
+      if (d < 2) strip(o, 'trim', f, f.len / 2, y, f.len, h, 0.12);
+      else band(o, f, y, ends, h);
     }
-  if (d > 1 && frontFace) rail(o, f, 18.55, d);
+    if (f.len > 4) rail(o, f, TOP, d, { start: 0.3, end: f.len - 0.3, z: -0.25, gap: 0.95 });
+  }
 }
 function body(o, d) {
   cap(o, 'wall', [core, ...p.holes], 0.02, false);
-  cap(o, 'roof', [core, ...p.holes], 18.55);
+  cap(o, 'roof', [core, ...p.holes], TOP);
   for (const [r, inward] of [[core, false], ...p.holes.map((r) => [r, true])]) {
     const ring = ccw(r);
     for (let i = 0; i < ring.length; i++) {
@@ -267,36 +331,40 @@ function body(o, d) {
         b = ring[(i + 1) % ring.length],
         f = frame(a, b, inward);
       if (f.len < 0.5) {
-        Q(o, 'wall', [f.P(0, 0), f.P(f.len, 0), f.P(f.len, 18.5), f.P(0, 18.5)], f.n);
+        Q(o, 'wall', [f.P(0, 0), f.P(f.len, 0), f.P(f.len, TOP), f.P(0, TOP)], f.n);
         continue;
       }
-      const count = Math.max(
-        1,
-        Math.floor(
-          f.len / (d === 0 ? 8 : d === 1 && (inward || f.n[2] > -0.8) ? 6 : inward ? 4.5 : 3.5),
-        ),
-      );
-      wall(o, f, count, d, inward);
+      const frontFace = f.len > 50 && f.n[2] < -0.8,
+        half = f.len / 2,
+        // Six bays and the bay of the end pavilion on either side, as in the photographs.
+        side = p.frontBayOffsetsMeters,
+        count = Math.max(1, Math.round(f.len / (inward ? 3.4 : 2.9))),
+        all = frontFace
+          ? [...side.map((v) => half - v).reverse(), ...side.map((v) => half + v)]
+          : Array.from({ length: count }, (_, k) => ((k + 0.5) * f.len) / count),
+        centers = d > 0 ? all : inward ? [] : all.filter((_, k) => k % 3 === 1);
+      wall(o, f, centers, d, inward, [
+        miter(ring.at(i - 1), a, b),
+        miter(a, b, ring[(i + 2) % ring.length]),
+      ]);
     }
   }
-  // Exact original projected-portico footprint, physically open above its intrinsic threshold.
-  prism(o, 'trim', portico, 0, 0.25);
 }
-function column(o, x, z, y, h, d) {
+function column(o, x, z, y, h, d, k = 1, s = 'trim') {
   const n = [4, 6, 10, 14][d],
     profile =
       d === 0
         ? [
-            [y, 0.29],
-            [y + h, 0.29],
+            [y, 0.3 * k],
+            [y + h, 0.3 * k],
           ]
         : [
-            [y, 0.49],
-            [y + 0.28, 0.49],
-            [y + 0.4, 0.31],
-            [y + h - 0.48, 0.27],
-            [y + h - 0.4, 0.48],
-            [y + h, 0.5],
+            [y, 0.42 * k],
+            [y + 0.24, 0.42 * k],
+            [y + 0.34, 0.31 * k],
+            [y + h - 0.62 * k, 0.27 * k],
+            [y + h - 0.16, 0.44 * k],
+            [y + h, 0.44 * k],
           ];
   for (let j = 1; j < profile.length; j++)
     for (let i = 0; i < n; i++) {
@@ -304,107 +372,310 @@ function column(o, x, z, y, h, d) {
         b = ((i + 1) / n) * tau,
         [y0, r0] = profile[j - 1],
         [y1, r1] = profile[j];
-      Q(o, 'trim', [
+      facet(o, s, x, z, [
         [x + r0 * Math.cos(a), y0, z + r0 * Math.sin(a)],
         [x + r0 * Math.cos(b), y0, z + r0 * Math.sin(b)],
         [x + r1 * Math.cos(b), y1, z + r1 * Math.sin(b)],
         [x + r1 * Math.cos(a), y1, z + r1 * Math.sin(a)],
       ]);
     }
-  if (d === 3)
-    for (const side of [-1, 1])
-      sphere(o, 'trim', [x + side * 0.3, y + h - 0.25, z - 0.22], [0.15, 0.13, 0.12], C.trim, 6, 4);
 }
-function porticoFront(o, d) {
-  const len = px1 - px0,
-    f = frame([px0, 0], [px1, 0]),
-    columns = d === 0 ? [-0.43, 0.43] : [-0.43, -0.145, 0.145, 0.43];
-  for (let level = 0; level < 3; level++) {
-    const y = level * 6.1 + 0.3;
-    for (const q of columns) column(o, pcx + q * len, 0.65, y, 5.45, d);
-    prism(o, 'trim', portico, y + 5.45, y + 5.83);
-    if (level < 2 && d > 0) rail(o, f, y + 5.85, d, 0.4, len - 0.4);
-  }
-  // Native portico width controls the pediment, with a bounded sculptural shield relief.
+/** A slab with a projecting cornice along its top. */
+function entablature(o, s, w, z0, z1, y0, y1, out, d) {
+  box(o, s, pcx, y0, (z0 + z1) / 2, w, y1 - y0, z1 - z0);
+  if (d > 0) box(o, 'trim', pcx, y1 - 0.18, (z0 - out + z1) / 2, w + 2 * out, 0.2, z1 - z0 + out);
+}
+/** The pavilion before the middle of the front: arches, giant order, loggia and pediment. */
+function pavilion(o, d) {
+  const half = PV.halfWidth,
+    back = front + 0.1,
+    solid = (s, z, y0, y1, w = half) =>
+      box(o, s, pcx, y0, (z + back) / 2, 2 * w, y1 - y0, back - z),
+    f = (z) => frame([pcx - half, z], [pcx + half, z]),
+    at = (x) => half + x,
+    posts = PV.columnOffsets.flatMap((x) => [-x, x]),
+    outer = Math.max(...PV.columnOffsets);
+  // Ground storey with three arches under the porch.
+  solid('brick', 2.1, 0, PV.floor);
+  pierced(
+    o,
+    f(0.6),
+    [0, 2 * half, 0, PV.floor],
+    [-3.4, 0, 3.4].map((x) => ({ x: at(x), y: 0.62, w: 2.5, h: 4.15, arched: true })),
+    d,
+    'brick',
+    1.45,
+  );
+  flanks(o, 'brick', half, 0.6, 2.1, 0, PV.floor);
+  // Giant order before a wall with doors and round windows, between two solid ends.
+  const recess = 2;
+  pierced(
+    o,
+    f(recess),
+    [0.95, 2 * half - 0.95, PV.floor, PV.capital],
+    [-3.05, 0, 3.05].flatMap((x) => [
+      { x: at(x), y: PV.floor + 0.05, w: 1.45, h: 3.2 },
+      { x: at(x), y: 11.25, w: 0.95, round: true },
+    ]),
+    d,
+    'brick',
+    0.35,
+  );
+  solid('brick', recess + 0.36, PV.floor, PV.capital, half - 0.01);
+  for (const k of [-1, 1])
+    box(
+      o,
+      'brick',
+      pcx + k * (half - 0.475),
+      PV.floor,
+      (0.95 + recess + 0.4) / 2,
+      0.95,
+      PV.capital - PV.floor,
+      recess + 0.4 - 0.95,
+    );
+  if (d > 1)
+    for (const x of [-3.05, 0, 3.05]) {
+      strip(o, 'trim', f(recess), at(x), PV.floor + 3.3, 2.05, 0.24, 0.09);
+      T(
+        o,
+        'trim',
+        [
+          f(recess).P(at(x) - 1.1, PV.floor + 3.56, 0.09),
+          f(recess).P(at(x) + 1.1, PV.floor + 3.56, 0.09),
+          f(recess).P(at(x), PV.floor + 4.2, 0.09),
+        ],
+        [0, 0, -1],
+      );
+    }
+  if (d > 0) box(o, 'trim', pcx, PV.floor, 0.5, 2 * half, 0.22, 1.0);
+  for (const x of d === 0 ? [-outer, -1.56, 1.56, outer] : posts)
+    column(o, pcx + x, 0.48, PV.floor + 0.2, PV.capital - PV.floor - 0.2, d, 1.12);
+  entablature(o, 'brick', 2 * half, 0, back, PV.capital, PV.loggia, 0.22, d);
+  // Loggia: square piers before three groups of three round-headed windows.
+  const lw = half - 0.12;
+  pierced(
+    o,
+    f(1.5),
+    [0.12, 2 * half - 0.12, PV.loggia, PV.cornice - 1.15],
+    [-3.05, 0, 3.05].flatMap((x) =>
+      (d < 2 ? [0] : [-0.83, 0, 0.83]).map((v) => ({
+        x: at(x + v),
+        y: PV.loggia + 0.1,
+        w: d < 2 ? 2.4 : 0.68,
+        h: 2.35,
+        arched: d > 1,
+      })),
+    ),
+    d,
+    'brick',
+    0.25,
+  );
+  flanks(o, 'brick', lw, 1.5, 1.8, PV.loggia, PV.cornice - 1.15);
+  solid('brick', 1.8, PV.loggia, PV.cornice - 1.15, lw);
+  for (const x of d === 0 ? [-outer, -1.56, 1.56, outer] : posts)
+    box(o, 'trim', pcx + x, PV.loggia, 0.42, 0.52, PV.cornice - 1.15 - PV.loggia, 0.52);
+  entablature(o, 'brick', 2 * half, 0, back, PV.cornice - 1.15, PV.cornice, 0.34, d);
+  // Pediment: a solid gable that runs back into the attic block.
   const g = [
-    [pcx - len * 0.56, 18.7, 0.1],
-    [pcx, 21.2, 0.1],
-    [pcx + len * 0.56, 18.7, 0.1],
-  ];
-  T(o, 'wall', g, [0, 0, -1]);
+      [pcx - half - 0.34, PV.cornice, -0.2],
+      [pcx, PV.apex, -0.2],
+      [pcx + half + 0.34, PV.cornice, -0.2],
+    ],
+    rear = g.map(([x, y]) => [x, y, PV.atticFront + 0.1]),
+    middle = [pcx, PV.cornice + 0.5, 0.6];
+  T(o, 'brick', g, [0, 0, -1]);
+  T(o, 'brick', rear, [0, 0, 1]);
+  for (let i = 0; i < 3; i++) {
+    const q = [g[i], g[(i + 1) % 3], rear[(i + 1) % 3], rear[i]];
+    Q(
+      o,
+      'trim',
+      q,
+      middle.map((v, k) => (q[0][k] + q[2][k]) / 2 - v),
+    );
+  }
   if (d > 0) {
-    beam(o, 'trim', g[0], g[1], 0.27, 0.28, C.trim);
-    beam(o, 'trim', g[1], g[2], 0.27, 0.28, C.trim);
-    beam(o, 'trim', g[2], g[0], 0.25, 0.28, C.trim);
+    beam(o, 'trim', g[0], g[1], 0.24, 0.3, C.trim);
+    beam(o, 'trim', g[1], g[2], 0.24, 0.3, C.trim);
   }
   if (d >= 2) {
-    sphere(o, 'trim', [pcx, 19.65, -0.04], [0.56, 0.73, 0.15], C.trim, 12, 8);
-    for (const s of [-1, 1])
-      beam(o, 'trim', [pcx + s * 0.7, 19.3, -0.04], [pcx + s * 3.7, 19.1, -0.04], 0.2, 0.2, C.trim);
+    sphere(o, 'brick', [pcx, PV.cornice + 0.95, -0.22], [0.5, 0.72, 0.16], C.brick, 12, 8);
+    for (const k of [-1, 1])
+      beam(
+        o,
+        'brick',
+        [pcx + k * 0.6, PV.cornice + 0.75, -0.22],
+        [pcx + k * 3.6, PV.cornice + 0.4, -0.22],
+        0.34,
+        0.2,
+        C.brick,
+      );
+  }
+  // Attic block above the wings, under the great cap.
+  const depth = PV.atticBack - PV.atticFront;
+  box(
+    o,
+    'brick',
+    pcx,
+    TOP - 0.05,
+    PV.atticFront + depth / 2,
+    2 * half - 0.3,
+    PV.attic - TOP,
+    depth,
+  );
+  box(o, 'trim', pcx, PV.attic - 0.3, PV.atticFront + depth / 2, 2 * half + 0.1, 0.32, depth + 0.4);
+}
+/** Two side walls between a pierced front and the solid block behind it, with their top. */
+function flanks(o, s, half, z0, z1, y0, y1) {
+  for (const k of [-1, 1]) {
+    const x = pcx + k * half;
+    Q(
+      o,
+      s,
+      [
+        [x, y0, z0],
+        [x, y0, z1],
+        [x, y1, z1],
+        [x, y1, z0],
+      ],
+      [k, 0, 0],
+    );
+  }
+  for (const [y, up] of [
+    [y0, -1],
+    [y1, 1],
+  ])
+    Q(
+      o,
+      s,
+      [
+        [pcx - half, y, z0],
+        [pcx + half, y, z0],
+        [pcx + half, y, z1],
+        [pcx - half, y, z1],
+      ],
+      [0, up, 0],
+    );
+}
+/** The open porch before the arches, one storey high, with a balcony on it. */
+function porch(o, d) {
+  const { half, front: z, columns, foot, capital, floor } = p.porch,
+    back = 0.62,
+    line = z + 0.45;
+  // The podium goes 0.4 m into the ground, because the pavement falls a little toward the square.
+  box(o, 'brick', pcx, -0.4, (z + back) / 2, 2 * half, 1.0, back - z);
+  const spots = d === 0 ? [columns[0], columns[2]] : columns;
+  if (d > 0) {
+    for (const k of [-1, 1]) {
+      box(o, 'brick', pcx + k * (half - 1.06), 0.6, line, 2.1, foot - 0.6, 0.86);
+      box(o, 'brick', pcx + k * columns[2], 0.6, line, 0.9, foot - 0.6, 0.86);
+      box(o, 'brick', pcx + k * (half - 0.45), 0.6, -0.2, 0.86, foot - 0.6, 1.6);
+    }
+    const f = frame([pcx - half, line], [pcx + half, line]);
+    for (const [a, b] of [
+      [2.12, half - columns[2] - 0.45],
+      [half - columns[2] + 0.45, half + columns[2] - 0.45],
+      [half + columns[2] + 0.45, 2 * half - 2.12],
+    ])
+      rail(o, f, 0.6, d, { start: a, end: b, h: foot - 0.68 });
+  }
+  for (const x of spots)
+    for (const k of [-1, 1]) column(o, pcx + k * x, line, foot, capital - foot, d);
+  // Responds against the wall of the pavilion.
+  if (d > 0)
+    for (const k of [-1, 1]) column(o, pcx + k * columns[0], -0.2, foot, capital - foot, d);
+  box(
+    o,
+    'brick',
+    pcx,
+    capital,
+    (z + 0.1 + back) / 2,
+    2 * half - 0.2,
+    floor - capital,
+    back - z - 0.1,
+  );
+  box(o, 'trim', pcx, floor - 0.2, (z + back) / 2 - 0.1, 2 * half + 0.3, 0.24, back - z + 0.2);
+  if (d > 0) {
+    const rails = [
+      frame([pcx - half, line], [pcx + half, line]),
+      frame([pcx + half - 0.35, line], [pcx + half - 0.35, 0.5]),
+      frame([pcx - half + 0.35, 0.5], [pcx - half + 0.35, line]),
+    ];
+    for (const k of [-1, 1]) {
+      box(o, 'trim', pcx + k * (half - 0.95), floor + 0.04, line, 1.8, 1.0, 0.72);
+      box(o, 'trim', pcx + k * columns[2], floor + 0.04, line, 0.7, 1.0, 0.6);
+    }
+    for (const [a, b] of [
+      [1.85, half - columns[2] - 0.35],
+      [half - columns[2] + 0.35, half + columns[2] - 0.35],
+      [half + columns[2] + 0.35, 2 * half - 1.85],
+    ])
+      rail(o, rails[0], floor + 0.04, d, { start: a, end: b });
+    rail(o, rails[1], floor + 0.04, d, { start: 0.36 });
+    rail(o, rails[2], floor + 0.04, d, { end: rails[2].len - 0.36 });
   }
 }
-function mansard(o, x, z, y, w, l, h, d) {
-  const n = [8, 12, 24, 40][d],
-    profile =
-      d === 0
-        ? [
-            [0, 1],
-            [h * 0.7, 0.84],
-            [h, 0.55],
-          ]
-        : [
-            [0, 1.02],
-            [h * 0.15, 1],
-            [h * 0.55, 0.91],
-            [h * 0.85, 0.74],
-            [h, 0.53],
-          ],
-    point = (a, s, yy) => {
-      const c = Math.cos(a),
-        v = Math.sin(a);
-      return [
-        x + ((Math.sign(c) * Math.sqrt(Math.abs(c)) * w) / 2) * s,
-        y + yy,
-        z + ((Math.sign(v) * Math.sqrt(Math.abs(v)) * l) / 2) * s,
-      ];
-    };
-  for (let j = 1; j < profile.length; j++)
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * tau,
-        b = ((i + 1) / n) * tau,
-        [y0, s0] = profile[j - 1],
-        [y1, s1] = profile[j];
-      Q(o, 'roof', [point(a, s0, y0), point(b, s0, y0), point(b, s1, y1), point(a, s1, y1)]);
-    }
-  cap(
-    o,
-    'roof',
-    [
-      Array.from({ length: n }, (_, i) => {
-        const q = point((i / n) * tau, profile.at(-1)[1], h);
-        return [q[0], q[2]];
-      }),
-    ],
-    y + h,
-  );
-  if (d > 0) {
-    box(o, 'trim', x, y - 0.25, z, w + 1, 0.25, l + 1);
-    for (const sx of d === 1 ? [0] : [-0.29, 0, 0.29]) {
-      const xx = x + sx * w,
-        zz = z - l * 0.47,
-        f = frame([xx - 0.55, zz], [xx + 0.55, zz]);
-      strip(o, 'trim', f, 0.55, y + h * 0.22, 1.1, 1.05, 0.02);
-      strip(o, 'glass', f, 0.55, y + h * 0.32, 0.54, 0.52, 0.04);
-    }
+/** Square dome of slate with a flat top: four curved sides that meet in hips, and dormers. */
+function mansard(o, x, z, y, [w, l], [tw, tl], h, d, dormers = [1, 1]) {
+  const steps = [2, 3, 6, 8][d],
+    rings = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = ((i / steps) * Math.PI) / 2,
+        s = 1 - Math.cos(t);
+      return [y + h * Math.sin(t), (w - (w - tw) * s) / 2, (l - (l - tl) * s) / 2];
+    }),
+    corner = ([yy, a, b], i) => [x + a * [-1, 1, 1, -1][i % 4], yy, z + b * [-1, -1, 1, 1][i % 4]];
+  for (let j = 1; j < rings.length; j++)
+    for (let i = 0; i < 4; i++)
+      Q(
+        o,
+        'roof',
+        [
+          corner(rings[j - 1], i),
+          corner(rings[j - 1], i + 1),
+          corner(rings[j], i + 1),
+          corner(rings[j], i),
+        ],
+        [
+          [0, 0.2, -1],
+          [1, 0.2, 0],
+          [0, 0.2, 1],
+          [-1, 0.2, 0],
+        ][i],
+      );
+  box(o, 'roof', x, y + h - 0.02, z, tw + 0.3, 0.3, tl + 0.3);
+  if (d === 0) return;
+  // Dormers with a round louvre stand on the lower part of the slope.
+  const t = Math.asin(0.34),
+    s = 1 - Math.cos(t),
+    dy = y + h * 0.2;
+  const dormer = (cx, cz, n) => {
+    const across = [n[1], -n[0]],
+      f = frame(
+        [cx - across[0] * 0.55 + n[0] * 0.25, cz - across[1] * 0.55 + n[1] * 0.25],
+        [cx + across[0] * 0.55 + n[0] * 0.25, cz + across[1] * 0.55 + n[1] * 0.25],
+      ),
+      g =
+        f.n[0] * n[0] + f.n[2] * n[1] > 0
+          ? f
+          : frame(...[1.1, 0].map((v) => [f.P(v, 0)[0], f.P(v, 0)[2]])),
+      size = (k) => (Math.abs(n[k]) > 0.5 ? 0.9 : 1.1);
+    box(o, 'roof', cx - n[0] * 0.2, dy, cz - n[1] * 0.2, size(0), 1.15, size(1));
+    if (d > 1) strip(o, 'metal', g, 0.55, dy + 0.34, 0.5, 0.5, 0.02);
+  };
+  const spots = (n, len) =>
+    Array.from({ length: n }, (_, i) => (n === 1 ? 0 : (i / (n - 1) - 0.5) * len * 0.52));
+  for (const k of [-1, 1]) {
+    for (const v of spots(dormers[0], w)) dormer(x + v, z + k * ((l - (l - tl) * s) / 2), [0, k]);
+    for (const v of spots(dormers[1], l)) dormer(x + k * ((w - (w - tw) * s) / 2), z + v, [k, 0]);
   }
 }
 function clock(o, x, z, y, d) {
-  const n = [6, 8, 16, 24][d],
-    r = 0.76;
+  const n = [4, 8, 16, 24][d],
+    r = 0.72;
   for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
     const normal = [Math.sin(a), 0, Math.cos(a)],
       u = [Math.cos(a), 0, -Math.sin(a)],
-      c = [x + normal[0] * 1.18, y, z + normal[2] * 1.18],
+      c = [x + normal[0] * 1.66, y, z + normal[2] * 1.66],
       P = (v, w) => [c[0] + u[0] * v, c[1] + w, c[2] + u[2] * v];
     for (let i = 0; i < n; i++)
       T(
@@ -418,7 +689,7 @@ function clock(o, x, z, y, d) {
         normal,
       );
     if (d > 0) {
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < (d > 1 ? 12 : 0); i++) {
         const t = (i / 12) * tau;
         beam(
           o,
@@ -435,87 +706,252 @@ function clock(o, x, z, y, d) {
     }
   }
 }
-function tower(o, d) {
-  const x = pcx,
-    z = 4.9;
-  box(o, 'trim', x, 25.5, z, 4.3, 0.55, 4.3);
-  if (d === 0) box(o, 'trim', x, 26, z, 2.5, 4.4, 2.5);
-  else {
-    for (const sx of [-1, 1])
-      for (const sz of [-1, 1]) column(o, x + sx * 1.22, z + sz * 1.22, 26, 4, d);
-    box(o, 'trim', x, 30, z, 3.5, 0.45, 3.5);
-  }
-  clock(o, x, z, 28.3, d);
-  mansard(o, x, z, 30.5, 3.4, 3.4, 2.0, d);
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1]) {
-      if (d === 0 && sz === 1) continue;
-      beam(
+/** Upright round or eight-sided solid through rings of height and radius. */
+function lathe(o, s, x, z, profile, n, turn = Math.PI / n) {
+  const ring = (r) =>
+    Array.from({ length: n }, (_, i) => {
+      const a = (i / n) * tau + turn;
+      return [x + r * Math.cos(a), z + r * Math.sin(a)];
+    });
+  for (let j = 1; j < profile.length; j++) {
+    const [y0, r0] = profile[j - 1],
+      [y1, r1] = profile[j],
+      a = ring(r0),
+      b = ring(r1);
+    for (let i = 0; i < n; i++) {
+      const k = (i + 1) % n;
+      Q(
         o,
-        'trim',
-        [x + sx * 0.6, 32.5, z + sz * 0.6],
-        [x + sx * 0.6, 34.3, z + sz * 0.6],
-        0.17,
-        0.17,
-        C.trim,
+        s,
+        [
+          [a[i][0], y0, a[i][1]],
+          [a[k][0], y0, a[k][1]],
+          [b[k][0], y1, b[k][1]],
+          [b[i][0], y1, b[i][1]],
+        ],
+        [a[i][0] + a[k][0] - 2 * x, r0 - r1, a[i][1] + a[k][1] - 2 * z],
       );
     }
-  box(o, 'trim', x, 34.3, z, 1.8, 0.35, 1.8);
-  // Original small allegorical architectural silhouette. Facial/drapery carving is not digitized.
-  sphere(
-    o,
-    'metal',
-    [x, 34.95, z],
-    [0.38, 0.38, 0.38],
-    C.metal,
-    [5, 6, 10, 14][d],
-    [3, 4, 6, 8][d],
-  );
-  const profile = [
-      [35.2, 0.35],
-      [35.55, 0.42],
-      [36.4, 0.28],
-      [36.85, 0.3],
-    ],
-    n = [4, 6, 10, 14][d];
-  for (let j = 1; j < profile.length; j++)
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * tau,
-        b = ((i + 1) / n) * tau,
-        [y0, r0] = profile[j - 1],
-        [y1, r1] = profile[j];
-      Q(o, 'metal', [
-        [x + r0 * Math.cos(a), y0, z + r0 * Math.sin(a)],
-        [x + r0 * Math.cos(b), y0, z + r0 * Math.sin(b)],
-        [x + r1 * Math.cos(b), y1, z + r1 * Math.sin(b)],
-        [x + r1 * Math.cos(a), y1, z + r1 * Math.sin(a)],
-      ]);
+  }
+  cap(o, s, [ring(profile[0][1])], profile[0][0], false);
+  cap(o, s, [ring(profile.at(-1)[1])], profile.at(-1)[0]);
+}
+function tower(o, d) {
+  const x = pcx,
+    { z, base, cornice, dome, lantern, ball, apex } = p.tower,
+    n = [6, 8, 8, 8][d];
+  // White timber stage on a balustraded platform, open between its posts, a clock on each side.
+  box(o, 'white', x, base, z, 4.7, 0.22, 4.7);
+  if (d > 0)
+    for (const [a, b] of [
+      [
+        [-2.2, -2.2],
+        [2.2, -2.2],
+      ],
+      [
+        [2.2, -2.2],
+        [2.2, 2.2],
+      ],
+      [
+        [2.2, 2.2],
+        [-2.2, 2.2],
+      ],
+      [
+        [-2.2, 2.2],
+        [-2.2, -2.2],
+      ],
+    ])
+      rail(o, frame([x + a[0], z + a[1]], [x + b[0], z + b[1]]), base + 0.2, d, {
+        s: 'white',
+        start: 0.16,
+        end: 4.24,
+        h: 0.8,
+        gap: 0.4,
+      });
+  const top = cornice - 0.45;
+  if (d === 0) box(o, 'white', x, base + 0.2, z, 3.3, top - base - 0.2, 3.3);
+  else
+    for (const a of [-1, 1])
+      for (const b of [-1, 1]) {
+        box(o, 'white', x + a * 1.5, base + 0.2, z + b * 1.5, 0.42, top - base - 0.2, 0.42);
+        box(o, 'white', x + a * 0.92, base + 0.2, z + b * 1.5, 0.34, top - base - 0.2, 0.34);
+        box(o, 'white', x + a * 1.5, base + 0.2, z + b * 0.92, 0.34, top - base - 0.2, 0.34);
+      }
+  if (d > 0) {
+    // The panels that carry the clock faces close the upper half of each middle bay.
+    for (const k of [-1, 1]) {
+      box(o, 'white', x, top - 1.75, z + k * 1.5, 1.52, 1.76, 0.2);
+      box(o, 'white', x + k * 1.5, top - 1.75, z, 0.2, 1.76, 1.52);
     }
-  sphere(o, 'metal', [x, 37.1, z], [0.2, 0.26, 0.21], C.metal, [5, 6, 10, 14][d], [3, 4, 6, 8][d]);
-  beam(o, 'metal', [x - 0.25, 36.6, z], [x - 0.65, 37.25, z - 0.05], 0.18, 0.18, C.metal);
-  beam(o, 'metal', [x + 0.2, 36.6, z], [x + 0.5, 35.9, z], 0.16, 0.16, C.metal);
-  T(
+  }
+  clock(o, x, z, top - 0.88, d);
+  box(o, 'white', x, top, z, 3.7, cornice - top, 3.7);
+  box(o, 'white', x, cornice - 0.16, z, 4.15, 0.2, 4.15);
+  if (d > 0)
+    for (const [ux, uz] of [
+      [0, -1],
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+    ]) {
+      const P = (a, y, b) => [x + ux * b + uz * a, y, z + uz * b - ux * a],
+        tri = (b) => [P(-1.25, cornice, b), P(1.25, cornice, b), P(0, cornice + 0.62, b)],
+        q = tri(2.0),
+        w = tri(1.2);
+      T(o, 'white', q, [ux, 0, uz]);
+      T(o, 'white', w, [-ux, 0, -uz]);
+      for (const [a, b, m] of [
+        [0, 1, [0, -1, 0]],
+        [1, 2, [uz, 1, -ux]],
+        [2, 0, [-uz, 1, ux]],
+      ])
+        Q(o, 'white', [q[a], q[b], w[b], w[a]], m);
+    }
+  lathe(
+    o,
+    'white',
+    x,
+    z,
+    [
+      [cornice, 1.72],
+      [dome, 1.72],
+    ],
+    n,
+  );
+  lathe(
+    o,
+    'roof',
+    x,
+    z,
+    (d === 0 ? [0, 0.6, 1] : d === 1 ? [0, 0.4, 0.75, 1] : [0, 0.2, 0.4, 0.6, 0.8, 1]).map((v) => {
+      const a = (v * Math.PI) / 2;
+      return [dome + (lantern - dome) * Math.sin(a), 0.86 + 0.94 * Math.cos(a)];
+    }),
+    n,
+  );
+  // Open lantern of eight posts under a flat eight-sided roof.
+  lathe(
+    o,
+    'white',
+    x,
+    z,
+    [
+      [lantern - 0.05, 0.95],
+      [lantern + 0.3, 0.95],
+    ],
+    n,
+  );
+  const roof = ball - 0.75;
+  if (d === 0) box(o, 'white', x, lantern + 0.25, z, 1.1, roof - lantern - 0.2, 1.1);
+  else
+    for (let i = 0; i < 8; i += d === 1 ? 2 : 1) {
+      const a = (i / 8) * tau + Math.PI / 8;
+      box(
+        o,
+        'white',
+        x + 0.75 * Math.cos(a),
+        lantern + 0.25,
+        z + 0.75 * Math.sin(a),
+        0.19,
+        roof - lantern - 0.2,
+        0.19,
+      );
+    }
+  lathe(
+    o,
+    'white',
+    x,
+    z,
+    [
+      [roof, 0.92],
+      [roof + 0.12, 1.16],
+      [roof + 0.34, 1.16],
+      [roof + 0.56, 0.36],
+    ],
+    n,
+  );
+  // The bronze figure on its ball: robe, shield arm, helmet and the staff with the flag.
+  const q = [5, 6, 10, 14][d],
+    m = [3, 4, 6, 8][d],
+    foot = ball + 0.36;
+  if (d > 0) sphere(o, 'metal', [x, ball, z], [0.42, 0.42, 0.42], C.metal, q, m);
+  lathe(
     o,
     'metal',
+    x,
+    z,
     [
-      [x - 0.67, 37.15, z],
-      [x - 0.67, 38, z],
-      [x - 0.95, 37.5, z],
+      [d === 0 ? ball - 0.3 : foot - 0.06, 0.34],
+      [foot + 0.5, 0.38],
+      [foot + 1.35, 0.3],
+      [foot + 1.55, 0.34],
+      [foot + 2.0, 0.36],
+      [foot + 2.15, 0.13],
+      [foot + 2.3, 0.12],
     ],
-    [0, 0, -1],
+    q,
   );
+  sphere(o, 'metal', [x, foot + 2.45, z], [0.2, 0.26, 0.21], C.metal, q, m);
+  if (d > 0) {
+    beam(
+      o,
+      'metal',
+      [x - 0.28, foot + 1.95, z],
+      [x - 0.42, foot + 1.0, z - 0.1],
+      0.16,
+      0.16,
+      C.metal,
+    );
+    beam(
+      o,
+      'metal',
+      [x + 0.28, foot + 1.95, z],
+      [x + 0.62, foot + 2.2, z - 0.1],
+      0.16,
+      0.16,
+      C.metal,
+    );
+  }
+  beam(o, 'metal', [x + 0.62, foot + 1.1, z - 0.1], [x + 0.72, apex, z - 0.1], 0.08, 0.08, C.metal);
+  if (d > 0)
+    lathe(
+      o,
+      'metal',
+      x + 0.72,
+      z - 0.1,
+      [
+        [foot + 1.0, 0.1],
+        [foot + 1.35, 0.27],
+        [foot + 2.2, 0.2],
+        [foot + 3.3, 0.06],
+      ],
+      Math.max(5, q - 4),
+    );
 }
 function build(o, _f, d = 3) {
   body(o, d);
-  porticoFront(o, d);
-  const endWidth = 7.6,
-    endZ = front + 4.3;
-  for (const x of [x0 + endWidth / 2, x1 - endWidth / 2]) {
-    box(o, 'wall', x, 18.5, endZ, endWidth, 0.6, 8.8);
-    mansard(o, x, endZ, 19.1, endWidth + 1, 8.8, 3.3, d);
+  pavilion(o, d);
+  porch(o, d);
+  // End pavilions: an attic course and a square slate dome.
+  const E = p.endPavilions;
+  for (const x of [x0 + E.width / 2, x1 - E.width / 2]) {
+    const z = front + E.depth / 2;
+    box(o, 'wall', x, TOP - 0.02, z, E.width, E.attic - TOP, E.depth);
+    if (d > 0) box(o, 'trim', x, E.attic - 0.12, z, E.width + 0.2, 0.2, E.depth + 0.2);
+    mansard(
+      o,
+      x,
+      z,
+      E.attic + 0.08,
+      [E.width - 0.3, E.depth - 0.3],
+      E.top,
+      E.apex - E.attic - 0.3,
+      d,
+      [1, 2],
+    );
   }
-  box(o, 'wall', pcx, 18.5, 5.5, 13, 0.8, 10.7);
-  mansard(o, pcx, 5.5, 19.3, 13.8, 11, 6.2, d);
+  const R = p.centralRoof;
+  mansard(o, pcx, R.z, PV.attic + 0.02, R.size, R.top, R.apex - PV.attic, d, [3, 3]);
   tower(o, d);
 }
 export const raadsaalSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
@@ -580,10 +1016,10 @@ export const raadsaalModel = {
   },
   limitations: [
     p.geometryBasis,
-    'Whole surviving namedOuRaadsaal, not ChurchSquareplaza or PalaceofJustice. Complete original outer13vertices/three4+6+10vertexcourtyard holes retained, open native frontportico footprint. Principal3storey18.5mbody/38mapex, three roundedmansardcaps/centralclockcupola/lantern/allegoricalsilhouette, porticocolumns/pediment/balconies and repeated facadebays are photographic estimates. Native mapping fixes complete geometry in plan; rear/courtyard/roof heights/sections and detailed fenestration/ornament census are not surveyed.',
+    'The whole Ou Raadsaal, not Church Square and not the Palace of Justice. The walls end at 16.35 m, the pavilion at 20.2 m and its block at 20.3 m, the figure at 38.6 m; these heights carry an error of about 0.3 m on the front. The heights of the tower rest on the assumption that it stands over the middle of the great slate cap. Sides, back and courts have the rows of windows of the front at an even spacing; their real number and the roofs behind the front are not known.',
     'Qualla-first39publishedfamilies checked. One exact4823x3215namedlumoplankcreatorCC0original inspected/nativeSHA1matched; primary Flickrphoto54445014179/immutableNSID199350666@N08/CC0dedication bound. Original caption erroneously names PalaceofJustice; actual centralclock/three-cappedOuRaadsaal identity independently tied to named native southside building and municipal heritage text. No sibling/upstream metadata edited and no uncertain grant adopted. No attributionphoto/agencyimage/diagram/phototexture/generatedbitmap/downloadedmesh.',
-    'Detailed levels have true window recesses/glassbackings and physically open colonnaded portico/courtyards/clocklantern; skyline/district simplify windows into flat architectural cues and the skyline clockbody is solid. Capitals/cornice/roof dormers/balustrade/sculpture silhouette and clock hands are original bounded medium-fi interpretations, not exact artist-carving digitization or currentmechanismstate.',
+    'The two nearer levels have real window recesses, and the porch, the giant order, the clock stage and the lantern are open. In the two far levels windows are flat, and in the farthest one the clock stage and the lantern are solid. Capitals, the arms in the pediment, the iron cresting of the caps, the paired pilasters of the end pavilions and the figure are left out or simplified. The clock stands at an arbitrary time. The low balustrade along the pavement is left out.',
     'The sourcephoto foreground retainingwall/underpass belongs to the square and is excluded. PalaceofJustice/twin corner towers, centralKrugermonument, GPO/OldCapitol/adjacentblocks and streets/plaza/plantings/people/vehicles/flags/post props are separate unrepresented story structures; this asset does not claim to complete the entire square. No whole-site base or roominteriors.',
-    'Independent400m129x129field/16641values frozen at native northapproach before geometry, original source values/raw tilebytes unchanged. CompositeurbanDEMmay include building/vegetation returns and is not surveyed threshold/groundheight. Portable/shared/context use separate flatreviewstage; actual approach/footing/courtyard/hostterrain contact remains approximate geographicpreview/replaceFootprint=false.',
+    'Independent400m129x129field/16641values frozen at native northapproach before geometry, original source values/raw tilebytes unchanged. CompositeurbanDEMmay include building/vegetation returns and is not surveyed threshold/groundheight. Portable/shared/context use separate flatreviewstage; actual approach/footing/courtyard/hostterrain contact remains an approximate geographic preview. Since 24 December 2026 the model replaces the mapped building in the viewer, and since 25 December 2026 a site grade levels the block at street height.',
   ],
 };

@@ -114,7 +114,7 @@ function roofHeight(x, z) {
 }
 
 function floorHeight(x, z) {
-  return Math.min(plan.section.firstFloor - 0.18, ground(x, z) - 0.26);
+  return Math.min(plan.section.firstFloor - 0.18, ground(x, z) - 0.9);
 }
 
 function toe([x, z], inner) {

@@ -448,6 +448,23 @@ function tower(o, d) {
           holes.push(arch(f.len / 2 + sign * 0.98, y, y + 1.5, 0.46, d > 1 ? 8 : 4));
     }
     flat(o, 'wall', f, rectangle(0, 6.5, f.len, 27.7), 0, C.wall, holes);
+    if (d > 0) {
+      // The belfry openings look onto the inner side of the opposite wall.
+      const inner = {
+        ...f,
+        n: f.n.map((v) => -v),
+        P: (x, y, z = 0) => f.P(x, y, -0.4 - z),
+      };
+      flat(
+        o,
+        'wall',
+        inner,
+        rectangle(0.4, 11, f.len - 0.4, 27.6),
+        0,
+        vary(C.wall, 0.8),
+        holes.filter((sh) => sh[0][1] > 16),
+      );
+    }
     if (d === 0) {
       for (const y of [17.1, 22.1])
         for (const sign of [-1, 1])
@@ -578,13 +595,15 @@ function cloister(o, d) {
     [0, 1, 0],
   );
 }
+// Walls and buttresses go down into the sloping rock terrace, whose edge lies below the annex floor.
+const FOOT = -4.5;
 function support(o, f, x) {
   const w = 0.55,
     q = [
-      f.P(x - w / 2, 0, 0),
-      f.P(x + w / 2, 0, 0),
-      f.P(x + w / 2, 0, 2.2),
-      f.P(x - w / 2, 0, 2.2),
+      f.P(x - w / 2, FOOT, 0),
+      f.P(x + w / 2, FOOT, 0),
+      f.P(x + w / 2, FOOT, 2.2),
+      f.P(x - w / 2, FOOT, 2.2),
     ],
     top = [
       f.P(x - w / 2, 6.55, 0),
@@ -602,9 +621,9 @@ function monastic(o, d) {
   capHole(o, 'wall', R, H, 6.5);
   for (let i = 0; i < R.length; i++) {
     const f = face(R, i);
-    rect(o, 'wall', f, 0, 0, f.len, 6.5);
+    rect(o, 'wall', f, 0, FOOT, f.len, 6.5);
   }
-  cap(o, 'wall', R, 0, false);
+  cap(o, 'wall', R, FOOT, false);
   for (const [i, n] of [
     [4, 3],
     [5, 3],
@@ -627,7 +646,7 @@ function monastic(o, d) {
 }
 function annex(o, d) {
   const r = p.annex;
-  body(o, r, 0, 8.8, d);
+  body(o, r, FOOT, 8.8, d);
   roof(o, r, 8.8, 3, 'slate', d);
   const f = face(r, 0);
   if (d > 0)
@@ -645,16 +664,17 @@ function annex(o, d) {
     }
   const fEnd = face(r, 7),
     mid = fEnd.P(fEnd.len / 2, 0, -0.2);
-  box(o, 'wood', mid[0], 0.05, mid[2], 0.9, 2.05, 0.25);
+  // The ground at this gable lies 1.5 m above the annex floor (IGN LiDAR HD).
+  box(o, 'wood', mid[0], 1.55, mid[2], 0.9, 2.05, 0.25);
   for (const t of [0.3, 0.76]) {
     const q = f.P(f.len * t, 9.2, -2.2);
     box(o, 'wall', q[0], 9.2, q[2], 0.45, 2.5, 0.55);
   }
   if (d > 0) {
-    const a = fEnd.P(0, 3.8, 0.1),
-      b = fEnd.P(fEnd.len, 3.8, 0.1),
-      c = fEnd.P(fEnd.len, 3.1, 1.8),
-      e = fEnd.P(0, 3.1, 1.8);
+    const a = fEnd.P(0, 4.75, 0.1),
+      b = fEnd.P(fEnd.len, 4.75, 0.1),
+      c = fEnd.P(fEnd.len, 4.05, 1.8),
+      e = fEnd.P(0, 4.05, 1.8);
     Q(o, 'tile', [a, b, c, e], [0, 1, 0]);
   }
 }
@@ -731,7 +751,7 @@ export const abbeyOfSaintMartinDuCanigouModel = {
     p.geometryBasis,
     'Complete surviving restored compound:church3choirapses+Gauderiqueapse/two church levels, crenellated tower/paired upper openings, trapezoidal courtyard with open galleries/paired shafts, red-tiled monastic wings, intrinsic supporting buttresses/stairs and attached slate annex3dormers/chimneys. Small capital/stone carving/hidden rear fenestration and exact bay counts simplified or estimated. Native plan is a building-envelope proxy; curved apses/individual roof parts interpret the clear own PD plan/2019CC0 overview. No invented complete1009appearance.',
     'Published Qualla own-drawn upper-church PD plan inspected/exact nativeSHA1matched; primary source explicitlyselbstgezeichnet/JochenJahnke PD-user-de. Supplemental2019Chris06 selfCC0 whole-abbey original inspected/nativeSHA1matched. Original published CC0 landscape andSaint-Martin-le-Vieux captions excluded; attributed/free-use/historical-ruin views not adopted. No media metadata/categories/articlebody/policy changes, protected photo textures or generated bitmaps.',
-    'Two-level church crypt/court floor6.5m, upper10.5m, towercrenels28.3m/relative22m above court, monastic eaves14.1m, lower annexfloor0/slateridge11.8m are photo/plan architectural estimates, not surveyed levels or fitted terrain. Actual host cliff burial/abutment/grades unverified. General mountain/cliff background/trails/trees/refuge/independent huts/temporary awnings/visitors/interiors excluded.',
-    'Independent256m129-square2mfield/all16641samples/2originalTerrariumtiles/PNG frozen before geometry unchanged; provider datum1047.6265m/sourcepixel3.52062m/absolute920.5115–1094.4993m not survey accuracy. No flattening/fitting/reacquisition; flat review fixtures separate from actual hillside. Ordinary geographic preview, replacement disabled.',
+    'Two-level church crypt/court floor6.5m, upper10.5m, towercrenels28.3m/relative22m above court, monastic eaves14.1m, lower annexfloor0/slateridge11.8m are photo/plan architectural estimates, not surveyed levels or fitted terrain. The model stands at 1024.5 m on the surveyed ground. General mountain/cliff background/trails/trees/refuge/independent huts/temporary awnings/visitors/interiors excluded.',
+    'Independent256m129-square2mfield/all16641samples/2originalTerrariumtiles/PNG frozen before geometry unchanged; provider datum1047.6265m/sourcepixel3.52062m/absolute920.5115–1094.4993m not survey accuracy. The review fixtures are flat; on the map two site grades from the French laser survey LiDAR HD carry the real rock terrace ([ground review](reference-rights/open-review.md)). Ordinary geographic preview; the mapped abbey and its annex are replaced by the model.',
   ],
 };

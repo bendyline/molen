@@ -9,10 +9,10 @@
     "longitude": 77.473838,
     "latitude": 13.062182
   },
-  "visualBrief": "Five exhibition halls with three distinct shallow barrel-roof treatments, original glazed and ochre hall entries, two green conference roofs and a freestanding scalloped white arrival canopy.",
+  "visualBrief": "Five exhibition halls under shallow barrel roofs: Halls 1 and 2 climb the slope in two steps, with grey ribbed metal over cream walls, ochre entrance blocks between white masts, curved loading bays and black numbers; two green conference roofs and a scalloped white arrival canopy.",
   "size": [
     615.8896789550781,
-    30.700000286102295,
+    35.760695934295654,
     365.5926208496094
   ],
   "actualBounds": {
@@ -23,7 +23,7 @@
     ],
     "max": [
       294.3999938964844,
-      25.100000381469727,
+      30.160696029663086,
       179.6999969482422
     ]
   },
@@ -34,15 +34,6 @@
   },
   "sourceFacts": {
     "operator": "Indian Machine Tool Manufacturers' Association",
-    "publishedCoveredExhibitAreaSquareMeters": 77200,
-    "publishedCeilingHeightsMeters": {
-      "center": 15,
-      "sides": 9
-    },
-    "publishedHallFourExhibitionSpaceMeters": [
-      235,
-      75
-    ],
     "mappedHallOutsideRoofSpansMeters": [
       {
         "hall": 1,
@@ -70,7 +61,15 @@
         "length": 239.681
       }
     ],
-    "exteriorModelScope": "Five original commissioned halls, conference centre and original tensile entrance canopy."
+    "exteriorModelScope": "Five halls, conference centre and tensile entrance canopy.",
+    "solvedHeightsAboveSeaLevel858Meters": {
+      "hallOneFrontEave": 15,
+      "hallOneFrontCrown": 22.8,
+      "hallOneRearStep": 6.75,
+      "hallTwoFrontEave": 15.3,
+      "hallTwoFrontCrown": 23.5,
+      "hallTwoRearStep": 4.8
+    }
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -85,7 +84,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -96,14 +95,19 @@
     }
   ],
   "referencePages": [
-    "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
-    "https://www.biec.in/exhibition_complex",
-    "https://www.biec.in/images/PDF/hall_4.pdf#page=1",
-    "https://www.biec.in/entrance_plaza",
-    "https://www.imtma.in/pages/142/exhibition-centre",
-    "https://roofindia.com/useful-info/travel-venue/",
-    "https://readybuild.tatasteel.com/content/readybuild/project.html",
-    "https://build.protomaps.com/20261208.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_from_Deccan_Charters_helicopter_at_EXCON_2025_(BIEC)_20.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangalore_International_Exhibition_Centre_(2025)_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangalore_International_Exhibition_Centre_(2025)_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangalore_International_Exhibition_Centre_(2025)_14.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangalore_International_Exhibition_Centre_(2025)_26.jpg",
+    "https://commons.wikimedia.org/wiki/File:HDFC_bank_at_Bangalore_International_Exhibition_Centre_(2025).jpg",
+    "https://www.openstreetmap.org/way/203117250",
+    "https://www.openstreetmap.org/way/203117247",
+    "https://www.openstreetmap.org/way/203117246",
+    "https://www.openstreetmap.org/way/785271992",
+    "https://www.openstreetmap.org/way/785271991",
+    "https://www.openstreetmap.org/way/203117248",
+    "https://www.openstreetmap.org/way/445642244",
     "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
   ],
   "geographicProposal": {
@@ -114,17 +118,19 @@
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
+    "source": "https://www.openstreetmap.org/way/203117247",
     "elevation": 858,
     "datum": "sea-level",
     "orientationPolicy": "mapped-site-and-photographic-axes",
-    "note": "The five commissioned hall groups, conference centre and entrance canopy sit on their photographed and mapped axes. Individual doorway levels follow the retained terrain and the existing paved approaches."
+    "note": "The five halls, the conference centre and the entrance canopy stand on their mapped outlines, each with its own heading. Halls 1 and 2 step up with the ground from south to north. Doorway levels follow the retained terrain."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "Doorway and plinth levels use terrain samples and the visible exterior approaches. Heights above those levels and the canopy framework use photographic estimates.",
-    "Exhibition interiors, service annex details and individual signs are simplified. Independent buildings, campus roads, ponds and landscape use the Earth view."
+    "Heights of Halls 1 and 2 come from one solved aerial photograph, about 1 m either way; the step of Hall 2 and the places of its loading bays are less certain.",
+    "Halls 3, 4 and 5 have no open exterior photograph: outline and position are mapped, roof heights, colors and entrances are typical. The site plan names three parts of Hall 3, which are not told apart here.",
+    "The conference centre is simplified: its open ground floor, winding stair and dark pergola are left out.",
+    "The food court, technology centre, campus roads, ponds and planting use the Earth view."
   ],
   "qaCameras": [
     {
@@ -140,6 +146,34 @@
         -21
       ],
       "fov": 40
+    },
+    {
+      "name": "hall-2-front",
+      "position": [
+        51.8,
+        9,
+        75
+      ],
+      "lookAt": [
+        88.2,
+        13,
+        -7.3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "halls-1-and-2",
+      "position": [
+        20,
+        70,
+        190
+      ],
+      "lookAt": [
+        180,
+        10,
+        -40
+      ],
+      "fov": 45
     },
     {
       "name": "entrance-and-conference",
@@ -183,8 +217,8 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.83
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
       },
       "canvas": {
         "slot": "roof",
@@ -217,8 +251,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.83
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
           },
           "canvas": {
             "slot": "roof",
@@ -252,8 +286,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.83
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
           },
           "canvas": {
             "slot": "roof",
@@ -283,10 +317,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5120,
-    "vertices": 12168,
+    "triangles": 7302,
+    "vertices": 17230,
     "materials": 5,
-    "bytes": 502772,
-    "sha256": "sha256:64e4d6f150a36d6efe486291540ff60f79d6b6dff2775aa45a4b047638a4155f"
+    "bytes": 711212,
+    "sha256": "sha256:a3f1dbf9ced5c1d30a871027bfe9b32ae2ff6933b3a20f4562ca86085b6cc38b"
   }
 }

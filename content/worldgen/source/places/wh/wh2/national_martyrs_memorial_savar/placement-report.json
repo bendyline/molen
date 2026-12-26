@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_martyrs_memorial_savar",
+  "inputHash": "sha256:23e8468dda625ff42b1aa223dd13bc68c3976b50f9ff79fe2a8589a97d715dee",
+  "sourceHash": "sha256:312c8e70603d4f7d792811d19ccf173d1a4fd55524e62bf8627f760f503d7d24",
+  "runtimeHash": "sha256:dbe94c60f4f7bcabbd2ed07c9d95235b7851e4387300f874502226fecd13e06e",
+  "placementHash": "sha256:e4da24d686f8ac0fb4e37585f37efa009cc82f33de66ec30d412a36ce835269d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "national.martyrs.memorial.savar",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national.martyrs.memorial.savar",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 139.4,
+    "baseElevation": 26,
+    "groundAtAnchor": 26.2,
+    "siteGrades": [],
+    "planM2": 1495,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.571,
+      "modelOutsideMapped": 0.43,
+      "centroidOffsetM": 6.9,
+      "buildings": [
+        {
+          "osm": "way/174845812",
+          "id": 35184546934644,
+          "areaM2": 862,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.27,
+      "gapP95": -4.35,
+      "gapMax": -4.1,
+      "zeroMin": -0.12,
+      "zeroP50": 0.73,
+      "zeroMax": 1.9,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 26,
+      "groundAtAnchor": 25.9,
+      "gapP50": -4.88,
+      "gapMax": -2.11,
+      "zeroMin": -0.67,
+      "zeroP50": 1.12,
+      "zeroMax": 3.89,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls cover the mapped triangle of way 174845812 to 0.99 and face the mapped pool; the wider brick terrace explains the overlap of 0.57. No road or path crosses the model and no part floats. The terrain is wrong: it has a hill of 25 to 27 m under the monument while the ground beyond 100 m lies at 15.4 to 16 m, and the aerial photograph shows level lawns around the terrace. The model stands about 10 m too high on that hill until a site grade of about 15.5 m for the court is set."
+}

@@ -4,22 +4,22 @@
   "model": "palm_tree_mosque",
   "title": "Palm Tree Mosque",
   "cell": "k3/k3v",
-  "geometryBasis": "The native eleven-point plan separates the twelve-metre historic front elevation, adjoining return and three rear offsets.",
-  "sectionBasis": "Original terrain sets the entrance datum. The low raised-street threshold, historic sash and plain cornice follow the archival evidence. Unpictured heights are estimates.",
+  "geometryBasis": "The native eleven-point plan gives the 12.4 m front on Long Street (its northwest side), the two-storey main block and the low return at the rear.",
+  "sectionBasis": "The ground of Long Street in front of the door is the zero. Heights, bays, surrounds, parapet and palm are read off an open photograph of 2012 with the mapped 12.4 m front as scale. Unpictured heights are estimates.",
   "limitations": [
-    "The front uses the original archival elevation. Concealed rear joinery, finishes, roof profiles and planter details are approximate.",
-    "The single date palm records the current street context. Its exact position and crown are approximate."
+    "The front follows photographs of 1988, 2012 and 2018. The rear, its windows, finishes and the roof are not pictured and are approximate.",
+    "The single date palm on the pavement is placed after the photograph of 2012. Its exact position and crown are approximate."
   ],
   "dimensions": {
-    "historicFrontX": -6.6465,
-    "historicFrontCenterZ": -4.7743,
-    "historicFrontHalfWidth": 6.3822,
+    "foundationY": -2.4,
     "returnHeight": 5.1,
-    "mainParapetY": 8.24,
-    "roofY": 7.68,
-    "lowerSillY": 0.43,
-    "upperSillY": 4.13,
-    "thresholdY": -0.16
+    "roofY": 7.1,
+    "mainParapetY": 7.7,
+    "bayX": [3.12, -0.18, -3.66],
+    "upperWindow": { "sillY": 4.05, "width": 1.0, "height": 1.85 },
+    "lowerWindow": { "sillY": 0.45, "width": 1.0, "height": 2.05 },
+    "door": { "width": 1.06, "height": 2.05, "headY": 2.78, "thresholdY": 0.03 },
+    "palm": { "x": -3.6, "fromWall": 2.2, "crownY": 7.7, "spread": 5.0 }
   },
   "terrainFrozenBeforeGeometry": {
     "terrain-grid.json": "sha256:e313a4686092af47a2674d6c84a019bf1c377b114016a55ef0b1e58bafe6149a",
@@ -32,6 +32,7 @@
     "map-frame.json",
     "native-map/footprint.json",
     "reference-rights/commons-palm-tree-mosque-elliott.json",
+    "reference-rights/open-review.md",
     "plan-controls.json",
     "research-preparation.json",
     "construction-preparation.json",

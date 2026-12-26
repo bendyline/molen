@@ -123,7 +123,10 @@ const spec = {
   fidelityStatus: 'pending',
   reviewStatus: 'Current visual and geographic acceptance is recorded separately in qa.json.',
   limitations: layout.limitations,
-  qaCameras: [{ name: 'three-arches', ...camera }],
+  qaCameras: [
+    { name: 'three-arches', ...camera },
+    { name: 'west-approach', position: [-1130, 135, 130], lookAt: [-900, 106, 4], fov: 49 },
+  ],
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,

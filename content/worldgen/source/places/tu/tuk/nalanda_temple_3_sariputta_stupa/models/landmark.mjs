@@ -17,7 +17,7 @@ export const surfaces = {
   stucco: { slot: 'trim', graph: 'plaster_lime', roughness: 0.96 },
   stone: { slot: 'trim', graph: 'stone_sandstone_raw', roughness: 0.95 },
 };
-const brick = ['8a6551', '906751', '795a49', '86604e', '77594c', '735444'].map(rgb);
+const brick = ['9c6547', 'a4694a', '875941', '955f48', '835944', '7d533d'].map(rgb);
 const material = ['aba18b', 'a19480', '8d8572', 'b3a28c'].map(rgb);
 const weather = rgb('665b49'),
   floor = rgb('867961'),
@@ -103,46 +103,12 @@ function groundPlinth(out, level) {
     }
   }
 }
-const profiles = [
-  [4.16, -14.26, 14.63, -12.78, 14.99, 1.98],
-  [4.5, -14.19, 14.52, -12.52, 14.92, 1.98],
-  [5.22, -13.86, 14.17, -12.1, 14.82, 1.98],
-  [6.37, -13.54, 13.96, -11.61, 14.54, 1.98],
-  [7.28, -13.41, 13.79, -11.04, 14.36, 1.98],
-  [8.03, -13.27, 13.59, -10.22, 14.18, 1.98],
-  [9.54, -13.05, 13.25, -8.97, 13.93, 1.98],
-  [10.72, -12.82, 12.89, -8.06, 13.65, 1.98],
-  [11.88, -12.58, 12.43, -6.98, 13.38, 1.98],
-  [13.1, -12.3, 12.02, -5.9, 13.05, 1.98],
-  [14.0, -12.08, 11.69, -5.4, 12.81, 1.98],
-  [14.82, -11.91, 11.58, -5.27, 12.61, 1.98],
-];
-function masonryRing([y, left, right, north, southZ, cut], level) {
-  const chain = [
-    [left, north],
-    [left, southZ],
-    [right, southZ],
-    [right, north],
-    [3.15, north],
-    [3.15, cut],
-    [-3.18, cut],
-    [-3.18, north],
-  ];
-  const n = [1, 2, 4, 7][level];
-  return chain.flatMap(([x0, z0], i) => {
-    const [x1, z1] = chain[(i + 1) % chain.length],
-      m = i === 5 ? n - Number(level > 1) : n;
-    return Array.from({ length: m }, (_, j) => {
-      const t = j / m,
-        x = mix(x0, x1, t),
-        z = mix(z0, z1, t);
-      const g = val(i * 11 + j + 91, 121);
-      const erosion =
-        Math.max(0, y - 6.8) * (0.031 + 0.017 * g) + (y > 13.9 ? val(j, 27) * 0.084 : 0);
-      const shoulder = i >= 3 && i <= 7 ? Math.max(0, y - 5.4) * 0.071 : 0;
-      return world([x, y - erosion - shoulder, z]);
-    });
-  });
+function faceNormal(a, b, d) {
+  const u = b.map((v, i) => v - a[i]),
+    v = d.map((w, i) => w - a[i]);
+  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const l = Math.hypot(...n);
+  return n.map((c) => c / l);
 }
 function wornCourses(out, a, b, c, d, level, seed) {
   if (level < 2) return;
@@ -150,8 +116,10 @@ function wornCourses(out, a, b, c, d, level, seed) {
     dz = b[2] - a[2];
   const length = Math.hypot(dx, dz);
   const n = Math.ceil(length / (level === 3 ? 0.53 : 1.03));
-  const m = Math.ceil((d[1] - a[1]) / (level === 3 ? 0.24 : 0.52));
-  const offset = [-dz / length, 0, dx / length];
+  const m = Math.ceil(
+    Math.hypot(d[0] - a[0], d[1] - a[1], d[2] - a[2]) / (level === 3 ? 0.24 : 0.52),
+  );
+  const offset = faceNormal(a, b, d);
   const sample = (u, v, depth) =>
     a.map((x, i) => mix(mix(x, b[i], u), mix(d[i], c[i], u), v) + offset[i] * depth);
   for (let j = 0; j < m; j++) {
@@ -179,46 +147,161 @@ function wornCourses(out, a, b, c, d, level, seed) {
     }
   }
 }
-function rearCore(out, level) {
-  const keep =
-    level === 0 ? [0, 5, 8, 11] : level === 1 ? [0, 2, 4, 6, 8, 10, 11] : profiles.map((_, i) => i);
-  let prev;
-  for (const k of keep) {
-    const ring = masonryRing(profiles[k], level);
-    if (prev)
-      for (let i = 0; i < ring.length; i++) {
-        const j = (i + 1) % ring.length;
-        const c = tint(brick[2], 0.92 + 0.1 * val(i, 190) + 0.045 * val(i, k + 37));
-        tri(out, 'brick', prev[i], prev[j], ring[j], c);
-        tri(out, 'brick', prev[i], ring[j], ring[i], c);
-        wornCourses(out, prev[i], prev[j], ring[j], ring[i], level, i + k * 19);
-      }
-    prev = ring;
-  }
-  const cap = prev.map(([x, , z]) => [x, z]);
-  const elevation = ([x, z]) => {
-    let j = 0;
-    for (let i = 1; i < prev.length; i++)
-      if (Math.hypot(prev[i][0] - x, prev[i][2] - z) < Math.hypot(prev[j][0] - x, prev[j][2] - z))
-        j = i;
-    return prev[j][1];
+/** One brick face, corners counterclockwise from outside, given as [east, up, south]. */
+function brickFace(out, a, b, c, d, level, seed) {
+  const [A, B, D, E] = [a, b, c, d].map(world);
+  const color = tint(brick[seed % 6], 0.9 + 0.12 * val(seed, 190));
+  tri(out, 'brick', A, B, D, color);
+  tri(out, 'brick', A, D, E, color);
+  if (Math.hypot(b[0] - a[0], b[2] - a[2]) > 0.4 && d[1] - a[1] !== 0)
+    wornCourses(out, A, B, D, E, level, seed);
+}
+/**
+ * The great mass, cut from north to south. Every section runs from the foot of the almost upright
+ * east side over the crest and down the long west slope: [east, up] in meters. The first section is
+ * the broken north end, where `dz` moves its points to the south or north.
+ */
+const eastToWest = [14.5, 14.1, 12.8, 9.6, 2.2, -6, -14.1];
+const sections = [
+  { z: -5.2, up: [4.1, 7.4, 16.3, 16.6, 13.1, 9, 4.45], dz: [0, 0, 0, 0, 0.6, -1.2, -3.4] },
+  { z: -0.6, up: [4.1, 7.4, 15.8, 16.1, 12.7, 8.8, 4.4] },
+  { z: 4.2, up: [4.1, 7.3, 15, 15.3, 12.1, 8.4, 4.35] },
+  { z: 8.7, up: [4.1, 7.2, 13.8, 14.1, 11.3, 7.9, 4.3] },
+  { z: 11.8, up: [4.1, 7, 12.7, 12.9, 10.2, 7.2, 4.25] },
+  { z: 13.5, up: [4.1, 6.4, 8.6, 8.8, 7.4, 5.9, 4.2] },
+  { z: 14.9, up: [4.1, 4.12, 4.14, 4.14, 4.14, 4.12, 4.1] },
+];
+function greatMass(out, level) {
+  const rows = level === 0 ? [0, 2, 4, 6] : sections.map((_, i) => i);
+  const cols = level === 0 ? [0, 2, 3, 6] : eastToWest.map((_, i) => i);
+  const point = (i, j) => {
+    const { z, up, dz } = sections[i];
+    const rough = level >= 2 && i < 5 && j > 1 && j < 6 ? (val(i, j + 60) - 0.5) * 0.3 : 0;
+    return [eastToWest[j], up[j] + rough, z + (dz?.[j] ?? 0)];
   };
-  const hole = box(-1.78, 1.94, 3.25, 6.53);
-  const { addCap } = withFootprintCaps(out);
-  const capHeight = (p) =>
-    hole.some((q) => q[0] === p[0] && q[1] === p[1]) ? 13.87 : elevation(p);
-  if (!addCap('brick', 'palette:#ffffff', cap, [hole], capHeight, [0, 1, 0], (p) => p, brick[3]))
-    throw new Error('Temple 3 summit cap did not triangulate');
-  for (let i = 0; i < 4; i++) {
-    const f = face(hole.toReversed(), i);
-    fbox(out, 'brick', f, 0, f.length, 12.34, 13.87, -0.12, 0, shade, { bottom: true });
-  }
-  slab(out, 'ground', hole, 12.19, 12.36, shade);
-  if (level >= 2) {
-    slab(out, 'brick', box(-0.83, 1.01, 4.53, 5.9), 12.34, 12.59, brick[2]);
-    slab(out, 'stone', box(-0.7, 0.89, 4.66, 5.78), 12.58, 12.67, weather);
+  for (let r = 1; r < rows.length; r++)
+    for (let c = 1; c < cols.length; c++) {
+      const [i, k] = [rows[r - 1], rows[r]],
+        [j, l] = [cols[c - 1], cols[c]];
+      brickFace(out, point(k, j), point(i, j), point(i, l), point(k, l), level, i * 9 + j);
+    }
+  for (let c = 1; c < cols.length; c++) {
+    const e = point(0, cols[c - 1]),
+      w = point(0, cols[c]);
+    brickFace(out, [e[0], 3.9, e[2]], [w[0], 3.9, w[2]], w, e, level, 71 + c);
   }
 }
+/** Broken walls that stand on the terrace: a ring of [east, south, top], seen from above clockwise from the northwest. */
+const standing = [
+  // The high corner beside the stairs, the top of the whole ruin.
+  {
+    foot: 4.1,
+    batter: 1.05,
+    ring: [
+      [5.5, -11.8, 13.7],
+      [5.5, -8, 14.9],
+      [5.6, -4, 15.5],
+      [13.9, -4, 16.4],
+      [14, -8.2, 17.2],
+      [13.9, -11.9, 17],
+      [11, -12, 17.3],
+      [8.2, -11.9, 15.8],
+    ],
+  },
+  // The lower block between that corner and the main stair.
+  {
+    foot: 3.7,
+    batter: 0.2,
+    ring: [
+      [3.5, -13.7, 10.6],
+      [3.5, -9, 11],
+      [3.5, -4.4, 11.9],
+      [7.3, -4.4, 12.3],
+      [7.3, -13.7, 10.9],
+    ],
+  },
+  // Walls of the open chambers west of the stair.
+  {
+    foot: 4.1,
+    batter: 0.12,
+    ring: [
+      [-5, -11.2, 7.2],
+      [-5, -8, 9.7],
+      [-5, -4.6, 12.6],
+      [-3.5, -4.6, 13],
+      [-3.5, -8, 10.4],
+      [-3.5, -11.2, 7.6],
+    ],
+  },
+  {
+    foot: 4.1,
+    batter: 0.12,
+    ring: [
+      [-9.9, -11, 5.4],
+      [-9.9, -6.4, 8.3],
+      [-8.6, -6.4, 8.7],
+      [-8.6, -11, 5.7],
+    ],
+  },
+  // Two stumps on the crest.
+  {
+    foot: 14.4,
+    batter: 0.1,
+    ring: [
+      [8, -4.4, 17.5],
+      [8, -3.4, 17.2],
+      [10.3, -3.4, 17],
+      [10.3, -4.4, 17.9],
+    ],
+  },
+  {
+    foot: 13.6,
+    batter: 0.08,
+    ring: [
+      [3.9, -5.6, 14.6],
+      [3.9, -4.6, 14.9],
+      [5, -4.6, 15.3],
+      [5, -5.6, 15],
+    ],
+  },
+];
+function standingWalls(out, level) {
+  for (const [k, { foot, batter, ring }] of standing.entries()) {
+    if (level === 0 && k > 3) continue;
+    const cx = ring.reduce((s, [x]) => s + x, 0) / ring.length,
+      cz = ring.reduce((s, [, z]) => s + z, 0) / ring.length;
+    const low = ring.map(([x, z]) => [
+      x + Math.sign(x - cx) * batter,
+      foot,
+      z + Math.sign(z - cz) * (Math.abs(z - cz) > 1.9 || ring.length < 5 ? batter : 0),
+    ]);
+    const high = ring.map(([x, z, y]) => [x, y, z]);
+    for (let i = 0; i < ring.length; i++) {
+      const j = (i + 1) % ring.length;
+      brickFace(out, low[i], low[j], high[j], high[i], level, 120 + k * 11 + i);
+    }
+    // A sunken middle keeps the broken top from reading as a roof.
+    const middle = [cx, ring.reduce((s, [, , y]) => s + y, 0) / ring.length - 0.7, cz];
+    for (let i = 0; i < ring.length; i++)
+      tri(
+        out,
+        'brick',
+        world(high[i]),
+        world(high[(i + 1) % ring.length]),
+        world(middle),
+        tint(brick[(i + k) % 6], 0.8),
+      );
+  }
+}
+/** The dark door at the end of the great stair. */
+function upperDoor(out, level) {
+  if (level === 0) return;
+  const f = wallFace(xy(1.5, -5.55), xy(-1.5, -5.55));
+  fbox(out, 'brick', f, 0, 3, 8.5, 11.2, -1.4, 0, brick[1], { bottom: true });
+  fbox(out, 'brick', f, 0.75, 2.25, 8.62, 10.6, -0.2, 0.05, shade, { bottom: true });
+}
+// Open terrain falls to 3.4 m below the model datum at the stair foot; the stair and its flanks go under it.
+const stairFooting = -4.1;
 const flights = [
   {
     z0: site.stairToe.z,
@@ -229,15 +312,17 @@ const flights = [
     n: [5, 13, 28, 37],
   },
   { z0: -13.18, z1: -6.68, y0: 3.76, y1: 8.61, half: 2.74, n: [5, 12, 22, 25] },
-  { z0: -5.34, z1: 1.98, y0: 8.61, y1: 13.28, half: 2.49, n: [5, 12, 22, 25] },
 ];
+/** The older stair, narrower and lower, beside the main one. */
+const olderFlight = { x: 6.15, z0: -26.2, z1: -14.7, y0: -2.3, y1: 3.8, half: 1.28, n: [4, 9, 20, 28] };
 function steps(out, level) {
   const f = wallFace(xy(4, -28.95), xy(-4, -28.95));
-  for (const [j, flight] of flights.entries()) {
-    const { z0, z1, y0, y1, half, n } = flight;
+  for (const [j, flight] of [...flights, olderFlight].entries()) {
+    const { x = 0, z0, z1, y0, y1, half, n } = flight;
+    const older = j === flights.length;
     const count = n[level];
     const depth = (z1 - z0) / count;
-    const f0 = wallFace(xy(half + 0.002, z0), xy(-half - 0.002, z0));
+    const f0 = wallFace(xy(x + half + 0.002, z0), xy(x - half - 0.002, z0));
     for (let i = 0; i < count; i++) {
       const s = i / count,
         t = (i + 1) / count;
@@ -249,7 +334,7 @@ function steps(out, level) {
         f0,
         0.017 + inset,
         f0.length - 0.024 - inset,
-        y0 - 0.17,
+        j === 0 || older ? stairFooting : y0 - 0.17,
         H,
         -(i + 1) * depth - 0.027,
         -i * depth + 0.036,
@@ -270,7 +355,8 @@ function steps(out, level) {
         );
       }
     }
-    const next = flights[j + 1]?.z0 ?? 2.69;
+    if (older) continue;
+    const next = flights[j + 1]?.z0 ?? -4.4;
     slab(
       out,
       'ground',
@@ -280,34 +366,64 @@ function steps(out, level) {
       floor,
     );
   }
-  // The low landing and toe remain aligned to the local terrace.
-  fbox(out, 'ground', f, 1.25, 6.76, -2.07, -1.52, -0.22, 0.31, floor, { bottom: true });
+  // A low step before the main stair, a hand above the terrain at its foot.
+  fbox(out, 'ground', f, 0.9, 7.1, stairFooting, flights[0].y0 + 0.05, -0.22, 1.1, floor, {
+    bottom: true,
+  });
 }
-function riserWall(out, level, sign) {
-  const lines = [
-    [-27.8, -1.8, -0.49],
-    [-22.6, -1.84, 1.31],
-    [-17.74, -1.7, 4.07],
-    [-14.44, -1.45, 4.59],
-    [-11.7, 2.95, 6.57],
-    [-9.2, 3.51, 8.12],
-    [-6.48, 4.28, 9.15],
-    [-3.6, 7.56, 11.84],
-    [0.42, 10.06, 13.22],
-  ];
-  const levels =
-    level === 0 ? [0, 2, 4, 6, 8] : level === 1 ? [0, 1, 2, 4, 6, 8] : lines.map((_, i) => i);
-  const keep = sign > 0 ? levels : levels.filter((i) => i <= 6);
-  const x = sign > 0 ? 3.12 : -3.18,
-    ext = sign > 0 ? 7.39 : -5.98;
+/** Walls beside the stairs: [south, foot, top at the stair]; `rise` lifts the outer edge of the top. */
+const flanks = [
+  // High and broad on the west side of the main stair.
+  {
+    x: -3.18,
+    ext: -6.7,
+    rise: 0.35,
+    lines: [
+      [-27.8, stairFooting, 0.1],
+      [-22.6, stairFooting, 3],
+      [-17.74, stairFooting, 6],
+      [-14.44, -1.45, 7.1],
+      [-11.7, 2.95, 8.3],
+      [-9.2, 3.51, 9.3],
+      [-6.48, 4.28, 10.7],
+    ],
+    far: [0, 2, 4, 6],
+  },
+  // Between the two stairs.
+  {
+    x: 3.12,
+    ext: 4.8,
+    rise: 0.25,
+    lines: [
+      [-27.8, stairFooting, -0.6],
+      [-22.6, stairFooting, 1.7],
+      [-17.74, stairFooting, 4.2],
+      [-13.4, 0.5, 6.4],
+    ],
+    far: [0, 3],
+  },
+  // A low edge on the outer side of the older stair.
+  {
+    x: 7.48,
+    ext: 8.05,
+    rise: 0.02,
+    lines: [
+      [-25.6, stairFooting, -1.5],
+      [-14.4, stairFooting, 4.35],
+    ],
+    far: [0, 1],
+  },
+];
+function riserWall(out, level, { x, ext, rise, lines, far }) {
+  const keep = level === 0 ? far : lines.map((_, i) => i);
+  const sign = Math.sign(ext - x);
   for (let j = 1; j < keep.length; j++) {
     const k = keep[j - 1],
       l = keep[j];
     const [a, low, hi] = lines[k],
       [b, low2, hi2] = lines[l];
-    const capHeight = (y) => y + (sign > 0 ? 0.85 : 0.19) * Math.max(0.27, 1 - (y - 6) * 0.12);
-    const outerHi = capHeight(hi),
-      outerHi2 = capHeight(hi2);
+    const outerHi = hi + rise,
+      outerHi2 = hi2 + rise;
     const c = tint(brick[(k + l) % 6], 0.88 + 0.1 * val(k, 88));
     const wall = (points) => C(out, 'brick', ...(sign > 0 ? points : points.toReversed()), c);
     wall([
@@ -392,9 +508,16 @@ function fragmentFigure(out, f, u, y, level, tall) {
   }
 }
 function cornerShrines(out, level) {
-  for (const [j, x] of [-11.52, 11.36].entries()) {
-    const z = -13.17 + j * 0.43;
+  // Both stand on the ground before the east side, at its two corners.
+  for (const [j, [x, z]] of [
+    [18.1, -9.6],
+    [17.8, 14.6],
+  ].entries()) {
     const list = [
+      [-2.5, -0.1, 3, 3.1, 'ground', floor],
+      [-0.12, 1.72, 2.7, 2.8, 'brick', brick[4]],
+      [1.7, 2.02, 2.86, 2.96, 'stone', material[2]],
+      [2, 3.63, 2.38, 2.5, 'brick', brick[2]],
       [3.61, 4.11, 2.15, 2.29, 'brick', brick[1]],
       [4.09, 4.42, 2.01, 2.16, 'stone', material[3]],
       [4.4, 5.44, 1.74, 1.87, 'brick', brick[2]],
@@ -407,7 +530,11 @@ function cornerShrines(out, level) {
       [7.6, 7.94, 1.29, 1.38, 'ground', weather],
     ];
     const keep =
-      level === 0 ? [0, 2, 6, 9] : level === 1 ? [0, 1, 2, 4, 6, 8, 9] : list.map((_, i) => i);
+      level === 0
+        ? [0, 1, 6, 10, 13]
+        : level === 1
+          ? [0, 1, 3, 4, 5, 6, 8, 10, 12, 13]
+          : list.map((_, i) => i);
     for (const [k, i] of keep.entries()) {
       const [a, b, w, d, s, c] = list[i],
         y = keep[k + 1] === undefined ? b : list[keep[k + 1]][0] + 0.02;
@@ -415,7 +542,7 @@ function cornerShrines(out, level) {
         Y = y - j * 0.37,
         ring = box(x - w, x + w, z - d, z + d);
       slab(out, s, ring, H, Y, c);
-      if (level === 0 || (i !== 2 && i !== 6)) continue;
+      if (level === 0 || (i !== 6 && i !== 10)) continue;
       for (let f = 0; f < 4; f++) {
         const n = face(ring, f),
           mid = n.length * 0.5;
@@ -435,17 +562,18 @@ function cornerShrines(out, level) {
             { bottom: true },
           );
         }
-        fragmentFigure(out, n, mid, H + 0.016, level, i === 2);
+        fragmentFigure(out, n, mid, H + 0.016, level, i === 6);
       }
     }
   }
 }
 function build(out, level) {
   groundPlinth(out, level);
-  rearCore(out, level);
+  greatMass(out, level);
+  standingWalls(out, level);
+  upperDoor(out, level);
   steps(out, level);
-  riserWall(out, level, -1);
-  riserWall(out, level, 1);
+  for (const flank of flanks) riserWall(out, level, flank);
   cornerShrines(out, level);
 }
 export const buildSkyline = (out) => build(out, 0);

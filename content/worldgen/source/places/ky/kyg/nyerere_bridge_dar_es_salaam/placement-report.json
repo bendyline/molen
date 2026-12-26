@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.nyerere_bridge_dar_es_salaam",
+  "inputHash": "sha256:04d991e76613fbc30ab6aa7367361d6220aaf26619979f18025505ffb10fe23c",
+  "sourceHash": "sha256:5b93ea42f6c5d0b18c2ad9ed2c0892b4e0e199171c3ef0dcf531db06908757c7",
+  "runtimeHash": "sha256:60e60bf2930f9a14f3ff7e9a1fcc61663bf8010cb1d4bf9290595a4e084edbcf",
+  "placementHash": "sha256:d74ffba880acc07bf78e05d65cd6fe0c19fd3dba1268fc07d9fbc76e218ea118",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "nyerere.bridge.dar.es.salaam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "nyerere.bridge.dar.es.salaam",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -3.8,
+    "baseElevation": 0,
+    "groundAtAnchor": -1.04,
+    "siteGrades": [],
+    "planM2": 23153,
+    "footprint": {
+      "mappedIdentity": "way/531717143",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184402739405,
+        "osm": "way/30650573",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184785391230,
+        "osm": "way/413302398",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184395423281,
+        "osm": "way/23334449",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 37
+      }
+    ],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.72,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 14.66,
+      "gapP95": 18.89,
+      "gapMax": 18.93,
+      "zeroMin": -12.45,
+      "zeroP50": -0.87,
+      "zeroMax": 1.14,
+      "floatingRimShare": 0.92
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 14.67,
+      "gapMax": 17.79,
+      "zeroMin": -13.63,
+      "zeroP50": -0.97,
+      "zeroMax": 0,
+      "floatingRimShare": 0.92
+    }
+  },
+  "notes": "The deck lies on the mapped bridge outline over the Kurasini creek, and its middle line is the middle of the two mapped carriageways. The overlap with a mapped building reads zero because the site is a bridge, and the red rim dots are the deck over water. Both mapped carriageways are replaced by their exact tile numbers; the fit counts four replaced pieces. The next road pieces touch the ends by 6 to 8 m, which is the join. The piers go 7 m below sea level. At the west end the open terrain rises 2 m above the deck at the north corner, so the footway goes into the slope there for about the last 15 m. A mapped service road passes below the west end."
+}

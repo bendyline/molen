@@ -157,7 +157,6 @@ test('a branch builds one bundle at a time, and a published one is not built at 
   const state = steps.findIndex((step) => step.includes('asset-packs.mjs state'));
   assert.ok(state > 0);
   for (const step of steps.slice(state + 1)) {
-    if (step.includes('asset-sidecars')) continue;
     assert.match(
       step,
       /if: (>-\s+)?steps\.state\.outputs\.published != 'true'/,
@@ -168,17 +167,13 @@ test('a branch builds one bundle at a time, and a published one is not built at 
   for (const job of [key, build])
     for (const step of stepsOf(job).filter((text) => text.includes('| tee')))
       assert.match(step, /shell: bash/);
-  // Both look at a published bundle's sidecars: they can change without naming a new one.
   for (const job of [key, build])
-    assert.match(
-      job,
-      /run: node scripts\/asset-packs\.mjs state --check \| tee -a "\$GITHUB_OUTPUT"/,
-    );
+    assert.match(job, /run: node scripts\/asset-packs\.mjs state \| tee -a "\$GITHUB_OUTPUT"/);
   const limit = Number(build.match(/timeout-minutes: (\d+)/)[1]);
   assert.ok(limit < 360, 'a hosted job ends at six hours; this one ends with its own message');
 });
 
-test('a source build seeds, builds, publishes, and only then checks the committed sidecars', () => {
+test('a source build seeds, builds and publishes, and asks for no commit', () => {
   const steps = stepsOf(workflowJobs('assets.yml').get('build'));
   const at = (text) => steps.findIndex((step) => step.includes(text));
   ascending(
@@ -189,26 +184,15 @@ test('a source build seeds, builds, publishes, and only then checks the committe
       'pnpm assets:build',
       'pnpm assets:pack',
       'pnpm assets:publish',
-      // After publishing: the push that commits the sidecars finds the bundle instead of building
-      // it a second time.
-      'pnpm assets:check --committed',
-      'name: asset-sidecars',
     ].map(at),
     'the order of a source build',
   );
-  // Without --committed a build is compared with the sidecars it just rewrote, and passes.
-  const check = steps[at('pnpm assets:check --committed')];
-  assert.doesNotMatch(check, /continue-on-error|\|\|/);
-  const patch = steps[at('name: asset-sidecars')];
-  for (const line of [
-    'if: failure()',
-    'uses: actions/upload-artifact@',
-    'path: .artifacts/asset-build/sidecars.patch',
-    'include-hidden-files: true',
-    'if-no-files-found: ignore',
-    'overwrite: true',
-  ])
-    assert.ok(patch.includes(line), `the sidecar upload sets ${line}`);
+  // The release carries everything a build made. A build that could only pass once someone had
+  // committed part of its output cost every content change a second run.
+  assert.doesNotMatch(
+    workflowJobs('assets.yml').get('build'),
+    /--committed|sidecar|git (diff|status)/,
+  );
   // A fork's token cannot publish, so its build would be thrown away: say so before it starts.
   const fork = steps[at('head.repo.full_name != github.repository')];
   assert.ok(steps.indexOf(fork) < at('asset-packs.mjs seed'));

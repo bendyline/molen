@@ -7,64 +7,26 @@
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 13.584781140089035,
-    "latitude": 37.29130234767915
+    "longitude": 13.5848112,
+    "latitude": 37.2912804
   },
-  "visualBrief": "The outdoor telamon raised in February 2024 on the north flank of the Olympieion. The segmented stone figure with raised arms and carved face stands on visible steel supports against the graphite tower and its projecting cap above a pale visitor pad.",
+  "visualBrief": "The telamon raised in February 2024 on the north side of the Olympieion: a giant with raised arms, pieced together from rough old blocks and smooth new stone, hung on dark shelves before a graphite steel tower under a projecting cap. The carved face has broad cheeks, a long wedge of a nose and a thin mouth. Two low platforms edged with rusty steel, a rope and two boards stand in front.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sq/sq9/agrigento_zeus_raised_telamon/models/landmark.mjs",
     "export": "buildMaster"
   },
   "referencePages": [
-    "https://whc.unesco.org/en/list/831/",
-    "https://www.regione.sicilia.it/la-regione-informa/agrigento-svelato-telamone-tempio-zeus-schifani-ora-si-punti-migliorare-servizi",
-    "https://www.youontour.it/curiosita/il-telamone-della-valle-dei-templi-di-agrigento/",
-    "https://101-zone.com/2025/05/07/il-telamone-di-agrigento-emozioni-tra-i-giganti-di-pietra-nella-valle-dei-templi/",
-    "https://archimede.unistra.fr/websites/misha/archimede/ITI_HiSAAR/colloque_sanctuaires_et_paysages/Colloque_complet_version_light.pdf#page=150",
-    "https://www.openstreetmap.org/node/1770569404",
-    "https://www.openstreetmap.org/node/11583899623"
+    "https://commons.wikimedia.org/wiki/File:Agrigent-8601.jpg",
+    "https://commons.wikimedia.org/wiki/File:Telamone_2025.jpg",
+    "https://www.regione.sicilia.it/la-regione-informa/agrigento-svelato-telamone-tempio-zeus-schifani-ora-si-punti-migliorare-servizi"
   ],
-  "geographicProposal": {
-    "id": "agrigento-zeus-raised-telamon",
-    "title": "Upright telamon display at the Temple of Olympian Zeus, Agrigento",
-    "asset": "molen.worldgen.structure.agrigento_zeus_raised_telamon",
-    "anchor": [
-      13.585,
-      37.291
-    ],
-    "heading": 0,
-    "orientation": "fixed",
-    "datum": "sea-level",
-    "elevation": 73.872659,
-    "bounds": [
-      13.584949188310395,
-      37.290968558965055,
-      13.585050811689607,
-      37.29103144103494
-    ],
-    "minLevel": 16,
-    "status": "draft",
-    "replaceFootprint": false,
-    "mapIdentity": {
-      "names": [
-        "Upright telamon display at the Temple of Olympian Zeus, Agrigento",
-        "Telamone rialzato del Tempio di Zeus",
-        "Upright telamon display at Agrigento"
-      ],
-      "maxDistance": 8
-    },
-    "source": "https://www.regione.sicilia.it/la-regione-informa/agrigento-svelato-telamone-tempio-zeus-schifani-ora-si-punti-migliorare-servizi",
-    "note": "Additive modern raised display on the northern apron of the Olympieion. The earlier recumbent cast, temple remains, east altar and routes remain separate. Withdrawn on 2026-12-15: OpenStreetMap does not map this feature, and its earlier position was registered from commercial satellite imagery whose terms do not allow map data to be derived from it. The anchor is reduced to an approximate locality (rounded to 0.001°) and the placement is a draft until it is re-sourced from open data. The pad is now a generic 7.0 × 5.0 m slab facing due north, replacing the outline and 346° bearing read from that imagery.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:3e2aa8e28fa3e022ba24228606d449dc3bf691a4923d988b0fee18206afed603"
-  },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
     "surfaces": {
       "stone": {
         "slot": "wall",
-        "graph": "stone_limestone_weathered",
-        "roughness": 0.99,
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98,
         "metallic": 0
       },
       "repair": {
@@ -95,8 +57,8 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.99,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
             "metallic": 0
           },
           "repair": {
@@ -125,8 +87,8 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.99,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
             "metallic": 0
           },
           "repair": {
@@ -155,8 +117,8 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.99,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
             "metallic": 0
           },
           "repair": {
@@ -182,126 +144,110 @@
       }
     }
   },
-  "mediumFiContext": {
-    "groundY": 0,
-    "scale": 1,
-    "focus": {
-      "center": [
-        0,
-        5.35,
-        0
-      ]
-    },
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    }
-  },
   "qaCameras": [
     {
-      "name": "northwest-front-and-pad",
+      "name": "figure-and-tower-from-the-path",
       "position": [
-        -9.5,
-        6.7,
-        -17.4
+        -0.65,
+        1.66,
+        -13.45
       ],
       "lookAt": [
-        0,
-        5,
-        -0.38
-      ],
-      "fov": 44
-    },
-    {
-      "name": "carved-face-and-raised-arms",
-      "position": [
-        0.7,
-        10.3,
-        -5.8
-      ],
-      "lookAt": [
-        0.2,
-        9.49,
-        -0.6
-      ],
-      "fov": 43
-    },
-    {
-      "name": "east-side-cap-and-plates",
-      "position": [
-        11,
-        8.1,
-        -11.7
-      ],
-      "lookAt": [
-        0,
-        5.85,
-        -0.1
-      ],
-      "fov": 43
-    },
-    {
-      "name": "southwest-rear-and-level-plinth",
-      "position": [
-        -11.6,
-        7.3,
-        12.4
-      ],
-      "lookAt": [
-        0,
-        5.3,
+        -0.1,
+        6.4,
         0
       ],
-      "fov": 45
+      "fov": 56
     },
     {
-      "name": "photo-registered-pad",
+      "name": "oblique-front-with-cap-and-platforms",
       "position": [
-        2.1,
-        23,
-        -4
+        -4.86,
+        1.67,
+        -14.43
+      ],
+      "lookAt": [
+        0.4,
+        6.06,
+        -1.08
+      ],
+      "fov": 56
+    },
+    {
+      "name": "face-and-raised-arms",
+      "position": [
+        -0.9,
+        8.4,
+        -6.4
+      ],
+      "lookAt": [
+        -0.05,
+        10.6,
+        -0.6
+      ],
+      "fov": 42
+    },
+    {
+      "name": "side-with-cap-and-shelves",
+      "position": [
+        12,
+        3.2,
+        -7.5
       ],
       "lookAt": [
         0,
-        3.4,
-        -0.15
+        6.2,
+        -0.3
       ],
-      "fov": 44
+      "fov": 50
+    },
+    {
+      "name": "rear-from-the-temple-side",
+      "position": [
+        -7.5,
+        3.2,
+        13
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 50
     }
   ],
   "limitations": [
-    "The official regional report gives a nearly eight-metre stone figure on a 12 m steel frame. The current carved surfaces, visible assembly seams and dimensions below that scale are original mesh estimates based on ordinary photographs.",
-    "The pad is a generic 7.0 × 5.0 m slab facing due north; its true outline, location and front bearing are not sourced from open data while the placement is a draft. The steel frame and figure follow the published photographs.",
-    "The visitor slab follows an inner trace where the photograph and the wide stock path ribbon approach one another at the northeast corner. That leaves the front approach open.",
-    "Stock Terrarium varies 0.77 m across the pad. The apron follows that coarse grade and the upper plinth remains level. The actual local pad slope is unresolved in the stock grid.",
-    "There is no independent raised-display owner in the captured Protomaps archive. The recumbent copy, the southern information board, Temple B and its east altar retain their distinct mapped rows."
+    "Every stone is traced in one frontal photograph; depths of stones and shelves are good to about 0.2 m, and the back of the tower, seen in no open picture, is plain.",
+    "The frame height of 12 m from the regional announcement gives the scale; photographs put the total at 11.8 to 12 m.",
+    "Position rests on the satellite position stored in one open photograph, good to a few metres; it was moved 2.6 m away from the camera so that the mapped path in front stays free.",
+    "Fallen blocks, trees and benches round the display are not modelled."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -3.4739999771118164,
-      -0.7919999957084656,
-      -2.4739999771118164
+      -4.019999980926514,
+      -1.2000000476837158,
+      -4.460100173950195
     ],
     "max": [
-      3.4739999771118164,
-      12,
-      2.4739999771118164
+      4.184380054473877,
+      12.949999809265137,
+      2.619999885559082
     ]
   },
   "size": [
-    6.947999954223633,
-    12.791999995708466,
-    4.947999954223633
+    8.20438003540039,
+    14.149999856948853,
+    7.080100059509277
   ],
   "mesh": {
-    "triangles": 9320,
-    "vertices": 22564,
+    "triangles": 14972,
+    "vertices": 39176,
     "materials": 4,
-    "bytes": 927128,
-    "sha256": "sha256:7b78104a4b4335eb1abbe5da384811aac5b49e098e337276ed90779232f53322"
+    "bytes": 1592992,
+    "sha256": "sha256:ade984ed739e40d7a8d8ef1dfc46c66025801b9c9d2d7f7774387361ce507a0d"
   },
   "sharedSurfaces": [
     {
@@ -310,7 +256,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "wall",
       "uv": "repeats"
     },

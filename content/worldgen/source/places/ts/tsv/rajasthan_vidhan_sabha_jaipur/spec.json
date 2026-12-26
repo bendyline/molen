@@ -6,178 +6,315 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 75.7973,
-    "latitude": 26.89184
+    "longitude": 75.7975144,
+    "latitude": 26.891785
   },
-  "visualBrief": "A symmetrical contemporary assembly complex in pink and buff stone, with a broad central dome, flanking chhatris and a large ceremonial stair.",
+  "visualBrief": "Seat of the state assembly of Rajasthan: a square building about 112 m wide in pale pink sandstone, with a cream dome about 32 m across on a glazed drum. Four gate blocks with stepped recesses and tall pointed windows stand in the middle of the sides. Two rows of deep arcades with white rear walls run between the gates and low corner towers; the upper row steps back near the corners, so that every corner has a roof terrace. Small domed pavilions mark all corners. The main gate has gilded doors, a hall with a curved roof and the flag on top, and a raised forecourt with stairs, two ramps and two tunnels. The side gates have a covered drive and a projecting tower with stone lattice.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional north approach along Janpath.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces Jan Path, to the north-northeast; the side gate with the covered drive photographed from the air is at -X",
+    "origin": "Middle of the mapped outline at the level of the ground beside the building"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 44.196,
-    "mainDomeDiameterMeters": 31.6992,
-    "storeys": 8,
-    "completedYear": 2001
+    "modelTopMeters": 52.3,
+    "publishedHeightFeet": 145,
+    "domeDiameterFeet": 104,
+    "mappedWidthMeters": 113,
+    "built": "1994 to 2001"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://assembly.rajasthan.gov.in/Containers/Overview/AssemblyBuilding.aspx",
-    "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/pdf/tender-pdf/88.pdf#page=43",
-    "https://www.thestatesman.com/india/rajasthan-assembly-running-without-deputy-speaker-leader-of-opposition-chief-whip-1503161842.html",
-    "https://mapcarta.com/W757525132",
-    "https://whc.unesco.org/en/documents/176277",
-    "https://whc.unesco.org/document/123790"
+    "https://commons.wikimedia.org/wiki/File:Raj_Assembly127.jpg",
+    "https://commons.wikimedia.org/wiki/File:RAJASTHAN_VIDHAN_SABHA_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rajassembly.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rajasthan_Vidhan_Sabha.jpg",
+    "https://commons.wikimedia.org/wiki/File:Legislative_Assembly.JPG",
+    "https://www.openstreetmap.org/way/761916306",
+    "https://en.wikipedia.org/wiki/Vidhan_Bhavan,_Jaipur"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      75.7973,
-      26.89184
+      75.7975144,
+      26.891785
     ],
-    "heading": 3.08,
+    "heading": 2.716,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/757525132",
+    "source": "https://www.openstreetmap.org/way/761916306",
     "sourceDocument": "site-reference.json",
-    "note": "The named office way identifies the current assembly building in Jyoti Nagar. The provisional north heading aligns it toward the Janpath approach described by Rajasthan Tourism. The mapped extent, lawn, steps and adjacent roads need native verification before activation."
+    "note": "Middle and sides of the mapped outline, OpenStreetMap way 761916306, and the axis of Jan Path."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/ts/tsv/rajasthan_vidhan_sabha_jaipur/models/vidhan-sabha.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.6,
         "surfaces": {
-          "wall": {
+          "stone": {
             "slot": "wall",
             "graph": "stone_sandstone",
-            "roughness": 0.93
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.89
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
-            "graph": "stone_sandstone",
-            "roughness": 0.92
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.93
           },
-          "base": {
+          "paving": {
             "slot": "foundation",
             "graph": "stone_sandstone",
+            "metallic": 0,
             "roughness": 0.94
           },
-          "glass": {
-            "slot": "wall",
+          "opening": {
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.36
+            "name": "Glass, screens and gilt",
+            "roughness": 0.55
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.93
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glass, screens and gilt",
+            "roughness": 0.55
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.93
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Glass, screens and gilt",
+        "roughness": 0.55
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model represents the modern assembly building in Jyoti Nagar and the first stair. The older assembly at Jaleb Chowk, lawns, statue and adjacent offices are separate.",
-    "The government publishes structural height and dome diameter. Overall wing extents, trim and levels remain photo-proportioned."
+    "The rear and the west-northwest side are not shown in open photographs. The rear repeats the plan without a porch; the other side mirrors the photographed one.",
+    "Rooms on the roof are placed from one aerial photograph; their exact places and depths are uncertain.",
+    "Interiors, garden, fences, gates, lamps and fountains are left out.",
+    "Lattice, brackets, carving and the state emblem are simplified."
   ],
   "qaCameras": [
     {
-      "name": "janpath-entrance",
+      "name": "aerial-from-the-southeast",
       "position": [
-        72,
-        41,
-        150
+        -126,
+        38,
+        146
       ],
       "lookAt": [
-        0,
-        15,
-        0
+        -2,
+        18,
+        4
       ],
-      "fov": 53
+      "fov": 42
     },
     {
-      "name": "center-stair",
+      "name": "front-from-jan-path",
       "position": [
-        -21,
-        8,
-        86
+        0,
+        1.6,
+        176
       ],
       "lookAt": [
         0,
-        15,
-        34
-      ],
-      "fov": 59
-    },
-    {
-      "name": "dome-and-wings",
-      "position": [
-        -70,
-        110,
-        131
-      ],
-      "lookAt": [
-        0,
-        15,
+        23,
         0
       ],
-      "fov": 53
+      "fov": 38
     },
     {
-      "name": "rear-and-side",
+      "name": "main-gate-from-the-terrace",
       "position": [
-        112,
-        48,
-        -119
+        -9,
+        6.9,
+        84
       ],
       "lookAt": [
-        0,
-        15,
-        0
+        1,
+        17.5,
+        54
       ],
-      "fov": 53
+      "fov": 62
+    },
+    {
+      "name": "side-gate-and-lattice-tower",
+      "position": [
+        -88,
+        2.2,
+        38
+      ],
+      "lookAt": [
+        -56,
+        11.5,
+        8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "arcades-and-corner-tower",
+      "position": [
+        -72,
+        13,
+        82
+      ],
+      "lookAt": [
+        -32,
+        16,
+        48
+      ],
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    156,
-    44.19599914550781,
-    85.16999816894531
+    143.1999969482422,
+    56.79999923706055,
+    166.8000030517578
   ],
   "actualBounds": {
     "min": [
-      -78,
-      0,
-      -37
+      -71.5999984741211,
+      -4.5,
+      -62
     ],
     "max": [
-      78,
-      44.19599914550781,
-      48.16999816894531
+      71.5999984741211,
+      52.29999923706055,
+      104.80000305175781
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -188,10 +325,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7364,
-    "vertices": 14920,
-    "materials": 5,
-    "bytes": 628712,
-    "sha256": "sha256:01a4a111e27ea8c54475cbbe22dc4986bf346e267d98b2e5fd995b38b2648c1e"
+    "triangles": 57498,
+    "vertices": 125788,
+    "materials": 7,
+    "bytes": 5222536,
+    "sha256": "sha256:0daf45666ecd26ad50047bac83604601f01ac871a78527781fc64033a7bdea3d"
   }
 }

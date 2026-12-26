@@ -27,3 +27,16 @@ elevation tiles. `SOURCES.json` records which layers this archive actually conta
 
 The elevation tiles were converted from Terrarium RGB into molen PNG16 tiles and given one shared
 border sample on the east and south edges. They are not suitable for navigation.
+
+## North Strip detail update
+
+The four 15-level detail tiles and the four replaced base tiles retain their OpenStreetMap and
+Protomaps attribution and ODbL 1.0 terms. The two private approaches to Avenue Fontainebleau
+come from versioned OpenStreetMap ways 1232331978 and 1418135382. The roof uses the independently
+mapped way 1418135381. The canopy is a generic height approximation and does not state a surveyed
+or posted vehicle clearance. The Encore detail extracts only the existing building and POI layers.
+Exact source identities and tile digests are in SOURCES.json.
+
+## Westgate forecourt
+
+The open arrival shelter follows mapped roof way 1183910831 version 3. The z15 roof polygon keeps its original footprint. The z14 correction clears the generalized copies of the same resort beneath the raised canopy and at the end of its covered sidewalk. Both vector payloads retain [OpenStreetMap and Protomaps attribution and ODbL 1.0](https://www.openstreetmap.org/copyright). The ground and roof values use the [public domain 2022 USGS survey](https://www.sciencebase.gov/catalog/item/648f0e9dd34ef77fcaffbe52). A [CC BY 2.0 exterior photograph by jasonwoodhead23](https://commons.wikimedia.org/wiki/File:West_gate_hotel_Las_Vegas_Nevada_2022_-_52074015973.jpg) establishes the shallow open-sided canopy. The output retains the North Strip detail update and all other incoming tile payloads.

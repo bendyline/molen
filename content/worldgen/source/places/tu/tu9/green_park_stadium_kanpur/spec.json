@@ -2,42 +2,39 @@
   "id": "green_park_stadium_kanpur",
   "assetId": "molen.worldgen.structure.green_park_stadium_kanpur",
   "title": "Green Park Stadium",
-  "category": "stadium",
+  "category": "cricket stadium",
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
     "longitude": 80.34777594823964,
     "latitude": 26.482045011368065
   },
-  "visualBrief": "A long open cricket bowl with varied blue-green tiered galleries, flanking press balconies, floodlights, and a glazed players pavilion.",
+  "visualBrief": "Cricket ground in a broken ring of unlike stands: a tall stand with a teal roof curling over a wall of blue glass, two older roofed stands with a white and a blue roof, painted open terraces, a black media block, a two-deck stand with striped seats and the players' pavilion between two pylons, all under four floodlight masts.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces south in the projected WGS84 local frame. The field follows the mapped field boundary.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+X east, +Z south.",
+    "origin": "Middle of the mapped cricket field, field level at zero"
   },
   "sourceFacts": {
-    "pitchUse": "Cricket",
-    "mappedFieldAxisSpansMeters": [
-      167.2443,
-      162.6155
-    ],
-    "galleryForms": [
-      "Old Directorate Pavilion",
-      "Modern players pavilion",
-      "Student gallery"
-    ]
+    "sport": "Cricket",
+    "capacity": 32000,
+    "mappedFieldAreaSquareMeters": 20859,
+    "mappedRingWidthMeters": 226,
+    "floodlightMasts": 4
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://www.openstreetmap.org/way/611986415",
-    "https://mapcarta.com/W665592716",
-    "https://in.bmscdn.com/bmsin/static/pdf-press-release/19-04-17-sales-for-g-l%27s-kanpur.pdf#page=2",
-    "https://kanpursmartcity.org/KSCL_CTB_2022_READABLE_Final.pdf",
-    "https://timesofindia.indiatimes.com/videos/entertainment/events/lucknow/green-park-stadium-gets-a-new-pavilion/videoshow/81528256.cms",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://www.openstreetmap.org/way/665592716",
+    "https://commons.wikimedia.org/wiki/File:Green_Park_International_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Park_Stadium_Kanpur.jpg",
+    "https://commons.wikimedia.org/wiki/File:Amar_Kala_Preparing_to_Bat_Green_Park_Kanpur_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:England_Vs_India_T20_match_practice_session_at_Green_Park_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Park_Stadium_during_an_IPL_match_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kanpur_green_park.jpg",
+    "https://en.wikipedia.org/wiki/Green_Park_Stadium"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       80.34777594823964,
       26.482045011368065
@@ -46,7 +43,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/665592716",
     "sourceDocument": "site-reference.json",
-    "note": "The old Green Park complex W665592716 is the compound. Exact OSM cricket field W611986415 sets the 26-point inner ring and area centroid. Stadium way W43967444 shares much of that outline. The museum pavilion, modern players block and stand orientations need site-matched outer vectors and native grade before activation."
+    "note": "Field edge and outer line follow ways 611986415 and 665592716, the pavilion way 665592720. The open terrain is uneven by 11 m inside this level ground, so the model stands at a fixed height and needs a site grade."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,126 +56,195 @@
         "errorMeters": 3,
         "surfaces": {
           "concrete": {
-            "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.96
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.78
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.82
-          },
-          "field": {
             "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.96
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "glazing": {
+          "wall": {
+            "graph": "plaster_lime",
             "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "seat": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "sheet": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "glass": {
             "localRef": "palette:#ffffff",
-            "roughness": 0.38
+            "name": "stadium glass",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "lawn": {
+            "localRef": "palette:#ffffff",
+            "name": "matte cricket field",
+            "slot": "foundation",
+            "roughness": 0.98,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "seat": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.7,
+        "metallic": 0.05
+      },
+      "sheet": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "stadium glass",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0
+      },
+      "lawn": {
+        "localRef": "palette:#ffffff",
+        "name": "matte cricket field",
+        "slot": "foundation",
+        "roughness": 0.98,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The model represents the stadium and pitch. The outer compound, adjacent roads, practice fields and gates stay separate.",
-    "The playing field perimeter is mapped exactly. The gallery heights, façade details and grade are approximated until measured architectural and site controls are available."
+    "Heights are measured on one small aerial photograph and may be off by one or two meters.",
+    "The rear of the southeast stand, the low southern terrace and the seats below the western roofs are hidden in the open photographs and follow plain rules.",
+    "Player tunnels, fences, sight screens, advertising boards and the hand-worked scoreboard are not modeled.",
+    "The ground height is a fixed value until a site grade levels the terrain."
   ],
   "qaCameras": [
     {
-      "name": "whole-bowl",
+      "name": "from-the-west-in-the-air",
       "position": [
-        164,
-        161,
-        175
+        -330,
+        95,
+        -60
       ],
       "lookAt": [
-        0,
-        3,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "players-pavilion",
-      "position": [
-        -14,
-        10,
-        48
-      ],
-      "lookAt": [
-        -17,
-        12,
-        81
-      ],
-      "fov": 66
-    },
-    {
-      "name": "tiered-galleries",
-      "position": [
-        37,
-        15,
-        -7
-      ],
-      "lookAt": [
-        -68,
-        10,
-        5
-      ],
-      "fov": 65
-    },
-    {
-      "name": "river-side-overview",
-      "position": [
-        -158,
-        120,
-        -138
-      ],
-      "lookAt": [
-        0,
+        -20,
         4,
-        5
+        -6
       ],
-      "fov": 53
+      "fov": 42
+    },
+    {
+      "name": "pavilion-from-the-field",
+      "position": [
+        -22,
+        3,
+        -6
+      ],
+      "lookAt": [
+        -82,
+        9,
+        30
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-stand-and-terraces",
+      "position": [
+        -30,
+        9,
+        52
+      ],
+      "lookAt": [
+        30,
+        10,
+        -80
+      ],
+      "fov": 62
+    },
+    {
+      "name": "road-side-of-the-pavilion",
+      "position": [
+        -160,
+        9,
+        72
+      ],
+      "lookAt": [
+        -104,
+        9,
+        28
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southeast-stand-and-media-block",
+      "position": [
+        -30,
+        8,
+        -20
+      ],
+      "lookAt": [
+        92,
+        8,
+        62
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    203.11144256591797,
-    30.06999969482422,
-    203
+    230.18778228759766,
+    49.5,
+    246.58675384521484
   ],
   "actualBounds": {
     "min": [
-      -105.05631256103516,
-      0,
-      -104.19999694824219
+      -119.1272201538086,
+      -1.5,
+      -121.02458953857422
     ],
     "max": [
-      98.05513000488281,
-      30.06999969482422,
-      98.80000305175781
+      111.06056213378906,
+      48,
+      125.56216430664062
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -186,13 +252,18 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3658,
-    "vertices": 7310,
-    "materials": 5,
-    "bytes": 310196,
-    "sha256": "sha256:5c6355d0d78edb8cf3cce5923d435ed54a321b98bca7267fbabd56fd5c22a823"
+    "triangles": 15138,
+    "vertices": 45414,
+    "materials": 6,
+    "bytes": 1820168,
+    "sha256": "sha256:425ad700494c58dd28d89991c80246a67cf61a7ee1fb9e9a8664adb86fbe06e0"
   }
 }

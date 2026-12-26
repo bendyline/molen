@@ -12,7 +12,8 @@ const roof = [0.42, 0.45, 0.46],
   pale = [0.72, 0.72, 0.69];
 const interval = 4.0894,
   top = 297.7,
-  lobbyCeiling = 14.0208;
+  lobbyCeiling = 14.0208,
+  plinth = -2.6;
 const upperBase = 279.9 - 15 * interval;
 const lowerTop = upperBase - 2 * interval,
   lowerBase = lowerTop - 40 * interval;
@@ -275,20 +276,21 @@ function rail(out, a, b, y) {
 function revolving(out, x, z) {
   const r = 1.42,
     h = 3.32;
-  for (const [y0, y1] of detail.level === 'skyline'
-    ? [[h, h + 0.23]]
+  // The drum's floor stands on a round pier of the plinth, not on the air over the pavement.
+  for (const [y0, y1, slot, color] of detail.level === 'skyline'
+    ? [[h, h + 0.23, 'stainless', silver]]
     : [
-        [0.08, 0.12],
-        [h, h + 0.23],
+        [plinth, 0.12, 'marble', pale],
+        [h, h + 0.23, 'stainless', silver],
       ])
     loft(
       out,
-      'stainless',
+      slot,
       [
         radialRing(y0, r + 0.08, r + 0.08, detail.drumSides, [x, z]),
         radialRing(y1, r + 0.08, r + 0.08, detail.drumSides, [x, z]),
       ],
-      silver,
+      color,
     );
   if (detail.level !== 'skyline')
     tube(out, 'stainless', [x, 0.12, z], [x, h, z], 0.065, silver, detail.sections);
@@ -320,7 +322,8 @@ function revolving(out, x, z) {
     torus(out, 'stainless', [x, 0.135, z], r, 0.025, silver, detail.drumSides, 4);
 }
 function lobby(out) {
-  slab(out, base, 0, 0.12, 'marble');
+  // Greenwich Street lies 2.2 m below the lobby floor: the floor slab goes down as a plinth under it.
+  slab(out, base, plinth, 0.12, 'marble');
   slab(out, base, lobbyCeiling, lobbyCeiling + 0.35, 'marble');
   // A restrained visible lobby interior; tenant rooms and sculpture are not invented.
   box(out, 'stone', [-17, 0.12, -11], [22, lobbyCeiling, 10], [0.08, 0.09, 0.09]);

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral_tallinn",
-  "inputHash": "sha256:d9cd5a6be5528a3534e212b7dd6602334f6713b209531cf6879ff2b63a1df41e",
+  "inputHash": "sha256:410daad3425fc2cb22ce6ae8431d9f09cb4f5124e4be6fda42e5809d20f69928",
+  "sourceHash": "sha256:7836b323fe06e8921fd9d8e22cfe5f4b6fc2784280f78ebf514e4306512c0564",
+  "runtimeHash": "sha256:f194384113de8b85ddc57d7d306bf6fc3b9ed1809442b15485a22a72032c060a",
   "placementHash": "sha256:796de53c7c7f6035e18050f54caf436100368f621b074c1c81cd8d18a60698b1",
   "entry": {
     "id": "alexander.nevsky.cathedral.tallinn",
@@ -157,5 +159,133 @@
     "source": "https://www.openstreetmap.org/?mlat=59.435833&mlon=24.739444",
     "note": "The site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "alexander.nevsky.cathedral.tallinn",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "alexander.nevsky.cathedral.tallinn",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 18.4,
+    "baseElevation": 55,
+    "groundAtAnchor": 55,
+    "siteGrades": [
+      "Alexander Nevsky Cathedral site"
+    ],
+    "planM2": 1521,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.91,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/26899255",
+          "id": 35184398988087,
+          "areaM2": 1382,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189812860",
+          "id": 35185561901692,
+          "areaM2": 723,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189812863",
+          "id": 35185561901695,
+          "areaM2": 696,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189812862",
+          "id": 35185561901694,
+          "areaM2": 467,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189812859",
+          "id": 35185561901691,
+          "areaM2": 398,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189812856",
+          "id": 35185561901688,
+          "areaM2": 277,
+          "covered": 1
+        },
+        {
+          "osm": "way/1056388096",
+          "id": 35185428476928,
+          "areaM2": 235,
+          "covered": 1
+        },
+        {
+          "osm": "way/993264965",
+          "id": 35185365353797,
+          "areaM2": 90,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189812861",
+          "id": 35185561901693,
+          "areaM2": 90,
+          "covered": 1
+        },
+        {
+          "osm": "way/1190471220",
+          "id": 35185562560052,
+          "areaM2": 68,
+          "covered": 1
+        },
+        {
+          "osm": "way/1190471222",
+          "id": 35185562560054,
+          "areaM2": 39,
+          "covered": 1
+        },
+        {
+          "osm": "way/993264966",
+          "id": 35185365353798,
+          "areaM2": 38,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -0.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 55,
+      "groundAtAnchor": 55,
+      "gapP50": -1.2,
+      "gapMax": -0.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model stands on the mapped church with an overlap of 0.91 and a centre offset of 0.2 m. All mapped parts are replaced, no generic building stays inside the plan and no mapped way runs through it. The ground is levelled at 55 m and the plinth ends at least 0.6 m below it along the whole rim in both terrain sets."
 }

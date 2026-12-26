@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
+  "inputHash": "sha256:358e9b3d2abc59a5bf29c75fb76302f360ee848b4943fbd0b8e3869760bca011",
+  "sourceHash": "sha256:f4c4a0b85889d52cdac700758c325e60523ca1cfb05cc755c787a05a7ae78535",
+  "runtimeHash": "sha256:6a32539d091c506228bf49fca4520409f1d199f22dfc83ef8f82b3a72f99c8df",
+  "placementHash": "sha256:b54e3ea9e45a1da5553af7d163edbd1294f79342b3c47ac940ea3a26126f9a16",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "us-embassy-caracas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "us-embassy-caracas",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 992.5,
+    "groundAtAnchor": 992,
+    "siteGrades": [
+      "Embassy of the United States, Caracas, terrace and slope round the three buildings"
+    ],
+    "planM2": 5152,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.967,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/330875684",
+          "id": 35184702964516,
+          "areaM2": 3407,
+          "covered": 1
+        },
+        {
+          "osm": "way/153825282",
+          "id": 35184525914114,
+          "areaM2": 1121,
+          "covered": 1
+        },
+        {
+          "osm": "way/816348036",
+          "id": 35185188436868,
+          "areaM2": 453,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.54,
+      "gapP95": -1.77,
+      "gapMax": -1.61,
+      "zeroMin": -0.91,
+      "zeroP50": 2.12,
+      "zeroMax": 10.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 992.5,
+      "groundAtAnchor": 992,
+      "gapP50": -3.54,
+      "gapMax": -1.61,
+      "zeroMin": -0.91,
+      "zeroP50": 2.12,
+      "zeroMax": 10.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The three buildings follow ways 330875684, 153825282 and 816348036 (overlap 0.97, centers 0.3 m apart). All three mapped buildings go, nothing mapped is left inside, and the drives of the compound stay clear. The terrain held the roofs and trees of the compound as ground, up to 9.7 m over the model's zero in the west, while the southeast corner hung 4.2 m in the air; the model's own floors were estimates that did not fit either. A laser pass of ICESat-2 through the compound now gives both. A site grade makes the terrace 992.0 m and lets the ground fall evenly to 982 m at the south end, and the record stands at 992.5 m on both terrains. A second, small grade holds the ground at the east corner of the northern block, where the leveled drive drew it down until the corner hung 0.7 m. With drives counted the ground along the walls lies between 11.7 m under and 2.1 m over the model's zero; every wall ends at least 0.3 m in the ground, median 2.9 m, and no ground stands over a roof. In the explorer the brick front rises about one storey over the terrace and about three over the slope in the south, the two pale blocks stand on the terrace, and the drives run past them without a step. The height of the western block and the fall of the ground along the east side, between two laser tracks, remain estimates. The mended corner was seen in the explorer from the drive in the northeast and from the court."
+}

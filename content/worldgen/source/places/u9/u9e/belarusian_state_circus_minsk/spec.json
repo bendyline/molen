@@ -9,22 +9,22 @@
     "longitude": 27.567502856254578,
     "latitude": 53.904290750737175
   },
-  "visualBrief": "Pale classical rotunda beneath a shallow silver dome, with a curved Corinthian entrance colonnade, three stepped window registers, a low public stair and the separately massed attached rear premises.",
+  "visualBrief": "A pale round hall with a curved front of ten Corinthian columns between two closed wings, the name of the circus in single letters under a deep cornice, broad curved steps, and a low dome of small grey sheets with a crown of bent white rods.",
   "size": [
-    99.7442855834961,
-    32.95000076293945,
-    96.40582752227783
+    100.12215805053711,
+    35.89999961853027,
+    98.0146689414978
   ],
   "actualBounds": {
     "min": [
-      -54.243587493896484,
+      -54.41339111328125,
       -6.5,
-      -91.85582733154297
+      -92.07466888427734
     ],
     "max": [
-      45.50069808959961,
-      26.450000762939453,
-      4.550000190734863
+      45.70876693725586,
+      29.399999618530273,
+      5.940000057220459
     ]
   },
   "nativeAxes": {
@@ -36,9 +36,10 @@
     "opened": 1959,
     "architect": "Vladimir Zhukov",
     "restorationCompleted": 2010,
-    "publishedDomeSpanMetres": 42,
-    "publishedInteriorFloorToDomeMetres": 23.5,
-    "mappedMainEnvelopeWay": 1118730334
+    "columns": 10,
+    "publishedDomeSpanMeters": 42,
+    "publishedArenaFloorToCrownMeters": 23.5,
+    "mappedDomeHeightMeters": 25
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -48,8 +49,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -59,11 +65,9 @@
     }
   ],
   "referencePages": [
-    "https://www.ais.by/story/5936",
-    "https://www.caparol.by/obekty/pamjatniki-arkhitektury/belorusskii-gosudarstvennyi-cirk-g-minsk-2008-g",
+    "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B5_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B3%D0%BE%D1%81%D1%86%D0%B8%D1%80%D0%BA%D0%B0_2014_-_panoramio.jpg",
+    "https://be.wikipedia.org/wiki/Беларускі_дзяржаўны_цырк",
     "https://blog.vp.by/2015/09/belgoscirk-iznutri.html",
-    "https://files.knihi.com/Knihi/uploaded06/Guy_Picarda.Minsk_A_Historical_Guide_and_Short_Administrative_professional_and_Commercial_Directory.pdf#page=122",
-    "https://www.websmi.by/2017/07/k-950-letiyu-minska-istoriya-prospekta-nezavisimosti/",
     "https://www.openstreetmap.org/way/1118730334"
   ],
   "geographicProposal": {
@@ -80,35 +84,68 @@
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
-  "limitations": "Representative public exterior. The street-to-dome height, bay spacing, carved capitals, roof joins and stair details are approximations. The mapped ticket office and surrounding transport remain separate context.",
+  "limitations": [
+    "Only the main front is seen in an open photograph. The walls of the hall behind it repeat the storeys of the closed wings, and the service wings follow the mapped outlines and heights with plain windows.",
+    "Heights come from one photograph and may be wrong by about four percent; the crown of the dome stands 27.1 m above the anchor, the map gives 25 m.",
+    "The sculptures on the two side blocks, the rider on his column in the square and the flags on the columns are left out.",
+    "The scales of the dome are drawn as a pattern of larger sheets."
+  ],
   "qaCameras": [
     {
-      "name": "avenue",
+      "name": "front-from-the-square",
       "position": [
-        -6,
-        51,
-        92
+        36.9,
+        3.4,
+        57
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        2,
+        9.5,
+        -14
       ],
-      "fov": 45
+      "fov": 40
     },
     {
-      "name": "rear",
+      "name": "columns-and-capitals",
       "position": [
-        76,
-        53,
-        -87
+        22,
+        3,
+        20
+      ],
+      "lookAt": [
+        4,
+        9,
+        -3
+      ],
+      "fov": 56
+    },
+    {
+      "name": "dome-from-above",
+      "position": [
+        70,
+        58,
+        46
       ],
       "lookAt": [
         0,
-        10,
-        -11
+        8,
+        -30
       ],
-      "fov": 43
+      "fov": 42
+    },
+    {
+      "name": "service-wings",
+      "position": [
+        -92,
+        46,
+        -128
+      ],
+      "lookAt": [
+        -12,
+        6,
+        -58
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -120,7 +157,7 @@
       "plaster": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.87
+        "roughness": 0.88
       },
       "masonry": {
         "slot": "foundation",
@@ -129,14 +166,21 @@
       },
       "standing": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.59,
-        "metallic": 0.17
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.15
       },
       "window": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.73
+        "name": "glass and doors",
+        "roughness": 0.5
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -146,7 +190,7 @@
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.87
+            "roughness": 0.88
           },
           "masonry": {
             "slot": "foundation",
@@ -155,14 +199,21 @@
           },
           "standing": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.59,
-            "metallic": 0.17
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "window": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.73
+            "name": "glass and doors",
+            "roughness": 0.5
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -173,7 +224,7 @@
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.87
+            "roughness": 0.88
           },
           "masonry": {
             "slot": "foundation",
@@ -182,14 +233,21 @@
           },
           "standing": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.59,
-            "metallic": 0.17
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "window": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.73
+            "name": "glass and doors",
+            "roughness": 0.5
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -200,10 +258,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 18471,
-    "vertices": 38709,
-    "materials": 4,
-    "bytes": 1618000,
-    "sha256": "sha256:69705587ca9f7d5cb42fb48ae9005e528e4a1cc8e769c8ad2a361ebb7bb704f7"
+    "triangles": 37162,
+    "vertices": 74544,
+    "materials": 5,
+    "bytes": 3132792,
+    "sha256": "sha256:d4d1a27d41b54b2a98fa859c4355514670e85e93e163965c866c12e72811f1ef"
   }
 }

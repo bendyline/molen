@@ -74,8 +74,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
-assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
+assert(min[1] <= -0.5, 'The foundation must reach into the ground');
+assert(max[1] >= facts.heightMeters && max[1] <= facts.heightMeters + 2);
 
 const master = 'models/source.glb';
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -114,17 +114,17 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    front: '+Z faces East 60th Street, north; +X faces Woodlawn Avenue, west',
+    origin: 'Entrance plaza level at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on the published dimensions and credited views.',
+    'Original procedural modeling. Plan from OpenStreetMap, heights and box fronts from openly licensed photographs and the published height.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
@@ -147,6 +147,7 @@ await json('spec.json', {
   fidelityStatus: 'pending',
   limitations: limits,
   qaCameras: cameras,
+  mediumFiContext: { groundY: 0 },
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,

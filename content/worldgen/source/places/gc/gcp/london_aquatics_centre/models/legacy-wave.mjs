@@ -35,10 +35,11 @@ export const surfaces = {
     roughness: 0.95,
   },
 };
-const silver = [0.61, 0.65, 0.65],
-  hem = [0.45, 0.49, 0.48],
-  glass = [0.08, 0.15, 0.19],
-  timber = [0.65, 0.48, 0.31];
+const silver = [0.68, 0.69, 0.65],
+  hem = [0.62, 0.65, 0.65],
+  glass = [0.13, 0.27, 0.31],
+  timber = [0.32, 0.28, 0.255]; // weathered to a dark grey brown
+const recess = [0.13, 0.13, 0.135];
 const concrete = [0.55, 0.56, 0.51],
   white = [0.77, 0.79, 0.75];
 const terraceStone = [0.54, 0.51, 0.46];
@@ -80,22 +81,133 @@ function roofPoint(z, t) {
   const y = heights[i] + along * (heights[i + 1] - heights[i]);
   return [left + (right - left) * across, y, z];
 }
-const lowered = ([x, y, z], t, extra = 0) => [x, y - 0.67 - 1.6 * (1 - t * t) - extra, z];
 const line = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
-function soffitAt(x, z) {
-  const [left, right] = dimensions(z);
-  const t = (2 * (x - left)) / (right - left) - 1;
-  return lowered(roofPoint(z, t), t)[1];
+const between = (table, z) => {
+  const k = Math.min(table.length - 1, Math.max(1, table.findIndex((row) => row[0] >= z)));
+  const [a, b] = [table[k - 1], table[k]];
+  const t = Math.min(1, Math.max(0, (z - a[0]) / (b[0] - a[0])));
+  return a[1] + (b[1] - a[1]) * t;
+};
+
+/**
+ * Head of the glass along the hall, scaled in a photograph from the river: an arch that starts at the
+ * deck beside the two landings of the roof at the bridge end and runs out at the other tip.
+ */
+const HEAD = [
+  [-72, 5],
+  [-68, 11.4],
+  [-60, 16.4],
+  [-50, 19.6],
+  [-40, 21],
+  [-25, 21.6],
+  [-10, 22.6],
+  [2, 23.2],
+  [12, 22.8],
+  [25, 21.4],
+  [34, 18.6],
+  [42, 14],
+  [47, 8.02],
+  [62, 8.02],
+];
+const RIM = 0.67;
+const TUCK = 0.4; // the timber starts behind the metal rim
+const LAP = 0.06; // and just inside it
+const [TIP, BRIDGE] = [-72, 62];
+
+// Towards both ends the ribs fan out: a rib with its foot at z starts further out at the rim.
+const FAN = { bridge: 15.8 / BRIDGE ** 2, tip: 6.6 / TIP ** 2 };
+const rimOf = (z) => (z > 0 ? z + FAN.bridge * z * z : z - FAN.tip * z * z);
+const footOf = (o) =>
+  o > 0
+    ? (Math.sqrt(1 + 4 * FAN.bridge * o) - 1) / (2 * FAN.bridge)
+    : (1 - Math.sqrt(1 - 4 * FAN.tip * o)) / (2 * FAN.tip);
+/** Stations of the roof surface along the hall and across it; the underside meets the rim at the same points. */
+const roofStations = (tier) =>
+  profile
+    .slice(1)
+    .flatMap((row, i) => line(profile[i][0], row[0], [1, 2, 5][tier]).slice(0, -1))
+    .concat(profile.at(-1)[0]);
+const ACROSS = [6, 12, 26];
+
+/** One rib of the timber underside: from the rim of the roof inward and down to the glass or the deck. */
+function sideRib(z, side) {
+  const out = rimOf(z);
+  const [x, y] = roofPoint(out, side);
+  const [inner] = roofPoint(z, side * 0.713);
+  return { outer: [x - side * LAP, y - TUCK, out], inner: [inner, Math.max(between(HEAD, z), deckAt(z)), z] };
+}
+function endRibs(z, steps) {
+  const [a, b] = [sideRib(z, -1), sideRib(z, 1)];
+  return line(0, 1, steps).map((t) => {
+    const [x, y, far] = roofPoint(a.outer[2], 2 * t - 1);
+    const inner = [a.inner[0] + (b.inner[0] - a.inner[0]) * t, a.inner[1], z];
+    // Between the landings at the bridge a low glass front stays open under the beak.
+    if (z > 0) inner[1] += (11.5 - inner[1]) * Math.min(1, 14 * Math.min(t, 1 - t));
+    return { outer: [x, y - TUCK, far - Math.sign(z) * LAP], inner };
+  });
+}
+function rib({ outer, inner }, u) {
+  const landing = inner[1] <= deckAt(inner[2]) + 0.05 ? 1 : 0.35;
+  const drop = (1 - landing) * u + landing * Math.sin((u * Math.PI) / 2);
+  return [
+    outer[0] + (inner[0] - outer[0]) * u,
+    outer[1] + (inner[1] - outer[1]) * drop,
+    outer[2] + (inner[2] - outer[2]) * u,
+  ];
+}
+const stations = (tier) => roofStations(tier).map(footOf);
+
+function underside(out, tier) {
+  const rows = [1, 3, 6][tier];
+  const ends = ACROSS[tier];
+  const strips = [
+    stations(tier).map((z) => sideRib(z, 1)),
+    stations(tier).map((z) => sideRib(z, -1)),
+    endRibs(TIP, ends),
+    endRibs(BRIDGE, ends),
+  ];
+  for (const ribs of strips) {
+    const faces = [];
+    for (let i = 1; i < ribs.length; i++)
+      for (let k = 0; k < rows; k++) {
+        const [u, v] = [k / rows, (k + 1) / rows];
+        const p = [rib(ribs[i - 1], u), rib(ribs[i], u), rib(ribs[i], v), rib(ribs[i - 1], v)];
+        const color = tint(timber, 0.95 + 0.05 * (k % 3));
+        faces.push([[p[0], p[1], p[2]], color], [[p[0], p[2], p[3]], color]);
+      }
+    // A strip is one skin: it is turned as a whole, so that steep parts at the landings keep their side.
+    const up = faces.reduce((sum, [[a, b, c]]) => {
+      return sum + (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+    }, 0);
+    for (const [face, color] of faces)
+      triangle(out, 'timber', up > 0 ? face.toReversed() : face, undefined, color);
+  }
+}
+
+function triangle(out, key, points, dir, color) {
+  const edge = (a, b) => a.map((v, i) => b[i] - v);
+  const [e, f] = [edge(points[0], points[1]), edge(points[0], points[2])];
+  if (Math.hypot(e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]) < 1e-4)
+    return;
+  const n = normalFor(...points);
+  const p = !dir || n.reduce((sum, x, i) => sum + x * dir[i], 0) >= 0 ? points : points.toReversed();
+  out.addTriangle(
+    key,
+    'palette:#ffffff',
+    p,
+    normalFor(...p),
+    [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+    ],
+    color,
+  );
 }
 
 function roof(out, tier) {
-  const steps = [1, 2, 5][tier],
-    half = [3, 6, 13][tier];
-  const zs = profile
-    .slice(1)
-    .flatMap((row, i) => line(profile[i][0], row[0], steps).slice(0, -1))
-    .concat(profile.at(-1)[0]);
-  const ts = line(-1, 1, half * 2);
+  const zs = roofStations(tier);
+  const ts = line(-1, 1, ACROSS[tier]);
   for (let i = 0; i < zs.length - 1; i++) {
     const z = zs[i],
       next = zs[i + 1];
@@ -109,8 +221,7 @@ function roof(out, tier) {
         roofPoint(z, far),
       ];
       surface(out, 'metal', [a, b, c, d], [0, 1, 0], tint(silver, 0.98 + 0.006 * (j % 5)));
-      const [e, f, g, h] = [lowered(a, t), lowered(b, t), lowered(c, far), lowered(d, far)];
-      surface(out, 'timber', [e, f, g, h], [0, -1, 0], tint(timber, 0.91 + 0.022 * (j % 5)));
+      const [e, f, g, h] = [a, b, c, d].map(([x, y, w]) => [x, y - RIM, w]);
       if (j === 0) surface(out, 'trim', [a, b, f, e], [-1, 0, 0], hem);
       if (j === ts.length - 2) surface(out, 'trim', [c, d, h, g], [1, 0, 0], hem);
       if (i === 0) surface(out, 'trim', [a, d, h, e], [0, 0, -1], hem);
@@ -118,84 +229,82 @@ function roof(out, tier) {
     }
   }
 }
-function podiumSide(z) {
-  return z >= 41.9 ? 8.02 : 3 + 4.45 * Math.max(0, (z + 42) / 84);
-}
-function glassCrossbars(out, a, b, c, d, outward, tier) {
-  const bands = tier === 1 ? [0.31, 0.62] : [0.22, 0.44, 0.66, 0.86];
-  const position = (from, to, f) => from.map((v, j) => v + (to[j] - v) * f + outward[j] * 0.072);
-  for (const f of bands) {
-    const edge = 0.01;
+/** Glass between the deck and the underside, with level transoms. */
+function pane(out, a, b, c, d, outward, tier, i) {
+  if (Math.max(c[1] - b[1], d[1] - a[1]) < 0.15) return; // no glass where the roof lands
+  const color = tint(glass, 0.9 + 0.05 * (i % 4));
+  triangle(out, 'glass', [a, b, c], outward, color);
+  triangle(out, 'glass', [a, c, d], outward, color);
+  if (tier === 0) return;
+  const proud = (p, q, y) => {
+    const t = (y - p[1]) / Math.max(0.01, q[1] - p[1]);
+    return p.map((v, k) => v + (q[k] - v) * t + outward[k] * 0.08);
+  };
+  const [step, half] = tier === 1 ? [4.4, 0.13] : [2.2, 0.06];
+  for (let y = DECK + step; y < Math.min(c[1], d[1]) - half; y += step)
     surface(
       out,
       'trim',
-      [
-        position(a, d, f - edge),
-        position(b, c, f - edge),
-        position(b, c, f + edge),
-        position(a, d, f + edge),
-      ],
+      [proud(a, d, y - half), proud(b, c, y - half), proud(b, c, y + half), proud(a, d, y + half)],
       outward,
-      hem,
+      white,
     );
-  }
+  if (tier === 1 || i % 2 || d[1] - a[1] < 0.5) return;
+  const shift = (p, w) => p.map((v, k) => v + (k === 0 ? outward[0] * 0.1 : k === 2 ? w + outward[2] * 0.1 : 0));
+  const wide = outward[0] ? 0.08 : 0;
+  if (wide)
+    surface(out, 'trim', [shift(a, -wide), shift(a, wide), shift(d, wide), shift(d, -wide)], outward, white);
 }
 function glazing(out, tier) {
-  const div = [8, 20, 62][tier];
-  const end = [-61.5, 61.5];
-  for (const sign of [-1, 1]) {
-    const head = (z) => lowered(roofPoint(z, sign * 0.713), 0.713);
-    const foot = (z) => {
-      const [x, y] = head(z);
-      const base = podiumSide(z) - 0.2;
-      return [x + sign * Math.max(0, y - base) * 0.15, base, z];
-    };
-    for (let i = 0; i < div; i++) {
-      const z = end[0] + ((end[1] - end[0]) * i) / div,
-        next = end[0] + ((end[1] - end[0]) * (i + 1)) / div;
-      const a = foot(z),
-        b = foot(next),
-        c = head(next),
-        d = head(z);
-      surface(out, 'glass', [a, b, c, d], [sign, 0, 0], tint(glass, 0.88 + 0.04 * (i % 5)));
-      if (tier === 0) continue;
-      glassCrossbars(out, a, b, c, d, [sign, 0, 0], tier);
-      const align = (p, q, t) => p.map((v, j) => v + (q[j] - v) * t + (j === 0 ? 0.09 * sign : 0));
-      surface(
-        out,
-        'trim',
-        [align(a, b, 0.07), align(a, b, 0.105), align(d, c, 0.105), align(d, c, 0.07)],
-        [sign, 0, 0],
-        hem,
-      );
-    }
+  for (const side of [-1, 1]) {
+    const ribs = stations(tier).map((z) => sideRib(z, side).inner);
+    const foot = ([x, y, z]) => [x + side * (y - deckAt(z)) * 0.08, deckAt(z) - 0.1, z];
+    for (let i = 1; i < ribs.length; i++)
+      pane(out, foot(ribs[i - 1]), foot(ribs[i]), ribs[i], ribs[i - 1], [side, 0, 0], tier, i);
   }
-  for (const z of end) {
-    const n = Math.sign(z);
-    const ts = line(-0.713, 0.713, [6, 12, 27][tier]);
-    for (let i = 0; i < ts.length - 1; i++) {
-      const a = lowered(roofPoint(z, ts[i]), ts[i]),
-        b = lowered(roofPoint(z, ts[i + 1]), ts[i + 1]);
-      const bottom = ([x, , w]) => [x, podiumSide(z) - 0.26, w];
-      surface(
-        out,
-        'glass',
-        [bottom(a), bottom(b), b, a],
-        [0, 0, n],
-        tint(glass, 0.84 + 0.031 * (i % 7)),
-      );
-      if (tier) glassCrossbars(out, bottom(a), bottom(b), b, a, [0, 0, n], tier);
-    }
-  }
+  const front = endRibs(BRIDGE, ACROSS[tier]).map(({ inner }) => inner);
+  const foot = ([x, , z]) => [x, DECK - 0.1, z];
+  for (let i = 1; i < front.length; i++)
+    pane(out, foot(front[i - 1]), foot(front[i]), front[i], front[i - 1], [0, 0, 1], tier, i);
 }
-// The source podium heights and bridge plate are kept, with individual sides seated
-// against the retained terrain. The higher bridge plate remains open below its outer edge.
-const slabLevels = [
-  [-72, -36, 27.7, 3.28],
-  [-39, 8, 36.6, 5.22],
-  [5, 45, 38.1, 6.58],
-  [42, 70, 35.6, 8.02],
+/**
+ * The podium: its deck lies level with the bridge and falls away towards the far tip. Edges and heights
+ * are read from point samples of the Environment Agency surface model.
+ */
+const DECK = 8.02;
+const DECK_LINE = [
+  [-74, 4.9],
+  [-60, 5.6],
+  [-50, 6.3],
+  [-42, 7.3],
+  [-32, DECK],
+  [70, DECK],
 ];
+const RIVER_EDGE = [
+  [-74, 20],
+  [-67, 29],
+  [-60, 34.5],
+  [-50, 39],
+  [-38, 42],
+  [-20, 44.5],
+  [0, 45.5],
+  [30, 46.5],
+  [50, 46],
+  [60, 43],
+  [70, 39],
+];
+const LAND_EDGE = [
+  [-74, -20],
+  [-67, -29],
+  [-60, -34],
+  [-50, -38.5],
+  [-38, -40.5],
+  [-20, -41.5],
+  [30, -41.5],
+  [50, -40.5],
+  [70, -39],
+];
+const deckAt = (z) => between(DECK_LINE, z);
 function terrainAt(x, z) {
   const [ox, oz] = grade.origin;
   const [width, rows] = grade.size;
@@ -217,84 +326,92 @@ function footingHeight(x, z) {
   return Math.min(0, terrainAt(x, z) - 0.62);
 }
 
-function contouredSlab(out, bounds, top, color, spacing) {
-  const [x0, z0, x1, z1] = bounds;
-  const alongX = line(x0, x1, 2 * Math.ceil((x1 - x0) / (2 * spacing)));
-  const alongZ = line(z0, z1, 2 * Math.ceil((z1 - z0) / (2 * spacing)));
+function podium(out, tier) {
+  const spacing = [18, 9, 4][tier];
+  const zs = line(-74, 70, Math.round(144 / spacing));
   const sides = [
-    { points: alongX.map((x) => [x, z1]), normal: [0, 0, 1] },
-    { points: alongZ.map((z) => [x1, z]).reverse(), normal: [1, 0, 0] },
-    { points: alongX.map((x) => [x, z0]).reverse(), normal: [0, 0, -1] },
-    { points: alongZ.map((z) => [x0, z]), normal: [-1, 0, 0] },
+    { edge: RIVER_EDGE, side: 1 },
+    { edge: LAND_EDGE, side: -1 },
   ];
-  const centerX = (x0 + x1) / 2,
-    centerZ = (z0 + z1) / 2;
-  const bottomCenter = [centerX, footingHeight(centerX, centerZ), centerZ];
-  for (const { points, normal } of sides) {
-    for (let i = 1; i < points.length; i++) {
-      const [ax, az] = points[i - 1],
-        [bx, bz] = points[i];
-      const a = [ax, footingHeight(ax, az), az],
-        b = [bx, footingHeight(bx, bz), bz];
-      surface(out, 'base', [a, b, [bx, top, bz], [ax, top, az]], normal, color);
-      const p = [bottomCenter, b, a];
-      out.addTriangle(
+  for (let i = 1; i < zs.length; i++) {
+    const [z, next] = [zs[i - 1], zs[i]];
+    const top = [z, next].map(deckAt);
+    const across = sides.map(({ edge }) => [between(edge, z), between(edge, next)]);
+    surface(
+      out,
+      'base',
+      [
+        [across[1][0], top[0], z],
+        [across[1][1], top[1], next],
+        [across[0][1], top[1], next],
+        [across[0][0], top[0], z],
+      ],
+      [0, 1, 0],
+      terraceStone,
+    );
+    for (const [k, { side }] of sides.entries()) {
+      const [x, far] = across[k];
+      // Towards the river a pale band hangs over a dark wall set back below it.
+      const band = side > 0 && tier > 0 ? 4 : 0;
+      const wall = (inset, lift, a, b, key, color) =>
+        surface(
+          out,
+          key,
+          [
+            [x - side * inset, a(x, z, top[0]) + lift, z],
+            [far - side * inset, a(far, next, top[1]) + lift, next],
+            [far - side * inset, b(far, next, top[1]), next],
+            [x - side * inset, b(x, z, top[0]), z],
+          ],
+          [side, 0, 0],
+          color,
+        );
+      const ground = (px, pz) => footingHeight(px, pz);
+      const deck = (_x, _z, y) => y;
+      const under = (_x, _z, y) => y - band;
+      if (!band) wall(0, 0, ground, deck, 'base', concrete);
+      else {
+        wall(0, 0, under, deck, 'base', tint(concrete, 1.12));
+        const lobby = z >= 38 && next <= 62;
+        wall(1.3, 0, ground, under, lobby ? 'glass' : 'base', lobby ? tint(glass, 0.8) : recess);
+        surface(
+          out,
+          'base',
+          [
+            [x, top[0] - band, z],
+            [far, top[1] - band, next],
+            [far - side * 1.3, top[1] - band, next],
+            [x - side * 1.3, top[0] - band, z],
+          ],
+          [0, -1, 0],
+          concrete,
+        );
+      }
+    }
+  }
+  for (const [z, n] of [
+    [-74, -1],
+    [70, 1],
+  ]) {
+    const xs = line(between(LAND_EDGE, z), between(RIVER_EDGE, z), [2, 4, 8][tier]);
+    for (let i = 1; i < xs.length; i++) {
+      const [a, b] = [xs[i - 1], xs[i]];
+      surface(
+        out,
         'base',
-        'palette:#ffffff',
-        p,
-        normalFor(...p),
         [
-          [0, 0],
-          [1, 0],
-          [1, 1],
+          [a, footingHeight(a, z), z],
+          [b, footingHeight(b, z), z],
+          [b, deckAt(z), z],
+          [a, deckAt(z), z],
         ],
-        color,
+        [0, 0, n],
+        concrete,
       );
     }
   }
-  surface(
-    out,
-    'base',
-    [
-      [x0, top, z1],
-      [x1, top, z1],
-      [x1, top, z0],
-      [x0, top, z0],
-    ],
-    [0, 1, 0],
-    color,
-  );
-}
-
-function foundation(out, tier) {
-  const spacing = [20, 9, 4][tier];
-  for (const [lo, hi, w, h] of slabLevels) {
-    contouredSlab(out, [-w, lo, w, hi], h, concrete, spacing);
-  }
-  box(out, 'base', [-39.0, 5.85, 64], [39.2, 8.02, 78.9], tint(concrete, 1.08));
-  contouredSlab(out, [-22, -76, 22, -71], 1.25, tint(concrete, 1.04), spacing);
-  for (const x of [-14.6, 14.6]) {
-    beam(
-      out,
-      'base',
-      [x * 1.06, 7.98, 67.1],
-      [x * 0.9, soffitAt(x * 0.9, 65) + 0.18, 65],
-      4.15,
-      4.35,
-      white,
-    );
-  }
-  beam(out, 'base', [0, 1.2, -74], [0, soffitAt(0, -72) + 0.2, -72], 8.6, 5.45, white);
-  if (tier === 0) return;
-  for (let i = 0; i < 7; i++) {
-    contouredSlab(
-      out,
-      [-29 - i * 1.68, -54 + i * 0.49, -27 - i * 1.68, -39 + i * 0.8],
-      3.28 - i * 0.4,
-      tint(concrete, 1 + i * 0.013),
-      spacing,
-    );
-  }
+  // The plate of the bridge stays open below its outer edge.
+  box(out, 'base', [-39.0, 5.85, 64], [39.2, DECK + 0.005, 78.9], tint(concrete, 1.08));
 }
 
 export const publicBridgeLink = [
@@ -390,7 +507,7 @@ function entranceDoors(out, tier) {
   const opening = [-3.75, 5.63],
     floor = 8.02,
     head = 11.5;
-  const z = 61.69;
+  const z = BRIDGE + 0.05;
   surface(
     out,
     'glass',
@@ -416,25 +533,16 @@ function entranceDoors(out, tier) {
   }
 }
 
-export const siteFootingControls = [
-  [0, -76],
-  [-22, -76],
-  [22, -76],
-  [-27.7, -54],
-  [27.7, -54],
-  [-36.6, -15.5],
-  [36.6, -15.5],
-  [-38.1, 25],
-  [38.1, 25],
-  [-35.6, 56],
-  [35.6, 56],
-].map(([x, z]) => [x, footingHeight(x, z), z]);
+export const siteFootingControls = [RIVER_EDGE, LAND_EDGE]
+  .flat()
+  .map(([z, x]) => [x, footingHeight(x, z), z]);
 
 function build(out, tier) {
-  foundation(out, tier);
+  podium(out, tier);
   bridgeLanding(out, tier);
   entranceDoors(out, tier);
   glazing(out, tier);
+  underside(out, tier);
   roof(out, tier);
 }
 export const buildSkyline = (out) => build(out, 0);

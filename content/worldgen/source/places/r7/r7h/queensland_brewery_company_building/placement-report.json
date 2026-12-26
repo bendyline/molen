@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.queensland_brewery_company_building",
+  "inputHash": "sha256:4ede062788693c548906aa6c2b25d57c5c1160fd5dd0f3b1e5c58be13db7ea36",
+  "sourceHash": "sha256:6085d0b1296fb572f1c8cd5f6da1d9e0c488628408cc4cffc0ea36042c9c602e",
+  "runtimeHash": "sha256:0687ecedbe18ddd0eec20b2fce506caa88e39c867535dba6695899e4eba3c975",
+  "placementHash": "sha256:c033006194c272cefd224fa64a067f01ea2aac861cda40dace69adf57804856d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "queensland-brewery-company-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "queensland-brewery-company-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 48.9,
+    "baseElevation": 32.7,
+    "groundAtAnchor": 32.85,
+    "siteGrades": [
+      "Queensland Brewery Company Building, surrounding streets"
+    ],
+    "planM2": 1383,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.946,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/236155563",
+          "id": 35184608244395,
+          "areaM2": 1309,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184385950539,
+        "osm": "way/13861707",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.74,
+      "gapP95": -0.33,
+      "gapMax": -0.28,
+      "zeroMin": -1.6,
+      "zeroP50": -0.37,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 32.7,
+      "groundAtAnchor": 32.85,
+      "gapP50": -0.74,
+      "gapMax": -0.28,
+      "zeroMin": -1.6,
+      "zeroP50": -0.37,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped building (way 236155563, 1,309 m2) goes and the model covers the same outline with the round corner to the west (IoU 0.95, center 0.6 m off); the blocks beside it stay. The ground is mended. The open elevation data let it fall up to 4 m along the building, so 77% of the rim hung free on the planet terrain and 19% on the regional one, up to 4.3 m. The Queensland lidar model of 2014 (CC BY 4.0) shows the streets round the building falling only 2.6 m, from 21.9 to 19.3 m. A site grade follows that shape, drawn 12.5 m higher because the open data has the whole quarter that much too high, and the model stands at a fixed 32.7 m. Now no part of the rim floats on either terrain; the base lies at least 0.28 m in the ground. Views in the explorer: the round entrance corner and both street fronts beside it meet the pavement along their whole length, and the air view shows no mound or pit where the grade ends. The walls toward the side street and the lane behind are seen from about 40 m, between two mapped blocks; they meet the pavement too. Uncertain: the absolute height follows the open terrain, not the survey."
+}

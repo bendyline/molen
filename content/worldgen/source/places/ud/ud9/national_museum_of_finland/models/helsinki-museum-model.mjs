@@ -289,18 +289,19 @@ function gabled(out, { name, bounds: [x0, x1, z0, z1], eaves, ridge, axis }, lod
   const granite = name.includes('gable') || name.includes('southern');
   const wall = granite ? 'granite' : 'plaster';
   block(out, wall, [x0, x1, z0, z1], lowerWallTop - 0.08, eaves);
-  for (const v of [lo - over, hi + over])
-    face(
-      out,
-      'roof',
-      [
-        p(v, eaves, a - over),
-        p(v, eaves, b + over),
-        p(mid, ridge, b + over),
-        p(mid, ridge, a - over),
-      ],
-      [0, 1, 0],
-    );
+  for (const [v, sign] of [[lo - over, -1], [hi + over, 1]]) {
+    const roof = [
+      p(v, eaves, a - over),
+      p(v, eaves, b + over),
+      p(mid, ridge, b + over),
+      p(mid, ridge, a - over),
+    ];
+    const underside = roof.map(([x, y, z]) => [x, y - 0.12, z]);
+    face(out, 'roof', roof, [0, 1, 0]);
+    face(out, 'roof', underside, [0, -1, 0]);
+    face(out, 'copper', [roof[0], roof[1], underside[1], underside[0]],
+      alongZ ? [sign, 0, 0] : [0, 0, sign]);
+  }
   for (const [v, sign] of [
     [a, -1],
     [b, 1],

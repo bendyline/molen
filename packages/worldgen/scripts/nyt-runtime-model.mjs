@@ -22,10 +22,13 @@ const key = 'new_york_times_building',
   frame = JSON.parse(readFileSync(structureSourcePath(key, 'map-frame.json'), 'utf8')),
   scope = JSON.parse(readFileSync(structureSourcePath(key, 'review-scope.json'), 'utf8')),
   parts = partsEvidence(key),
+  /** Eighth Avenue lies 1.3 m below the courtyard, which is zero: the stone base goes on under the walls. */
+  footing = -1.75,
   silver = [0.67, 0.7, 0.69],
   glass = [0.33, 0.43, 0.46],
   ceramic = [1, 1, 0.96],
   green = [0.23, 0.33, 0.15],
+  podiumGlass = (level) => [0.28, 0.38, 0.41].map((v) => (level === 'skyline' ? v * 0.72 : v)),
   treeSites = [
     [-7, -8],
     [-2, -9],
@@ -56,6 +59,55 @@ const wall = (a, b, lo, hi) => [
   [b[0], hi, b[1]],
   [a[0], hi, a[1]],
 ];
+
+/** The mapped outline takes in the screens and the glass strip, which hang above the sidewalk. */
+const overSidewalk = [260282084, 260282085, 260282086, 260282089];
+/**
+ * The stone base, under the walls only. Toward the streets the glass and the corner columns go on
+ * over it down to the sidewalk, as photographs of Eighth Avenue and 40th Street show.
+ */
+function stoneBase(out, m, level) {
+  const shaft = plan(m, 138152327),
+    podium = plan(m, 260282083),
+    on = (ring, [x, z]) => ring.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.01),
+    hanging = overSidewalk.map((id) => plan(m, id)),
+    base = localOutline(m).filter(
+      (p) => on(shaft, p) || on(podium, p) || !hanging.some((ring) => on(ring, p)),
+    );
+  mappedSolid(
+    out,
+    'stone',
+    base,
+    footing,
+    0.25,
+    [0.64, 0.64, 0.61],
+    m.geometry.holes.map((r) => clockwise(r.slice(0, -1))),
+  );
+  for (const { a, b, n } of edges(base))
+    grid(
+      out,
+      wall(a, b, -1.5, 0.25).map((p) => shift(p, n, 0.03)),
+      on(shaft, a) && on(shaft, b) ? glass : podiumGlass(level),
+      1.6,
+      2,
+      level === 'skyline' || level === 'district' ? 0 : 0.055,
+      silver,
+    );
+  // The original columns of the near model begin at 0.3 m; structure() draws its own from the ground up.
+  if (level !== 'closeup') return;
+  for (const { a, b, len, n } of edges(shaft))
+    if (len >= 6)
+      for (const p of [a, b])
+        beam(
+          out,
+          'metal',
+          shift([p[0], -1.6, p[1]], n, 0.22),
+          shift([p[0], 0.3, p[1]], n, 0.22),
+          0.48,
+          0.48,
+          [0.7, 0.72, 0.71],
+        );
+}
 
 function westernGlass(out, m, level) {
   const p = plan(m, 260282089);
@@ -135,6 +187,7 @@ function originalWithoutLowSideRods(out, m, omitRods = false) {
   const wrapped = {};
   for (const method of ['addQuad', 'addTriangle', 'addConvexPolygon'])
     wrapped[method] = (component, ref, points, normal, uv, color) => {
+      if (component === 'stone') return;
       if (component === 'cladding') {
         if (omitRods) return;
         const x = points.reduce((n, p) => n + p[0], 0) / points.length;
@@ -144,6 +197,7 @@ function originalWithoutLowSideRods(out, m, omitRods = false) {
       out[method](component, ref, points, normal, uv, color);
     };
   skylineNext.find((p) => p.id === 'new_york_times_building').build(wrapped, m);
+  stoneBase(out, m, 'closeup');
 }
 
 function screens(out, m, level, rodsOnly = false) {
@@ -213,19 +267,17 @@ export const buildNytCloseup = layered(function buildNytCloseup(out) {
 
 function structure(out, level) {
   const m = frame,
-    base = localOutline(m),
-    holes = m.geometry.holes.map((r) => clockwise(r.slice(0, -1))),
     podium = plan(m, 260282083),
     shaft = plan(m, 138152327),
     core = plan(m, 260282082),
     far = level === 'skyline',
     district = level === 'district';
-  mappedSolid(out, 'stone', base, 0, 0.25, [0.64, 0.64, 0.61], holes);
+  stoneBase(out, m, level);
   for (const { a, b } of edges(podium))
     grid(
       out,
       wall(a, b, 0.25, 24.6),
-      [0.28, 0.38, 0.41],
+      podiumGlass(level),
       far ? 99 : district ? 6.4 : 1.6,
       4.88,
       far ? 0 : 0.055,
@@ -260,7 +312,7 @@ function structure(out, level) {
       beam(
         out,
         'metal',
-        shift([p[0], 0.3, p[1]], n, 0.22),
+        shift([p[0], -1.6, p[1]], n, 0.22),
         shift([p[0], 230, p[1]], n, 0.22),
         0.48,
         0.48,
@@ -320,7 +372,10 @@ export const buildNytDistrict = layered(function buildNytDistrict(out) {
   structure(out, 'district');
 });
 export const buildNytSkyline = layered(function buildNytSkyline(out) {
-  const avg = { glass, foliage: green, bark: [0.83, 0.83, 0.75] };
+  // This level has one matte material. The near glass is slightly metallic and looks darker, most
+  // of all where no ceramic rods hang before it (the podium, see structure()).
+  const matteGlass = 0.9,
+    avg = { foliage: green, bark: [0.83, 0.83, 0.75] };
   const wrapped = {};
   for (const method of ['addQuad', 'addTriangle', 'addConvexPolygon'])
     wrapped[method] = (component, _ref, points, normal, uv, color) => {
@@ -338,7 +393,11 @@ export const buildNytSkyline = layered(function buildNytSkyline(out) {
         points,
         normal,
         uv,
-        mean ? color.map((v, i) => v * mean[i]) : (avg[component] ?? color),
+        mean
+          ? color.map((v, i) => v * mean[i])
+          : component === 'glass'
+            ? color.map((v) => v * matteGlass)
+            : (avg[component] ?? color),
       );
     };
   structure(wrapped, 'skyline');

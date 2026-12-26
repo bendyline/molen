@@ -120,7 +120,6 @@ it('reproduces the original master and retains signed fresh map and numeric terr
       geographicReviewed: true,
     }),
   ).toMatchObject({ heading: frame.heading, axis: frame.axis });
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(
     grade.grid.heights[5100] - grade.datumMeters,
   );

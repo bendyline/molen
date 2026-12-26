@@ -1,0 +1,88 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.art_gallery_wa_main_building_perth",
+  "inputHash": "sha256:4a3061c7d2ecd24c249cdefbf56b9744bcb5f3fbe125162e23cb04a0f478d5b9",
+  "sourceHash": "sha256:cc8886cdfd0a73a18c3c910985f457bfbeeaea9acee78c2f32d81b2a15c9f9cf",
+  "runtimeHash": "sha256:edb043149a903f54fc9b8c7d52d9464d21b0aa93175c7bac208fed55f56ceaca",
+  "placementHash": "sha256:899cb0cafe15d093484a13e82ba883e2e8051b82e77525e6fd77daf63d87ed93",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "art.gallery.western.australia.main.perth",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "art.gallery.western.australia.main.perth",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -87.5,
+    "baseElevation": 27.72,
+    "groundAtAnchor": 25.43,
+    "siteGrades": [
+      "Art Gallery of Western Australia, concourse and Roe Street",
+      "Art Gallery of Western Australia, raised walkway and roof park"
+    ],
+    "planM2": 3849,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.975,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/30736563",
+          "id": 35184402825395,
+          "areaM2": 3755,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184516439940,
+        "osm": "way/144351108",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185761537573,
+        "osm": "way/1389448741",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 45
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.48,
+      "gapP95": -1.39,
+      "gapMax": -0.91,
+      "zeroMin": -0.39,
+      "zeroP50": 0.63,
+      "zeroMax": 6.29,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 27.72,
+      "groundAtAnchor": 25.43,
+      "gapP50": -7.48,
+      "gapMax": -0.91,
+      "zeroMin": -0.39,
+      "zeroP50": 0.63,
+      "zeroMax": 6.29,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The foot of the walls lies at least 0.9 m in the ground all round and on both terrains; before, the apron stood up to 4.8 m above it. Two new site grades give Roe Street, the concourse and the raised walkway their lidar shape, raised by 10 m. The entrance lies 0.08 m above the concourse, and Roe Street runs about 6 m below it, as photographed. The stock parapet across the entrance is settled: the viewer sets walls and a rail on both sides wherever a mapped path is raised more than about 1 m, so it did cross the entrance. The model now carries this strip of walkway itself, and way 8026120 is cut there. In the viewer's own road code it joins again at both ends at the height of the forecourt, west at the walkway and south at the Gallery Walk bridge, and so does the footpath toward the car park roof. The plan covers mapped way 30736563 with an overlap of 0.98. The mapped tunnel path under the building stays below ground."
+}

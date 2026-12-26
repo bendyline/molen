@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import {
   beam,
+  loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 
@@ -115,6 +116,42 @@ function reduceRows(rows, tolerance) {
   }
   return rows.filter((_, i) => keep.has(i));
 }
+const girderJoints = (lane) =>
+  [
+    lane.from,
+    ...[...lane.steel.flat(), ...(lane.girder ?? []).map(([s]) => s)].filter(
+      (s) => s > lane.from + 0.01 && s < lane.to - 0.01,
+    ),
+    lane.to,
+  ].sort((a, b) => a - b);
+/** The lane on the rows that the deck keeps at this level. Lines, parapets, poles and piers use the same rows. */
+function onDeckRows(lane, d) {
+  const breaks = girderJoints(lane);
+  const rows = [];
+  for (let k = 1; k < breaks.length; k++) {
+    const from = breaks[k - 1],
+      to = breaks[k];
+    if (to - from < 0.01) continue;
+    const part = reduceRows(
+      [
+        at(lane, from),
+        ...lane.centerline.filter((p) => p[0] > from + 0.01 && p[0] < to - 0.01),
+        at(lane, to),
+      ],
+      [1.6, 0.48, 0.23, 0.11, 0.045][d],
+    );
+    rows.push(...(rows.length ? part.slice(1) : part));
+  }
+  const reduced = { ...lane, centerline: rows };
+  reduced.piers = lane.piers.map(([s, x, z, , ...rest]) => [s, x, z, at(reduced, s)[3], ...rest]);
+  return reduced;
+}
+/** Rows between two stations, with a row at both of them. */
+const span = (lane, from, to) => [
+  at(lane, from),
+  ...lane.centerline.filter((p) => p[0] > from + 0.01 && p[0] < to - 0.01),
+  at(lane, to),
+];
 function sweepFace(out, slot, tint, a, b, offset0, lift0, offset1, lift1, n) {
   face(
     out,
@@ -131,36 +168,70 @@ function sweepFace(out, slot, tint, a, b, offset0, lift0, offset1, lift1, n) {
 }
 function parapet(out, lane, d) {
   const w = lane.halfWidth;
-  const baseRows = d < 3 ? reduceRows(lane.centerline, d === 1 ? 0.45 : 0.2) : lane.centerline;
   for (const sign of [-1, 1]) {
     const openings = lane.barrierOpenings?.filter((opening) => opening[0] === sign) ?? [];
     const blocked = (station) => openings.some(([, from, to]) => station > from && station < to);
-    const rows = [...baseRows, ...openings.flatMap(([, a, b]) => [at(lane, a), at(lane, b)])]
+    const rows = [
+      ...lane.centerline,
+      ...openings.flatMap(([, a, b]) => [at(lane, a), at(lane, b)]),
+    ]
       .sort((a, b) => a[0] - b[0])
       .filter((row, i, all) => i === 0 || row[0] - all[i - 1][0] > 0.01);
+    const closed = (i) => i > 0 && i < rows.length && !blocked(average(rows[i - 1], rows[i])[0]);
+    const inside = (w - 0.37) * sign,
+      outside = (w - 0.06) * sign,
+      rail = [(w - 0.251) * sign, (w - 0.149) * sign];
+    // Cross face of the wall and of the rail, where a run begins or stops.
+    const close = (row, along) => {
+      const n = [row[4] * along, 0, row[5] * along];
+      if (d === 0) {
+        tri(
+          out,
+          'concrete',
+          'side',
+          [point(row, inside, 0), point(row, outside, 0), point(row, outside, 0.69)],
+          n,
+        );
+        return;
+      }
+      const across = (slot, tint, [a, b], low, high) =>
+        face(
+          out,
+          slot,
+          tint,
+          [point(row, a, low), point(row, b, low), point(row, b, high), point(row, a, high)],
+          n,
+        );
+      across('concrete', 'side', [inside, outside], 0, 0.69);
+      if (d >= 2) across('steel', 'rails', rail, 0.88, 0.96);
+    };
     for (let i = 1; i < rows.length; i++) {
+      if (!closed(i)) continue;
       const a = rows[i - 1],
         b = rows[i],
-        middle = average(a, b);
-      if (blocked(middle[0])) continue;
-      const inside = (w - 0.37) * sign,
-        outside = (w - 0.06) * sign,
-        n = lateral(middle, sign);
-      sweepFace(out, 'concrete', 'side', a, b, inside, 0.0, inside, 0.69, negate(n));
+        n = lateral(average(a, b), sign);
       sweepFace(out, 'concrete', 'concrete', a, b, outside, 0.0, outside, 0.69, n);
-      sweepFace(out, 'concrete', 'concrete', a, b, inside, 0.69, outside, 0.69, UP);
-      if (d >= 2) {
-        const rail = (w - 0.2) * sign;
-        sweepFace(out, 'steel', 'rails', a, b, rail - 0.051, 0.96, rail + 0.051, 0.96, UP);
-        sweepFace(out, 'steel', 'rails', a, b, rail, 0.88, rail, 0.96, n);
-        if (d >= 3)
-          sweepFace(out, 'steel', 'rails', a, b, rail + 0.003, 0.88, rail + 0.003, 0.96, negate(n));
+      // Far away the wall is a wedge: its outer face and one slope back to the road.
+      if (d === 0) sweepFace(out, 'concrete', 'concrete', a, b, inside, 0.0, outside, 0.69, UP);
+      else {
+        sweepFace(out, 'concrete', 'side', a, b, inside, 0.0, inside, 0.69, negate(n));
+        sweepFace(out, 'concrete', 'concrete', a, b, inside, 0.69, outside, 0.69, UP);
       }
+      if (d >= 2) {
+        sweepFace(out, 'steel', 'rails', a, b, rail[0], 0.96, rail[1], 0.96, UP);
+        sweepFace(out, 'steel', 'rails', a, b, rail[0], 0.88, rail[0], 0.96, negate(n));
+        sweepFace(out, 'steel', 'rails', a, b, rail[1], 0.88, rail[1], 0.96, n);
+        if (d >= 3) sweepFace(out, 'steel', 'rails', a, b, rail[0], 0.88, rail[1], 0.88, DOWN);
+      }
+      if (!closed(i - 1)) close(a, -1);
+      if (!closed(i + 1)) close(b, 1);
     }
     if (d >= 2) {
       const spacing = d === 2 ? 25 : d === 3 ? 9 : 6.8;
+      // A post needs the whole of its foot on the wall.
+      const free = (s) => openings.some(([, a, b]) => s > a - 0.1 && s < b + 0.1);
       for (let s = Math.ceil(lane.from / spacing) * spacing; s < lane.to - 0.25; s += spacing) {
-        if (blocked(s)) continue;
+        if (free(s)) continue;
         const row = at(lane, s),
           offset = (w - 0.2) * sign;
         beam(
@@ -176,21 +247,35 @@ function parapet(out, lane, d) {
     }
   }
 }
+/** Offsets of the painted lines: the dashed ones between the lanes and the two edge lines. */
+const dashOffsets = (w) => (w < 5 ? [0] : [-2.36, 1.16]);
+const edgeOffsets = (w) => [-w + 0.61, w - 0.73];
 function marking(out, lane, d) {
-  const w = lane.halfWidth,
-    ramp = w < 5;
+  const w = lane.halfWidth;
   const segments = d === 2 ? 22 : d === 3 ? 12 : 10,
     length = d === 2 ? 6 : 3.7;
-  for (const x of ramp ? [0] : [-2.36, 1.16]) {
+  for (const x of dashOffsets(w)) {
     for (let s = Math.ceil(lane.from / segments) * segments; s < lane.to; s += segments) {
-      const a = at(lane, s),
-        b = at(lane, Math.min(s + length, lane.to));
-      if (b[0] - a[0] > 0.03)
-        sweepFace(out, 'pavement', 'white', a, b, x - 0.07, 0.016, x + 0.07, 0.016, UP);
+      const end = Math.min(s + length, lane.to);
+      if (end - s <= 0.03) continue;
+      const dash = span(lane, s, end);
+      for (let i = 1; i < dash.length; i++)
+        sweepFace(
+          out,
+          'pavement',
+          'white',
+          dash[i - 1],
+          dash[i],
+          x - 0.07,
+          0.016,
+          x + 0.07,
+          0.016,
+          UP,
+        );
     }
   }
-  const rows = d === 2 ? reduceRows(lane.centerline, 0.27) : lane.centerline;
-  for (const x of [-w + 0.61, w - 0.73])
+  const rows = lane.centerline;
+  for (const x of edgeOffsets(w))
     for (let i = 1; i < rows.length; i++) {
       sweepFace(
         out,
@@ -214,7 +299,14 @@ function marking(out, lane, d) {
         sweepFace(out, 'pavement', 'joint', a, b, -w + 0.25, 0.018, w - 0.25, 0.018, UP);
     }
 }
-function depth(section, lane, steel) {
+/** Depth of the girder. `lane.girder` lists [station, depth] where it changes along the lane. */
+function depth(section, lane, station, steel) {
+  if (lane.girder) {
+    const k = lane.girder.findIndex(([s]) => s >= station);
+    if (k <= 0) return lane.girder.at(k)[1];
+    const [a, b] = [lane.girder[k - 1], lane.girder[k]];
+    return mix(a[1], b[1], (station - a[0]) / (b[0] - a[0]));
+  }
   if (steel) return 3.22;
   if (lane.halfWidth < 5) return 1.64;
   return section.kind === 'doha' ? 2.72 : 3.28;
@@ -223,88 +315,100 @@ function depth(section, lane, steel) {
 function deck(out, section, lane, d) {
   const w = lane.halfWidth;
   const isSteel = (s) => lane.steel.some(([a, b]) => s >= a && s <= b);
-  const breaks = [
-    lane.from,
-    ...lane.steel.flat().filter((s) => s > lane.from + 0.01 && s < lane.to - 0.01),
-    lane.to,
-  ].sort((a, b) => a - b);
+  const breaks = girderJoints(lane);
+  // A seam under every painted line: in a sloping curve a flat strip would cut through a wider face.
+  const seams = [-w, ...(d >= 2 ? [...dashOffsets(w), ...edgeOffsets(w)] : []), w].sort(
+    (a, b) => a - b,
+  );
   for (let k = 1; k < breaks.length; k++) {
     const from = breaks[k - 1],
       to = breaks[k],
       steel = isSteel((from + to) / 2);
     if (to - from < 0.01) continue;
-    const drop = depth(section, lane, steel),
-      slot = steel ? 'steel' : 'concrete';
-    const rows = reduceRows(
-      [
-        at(lane, from),
-        ...lane.centerline.filter((p) => p[0] > from + 0.01 && p[0] < to - 0.01),
-        at(lane, to),
-      ],
-      [1.6, 0.48, 0.23, 0.11, 0.045][d],
-    );
+    const slot = steel ? 'steel' : 'concrete';
+    const rows = span(lane, from, to);
     for (let i = 1; i < rows.length; i++) {
       const a = rows[i - 1],
         b = rows[i],
-        mid = average(a, b);
-      sweepFace(out, 'pavement', 'asphalt', a, b, -w, 0, w, 0, UP);
-      sweepFace(
+        mid = average(a, b),
+        [dropA, dropB] = [a, b].map((row) => depth(section, lane, row[0], steel));
+      for (let j = 1; j < seams.length; j++)
+        sweepFace(out, 'pavement', 'asphalt', a, b, seams[j - 1], 0, seams[j], 0, UP);
+      face(
         out,
         slot,
         steel ? 'steelBottom' : 'soffit',
-        a,
-        b,
-        -w * 0.52,
-        -drop,
-        w * 0.52,
-        -drop,
+        [
+          point(a, -w * 0.52, -dropA),
+          point(b, -w * 0.52, -dropB),
+          point(b, w * 0.52, -dropB),
+          point(a, w * 0.52, -dropA),
+        ],
         DOWN,
       );
       for (const sign of [-1, 1]) {
         const n = lateral(mid, sign),
           edge = w * sign,
           heel = edge * 0.52;
-        if (d === 0) sweepFace(out, slot, steel ? 'steel' : 'side', a, b, edge, 0, heel, -drop, n);
-        else {
-          sweepFace(out, slot, steel ? 'steel' : 'concrete', a, b, edge, 0, edge * 0.986, -0.39, n);
-          sweepFace(
+        // The web, from the edge of the deck or from its lip down to the soffit.
+        const web = (tint, top, lift) =>
+          face(
             out,
             slot,
-            steel ? 'steelBottom' : 'side',
-            a,
-            b,
-            edge * 0.986,
-            -0.39,
-            heel,
-            -drop,
+            tint,
+            [
+              point(a, top, lift),
+              point(b, top, lift),
+              point(b, heel, -dropB),
+              point(a, heel, -dropA),
+            ],
             n,
           );
+        if (d === 0) web(steel ? 'steel' : 'side', edge, 0);
+        else {
+          sweepFace(out, slot, steel ? 'steel' : 'concrete', a, b, edge, 0, edge * 0.986, -0.39, n);
+          web(steel ? 'steelBottom' : 'side', edge * 0.986, -0.39);
         }
       }
     }
   }
-  for (const [station, sign] of [
-    [lane.from, -1],
-    [lane.to, 1],
-  ]) {
+  // Cross faces: at both ends, and where the steel girder meets the deeper concrete one.
+  const sides = breaks.slice(1).map((to, i) => isSteel((breaks[i] + to) / 2));
+  const across = (station, sign, steel) => {
     const a = at(lane, station),
-      steel = isSteel(station),
-      drop = depth(section, lane, steel);
+      drop = depth(section, lane, station, steel),
+      n = [a[4] * sign, 0, a[5] * sign],
+      slot = steel ? 'steel' : 'concrete',
+      tint = steel ? 'steelBottom' : 'side';
     face(
       out,
-      steel ? 'steel' : 'concrete',
-      steel ? 'steelBottom' : 'side',
+      slot,
+      tint,
       [point(a, -w), point(a, w), point(a, w * 0.52, -drop), point(a, -w * 0.52, -drop)],
-      [a[4] * sign, 0, a[5] * sign],
+      n,
     );
-  }
+    if (d > 0)
+      for (const edge of [-w, w])
+        tri(
+          out,
+          slot,
+          tint,
+          [point(a, edge), point(a, edge * 0.986, -0.39), point(a, edge * 0.52, -drop)],
+          n,
+        );
+  };
+  across(lane.from, -1, sides[0]);
+  across(lane.to, 1, sides.at(-1));
+  if (d > 0)
+    for (let k = 1; k < sides.length; k++)
+      if (sides[k - 1] !== sides[k]) across(breaks[k], sides[k - 1] ? -1 : 1, false);
 }
 
 function pier(out, section, lane, row, d) {
   const [, x, z, y, dx, dz, foundation] = row;
   const steel = lane.steel.some(([a, b]) => row[0] >= a - 0.01 && row[0] <= b + 0.01);
   const small = lane.halfWidth < 5,
-    soffit = y - depth(section, lane, steel),
+    soffit = y - depth(section, lane, row[0], steel),
     top = soffit - (d >= 2 ? 0.21 : 0);
   const low = Math.min(top - 0.52, foundation);
   const shaft = small ? 0.89 : 1.43,
@@ -370,9 +474,19 @@ function pier(out, section, lane, row, d) {
 function lightsAndRibs(out, section, lane, d, medianSide) {
   if (d < 2) return;
   const small = lane.halfWidth < 5,
-    step = d === 2 ? 96 : 47;
+    step = section.poles ? section.poles.step * (d === 2 ? 2 : 1) : d === 2 ? 96 : 47,
+    first = section.poles
+      ? section.poles.stations[section.lanes.findIndex(({ from }) => from === lane.from)]
+      : 3;
   const offset = (lane.halfWidth - 0.19) * medianSide;
-  for (let s = Math.ceil(lane.from / step) * step + 3; s < lane.to - 0.5; s += step) {
+  // A pole stands on the parapet: none where the parapet is open for a joining deck.
+  const open = (s) =>
+    lane.barrierOpenings?.some(([side, a, b]) => side === medianSide && s >= a && s <= b);
+  const start = section.poles
+    ? first + Math.ceil((lane.from + 0.5 - first) / step) * step
+    : Math.ceil(lane.from / step) * step + first;
+  for (let s = start; s < lane.to - 0.5; s += step) {
+    if (open(s)) continue;
     const row = at(lane, s),
       dir = Math.sign(offset);
     const toe = point(row, offset, 0.69),
@@ -389,7 +503,7 @@ function lightsAndRibs(out, section, lane, d, medianSide) {
   for (let s = Math.ceil(lane.from / spacing) * spacing; s < lane.to - 0.38; s += spacing) {
     if (lane.steel.some(([a, b]) => s > a && s < b)) continue;
     const row = at(lane, s),
-      drop = depth(section, lane, false);
+      drop = depth(section, lane, s, false);
     for (const sign of [-1, 1]) {
       const n = [row[4], 0, row[5]],
         e = point(row, sign * (w - 0.23), -0.4),
@@ -407,21 +521,6 @@ function lightsAndRibs(out, section, lane, d, medianSide) {
   }
 }
 
-function towerLeg(out, slot, tint, rows) {
-  const normals = [
-    [0, 0, -1],
-    [1, 0, 0],
-    [0, 0, 1],
-    [-1, 0, 0],
-  ];
-  for (let j = 1; j < rows.length; j++)
-    for (let i = 0; i < 4; i++) {
-      const k = (i + 1) % 4;
-      face(out, slot, tint, [rows[j - 1][i], rows[j - 1][k], rows[j][k], rows[j][i]], normals[i]);
-    }
-  face(out, slot, tint, rows.at(-1), UP);
-}
-
 function navigation(out, section, d) {
   const {
     center: [x, z],
@@ -431,110 +530,105 @@ function navigation(out, section, d) {
   } = section.pylon;
   const atTower = (dx, h, dz) => [x + dx, h, z + dz];
   const heightAt = (f) => mix(deckHeight, height, f);
-  const whiteX = (f) => -1.7 + 7.4 * f + 33.1 * Math.pow(f, 2.15);
-  const yellowX = (f) => 17.2 + 35 * f - 12.8 * f * f;
-  const thickness = (f) => 3.1 - 2.05 * f;
-  const footing = [
-    [-5.3, 3.4],
-    [-8.1, 2.0],
-    [-8.1, -2.0],
-    [-5.3, -3.4],
-    [14.3, -3.4],
-    [17.4, -2.0],
-    [17.4, 2.0],
-    [14.3, 3.4],
+// June 2025 CC BY-SA side view. Scale the two profiles by the deck-to-tip
+  // height. The width across the bridge, the cross beams and the depth of the foundation are estimates.
+  const profile = [
+    [1175, 139, 432], [1048, 175, 434], [950, 205, 444],
+    [843, 247, 453], [735, 288, 465], [622, 335, 480],
+    [504, 399, 496], [376, 476, 522], [239, 559, 581], [104, 684],
   ];
-  const plinthTop = 6.1;
-  for (let i = 0; i < footing.length; i++) {
-    const [ax, az] = footing[i],
-      [bx, bz] = footing[(i + 1) % footing.length];
-    face(
-      out,
-      'concrete',
-      'foot',
-      [
-        atTower(ax, -1.2, az),
-        atTower(bx, -1.2, bz),
-        atTower(bx, plinthTop, bz),
-        atTower(ax, plinthTop, az),
-      ],
-      [bz - az, 0, ax - bx],
-    );
-    tri(
-      out,
-      'concrete',
-      'pier',
-      [atTower(3, plinthTop, 0), atTower(ax, plinthTop, az), atTower(bx, plinthTop, bz)],
-      UP,
-    );
-  }
-  const rect = (u, h, a, b) =>
-    [
-      [u - a, -b],
-      [u + a, -b],
-      [u + a, b],
-      [u - a, b],
-    ].map(([p, q]) => atTower(p, h, q));
-  const yokeTop = rect(0.25, deckHeight - 4.2, 5.35, 3.16);
-  towerLeg(out, 'concrete', 'pier', [rect(0.35, plinthTop, 6.15, 3), yokeTop]);
-  const towerRows = [yokeTop];
-  const count = [7, 10, 14, 21, 26][d];
-  for (let i = 0; i <= count; i++) {
-    const f = i / count;
-    towerRows.push(rect(whiteX(f), heightAt(f), 3.93 - 2.79 * f, thickness(f)));
-  }
-  towerLeg(out, 'steel', 'mast', towerRows);
-  const [a, b] = section.lanes.map((lane, i) => at(lane, stations[i]));
-  const tieY = deckHeight - 4.39;
-  beam(out, 'concrete', [a[1], tieY, a[2]], [b[1], tieY, b[2]], 6.3, 2.7, color.cap);
-  beam(
+  const scale = (height - deckHeight) / 1071;
+  const joints = profile.map(([v, a, b]) => ({
+    f: (1175 - v) / 1071,
+    front: (a - 139) * scale,
+    rear: b === undefined ? 0 : (b - 139) * scale,
+  }));
+  const atHeight = (f) => {
+    const i = joints.findIndex((row) => row.f >= f);
+    if (i <= 0) return joints[0].front;
+    const a = joints[i - 1], b = joints[i];
+    return mix(a.front, b.front, (f - a.f) / (b.f - a.f));
+  };
+  // Slightly narrower than the gap between the deck edges, so that the leg stands free of both.
+  const radius = (f) => mix(3.42, 1.5, f);
+  const baseRear = joints[0].rear;
+  // Below the deck: a low slab with a high block under the rear leg only, as in the photograph.
+  const slabTop = 3,
+    blockTop = 11.1;
+  const outline = ([low, high], wide, cut) =>
+    d === 0
+      ? [
+          [low, -wide],
+          [high, -wide],
+          [high, wide],
+          [low, wide],
+        ]
+      : [
+          [low, -wide + cut],
+          [low + cut, -wide],
+          [high - cut, -wide],
+          [high, -wide + cut],
+          [high, wide - cut],
+          [high - cut, wide],
+          [low + cut, wide],
+          [low, wide - cut],
+        ];
+  const raise = (h, ring) => ring.toReversed().map(([a, b]) => atTower(a, h, b));
+  const slab = outline([-8.2, baseRear + 5.1], 5.2, 1.4);
+  loft(out, 'concrete', [raise(-1.2, slab), raise(slabTop, slab)], color.foot);
+  loft(
     out,
-    'steel',
-    atTower(11.3, plinthTop, 0),
-    atTower(yellowX(0), deckHeight, 0),
-    2.03,
-    3.21,
-    color.yellow,
+    'concrete',
+    [
+      raise(slabTop - 0.05, outline([baseRear - 6.5, baseRear + 4.6], 4.4, 0.8)),
+      raise(blockTop, outline([baseRear - 2.6, baseRear + 4.6], 3.4, 0.8)),
+    ],
+    color.foot,
   );
-  const lattice = [0, 0.124, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.949];
-  for (let i = 1; i < lattice.length; i++) {
-    const f0 = lattice[i - 1],
-      f1 = lattice[i],
-      h0 = heightAt(f0),
-      h1 = heightAt(f1);
-    for (const sign of [-1, 1]) {
-      const z0 = sign * thickness(f0),
-        z1 = sign * thickness(f1);
-      const fore = atTower(yellowX(f0), h0, z0),
-        end = atTower(yellowX(f1), h1, z1);
-      beam(out, 'steel', fore, end, mix(1.61, 0.74, f1), mix(1.47, 0.66, f1), color.yellow);
-      if (d >= 1 || i % 2 === 0)
-        beam(
-          out,
-          'steel',
-          atTower(whiteX(f0) + 1.54, h0, z0),
-          end,
-          d === 0 ? 0.94 : 0.79,
-          0.86,
-          color.yellow,
-        );
-      if (d >= 2)
-        beam(out, 'steel', fore, atTower(whiteX(f0) + 1.44, h0, z0), 0.59, 0.73, color.yellow);
+  const divisions = [2, 4, 8, 12, 16][d];
+  const frontRing = (u, h, r) => Array.from({length: divisions + 1}, (_, k) => {
+    const t = Math.PI * k / divisions;
+    return atTower(u + r * (0.5 - Math.sin(t)), h, -r * Math.cos(t));
+  });
+  const stem = [frontRing(-4.3, slabTop - 0.05, 4.5)];
+  for (const {f, front} of joints) stem.push(frontRing(front, heightAt(f), radius(f)));
+  loft(out, 'concrete', stem, color.mast);
+  const [a,b] = section.lanes.map((lane,i) => at(lane,stations[i]));
+  const girder = (row, i) => depth(section, section.lanes[i], row[0], true);
+  const tieY = Math.min(a[3] - girder(a, 0), b[3] - girder(b, 1)) - 1.17;
+  beam(out,'concrete',[a[1],tieY,a[2]],[b[1],tieY,b[2]],6.3,2.7,color.cap);
+  // No pier stands at the rear leg, so a second cross beam there takes the decks. An estimate.
+  const [e, g] = section.lanes.map((lane, i) => at(lane, stations[i] + baseRear + 0.7));
+  const rearY = Math.min(e[3] - girder(e, 0), g[3] - girder(g, 1)) - 0.72;
+  beam(out, 'concrete', [e[1], rearY, e[2]], [g[1], rearY, g[2]], 3, 1.6, color.cap);
+
+  // Tie into the flat face of the concrete. Each diagonal climbs toward the stays.
+  const merge = joints.length - 2;
+  const joint = ({f, front, rear}, side, back) => {
+    const r = radius(f);
+    const u = back ? rear : front + 0.32 * r;
+    return atTower(u, heightAt(f), side * 0.6 * r);
+  };
+  for (const side of d === 0 ? [0] : [-1, 1]) {
+    const rearFoot = atTower(baseRear + 0.7, blockTop - 0.15, side * 2.16);
+    beam(out, 'steel', rearFoot, joint(joints[0], side, true), 1.82, 2.36, color.yellow);
+    if (d) beam(out, 'steel', rearFoot, joint(joints[0], side, false), 0.94, 0.91, color.yellow);
+    for (let i = 1; i <= merge; i++) {
+      const row = joints[i];
+      const from = joint(joints[i - 1], side, true);
+      const back = joint(row,side,true);
+      const fore = joint(row,side,false);
+      const size = mix(2.06,1.33,row.f);
+      beam(out, 'steel', from, back, size, size, color.yellow);
+      if (i < merge) beam(out,'steel',from,fore,0.68,0.66,color.yellow);
+      beam(out,'steel',fore,back,i === merge ? 1.8 : 0.87,i === merge ? 1.9 : 0.79,color.yellow);
+      if (d >= 2 && side === 1) beam(out,'steel',joint(row,-1,true),back,0.6,0.63,color.yellow);
     }
-    if (d >= 1)
-      beam(
-        out,
-        'steel',
-        atTower(yellowX(f1), h1, -thickness(f1)),
-        atTower(yellowX(f1), h1, thickness(f1)),
-        0.6,
-        0.63,
-        color.yellow,
-      );
   }
+
   const anchors = [-169, -149, -129, -109, -88, -67, -46, -25];
   for (let i = 0; i < anchors.length; i++) {
-    if (d === 0 && i % 2 === 1 && i !== 7) continue;
+
     const rows = section.lanes.map((lane, k) => at(lane, stations[k] + anchors[i]));
     const homes = rows.map((row, k) => {
       const other = rows[1 - k];
@@ -542,16 +636,16 @@ function navigation(out, section, d) {
         vz = other[2] - row[2],
         len = Math.hypot(vx, vz);
       const inset = Math.min(section.lanes[k].halfWidth + 0.75, len * 0.45);
-      return [row[1] + (vx * inset) / len, row[3] + 0.84, row[2] + (vz * inset) / len];
+      return [row[1] + (vx * inset) / len, row[3] + (d === 0 ? -0.51 : 0.84), row[2] + (vz * inset) / len];
     });
-    const f = 0.924 - i * 0.066,
+    const f = [0.86, 0.74, 0.62, 0.50, 0.39, 0.29, 0.19, 0.11][i],
       cable = d === 0 ? 0.58 : d === 1 ? 0.34 : 0.227;
     const under = (p) => [p[0], p[1] - 1.35, p[2]];
     const bearings = rows.map((row) => under([row[1], row[3] + 0.84, row[2]]));
     beam(out, 'steel', bearings[0], bearings[1], 0.97, 0.71, color.steel);
     for (let k = 0; k < 2; k++) {
       const home = homes[k];
-      const head = atTower(whiteX(f) - 2.24, heightAt(f), Math.sign(home[2] - z) * thickness(f));
+      const head = atTower(atHeight(f), heightAt(f), Math.sign(home[2] - z) * radius(f)*.42);
       if (d >= 1) beam(out, 'steel', under(home), home, 0.82, 0.61, color.steel);
       beam(out, 'steel', home, head, cable, cable, color.yellow);
       if (d >= 2)
@@ -569,19 +663,26 @@ function navigation(out, section, d) {
 }
 
 export function buildCausewaySection(out, level, id) {
-  const section = layout.sections.find((s) => s.id === id),
+  const source = layout.sections.find((s) => s.id === id),
     d = details[level];
-  if (!section || d === undefined) throw Error(`Unknown causeway section or LOD ${id} ${level}`);
+  if (!source || d === undefined) throw Error(`Unknown causeway section or LOD ${id} ${level}`);
+  const section = { ...source, lanes: source.lanes.map((lane) => onDeckRows(lane, d)) };
   for (const [i, lane] of section.lanes.entries()) {
     deck(out, section, lane, d);
-    const skylineLimit = section.pylon ? 6 : 16;
+    const skylineLimit = section.pylon ? 6 : 16,
+      small = lane.halfWidth < 5;
     const stride =
-      d === 0 ? Math.max(1, Math.ceil(lane.piers.length / skylineLimit)) : d === 1 ? 2 : 1;
+      d === 0
+        ? Math.max(1, Math.ceil(lane.piers.length / skylineLimit))
+        : d === 1 && !small
+          ? 2
+          : 1;
     for (let j = 0; j < lane.piers.length; j++) {
       if (j % stride === 0 || j === lane.piers.length - 1)
         pier(out, section, lane, lane.piers[j], d);
     }
-    if (d >= 1) parapet(out, lane, d);
+    // On the narrow ramps the pale parapets are a large part of the view, so they stay to the last level.
+    if (d >= 1 || small) parapet(out, lane, d);
     if (d >= 2) marking(out, lane, d);
     const center = at(lane, (lane.from + lane.to) / 2),
       other = section.lanes[1 - i];

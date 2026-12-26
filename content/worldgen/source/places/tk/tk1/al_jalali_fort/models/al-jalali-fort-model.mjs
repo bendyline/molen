@@ -105,17 +105,33 @@ const wallFoot = (i) =>
 const wallTop = (i) =>
   i >= 17 && i <= 21 ? [17.8, 17.25, 15.5, 15.55, 17.2][i - 17] : s.curtainDeck;
 
+/** How far the rock reaches out from each wall corner. Always at least 2.5 m outward of both walls that
+ * meet there: at the reentrant corners the plain expansion ran back under the wall and left it standing on air. */
+const rockReach = outer.map(([x, z], i) => {
+  const [ex, ez] = s.ridgeExpansion;
+  const reach = [x * ex, (z - 8) * ez];
+  const count = outer.length;
+  for (const [p, q] of [
+    [outer[(i + count - 1) % count], outer[i]],
+    [outer[i], outer[(i + 1) % count]],
+  ]) {
+    const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const n = [(q[1] - p[1]) / length, (p[0] - q[0]) / length];
+    const short = Math.max(0, 2.5 - reach[0] * n[0] - reach[1] * n[1]);
+    reach[0] += short * n[0];
+    reach[1] += short * n[1];
+  }
+  return reach;
+});
+
 function rockApron(out, lod) {
-  const [ex, ez] = s.ridgeExpansion,
-    centreZ = 8;
   const rings = [1, 2, 3, 5][lod];
-  const point = (x, z, y, level) => {
+  const point = (x, z, y, dx, dz, level) => {
     const t = level / rings;
-    const dx = x * ex,
-      dz = (z - centreZ) * ez;
     const toeX = x + dx,
       toeZ = z + dz;
-    const toeY = Math.min(y - 1.2, Math.max(-11.1, ground(toeX, toeZ) - 0.72));
+    // The toe goes well under the rough coastal terrain, which differs by metres between elevation sources.
+    const toeY = Math.min(y - 1.2, Math.max(-15.1, ground(toeX, toeZ) - 4.7));
     const middle = Math.sin(Math.PI * t);
     const lateral = Math.sin(x * 0.31 + z * 0.15 + t * 6.3) * 0.11 * middle;
     const ledge = Math.cos(x * 0.17 - z * 0.44 - t * 7.2) * 1.15 * middle;
@@ -133,11 +149,15 @@ function rockApron(out, lod) {
     const at = (u, k) => {
       const t = u / samples,
         p = outer[i],
-        q = outer[j];
+        q = outer[j],
+        a = rockReach[i],
+        b = rockReach[j];
       return point(
         p[0] * (1 - t) + q[0] * t,
         p[1] * (1 - t) + q[1] * t,
         wallFoot(i) * (1 - t) + wallFoot(j) * t,
+        a[0] * (1 - t) + b[0] * t,
+        a[1] * (1 - t) + b[1] * t,
         k,
       );
     };

@@ -9,22 +9,22 @@
     "longitude": 101.70823044996901,
     "latitude": 3.161006736982129
   },
-  "visualBrief": "A 69 m pedestrian bridge with overlapping silver steel leaves, perforated panels, teal glazing, a Kampong Bharu lift and a descending KLCC ramp.",
+  "visualBrief": "A 69 m covered footbridge in the shape of folded betel leaves: a drop-shaped tunnel of diamond scales, a leaning round mouth at Kampung Baru, a low waist and three overlapping leaves that rise toward KLCC, on a toothed lower edge with an open truss.",
   "size": [
-    197.43971252441406,
-    21.141661167144775,
-    71.18871641159058
+    198.49173736572266,
+    27.533650398254395,
+    77.03635311126709
   ],
   "actualBounds": {
     "min": [
-      -73.30449676513672,
-      -13.699999809265137,
-      -63.82871627807617
+      -74.34815216064453,
+      -14.399999618530273,
+      -63.82520294189453
     ],
     "max": [
-      124.13521575927734,
-      7.441661357879639,
-      7.360000133514404
+      124.14358520507812,
+      13.133650779724121,
+      13.211150169372559
     ]
   },
   "nativeAxes": {
@@ -33,8 +33,9 @@
     "origin": "Pedestrian deck center at an estimated 42.7 m absolute elevation."
   },
   "sourceFacts": [
-    "VERITAS records a 69 m covered span and 370 m total connection. The development corporation reports a 4 m clear pedestrian route.",
-    "The project engineer describes a three-dimensional truss carried by four bearings. The as-built plan shows a Kampong Bharu lift and stairs and the folded southeast viaduct."
+    "The board on the bridge gives a covered span of 69 m over the Klang River and the AKLEH highway, a whole route of 370 m, 4,100 diamond panels, the sirih junjung arrangement of betel leaves as the idea of the shape and 2020 as the opening year.",
+    "Open photographs of February 2020 by Renek78 and Sheikh Izham show the leaning mouth, the pointed ridge, the waist, the three leaves, silver and teal glass scales, the teeth along one bottom chord, the thick column and the platform with lift, stairs and canopy.",
+    "OpenStreetMap way 775839625 gives the outline of platform, bridge and ramp."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -75,54 +76,72 @@
     "elevation": 42.7
   },
   "fidelityTarget": "medium-fi",
+  "mediumFiContext": {
+    "groundY": -10.4
+  },
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model covers the 69 m leaf canopy, elevated access on both banks and their connections to the mapped public paths. The remainder of the 370 m route stays native.",
-    "Absolute terrain and motorway elevations are medium-fi estimates from open bare-earth data and the documented relative clearances.",
-    "Daylight aluminum, perforated panels and teal glazing use a simplified pattern."
+    "Heights and widths of the canopy are measured in two photographs of the west side, good to about half a metre; the east side is assumed to mirror it.",
+    "About 3,800 scales are drawn for the 4,100 real ones; which of them are glass follows a rule, and the changing lamps are left out.",
+    "The model ends with the ramp at Jalan Saloma. The rest of the 370 m route stays on the map.",
+    "Heights of ground, river and motorway are estimates from open terrain data."
   ],
   "qaCameras": [
     {
-      "name": "leaf-canopy-oblique",
+      "name": "west-side-from-the-air",
       "position": [
-        53,
-        48,
-        92
-      ],
-      "lookAt": [
-        10,
-        0,
-        -16
-      ],
-      "fov": 46
-    },
-    {
-      "name": "inside-covered-walk",
-      "position": [
-        31,
-        2,
-        0
+        -118,
+        17,
+        78
       ],
       "lookAt": [
         -8,
-        2.2,
+        0,
         0
       ],
-      "fov": 46
+      "fov": 38
     },
     {
-      "name": "opposite-end",
+      "name": "three-leaves",
       "position": [
-        -88,
-        26,
-        37
+        66,
+        16,
+        52
       ],
       "lookAt": [
-        -25,
-        -1,
+        20,
+        3,
         0
       ],
-      "fov": 46
+      "fov": 44
+    },
+    {
+      "name": "from-the-platform",
+      "position": [
+        -61,
+        2.4,
+        0.4
+      ],
+      "lookAt": [
+        -10,
+        2.6,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "inside-the-tunnel",
+      "position": [
+        -28,
+        1.7,
+        0
+      ],
+      "lookAt": [
+        20,
+        3.2,
+        0
+      ],
+      "fov": 62
     }
   ],
   "runtimeLodOverlay": {
@@ -139,35 +158,35 @@
       "frame": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.38,
-        "roughness": 0.43
+        "metallic": 0.15,
+        "roughness": 0.5
       },
       "panel": {
         "slot": "wall",
         "localRef": "palette:#a4c4c4",
         "baseColorFactor": [
-          0.91,
-          0.97,
-          0.98,
+          1,
+          1,
+          1,
           1
         ],
         "doubleSided": true,
-        "roughness": 0.48,
-        "metallic": 0.35
+        "roughness": 0.46,
+        "metallic": 0.2
       },
       "facet": {
         "slot": "window",
         "localRef": "palette:#86aeb7",
         "baseColorFactor": [
-          0.85,
+          0.9,
           0.98,
           0.99,
-          0.58
+          0.6
         ],
         "alphaMode": "BLEND",
         "doubleSided": true,
-        "roughness": 0.32,
-        "metallic": 0.18
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -182,35 +201,35 @@
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.38,
-            "roughness": 0.43
+            "metallic": 0.15,
+            "roughness": 0.5
           },
           "panel": {
             "slot": "wall",
             "localRef": "palette:#a4c4c4",
             "baseColorFactor": [
-              0.91,
-              0.97,
-              0.98,
+              1,
+              1,
+              1,
               1
             ],
             "doubleSided": true,
-            "roughness": 0.48,
-            "metallic": 0.35
+            "roughness": 0.46,
+            "metallic": 0.2
           },
           "facet": {
             "slot": "window",
             "localRef": "palette:#86aeb7",
             "baseColorFactor": [
-              0.85,
+              0.9,
               0.98,
               0.99,
-              0.58
+              0.6
             ],
             "alphaMode": "BLEND",
             "doubleSided": true,
-            "roughness": 0.32,
-            "metallic": 0.18
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -226,35 +245,35 @@
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.38,
-            "roughness": 0.43
+            "metallic": 0.15,
+            "roughness": 0.5
           },
           "panel": {
             "slot": "wall",
             "localRef": "palette:#a4c4c4",
             "baseColorFactor": [
-              0.91,
-              0.97,
-              0.98,
+              1,
+              1,
+              1,
               1
             ],
             "doubleSided": true,
-            "roughness": 0.48,
-            "metallic": 0.35
+            "roughness": 0.46,
+            "metallic": 0.2
           },
           "facet": {
             "slot": "window",
             "localRef": "palette:#86aeb7",
             "baseColorFactor": [
-              0.85,
+              0.9,
               0.98,
               0.99,
-              0.58
+              0.6
             ],
             "alphaMode": "BLEND",
             "doubleSided": true,
-            "roughness": 0.32,
-            "metallic": 0.18
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -265,10 +284,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15684,
-    "vertices": 36168,
+    "triangles": 26972,
+    "vertices": 72228,
     "materials": 4,
-    "bytes": 1492992,
-    "sha256": "sha256:49db9e15d4cf00dcff1d766c71b1f659763bebe561a49846e20406a7db6883f4"
+    "bytes": 2926596,
+    "sha256": "sha256:f44d4198885837d164fd56e17db5ff870b79b53ba794ef1b73006e71a080253a"
   }
 }

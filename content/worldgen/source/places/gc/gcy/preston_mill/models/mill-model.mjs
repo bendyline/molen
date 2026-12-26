@@ -27,6 +27,8 @@ const {
   wheelRadius,
   wheelAxleHeight,
   channelDepth,
+  channelWaterHeight,
+  channelBankHeights,
 } = plan.section;
 const lade = read('native-map/mill-lade').local.slice(1, 4);
 const bank = (offset) => lade.map(([x, z]) => [x, z + offset]);
@@ -342,20 +344,22 @@ function linkedPassage(out, lod) {
 
 function millLade(out, lod) {
   const north = bank(-0.76),
-    south = bank(0.69),
-    waterY = -0.38;
+    south = bank(0.69);
   for (let i = 0; i + 1 < lade.length; i++) {
     const j = i + 1;
     face(
       out,
       'inset',
-      [at(north[i], waterY), at(north[j], waterY), at(south[j], waterY), at(south[i], waterY)],
+      [
+        at(north[i], channelWaterHeight), at(north[j], channelWaterHeight),
+        at(south[j], channelWaterHeight), at(south[i], channelWaterHeight),
+      ],
       [0, 1, 0],
       tone.water,
     );
-    for (const [ring, sign] of [
-      [north, 1],
-      [south, -1],
+    for (const [ring, sign, top] of [
+      [north, 1, channelBankHeights[0]],
+      [south, -1, channelBankHeights[1]],
     ]) {
       face(
         out,
@@ -363,19 +367,20 @@ function millLade(out, lod) {
         [
           at(ring[i], channelDepth),
           at(ring[j], channelDepth),
-          at(ring[j], 0.16),
-          at(ring[i], 0.16),
+          at(ring[j], top),
+          at(ring[i], top),
         ],
         [0, 0, sign],
         tone.basal,
       );
     }
   }
-  for (const z of [11.0, 11.67]) B(out, 'timber', 8.07, -0.29, z, 0.15, 0.95, 0.13, tone.darkWood);
-  B(out, 'timber', 8.07, 0.56, 11.35, 0.19, 0.14, 0.9, tone.timber);
+  for (const z of [11.0, 11.67])
+    B(out, 'timber', 8.07, channelWaterHeight + 0.09, z, 0.15, 0.95, 0.13, tone.darkWood);
+  B(out, 'timber', 8.07, channelWaterHeight + 0.94, 11.35, 0.19, 0.14, 0.9, tone.timber);
   if (lod >= 1)
     for (let i = 0; i < 4; i++)
-      B(out, 'timber', 8.07, -0.31, 11.07 + i * 0.18, 0.085, 0.53, 0.17, tone.timber);
+      B(out, 'timber', 8.07, channelWaterHeight + 0.07, 11.07 + i * 0.18, 0.085, 0.53, 0.17, tone.timber);
 }
 
 function waterwheel(out, lod) {
@@ -441,7 +446,8 @@ function waterwheel(out, lod) {
       beam(out, 'metal', pos(a, 0.16, d), pos(a, r - 0.12, d), 0.078, 0.079, tone.metal);
   }
   beam(out, 'metal', [x, y, 10.29], [x, y, 12.03], 0.27, 0.25, tone.metal);
-  B(out, 'stone', x, -0.57, 12.17, 0.57, 1.54, 0.48, tone.basal);
+  const bearingTop = y - 0.12;
+  B(out, 'stone', x, (bearingTop + channelDepth) / 2, 12.17, 0.57, bearingTop - channelDepth, 0.48, tone.basal);
 }
 
 function build(out, _frame, lod = 3) {

@@ -1,0 +1,140 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.selfridges_birmingham",
+  "inputHash": "sha256:8762ddbd8eaf7d3ade6ef6b6ee4ea0802a0bb72c4e9e43cd7607409111f603cc",
+  "sourceHash": "sha256:be1cf9e1504a627909ea7cb35619e244a33441921c1cd491726f3e4c086a3c4f",
+  "runtimeHash": "sha256:44527df603b89cfbc58368d035fe2d4d685ba45c49100fd5d807a890195594f3",
+  "placementHash": "sha256:5c930509f8f339d821cc37df71836a85da53f88cc5478da76ebc1fda8a638acd",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "selfridges.birmingham",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "selfridges.birmingham",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -30.9,
+    "baseElevation": 111.88,
+    "groundAtAnchor": 111.87,
+    "siteGrades": [],
+    "planM2": 14773,
+    "footprint": {
+      "mappedIdentity": "relation/6102172",
+      "overlapIoU": 0.961,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/17273169",
+          "id": 35184389362001,
+          "areaM2": 14190,
+          "covered": 1
+        },
+        {
+          "osm": "way/44864433",
+          "id": 35184416953265,
+          "areaM2": 7276,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184382587884,
+        "osm": "way/10499052",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 92
+      },
+      {
+        "id": 35184382148359,
+        "osm": "way/10059527",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184382565287,
+        "osm": "way/10476455",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184382568026,
+        "osm": "way/10479194",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 116
+      },
+      {
+        "id": 35184397183279,
+        "osm": "way/25094447",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 306
+      },
+      {
+        "id": 35184401133497,
+        "osm": "way/29044665",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 97
+      },
+      {
+        "id": 35184779588863,
+        "osm": "way/407500031",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 140
+      },
+      {
+        "id": 35184397183277,
+        "osm": "way/25094445",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184389593528,
+        "osm": "way/17504696",
+        "kind": "unclassified",
+        "level": "tunnel",
+        "insideM": 53
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.18,
+      "gapP95": 17.51,
+      "gapMax": 18.11,
+      "zeroMin": -10.64,
+      "zeroP50": -1.98,
+      "zeroMax": 1.11,
+      "floatingRimShare": 0.16
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 111.88,
+      "groundAtAnchor": 112.01,
+      "gapP50": -5.14,
+      "gapMax": 17.63,
+      "zeroMin": -15.4,
+      "zeroP50": -1.94,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The store lies on its mapped outline, IoU 0.96, and the curved footbridge reaches the car park over the street. With the invalid id gone, 35184400381298 still takes away the whole mapped bridge, 33.6 m; the street, both sidewalks, the crossing and the car park ramp below it stay. The other lines under the store are tunnels and indoor stairs. The walls stand in the ground all round on both terrains, and the site falls so much that the floor lies up to 15 m below the ground at the north-west. The red dots are the footbridge, 17 to 18 m up, and on the south side the bulge of the façade, whose lowest part there is 2.4 to 2.9 m above the floor."
+}

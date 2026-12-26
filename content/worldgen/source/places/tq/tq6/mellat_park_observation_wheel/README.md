@@ -1,5 +1,7 @@
 # Mellat Park observation wheel
 
-Original medium-fi exterior of the Mellat amusement wheel, with paired support frames, a tall open lattice rim and 56 passenger cabins. The [reference record](reference-rights/sources.json) gives the published ride point and the reported dimensions.
+The great wheel in the amusement park of Mellat Park, Mashhad, opened in 2005: 56 cabins outside a thin red rim, two tan towers and a mast on the hub.
 
-Run `node models/generate.mjs` to reproduce the complete structure and the two simplified distance levels. The placement remains a draft pending on-site confirmation of the wheel plane and base.
+Shape, sizes and position come from one openly licensed photograph, whose camera was found from the mapped outline of the pool in front of it. The total height is the published 80 m, less a small rounding. See the [open review](reference-rights/open-review.md).
+
+`node content/worldgen/source/places/tq/tq6/mellat_park_observation_wheel/models/generate.mjs`

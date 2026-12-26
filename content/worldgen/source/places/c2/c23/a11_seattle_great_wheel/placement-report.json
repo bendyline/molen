@@ -1,0 +1,162 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.a11_seattle_great_wheel",
+  "inputHash": "sha256:4d74b3c388dba09235c7ec2f9c76c588e288d3828266014ebb257e5940220c33",
+  "sourceHash": "sha256:5e007e542954e04096223ebb1da0788e38f9c3b88b54c4dff402169018f0f14e",
+  "runtimeHash": "sha256:8d75f25eec65305597455ca6ba0c4046b0f16717a48bfd69762c2ee12978be8a",
+  "placementHash": "sha256:07535a2adf717199b0b2bf74bbcdae8d64e9ecf2a7a4027e89d497221cc4d701",
+  "entry": {
+    "id": "seattle.great-wheel",
+    "title": "Seattle Great Wheel",
+    "asset": "molen.worldgen.structure.a11_seattle_great_wheel",
+    "anchor": [
+      -122.3424999,
+      47.6061669
+    ],
+    "heading": -2.709898,
+    "replaceFootprint": true,
+    "minLevel": 12,
+    "status": "preview",
+    "scene": {
+      "ref": "great-wheel",
+      "enterDistance": 300,
+      "exitDistance": 380
+    },
+    "source": "https://commons.wikimedia.org/wiki/Category:Seattle_Great_Wheel",
+    "note": "Anchor and heading are the model frame in the bundle's footprint.json: the hub over the OSM big_wheel node, inside the wheel's own mapped glass-roofed base 35184768695710 (the only footprint replaced), wheel plane along that base's edge (+X west-southwest over Elliott Bay); the Pier 57 shed 35184538999531 stays. Within 300 m the dioramas' great-wheel scene plays in the model's place (its frame): the wheel turns and its gondolas can be ridden from the boarding platform. The pier top is approximated as 5.10 m from 2021 USGS 1 m control. The existing 0.25 m deck top puts the placement datum at 4.85 m. The deck takes over only the corner of OSM concrete footway 1151646665 v3 inside the modeled platform. The four tile IDs select its generalized fragments at levels 14 and 15. The concrete ends slightly inside the timber edge and 3 cm below it to keep the crossing continuous without exposing overlapping faces.",
+    "datum": "sea-level",
+    "elevation": 4.85,
+    "bounds": [
+      -122.3428757594,
+      47.6059936231,
+      -122.3421324028,
+      47.6063524148
+    ],
+    "replaceRoads": {
+      "length": 24.9,
+      "width": 19.9,
+      "outline": [
+        [
+          -11.65,
+          -9.2
+        ],
+        [
+          12.6,
+          -9.2
+        ],
+        [
+          12.6,
+          10.1
+        ],
+        [
+          -11.65,
+          10.1
+        ]
+      ],
+      "deckHeight": 0.22,
+      "deckProfile": [
+        [
+          -11.65,
+          0.22,
+          9.57
+        ],
+        [
+          -10.5,
+          0.22,
+          10.1
+        ]
+      ],
+      "approachFeatureIds": [
+        35184385955080,
+        35184397882000,
+        35184440754820,
+        35184440754826,
+        35184704560430
+      ]
+    }
+  },
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "seattle.great-wheel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "seattle.great-wheel",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -155.3,
+    "baseElevation": 4.85,
+    "groundAtAnchor": 4.93,
+    "siteGrades": [
+      "seattle-pier-57-wheel-landing"
+    ],
+    "planM2": 372,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.408,
+      "modelOutsideMapped": 0.43,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/396606878",
+          "id": 35184768695710,
+          "areaM2": 365,
+          "covered": 0.59
+        },
+        {
+          "osm": "way/166910699",
+          "id": 35184538999531,
+          "areaM2": 1233,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/396606855",
+          "id": 35184768695687,
+          "areaM2": 195,
+          "covered": 0.11
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184704560431,
+        "osm": "way/332471599",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.09,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.15,
+      "gapP95": 13.85,
+      "gapMax": 17.34,
+      "zeroMin": -0.15,
+      "zeroP50": 0.03,
+      "zeroMax": 0.98,
+      "floatingRimShare": 0.31
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.85,
+      "groundAtAnchor": 4.82,
+      "gapP50": -3.71,
+      "gapMax": 17.88,
+      "zeroMin": -0.3,
+      "zeroP50": 0.2,
+      "zeroMax": 1.51,
+      "floatingRimShare": 0.4
+    }
+  },
+  "notes": "The wheel stands on its mapped base at the end of Pier 57, with the wheel plane along the base's edge. IoU is 0.41 because the platform and the wheel reach past the mapped base of 365 m2; the pier shed keeps its footprint. The added id 35184440754826 is the pier's footway, way 68665994: only the 1.4 m corner inside the platform is taken away, and the walk goes on along the north edge. Way 332471599 passes on the pier below the western end of the wheel and rightly stays. The platform's piles go 4.2 m below the ground of the published terrain and 3.7 m of the regional one at the middle of the rim. The red dots, up to 17.9 m, are the two ends of the wheel in the air; the blue ones are the platform's western edge, above the pier only on the regional terrain, where the ground already falls toward the bay."
+}

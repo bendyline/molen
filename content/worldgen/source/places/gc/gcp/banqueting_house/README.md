@@ -16,4 +16,4 @@ One accepted published1831ThomasHosmerShepherd engraving individually inspected/
 
 Independent256m129-square2m all16641samples/one originalTerrariumtile/PNG frozen before geometry unchanged. Provider datum4.1413m/sourcepixel2.9736478786520997m/absolute.346..6.0841m notsurveyaccuracy. No fitting/flattening/reacquisition; ordinarygeographicpreview/replacementdisabled; host contactunverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=banqueting_house`. Add `--check` to verify exact regeneration. 16494 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=banqueting_house`. Add `--check` to verify exact regeneration. 16502 triangles; 6 materials; no embedded photographs.

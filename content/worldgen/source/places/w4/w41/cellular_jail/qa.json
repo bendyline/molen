@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.cellular_jail",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-20",
   "reviewedBy": "Claude",
   "inputHash": "sha256:9c3f9d491f48c9b0dc49dce4454e3d4785241b205dc6ec6e10a4a85b8dc1d4bc",
@@ -33,27 +33,19 @@
   },
   "captureReportHash": "sha256:8b6378907ab4d4677fda4b2470eb7f2366607c68ccd17ce38748fcd5ada8ea24",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2425351bf4bd717b97749b60501b18a70e7b71c9441e7b9959c44f7efa5c5ca9",
-    "mapGeometryHash": "sha256:17ef3428a7b4f1781a0cfb3c4ee309e25a8fadfa2a5283e046b08ba76ff7cdd3",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:701816d48e38251c48f537e3edd36bd667b029a7f4e6cbb4009e52c43e0ccfcf",
-      "descriptorHash": "sha256:2373e1d9c8ab4c3b857621da0db0c56fe716f98deff8608e871d0412df82c820",
-      "heightfieldHash": "sha256:bbe4958a36255e8976220567506a180610d8266a437843d682be4f8a0b6acf58",
-      "status": "independent-source-field-preserved-threshold-contact-approximate",
-      "gridFrozenBeforeGeometry": true,
-      "samples": 8281,
-      "originalTiles": 4,
-      "relativeRangeMeters": [
-        -261.492,
-        18.8769
-      ],
-      "limitations": "Coastalbathymetry/urbanreturnsarenotprisonfloorlevels. Initialdatumpointlocalized1.16mbehindcorrectfacadeafterregistrationfix; allrawsource/grid/PNG/datumunchanged."
-    },
+    "inputHash": "sha256:9c3f9d491f48c9b0dc49dce4454e3d4785241b205dc6ec6e10a4a85b8dc1d4bc",
+    "sourceHash": "sha256:055a3f768be7cd021e4b65b56faeb42b4ad9c28507efab9420a81bb0902e78f0",
+    "runtimeHash": "sha256:b22ef627897d24f51b8860761e0699a5660a5129f512ab03ff50298d965f5363",
+    "placementHash": "sha256:c44683b6bbb1fae1016b442d19e3cc22ce7621a18451d50bd1a94a7d936cd12a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "cellular-jail",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Exactsite14659654/Q3345501/nativewholewinghubway410790247,fullentrance364631327,Workshed410790259/Gallows1540295126ringsatwatchtowernode10077716718anchor[92.7479426,11.6751086],heading0. Originalfourpolygonsandtrueentrancefacadeedge3–5retained. Independent360m91x91/8281heights/4rawTerrariumtilesfrozenbeforegeometry. Initialregistrationpoint[-35.09540967834251,165.03283255712535]wasoriginallymisdescribedasexteriorapproach; correctfacadeframeplacesit1.16mbehindfrontplane. Datumpoint,rawsource/grid/PNGbytesremainunchanged; correctionboundinentrance-frame-correction.json. Rawfieldincludesdeepcoastalbathymetryandurbanreturns,notprisonfloorlevels. No sourceflattening/fit/parcelpad, exacthostgroundcontactuncertified. Previewonly/replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:1103221aa97da90880cc21e3e0a6ae3a7f0729bc04250f74fdaf351db0831868",
+    "notes": "The setting now takes away the three plain buildings under the model: way 410790247 (2,364 m2, the watchtower with its three wings), way 364631327 (742 m2, the front block) and way 410790259 (464 m2, the workshed). The model lies on all three outlines; the small gallows shell in the southeast has no mapped building. The museum huts between the wings and the hospital to the north stay. The front block stands well, with ground from 0.5 m below to 0.9 m above its base. Pending because the open terrain rises toward the southeast inside the yard: it covers the foot of the eastern wing by 1.3 to 2.3 m and by 4.0 m at its far end, the 4.2 m high workshed by 1.8 to 3.5 m, and the 5.2 m high gallows shell by about 4 m. The yard should be level with the front block, about 24.8 m on the planet terrain. The single red dot is an overhang at the west corner of the front block."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -196,6 +196,7 @@ await emit('source.json', {
         'reference-rights/sources.json',
         'geometry-review.md',
         'preview.png',
+        'reference-rights/open-review.md',
         ...(source?.files.documents ?? []),
       ]),
     ],

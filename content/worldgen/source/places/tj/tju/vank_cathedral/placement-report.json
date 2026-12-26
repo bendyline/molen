@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.vank_cathedral",
   "inputHash": "sha256:f86e1ebce911d10cf2477036afa7d334e9ea445a419115fc48758197386cc57a",
-  "placementHash": "sha256:07b00a49a6e6ca7b51cc1cbbc84b320e6c9e4bff5e154c4fb8ae99d3fd77f0f1",
+  "sourceHash": "sha256:5bf0c168d5ef64886c6e8ed1fa134e4340e231cd0aea0bab97ce96414f5e81b5",
+  "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+  "placementHash": "sha256:d51089ea8cc8992b99b455c62a6688da070c74544326d29754d5e703a858c39b",
   "entry": {
     "id": "vank.cathedral",
     "title": "Vank Cathedral",
@@ -12,22 +14,14 @@
       32.634888888
     ],
     "heading": 0.0975156746134511,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 1576,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q1398856",
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "terrainReference": {
-      "anchor": [
-        51.65575,
-        32.634888888
-      ],
-      "modelHeight": 0,
-      "basis": "Standard DEM datum 1583.040460m;estimated common floor 0.6m clears sampled compound peak 0.205m and building perimeter -3.27..0.07m. Foundations follow coarse terrain. Exact courtyard/gate thresholds,absolute altitude and certified walking unverified;no independent survey."
-    },
     "bounds": [
       51.65525,
       32.63445,
@@ -37,7 +31,126 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261014.pmtiles",
-    "note": "Standard DEM datum 1583.040460m;estimated common floor 0.6m clears sampled compound peak 0.205m and building perimeter -3.27..0.07m. Foundations follow coarse terrain. Exact courtyard/gate thresholds,absolute altitude and certified walking unverified;no independent survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The compound stands on the site grade \"Vank Cathedral and its quarter, Isfahan\": both elevation sources hold the roofs of the quarter as ground and read 1583 m here, 6 m too high. A laser line of the satellite ICESat-2 (NASA product ATL03, open data, track 1073 of 1 June 2022, read through OpenAltimetry on 24 December 2026) runs through the court in front of the cathedral and returns its ground at 1576.4 to 1576.8 m above the sea. The record therefore has a fixed height, 1576.0 m, which puts the common floor of the model (0.6 m above its origin) at 1576.6 m, 0.15 m above the graded ground. The foundations of the model reach below that ground. Steps and thresholds of the single gates are not surveyed; ground slope outside the compound, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "vank.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "vank.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 5.6,
+    "baseElevation": 1576,
+    "groundAtAnchor": 1576.45,
+    "siteGrades": [
+      "Vank Cathedral and its quarter, Isfahan"
+    ],
+    "planM2": 3179,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.935,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/15540551",
+          "id": 52776573673799,
+          "areaM2": 895,
+          "covered": 1
+        },
+        {
+          "osm": "relation/15540553",
+          "id": 52776573673801,
+          "areaM2": 628,
+          "covered": 1
+        },
+        {
+          "osm": "relation/15540550",
+          "id": 52776573673798,
+          "areaM2": 466,
+          "covered": 1
+        },
+        {
+          "osm": "relation/15540554",
+          "id": 52776573673802,
+          "areaM2": 376,
+          "covered": 1
+        },
+        {
+          "osm": "relation/15540552",
+          "id": 52776573673800,
+          "areaM2": 342,
+          "covered": 1
+        },
+        {
+          "osm": "way/385007883",
+          "id": 35184757096715,
+          "areaM2": 131,
+          "covered": 1
+        },
+        {
+          "osm": "way/385007882",
+          "id": 35184757096714,
+          "areaM2": 102,
+          "covered": 1
+        },
+        {
+          "osm": "way/385007887",
+          "id": 35184757096719,
+          "areaM2": 33,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184757096721,
+        "osm": "way/385007889",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 17
+      },
+      {
+        "id": 35184757096724,
+        "osm": "way/385007892",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.1,
+      "gapP95": 0.17,
+      "gapMax": 0.17,
+      "zeroMin": -0.48,
+      "zeroP50": -0.45,
+      "zeroMax": -0.45,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1576,
+      "groundAtAnchor": 1576.45,
+      "gapP50": -2.1,
+      "gapMax": 0.17,
+      "zeroMin": -0.48,
+      "zeroP50": -0.45,
+      "zeroMax": -0.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and turn are as before: the eight mapped buildings of the compound are covered (overlap 0.94) and no mapped building stays inside. The height is new. Both elevation sources hold the roofs of the quarter as ground and read 1583 m, and 14 % of the rim stood free by up to 1.6 m. An ICESat-2 laser line of 1 June 2022 runs through the court in front of the cathedral and returns its ground at 1576.4 to 1576.8 m. The compound now stands on a site grade with a fixed height that puts its floor at 1576.6 m, 0.15 m above the ground. On both elevation sets the outer walls end about 2 m below the ground. Only the thin edge of the paving round the unpaved yard east of the cathedral stands 0.17 m above the ground there, like a low step. The lanes north and south lie about 0.7 m higher than the court; steps at the gates were not measured."
 }

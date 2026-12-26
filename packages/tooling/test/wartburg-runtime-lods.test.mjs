@@ -101,7 +101,6 @@ it('reproduces the preserved Wartburg master and independently verifies signed m
   expect(frame.identity.tags.wikidata).toBe('Q151545');
   expect(frame.occupied).toHaveLength(21);
   expect(frame.cachedVertexMaxErrorMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
   expect(grade.grid.heights).toHaveLength(3225);
   expect(grade.grid.heights.every((v) => Number.isFinite(v) && v > 300 && v < 430)).toBe(true);

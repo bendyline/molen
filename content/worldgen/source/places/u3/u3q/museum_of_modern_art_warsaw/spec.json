@@ -11,27 +11,25 @@
   },
   "sourceFacts": {
     "modelTopMeters": 26,
-    "baseMinMeters": -1.224,
+    "baseMinMeters": -0.23,
     "opened": 2024,
-    "occupiedGroundHeightMeters": 5,
-    "lowerVolumeHeightMeters": 12.5,
-    "clerestoryTopMeters": 13.8
+    "occupiedGroundHeightMeters": 3.05,
+    "lowerVolumeHeightMeters": 12.55,
+    "clerestoryTopMeters": 13.7
   },
-  "visualBrief": "Two white concrete bands with a recessed clerestory slot above the glass public forum and 29 slender courtyard piers.",
+  "visualBrief": "Two plain white concrete boxes with a dark recessed gap between them, few large windows, and a glazed ground floor set back behind 29 slender piers.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the museum’s Marszałkowska entrance and east arcade",
     "origin": "Exact same-ID named museum POI at retained terrain datum."
   },
-  "geometrySource": "Original exterior based on the retained MSN Warsaw gallery components and architect images.",
+  "geometrySource": "Mapped outline and piers from OpenStreetMap; windows, recesses, gap and roof measured in openly licensed photographs.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Muzeum_Sztuki_Nowoczesnej_w_Warszawie_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Widok_z_Pa%C5%82acu_Kultury_i_Nauki_w_Warszawie.jpg",
     "https://artmuseum.pl/en/msn-warsaw-building",
-    "https://prasa.artmuseum.pl/graf/Otwarcie%20Muzeum%20Sztuki%20Nowoczesnej%20na%20placu%20Defilad/MSN_opening_25.10.2024_EN.pdf#page=4",
-    "https://archinect.com/tphifer/project/museum-of-modern-art-in-warsaw",
-    "https://warszawa19115.pl/en/-/the-c-is-now-opened",
     "https://www.openstreetmap.org/way/944207076",
-    "https://www.openstreetmap.org/way/1186504684",
-    "https://whc.unesco.org/en/list/030/maps/"
+    "https://www.openstreetmap.org/way/1186504684"
   ],
   "geographicProposal": {
     "anchor": [
@@ -58,7 +56,7 @@
           "white": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.86
           },
           "stone": {
             "slot": "foundation",
@@ -68,19 +66,13 @@
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.25,
+            "metallic": 0.2,
             "roughness": 0.58
-          },
-          "alloy": {
-            "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "metallic": 0.27,
-            "roughness": 0.63
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.84
+            "graph": "concrete_panel",
+            "roughness": 0.86
           },
           "window": {
             "slot": "window",
@@ -97,7 +89,7 @@
           "white": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.86
           },
           "stone": {
             "slot": "foundation",
@@ -107,19 +99,13 @@
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.25,
+            "metallic": 0.2,
             "roughness": 0.58
-          },
-          "alloy": {
-            "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "metallic": 0.27,
-            "roughness": 0.63
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.84
+            "graph": "concrete_panel",
+            "roughness": 0.86
           },
           "window": {
             "slot": "window",
@@ -134,8 +120,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Panel rhythm, doors, glazing appearance and roof skylight modules are medium-fi approximations within the retained exterior massing.",
-    "Standard viewer terrain provides approximate arcade and threshold grades."
+    "The north wall, the doors and the glazing pattern of the ground floor are not on the photographs and follow a simple rule.",
+    "The level of the forecourt, 112.5 m, comes from a site grade; it is not a survey."
   ],
   "qaCameras": [
     {
@@ -171,20 +157,20 @@
     "optimize": false
   },
   "size": [
-    104.28616714477539,
-    27.223999977111816,
-    39.740272521972656
+    104.2599983215332,
+    26.230000004172325,
+    39.68000030517578
   ],
   "actualBounds": {
     "min": [
-      -56.17616653442383,
-      -1.2239999771118164,
-      -19.935272216796875
+      -56.15999984741211,
+      -0.23000000417232513,
+      -19.899999618530273
     ],
     "max": [
-      48.11000061035156,
+      48.099998474121094,
       26,
-      19.80500030517578
+      19.780000686645508
     ]
   },
   "sharedSurfaces": [
@@ -194,17 +180,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -215,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3094,
-    "vertices": 6664,
-    "materials": 6,
-    "bytes": 280780,
-    "sha256": "sha256:a6c49fa4fdb6be2e98f604c8c0c7ac0fc6133f968db7c57366803ddb010e81de"
+    "triangles": 2582,
+    "vertices": 5192,
+    "materials": 5,
+    "bytes": 221164,
+    "sha256": "sha256:c8c5b9864e0d0b9155909dd1267794aabd521cdc9375154cb9c089bf722f2eea"
   }
 }

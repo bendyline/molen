@@ -6,40 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 18.42908,
-    "latitude": -33.91747
+    "longitude": 18.4294652,
+    "latitude": -33.9172822
   },
-  "visualBrief": "2017 50,000 square metre CTICC 2 block, distinct from CTICC 1 · Heerengracht Circle and Salazar Square facades · Glazed pedestrian connection to CTICC 1",
+  "visualBrief": "Cape Town convention centre of 2017: a windowless block of buff stone with scattered deep openings, and beside it a glass concourse of the same height toward Heerengracht. A raised glazed meeting block stands on columns over the entrance. A curved glass bridge crosses the boulevard to the first centre.",
   "size": [
-    144.16690826416016,
-    33.64999961853027,
-    104.89999771118164
+    106.24995040893555,
+    29,
+    171.61280059814453
   ],
   "actualBounds": {
     "min": [
-      -72.16690826416016,
-      -3.25,
-      -50.959999084472656
+      -52,
+      -5,
+      -62.099998474121094
     ],
     "max": [
-      72,
-      30.399999618530273,
-      53.939998626708984
+      54.24995040893555,
+      24,
+      109.51280212402344
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal west-southwest toward Heerengracht Circle",
-    "origin": "Building center at assumed grade"
+    "front": "+Z northwest toward Heerengracht",
+    "origin": "Middle of the mapped outline at street level"
   },
   "sourceFacts": [
-    "The architect records a 2017 convention center of 50,000 m² and its Heerengracht Circle, Salazar Square and harbour elevations. Operator arrival coordinates identify CTICC 2 separately.",
-    "The City notice records separate CTICC 2 function and its link to CTICC 1. The current operator brochure photographs the glazed bridge."
+    "The architects publish a transparent concourse of about 90 by 45 m and 23 m high, and exhibition halls of the same height on two levels, clad in stone with punctured openings.",
+    "The architects publish a glazed steel bridge at level 1, 6.5 m above the street, across Lower Heerengracht.",
+    "Six floors, opened in September 2017.",
+    "OpenStreetMap maps the outline, a glass part toward Heerengracht, a hall part with a round roof and a lower strip on the hospital side."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -65,67 +67,71 @@
     "https://www.cticc.co.za/wp-content/uploads/2026/10/CTICC-Packages-Brochure_Mini-Manual-2026.pdf#page=9",
     "https://www.cticc.co.za/wp-content/uploads/2026/10/CTICC-Packages-Brochure_Mini-Manual-2026.pdf#page=9",
     "https://whc.unesco.org/en/list/916/maps/",
-    "https://whc.unesco.org/en/list/1007/maps/"
+    "https://whc.unesco.org/en/list/1007/maps/",
+    "https://vdmma.com/cticc-east-extension",
+    "https://www.openstreetmap.org/way/965357322"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      18.42908,
-      -33.91747
+      18.4294652,
+      -33.9172822
     ],
-    "heading": -1.0471975511965976,
+    "heading": -2.28718,
     "groundModelY": 0,
-    "source": "https://www.cticc.co.za/wp-content/uploads/2026/10/CTICC-Packages-Brochure_Mini-Manual-2026.pdf#page=9",
+    "source": "https://www.openstreetmap.org/way/965357322",
     "orientationPolicy": "approximate-visualization",
-    "note": "The venue operator supplies the CTICC 2 building point. The model faces Heerengracht Circle to the west-southwest. Verify the occupied center, entrance elevation and skybridge termination on the native ground."
+    "note": "Position, heading and plan come from OpenStreetMap: the outline of CTICC 2 (way 965357322), its three building parts and the covered bridge to the first convention centre (way 1286558198). The anchor is the middle of the outline. The +Z side is the glass concourse and faces Heerengracht in the northwest; +X points southwest to the traffic circle."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The podium and upper glazing perimeter, overall levels and exterior height are estimates. Only the roof and arrival shell of CTICC 2 are included. The skybridge and CTICC 1 remain host context."
+    "No openly licensed photograph of the outside was found. The model rests on the mapped plan and the architects published description.",
+    "The number and place of the stone openings, the mullion rhythm, the columns and the colour of the stone are generic. The stone colour follows the first convention centre.",
+    "OpenStreetMap gives 14 to 16 m of height; the model follows the 23 m of the architects."
   ],
   "qaCameras": [
     {
-      "name": "heerengracht-glazed-foyer",
+      "name": "heerengracht-concourse-and-bridge",
       "position": [
-        150,
-        76,
-        151
+        98,
+        40,
+        150
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        8,
+        9,
+        18
       ],
-      "fov": 46
+      "fov": 50
     },
     {
-      "name": "entrance-and-screens",
+      "name": "entrance-below-the-meeting-block",
       "position": [
-        48,
-        17,
-        115
+        62,
+        3,
+        84
       ],
       "lookAt": [
-        5,
-        12,
+        14,
+        10,
         40
       ],
-      "fov": 46
+      "fov": 62
     },
     {
-      "name": "harbour-service-halls",
+      "name": "stone-halls-from-the-freeway",
       "position": [
-        -154,
-        91,
-        -162
+        -140,
+        38,
+        -70
       ],
       "lookAt": [
-        0,
-        14,
-        0
+        -8,
+        9,
+        -4
       ],
-      "fov": 46
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -139,10 +145,10 @@
         "graph": "concrete_plain",
         "roughness": 0.86
       },
-      "wall": {
+      "stone": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.79
+        "graph": "stone_sandstone",
+        "roughness": 0.86
       },
       "roof": {
         "slot": "roof",
@@ -152,13 +158,13 @@
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.65
+        "roughness": 0.6
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#577781",
-        "roughness": 0.36,
-        "name": "Blue-green convention foyer glazing"
+        "localRef": "palette:#6d8c97",
+        "roughness": 0.3,
+        "name": "Clear concourse glazing"
       }
     },
     "authoredLevels": {
@@ -170,10 +176,10 @@
             "graph": "concrete_plain",
             "roughness": 0.86
           },
-          "wall": {
+          "stone": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.79
+            "graph": "stone_sandstone",
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
@@ -183,13 +189,13 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.65
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#577781",
-            "roughness": 0.36,
-            "name": "Blue-green convention foyer glazing"
+            "localRef": "palette:#6d8c97",
+            "roughness": 0.3,
+            "name": "Clear concourse glazing"
           }
         },
         "errorMeters": 2.2
@@ -202,10 +208,10 @@
             "graph": "concrete_plain",
             "roughness": 0.86
           },
-          "wall": {
+          "stone": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.79
+            "graph": "stone_sandstone",
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
@@ -215,13 +221,13 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.65
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#577781",
-            "roughness": 0.36,
-            "name": "Blue-green convention foyer glazing"
+            "localRef": "palette:#6d8c97",
+            "roughness": 0.3,
+            "name": "Clear concourse glazing"
           }
         },
         "errorMeters": 1.2
@@ -232,10 +238,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2620,
-    "vertices": 5198,
+    "triangles": 5464,
+    "vertices": 11128,
     "materials": 5,
-    "bytes": 221828,
-    "sha256": "sha256:f1e70147b43e16c2e0f24fc0fdde2cbd949c502c0ed7f6e161453240e369011c"
+    "bytes": 469412,
+    "sha256": "sha256:7da45d14729dab3990793361e6a102ebbba1ee357ece548eebc182dab4a02bca"
   }
 }

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hotel_corones",
+  "inputHash": "sha256:994a4d0e2764ada580691c49e933cda45274cfc7acb47ae503e3b18b15efb62c",
+  "sourceHash": "sha256:e56679819133c27150befc42b8e669679ab01cb8a8d0a17bb5f1a08f4cfc4923",
+  "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+  "placementHash": "sha256:b2063e06337f7335d514fa34a149c7aa4f5a782a34844a9450329b689e0dd5e2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hotel-corones",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hotel-corones",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -55.4,
+    "baseElevation": 299.95,
+    "groundAtAnchor": 300.4,
+    "siteGrades": [
+      "Hotel Corones, Charleville, block and Wills Street frontage"
+    ],
+    "planM2": 1948,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.624,
+      "modelOutsideMapped": 0.36,
+      "centroidOffsetM": 7.6,
+      "buildings": [
+        {
+          "osm": "way/546158499",
+          "id": 35184918247331,
+          "areaM2": 1275,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.2,
+      "gapP95": -0.05,
+      "gapMax": -0.05,
+      "zeroMin": -0.45,
+      "zeroP50": -0.45,
+      "zeroMax": -0.45,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 299.95,
+      "groundAtAnchor": 300.4,
+      "gapP50": -0.2,
+      "gapMax": -0.05,
+      "zeroMin": -0.45,
+      "zeroP50": -0.45,
+      "zeroMax": -0.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Both elevation sources of the viewer are drawn in whole meters here and fell from 301 m at the Galatea Street corner to 299 m at the far end of the front, so nearly the whole rim hung free, up to 1.9 m on the planet terrain and 2.3 m on the regional one. Photographs of 2013 to 2019 (CC BY-SA) show the veranda posts on a nearly level pavement along the whole front. The block and Wills Street before it are now a level site grade at 300.4 m, laid over the street profile, and the model stands at a fixed 299.95 m with its veranda floor 0.15 m above the street. No part of the rim is free on either terrain. In the explorer by day the Wills Street front, its east end, the Galatea Street side and the rear yard were looked at: the veranda runs level along the pavement from end to end, the ballroom and Corones Hall open at the level of the footpath, and the brick side of the Hall meets the yard. The mapped block of the hotel is gone; the motel and the Old Fire Station stay as mapped buildings. A fall of up to half a meter toward the east, which the photographs allow, is left out, and without a survey the height above the sea is good to about a meter."
+}

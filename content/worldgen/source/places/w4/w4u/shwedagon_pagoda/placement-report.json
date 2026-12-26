@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.shwedagon_pagoda",
-  "inputHash": "sha256:470ce6d10aa29206636e5b7c1827b7a2c1cd49970275302e4779bdcb59515310",
-  "placementHash": "sha256:94346b4be580a6d289b06998cf08ae938798b4b790b7abece8b6ab6bdb4f9a4d",
+  "inputHash": "sha256:e6a164708be7b7ae4da366e3cb9a1e66513563ff7b3fe082d1f7b22d80d21eb5",
+  "sourceHash": "sha256:0b2c2df14c3e18ea61fe99e3997afa348ae1fe92118ae6d0eb10e59d27ad17d3",
+  "runtimeHash": "sha256:bf2e8a69bcf418d3c8fc29d2ee5b6d282f8e38b27c3c296c6861ab37f4375127",
+  "placementHash": "sha256:017158b295b60f3957a5d785b4e6751053c211aed3403db876914b23075a9aca",
   "entry": {
     "id": "shwedagon.pagoda",
     "title": "Shwedagon Pagoda",
@@ -371,15 +373,207 @@
       "basis": "The stupa, every mapped building of its platform and the four covered stairways, which the model draws again on their outlines. The museum west of the platform, the lift bridges and the halls on the slopes stay as mapped."
     },
     "bounds": [
-      96.1469448,
-      16.7958483,
-      96.152529,
-      16.8008806
+      96.14691,
+      16.79576,
+      96.15258,
+      16.80095
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/117379705",
     "note": "The stupa axis stands at the anchor; +Z runs down the south stairway, 18.6 degrees off south toward the east, along the mapped terraces. The platform is graded level at 66 m in terrain/site-grades.json, where the elevation data has 63-70 m; the stairways follow the ungraded hill below it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "shwedagon.pagoda",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shwedagon.pagoda",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 18.6,
+    "baseElevation": 66,
+    "groundAtAnchor": 66,
+    "siteGrades": [
+      "Shwedagon Pagoda platform, Yangon"
+    ],
+    "planM2": 41434,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.662,
+      "modelOutsideMapped": 0.31,
+      "centroidOffsetM": 11.8,
+      "buildings": [
+        {
+          "osm": "way/117379705",
+          "id": 35184489468537,
+          "areaM2": 10139,
+          "covered": 1
+        },
+        {
+          "osm": "way/779515064",
+          "id": 35185151603896,
+          "areaM2": 9992,
+          "covered": 1
+        },
+        {
+          "osm": "way/539300472",
+          "id": 35184911389304,
+          "areaM2": 3091,
+          "covered": 1
+        },
+        {
+          "osm": "way/117389465",
+          "id": 35184489478297,
+          "areaM2": 2010,
+          "covered": 1
+        },
+        {
+          "osm": "way/444334653",
+          "id": 35184816423485,
+          "areaM2": 1718,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/539300473",
+          "id": 35184911389305,
+          "areaM2": 1578,
+          "covered": 1
+        },
+        {
+          "osm": "way/539300474",
+          "id": 35184911389306,
+          "areaM2": 1424,
+          "covered": 1
+        },
+        {
+          "osm": "way/444334655",
+          "id": 35184816423487,
+          "areaM2": 2536,
+          "covered": 0.54
+        },
+        {
+          "osm": "way/444334647",
+          "id": 35184816423479,
+          "areaM2": 1088,
+          "covered": 1
+        },
+        {
+          "osm": "way/444334673",
+          "id": 35184816423505,
+          "areaM2": 1380,
+          "covered": 0.75
+        },
+        {
+          "osm": "way/444334691",
+          "id": 35184816423523,
+          "areaM2": 2121,
+          "covered": 0.46
+        },
+        {
+          "osm": "way/444334638",
+          "id": 35184816423470,
+          "areaM2": 4978,
+          "covered": 0.16
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395468934,
+        "osm": "way/23380102",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184532787456,
+        "osm": "way/160698624",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 23
+      },
+      {
+        "id": 35184532787458,
+        "osm": "way/160698626",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 88
+      },
+      {
+        "id": 35184532787459,
+        "osm": "way/160698627",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 114
+      },
+      {
+        "id": 35184532787460,
+        "osm": "way/160698628",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 50
+      },
+      {
+        "id": 35184552700712,
+        "osm": "way/180611880",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 47
+      },
+      {
+        "id": 35184559000518,
+        "osm": "way/186911686",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 78
+      },
+      {
+        "id": 35184816561036,
+        "osm": "way/444472204",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 8
+      },
+      {
+        "id": 35184532787457,
+        "osm": "way/160698625",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 98
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -11.42,
+      "gapP95": -4.9,
+      "gapMax": -3.35,
+      "zeroMin": -1.02,
+      "zeroP50": 6.71,
+      "zeroMax": 36.32,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 66,
+      "groundAtAnchor": 66,
+      "gapP50": -11.47,
+      "gapMax": -1.22,
+      "zeroMin": -0.35,
+      "zeroP50": 6.9,
+      "zeroMax": 35.89,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The platform stands on the leveled hill top at 66 m, which the viewer draws within 0.2 m of the platform. North of it a mapped pond (OpenStreetMap way 24089893) is drawn at 37 m, and its bank pulls the hill down to 39.5 m, so that the north stairway stands on a wall up to 14 m high. On the east side about 335 square meters of stairway roof edge lie under the hillside. The ground under the north and east stairways has to be corrected."
 }

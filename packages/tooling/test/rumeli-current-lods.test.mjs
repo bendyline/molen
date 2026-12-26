@@ -117,8 +117,6 @@ it('reproduces the historical inward-wound source exactly while preserving the r
     );
   expect(p.anchor).toEqual([29.11214925, 41.23422865]);
   expect(p.heading).toBe(0);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.geometry.outline).toHaveLength(9);
   expect(f.orientationControl.doorFace).toBe(7);
   expect(s.sourceFacts.towerHeightMeters).toBe(30);

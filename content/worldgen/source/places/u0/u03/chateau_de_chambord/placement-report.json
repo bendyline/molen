@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chateau_de_chambord",
+  "inputHash": "sha256:bd4e8149ee631ec138fcf4a6a32145a0a9061cb8259fa0ac6481ec26be016cca",
+  "sourceHash": "sha256:7e6f25725b50a948a35984939ebf085fffc6bb69bd98a318017d09642f920ef3",
+  "runtimeHash": "sha256:14c08ff8b6bb5dc89b540296a8c8651c1b8fdd413dafbb8049cc159e34f42c93",
+  "placementHash": "sha256:d605267b2fb78f98505460b67c420653fc0d80c2cd1c8336ad8916a4e9988938",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "chateau-de-chambord",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chateau-de-chambord",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 41.3,
+    "baseElevation": 83.78,
+    "groundAtAnchor": 84.62,
+    "siteGrades": [],
+    "planM2": 8603,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.916,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/240990589",
+          "id": 35184613079421,
+          "areaM2": 8152,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/963301092",
+          "id": 35185335389924,
+          "areaM2": 3375,
+          "covered": 1
+        },
+        {
+          "osm": "way/446330002",
+          "id": 35184818418834,
+          "areaM2": 2958,
+          "covered": 1
+        },
+        {
+          "osm": "way/446329991",
+          "id": 35184818418823,
+          "areaM2": 915,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/446330007",
+          "id": 35184818418839,
+          "areaM2": 871,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/963301091",
+          "id": 35185335389923,
+          "areaM2": 392,
+          "covered": 1
+        },
+        {
+          "osm": "way/963301090",
+          "id": 35185335389922,
+          "areaM2": 353,
+          "covered": 1
+        },
+        {
+          "osm": "way/1447092929",
+          "id": 35185819181761,
+          "areaM2": 327,
+          "covered": 1
+        },
+        {
+          "osm": "way/963301094",
+          "id": 35185335389926,
+          "areaM2": 310,
+          "covered": 1
+        },
+        {
+          "osm": "way/1056869414",
+          "id": 35185428958246,
+          "areaM2": 310,
+          "covered": 1
+        },
+        {
+          "osm": "way/963301093",
+          "id": 35185335389925,
+          "areaM2": 306,
+          "covered": 1
+        },
+        {
+          "osm": "way/963301165",
+          "id": 35185335389997,
+          "areaM2": 198,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184405038311,
+        "osm": "way/32949479",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184532612804,
+        "osm": "way/160523972",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1090
+      },
+      {
+        "id": 35184396685397,
+        "osm": "way/24596565",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.51,
+      "gapP95": 0.8,
+      "gapMax": 1.46,
+      "zeroMin": -2.95,
+      "zeroP50": -0.51,
+      "zeroMax": 5.46,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 84.04,
+      "groundAtAnchor": 84.77,
+      "gapP50": -4.31,
+      "gapMax": 1.92,
+      "zeroMin": -2.68,
+      "zeroP50": -0.31,
+      "zeroMax": 5.92,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The whole mapped château goes, 144 pieces: the outline (way 240990589, 8,152 m2), the low enclosure (way 963301092), the keep (way 446330002) and every roof, chimney and stair turret mapped as a part. The model has all of them on the same lines, overlap 0.92, centers 0.8 m apart; nothing outside the château is touched. The entrance side to the south-east stands within 0.8 m of the ground, and along the west the ground rises 1.3 to 3 m above the model's zero, so the foot of the west wing is a little buried. At the moat the north tower is wrong: its wall ends 4 m below zero, the ground falls to 5.5 m below, and 34 m of its rim hang, mostly 1.1 m and up to 1.46 m (regional 49 m and up to 1.9 m). That tower needs a foundation about 2 m deeper."
+}

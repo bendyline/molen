@@ -22,4 +22,4 @@ Baldassare Longhena's plague church (1631-1687) at the mouth of the Grand Canal 
 - Heights are estimated from four photographs fitted to the mapped plan, good to about 1 m on the towers and second dome and 0.5 m on the front.
 - Statues, reliefs, garlands and capitals are plain faceted shapes in the right places; the carving of the spandrels and friezes is left out.
 - The south and east sides of the choir, against the seminary, are not seen in the pictures and are drawn plain with a schematic row of windows.
-- The scaffolding that stood round the front in 2023 is not drawn. The campo is graded to 2.2 m, about a metre above the real paving, to meet the banks of the elevation data.
+- The scaffolding that stood round the front in 2023 is not drawn. In the Earth view the campo and the point up to the Dogana are graded level at 3.2 m, about a metre above the water as it is drawn there (2.15 m).

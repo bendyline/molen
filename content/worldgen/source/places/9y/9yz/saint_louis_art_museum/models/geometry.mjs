@@ -30,8 +30,9 @@ const palette = Object.fromEntries(
     roof: '697a77',
     roofEdge: '748784',
     glass: '516874',
-    glassLight: '72888b',
-    gate: '51473c',
+    glassLight: '475961',
+    gate: '333536',
+    gilt: 'aa864c',
     band: 'a19a84',
     bronze: '756d52',
     step: 'bdbdb4',
@@ -95,16 +96,18 @@ function lowGalleries(out, tier) {
   for (const [i, a] of outline.entries()) {
     const b = outline[(i + 1) % outline.length];
     const main = a[1] > 28.99 && b[1] > 28.99 && Math.abs(a[0] - b[0]) > 20;
+    const southPortico = tier > 0 && a[1] < -31.2 && b[1] < -31.2;
     wallBand(out, a, b, footing, 1.34, palette.foundation);
     if (tier === 0) {
       wallBand(out, a, b, main ? 11.74 : 1.34, 13.0, palette.stone);
       continue;
     }
-    if (!main) wallBand(out, a, b, 1.34, 11.74, i % 3 === 1 ? palette.sanded : palette.stone);
+    if (!main && !southPortico)
+      wallBand(out, a, b, 1.34, 11.74, i % 3 === 1 ? palette.sanded : palette.stone);
     wallBand(out, a, b, 11.74, 12.17, palette.eave, 'carved');
     wallBand(out, a, b, 12.17, 12.53, palette.light);
     wallBand(out, a, b, 12.53, 13.0, palette.stone);
-    if (tier > 0 && !main) {
+    if (tier > 0 && !main && !southPortico) {
       const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
       const d = Math.hypot(dx, dz);
       if (d > 2) {
@@ -245,39 +248,87 @@ function arch(out, { x, z, base, spring, rx, ry, trim }, tier, tinted = palette.
     );
   }
 }
-function sillPiers(out, tier) {
+function northWingReliefs(out, tier) {
   for (const side of [-1, 1]) {
-    for (const x0 of tier === 0 ? [27.5] : [20.7, 28.1, 34.75]) {
-      const x = x0 * side;
-      arch(out, { x, z: 25.73, base: 2.15, spring: 6.41, rx: 1.54, ry: 1.79, trim: 0.25 }, tier);
-      if (tier > 0) tube(out, 'carved', [x, 9.35, 25.79], [x, 9.35, 25.94], 0.335, palette.eave, 8);
-    }
-    const c = side * 41.7;
-    const p = (u, y, z) => [c + u, y, z];
-    const z = 26.88;
-    box(out, 'limestone', p(-4.12, 1.73, z - 0.3), p(4.12, 10.5, z - 0.16), palette.stone);
-    arch(
-      out,
-      { x: c, z: z - 0.11, base: 2.76, spring: 6.45, rx: 1.48, ry: 1.56, trim: 0.27 },
-      tier,
-      palette.glassLight,
-    );
-    for (const offset of [-3.45, 3.45])
-      pier(out, c + offset, z + 0.11, 2.13, 9.95, 0.41, tier, true);
-    box(out, 'carved', p(-4.55, 9.93, z - 0.22), p(4.55, 10.47, z + 0.74), palette.eave);
-    triangle(
-      out,
-      'limestone',
-      [p(-4.55, 10.47, z + 0.49), p(4.55, 10.47, z + 0.49), p(0, 12.27, z + 0.49)],
-      front,
-      palette.sanded,
-    );
-    for (const sign of [-1, 1]) {
-      const [a, b] = [p(0, 12.24, z + 0.51), p(sign * 4.54, 10.45, z + 0.51)];
-      tube(out, 'carved', a, b, 0.105, palette.eave, 4);
+    const z = side < 0 ? 25.62 : 25.74;
+    const min = Math.min(side * 16.25, side * 36.63);
+    const max = Math.max(side * 16.25, side * 36.63);
+    box(out, 'carved', [min, 8.91, z - 0.12], [max, 10.72, z], palette.eave);
+    if (tier === 0) continue;
+    for (let i = 0; i < 8; i++) {
+      const x = side * (17.53 + i * 2.51);
+      box(out, 'carved', [x - 0.95, 9.03, z], [x + 0.95, 10.62, z + 0.068], palette.shadow);
+      box(out, 'carved', [x - 0.75, 9.19, z + 0.03], [x + 0.75, 10.47, z + 0.092], palette.sanded);
+      if (tier < 2) continue;
+      if (i % 3 === 0) {
+        tube(out, 'carved', [x, 9.83, z + 0.085], [x, 9.83, z + 0.155], 0.48, palette.light, 12);
+      } else {
+        for (const tilt of [-1, 1]) {
+          tube(
+            out,
+            'carved',
+            [x - 0.53, 9.83 - tilt * 0.49, z + 0.145],
+            [x + 0.53, 9.83 + tilt * 0.49, z + 0.145],
+            0.045,
+            palette.shadow,
+            4,
+          );
+        }
+      }
     }
   }
 }
+
+function northPorticoDetails(out, tier, floor) {
+  for (const x of [-4.885, 0, 4.885]) {
+    box(out, 'carved', [x - 1.42, floor, 25.87], [x + 1.42, 6.02, 25.96], palette.gate);
+    if (tier === 0) continue;
+    for (const side of [-1, 1]) {
+      const jamb = x + side * 1.48;
+      box(
+        out,
+        'limestone',
+        [jamb - 0.15, floor, 25.92],
+        [jamb + 0.15, 6.01, 26.09],
+        palette.sanded,
+      );
+    }
+    box(out, 'carved', [x - 1.69, 6, 25.87], [x + 1.69, 6.38, 26.12], palette.eave);
+    box(out, 'carved', [x - 1.73, 6.73, 25.9], [x + 1.73, 9.55, 26.055], palette.shadow);
+    box(out, 'carved', [x - 1.51, 6.93, 26.007], [x + 1.51, 9.38, 26.13], palette.sanded);
+    if (tier < 2) continue;
+    for (const sign of [-1, 1]) {
+      const xx = x + 0.46 * sign;
+      box(out, 'carved', [xx - 0.27, 7.22, 26.1], [xx + 0.27, 9.08, 26.2], palette.eave);
+    }
+    box(out, 'steel', [x - 0.035, floor + 0.12, 25.97], [x + 0.035, 5.92, 26.02], palette.darkTrim);
+  }
+
+  for (const sign of [-1, 1]) {
+    const mullion = sign * 3.09;
+    box(
+      out,
+      'limestone',
+      [mullion - 0.39, 13.38, 28.21],
+      [mullion + 0.39, 20.165, 28.33],
+      palette.light,
+    );
+    tube(out, 'carved', [sign * 15.07, 20.64, 26.53], [0, 27.03, 26.53], 0.17, palette.darkTrim, 4);
+    if (tier === 0) continue;
+    const x = sign * 14.27;
+    box(out, 'carved', [x - 0.47, 20.79, 26.29], [x + 0.47, 21.09, 26.87], palette.stone);
+    tube(
+      out,
+      'bronze',
+      [x, 21.08, 26.58],
+      [x - sign * 0.19, 21.99, 26.58],
+      0.29,
+      palette.gilt,
+      [0, 6, 8, 10][tier],
+    );
+  }
+}
+
 function sculptureHall(out, tier) {
   const z0 = -24.4,
     z1 = 26.42;
@@ -381,30 +432,7 @@ function portico(out, tier) {
     tier,
     palette.glassLight,
   );
-  for (const x of [-7.65, 0, 7.65]) {
-    if (tier === 0) {
-      box(out, 'glass', [x - 2.15, floor, 25.9], [x + 2.15, 8.4, 26.02], palette.gate);
-      continue;
-    }
-    arch(
-      out,
-      { x, z: 25.94, base: floor, spring: 6.92, rx: 2.08, ry: 2.06, trim: 0.46 },
-      tier,
-      palette.gate,
-    );
-    if (tier >= 2) {
-      for (const v of [-1.34, -0.68, 0, 0.68, 1.34]) {
-        box(
-          out,
-          'bronze',
-          [x + v - 0.037, floor, 25.977],
-          [x + v + 0.037, 6.92, 26.045],
-          palette.bronze,
-        );
-      }
-      box(out, 'carved', [x - 2.38, 9.36, 26.09], [x + 2.38, 9.66, 26.44], palette.shadow);
-    }
-  }
+  northPorticoDetails(out, tier, floor);
   for (const x of [-12.2, -7.33, -2.44, 2.44, 7.33, 12.2])
     pier(out, x, 28.02, floor, 12.17, 0.67, tier);
   box(out, 'limestone', [-15.49, 11.99, 26.0], [15.49, 12.45, 29.14], palette.light);
@@ -419,6 +447,68 @@ function portico(out, tier) {
     }
   }
 }
+// The rear opening remains inside the south projection of the mapped Main Building.
+function southPortico(out, tier) {
+  const min = -8.65;
+  const max = 12.35;
+  const corniceZ = -31.22;
+  box(out, 'limestone', [min, 12.98, -29.3], [max, 18.29, -24.15], palette.stone);
+  box(out, 'carved', [min, 11.72, corniceZ], [max, 12.17, -29.23], palette.light);
+  if (tier === 0) return;
+
+  box(out, 'limestone', [-10.41, 1.32, -29.34], [13.67, 11.79, -28.99], palette.warm);
+  box(
+    out,
+    'carved',
+    [min + 0.12, 10.94, corniceZ + 0.23],
+    [max - 0.12, 11.74, -29.29],
+    palette.eave,
+  );
+  const outerCorners = outline.filter(([, z]) => z < -31.2);
+  const [west, east] = outerCorners;
+  face(
+    out,
+    'limestone',
+    [pt(west, 1.34), pt(east, 1.34), pt(east, 1.67), pt(west, 1.67)],
+    [0, 0, -1],
+    palette.foundation,
+  );
+  face(
+    out,
+    'carved',
+    [pt(west, 1.67), pt(east, 1.67), [east[0], 1.67, -29.28], [west[0], 1.67, -29.28]],
+    up,
+    palette.step,
+  );
+  for (const x of [-6.6, -0.97, 4.67, 10.3]) {
+    pier(out, x, -30.32, 1.7, 10.96, 0.56, tier === 1 ? 0 : tier);
+  }
+
+  const steps = tier === 1 ? 6 : 14;
+  const toward = [0, 0, -1];
+  const point = (i, band) => {
+    const angle = (i * Math.PI) / steps;
+    return [
+      1.85 + (7.75 + band) * Math.cos(angle),
+      13.37 + (4.35 + band) * Math.sin(angle),
+      -29.33 - band * 0.12,
+    ];
+  };
+  for (let i = 0; i < steps; i++) {
+    face(
+      out,
+      'limestone',
+      [point(i, 0), point(i + 1, 0), point(i + 1, 0.32), point(i, 0.32)],
+      toward,
+      palette.eave,
+    );
+  }
+  if (tier < 2) return;
+  for (let x = min + 0.49; x < max - 0.35; x += 0.83) {
+    box(out, 'carved', [x - 0.105, 11.51, -31.19], [x + 0.105, 11.73, -31.03], palette.shadow);
+  }
+}
+
 function steps(out, tier) {
   const count = [2, 7, 11, 13][tier];
   const { x, toes, deck, outerZ, deckZ } = stair;
@@ -524,7 +614,8 @@ function draw(out, tier) {
   lowGalleries(out, tier);
   sculptureHall(out, tier);
   portico(out, tier);
-  sillPiers(out, tier);
+  southPortico(out, tier);
+  northWingReliefs(out, tier);
   steps(out, tier);
 }
 export const buildSkyline = layered((out) => draw(out, 0));

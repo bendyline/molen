@@ -1,5 +1,7 @@
 # Depot Boijmans Van Beuningen
 
-MVRDV designed this public art collection depot in Museumpark, Rotterdam. The exterior model depicts mirrored vessel expanding from foot to roof, gridded convex mirror panels and a recessed base entry, low roof pavilion and green terrace with birch groups.
+The public art depot by MVRDV in Rotterdam's Museumpark, opened in 2021: a mirrored bowl, 40 m wide on the ground and 60 m at the roof, with a birch wood on top.
 
-Published geometry controls the shell. The mirror panel cadence and roof vegetation are simplified for distance readability. Roof planting above the measured envelope represents height separately.
+The model covers the building alone. The profile, windows, trees and entrance were measured on open photographs; the outline is OpenStreetMap's. The reflections are painted on the panels, because a real mirror image of the park is not available at run time. See the [open review](reference-rights/open-review.md).
+
+`node content/worldgen/source/places/u1/u15/depot_boijmans_van_beuningen_rotterdam/models/generate.mjs`

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_west_gate",
-  "inputHash": "sha256:23e9ea73aa9f77241485c45112cf416b70fc51d64f7edeaeaf7ddad6bdfe5d25",
-  "placementHash": "sha256:54841a992a56ae93962f31ed03927fb19f76bb323d7f27026681b9290ef67df4",
+  "inputHash": "sha256:f9c6b09a021b62d52eefabd6e4ce6d40388beefe0a8d9ae0519d39c09434cc62",
+  "sourceHash": "sha256:1dc39359d68cdf7f4e32c22b2986351551db47b43022724475f7d05df062a0a5",
+  "runtimeHash": "sha256:c85027472967af6ceaec25198376c6d90a7b85f2041aae486bc953157b73eb13",
+  "placementHash": "sha256:e6ca96c42269c4b7ce96086d09b90719be8a14089d6f0cf88a5f4d7fcdc21e25",
   "entry": {
     "id": "summer.palace.west.gate",
     "title": "Summer Palace · West Gate and canal crossing",
@@ -169,7 +171,8 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184396893630
+        35184396893630,
+        35184396576461
       ]
     },
     "minLevel": 13,
@@ -177,5 +180,87 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "The modern west-facing gatehouse, bronze lions, low checkpoint shelter and broad balustraded bridge follow visitor photographs. The gate is fitted to the mapped approaches. The ticket buildings use their PMTiles footprints. The model uses an estimated bridge section, exterior proportions, gate alignments and carving. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval. Commercial imagery references were removed on 2026-12-15; the bridge deck is now centred on the mapped bridge segment."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "summer.palace.west.gate",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "summer.palace.west.gate",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -73.2,
+    "baseElevation": 51,
+    "groundAtAnchor": 52.3,
+    "siteGrades": [],
+    "planM2": 1158,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.252,
+      "modelOutsideMapped": 0.75,
+      "centroidOffsetM": 34.1,
+      "buildings": [
+        {
+          "osm": "way/638771233",
+          "id": 35185010860065,
+          "areaM2": 225,
+          "covered": 1
+        },
+        {
+          "osm": "way/638771234",
+          "id": 35185010860066,
+          "areaM2": 67,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396893697,
+        "osm": "way/24804865",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 31
+      },
+      {
+        "id": 35184615632499,
+        "osm": "way/243543667",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.23,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.66,
+      "gapP95": -0.4,
+      "gapMax": -0.37,
+      "zeroMin": -6.74,
+      "zeroP50": -2.01,
+      "zeroMax": 1.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 51,
+      "groundAtAnchor": 51.48,
+      "gapP50": -0.81,
+      "gapMax": 0.14,
+      "zeroMin": -5.73,
+      "zeroP50": -1.01,
+      "zeroMax": 1.06,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The gatehouse stands across the mapped way to the west entrance, its front with the lions to the west-southwest; the ticket building replaces the two mapped blocks south of it (ways 638771233, 225 m2, and 638771234, 67 m2) without remainder, and the bridge lies on the mapped footbridge way 24804798, of which the 37.7 m over the canal are left out. The gate itself is well set: base 51 m, floor 52.0 m, ground at its middle 52.3 m on the planet terrain and 51.5 m on the regional one. Pending because of the canal crossing. The model copied a false bank: its deck climbs from 54.7 m in the west to 56.7 m in the east. On the planet terrain the ground is drawn at 52.8 m in the west and 57.0 m in the east, on the regional terrain at 51.5 and 52.5 m, where the east end stands 4 m in the air. The paved walk between gate and bridge hangs 0.2 to 1.5 m over the ground (up to 2.6 m on the regional terrain). The bare-ground model GEDTM30 has 50 to 52 m for both banks. The site needs level ground of about 51 m, and then the bridge deck and the walk must be made level in the recipe."
 }

@@ -18,9 +18,18 @@ const dark = [0.12, 0.15, 0.16],
   glass = [0.38, 0.47, 0.5];
 const interval = 2.95,
   base = 16.5,
+  // The open terrain falls up to 10 m below the shop floor along the north side; the foundation
+  // reaches under it.
+  foot = -10.6,
   floors = 32,
   roofY = base + floors * interval;
 const tau = 2 * Math.PI;
+// Clear bands between the podium slabs.
+const shopFloors = [
+  [0.26, 4.65],
+  [4.89, 9.05],
+  [9.29, 13.45],
+];
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const area = (poly) =>
@@ -113,6 +122,11 @@ const rear = [
 // Floor plates follow the glass line at 2.2 m chords (about 2 cm off the curve); the window bays
 // keep the finer line.
 const plate = [...inward(samples(p.slice(0, 65), 2.16), 1.28), ...rear];
+// The two narrow ends of the slab.
+const ends = [
+  [p[64], p[65]],
+  [p[197], p[0]],
+];
 function placement(a, b, y = 0) {
   const mid = mix(a, b, 0.5);
   return { translation: [mid[0], y, mid[1]], angle: -Math.atan2(a[1] - b[1], a[0] - b[0]) };
@@ -198,10 +212,7 @@ function residentialFloor(out, variant = 0) {
     }
     box(o, 'mosaic', [-w / 2, interval - 0.13, -0.4], [w / 2, interval, 0.16], gray);
   }
-  for (const [a, b] of [
-    [p[64], p[65]],
-    [p[197], p[0]],
-  ]) {
+  for (const [a, b] of ends) {
     const o = edge(out, a, b),
       w = dist(a, b);
     // End walls retain two narrow slit windows, with solid piers and recessed reveals.
@@ -268,7 +279,7 @@ const stairLocations = [
 ];
 const liftPlan = p.slice(109, 136);
 function liftTower(out) {
-  slab(out, liftPlan, 0, roofY + 2.1, 'mosaic', white);
+  slab(out, liftPlan, foot, roofY + 2.1, 'mosaic', white);
   for (let f = 0; f <= floors; f++) {
     const y = base + f * interval;
     const poly = [...liftPlan, liftPlan[0]];
@@ -281,6 +292,7 @@ function liftTower(out) {
   }
 }
 function podium(out) {
+  slab(out, plate, foot, 0.02, 'concrete', gray);
   for (const y of [0.02, 4.65, 9.05, 13.45]) slab(out, plate, y, y + 0.24, 'concrete', gray);
   const bays = samples(frontGlass, 5.8);
   for (let i = 0; i < bays.length - 1; i++) {
@@ -298,6 +310,24 @@ function podium(out) {
       }
     }
     tube(o, 'concrete', [-w / 2, 0.25, -0.7], [-w / 2, base, -0.7], 0.27, white, 20);
+  }
+  // The dark shop interior behind the columns: no daylight passes between glass, fascia and slab.
+  const shops = samples(inward(front, 2.3), 5.3);
+  for (let i = 0; i < shops.length - 1; i++) {
+    const w = dist(shops[i], shops[i + 1]);
+    for (const [y0, y1] of shopFloors)
+      rect(edge(out, shops[i], shops[i + 1]), 'glass', -w / 2, w / 2, y0, y1, 0, dark);
+  }
+  // Reconstructed rear glazing and plain end walls close the shop floors.
+  const back = samples(rear, 5.3);
+  for (let i = 0; i < back.length - 1; i++) {
+    const w = dist(back[i], back[i + 1]);
+    for (const [y0, y1] of shopFloors)
+      rect(edge(out, back[i], back[i + 1]), 'glass', -w / 2, w / 2, y0, y1, 0, glass);
+  }
+  for (const [a, b] of ends) {
+    const w = dist(a, b);
+    box(edge(out, a, b), 'mosaic', [-w / 2, 0.26, -0.3], [w / 2, 13.69, 0], white);
   }
   slab(out, plate, 13.69, 14.12, 'concrete', white);
   ribbon(out, front, 1.28, base - 0.65, 0.65, 'concrete', white);
@@ -422,12 +452,11 @@ export const copan = {
   appearance: {
     state: 'Architectural facade reconstruction without temporary restoration netting',
     basis:
-      'Primary conservation study and contractor photographs; not a claim that restoration has finished or that all tenant alterations have been surveyed.',
+      'Primary conservation study and openly licensed photographs; not a claim that restoration has finished or that all tenant alterations have been surveyed.',
   },
   refs: [
     'https://www.oscarniemeyer.org.br/obra/pro042',
     'https://revistas.usp.br/posfau/article/download/162808/160906',
-    'https://concrejato.com.br/portfolio/copan/',
     'https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/35605-copan-recenseamento-no-maior-edificio-residencial-da-america-latina',
     'https://gestaourbana.prefeitura.sp.gov.br/noticias/prefeitura-de-sao-paulo-avanca-em-revitalizacao-do-centro-com-investimento-historico-para-requalificacao-do-edificio-copan/',
     'https://www.openstreetmap.org/way/8100248',

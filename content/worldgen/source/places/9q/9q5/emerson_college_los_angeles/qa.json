@@ -1,0 +1,158 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.emerson_college_los_angeles",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:46f6e660dc4e84173305c8104a314a89083609e9fc20f2eac51c42649d52673f",
+  "sourceHash": "sha256:e126138dbfac0966d481c533495634e12d0938ad3705af1027407e6b019b47e8",
+  "runtimeHash": "sha256:58066a38026ca116ecedf79f5c5112ea04e48e97ab57e6989e88ec4e71e81a42",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2ec507a651df25282fc466cf525daa85b31d94efec80545c62c64c7672acbb4e",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/sunset-oblique.png",
+      "shots/urban-void.png",
+      "shots/housing-and-terraces.png"
+    ],
+    "notes": "The old model showed two pale towers with window grids and shelves between them. The new one is the dark cube frame with one great opening, louvres over a pale band, open trusses under the roof, folded scales on the court walls, the bulging glass front, the hung glass box and the stair with turquoise sides. No holes or stray faces show in the turntable or the close views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:146c1db7f1737cfa1fd8657fd2d5d0261394bf2c5bee72a402b1b3fccf570f6b",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/sunset-oblique.png",
+      "shots/shared/urban-void.png",
+      "shots/shared/housing-and-terraces.png"
+    ],
+    "notes": "Gray panels, dark louvres, pale band, green glass and turquoise balustrades separate clearly. The panel joints and the louvres read as lines at street distance."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6772fe731951d5f192381ab866c7df7089aaa64713eb6b6835648cdca4e9f7ba",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/sunset-oblique.png",
+      "medium-fi/urban-void.png",
+      "medium-fi/housing-and-terraces.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The frame, the opening, the glass front and the pale band stay readable down to the skyline level, where the louvres become broad dark bands. Height and outline hold through all levels, with and without shadows."
+  },
+  "captureReportHash": "sha256:2ec507a651df25282fc466cf525daa85b31d94efec80545c62c64c7672acbb4e",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole building: frame, louvred sides, trussed roof, court walls, glass front, hung glass box, stair and terraces",
+    "notes": "The model follows one photograph fitted to three mapped corners and the mapped height, and falls on it from the same camera. The south side, roofs, classroom rear and lower east side are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One Commons photograph by Peter James, 22 May 2015, CC BY 3.0, and OpenStreetMap way 422146689 for outline and height."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:cc41c4cee9136ef659a0659e824847968a1d947995da4dd5372dfeb0fc3cfc49",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ca2a919e66dbad1d8cc2cd64d9441ad049b597f3cb89085d98d34e786c4449d9",
+        "bytes": 33448,
+        "gzipBytes": 7179,
+        "triangles": 360,
+        "cpuBytes": 28692,
+        "gpuBytes": 28692,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:23da76b9c86f673d82cc22634424e33c5ad1c677003067fda257adb7344309cb",
+        "bytes": 53568,
+        "gzipBytes": 13150,
+        "triangles": 599,
+        "cpuBytes": 48740,
+        "gpuBytes": 48740,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c0e0e2fe03510c53def5014794b463393da216164164f45b9a3249f4183f55b0",
+        "bytes": 275624,
+        "gzipBytes": 61260,
+        "triangles": 3331,
+        "cpuBytes": 270764,
+        "gpuBytes": 270764,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d3022c1019eefc57fe6eb7495ad8302bf00c4517b580e9309a236848e4549e8f",
+        "bytes": 693788,
+        "gzipBytes": 133486,
+        "triangles": 6163,
+        "cpuBytes": 691176,
+        "gpuBytes": 691176,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/sunset-oblique.png, medium-fi/housing-and-terraces.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "South side, roofs, the rear of the classrooms and the lower part of the east side are assumed.",
+    "The depth of the hung glass box behind the frame is an estimate.",
+    "The model keeps the mapped height of 38.4 m; the earlier review names a published 130 ft (39.6 m).",
+    "geometry-review.md and native-placement-review.json describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:46f6e660dc4e84173305c8104a314a89083609e9fc20f2eac51c42649d52673f",
+    "sourceHash": "sha256:e126138dbfac0966d481c533495634e12d0938ad3705af1027407e6b019b47e8",
+    "runtimeHash": "sha256:58066a38026ca116ecedf79f5c5112ea04e48e97ab57e6989e88ec4e71e81a42",
+    "placementHash": "sha256:216568ac3fedf3fa303e0f9efa6036841abf3efbe0bfa09b5ca7954c270fc306",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "los.angeles.emerson.college",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:de164114c5486699484f9fc1429a89b8779d44f6dcffb80a4ae30a251e814388",
+    "notes": "The model lies on the outline of way 422146689, which it replaces, with an overlap of 0.962 and an offset of 0.6 m. The opening faces Sunset Boulevard on the north and the louvred side with the pale band faces Gordon Street on the west. No street or path runs through it and no generic building is left inside. The foundation goes at least 0.75 m into the ground on both terrains."
+  }
+}

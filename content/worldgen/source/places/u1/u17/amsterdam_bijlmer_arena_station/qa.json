@@ -38,24 +38,19 @@
   },
   "captureReportHash": "sha256:09ada6f43bff41bbaf251162bd9f8d11bd5d4311bd0ae989710af3b7e631b685",
   "geographicReview": {
+    "inputHash": "sha256:10d882e6aeb1c9891ff57232b51d79f41db9dcb9b8c635411f337250a9ebda24",
+    "sourceHash": "sha256:0bd43b6db1ac329ab8eb225d3c10444d4e198baf77137db48a636e41240dbd58",
+    "runtimeHash": "sha256:91f8acb8c4cec3d8944745b01459275a46a3b09189363ffcf8152e9e3878a49d",
+    "placementHash": "sha256:8b5d4f393cea3dff7fcb2baad3fba6086950ffd2eaee83d708e4d10ca7ab98fb",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:9215d506190f910a241f418dea49f3fe8ea048f92f4d42def7ac9274dda35ef3",
-    "mapGeometryHash": "sha256:6627a187c1b69d514f28a705bf3e86b5b94530b0cfa7d98d7aa9eaad7fdc3823",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:dee1c26445654d94cc83d3ce38a2483f41d9402fb2b8518e34a5d0604c23b600",
-      "descriptorHash": "sha256:b29f494474ff77233a2cba9db1bc0e5415ae545ded78b5fb3f09621bcbe554b4",
-      "heightfieldHash": "sha256:8c6d234653b11dfa22f6d3d04a73303c7eb1e8e7c64c118bc21c3d79cade2bd4",
-      "providerDatumMeters": -0.5327,
-      "scopedRelativeRangeMeters": [
-        -2.6696,
-        16.9789
-      ],
-      "rangeBasis": "Full520mrawTerrariumfield acquired beforegeometry at fixed west approach, with68121absolute samples. Four original tiles, raw grid and encoded height PNG unchanged. Composite urban data may include raised railway/building heights; not a surveyed pavement model."
-    },
-    "groundContactVerified": false,
+    "placementId": "amsterdam-bijlmer-arena-station",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Exact station identity is supported by original Asb/subway platform ways, eight original rail/subway intersections and BAG hall0363100012093767. Native platform vertices and metro stair-hole ring preserved; nearby concert hall/arena and separate event station excluded. Anchor is full-platform oriented envelope center, heading from original west platform edge. Qualla point is toward northern platforms and not treated as building center. Lower diagonal hall polygon is never used as a solid roof/site envelope. Fixed west approach[-58,-35]preceded independent raw terrain. Native whole platform extremities differ from rounded published platform lengths and are kept unchanged. Roof registration/sections, original rail-way tangent extensions, support census and exact ground attachment remain approximations. Hash-bound preview uses explicit terrain reference and replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:4a6de12b95d7083e4f044d36597053f0e8284c46b06f730e735f7e279825ee86",
+    "notes": "Three mapped buildings now go: the long roof over the platforms (way 282372392, 6,087 m2), the hall below it (way 282372455, 2,227 m2) and the northern platform building (relation 3748365, 2,685 m2, of which 270 m2 reach beyond the model). The model shows the whole raised station on their line, with eight track lanes and five roof ribbons; its viaducts are longer than the mapped buildings, hence the overlap of 0.32. The arena, the concert hall and the offices stay. The mapped railway tracks run along the model's own lanes, and the street, cycle track and paths pass underneath. Nearly the whole rim is red because the decks are open below, 7 to 9 m over the ground, as they should be. The piers start 0.4 m below the model's zero, and the ground lies 0 to 2 m above zero, so they stand in it on both terrains."
   },
   "fidelityReview": {
     "target": "medium-fi",

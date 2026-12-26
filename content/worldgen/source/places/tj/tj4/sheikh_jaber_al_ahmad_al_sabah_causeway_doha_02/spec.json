@@ -21,16 +21,16 @@
     ],
     "max": [
       354.01702880859375,
-      19.148427963256836,
+      19.724346160888672,
       48.31368637084961
     ]
   },
   "size": [
     707.1144409179688,
-    26.548428058624268,
+    27.124346256256104,
     73.95878791809082
   ],
-  "geometrySource": "Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with Terrarium terrain samples.",
+  "geometrySource": "Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with deck heights from ICESat-2 laser passes.",
   "materialMethod": "Shared board-formed concrete, plain concrete and painted metal with metric UVs and vertex tints.",
   "sharedSurfaces": [
     {
@@ -54,7 +54,8 @@
     "https://commons.wikimedia.org/wiki/File:Puente_de_Sheikh_Jaber_Al-Ahmad_Al-Sabah%2C_ciudad_de_Kuwait%2C_Kuwait%2C_2024-08-12%2C_DD_16.jpg",
     "https://dar.com/work/project/sheikh-jaber-al-ahmad-al-sabah-causeway-project",
     "https://dar.com/news/details/the-dawn-of-a-new-future-kuwait-causeway-featured-in-financial-times-?org=news",
-    "https://www.systra.com/uk/project/sheikh-jaber-al-ahmad-al-sabah-causeway-kuwait/"
+    "https://www.systra.com/uk/project/sheikh-jaber-al-ahmad-al-sabah-causeway-kuwait/",
+    "https://nsidc.org/data/atl03"
   ],
   "geographicProposal": {
     "status": "preview-proposal",
@@ -75,7 +76,7 @@
     "orientationPolicy": "approximate-visualization",
     "groundModelY": 0,
     "groundContactReviewed": true,
-    "groundContactBasis": "The section uses absolute deck and footing heights fitted to standard Terrarium samples.",
+    "groundContactBasis": "The section uses absolute deck heights from ICESat-2 laser passes and estimates between them; the footings reach below the graded ground or the sea.",
     "replaceFootprint": false,
     "replaceRoads": {
       "length": 698.91138,
@@ -321,8 +322,8 @@
         35184918180680
       ],
       "deckHeights": [
-        2.699,
-        5.09797
+        6,
+        4.6
       ],
       "deckEndpoints": [
         [
@@ -337,147 +338,197 @@
       "deckProfile": [
         [
           -347.33438,
-          2.699,
+          6,
           41.10287
         ],
         [
           -307.21925,
-          6.62478,
+          7.46139,
           31.34704
         ],
         [
           -291.44052,
-          8.13947,
+          8.03621,
           27.50972
         ],
         [
+          -279.14657,
+          8.47868,
+          25.12626
+        ],
+        [
           -266.85261,
-          9.44589,
+          8.88105,
           22.7428
         ],
         [
+          -259.67638,
+          9.08741,
+          21.35152
+        ],
+        [
+          -252.50015,
+          9.27275,
+          19.96025
+        ],
+        [
           -238.14769,
-          9.36461,
+          9.5804,
           17.1777
         ],
         [
           -226.23947,
-          9.32894,
+          9.7707,
           15.36789
         ],
         [
+          -216.03555,
+          9.88836,
+          13.8171
+        ],
+        [
+          -205.83163,
+          9.96413,
+          12.26632
+        ],
+        [
+          -195.62771,
+          9.99801,
+          10.71554
+        ],
+        [
           -185.42378,
-          9.19886,
+          10,
           9.16475
         ],
         [
           -184.47143,
-          9.1957,
+          10,
           9.02001
         ],
         [
           -144.34478,
-          9.05979,
+          10,
           5.06502
         ],
         [
           -124.42177,
-          8.99036,
+          10,
           3.10136
         ],
         [
           -103.16828,
-          8.9159,
+          10,
           2.40713
         ],
         [
           -61.90591,
-          8.77132,
+          10,
           1.05934
         ],
         [
           -24.29718,
-          8.91798,
+          10,
           -0.16912
         ],
         [
           -20.64169,
-          8.66717,
+          10,
           -0.14367
         ],
         [
           15.56753,
-          8.51258,
+          10,
           0.10836
         ],
         [
           20.64165,
-          8.49672,
+          10,
           0.14902
         ],
         [
           45.85577,
-          8.42072,
+          10,
           0.35109
         ],
         [
           61.89868,
-          8.37501,
+          10,
           1.27412
         ],
         [
+          82.50679,
+          10,
+          2.45982
+        ],
+        [
           103.11489,
-          8.26921,
+          9.96415,
           3.64552
         ],
         [
           124.93989,
-          8.22106,
+          9.83538,
           4.90123
         ],
         [
           142.71162,
-          8.18631,
+          9.6606,
           6.73927
         ],
         [
           144.25967,
-          8.1835,
+          9.64241,
           6.90359
         ],
         [
+          154.52311,
+          9.50979,
+          7.99299
+        ],
+        [
+          164.78655,
+          9.35629,
+          9.08239
+        ],
+        [
           185.31343,
-          8.122,
+          8.98667,
           11.26119
         ],
         [
           199.18473,
-          8.10743,
+          8.68962,
           12.73354
         ],
         [
+          212.64489,
+          8.36159,
+          15.10561
+        ],
+        [
           226.10505,
-          8.08532,
+          7.99782,
           17.47768
         ],
         [
           266.7629,
-          8.05011,
+          6.86521,
           24.64277
         ],
         [
           270.72178,
-          8.04651,
+          6.75493,
           25.34044
         ],
         [
           307.22826,
-          6.76885,
+          5.73261,
           32.81832
         ],
         [
           347.67286,
-          5.09797,
+          4.6,
           41.10287
         ]
       ],
@@ -703,8 +754,8 @@
             35184918180680
           ],
           "deckHeights": [
-            3.3071,
-            3.80213
+            6.05858,
+            4.56075
           ],
           "deckEndpoints": [
             [
@@ -719,132 +770,182 @@
           "deckProfile": [
             [
               -351.14727,
-              3.3071,
+              6.05858,
               18.42151
             ],
             [
               -310.44468,
-              6.92176,
+              7.53626,
               9.13386
             ],
             [
               -297.0868,
-              8.08396,
+              8.02121,
               6.08582
             ],
             [
               -269.32437,
-              9.44191,
+              8.92519,
               2.09664
             ],
             [
+              -261.96127,
+              9.13038,
+              1.03863
+            ],
+            [
+              -254.59817,
+              9.31385,
+              -0.01937
+            ],
+            [
+              -247.23507,
+              9.4756,
+              -1.07737
+            ],
+            [
               -239.87197,
-              9.36111,
+              9.60186,
               -2.13538
             ],
             [
               -227.94554,
-              9.32553,
+              9.78568,
               -3.40573
             ],
             [
+              -217.56705,
+              9.89968,
+              -4.5112
+            ],
+            [
+              -207.18856,
+              9.97092,
+              -5.61667
+            ],
+            [
               -186.43159,
-              9.1957,
+              10,
               -7.8276
             ],
             [
               -144.91763,
-              9.05591,
+              10,
               -12.24947
             ],
             [
               -135.52572,
-              9.02324,
+              10,
               -13.24986
             ],
             [
               -103.23391,
-              8.91423,
+              10,
               -14.12818
             ],
             [
               -61.50055,
-              8.76806,
+              10,
               -15.26331
             ],
             [
               -19.7672,
-              9.27786,
+              10,
               -16.39844
             ],
             [
               -8.44719,
-              8.59018,
+              10,
               -16.70634
             ],
             [
               21.96537,
-              8.49306,
+              10,
               -17.56208
             ],
             [
               45.19723,
-              8.42308,
+              10,
               -18.21577
             ],
             [
               63.67662,
-              8.37303,
+              10,
               -17.1918
             ],
             [
+              84.51904,
+              10,
+              -16.03689
+            ],
+            [
               105.36146,
-              8.26647,
+              9.9596,
               -14.88198
             ],
             [
               116.13848,
-              8.24211,
+              9.90523,
               -14.28481
             ],
             [
+              123.82919,
+              9.85229,
+              -13.42329
+            ],
+            [
+              131.5199,
+              9.79503,
+              -12.56178
+            ],
+            [
               146.90131,
-              8.18214,
+              9.63342,
               -10.83875
             ],
             [
               154.42902,
-              8.16901,
+              9.53701,
               -9.99549
             ],
             [
+              162.91717,
+              9.41478,
+              -9.02458
+            ],
+            [
               188.38162,
-              8.1206,
+              8.96227,
               -6.11184
             ],
             [
               196.77815,
-              8.11155,
+              8.78484,
               -5.1514
             ],
             [
+              204.94724,
+              8.62427,
+              -3.55102
+            ],
+            [
               229.45451,
-              8.08493,
+              7.98459,
               1.25015
             ],
             [
               270.42449,
-              8.04927,
+              6.83945,
               9.27648
             ],
             [
               311.39447,
-              6.24265,
+              5.70605,
               17.30281
             ],
             [
               352.36445,
-              3.80213,
+              4.56075,
               25.32914
             ]
           ],
@@ -861,18 +962,18 @@
     "attribution": "© OpenStreetMap contributors; Protomaps basemap",
     "wikidataId": "Q28221159",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "notes": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates."
+    "notes": "Placement follows the authored bounds and paired map axes. Deck heights between the laser passes, pier stations and steel-span extents are visual estimates."
   },
   "sourceGeometry": {
     "module": "content/worldgen/source/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_doha_02/models/causeway-model.mjs",
     "export": "buildMaster",
-    "layoutHash": "sha256:8f22b99765f5ae8a400304afb3640f54c3167de3b4ffc29ea489b8ca3a20a511"
+    "layoutHash": "sha256:9fe79420d9395758215ea160b51c7bc09fa4db0c2728b952aee31b7c86055daa"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_doha_02/models/causeway-model.mjs",
     "export": "buildSkyline",
-    "inputHash": "sha256:1e694b91194099f90b69af8cf6146e2d39da5098c12546dfcbc9d3af17ed5375",
+    "inputHash": "sha256:b8c673fbae8a95fc4b4919ddc740152b33f5c37f701686513380fe5b03ebe357",
     "errorMeters": 1.7,
     "surfaces": {
       "concrete": {
@@ -961,25 +1062,30 @@
       }
     }
   },
+  "mediumFiContext": {
+    "groundY": 2.4
+  },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "reviewStatus": "Current visual and placement acceptance is recorded separately.",
   "limitations": [
     "The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native.",
-    "Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos.",
-    "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
+    "Deck heights follow ICESat-2 laser passes where a pass crosses a deck; between the passes, on the crest of the Doha Link, on the navigation span and on nearly all interchange ramps they are estimates with road-like grades. Footing positions are estimates based on public drawings and photos.",
+    "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon.",
+    "At least 4.5 m of room stays between a mapped road below and the girder of this model. The girder is 3.28 m deep on the main line, 4.5 m on the navigation span (read from an open photograph to about half a metre), 2.72 m on the Doha Link and 1.64 m on the ramps; the places where the depth changes on the main line are estimates.",
+    "Piers were moved along the deck, or up to 2 m across it, out of the mapped carriageways. On Main Link viaduct 01 the southbound carriageway of Al-Ghazali Road is mapped within 1 to 5 m of the pier line; three southbound piers near stations 939, 985 and 1032 still stand inside it."
   ],
   "qaCameras": [
     {
       "name": "section",
       "position": [
         -38.84071533203125,
-        51.148427963256836,
+        51.72434616088867,
         66
       ],
       "lookAt": [
         0,
-        5.874213933944702,
+        6.16217303276062,
         0
       ],
       "fov": 53
@@ -989,10 +1095,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 13876,
-    "vertices": 34800,
+    "triangles": 13748,
+    "vertices": 34416,
     "materials": 3,
-    "bytes": 1421808,
-    "sha256": "sha256:73454632d598e3f11d678b2c8081d2ea7716d6559cffd0d654809b08f4fd13cd"
+    "bytes": 1406448,
+    "sha256": "sha256:7eb2be9bdb7d13653c87be0891f92ed356a53ecb9f8555f639dab3e3f7d73190"
   }
 }

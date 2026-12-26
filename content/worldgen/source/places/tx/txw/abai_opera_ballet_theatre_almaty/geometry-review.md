@@ -6,11 +6,11 @@ Frieze carving, stagehouse fenestration and step heights use approximate medium-
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 916 |
-| district | 2012 |
-| street | 3592 |
-| closeup | 3592 |
+| skyline | 900 |
+| district | 2348 |
+| street | 7578 |
+| closeup | 7578 |
 
-Source sha256:6318ef2728d285d4cb23b11350013efdc1345bdc43b72ae2e8af9d805da111f2. Runtime sha256:f2f5560e324a840b142f06de0a81ca6984f6a9ec1f7a77ecf9025834dce93e64.
+Changes of 24 December 2026 and their sources: [open-review.md](reference-rights/open-review.md).
 
 [Native geographic placement review](native-placement-review.json)

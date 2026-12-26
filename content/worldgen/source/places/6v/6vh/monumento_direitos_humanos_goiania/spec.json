@@ -9,28 +9,28 @@
     "longitude": -49.22852665185928,
     "latitude": -16.710548840933313
   },
-  "visualBrief": "A vivid, hollow red triangular concrete monument rises from the Juscelino Kubitschek Esplanade. Three thin faces meet at the sharp apex above a generous shaded opening.",
+  "visualBrief": "A tall hollow triangle of red painted concrete on an open plaza. Two upright walls meet in a sheer rear edge that runs up to the point; the front leans back between them and stops about five metres above the ground, so the grey inside lies open across the full width.",
   "size": [
-    21.44000005722046,
-    36.43299999833107,
-    21.44000005722046
+    29.4399995803833,
+    39,
+    29.4399995803833
   ],
   "actualBounds": {
     "min": [
-      -7.146669864654541,
-      -0.43299999833106995,
-      -7.146669864654541
+      -9.1466703414917,
+      -3,
+      -9.1466703414917
     ],
     "max": [
-      14.293330192565918,
+      20.2933292388916,
       36,
-      14.293330192565918
+      20.2933292388916
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +X east-northeast along the rectangular Esplanade. The diagonal opening faces the common public deck.",
-    "origin": "Named memorial point on the reviewed retained cultural terrace."
+    "front": "Local +X and +Z run along the two upright side walls. The open front between them faces east-northeast along the plaza.",
+    "origin": "Named memorial point, taken as the middle of the triangle."
   },
   "sourceFacts": [
     "The state tourism description records the red pyramid at 36 metres.",
@@ -50,8 +50,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -70,46 +70,60 @@
       -49.22852665185928,
       -16.710548840933313
     ],
-    "heading": 0.24497866313034722,
+    "heading": 1.038471,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/3617819648",
     "orientationPolicy": "approximate-visualization",
-    "note": "The open red concrete shell follows the measured triangular plan at the exact memorial POI. Approximate architectural orientation follows the Esplanade and takes the opening toward the main public deck."
+    "note": "Position from the mapped memorial node. The heading sets the open front parallel to the short sides of the mapped plaza; camera positions worked out from open photographs of 2016 agree within about ten degrees. The base stands on open terrain at plaza level."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The upper silhouette uses the 36 m published estimate. The base opening dimensions are medium-fi approximations.",
-    "The separately mapped Esplanade platform is retained. The triangle aligns approximately with its public layout using the named memorial POI, and the wall feet meet its drawn upper deck."
+    "The height uses the published 36 m; some press reports give 39 m. The height of the opening, the lip and the wall ends are read from photographs.",
+    "The plaza, the museum, the library and the concert dome round the monument are not part of this model."
   ],
   "qaCameras": [
     {
-      "name": "opening and sloped red face",
+      "name": "open-front",
       "position": [
-        41,
-        17,
-        37
+        24,
+        3,
+        66
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        2,
+        15,
+        2
       ],
-      "fov": 41
+      "fov": 42
     },
     {
-      "name": "paired side faces",
+      "name": "front-and-south-wall",
       "position": [
-        -41,
-        22,
-        -39
+        -28,
+        5,
+        72
       ],
       "lookAt": [
         0,
-        13,
+        15,
+        2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "upright-side-walls",
+      "position": [
+        -62,
+        20,
+        -46
+      ],
+      "lookAt": [
+        0,
+        16,
         0
       ],
-      "fov": 41
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -128,10 +142,15 @@
         "graph": "concrete_boardformed",
         "roughness": 0.97
       },
-      "coping": {
-        "slot": "trim",
-        "graph": "metal_painted",
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
         "roughness": 0.93
+      },
+      "white": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
       }
     },
     "authoredLevels": {
@@ -148,10 +167,15 @@
             "graph": "concrete_boardformed",
             "roughness": 0.97
           },
-          "coping": {
-            "slot": "trim",
-            "graph": "metal_painted",
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
             "roughness": 0.93
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
           }
         },
         "errorMeters": 2.2
@@ -169,10 +193,15 @@
             "graph": "concrete_boardformed",
             "roughness": 0.97
           },
-          "coping": {
-            "slot": "trim",
-            "graph": "metal_painted",
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
             "roughness": 0.93
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
           }
         },
         "errorMeters": 1.2
@@ -183,10 +212,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 78,
-    "vertices": 162,
-    "materials": 3,
-    "bytes": 9188,
-    "sha256": "sha256:b54b12db7797b18ea4ca8808ab34f6bfe7041ac6a49471250490e0f9cf060605"
+    "triangles": 211,
+    "vertices": 459,
+    "materials": 4,
+    "bytes": 21824,
+    "sha256": "sha256:8483d0f86ec95c230035d787470e4d50de1d0a656db329e1c98617c9a4909665"
   }
 }

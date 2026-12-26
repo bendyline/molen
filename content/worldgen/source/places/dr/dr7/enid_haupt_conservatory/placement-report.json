@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.enid_haupt_conservatory",
+  "inputHash": "sha256:eff5be052bcca001dbd7916dff6edc2787f8911d1bfe1090da6230c5bbd1926d",
+  "sourceHash": "sha256:5ef749a00ea2d8b9bbf15056cc3eca749b7cf1a8953c4f256a9725b9947c0f9a",
+  "runtimeHash": "sha256:3047ccd5fa48ea582a0c107c0ef2edf31115a13d88d5b1c4a724e6a3e224cadf",
+  "placementHash": "sha256:3950e1b348d4769e4fbbab34ec32c2b7bba192d39fac42d1dd9fcb5ed093aa2e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "enid.haupt.conservatory",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "enid.haupt.conservatory",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 122.2,
+    "baseElevation": 31.63,
+    "groundAtAnchor": 31.67,
+    "siteGrades": [],
+    "planM2": 4678,
+    "footprint": {
+      "mappedIdentity": "way/284835739",
+      "overlapIoU": 0.918,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/284835739",
+          "id": 35184656924571,
+          "areaM2": 4290,
+          "covered": 1
+        },
+        {
+          "osm": "way/333933247",
+          "id": 35184706022079,
+          "areaM2": 640,
+          "covered": 1
+        },
+        {
+          "osm": "way/334960333",
+          "id": 35184707049165,
+          "areaM2": 536,
+          "covered": 1
+        },
+        {
+          "osm": "way/334959164",
+          "id": 35184707047996,
+          "areaM2": 533,
+          "covered": 1
+        },
+        {
+          "osm": "way/334963049",
+          "id": 35184707051881,
+          "areaM2": 319,
+          "covered": 1
+        },
+        {
+          "osm": "way/334963115",
+          "id": 35184707051947,
+          "areaM2": 315,
+          "covered": 1
+        },
+        {
+          "osm": "way/334961620",
+          "id": 35184707050452,
+          "areaM2": 287,
+          "covered": 1
+        },
+        {
+          "osm": "way/334961377",
+          "id": 35184707050209,
+          "areaM2": 281,
+          "covered": 1
+        },
+        {
+          "osm": "way/334959161",
+          "id": 35184707047993,
+          "areaM2": 217,
+          "covered": 1
+        },
+        {
+          "osm": "way/334961621",
+          "id": 35184707050453,
+          "areaM2": 215,
+          "covered": 1
+        },
+        {
+          "osm": "way/334963825",
+          "id": 35184707052657,
+          "areaM2": 195,
+          "covered": 1
+        },
+        {
+          "osm": "way/334963826",
+          "id": 35184707052658,
+          "areaM2": 189,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184525097062,
+        "osm": "way/153008230",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.85,
+      "gapP95": -0.92,
+      "gapMax": -0.65,
+      "zeroMin": -0.93,
+      "zeroP50": 0.15,
+      "zeroMax": 1.35,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 31.63,
+      "groundAtAnchor": 31.51,
+      "gapP50": -1.72,
+      "gapMax": -0.46,
+      "zeroMin": -0.86,
+      "zeroP50": 0.28,
+      "zeroMax": 1.54,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All eleven houses, the side porches and the service rooms lie on the mapped outline of way 284835739; the overlap is 0.918 and only the lawn porch and its step stand out in front. Both pools stay free, the mapped building is replaced and nothing generic is left. The tool counts three meters of the garden footway 153008230 inside the outline; no street is touched. The stone base goes 2.0 m down and reaches at least 0.46 m into the ground on both terrains. The ground lies up to 0.93 m above the floor at one end, which stays below the window sills."
+}

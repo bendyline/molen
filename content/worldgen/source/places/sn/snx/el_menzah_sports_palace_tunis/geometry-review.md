@@ -1,16 +1,7 @@
-# Palais des Sports d’El Menzah geometry review
+# Palais des Sports d'El Menzah geometry review
 
-Reviewed December 2, 2026. Both shared-material WebGL views show the pale circular shell, strong rim, glass drum and inclined structural legs. The front entrance, landing and shallow stair remain visible as distinct masses. The dome height remains a photo-scaled estimate. The indoor hall stays separate from the outdoor stadium reconstruction, and the exact venue grade and path clearances await native evidence.
+2026-12-24. The first draft was a round drum of 116 m with a dome of 110 m and 30 thin props. The recipe was written again: the mapped podium, a spherical shell of 70 m on 32 bent legs that stand on a circle of 80 m, and the glass wall behind them.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 732 |
-| District | 1,740 |
-| Street | 2,844 |
-| Closeup | 3,276 |
+Compared part by part with the open photographs: the scalloped edge and its gutter, the bend and the ring of the legs, the haunched beams, the glass wall, the railings, the stair and sign of the front, the recessed ground floor with piers, and the corner ramps.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Occupied arena building W105557854. Confirm the circular periphery against surveyed footprint and grade, and verify entry orientation and neighboring stadium clearance. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:0fba371686a1e1f3771a1baacc01852f5acdd45dfeb1b3c694cc5c10f00af8b3`.
+The street level keeps every leg, beam and rail line with fewer panes. The district level keeps the legs, the ring and the podium. The skyline level keeps the dome, every second leg and the podium with its ramps.

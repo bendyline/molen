@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_units_3_4_turbine_service_wings",
+  "inputHash": "sha256:ca093c1fbc7a293711d3498dc1fad0b1129aa6da1d523d8f95fd2e19e5ae5de0",
+  "sourceHash": "sha256:03425e5f0e15fc18ca02dca72df45cbdcda16d25caba812b8a48b025d9b892e7",
+  "runtimeHash": "sha256:b42df508d6eab99160458ef3670b778fd33f8ea59bd0f1063e7132d7f6580daa",
+  "placementHash": "sha256:71f2fcf0aae65ae96e64eaa72114240c8aa5c7174f17150bb79d38596bea9b6b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-units-3-4-turbine-service-wings",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-units-3-4-turbine-service-wings",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 10,
+    "groundAtAnchor": 9.91,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 7576,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/743332913",
+          "id": 35185115421745,
+          "areaM2": 2812,
+          "covered": 0.31
+        },
+        {
+          "osm": "way/915666707",
+          "id": 35185287755539,
+          "areaM2": 3210,
+          "covered": 0.09
+        },
+        {
+          "osm": "way/103924987",
+          "id": 35184476013819,
+          "areaM2": 5246,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/915666706",
+          "id": 35185287755538,
+          "areaM2": 3809,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.23,
+      "gapP95": -0.65,
+      "gapMax": -0.59,
+      "zeroMin": -0.62,
+      "zeroP50": -0.03,
+      "zeroMax": 0.61,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10,
+      "groundAtAnchor": 9.91,
+      "gapP50": -1.23,
+      "gapMax": -0.59,
+      "zeroMin": -0.62,
+      "zeroP50": -0.03,
+      "zeroMax": 0.61,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Original explicit Unit3 turbine GERSa4ed892d-a661-412a-8cc4-ea0e304b8388 /OSMw103924987@6 and inferred Unit4 GERS2416fa45-f3f7-4906-859c-6ad68cb95c98 /OSMw915666706@1 retained. The full native western mainhall edges are exactly shared by the new bands; far west edges are estimated from source eastern high-hall context and written67.6m major EW width. Added sides are not source mapped groundcorners. Original127.15/105.15m NS dimensions check the unchanged native spans within2m. Anchor [141.0335474,37.420432700000006],heading0;8m plan/registration and3degree heading uncertainty. Own512m129x129field/16641values/fourrawtiles/datum9.1448m fixed before floor.25/roof17.15. Personally inspected the original unmasked field. Rising terrain buries most foundations, entries and much of the low walls, leaving roof bands and upper sidewalls visible; the front/right toe has a narrow pale exposed edge. A strong coastal void/hummock artifact is visible in front of the wings. The field minimum -201.0052 m is a source artifact, not verified bathymetry. Original field/frame/floor/roof sections remain unchanged; historic vertical tie is unverified. Update of 24 December 2026: the walls that rising ground had buried are free. On the corrected yard (GSI DEM5A), at 10.0 m, both wings share the level of the halls: zero 0.62 m under to 0.61 m above the ground, foundation 0.59 m or more in it. The plan shows the two bands filling the space between the reactor buildings and the west edges of the halls. They have no mapped building of their own and replace none; the parts of ways 743332913 and 915666707 they cover are removed by the reactor buildings."
+}

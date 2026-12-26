@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hotel_ivoire_abidjan",
+  "inputHash": "sha256:e9e94f184c1948a189e42dfcb85a5aa790e675e5e68d26045964d4691dfdf62d",
+  "sourceHash": "sha256:35d4970b68215083d115a4ecb3ee135280721405c2d4745f964c41d60920b3c2",
+  "runtimeHash": "sha256:36e4229e9c179e22a99ef53917ec2eb1d9edd498b81e8077fc2952b77d4072e7",
+  "placementHash": "sha256:d02139a3cf93bbbbe8710bba91d1c7c81d9e914741bb69c6beee6f2e0beca5dc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hotel.ivoire.abidjan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hotel.ivoire.abidjan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -8.1,
+    "baseElevation": 30.5,
+    "groundAtAnchor": 27.25,
+    "siteGrades": [
+      "Hôtel Ivoire, Abidjan, terrace, pools and lawn"
+    ],
+    "planM2": 13277,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.933,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/429058299",
+          "id": 35184801147131,
+          "areaM2": 12386,
+          "covered": 1
+        },
+        {
+          "osm": "way/326262030",
+          "id": 35184698350862,
+          "areaM2": 9882,
+          "covered": 1
+        },
+        {
+          "osm": "way/326261982",
+          "id": 35184698350814,
+          "areaM2": 1728,
+          "covered": 1
+        },
+        {
+          "osm": "way/429058295",
+          "id": 35184801147127,
+          "areaM2": 1624,
+          "covered": 1
+        },
+        {
+          "osm": "way/326261974",
+          "id": 35184698350806,
+          "areaM2": 532,
+          "covered": 1
+        },
+        {
+          "osm": "way/429058296",
+          "id": 35184801147128,
+          "areaM2": 391,
+          "covered": 1
+        },
+        {
+          "osm": "way/94483551",
+          "id": 35184466572383,
+          "areaM2": 257,
+          "covered": 1
+        },
+        {
+          "osm": "way/429058294",
+          "id": 35184801147126,
+          "areaM2": 122,
+          "covered": 1
+        },
+        {
+          "osm": "way/94483553",
+          "id": 35184466572385,
+          "areaM2": 3444,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/756640640",
+          "id": 35185128729472,
+          "areaM2": 374,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184466572386,
+        "osm": "way/94483554",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 18
+      },
+      {
+        "id": 35184698338120,
+        "osm": "way/326249288",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 328
+      },
+      {
+        "id": 35184698350902,
+        "osm": "way/326262070",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35185129379574,
+        "osm": "way/757290742",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.52,
+      "gapP95": 3.8,
+      "gapMax": 4.58,
+      "zeroMin": -2.64,
+      "zeroP50": 0.17,
+      "zeroMax": 4.1,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 30.5,
+      "groundAtAnchor": 27.25,
+      "gapP50": -6.52,
+      "gapMax": 4.58,
+      "zeroMin": -2.64,
+      "zeroP50": 0.17,
+      "zeroMax": 4.1,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "The plan drawing shows tower, slab and podium on the mapped outline of way 429058299 with an overlap of 0.933, unchanged by this rebuild. The podium foot lies in the ground on both terrains, half of the rim 6.5 m deep. Red dots, 6 percent of the rim and at most 4.6 m, lie only under the entrance roof, the covered way and the pool house, which stand on posts that reach the ground. The map draws a footway through the length of the podium and the end of the drive under the entrance roof; the first is hidden inside the building. The mapped pools south of the podium stay outside the model."
+}

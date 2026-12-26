@@ -6,36 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 7.006629,
-    "latitude": 4.8321844
+    "longitude": 7.0118665,
+    "latitude": 4.8367773
   },
-  "visualBrief": "Two connected steel hexagonal frames with timber obstacle bays, layered rope routes and an elevated viewing platform.",
+  "visualBrief": "Two hexagons of tall gray steel poles share an edge and carry three storeys of hanging steps, planks and tyres, with small hexagonal stands on every pole. A wide hexagonal deck with a railing covers one of them, and an outside stair with two landings climbs to it. A yellow rickshaw and a blue boat hang among the obstacles.",
   "size": [
-    33.44083786010742,
-    15.370000004768372,
-    21.137141227722168
+    25.03675651550293,
+    17.050000429153442,
+    14.699999809265137
   ],
   "actualBounds": {
     "min": [
-      -16.72041893005371,
-      -0.3700000047683716,
-      -10.057141304016113
+      -11.648041725158691,
+      -2.200000047683716,
+      -7.449999809265137
     ],
     "max": [
-      16.72041893005371,
-      15,
-      11.079999923706055
+      13.388714790344238,
+      14.850000381469727,
+      7.25
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X joins the two hexagonal centers; +Z faces the nominal stair approach",
+    "front": "+X runs from the open hexagon to the deck, +Z faces the park road",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "Manufacturer KristallTurm labels its 12-pole example as Pleasure Park, Port Harcourt. The 12-pole product is two interconnected seven-pole structures, with 3-level configuration spanning roughly 32 × 20 m and 15 m in height.",
-    "The published site photograph shows multiple elevated timber routes and rope obstacles, a large polygonal observation platform and a lower access stair.",
-    "The park’s commissioning account confirms a dedicated climbing tower."
+    "The manufacturer names the course as its 12-pole type and gives 15 m as the height of a three-storey course.",
+    "Photographs of 2021 and 2022 show two hexagons side by side with one deck on top."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -46,7 +45,7 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "wall",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -56,70 +55,75 @@
     }
   ],
   "referencePages": [
-    "https://www.kristallturm.de/wp-content/uploads/EN__Brochure_High-rope-course_2.edition_LR.pdf#page=12",
-    "https://www.kristallturm.com/wp-content/uploads/2020/12/KT_Brochure_2019_Online-Katalog_IT_LR.pdf#page=22",
-    "https://puoreports.ng/2017/05/29/rivers-state-government-unveils-por/",
-    "https://en.wikipedia.org/wiki/Port_Harcourt_Pleasure_Park"
+    "https://commons.wikimedia.org/wiki/File:Pleasure_Park,_Port_Harcourt,_Rivers_state7.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pleasure_Park,_Port_Harcourt,_Rivers_state6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pleasure_Park,_Port_Harcourt,_Rivers_state.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pleasure_park_port_harcourt_06.jpg",
+    "https://www.openstreetmap.org/relation/10577020"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      7.006629,
-      4.8321844
+      7.0118665,
+      4.8367773
     ],
-    "heading": 0,
+    "heading": 0.377,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Port_Harcourt_Pleasure_Park",
-    "orientationPolicy": "approximate-visualization",
-    "note": "This draft is anchored to the named Pleasure Park area. The ropes structure is confirmed there visually and by the manufacturer, while its exact position inside the park, support grades and stair azimuth still require a georeferenced outline."
+    "source": "https://www.openstreetmap.org/relation/10577020",
+    "note": "The course is not mapped. Photographs place it in the southern corner of the park, between the fence and the path; see reference-rights/open-review.md for the rule and its error."
+  },
+  "mediumFiContext": {
+    "scale": 1,
+    "groundY": 0
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior-only rendering preserves the photographed silhouette and indicative platforms. Individual obstacles, materials, exact support locations and dimensions are visualization estimates."
+    "Exterior preview. Pole spacing and storeys are measured in photographs against the published height.",
+    "The order of the obstacles is a pattern. The inflatable slide beside the course is not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "twin-frames-and-observation-deck",
+      "name": "from-the-park-road",
       "position": [
-        31,
-        21,
-        36
+        52,
+        3,
+        18
       ],
       "lookAt": [
-        0,
-        6.7,
+        2,
+        7.5,
         0
       ],
-      "fov": 51
+      "fov": 36
     },
     {
-      "name": "platforms-and-lattice",
+      "name": "obstacles-and-deck",
       "position": [
-        -22,
-        9.6,
-        21
+        -13,
+        2.5,
+        19
       ],
       "lookAt": [
-        -2,
-        8,
+        1,
+        8.5,
         0
       ],
       "fov": 58
     },
     {
-      "name": "hexagonal-overhead",
+      "name": "from-above",
       "position": [
-        -32,
-        39,
-        -35
+        -22,
+        27,
+        -26
       ],
       "lookAt": [
         0,
         6,
         0
       ],
-      "fov": 53
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -131,23 +135,23 @@
       "footing": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.88
+        "roughness": 0.9
       },
       "pole": {
         "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.72
+        "roughness": 0.6
       },
       "board": {
-        "slot": "wall",
+        "slot": "roof",
         "graph": "wood_plain",
-        "roughness": 0.8
+        "roughness": 0.85
       },
       "cable": {
         "slot": "trim",
-        "localRef": "palette:#59574d",
-        "name": "Ropes and rail wires",
-        "roughness": 0.77
+        "localRef": "palette:#ffffff",
+        "name": "ropes and painted parts",
+        "roughness": 0.75
       }
     },
     "authoredLevels": {
@@ -157,23 +161,23 @@
           "footing": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "pole": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.72
+            "roughness": 0.6
           },
           "board": {
-            "slot": "wall",
+            "slot": "roof",
             "graph": "wood_plain",
-            "roughness": 0.8
+            "roughness": 0.85
           },
           "cable": {
             "slot": "trim",
-            "localRef": "palette:#59574d",
-            "name": "Ropes and rail wires",
-            "roughness": 0.77
+            "localRef": "palette:#ffffff",
+            "name": "ropes and painted parts",
+            "roughness": 0.75
           }
         },
         "errorMeters": 2.2
@@ -184,23 +188,23 @@
           "footing": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "pole": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.72
+            "roughness": 0.6
           },
           "board": {
-            "slot": "wall",
+            "slot": "roof",
             "graph": "wood_plain",
-            "roughness": 0.8
+            "roughness": 0.85
           },
           "cable": {
             "slot": "trim",
-            "localRef": "palette:#59574d",
-            "name": "Ropes and rail wires",
-            "roughness": 0.77
+            "localRef": "palette:#ffffff",
+            "name": "ropes and painted parts",
+            "roughness": 0.75
           }
         },
         "errorMeters": 1.2
@@ -211,10 +215,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 11036,
-    "vertices": 23892,
+    "triangles": 15992,
+    "vertices": 31814,
     "materials": 4,
-    "bytes": 995340,
-    "sha256": "sha256:798ed3f2ac5ad87a60adc91ac069c2942d07a1f34336bfb3db3503942b4f59e6"
+    "bytes": 1340012,
+    "sha256": "sha256:b69ab7ff801157b3a551b3586d101eac538b5fdbaa0ae5b5235aca97e62d7df8"
   }
 }

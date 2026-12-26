@@ -39,6 +39,43 @@
       "watchtowerWidth": 2.7,
       "watchtowerWall": 0.48,
       "foundationBottom": -0.42
+    },
+    "siteLevels": {
+      "note": "Lifts in metres above the gate floor (parameters.floorY), which stands for 18.25 m in the Australian Height Datum. The lidar model shows the cell blocks, the hall and the kitchen on level ground at 19.3 to 19.5 m, the gate at 18.2 m and the south-east yard falling to 15 m; the photographs show the wall top following that slope.",
+      "cells": 1.15,
+      "mess": 1.15,
+      "kitchen": 1.05,
+      "coveredWalk": 1.05,
+      "northShelter": 0.5,
+      "support": 0.35,
+      "ruin": {
+        "x": [
+          -0.7,
+          14.9
+        ],
+        "lift": [
+          -0.35,
+          -1.95
+        ]
+      },
+      "wall": [
+        -0.25,
+        -0.95,
+        -2.85,
+        -3.15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.2,
+        1.15,
+        1.05,
+        -0.25
+      ],
+      "wallFoundation": -3.4,
+      "buildingFoundation": -1.6
     }
   },
   "nativeIdentity": {
@@ -98,25 +135,17 @@
     "terrain-acquisition-envelope.json"
   ],
   "terrainFrozenBeforeGeometry": {
-    "gridHash": "sha256:d2ac2f5dcbef38c56550508236d0f9ada8c06eba05f2af86c7535f6ec842d83b",
-    "heightfieldHash": "sha256:0f1a19f1046b4562f8ce68a94b4c2c62757e0b1b509b98cda934eeab0d7cd516",
-    "descriptorHash": "sha256:39e951a3268857765556e34020a8a58e3b3cb96ad9b05bcab081eacd52c60e41",
-    "rawTiles": [
-      {
-        "path": "terrain-sources/terrarium-15-30316-19341.png",
-        "hash": "sha256:3a2616c9baca844c324811a42047bbbb079aca982eebe386c00a563a3c0cad48"
-      }
-    ],
+    "gridHash": "sha256:b852239cc3a36fa6ea03929b8ca8d3dfbad2480f14042977407b67235844dc97",
+    "heightfieldHash": "sha256:d735f54b5ecff5caea9e12265094cde2c88fd1d79ef33fa6bc7b884a8e7a218b",
+    "descriptorHash": "sha256:5242c21a7967820ed3fc52bd78abac9daff1a539b0baed2326b7dd0c8e0e8f4d",
     "samples": 16641,
-    "datum": 12.0236,
+    "datum": 14.614,
     "anchor": [
       153.07018485,
       -30.877328300000002
     ],
     "heading": 0,
-    "independent": true,
-    "frozenBeforeFloorsAndSections": true,
-    "noFittingFlatteningReframingOrLaterRaise": true
+    "source": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer"
   },
   "category": "roofless-granite-prison-compound",
   "floorReference": {
@@ -124,18 +153,11 @@
       60,
       -15
     ],
-    "sampledOriginalFieldRelativeY": 3.636,
-    "sourceDatum": 12.0236,
-    "chosenBeforeGeometry": true,
-    "basis": "Once-only bilinear sample of frozen original field east of native gate BEFORE every wall/floor/roof/tower/ruin section and geometry. Provider pixels are not surveyed gate/courtyard levels. No later fitting/reframing/floorretune/modelraise."
+    "elevationAhd": 18.25,
+    "basis": "Threshold of the east gate, 0.05 m above the level ground before it (18.2 m) in the Geoscience Australia 5 m lidar elevation model (CC BY 4.0), read on 2026-12-25. It replaces a sample of the Terrarium elevation (15.66 m), which lay 2.6 m too low."
   },
   "sourceFieldLimitations": {
-    "originalAbsoluteRangeMeters": [
-      -191.5449,
-      20
-    ],
-    "sourceFieldReplaced": false,
-    "note": "Extreme negative original coastal/urban DEM samples are not accepted archaeological levels, surveyed terrain or bathymetry. Raw field and every tile byte retained unchanged; exact contact unresolved."
+    "note": "The lidar model has 5 m cells. It fixes the levels of the yards to a few decimetres; steps, footings and the exact foot of each wall stay estimates."
   },
-  "sectionBasis": "Whole original native prison wall/physical components/roofless voids, fixed nativebboxanchor/heading0/+Xeast+Zsouth preserved. Original400m129x12916641sample/one rawtile/SW12.0236m provider-relative datum frozen BEFORE every floor/section/geometry choice. Once-only eastgate originalfield sample givesfloor3.636m, fixed before geometry; no fit/flatten/reacquire/reframe/raise. Native MessHall7m height is explicitly estimated. Original creatorCC0 photo-based sections: wall4.65m/.72thick; roofless cells7.05m/.48walls/two storeys3.25floor/16simplifiedcellsperrow; messwall6.7/gable8.05/3realarchvoids; gateeave7.05/steppedpediment8.7/4.3mwide5mhigharch; connectedquarters4.5-5.45; kitchen3.15-4.35 and mapped coveredwalk/northshelter2.9-3.75; southeastsupport2.75-3.65; native southern supportoutline retained aslow.48m archaeology, not reconstructed hospital. Four original inferred2.7msquarewatchtowers at nativewallturns11/0/8/3 withopenparapets4.55-7m; precise footprint/count/height/alteration unsurveyed. Exterior window/cell/bar/gable/course/rubble census/currentfinish/hiddenroofsections and precise ground/archaeological contact are original bounded estimates. No whole-yard floor, restored roofs over ruined cells, vanished barracks, campground/breakwater/memorial/signart/sourcepixels. Original coastalfield negativeoutliers retained, not artificialgroundfit; geographicpreview/replaceFootprintfalse."
+  "sectionBasis": "Whole original native prison wall/physical components/roofless voids, fixed nativebboxanchor/heading0/+Xeast+Zsouth preserved. Levels follow the Geoscience Australia 5 m lidar elevation model (CC BY 4.0), read on 2026-12-25: gate floor 18.25 m, cell blocks and hall 19.4 m, wall base from 19.45 m in the north-west to 15.1 m in the south-east. Native MessHall7m height is explicitly estimated. Original creatorCC0 photo-based sections: wall4.65m/.72thick; roofless cells7.05m/.48walls/two storeys3.25floor/16simplifiedcellsperrow; messwall6.7/gable8.05/3realarchvoids; gateeave7.05/steppedpediment8.7/4.3mwide5mhigharch; connectedquarters4.5-5.45; kitchen3.15-4.35 and mapped coveredwalk/northshelter2.9-3.75; southeastsupport2.75-3.65; native southern supportoutline retained aslow.48m archaeology, not reconstructed hospital. Four original inferred2.7msquarewatchtowers at nativewallturns11/0/8/3 withopenparapets4.55-7m; precise footprint/count/height/alteration unsurveyed. Exterior window/cell/bar/gable/course/rubble census/currentfinish/hiddenroofsections and precise ground/archaeological contact are original bounded estimates. No whole-yard floor, restored roofs over ruined cells, vanished barracks, campground/breakwater/memorial/signart/sourcepixels. Geographic preview; the model replaces the mapped buildings."
 }

@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.corpus_christi_cathedral_port_harcourt",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1f8a1be7a4dc559aec941c20b981ea3f3ef404b7f4585e0fa49f549b35ac99ad",
+  "sourceHash": "sha256:b567e7e4cea4f4f9d8e624ffc2dba98da603a2bf2050cfe6cee8314d63aec456",
+  "runtimeHash": "sha256:e36eeed13fa0f2d83b4cb3d22c39b347460defc086cfb3f578bac1b9806092dc",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a3039db92e0f67175faa30daa535c045804e06362c754fdba014e35a25e005c8",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-as-photographed.png",
+      "shots/porch-and-steps.png",
+      "shots/window-side-and-gallery.png",
+      "shots/rear-and-right-wing.png",
+      "shots/roof-and-plan.png"
+    ],
+    "notes": "A broad cream hall with a low gable, side walls that lean inwards and a wide white hood running down to a deep square porch. Brown window fields with white uprights fill the long sides, and the small chapel with its sloping tiled roof stands beside the porch. The turntable shows no open side and no flicker."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5039c3bbbedece1a1f7fbf5d99151cde1f0255b7b6228700db403b3f32cd8823",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-as-photographed.png",
+      "shots/shared/porch-and-steps.png",
+      "shots/shared/window-side-and-gallery.png",
+      "shots/shared/rear-and-right-wing.png",
+      "shots/shared/roof-and-plan.png"
+    ],
+    "notes": "Shared materials give cream stucco, a grey ribbed roof, brown window panels, brown posts and step edges and a stone-patterned chapel roof that stay apart in sun and shade."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:548d22173880279367c0ad34ca62ae8343df05687d8f53c5c108ac4d8eba6d4c",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-as-photographed.png",
+      "medium-fi/porch-and-steps.png",
+      "medium-fi/window-side-and-gallery.png",
+      "medium-fi/rear-and-right-wing.png",
+      "medium-fi/roof-and-plan.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "All medium-fidelity frames were looked at. The nearest two levels are alike; the district level drops some posts and window joints; the skyline level keeps hall, hood, porch and window band, so no jump shows at a level change."
+  },
+  "captureReportHash": "sha256:a3039db92e0f67175faa30daa535c045804e06362c754fdba014e35a25e005c8",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The cathedral hall with its porch, steps, side gallery, small chapel and low right wing. The higher building joined on the right, railings, plants, signs and the parking are left out.",
+    "notes": "Drawn from the solved camera, the model lies over the only open photograph within a few pixels for hall, porch, gallery, chapel and right wing. The right long side is a mirror of the photographed left one, the rear wall is plain, and the depth of the right wing is estimated."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One openly licensed photograph of 2025 on Wikimedia Commons, OpenStreetMap way 665790934 with the service roads around it, and the text of the English Wikipedia article, all listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4b3df7d11740b68fa1b890ae287ffe648d548a2b830036c72046fbcdddeb387c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:89c113ed508fd6ca933d5ca3afc558f62828c396a0fa7cd825c98351ed06a986",
+        "bytes": 23628,
+        "gzipBytes": 5218,
+        "triangles": 195,
+        "cpuBytes": 16400,
+        "gpuBytes": 16400,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:d6207119b906f9171187686dff9cbcd55b32afe44510f75bbf702e02f13cc874",
+        "bytes": 52556,
+        "gzipBytes": 10396,
+        "triangles": 519,
+        "cpuBytes": 45272,
+        "gpuBytes": 45272,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:082623944daa00838880c65ab5c753ac939c621ae6a29222fbca669a7fad72e5",
+        "bytes": 63628,
+        "gzipBytes": 12676,
+        "triangles": 641,
+        "cpuBytes": 56336,
+        "gpuBytes": 56336,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d4170e2fbf75c866315a2d00fa2807f12c647afad548a5b1684c5259c956ff19",
+        "bytes": 80336,
+        "gzipBytes": 16392,
+        "triangles": 641,
+        "cpuBytes": 76920,
+        "gpuBytes": 76920,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-as-photographed.png, medium-fi/porch-and-steps.png, medium-fi/window-side-and-gallery.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "Steps and porch floor are partly covered by terrain until the site has a ground correction.",
+    "The right long side and the rear wall are not photographed.",
+    "The higher building joined on the right is left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1f8a1be7a4dc559aec941c20b981ea3f3ef404b7f4585e0fa49f549b35ac99ad",
+    "sourceHash": "sha256:b567e7e4cea4f4f9d8e624ffc2dba98da603a2bf2050cfe6cee8314d63aec456",
+    "runtimeHash": "sha256:e36eeed13fa0f2d83b4cb3d22c39b347460defc086cfb3f578bac1b9806092dc",
+    "placementHash": "sha256:afaaa0604e3bf5e2d71c5ae0dcf187abf92d524c5397c962484bf6e7b287977e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "corpus.christi.cathedral.port.harcourt",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:152be60b690295b50e51b3604619b4236a38309feda519de06ad9658ffb23d4d",
+    "notes": "Position and direction follow the mapped hall; its long sides, its length and the distance to the mapped road in front agree with the photograph. The one mapped building is replaced and no road crosses the model. On the new site grade the ground lies level just under the paving, 0.8 to 0.9 m below the porch floor, on both terrains, so the steps, the porch and the garden walls stand free; before, the ground stood up to 1.6 m over the front steps and fell to 3.3 m above sea level at the southwest corner. The walls reach at least 2.8 m into the ground. The height of 6.25 m comes from open bare-ground data corrected with satellite laser heights nearby, not from a measurement at the site."
+  }
+}

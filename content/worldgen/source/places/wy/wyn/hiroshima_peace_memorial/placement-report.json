@@ -1,0 +1,123 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hiroshima_peace_memorial",
+  "inputHash": "sha256:4906298a4f80124a094654189899ebec7c932b2ffca275bac0a7dd1a887398bc",
+  "sourceHash": "sha256:ee7f5e3366b14a08bff474e61be555de3af8605dc0c8a332dcce0a1568d777e2",
+  "runtimeHash": "sha256:3c9a1005c6220b89beebafd1bc1a77c951a6d385c7646901114342d9894e7da9",
+  "placementHash": "sha256:73e81d68477a0ed994d8b4d3ac4e334fe425041a58e1016c95f9d5cb7ca1d9ed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hiroshima-peace-memorial",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hiroshima-peace-memorial",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -77.9,
+    "baseElevation": 2.29,
+    "groundAtAnchor": 2.97,
+    "siteGrades": [],
+    "planM2": 317,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.41,
+      "modelOutsideMapped": 0.44,
+      "centroidOffsetM": 6.3,
+      "buildings": [
+        {
+          "osm": "relation/1506282",
+          "id": 52776559639530,
+          "areaM2": 289,
+          "covered": 0.6
+        },
+        {
+          "osm": "way/1431530183",
+          "id": 35185803619015,
+          "areaM2": 77,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/1431530189",
+          "id": 35185803619021,
+          "areaM2": 163,
+          "covered": 0.4
+        },
+        {
+          "osm": "relation/19626967",
+          "id": 52776577760215,
+          "areaM2": 40,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/1431530192",
+          "id": 35185803619024,
+          "areaM2": 15,
+          "covered": 0.87
+        },
+        {
+          "osm": "way/1431530186",
+          "id": 35185803619018,
+          "areaM2": 8,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/1431530191",
+          "id": 35185803619023,
+          "areaM2": 6,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1431530185",
+          "id": 35185803619017,
+          "areaM2": 6,
+          "covered": 0.85
+        },
+        {
+          "osm": "way/1431530190",
+          "id": 35185803619022,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1431530188",
+          "id": 35185803619020,
+          "areaM2": 4,
+          "covered": 0.93
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -0.93,
+      "gapMax": 0.97,
+      "zeroMin": -2.26,
+      "zeroP50": -0.8,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1.88,
+      "groundAtAnchor": 2.43,
+      "gapP50": -1.46,
+      "gapMax": 1.18,
+      "zeroMin": -1.96,
+      "zeroP50": -0.66,
+      "zeroMax": -0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The setting takes away the mapped ruin: the outline (relation 1506282, 289 m2) and its eleven parts, among them the dome (way 1431530183), the drum (relation 19626967) and the low northeast room (way 1431530189). Everything lies inside the outer walls of the model, which follow the mapped walls all round. The overlap of only 0.41 and the 115 and 98 m2 shown as outside are the open rooms between the thin walls: the ruin has no roofs, and the model leaves them open as they are. Without the setting a block of 19.5 m would fill the ruin. The walls stand in the ground everywhere, level with it at the river front and up to 2.3 m deep at the southeast corner of the rear wall; the footing reaches 0.85 m down. The two marks inside are steel braces between the walls, whose undersides are up to 1 m over the ground. The open GSI ground model has 4.2 to 4.6 m round the ruin, the drawn base is 2.3 m."
+}

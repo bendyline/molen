@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.port_alberni_mill",
+  "inputHash": "sha256:67698b3fb1a170ef84c93ee69007aa6410e885d5a5d94399b451711a7deba9d5",
+  "sourceHash": "sha256:8248070327e9a9d189f5f8fe7c26a5b2f8d93cfc4f97e97e6063ca9ebd3e3917",
+  "runtimeHash": "sha256:00dfda4004858b6125360fdfae5ba435edf2164c0a0ac4956478cfbb37e26a4f",
+  "placementHash": "sha256:33ea8664c7779795276f518c992005558fe56e71efa07966144b077f99950d75",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "port-alberni-mill",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "port-alberni-mill",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 2,
+    "baseElevation": 9.99,
+    "groundAtAnchor": 9.03,
+    "siteGrades": [],
+    "planM2": 59621,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.938,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 5.1,
+      "buildings": [
+        {
+          "osm": "way/156416295",
+          "id": 35184528505127,
+          "areaM2": 47332,
+          "covered": 1
+        },
+        {
+          "osm": "way/1272658697",
+          "id": 35185644747529,
+          "areaM2": 6180,
+          "covered": 1
+        },
+        {
+          "osm": "way/1272658698",
+          "id": 35185644747530,
+          "areaM2": 2404,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.32,
+      "gapP95": -2.02,
+      "gapMax": 12.8,
+      "zeroMin": 0,
+      "zeroP50": 1.98,
+      "zeroMax": 4.34,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.17,
+      "groundAtAnchor": 8.92,
+      "gapP50": -4.13,
+      "gapMax": 13.33,
+      "zeroMin": -0.03,
+      "zeroP50": 2.17,
+      "zeroMax": 5.1,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The long shed and the two blocks west of it follow ways 156416295, 1272658697 and 1272658698 (overlap 0.94); these three now go, and nothing mapped is left inside. The office building to the south-west, the sheds and the houses along the road to the east stay, and no road crosses the plan. The overlap is below 1 because of the tanks and pipes between the blocks, which the map does not show; the red dots there are pipes carried 7 to 13 m above the yard. All walls end 2.0 m or more below the ground on the planet terrain and 1.2 m or more on the regional one. The model's zero lies about 2 m above the yard (4.3 m at the north tip, planet), so that much foundation wall shows; the true yard height was not surveyed."
+}

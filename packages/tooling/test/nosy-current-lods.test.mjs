@@ -90,8 +90,6 @@ it('preserves the historical source recipe while binding reviewed repair and an 
   expect(s.sourceGeometry.export).toBe('buildNosyReviewed');
   expect(p.anchor).toEqual([49.4600634, -18.0488027]);
   expect(p.heading).toBe(2.7);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.coordinateSpace).toBe('model-local-xz');
   expect(f.geometry.outline).toHaveLength(0);
   expect(f.geometry.point).toEqual([0, 0]);

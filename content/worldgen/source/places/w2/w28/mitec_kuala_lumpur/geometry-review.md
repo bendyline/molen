@@ -1,14 +1,14 @@
 # MITEC geometry review
 
-The exterior has three swept silver sleeves above recessed glazing, a light elongated roof, and a southwest curtain wall behind undulating bands. The rounded northern curtain and angled supports relate directly to the higher north entrance. The south visitor approach has a lower canopy and separate plaza. [Architect](https://rsp.design/project/malaysia-international-trade-and-exhibition-centre-mitec/) [Operator north and south entries](https://cdn.asp.events/CLIENT_Northsta_5B1737B2_5056_B733_83AD112B2FDD2BEF/sites/The-Meetings-Show-2020/media/libraries/exhibitor-sales-brochures/40107-MITEC-Introduction-PPT-English-Version-.pdf#page=6)
+The model was rebuilt on 2026-12-24. The earlier model had the glass front on the side toward MATRADE and the silver sleeves toward the park. Open photographs with MATRADE, the park basin and the courthouse in view show the opposite, and that the sleeves are the two ends of the roof itself.
 
-Six settled World Explorer views checked both doors, the southwest terrace, the eastern shell and operational decks, and two district views including the separate campus buildings. A repeated southwest view verified the short aluminum return joining the glass walls at the south corner. [Native placement review](native-placement-review.json)
+The main shell is one surface of flat silver facets from the north-west foot over a crest of 56 m to the south-east foot, where an arch 4 m high opens under it. Its plan follows the mapped roof, 286 by 101 m. The lower shell toward the park ends in a free tip over the north canopy and reaches the ground in the south-east; the one toward MATRADE reaches the ground at both ends. All three have a soffit 1.5 m deep and a pale rim.
 
-The two roof-lip control lines establish the pavilion orientation. The placed model replaces the single roof and its documented side and canopy pieces. The northwest basement loop, MATRADE properties, MITI properties, all water and transportation retain their mapped geometry. [Native archive](https://build.protomaps.com/20261208.pmtiles) [Bare-earth elevation](https://doi.org/10.5281/zenodo.15645631)
+| Level | Triangles | Budget |
+| --- | ---: | ---: |
+| skyline | 854 | 1,000 |
+| district | 2,806 | 4,000 |
+| street | 15,226 | 16,000 |
+| closeup | 30,500 | 64,000 |
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 884 | 1000 | 5 |
-| district | 3970 | 4000 | 5 |
-| street | 13762 | 16000 | 5 |
-| closeup | 35456 | 64000 | 5 |
+[Open review with sources and estimates](reference-rights/open-review.md) · [Native placement review of the earlier model](native-placement-review.json)

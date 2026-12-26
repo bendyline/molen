@@ -43,7 +43,7 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 22000);
+const { mesh, materials } = meshFor(buildMaster, 32000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const street = meshFor(buildStreet, 16000).mesh.triangleCount;
@@ -75,6 +75,7 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
+spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.street = { export: 'buildStreet', errorMeters: 1, surfaces };
 spec.mesh = {

@@ -193,6 +193,37 @@ function course(out, [a0, b0], [a1, b1], depth, tops, seed, level, pitchTarget =
     2,
     Math.round(Math.abs(span) / (level > 1 ? pitchTarget : pitchTarget * 1.6)),
   );
+  if (level === 0) {
+    // Preserve the full broken crest of each run as a low, closed stone ribbon.
+    // The vertices and stepped head heights use the same rule as the closer authored courses.
+    const stations = tops.map((top, i) => {
+      const t = i / (tops.length - 1);
+      const u = lerp(a0, a1, t), v = lerp(b0, b1, t);
+      const y = ground(u, v);
+      return { bottom: y - 0.15, top: y + top, u, v };
+    });
+    const edge = ({ u, v }, y, d) => P(u + (alongA ? 0 : d), y, v + (alongA ? d : 0));
+    const d = depth * 0.48;
+    const face = (a, b, c, d, color) => {
+      const points = alongA === (span > 0) ? [a, b, c, d] : [a, d, c, b];
+      quad4(out, 'rubble', ...points, color);
+    };
+    for (let i = 0; i < stations.length - 1; i++) {
+      const a = stations[i], b = stations[i + 1];
+      const p = edge(a, a.top, -d), q = edge(b, b.top, -d);
+      const r = edge(b, b.top, d), s = edge(a, a.top, d);
+      const p0 = edge(a, a.bottom, -d), q0 = edge(b, b.bottom, -d);
+      const r0 = edge(b, b.bottom, d), s0 = edge(a, a.bottom, d);
+      const c = mix(red, weather, 0.24 + detail(seed + i) * 0.42);
+      face(p, s, r, q, mix(c, moss, 0.26));
+      face(p0, p, q, q0, c);
+      face(r0, r, s, s0, c);
+      face(p0, q0, r0, s0, c);
+      if (i === 0) face(s0, s, p, p0, c);
+      if (i === stations.length - 2) face(q0, q, r, r0, c);
+    }
+    return;
+  }
   const pitch = span / n;
   for (let j = 0; j < n; j++) {
     const t = (j + 0.5) / n;
@@ -300,14 +331,14 @@ function pillars(out, level) {
 
 // Exposed reddish paving: portico slabs and patches of nave floor near the facade.
 function exposedSurface(out, level) {
-  if (!level) return;
   const patches = [
     [-row, row, -portico + 0.3, -0.4],
     [-row + 0.8, -1.2, 2.4, 5.1],
     [1.6, row - 0.9, 3.1, 7.2],
     [-1.8, 2.2, chancelLine + 1.2, chancelLine + 4.4],
   ];
-  const segments = level === 1 ? 2 : 4;
+  // The photographed terracotta paving remains legible from above at the outer detail level.
+  const segments = level < 2 ? 2 : 4;
   for (const [k, [left, right, a, b]] of patches.entries()) {
     const width = (right - left) / segments;
     for (let i = 0; i < segments; i++) {
@@ -329,7 +360,7 @@ function exposedSurface(out, level) {
       );
     }
   }
-  if (level === 1) return;
+  if (level < 2) return;
   // Scattered fallen stones, mostly along the wall lines.
   const count = level === 2 ? 30 : 46;
   for (let i = 0; i < count; i++) {

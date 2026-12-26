@@ -17,9 +17,16 @@ const dark = [0.12, 0.15, 0.16],
   glass = [0.38, 0.47, 0.5];
 const interval = 2.95,
   base = 16.5,
+  foot = -10.6,
   floors = 32,
   roofY = base + floors * interval;
 const tau = 2 * Math.PI;
+// Clear bands between the podium slabs.
+const shopFloors = [
+  [0.26, 4.65],
+  [4.89, 9.05],
+  [9.29, 13.45],
+];
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const area = (poly) =>
@@ -359,7 +366,7 @@ function rearFacade(out, detail) {
 function lift(out, detail) {
   const line = simplify(p.slice(109, 136), detail.tolerance),
     closed = [...line, line[0]];
-  slab(out, line, 0, roofY + 2.1, 'mosaic', white);
+  slab(out, line, foot, roofY + 2.1, 'mosaic', white);
   for (let f = 0; f <= floors; f += detail.rowStride)
     wall(out, closed, base + f * interval, base + f * interval + 0.075, 'metal', iron);
   if (detail.level !== 'skyline')
@@ -370,10 +377,26 @@ function lift(out, detail) {
 }
 function podium(out, plate, front, detail) {
   const far = detail.level === 'skyline' || detail.level === 'district';
-  if (far) slab(out, plate, 0.02, 14.12, 'concrete', gray);
-  else for (const y of [0.02, 4.65, 9.05, 13.45]) slab(out, plate, y, y + 0.24, 'concrete', gray);
+  if (far) slab(out, plate, foot, 14.12, 'concrete', gray);
+  else {
+    slab(out, plate, foot, 0.26, 'concrete', gray);
+    for (const y of [4.65, 9.05, 13.45]) slab(out, plate, y, y + 0.24, 'concrete', gray);
+  }
   // Reconstructed rear gallery glazing within the residential envelope; the wider site is separate.
-  if (!far) wall(out, simplify(rear, detail.rearTolerance), 0.26, 13.45, 'glass', glass);
+  if (!far)
+    for (const [y0, y1] of shopFloors)
+      wall(out, simplify(rear, detail.rearTolerance), y0, y1, 'glass', glass);
+  if (!far)
+    for (const [a, b] of [
+      [p[64], p[65]],
+      [p[197], p[0]],
+    ]) {
+      const w = dist(a, b);
+      rect(edge(out, a, b), 'mosaic', -w / 2, w / 2, 0.26, 13.69, 0, white);
+    }
+  // The dark shop interior behind the columns: no daylight passes between glass, fascia and slab.
+  if (!far)
+    wall(out, simplify(inward(front, 1.02), detail.rearTolerance), 0.26, 13.69, 'glass', dark);
   const bays = samples(front, detail.podiumBay);
   for (let i = 0; i < bays.length - 1; i++) {
     const o = edge(out, bays[i], bays[i + 1]),

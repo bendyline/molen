@@ -10,23 +10,23 @@
     "latitude": 52.51614135
   },
   "size": [
-    1475.7086791992188,
-    21.62000036239624,
-    4643.324462890625
+    1498.2555541992188,
+    22.170000791549683,
+    4712.454345703125
   ],
   "actualBounds": {
     "min": [
-      -738.871337890625,
-      -16.600000381469727,
-      -2322.244384765625
+      -760.8655395507812,
+      -21.200000762939453,
+      -2355.89111328125
     ],
     "max": [
-      736.8373413085938,
-      5.019999980926514,
-      2321.080078125
+      737.3900146484375,
+      0.9700000286102295,
+      2356.563232421875
     ]
   },
-  "visualBrief": "Whole original curved S-Bahn tunnel/17officialstation-tunnel envelopes/98complete750VDBrailpaths/bothsouthernbranches/all6externaltrackheads/6stationwidenings/intrinsicupper/sidingstubs. Full thinroof/floor/lining shell with hollowrailspace, actualmouths/rectangularframes, estimated3.8mstandard/7.04mjunctionclearance and frozenoriginalgrade. OfficialnumericALKIS/OSMand writtenengineer/operatorfacts only; everyimageunused. Missing/layeredplan, exactprofile/section/finish/grade are estimates; no mainline/U-Bahn/newS21 or arbitraryoneportalproxy.",
+  "visualBrief": "The whole Nord-Süd S-Bahn tunnel of Berlin as a buried concrete box along its mapped tracks: six stations widen it, two branches leave it in the south, and two sidings stand on an upper level at Potsdamer Platz. Six tracks come out of the ground through four mouths, each with a concrete frame and an open ramp. Everything between the ramps lies under the ground and under the beds of the Spree and the Landwehrkanal.",
   "nativeAxes": {
     "x": "east",
     "y": "up",
@@ -57,7 +57,7 @@
     "module": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/models/house-model.mjs",
     "level": "skyline",
     "export": "houseSkyline",
-    "errorMeters": 8,
+    "errorMeters": 10,
     "surfaces": {
       "lining": {
         "slot": "wall",
@@ -83,7 +83,7 @@
         "roughness": 0.66,
         "metallic": 0.3
       },
-      "platform": {
+      "sleeper": {
         "slot": "door",
         "graph": "stone_ashlar",
         "roughness": 0.94,
@@ -93,7 +93,7 @@
     "authoredLevels": {
       "district": {
         "export": "houseDistrict",
-        "errorMeters": 1.5,
+        "errorMeters": 1.2,
         "surfaces": {
           "lining": {
             "slot": "wall",
@@ -119,7 +119,7 @@
             "roughness": 0.66,
             "metallic": 0.3
           },
-          "platform": {
+          "sleeper": {
             "slot": "door",
             "graph": "stone_ashlar",
             "roughness": 0.94,
@@ -129,7 +129,7 @@
       },
       "street": {
         "export": "houseStreet",
-        "errorMeters": 0.15,
+        "errorMeters": 0.4,
         "surfaces": {
           "lining": {
             "slot": "wall",
@@ -155,7 +155,7 @@
             "roughness": 0.66,
             "metallic": 0.3
           },
-          "platform": {
+          "sleeper": {
             "slot": "door",
             "graph": "stone_ashlar",
             "roughness": 0.94,
@@ -191,7 +191,7 @@
             "roughness": 0.66,
             "metallic": 0.3
           },
-          "platform": {
+          "sleeper": {
             "slot": "door",
             "graph": "stone_ashlar",
             "roughness": 0.94,
@@ -211,7 +211,7 @@
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 1,
-    "groundY": 0,
+    "groundY": -23.5,
     "far": 100000,
     "terrain": {
       "descriptor": "terrain-review.terrain.json",
@@ -382,21 +382,21 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "door",
-      "uv": "repeats",
-      "repeatMeters": [
-        2.4,
-        1.5
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats",
       "repeatMeters": [
         2,
         2
+      ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "door",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        1.5
       ]
     },
     {
@@ -410,19 +410,18 @@
     }
   ],
   "limitations": [
-    "Whole existing Nord-SudS-Bahn tunnel in approximate2021appearance: complete original98-wayDB750V/1435mmundergroundnetwork, northern6002/6032approaches, both6032/6034southernbranches, allsixactualexternaltrackheads, Nordbahnhof/OranienburgerStrasse/Friedrichstrasse/BrandenburgerTor/PotsdamerPlatz/AnhalterBahnhofstationwidenings and intrinsicdead-end/upperlevelsidings. Seventeen fullofficialALKISnumericenvelopes constrain mainroof/stationboxes; uncoveredshortreaches retainedthroughcomplete originalrailgeometrywithoriginalexplicitestimates. Everyimageunused. Independentmainline/U-Bahn/crossingtunnels, detachedsurfacebuildings and modernS21extensions excluded; not an arbitrary5.884kmstraighttube/oneportal or cityblockslab.",
-    "Seventeen actual officialALKISwhole-tunnel/station envelopes plus complete98originalDB6032/6002/6034undergroundrailways and six topology-derived externaltrackheads define whole physicalscope. Both southernbranches, allsixstationwidenings, intrinsicPotsdamerupper/sidingstubs and Nordbahnhofyards retained. Nativeplan765railcontrols and2104cadastralcontrols including42controlPotsdamerinnercadastralvoid retained as source. Mainline/U-Bahn/roadcrossings not adopted. 2026numericaldata only approximates2021registration; no exacthistoricalsurvey or image tracing.",
-    "Some officialcadastralplanreaches are absent, and the Potsdamer2Dvoid has a mapped siding under/through it. Actualrunning/sidingroutes receive an original estimated2.45mhalfwidth corridor only where needed to join/complete the layeredphysicalplan. Booleanunion retains whole officialenvelopes and allactualrailreaches; this is not a surveyedroofplan, and the2Dvoid is not asserted to be a physicalopening through everyverticallevel. Nominalplan/componentuncertainty6m; current rawnativeinputs preserved, no providerfield fitting.",
-    "Independent original8192m129x129field,16641values/144rawtiles,datum40.0238m/range24.4375..64.5947m fixed BEFORE floors/mainsections/geometry.64mreview samples from compositeDEM, not a precise urbanstreet/tunnel survey. Northernactualtrackhead249189056 fixes approachdatum. Original latitudinal grade profile then chosen once: northportal+.2m, Nordbahnhof-8m, Oranienburger-10m, Friedrichstrasse-16m, BrandenburgerTor-11m, Potsdamer-11.5m, Anhalter-12.5m, Landwehr-14.3m, southportals+.2m relativefixed40.0238mproviderdatum. All slopesunder33permille. Every floor/section and originalfield/frame preserved, never cut/masked/flattened/refetched/reframed/refit for renders.",
-    "Railtop+.22mabovebed, nominalinnerceiling4.02mabovebed (3.80mclear above rail); junctionceilings7.26m (7.04mabove rail) nearPotsdamer/Anhalter, .8mroofbuild-up/.35mwall nominal. Original roof/floorplan widths, sectiontransitions, wallthicknesses, completeverticalprofile and all hiddensteel/support/bay census are estimates. WTMactual2020localrolledbeams~.8mhigh do not prove uniformconstruction acrosswhole5.8kmtunnel. Operator5805m/other5884m scalar descriptions are not used torescale actualrailgeometry;18.7km is summednetworktracklength, not tunnelborelength.",
-    "Whole thinroof/floor/sidelining shell with real continuousinteriorrailspace and sixexternalmouths, not a solidpropertyextrusion or arbitraryportal. Originalfulltrackpaths preserved; .35mconcretewalls/.8mroof, rectangularportalframes, roofgirders/columns, railprofile and sparsecloseup sleepers are original estimates from writtenforms. Detachedsurfacestationhouses, exactstreetentryfacades/signage/artwork and unrelatedneighbors excluded. Independentoriginalfield may hide most undergroundstructure or cover/expose mouthbases; portable/shared review views independentlyinspect the completegeometry. Groundcontact/verticalregistration remain unverified.",
-    "Qualla-first145families/zero conflicts; everyimageunused. Protectedhistoric/statearchive/currentphotos, officialengineerfigures/drawings and regionalPD/CC0images are not adopted. OriginaldirectWTMwrittenreport, officialoperatorhistory and explicitly archivedDB2021writtenrelease only. OfficialnumericALKISDL-DE-Zero2.0 and OSMODbL are factualvectorinputs; no rightsrepair/photo-derivedgeometry or imageapprovalclaimed. Exacttrim/finish/colors remain estimates.",
-    "Approximate2021physicaltunnel proposal/currentWorldEligible false. Roof/corridor/lining/sixmouths/allmajorstationwidenings retained in allfourLODs; fine curvature, rails/supports/sleepers reduce atdistance. No modernS21or mainlinetunnelproxy; no surveyedcontact or automaticfootprintreplacement."
+    "The plan is that of the official outlines and the mapped tracks. Short reaches without an official outline are a corridor of 3 m to each side of the track.",
+    "The long profile is not surveyed. It is fitted to the ground the world map draws, so that the box stays buried and the ramps meet the drawn tracks. Real depths can differ by several metres.",
+    "At the mouths the frames follow the bores of the world map and leave about 4 to 5 m clear. The real tunnel is stated as 3.80 m clear.",
+    "No openly licensed photograph of the four mouths was found. The frames, the walls of the ramps and their colors are plain estimates.",
+    "Platforms, stairs, columns and roof beams inside the six stations are not modelled, because nothing of them can be seen from outside.",
+    "Behind the north-west mouth the ground is low beside the neighboring cutting. The bed falls by 6.4 percent over 50 m there, the clear height shrinks to 3.3 m at one point, and the box is about 1.2 m narrower than the official outline.",
+    "Other tunnels nearby, such as the main line tunnel and the U-Bahn, are not part of the model."
   ],
-  "sourceLicense": "Original deterministic procedural geometry under repository license. Allimages/photographs/figures/drawings unused; writtenengineer/operatorfacts only. OfficialBerlinALKISnumericdataDL-DE-Zero2.0; originalOSMnumericnetworkODbL1.0. Missing/layeredplan/verticalprofile/sections/roofconstruction/finish/grade estimated; no sourceimagetracing or surveyed/currentreplacementclaim.",
+  "sourceLicense": "Original procedural geometry under the repository license. The outline uses the official building data of Berlin (ALKIS, Data licence Germany - Zero - Version 2.0) and rail lines of OpenStreetMap contributors (Open Database License 1.0). Ground heights come from open elevation tiles. No photograph, drawing or map picture was used.",
   "qaLodCameras": [
     {
-      "name": "whole-original-nordsud-skyline",
+      "name": "whole-network-skyline",
       "position": [
         4300,
         3800,
@@ -436,7 +435,7 @@
       "reviewLod": "skyline"
     },
     {
-      "name": "whole-original-nordsud-district",
+      "name": "whole-network-district",
       "position": [
         4300,
         3800,
@@ -450,7 +449,7 @@
       "reviewLod": "district"
     },
     {
-      "name": "whole-original-nordsud-street",
+      "name": "whole-network-street",
       "position": [
         4300,
         3800,
@@ -464,7 +463,7 @@
       "reviewLod": "street"
     },
     {
-      "name": "whole-original-nordsud-closeup",
+      "name": "whole-network-closeup",
       "position": [
         4300,
         3800,
@@ -480,7 +479,7 @@
   ],
   "qaCameras": [
     {
-      "name": "complete-curved-network-both-southern-branches",
+      "name": "whole-network-with-both-southern-branches",
       "position": [
         4300,
         3800,
@@ -493,20 +492,59 @@
       ]
     },
     {
-      "name": "actual-northern-open-tunnel-mouth",
+      "name": "north-west-mouth-and-ramp",
       "position": [
-        -158.8812606144237,
-        20.2,
-        -2377.519230770738
+        -159.85099,
+        7.380000000000003,
+        -2356.5190799999996
       ],
       "lookAt": [
-        -133.78731832621818,
-        2.2,
-        -2317.5584597580482
+        -131.47364,
+        -5.619999999999997,
+        -2312.02518
       ]
     },
     {
-      "name": "potsdamer-widening-upper-sidings-roof",
+      "name": "north-east-mouth-and-ramp",
+      "position": [
+        -121.31804000000001,
+        4.379999999999999,
+        -2301.62894
+      ],
+      "lookAt": [
+        -84.76276,
+        -8.620000000000001,
+        -2263.5672
+      ]
+    },
+    {
+      "name": "south-west-double-mouth-and-ramp",
+      "position": [
+        -750.6641199999999,
+        7,
+        2333.1522400000003
+      ],
+      "lookAt": [
+        -727.50592,
+        -7,
+        2282.91574
+      ]
+    },
+    {
+      "name": "south-east-double-mouth-and-ramp",
+      "position": [
+        -687.145,
+        6.420000000000002,
+        2365.7626
+      ],
+      "lookAt": [
+        -681.0511,
+        -7.579999999999998,
+        2310.7819
+      ]
+    },
+    {
+      "name": "potsdamer-platz-widening-and-sidings",
       "position": [
         -200,
         95,
@@ -514,21 +552,8 @@
       ],
       "lookAt": [
         -400,
-        -5,
+        -12,
         850
-      ]
-    },
-    {
-      "name": "actual-southern-paired-portal-mouths",
-      "position": [
-        -703.9909045229498,
-        20.2,
-        2377.973540526164
-      ],
-      "lookAt": [
-        -682.9863092550527,
-        2.2,
-        2316.4608834738806
       ]
     }
   ],
@@ -536,10 +561,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 26660,
-    "vertices": 79980,
+    "triangles": 44702,
+    "vertices": 134106,
     "materials": 5,
-    "bytes": 3439304,
-    "sha256": "sha256:7edaee3b33fa177836a5ee302cc2c645a6c14486ba5ec9a9f5f0640ceb9557c1"
+    "bytes": 5604348,
+    "sha256": "sha256:99d43c728c76a501c81ca4ee624ac71e9b7ffbf220dfd0ccbba73a1b4b55b1b6"
   }
 }

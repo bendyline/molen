@@ -1,0 +1,147 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mupa_budapest",
+  "inputHash": "sha256:6e411d2250b8445a957630c19ad8c3261980d1d27a7d8006a2c56ca9ce64ff7a",
+  "sourceHash": "sha256:7c787b26d7e36028c2137d4f7e641501f11b129f173553a29a3814b5ca96e0ea",
+  "runtimeHash": "sha256:ec73ec63d4e83a1a4ff647a39d3ef1d3d75cab485923d40b9704910f7428a109",
+  "placementHash": "sha256:9c09c5ba4167ddc2c7e7a1daf025985b893850eb5b4f4f2826a516e0557f1bc5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mupa.budapest",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mupa.budapest",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 99.4,
+    "groundAtAnchor": 99.3,
+    "siteGrades": [
+      "Müpa Budapest, street on the bridge side"
+    ],
+    "planM2": 10156,
+    "footprint": {
+      "mappedIdentity": "way/35779030",
+      "overlapIoU": 0.973,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/35779030",
+          "id": 35184407867862,
+          "areaM2": 9879,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325377",
+          "id": 35185753414209,
+          "areaM2": 2245,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325372",
+          "id": 35185753414204,
+          "areaM2": 1669,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325378",
+          "id": 35185753414210,
+          "areaM2": 1381,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325380",
+          "id": 35185753414212,
+          "areaM2": 1365,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325379",
+          "id": 35185753414211,
+          "areaM2": 1050,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325373",
+          "id": 35185753414205,
+          "areaM2": 656,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325376",
+          "id": 35185753414208,
+          "areaM2": 562,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325375",
+          "id": 35185753414207,
+          "areaM2": 511,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381325374",
+          "id": 35185753414206,
+          "areaM2": 420,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184399920226,
+        "osm": "way/27831394",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184431635178,
+        "osm": "way/59546346",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 60
+      },
+      {
+        "id": 35184561386575,
+        "osm": "way/189297743",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.19,
+      "gapP95": 19.8,
+      "gapMax": 19.8,
+      "zeroMin": -0.61,
+      "zeroP50": 0.56,
+      "zeroMax": 0.79,
+      "floatingRimShare": 0.08
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 99.4,
+      "groundAtAnchor": 99.3,
+      "gapP50": -3.19,
+      "gapMax": 19.8,
+      "zeroMin": -0.37,
+      "zeroP50": 0.56,
+      "zeroMax": 0.82,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The model covers the mapped outline of way 35779030 with an overlap of 0.97. The forecourt at the entrance and the steps of the Ludwig Museum lie within 0.8 m of the model zero of 99.4 m. The street on the bridge side now lies 0.6 m below it on both terrains, as the satellite laser shows; before, the ground rose there by 2 to 2.5 m to the lowest windows. The ramp of the bridge behind the street keeps its height. The red marks on the bridge side are the underside of the hung glass box, not a gap: the wall below it goes 3.8 m into the ground."
+}

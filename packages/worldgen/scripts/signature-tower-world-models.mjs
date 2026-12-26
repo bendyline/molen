@@ -3370,6 +3370,10 @@ export const skylineWorld = [
   },
   {
     id: 'us_bank_tower',
+    readmeCorrection: [
+      'automatic replacement disabled.',
+      'and the placement replaces the mapped tower parts.',
+    ],
     key: 'u_s_bank_tower',
     wikidataId: 'Q57900',
     title: 'U.S. Bank Tower',

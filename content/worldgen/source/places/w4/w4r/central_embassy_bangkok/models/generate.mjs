@@ -41,6 +41,7 @@ const {
   facts,
   limits,
   cameras,
+  mediumFiContext,
   mapSource,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
@@ -151,6 +152,7 @@ await json('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: limits,
+  mediumFiContext,
   qaCameras: cameras,
   importOptions: { optimize: false },
   mesh: {

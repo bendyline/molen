@@ -1,64 +1,69 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "ocean_heights",
+  "assetId": "molen.worldgen.structure.ocean_heights",
+  "inputHash": "sha256:4626e551433597bc4eca6ec2e53de0ec86407dba51f32700dd05e7d98b2ffcf3",
+  "sourceHash": "sha256:0be2e8b2b4a00a82ac5983023f4d0e35b1825971bf065bb6b619ef7a020eed81",
+  "runtimeHash": "sha256:2b67f2bca482cc800b29dfd588e3a221037d56c686b3b21d280f2cc04817ddcd",
+  "placementHash": "sha256:62d417c6abf4fef97ca3f5c16ab672d51c466489031f73f02ab4be15cb3a5e97",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "ocean-heights",
-  "placementHash": "sha256:91d3b11b395f1e003924b53cc23cd8e2713a5735693549cd6a36263114ad486b",
-  "anchor": [
-    55.148777,
-    25.090666
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21403,
-        "y": 14023,
-        "hash": "sha256:89c53eaa59329257cb6c5bcaf8e6861d6bc452d4d1462d3d2ea037823a3e7dfd"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ocean-heights",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 3.04,
+    "groundAtAnchor": 2.98,
+    "siteGrades": [],
+    "planM2": 1597,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.955,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.5,
+      "buildings": [
         {
-          "id": 195527254,
-          "coverage": 0.9939
+          "osm": "way/195527254",
+          "id": 35184567616086,
+          "areaM2": 1526,
+          "covered": 1
         }
-      ],
-      "preserved": 72
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21404,
-        "y": 14023,
-        "hash": "sha256:eaefccf79f20900c1d6731159a7e020cf36db43b3a4192cb619283ff5fabf58f"
-      },
-      "replaced": [],
-      "preserved": 26
-    }
-  ],
-  "osmId": 195527254,
-  "namedArea": 195527254,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21403,
-        "y": 14023
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21403/14023.png",
-      "sha256": "sha256:17e6fd68b7ae44831144ccfc3d9bf41fb9c646efae0447ae56b68c3e85afa70b"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21404,
-        "y": 14023
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21404/14023.png",
-      "sha256": "sha256:edaa0670a212e8705a3f0f19051cb824cc324588812834a9fef212dd2c27b1fd"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.45,
+      "gapP95": -1.32,
+      "gapMax": -1.24,
+      "zeroMin": -1.05,
+      "zeroP50": -0.74,
+      "zeroMax": 0.47,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.04,
+      "groundAtAnchor": 3.07,
+      "gapP50": -1.92,
+      "gapMax": -0.62,
+      "zeroMin": -1.1,
+      "zeroP50": -0.2,
+      "zeroMax": 1.09,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 3.040897,
-  "notes": "The mapped parcel provides the ground position and orientation. The offset from the preceding catalog point is corrected with the native residential tower footprint. The turn follows the architect’s description of the ocean-facing elevation."
+  },
+  "notes": "Plan opened: the model lies on way 195527254 (overlap 0.96, centres 0.5 m apart). The twisting upper floors reach up to about 5 m past the mapped outline on the northwest, seaward side and stay clear of the path there. The base enters the ground by at least 1.24 m on the planet terrain and 0.62 m on the regional one, and with the terrain drawn at the viewer's spacing the ground opening leaves neither a gap nor ground over the model."
 }

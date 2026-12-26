@@ -11,23 +11,23 @@
     "latitude": 29.64993125
   },
   "size": [
-    220.3276596069336,
-    52.80126744508743,
-    264.28150939941406
+    226.72500610351562,
+    57.982203245162964,
+    279.30999755859375
   ],
   "actualBounds": {
     "min": [
-      -133.1509246826172,
-      -0.9012659192085266,
-      -135.83151245117188
+      -133.0500030517578,
+      -1.9822032451629639,
+      -150.77999877929688
     ],
     "max": [
-      87.1767349243164,
-      51.900001525878906,
-      128.4499969482422
+      93.67500305175781,
+      56,
+      128.52999877929688
     ]
   },
-  "visualBrief": "Ben Hill Griffin Stadium’s recessed grass field, asymmetrical seating decks, west glass skybox, video boards and spiral entry towers.",
+  "visualBrief": "Ben Hill Griffin Stadium: the sunken grass field, bleachers with orange stairs and entrances, the raised north deck over orange seats, the west building with two bands of glass, two score boards, light masts and round ramps.",
   "nativeAxes": {
     "x": "east from pitch",
     "y": "up",
@@ -60,7 +60,8 @@
     "structure-mesh.mjs": "sha256:ad5f4ab808f482c2a638499290d1af930e623909c3fc9072e40ce89eed3362f4",
     "place-recipe-kit.mjs": "sha256:78e169bfda5e0c25b9f30b934713071aac38e462ef956b4b73d37d52e347a676",
     "montreal-museum-pavilion-geometry.mjs": "sha256:cd3a6abeebf15056ccff659fa5d1031c6f593bfc3c37cd33766171514ff9c5b1",
-    "polygon-triangulation.mjs": "sha256:6ca035a36a7c2777b99e56ddf373f1e75a1701c4596480e5ba904dcfac26c2ac"
+    "polygon-triangulation.mjs": "sha256:6ca035a36a7c2777b99e56ddf373f1e75a1701c4596480e5ba904dcfac26c2ac",
+    "layered-faces.mjs": "sha256:f88d4973b0c8c09049e1f27a0f09fb57c606e34b532854bde4a6e2fcdac88659"
   },
   "runtimeLodOverlay": {
     "module": "content/worldgen/source/places/dj/djm/ben_hill_griffin_stadium/models/ben-hill-griffin-stadium-model.mjs",
@@ -84,6 +85,11 @@
         "roughness": 0.91
       },
       "detail": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "mark": {
         "slot": "trim",
         "localRef": "palette:#ffffff",
         "roughness": 0.88
@@ -131,6 +137,11 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.88
           },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
           "turf": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
@@ -174,6 +185,11 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.88
           },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
           "turf": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
@@ -213,6 +229,11 @@
             "roughness": 0.91
           },
           "detail": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "mark": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
             "roughness": 0.88
@@ -278,52 +299,36 @@
     "groundCutout": {
       "outline": [
         [
-          -25.950000000000003,
-          -59.4
+          -35.6,
+          -57.6
         ],
         [
-          0,
-          -59.4
+          -28.8,
+          -63.6
         ],
         [
-          26,
-          -59.4
+          28.8,
+          -63.6
         ],
         [
-          33,
-          -52.4
+          35.6,
+          -57.6
         ],
         [
-          33,
-          0
+          35.6,
+          60.2
         ],
         [
-          33,
-          54.6
+          26.2,
+          68.9
         ],
         [
-          26,
-          61.6
+          -26.2,
+          68.9
         ],
         [
-          0,
-          61.6
-        ],
-        [
-          -25.950000000000003,
-          61.6
-        ],
-        [
-          -32.95,
-          54.6
-        ],
-        [
-          -32.95,
-          0
-        ],
-        [
-          -32.95,
-          -52.4
+          -35.6,
+          60.2
         ]
       ],
       "minHeight": -0.24,
@@ -344,8 +349,8 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats",
       "repeatMeters": [
         2,
@@ -353,8 +358,8 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats",
       "repeatMeters": [
         2,
@@ -373,7 +378,8 @@
   ],
   "limitations": [
     "The model depicts the stadium before the announced future renovation.",
-    "Mapped plan and surveyed grade set the placement. Stand heights, individual seat count, roofing divisions and glazing are approximate. Painted field graphics are shown at model scale."
+    "Mapped plan and surveyed grade set the placement. Heights read from fitted photographs are good to about 1 m. The number of rows, the galleries behind the outer columns, the roof plant and the back of the west building are simplified, and the pictures on the score boards are left dark.",
+    "The numbers on the entrances, the slogans on the orange walls and small signs are left out."
   ],
   "sourceLicense": "Original geometry based on public-domain photography, native ODbL features and USDA/USGS open geospatial data.",
   "qaLodCameras": [
@@ -479,10 +485,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 33167,
-    "vertices": 99501,
+    "triangles": 26778,
+    "vertices": 80334,
     "materials": 6,
-    "bytes": 4104580,
-    "sha256": "sha256:c93bbaba2a784e28c594c869ae736b093ca8b8bb5e9bd50db50393eb11ea5307"
+    "bytes": 3337848,
+    "sha256": "sha256:a3e99709b11caffa5baf8af2e77c4a3da24d1dab467a777631ede53bba71a084"
   }
 }

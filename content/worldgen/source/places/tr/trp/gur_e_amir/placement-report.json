@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gur_e_amir",
   "inputHash": "sha256:0ff5312befef39415bc4747f3bf9e7fdc296c2ad4e71527968b30f7d0f6f80af",
+  "sourceHash": "sha256:7ecbe941811dd834063f9b97d6269f8fc48e6992538bc9751e3ab01779313a14",
+  "runtimeHash": "sha256:9bc4aca11c5b5dbc5bbadefb8c9a22bbaf74f9820812c5b40cd6dc67add11a2d",
   "placementHash": "sha256:4af87de09bbbccadf6d4fd7914303714b013da9f64c6d8015aa0fef2f3506ef7",
   "entry": {
     "id": "gur.e.amir",
@@ -149,5 +151,141 @@
     "source": "https://www.openstreetmap.org/relation/17849587",
     "note": "The dome's centre stands at the anchor; the heading runs along the mapped side walls of the court from the tomb to the entrance portal. The elevation data falls 9 m from the tomb to the portal, where the real site is level, so the complex is graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "gur.e.amir",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gur.e.amir",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -163.4,
+    "baseElevation": 716.3,
+    "groundAtAnchor": 716.3,
+    "siteGrades": [
+      "Gur-e-Amir"
+    ],
+    "planM2": 1427,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.837,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 3.6,
+      "buildings": [
+        {
+          "osm": "relation/17849587",
+          "id": 52776575982835,
+          "areaM2": 1190,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130819",
+          "id": 35185674219651,
+          "areaM2": 979,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130820",
+          "id": 35185674219652,
+          "areaM2": 261,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130831",
+          "id": 35185674219663,
+          "areaM2": 162,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130821",
+          "id": 35185674219653,
+          "areaM2": 151,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130825",
+          "id": 35185674219657,
+          "areaM2": 144,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130834",
+          "id": 35185674219666,
+          "areaM2": 139,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130832",
+          "id": 35185674219664,
+          "areaM2": 123,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130833",
+          "id": 35185674219665,
+          "areaM2": 95,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130826",
+          "id": 35185674219658,
+          "areaM2": 76,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130835",
+          "id": 35185674219667,
+          "areaM2": 70,
+          "covered": 1
+        },
+        {
+          "osm": "way/1302130827",
+          "id": 35185674219659,
+          "areaM2": 65,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184515694306,
+        "osm": "way/143605474",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 716.3,
+      "groundAtAnchor": 716.3,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped relation and its parts with an overlap of 0.84; the part outside is the drawn foundations of the vanished madrasa and khanqah beside the court. The base goes 1.2 m into the ground along the whole rim on both terrains, with the site grade that levels the 9 m fall of the raw heights. Only the visitors' footpath enters, for 6 m, through the open portal."
 }

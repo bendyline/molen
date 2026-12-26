@@ -1,6 +1,6 @@
 # Headquarters of the United Nations
 
-The United Nations' site on the East River in Manhattan, by Wallace K. Harrison with Le Corbusier, Oscar Niemeyer and others, 1948-1952: the thin 154 m Secretariat slab with green glass on its two broad faces, blank marble ends and three louvered bands; the General Assembly Building with two concave stone walls, a roof that dips between its ends and a ribbed dome; the Conference Building on the platform over the FDR Drive; the Dag Hammarskjold Library of 1961 with its sagging penthouse roof; the round pool, the striped north plaza and the row of flags.
+The United Nations' site on the East River in Manhattan, by Wallace K. Harrison with Le Corbusier, Oscar Niemeyer and others, 1948-1952: the thin 154 m Secretariat slab with green glass on its two broad faces, blank marble ends and three louvered bands; the General Assembly Building with two concave stone walls, a roof that dips between its ends and a pale ribbed dome; the Conference Building on the platform over the FDR Drive; the Dag Hammarskjold Library of 1961 with its sagging penthouse roof; the round pool, the striped north plaza and the row of flags.
 
 ## Dimensions and sources
 

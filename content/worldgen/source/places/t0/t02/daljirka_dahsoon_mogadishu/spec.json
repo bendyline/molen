@@ -6,37 +6,39 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 45.342,
-    "latitude": 2.03916
+    "longitude": 45.342009,
+    "latitude": 2.0391618
   },
-  "visualBrief": "Tapering pale memorial rise beyond a broad geometric stair and dark plinth. A sky-blue front panel bears a white five-pointed star.",
+  "visualBrief": "A slender gray concrete obelisk of coursed blocks stands on a heavy block with a sky-blue panel and a white star. It rises from a walled garden above the street. Broad patterned steps between two flag piers climb to it, and a white pierced balustrade runs round the garden.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z faces the broad stair, star emblem and public ceremonial approach. The front bearing remains provisional at the named monument node."
+    "origin": "Under the obelisk, 3.7 m below the ground at the monument",
+    "note": "Local +Z faces the broad steps and the street in the south."
   },
   "sourceFacts": {
-    "recentCeremonyYear": 2025
+    "obeliskHeightMeters": 20.4,
+    "gardenWidthMeters": 67,
+    "stepsWidthMeters": 16
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
-    "https://x.com/TheVillaSomalia/status/1940019564357570681",
-    "https://voicesofafrica.co.za/the-mogadishu-you-dont-read-about/daljirka-dahson/",
     "https://commons.wikimedia.org/wiki/Category:Daljirka_Dahsoon",
-    "https://mapcarta.com/N4340149892"
+    "https://www.openstreetmap.org/node/4340149892",
+    "https://www.openstreetmap.org/way/500867903",
+    "https://www.openstreetmap.org/way/500867905"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      45.342,
-      2.03916
+      45.342009,
+      2.0391618
     ],
-    "heading": 0.53,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/N4340149892",
+    "heading": 0.185,
+    "groundModelY": 3.7,
+    "source": "https://www.openstreetmap.org/node/4340149892",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z faces the broad stair, star emblem and public ceremonial approach. The front bearing remains provisional at the named monument node. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The mapped node, steps and garden wall fix position and heading; see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -47,26 +49,33 @@
       "pylon": {
         "graph": "concrete_plain",
         "slot": "wall",
-        "roughness": 0.87,
+        "roughness": 0.88,
         "metallic": 0
       },
       "apron": {
-        "graph": "stone_limestone",
+        "graph": "concrete_plain",
         "slot": "foundation",
-        "roughness": 0.91,
+        "roughness": 0.92,
         "metallic": 0
       },
-      "plinth": {
-        "graph": "stone_granite",
-        "slot": "trim",
-        "roughness": 0.78,
+      "paving": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "garden": {
+        "localRef": "palette:#ffffff",
+        "name": "dry garden soil and shrubs",
+        "slot": "foundation",
+        "roughness": 1,
         "metallic": 0
       },
       "emblem": {
         "graph": "metal_painted",
         "slot": "trim",
         "roughness": 0.73,
-        "metallic": 0.14
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -77,26 +86,33 @@
           "pylon": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "apron": {
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.91,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "plinth": {
-            "graph": "stone_granite",
-            "slot": "trim",
-            "roughness": 0.78,
+          "paving": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "garden": {
+            "localRef": "palette:#ffffff",
+            "name": "dry garden soil and shrubs",
+            "slot": "foundation",
+            "roughness": 1,
             "metallic": 0
           },
           "emblem": {
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.73,
-            "metallic": 0.14
+            "metallic": 0.1
           }
         }
       }
@@ -105,68 +121,68 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Exterior preview. The height is measured from photographs against people, not published.",
+    "The garden is simplified: flat ground, low shrub beds and one kind of flag."
   ],
   "qaCameras": [
     {
       "name": "front-overview",
       "position": [
-        28,
-        19,
-        46
+        14,
+        9,
+        68
       ],
       "lookAt": [
         0,
-        8,
+        11,
         0
       ],
-      "fov": 45
+      "fov": 44
     },
     {
       "name": "reverse-overview",
       "position": [
-        -32,
-        24,
-        -43
+        -42,
+        26,
+        -50
       ],
       "lookAt": [
         0,
-        8,
+        9,
         0
       ],
       "fov": 45
     },
     {
-      "name": "close-detail",
+      "name": "star-panel",
       "position": [
-        11,
-        4.7,
-        24
+        5,
+        6.6,
+        14
       ],
       "lookAt": [
         0,
-        3.9,
-        8
+        8.5,
+        0
       ],
-      "fov": 45
+      "fov": 50
     }
   ],
   "size": [
-    16.700000762939453,
-    17.549999237060547,
-    16.34999990463257
+    68.98828506469727,
+    25.079999923706055,
+    58.94938659667969
   ],
   "actualBounds": {
     "min": [
-      -8.350000381469727,
+      -33.54828643798828,
       0,
-      -6.150000095367432
+      -30.449386596679688
     ],
     "max": [
-      8.350000381469727,
-      17.549999237060547,
-      10.199999809265137
+      35.439998626708984,
+      25.079999923706055,
+      28.5
     ]
   },
   "sharedSurfaces": [
@@ -181,8 +197,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -192,10 +208,13 @@
     }
   ],
   "mesh": {
-    "triangles": 437,
-    "vertices": 979,
-    "materials": 4,
-    "bytes": 43356,
-    "sha256": "sha256:287bdbd2cd65ac5a20be641f8a4fad91ff64dcc3aa8892a3ce04383073982453"
+    "triangles": 6212,
+    "vertices": 12432,
+    "materials": 5,
+    "bytes": 525348,
+    "sha256": "sha256:d30bdc94156c3d6de5e04afd2a7bd4d51da2c51e0ce2f8ea6b2689f11d0b7f0d"
+  },
+  "mediumFiContext": {
+    "groundY": 1
   }
 }

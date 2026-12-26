@@ -7,13 +7,13 @@
   "size": [
     170.2,
     38.2,
-    141.5
+    141.65
   ],
   "actualBounds": {
     "min": [
       -106.09,
       -6.92,
-      -101.53
+      -101.68
     ],
     "max": [
       64.11,
@@ -107,18 +107,98 @@
   "limitations": [
     "Tower arch springing, lattice spacing and rib sizes are estimated from photographs; the published height (100 ft) is used, not the 110 ft of the abandoned single-tower scheme.",
     "Panel tracery is reduced to ribs with one pointed lancet head per 5 ft bay per tier; scalloped panels are ribs only; the curved ribs under the walkway slabs, railings, benches and planters are omitted.",
-    "The upper pool outline is inferred from the mapped walks and fountains (OSM maps only the lower pool); pool and walkway levels are estimated relative to the courtyard paving.",
+    "The upper pool outline is inferred from the mapped walks and fountains (OSM maps only the lower pool); water depth and lower deck height are approximate. The north entry profile and five upper decks follow the 2021 USGS 3DEP first-return point cloud.",
     "The 1990s additions (Discovery Labs, IMAX dome, Ackerley gallery) are simple glass and white masses on their mapped outlines; ticket kiosks and the south entrance bay are omitted.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c22/a10_pacific_science_center_seattle/models/generate-pacific-science-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "precast": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15,
+            "metallic": 0.2
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "precast": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15,
+            "metallic": 0.2
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.42
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 22848,
-    "vertices": 68544,
+    "triangles": 22846,
+    "vertices": 68538,
     "materials": 5,
-    "bytes": 2745032,
-    "sha256": "sha256:0ea0fffd47be23bcd0e97b035ed17fdf8d2b49302329d0629b200aa0888e4ee2"
+    "bytes": 2744792,
+    "sha256": "sha256:18dc06a5866658349d05c279f100b7703eb6752cc35614920f7247dc4893a105"
   }
 }

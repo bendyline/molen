@@ -43,5 +43,6 @@ export const stair = {
   outerZ: 41.29,
   deckZ: 31.05,
   deck: 2.15,
-  toes: [-0.1583, -0.1193, -0.0949, -0.0727, -0.0593, -0.0552, -0.0494],
+  // Interpolated Mapzen z13/z15 tread contact; keep the southwest end one step above the USGS 1 m sample.
+  toes: [-0.37, -0.31, -0.3, -0.3, -0.3, -0.3, -0.34],
 };

@@ -309,8 +309,8 @@ for (const model of authoredPlaceModels.filter(
     ...(usePortableTerrain
       ? {
           terrain: {
-            descriptor: 'terrain-review.terrain.json',
-            heightmap: 'terrain-review.height.png',
+            descriptor: model.mediumFiContext.terrain.descriptor,
+            heightmap: model.mediumFiContext.terrain.heightmap,
           },
         }
       : {}),
@@ -355,7 +355,13 @@ for (const model of authoredPlaceModels.filter(
           'map-frame.json',
           'reference-images.json',
           ...(hasTerrain
-            ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
+            ? [
+                'terrain-grid.json',
+                'terrain-review.terrain.json',
+                'terrain-review.height.png',
+                model.mediumFiContext.terrain.descriptor,
+                model.mediumFiContext.terrain.heightmap,
+              ]
             : []),
           'preview.png',
         ]),

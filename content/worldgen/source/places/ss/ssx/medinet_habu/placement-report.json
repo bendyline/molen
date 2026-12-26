@@ -1,62 +1,132 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "medinet_habu",
+  "assetId": "molen.worldgen.structure.medinet_habu",
+  "inputHash": "sha256:1bad569dd335ee300d5cb3a7600c12c7ddd9a461fa42aad14f6283230edadbcb",
+  "sourceHash": "sha256:5e4ad10ffce57e5d65c2cf5684abd1b563a44eebbdc59992ccfbf85b689a6863",
+  "runtimeHash": "sha256:dde60df5e0be5d5c3f44579d60b70c07c14dd7f63c2429c3acd47c92fbff9d52",
+  "placementHash": "sha256:588197cfe715b214da59aa29d0e6f1f36e3610091652236f81a50114a0cbb0c7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
   "placementId": "medinet-habu",
-  "placementHash": "sha256:dc604717189e0c953ce402305bb0995011bc1b4219f2301d2077bef2342633f5",
-  "anchor": [
-    32.60065,
-    25.71965
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13959,
-        "hash": "sha256:db38f8f98e813731019f11b1ef4feb5767c6ad8c8458efcb5d995b66501fe720"
-      },
-      "replaced": [],
-      "preserved": 70
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "medinet-habu",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 82.52,
+    "groundAtAnchor": 82.5,
+    "siteGrades": [],
+    "planM2": 11432,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.365,
+      "modelOutsideMapped": 0.54,
+      "centroidOffsetM": 15.7,
+      "buildings": [
+        {
+          "osm": "way/275816444",
+          "id": 35184647905276,
+          "areaM2": 7799,
+          "covered": 0.63
+        },
+        {
+          "osm": "relation/3669625",
+          "id": 52776561802873,
+          "areaM2": 4081,
+          "covered": 0.76
+        },
+        {
+          "osm": "way/831179643",
+          "id": 35185203268475,
+          "areaM2": 221,
+          "covered": 1
+        },
+        {
+          "osm": "way/831179642",
+          "id": 35185203268474,
+          "areaM2": 146,
+          "covered": 1
+        },
+        {
+          "osm": "way/831703880",
+          "id": 35185203792712,
+          "areaM2": 2390,
+          "covered": 0.06
+        },
+        {
+          "osm": "way/823097866",
+          "id": 35185195186698,
+          "areaM2": 266,
+          "covered": 0.47
+        },
+        {
+          "osm": "way/823097865",
+          "id": 35185195186697,
+          "areaM2": 214,
+          "covered": 0.48
+        },
+        {
+          "osm": "way/831703878",
+          "id": 35185203792710,
+          "areaM2": 229,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/831179637",
+          "id": 35185203268469,
+          "areaM2": 248,
+          "covered": 0.02
+        }
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13960,
-        "hash": "sha256:c64803b98b4df6f9b7cf2c1c2c5d4c6d1460b912fdc5da8f4f590b252653e84e"
-      },
-      "replaced": [],
-      "preserved": 119
-    }
-  ],
-  "osmId": 89828345,
-  "namedPoi": [
-    32.60073512792587,
-    25.7199666989834
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13959
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19351/13959.png",
-      "sha256": "sha256:262dcce002e1b4afc7b52001eea34c58554137a27c51cada4bd5689094591b44"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13960
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184461917134,
+        "osm": "way/89828302",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 2
       },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19351/13960.png",
-      "sha256": "sha256:2536154aa7b2c7484e462aefb71e0f9ea00aa62995fb5d505b67456d337f8bf1"
+      {
+        "id": 35184647905277,
+        "osm": "way/275816445",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 30
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.3,
+      "gapP95": 2.79,
+      "gapMax": 5.04,
+      "zeroMin": -5.44,
+      "zeroP50": 0.33,
+      "zeroMax": 6.46,
+      "floatingRimShare": 0.24
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 82.52,
+      "groundAtAnchor": 82.54,
+      "gapP50": -0.62,
+      "gapMax": 4.76,
+      "zeroMin": -5.66,
+      "zeroP50": 0.01,
+      "zeroMax": 6.52,
+      "floatingRimShare": 0.16
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 82.523853,
-  "notes": "The named Medinet Habu precinct and the mapped Ramesses III temple set the layout: the long sides of OSM way 1531658573 fix the axis, and the pylons, side ranges, chambers, palace and small Amun temple follow their OSM outlines. Each gateway and the roofless sanctuary use local Terrarium grades. Court colonnades use a generic 7 m spacing 3 m inside the mapped side ranges, gateway passages a generic 4 m, and the mudbrick enclosure is a generic wall along the OSM site boundary with openings on the temple axis. Commercial imagery references were removed on 2026-12-15; the traced layout was replaced by OSM outlines and generic court, gateway and enclosure rules, turning the axis 1.4 degrees."
+  },
+  "notes": "A cutout of the mapped outlines that the model rebuilds replaces the plain setting, because that setting would have left a 2390 m² block standing on the modelled palace foundations. Now the temple (7799 and 4081 m²), the palace, the small Amun temple and the two parts of the Eastern High Gate go, and nothing stands in the model. Two small mapped ruins (248 and 229 m²) that the model does not show stay. The temple stands on its mapped outline; the enclosure wall follows the site boundary clear of the village. The ground is not right along the enclosure: its south-west side ends up to 5.0 m above the terrain (4.8 m on the regional one) and parts of the north-east side up to 2.6 m; the first pylon floats by up to 2 m. In all 24 % of the rim is over 0.4 m. The wall feet should go deeper there."
 }

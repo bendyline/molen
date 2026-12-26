@@ -1,6 +1,6 @@
 # Atomium
 
-The centrepiece of the 1958 World's Fair on the Heysel plateau in Brussels: an iron crystal cell enlarged 165 billion times. Nine stainless steel spheres of 18 m stand at the corners and the centre of a cube balanced on one corner and are joined by twenty tubes, twelve along the edges and eight to the centre. Each sphere keeps its shell of 48 curved triangles with the seams turned to the cube's axes, and the glazed fields of the panorama sphere at 93 m and of the three supported ones. Three splayed supports with zigzag emergency stairs carry the lower spheres to the west, north-east and south-east; the lowest sphere rises from the round glazed entrance pavilion, with the ticket hall beside it and the Belgian flag at the top.
+The centrepiece of the 1958 World's Fair on the Heysel plateau in Brussels: an iron crystal cell enlarged 165 billion times. Nine stainless steel spheres of 18 m stand at the corners and the centre of a cube balanced on one corner and are joined by twenty tubes, twelve along the edges and eight to the centre. Each sphere keeps its shell of 48 curved triangles with the seams turned to the cube's axes, with lozenge-shaped window fields between the seams all round the panorama sphere at 93 m and the supported spheres to the west and north-east. Three splayed supports with zigzag emergency stairs carry the lower spheres to the west, north-east and south-east; the lowest sphere rises from the round glazed entrance pavilion, with the ticket hall beside it and the Belgian flag at the top.
 
 ## Dimensions and sources
 
@@ -20,7 +20,7 @@ The centrepiece of the 1958 World's Fair on the Heysel plateau in Brussels: an i
 ## Limitations
 
 - The mapped sphere heights step evenly and do not form a cube; the model uses the exact cube cell, which the published diameter, height and photographs agree with. The mapped plan is about 4 percent larger than the published dimensions and is not followed there.
-- Panel seams inside the 48 triangles, the lamps on the seams, bolts, portholes and the interior are omitted. Window fields are regular rows in the places seen in photographs.
-- Supports are read from photographs: leg sizes, lean and the number of stair flights are estimated.
+- Panel seams inside the 48 triangles, the lamps on the seams, bolts, portholes and the interior are omitted. Window fields are two rows of panes in the places seen in photographs; the sides that no photograph shows repeat the others.
+- Supports are read from photographs: leg sizes, lean and the number of stair flights are estimated. The glazed service building before the south-east support follows a photograph; the one at the west support stands on its mapped outline and is schematic.
 - The ticket hall's rounded concrete shell is drawn as a flat roof slab; the RockGrowth sculpture beside the pavilion, a work still in copyright, is left out.
 - Colors are estimated from photographs.

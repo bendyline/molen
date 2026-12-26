@@ -11,9 +11,9 @@
     "latitude": 39.96063
   },
   "visualBrief": [
-    "Two low panels of warm fossil limestone and a wrapped pavilion",
-    "Long translucent raised light box over linking court",
-    "North entry beside a reflecting pool and short bridge"
+    "Two long galleries of pale fossil limestone in three tiers of large panels with dark staggered joints",
+    "Long translucent glass box, two rows of panels high, raised between them and cantilevered at the north-west end",
+    "Tall bronze-lined entrance and a flush pebble pool along the north-east front"
   ],
   "sourceFacts": {
     "heightMeters": 18.5928,
@@ -27,20 +27,20 @@
   },
   "actualBounds": {
     "min": [
-      -45.753822326660156,
+      -49,
       -2.8499999046325684,
-      -25.162538528442383
+      -25.275697708129883
     ],
     "max": [
-      53.23974609375,
+      53.28074645996094,
       18.59280014038086,
-      35.6930046081543
+      25.600000381469727
     ]
   },
   "size": [
-    98.99356842041016,
+    102.28074645996094,
     21.442800045013428,
-    60.85554313659668
+    50.87569808959961
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -51,7 +51,7 @@
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -63,6 +63,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -107,9 +112,9 @@
     "surfaces": {
       "stone": {
         "slot": "wall",
-        "graph": "stone_limestone",
+        "graph": "stone_limestone_raw",
         "metallic": 0,
-        "roughness": 0.86
+        "roughness": 0.88
       },
       "base": {
         "slot": "foundation",
@@ -126,16 +131,8 @@
       "lightbox": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.06,
-        "roughness": 0.61,
-        "alphaMode": "BLEND",
-        "baseColorFactor": [
-          1,
-          1,
-          1,
-          0.92
-        ],
-        "doubleSided": true
+        "metallic": 0.02,
+        "roughness": 0.6
       },
       "roof": {
         "slot": "roof",
@@ -149,11 +146,11 @@
         "metallic": 0.21,
         "roughness": 0.63
       },
-      "garden": {
-        "slot": "trim",
-        "localRef": "palette:#ffffff",
+      "bed": {
+        "slot": "foundation",
+        "graph": "gravel",
         "metallic": 0,
-        "roughness": 0.92
+        "roughness": 0.8
       }
     },
     "authoredLevels": {
@@ -163,9 +160,9 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_limestone_raw",
             "metallic": 0,
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "base": {
             "slot": "foundation",
@@ -182,16 +179,8 @@
           "lightbox": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.06,
-            "roughness": 0.61,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.92
-            ],
-            "doubleSided": true
+            "metallic": 0.02,
+            "roughness": 0.6
           },
           "roof": {
             "slot": "roof",
@@ -205,11 +194,11 @@
             "metallic": 0.21,
             "roughness": 0.63
           },
-          "garden": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
+          "bed": {
+            "slot": "foundation",
+            "graph": "gravel",
             "metallic": 0,
-            "roughness": 0.92
+            "roughness": 0.8
           }
         }
       },
@@ -219,9 +208,9 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_limestone_raw",
             "metallic": 0,
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "base": {
             "slot": "foundation",
@@ -238,16 +227,8 @@
           "lightbox": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.06,
-            "roughness": 0.61,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.92
-            ],
-            "doubleSided": true
+            "metallic": 0.02,
+            "roughness": 0.6
           },
           "roof": {
             "slot": "roof",
@@ -261,11 +242,11 @@
             "metallic": 0.21,
             "roughness": 0.63
           },
-          "garden": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
+          "bed": {
+            "slot": "foundation",
+            "graph": "gravel",
             "metallic": 0,
-            "roughness": 0.92
+            "roughness": 0.8
           }
         }
       },
@@ -275,9 +256,9 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_limestone_raw",
             "metallic": 0,
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "base": {
             "slot": "foundation",
@@ -294,16 +275,8 @@
           "lightbox": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.06,
-            "roughness": 0.61,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.92
-            ],
-            "doubleSided": true
+            "metallic": 0.02,
+            "roughness": 0.6
           },
           "roof": {
             "slot": "roof",
@@ -317,11 +290,11 @@
             "metallic": 0.21,
             "roughness": 0.63
           },
-          "garden": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
+          "bed": {
+            "slot": "foundation",
+            "graph": "gravel",
             "metallic": 0,
-            "roughness": 0.92
+            "roughness": 0.8
           }
         }
       }
@@ -330,7 +303,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The limestone panel patterns, glazing, reflecting-pool contours and tree spacing use representative exterior proportions. The approach preserves the retained paths and uses the published circulation layout."
+    "Panel widths follow a repeating series read on the entrance front; the other walls start elsewhere in the same series.",
+    "The box's height, its rise above the galleries and the tier height are measured in open photographs, good to about half a meter; only the total height and the box's plan are published.",
+    "The four window pairs of the Parkway front are two seen in a photograph and their mirror image. Trees and garden walls are not part of the model.",
+    "The pool's far end is not seen in an open photograph."
   ],
   "qaCameras": [
     {
@@ -390,14 +366,17 @@
       "fov": 55
     }
   ],
+  "mediumFiContext": {
+    "groundY": -0.4
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 3591,
-    "vertices": 7173,
+    "triangles": 4228,
+    "vertices": 8474,
     "materials": 6,
-    "bytes": 304952,
-    "sha256": "sha256:3b3056c61d81bc089250e1d2eb22faae7839b805447d90f0296ce9fcc5ba6092"
+    "bytes": 359520,
+    "sha256": "sha256:d5fdc1f32b894be61ec415cd49d706fb24513eab9b82135faedddafd9e33ced9"
   }
 }

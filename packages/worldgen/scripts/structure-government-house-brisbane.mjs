@@ -609,7 +609,8 @@ function veranda(o, d) {
       p1 = O[36];
     for (let k = 1; k <= 5; k++) {
       const t = k / 6;
-      box(o, 'base', p0[0] - 0.5, F - k * 0.18, p0[1] + (p1[1] - p0[1]) * t, 0.9, 0.18, 0.9);
+      // Each step is a solid block down to the foot of the porch posts, so none hangs over the forecourt.
+      box(o, 'base', p0[0] - 0.5, -0.6, p0[1] + (p1[1] - p0[1]) * t, 0.9, F + 0.78 - k * 0.18, 0.9);
     }
   }
 }
@@ -738,6 +739,6 @@ export const brisbaneGovernmentHouseModel = {
     'Four exact cleared published exterior originals (Figaro2005 named public-domain release and McPherson2022 ownCC0), plus two exact native circa1940 QueenslandStateArchives government architectural drawings/explicit PD-AustraliaGov grant. Missing local plan-category evidence is bound independently to exact native archive items without changing article/media metadata. No generated bitmap, doubtful photograph, licensed pixel or borrowed mesh.',
     'White stucco/quoins/cornice/balustraded parapet, faceted bays/awning balcony ends, segmental sash openings, genuine open upper tower loggia and veranda/porte-cochere supports; six actual canonical slots/five shared graphs. Slate roof topology/fine pitches, exact sash/baluster/vent census and hidden facade details are bounded medium-fi interpretations, not measured survey.',
     'Historic plans establish an open rear court, retained instead of inventing a solid roof across it. Current mapped perimeter has no court ring; exact current inner court dimensions/later covering/roof joins remain unverified. Roof strips and raised paired-arched guest-wing clerestory follow photographs and historical topology with estimated dimensions.',
-    'Fixed independent16641value field/raw tile/heightPNG frozen before geometry and unchanged. Floor/basement contacts estimated, geographic preview only/replacementfalse; no flattening/fitting of source terrain or certified construction contact. Full architecture/four LODs/current material/context/native-outline views reviewed in same pass.',
+    'Fixed independent16641value field/raw tile/heightPNG frozen before geometry and unchanged. Floor and basement levels are estimates; the placement replaces the mapped house (way 541465821) and stands on the surveyed terrace of the site grade. The model review terrain itself is neither flattened nor fitted, and no construction contact is certified. Full architecture/four LODs/current material/context/native-outline views reviewed in same pass.',
   ],
 };

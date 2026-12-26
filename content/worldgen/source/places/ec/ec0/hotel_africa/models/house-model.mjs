@@ -11,14 +11,43 @@ export const surfaces = {
 };
 const colors = { concrete: rgb('c2b8a5'), core: rgb('ded2b5'), inside: rgb('8d877c') };
 export const partEvidence = [];
+/** Side faces of a plinth that carries a floor slab down into the falling ground; `hidden` names an edge inside another plinth. */
+function plinth(o, ring, top, hidden = () => false) {
+  const area = ring.reduce((s, a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    return s + a[0] * b[1] - b[0] * a[1];
+  }, 0);
+  const loop = area > 0 ? ring : [...ring].reverse();
+  for (const [i, a] of loop.entries()) {
+    const b = loop[(i + 1) % loop.length],
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (hidden(a, b)) continue;
+    o.face(
+      'concrete',
+      [
+        [a[0], P.foundationBase, a[1]],
+        [a[0], top, a[1]],
+        [b[0], top, b[1]],
+        [b[0], P.foundationBase, b[1]],
+      ],
+      [(b[1] - a[1]) / len, 0, -(b[0] - a[0]) / len],
+    );
+  }
+}
+const oblong = (x0, z0, x1, z1) => [
+  [x0, z0],
+  [x1, z0],
+  [x1, z1],
+  [x0, z1],
+];
 export function buildHouse(out, _frame, lod = 3) {
   partEvidence.length = 0;
   for (const [index, wing] of P.wings.entries()) {
     const o = tools(local(out, wing.origin, wing.u, wing.v), colors);
-    o.box(
-      'concrete',
-      [0, P.foundationBase, -wing.width / 2],
-      [wing.length, P.section.floorYs[0] - P.section.slabThickness, wing.width / 2],
+    plinth(
+      o,
+      oblong(0, -wing.width / 2, wing.length, wing.width / 2),
+      P.section.floorYs[0] - P.section.slabThickness,
     );
     partEvidence.push({
       part: 'complete-room-wing',
@@ -26,21 +55,49 @@ export function buildHouse(out, _frame, lod = 3) {
       ...roomWing(out, colors, wing, P.section, lod),
     });
   }
-  for (const [index, core] of P.cores.entries())
+  for (const [index, core] of P.cores.entries()) {
+    plinth(
+      tools(local(out, core.origin, core.u, core.v), colors),
+      oblong(0, -core.width / 2, core.length, core.width / 2),
+      P.section.floorYs[0],
+    );
     partEvidence.push({
       part: 'complete-service-core',
       index,
       ...serviceCore(out, colors, core, P.section, lod),
     });
-  for (const [index, hall] of P.halls.entries())
+  }
+  for (const [index, hall] of P.halls.entries()) {
+    const segments = [4, 8, 16, 24][lod],
+      R = hall.radius;
+    plinth(
+      tools(local(out, hall.origin, hall.u, hall.v), colors),
+      [
+        ...Array.from({ length: segments + 1 }, (_, i) => [
+          -R * Math.cos((Math.PI * i) / segments),
+          -R * Math.sin((Math.PI * i) / segments),
+        ]),
+        [R, hall.backDepth],
+        [-R, hall.backDepth],
+      ],
+      hall.floorY,
+      (a, b) => index < 2 && a[1] === hall.backDepth && b[1] === hall.backDepth,
+    );
     partEvidence.push({
       part: 'complete-attached-low-hall',
       index,
       ...lowHall(out, colors, hall, P.section, lod),
     });
+  }
   // Intrinsic ground-floor joining lobby/platform; detached resort facilities are outside this model.
   for (const join of P.connectors) {
     const o = tools(local(out, join.origin, join.u, join.v), colors);
+    plinth(
+      o,
+      oblong(0, -join.width / 2, join.length, join.width / 2),
+      join.floorY - P.section.slabThickness,
+      (a, b) => a[1] === join.width / 2 && b[1] === join.width / 2,
+    );
     o.box(
       'concrete',
       [0, join.floorY - P.section.slabThickness, -join.width / 2],

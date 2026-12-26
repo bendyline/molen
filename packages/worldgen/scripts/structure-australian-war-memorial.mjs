@@ -31,6 +31,8 @@ const C = {
     glass: { slot: 'window', localRef: 'palette:#feffff', roughness: 0.35, metallic: 0.05 },
     bronze: { slot: 'door', graph: 'metal_bronze_cast', roughness: 0.8, metallic: 0.5 },
   };
+/** Depth of the walls below the lidar ground, an estimate; the ground of the viewer is coarser. */
+const FOOTING = 1.2;
 export function australianWarMemorialGround(x, z) {
   const u = Math.max(0, Math.min(127.9999, (x - g.origin[0]) / g.stepMeters)),
     v = Math.max(0, Math.min(127.9999, (z - g.origin[1]) / g.stepMeters)),
@@ -305,11 +307,11 @@ function main(o, d) {
       mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
       portal = mid[1] > 77 && Math.abs(mid[0]) < 5;
     wall(o, F, A.mainParapet, d, { portal });
-    const lowa = australianWarMemorialGround(...a) - 0.3,
-      lowb = australianWarMemorialGround(...b) - 0.3;
+    const lowa = Math.min(f, australianWarMemorialGround(...a)) - FOOTING,
+      lowb = Math.min(f, australianWarMemorialGround(...b)) - FOOTING;
     Q(
       o,
-      'base',
+      'stone',
       [
         [a[0], lowa, a[1]],
         [b[0], lowb, b[1]],
@@ -402,15 +404,18 @@ function main(o, d) {
       y = f + ((A.hallFloor - f) * (i + 1)) / N;
     box(o, 'trim', 0, f - 0.05, z, 15.45, y - f + 0.05, 11 / N + 0.012);
   }
-  const steps = d === 0 ? 3 : d === 1 ? 10 : 20;
+  const steps = d === 0 ? 3 : d === 1 ? 8 : 15,
+    run = 7,
+    foot = A.foyerUpper - 0.05;
   for (let i = 0; i < steps; i++) {
-    const z = 78 + ((i + 0.5) * 12) / steps,
-      y = f - ((f - A.foyerUpper) * (i + 1)) / steps;
-    box(o, 'trim', 0, A.foyerUpper - 0.05, z, 10.1, y - A.foyerUpper + 0.05, 12 / steps + 0.012);
+    const z = 79.3 + ((i + 0.5) * run) / steps,
+      y = f - ((f - A.foyerUpper) * i) / steps;
+    box(o, 'trim', 0, foot, z, 10.1, y - foot, run / steps + 0.012);
   }
   for (const side of [-1, 1]) {
-    box(o, 'stone', side * 6.7, f, 76.5, 2.5, 8.7, 5);
-    if (d > 0) box(o, 'trim', side * 6.7, f + 8.7, 76.5, 2.8, 0.3, 5.3);
+    box(o, 'stone', side * 6.7, foot, 76.5, 2.5, f + A.pylonHeight - foot, 5);
+    if (d > 0) box(o, 'trim', side * 6.7, f + A.pylonHeight, 76.5, 2.8, 0.3, 5.3);
+    box(o, 'stone', side * 7.75, foot, 82, 5.2, f - foot, 5.3);
   }
 }
 function hall(o, d) {
@@ -529,8 +534,8 @@ function northern(o, d) {
       F = face(a, b),
       ya = roof(...a),
       yb = roof(...b),
-      lowA = australianWarMemorialGround(...a) - 0.3,
-      lowB = australianWarMemorialGround(...b) - 0.3;
+      lowA = Math.min(f, australianWarMemorialGround(...a)) - FOOTING,
+      lowB = Math.min(f, australianWarMemorialGround(...b)) - FOOTING;
     Q(
       o,
       'base',
@@ -595,6 +600,110 @@ function northern(o, d) {
       );
     }
 }
+/**
+ * The wall between terrace and parade ground: a wide stair in the middle and an entrance on each
+ * side of it, set back behind stone fins. Widths and heights were read from a photograph of
+ * January 2026 with the mapped terrace as the scale.
+ */
+function terraceFront(o, d, F, f, Y) {
+  const { halfWidth: half, foot } = A.entranceStair,
+    front = Math.max(F.P(0, 0)[2], F.P(F.L, 0)[2]),
+    u = (x) => (F.P(0, 0)[0] < 0 ? x - F.P(0, 0)[0] : F.P(0, 0)[0] - x),
+    span = (s, x0, x1, y0, y1, depth = 0) =>
+      patch(o, s, F, Math.min(u(x0), u(x1)), Math.max(u(x0), u(x1)), y0, y1, depth),
+    outer = 15.4,
+    recess = 2.6,
+    head = Y - f - 0.4;
+  span('trim', -30, 30.4, head, Y - f, 0);
+  span('stone', -30, -outer, -FOOTING, head);
+  span('stone', outer, 30.4, -FOOTING, head);
+  span('stone', -half, half, -FOOTING, head);
+  for (const side of [-1, 1]) {
+    const x0 = side * half,
+      x1 = side * outer,
+      middle = (x0 + x1) / 2,
+      width = Math.abs(x1 - x0);
+    // Floor, soffit, end walls and glass of the recess.
+    box(o, 'trim', middle, f - FOOTING, front - recess / 2, width, FOOTING, recess);
+    box(o, 'trim', middle, Y - 0.4, front - recess / 2 - 0.1, width, 0.36, recess);
+    span('glass', x0, x1, 0, head, -recess);
+    for (const [x, n] of [
+      [x0, side],
+      [x1, -side],
+    ])
+      Q(
+        o,
+        'stone',
+        [
+          [x, f, front - recess],
+          [x, f, front],
+          [x, Y - 0.4, front],
+          [x, Y - 0.4, front - recess],
+        ],
+        [n, 0, 0],
+      );
+    if (d === 0) {
+      box(o, 'stone', side * 12, f, front - 0.9, 5, head, 1.6);
+      continue;
+    }
+    for (const x of [9.4, 11, 12.6, 14.2])
+      box(o, 'stone', side * x, f, front - 1.05, 1.05, head, 2);
+    for (const x of [6.9, 8.3])
+      span('bronze', side * x, side * (x + 0.12), 0, head, -recess + 0.05);
+  }
+  // The stair, on solid ground, between two sloping cheeks.
+  const steps = d === 0 ? 4 : d === 1 ? 10 : 27,
+    length = foot - front,
+    bottom = -FOOTING;
+  for (let i = 0; i < steps; i++) {
+    const z = front + ((i + 0.5) * length) / steps,
+      y = Y - (Y * i) / steps;
+    box(o, 'trim', 0, bottom, z, half * 2, y - bottom, length / steps + 0.012);
+  }
+  if (d > 0)
+    for (const side of [-1, 1]) {
+      const x0 = side * half,
+        x1 = side * (half + 0.45),
+        line = [
+          [front, Y + 0.12],
+          [foot + 0.5, 0.3],
+          [foot + 0.5, bottom],
+          [front, bottom],
+        ];
+      for (const [x, n] of [
+        [x0, -side],
+        [x1, side],
+      ])
+        Q(
+          o,
+          'stone',
+          line.map(([z, y]) => [x, y, z]),
+          [n, 0, 0],
+        );
+      Q(
+        o,
+        'stone',
+        [
+          [x0, line[0][1], front],
+          [x1, line[0][1], front],
+          [x1, line[1][1], foot + 0.5],
+          [x0, line[1][1], foot + 0.5],
+        ],
+        [0, 1, 0],
+      );
+      Q(
+        o,
+        'stone',
+        [
+          [x0, line[1][1], foot + 0.5],
+          [x1, line[1][1], foot + 0.5],
+          [x1, bottom, foot + 0.5],
+          [x0, bottom, foot + 0.5],
+        ],
+        [0, 0, 1],
+      );
+    }
+}
 function southern(o, d) {
   const O = A.southernOculus,
     N = [12, 24, 48, 72][d],
@@ -612,18 +721,14 @@ function southern(o, d) {
       b = outer[(i + 1) % outer.length],
       F = face(a, b, f),
       mid = (a[1] + b[1]) / 2;
-    if (mid < 78) continue;
-    if (
-      Math.abs(a[0]) > 25 &&
-      Math.abs(b[0]) > 25 &&
-      Math.abs(b[1] - a[1]) > 8 &&
-      Math.min(a[1], b[1]) <= 110 &&
-      Math.max(a[1], b[1]) >= 118
-    ) {
-      const cuts = [110, 118].map((z) => ((z - a[1]) / (b[1] - a[1])) * F.L).sort((a, b) => a - b);
-      patch(o, 'glass', F, 0, cuts[0], 0, Y - f - 0.4);
-      patch(o, 'glass', F, cuts[1], F.L, 0, Y - f - 0.4);
-    } else patch(o, 'glass', F, 0, F.L, 0, Y - f - 0.4);
+    // Along the front of the galleries the terrace meets their wall; past its corners it ends free.
+    if (mid < 78 && Math.abs(a[0] + b[0]) < 41) continue;
+    if (mid > 120) {
+      terraceFront(o, d, F, f, Y);
+      continue;
+    }
+    // The sides hold the ground of the old forecourt back: plain walls down to the lower floor.
+    patch(o, 'stone', F, 0, F.L, -FOOTING, Y - f - 0.4);
     Q(
       o,
       'trim',
@@ -635,14 +740,6 @@ function southern(o, d) {
       ],
       F.n,
     );
-    if (d > 0) {
-      for (let j = 0; j < Math.ceil(F.L / (d === 1 ? 7 : 3.5)); j++) {
-        const t = (j + 0.5) / Math.ceil(F.L / (d === 1 ? 7 : 3.5)),
-          x = a[0] + (b[0] - a[0]) * t,
-          z = a[1] + (b[1] - a[1]) * t;
-        if (z < 110 || z > 118) box(o, 'stone', x, f, z, 0.3, Y - f, 0.3);
-      }
-    }
   }
   for (let i = 0; i < N; i++) {
     const a = (i * 2 * Math.PI) / N,
@@ -683,28 +780,6 @@ function southern(o, d) {
         [0, 1, 0],
         rgb('65858b'),
       );
-    }
-  }
-  // Two recessed side entries below the forecourt are genuine open porches.
-  for (const side of [-1, 1]) {
-    const doorX = side * 26.3;
-    Q(
-      o,
-      'bronze',
-      [
-        [doorX, f, 111],
-        [doorX, f, 117],
-        [doorX, Y - 0.55, 117],
-        [doorX, Y - 0.55, 111],
-      ],
-      [side, 0, 0],
-    );
-    if (d > 0) {
-      const x = side * 28.1,
-        z = 114;
-      box(o, 'trim', x, f, z, 4, 0.18, 8);
-      box(o, 'trim', x, Y - 0.45, z, 4, 0.3, 8);
-      for (const zz of [110.25, 117.75]) box(o, 'stone', x + side * 1.6, f, zz, 0.32, Y - f, 0.32);
     }
   }
 }
@@ -761,7 +836,7 @@ export const australianWarMemorialModel = {
       lookAt: [0, 19, -39],
     },
     {
-      name: 'southern-forecourt-inverted-glass-oculus-and-entry-porches',
+      name: 'southern-forecourt-glass-oculus-and-lower-entrances',
       position: [62, 31, 145],
       lookAt: [0, 6, 103],
     },
@@ -786,8 +861,8 @@ export const australianWarMemorialModel = {
     p.geometryBasis,
     p.baseDecision,
     'Whole connected native2026 main memorial/court/tower/dome plus northern semicircular hall/link extent and southern underground-entrance roof/forecourt. No campus office/BeanResearchCentre/cafe/carpark, sculpture garden, independent monuments, interiors, people, inscriptions or copied artwork. Main horizontal outline and current added volumes are not replaced by a generic narrow facade model.',
-    'One exact published2006 creator-PD courtyard-edge image and two explicitly expired primary1946 KeithBenjaminDavis archive renditions were inspected. Both old exterior images show nearly the same west/north-west composition, not independent all-side coverage. They control older stone/gallery/tower/dome character only. Primary textual descriptions/current native geometry control modern additions; exact Anzac Hall roof/link partition, foyer/oculus position and section, bay/window census, wall/roof heights and fine finishes are bounded medium-fi estimates. No modern copyrighted gallery/architect pixels, CC/BSD imagery, questionable third-party public-domain-photo archive, DVIDS pixels, photographic textures, generated images or borrowed meshes used.',
-    'Cloister passages and commemorative entrance arch remain genuine voids, with recessed bronze Roll of Honour panels without copied names. Twin side porches and southern circular skylight are geometric structures. The apparent native glass/3m tag on the Hall dome is superseded by primary copper-cladding and24m interior-height evidence; exterior cap26m is explicitly estimated. Lower foyer and slab elevations/contact/excavation remain approximate, original16641 terrain values/PNG/four raw tiles unchanged and replacement disabled.',
+    'One exact published2006 creator-PD courtyard-edge image and two explicitly expired primary1946 KeithBenjaminDavis archive renditions were inspected. Both old exterior images show nearly the same west/north-west composition, not independent all-side coverage. They control older stone/gallery/tower/dome character only. Primary textual descriptions/current native geometry control modern additions; exact Anzac Hall roof/link partition, foyer/oculus position and section, bay/window census, wall/roof heights and fine finishes are bounded medium-fi estimates. Openly licensed Commons photographs of 1985, 2005 and January 2026 (CC BY-SA) were later looked at for the entrance stair, the pylons, the terrace and the lower front; they are listed in reference-rights/open-review.md and none of their pixels are used. No modern copyrighted gallery/architect pixels, questionable third-party public-domain-photo archive, DVIDS pixels, photographic textures, generated images or borrowed meshes used.',
+    'Cloister passages and commemorative entrance arch remain genuine voids, with recessed bronze Roll of Honour panels without copied names. The southern circular skylight, the wide stair up to the terrace and the two lower entrances behind stone fins are geometric structures; the lower front and the entrance stair follow open photographs of January 2026. The apparent native glass/3m tag on the Hall dome is superseded by primary copper-cladding and24m interior-height evidence; exterior cap26m is explicitly estimated. The parapets of the gallery wings stand about 2.5 m higher than one photograph of January 2026 suggests and were left as they were. Floor, terrace and foyer elevations are estimates to about half a meter; the ground comes from the ACT contours and the model replaces the plain map buildings on its footprint.',
     'Four LODs preserve the full T galleries/open court/stepped Hall/copper dome, real cloister arch voids, north semicircular mass and south forecourt/oculus. Skyline simplifies minor native spurs and arcade census; near views restore15 bays per side, reveals, bronze panel divisions, dome seams, cornices and glazing frames. Six actual canonical surface slots, five shared graphs and local glazing. Reflection pool is an opaque original color approximation, not simulated water.',
   ],
 };

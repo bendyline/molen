@@ -52,7 +52,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.ok(min[1] < -1.5 && min[1] > -1.6, 'Source model must embed the documented plinth');
+assert.ok(Math.abs(min[1] + 4.2) < 0.001, 'Source model must embed the documented foundation');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {

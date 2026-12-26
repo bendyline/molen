@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.eye_of_kenya_observation_wheel",
+  "inputHash": "sha256:93486fb61703acc754ca938d63893edeab75b9fdcef2dcbce5b3c88b867a7022",
+  "sourceHash": "sha256:bb904e6b7d416b1dca86f8c966c8e8ec4ec7b7fb4324b6fbbfc1a255c22de45f",
+  "runtimeHash": "sha256:973922cfcd1fea908354187e7f5679c040d4951ee5322e3bfc232afd3c4871c3",
+  "placementHash": "sha256:d152a349f60f0372608cccc3995ea32534261405d2c132b6ef99614f4f8aac33",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "eye.of.kenya.observation.wheel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "eye.of.kenya.observation.wheel",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -25.7,
+    "baseElevation": 1734.81,
+    "groundAtAnchor": 1734.41,
+    "siteGrades": [],
+    "planM2": 399,
+    "footprint": {
+      "mappedIdentity": "way/963928422",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185336017248,
+        "osm": "way/963928416",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35185336012220,
+        "osm": "way/963923388",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.5,
+      "gapP95": 12.77,
+      "gapMax": 22.5,
+      "zeroMin": -1.68,
+      "zeroP50": 0.36,
+      "zeroMax": 2.32,
+      "floatingRimShare": 0.26
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1733.78,
+      "groundAtAnchor": 1733.38,
+      "gapP50": -2.82,
+      "gapMax": 22.24,
+      "zeroMin": -1.7,
+      "zeroP50": 0.23,
+      "zeroMax": 2.06,
+      "floatingRimShare": 0.26
+    }
+  },
+  "notes": "The disc of the wheel lies along the long side of the mapped rectangle and is centered on it, and the mapped plaza meets the boarding side in the south-southwest. No building stands inside. The ground falls by about 3 m from the east feet to the west feet; the footings reach into it on both terrains. The dots above the ground in the plan are the leaning legs and the outer cabins, which hang in the air as they should."
+}

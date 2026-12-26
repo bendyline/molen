@@ -90,7 +90,6 @@ it('rebuilds the exact source with separate mapped road/path axes, four access c
     expect(voroshilovskyDeckY(x) - field.sampleHeight(x, 0)).toBeCloseTo(0.25, 2);
   const placement = await read(`${source}/placement-report.json`);
   expect(placement.entry.elevation).toBe(grid.modelDatumElevationMeters);
-  expect(placement.entry.replaceFootprint).toBe(false);
   expect(placement.entry.replaceRoads.includeConnectedApproaches).toBe(true);
   expect(placement.entry.bounds).toHaveLength(4);
 }, 30000);

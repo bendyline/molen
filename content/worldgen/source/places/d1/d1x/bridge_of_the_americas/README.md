@@ -12,7 +12,7 @@ Original full named/wikidata bridge envelopeway745707421/Q216061and two named Ro
 
 Complete original mapped abutment plan is retained, about1677.7mprojected length. Published1654/1669mfigures use differing end scopes; the native envelope is not rescaled. Its suspension tag is not adopted as engineering design. The separately mapped186mnewbridgepiers belong to another crossing and are excluded.
 
-Main344mspan and46hangers have primary rehabilitation-engineer text support. Photographs control the open curved lattice/cantilever silhouette, Hpiers and roadway. Main pier placement at±172mabout the original channel crossing,54mupper/34mlower crown above deck, steel sections, side arms±325m, approach support spacing and camber/grade remain medium-fi estimates, not a survey or complete structural analysis.
+Main344mspan and46hangers have primary rehabilitation-engineer text support. Photographs control the open curved lattice/cantilever silhouette, Hpiers and roadway. Main pier placement at±172mabout the original channel crossing,54mupper/34mlower crown above deck, steel sections, side arms±325m, approach support spacing and camber/grade remain medium-fi estimates, not a survey or complete structural analysis. The two approach grades (5.8% west, 5.6% east) follow from the open terrain at the mapped abutments; the deck ends lie at 36.3m and 23.5m above the sea.
 
 Exact already-cleared/published QuallaPD-selfoverview and two official USNavystaff1984/2011originals used. Their explicit primary Navy/DoDrelease categories and exact native hashes are preserved. No new image was downloaded. Pale steel/concrete/road colors, small fittings, rail and lights are authored approximations; no photographic texture, ships, people, gun, fireworks or landscape adopted.
 
@@ -20,4 +20,4 @@ Fixed original native bridge/PanamaCanalcenterline crossing establishes approxim
 
 Curved chord sampling, cross-bracing and suspenders simplify with distance. Skyline keeps both open arch profiles/side arms and concrete support rhythm, with merged approach piers. Fine rail posts, fourlane markings and sparse lamps appear only near. Hidden gussets, rivets, access ladders and actual maintenance gear are omitted.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bridge_of_the_americas`. Add `--check` to verify exact regeneration. 23980 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bridge_of_the_americas`. Add `--check` to verify exact regeneration. 23592 triangles; 4 materials; no embedded photographs.

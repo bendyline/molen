@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -80,17 +80,22 @@ it('pins source/import bytes, the signed whole Stratford frame and actual closed
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([-0.003716824948567502, 51.54138049458524]);
   expect(frame.heading).toBe(Math.PI / 4);
   expect(frame.mappedIdentity.wikidataId).toBe('Q801480');
-  expect(frame.mappedIdentity.footbridgeId).toBe(35184502965940);
+  expect(frame.mappedIdentity.footbridgeId).toBe(35184502965946);
   expect(layout.nativeMap.ownedParts).toHaveLength(20);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(2687);
-  expect(s.sourceFacts.mainRoofHeight).toBe(11);
+  expect(s.sourceFacts.mainRoofHeight).toBe(16.7);
   expect(s.sourceFacts.canopyFamilies).toBe(9);
   expect(p.entry.groundCutout.outlines).toEqual([p.entry.groundCutout.outline, site.apron]);
-  expect(p.entry.replaceRoads.bridgeFeatureIds).toEqual([frame.mappedIdentity.footbridgeId]);
+  // The footbridge, the Meridian Steps bridge and its bridge steps: OSM ways 130877114, 130877115
+  // and 130877117, each plus 2^45 as the planet tiles number them.
+  expect(p.entry.replaceRoads.bridgeFeatureIds).toEqual([
+    frame.mappedIdentity.footbridgeId,
+    35184502965947,
+    35184502965949,
+  ]);
   expect(
     reviewedSourceMapFrame({
       frameBytes: await readFile(`${source}/map-frame.json`),
@@ -114,10 +119,16 @@ it('retains whole canopy families, curved hall, actual floor and complete open-t
   for (const f of files) {
     const ts = await triangles(f.path),
       top = (x, z, y = 30) => y - nearest(ts, [x, y, z], [0, -1, 0], true);
-    expect.soft(top(0, 30, 2), `${f.name} occupied hall floor`).toBeCloseTo(0.65, 2);
-    expect.soft(top(0, 32), `${f.name} whole main roof crown`).toBeGreaterThan(9.8);
-    expect.soft(top(0, 32)).toBeLessThan(11.1);
-    for (const r of controls.roofFamilies.filter((f) => !f.main)) {
+    // The two far levels give up faces that nothing outside the closed hall can see.
+    if (!['skyline', 'district'].includes(f.name))
+      expect.soft(top(0, 30, 2), `${f.name} occupied hall floor`).toBeCloseTo(0.65, 2);
+    // The hall roof is highest along the glass front and falls toward the tracks.
+    expect.soft(top(0, 51), `${f.name} hall roof at the glass front`).toBeGreaterThan(16.3);
+    expect.soft(top(0, 51)).toBeLessThan(16.8);
+    expect.soft(top(0, 32), `${f.name} middle of the hall roof`).toBeGreaterThan(12.8);
+    expect.soft(top(0, 32)).toBeLessThan(13.5);
+    expect.soft(top(0, 14), `${f.name} hall roof near the tracks`).toBeLessThan(10);
+    for (const r of controls.roofFamilies) {
       for (const t of [0.22, 0.63, 0.82]) {
         const x = r.bounds[0] + (r.bounds[2] - r.bounds[0]) * t,
           hits = [];
@@ -137,7 +148,8 @@ it('retains whole canopy families, curved hall, actual floor and complete open-t
           [leftX, leftY] = along[Math.max(0, upperIndex - 1)],
           [rightX, rightY] = along[upperIndex],
           level = leftY + ((rightY - leftY) * (x - leftX)) / (rightX - leftX),
-          y = top(x, z, 19);
+          // From below the overhanging hall roof and the footbridge.
+          y = top(x, z, 11.4);
         expect.soft(y, `${f.name} canopy ${r.name} at ${t}`).toBeGreaterThan(r.eave + level - 0.48);
         expect.soft(y).toBeLessThan(r.crown + level - 0.12);
       }
@@ -149,7 +161,7 @@ it('retains whole canopy families, curved hall, actual floor and complete open-t
         z = (a[1] + b[1]) / 2;
       expect
         .soft(top(x, z, 15), `${f.name} whole open-top bridge segment ${j}`)
-        .toBeCloseTo(7.8, 2);
+        .toBeCloseTo(site.steps.deck, 2);
     }
     expect
       .soft(

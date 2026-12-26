@@ -7,32 +7,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -77.01257,
-    "latitude": 38.8683
+    "longitude": -77.0125769,
+    "latitude": 38.8683081
   },
-  "visualBrief": "Compact rectangular soccer bowl with a tall west stand, long lightweight silver canopies on the sides, and visibly open corners.",
+  "visualBrief": "Compact soccer bowl with two unequal stands along the pitch: a single western bank under a narrow canopy on folded columns and a tall eastern stand with red lower tier, suites and grey upper tier under a wide canopy. Seat letters D.C. UNITED on the southern end, open corners with exposed steel, scoreboard and pale standing section in the north, a pavilion with a green-edged roof, and at the north-eastern plaza a tower with a pierced metal screen and a dark frame around a timber lined, glazed hall. On the south an office building with a ribbon window over white masonry and a folded timber entrance.",
   "size": [
-    149,
-    32.501609802246094,
-    171
+    166.24857330322266,
+    36.57000112533569,
+    218.67000579833984
   ],
   "actualBounds": {
     "min": [
-      -76,
-      0,
-      -86
+      -83.5999984741211,
+      -2.5999999046325684,
+      -118.16000366210938
     ],
     "max": [
-      73,
-      32.501609802246094,
-      85
+      82.64857482910156,
+      33.970001220703125,
+      100.51000213623047
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X east across the soccer pitch",
-    "front": "+Z south along the pitch and toward the Buzzard Point approach",
-    "origin": "Grade under the mapped stadium center"
+    "longitudinal": "+X east across the pitch",
+    "front": "+Z south along the pitch",
+    "origin": "Geographic anchor at the height of the pitch, 6.3 m above the sea"
   },
   "sourceFacts": {
     "address": "100 Potomac Avenue SW, Washington, DC",
@@ -42,16 +42,22 @@
     "fieldDimensionsYards": [
       115,
       75
-    ]
+    ],
+    "easternCanopyMeters": 30.2,
+    "westernCanopyMeters": 25.1,
+    "scoreboardTopMeters": 31.6,
+    "floodLightTopMeters": 33.9,
+    "southernRimMeters": 23.3,
+    "foundationBelowPitchMeters": 2.6
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -67,75 +73,154 @@
     }
   ],
   "referencePages": [
-    "https://populous.com/projects/dc-united-stadium",
-    "https://audifield.com/wp-content/uploads/2024/02/24_Audi-Field-Map.pdf#page=1",
-    "https://footballgroundguide.com/leagues/americas/dc-united.html",
-    "https://www.themlspulse.com/stadiums/audi-field",
-    "https://mapcarta.com/W910656537",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/910656537",
+    "https://registry.opendata.aws/dc-lidar/",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://www.flickr.com/photos/ronc-photography/53020816073",
+    "https://www.flickr.com/photos/94646073@N04/45116253932",
+    "https://commons.wikimedia.org/wiki/File:Second_Gentleman_Doug_Emhoff_attends_a_women%E2%80%99s_soccer_match_between_Costa_Rica_and_the_United_States,_Tuesday,_July_16,_2024,_at_Audi_Stadium_in_Washington,_D.C..jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field,_June_29_2019.jpg",
+    "https://www.flickr.com/photos/ronc-photography/53011738035",
+    "https://commons.wikimedia.org/wiki/File:Audi-Field-DC.jpg",
+    "https://www.flickr.com/photos/diversey/53830606128",
+    "https://www.flickr.com/photos/diversey/53815495237",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_distance_2018-07-15_(43532680542).jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_exterior_2018-07-15_(41744431650).jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field_DC_United.jpg",
+    "https://commons.wikimedia.org/wiki/File:Audi_Field,_August_8,_2026.jpg",
+    "https://en.wikipedia.org/wiki/Audi_Field"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -77.01257,
-      38.8683
+      -77.0125769,
+      38.8683081
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W910656537",
-    "note": "OSM stadium way 910656537 gives the nominal estate center. +Z south and +X east match the public seating plan compass and north-south pitch. Exact field center, footprint and grade require native alignment. Standard terrain tile 15/9374/12538 is absent locally."
+    "source": "https://www.openstreetmap.org/way/910656537",
+    "note": "OpenStreetMap way 910656537 fixes plan and position; its long sides run along the meridian, so that the model axes are the map axes with +X east and +Z south. Heights come from the open lidar survey of the District of Columbia of 2018."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Pitch dimensions and nominal compass are sourced. West stand, canopies, concourse and interiors reflect the public plan and exterior photography; elevation and bay counts are interpreted.",
-    "The bowl excludes stadium sponsors and field artwork. The venue footprint includes small immediate thresholds but excludes surrounding streets.",
-    "Exact stadium-to-street ground contact remains unverified."
+    "The survey of April 2018 and photographs up to 2023 show both canopies with an open steel edge to the pitch. The model shows them closed with solar panels, as in the later aerial picture and in photographs of 2024 and 2026.",
+    "The decks under the open south-eastern corner, the wing roof over the southern drive, the depth of the gate passage and of the recesses, rows, vomitories and plant are simplified or estimated.",
+    "The stadium name and the club name are set in plain block letters. Emblems, sponsor boards, banners in the screen opening, gate fences on the plaza, turnstiles and street furniture are left out."
   ],
   "qaCameras": [
     {
-      "name": "north-south-pitch",
+      "name": "north-east-above-the-plaza",
       "position": [
-        -13,
-        175,
+        132,
+        88,
+        -196
+      ],
+      "lookAt": [
+        2,
+        4,
+        -14
+      ],
+      "fov": 44
+    },
+    {
+      "name": "scoreboard-and-folded-columns",
+      "position": [
+        -112,
+        2,
+        -134
+      ],
+      "lookAt": [
+        -52,
+        13,
+        -78
+      ],
+      "fov": 52
+    },
+    {
+      "name": "eastern-stand-from-the-pitch",
+      "position": [
+        -46,
+        9,
         24
       ],
       "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 57
-    },
-    {
-      "name": "west-stand-and-canopy",
-      "position": [
-        -108,
+        24,
         11,
-        93
+        -30
       ],
-      "lookAt": [
-        -43,
-        18,
-        13
-      ],
-      "fov": 61
+      "fov": 60
     },
     {
-      "name": "open-corner-and-east-stands",
+      "name": "lettered-seats-and-western-canopy",
       "position": [
-        88,
-        56,
-        -104
+        2,
+        8,
+        -58
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -32,
+        9,
+        50
       ],
       "fov": 58
+    },
+    {
+      "name": "portal-and-club-front",
+      "position": [
+        122,
+        5,
+        -122
+      ],
+      "lookAt": [
+        50,
+        11,
+        -62
+      ],
+      "fov": 56
+    },
+    {
+      "name": "southern-front-with-timber-entrance",
+      "position": [
+        -112,
+        3,
+        140
+      ],
+      "lookAt": [
+        -46,
+        11,
+        86
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-east-with-open-corner",
+      "position": [
+        134,
+        22,
+        74
+      ],
+      "lookAt": [
+        46,
+        9,
+        20
+      ],
+      "fov": 50
     }
   ],
+  "mediumFiContext": {
+    "groundY": -0.1,
+    "scale": 2
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dq/dqc/audi_field/models/geometry.mjs",
@@ -145,54 +230,40 @@
       "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.87,
+        "roughness": 0.88,
         "metallic": 0
       },
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.83,
-        "metallic": 0
-      },
-      "trim": {
+      "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.59,
-        "metallic": 0.16
+        "roughness": 0.55,
+        "metallic": 0.2
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.57,
-        "metallic": 0.16
+        "graph": "metal_standing_seam",
+        "roughness": 0.5,
+        "metallic": 0.25
       },
-      "grass": {
-        "slot": "foundation",
-        "localRef": "palette:#62824c",
-        "name": "pitch grass",
-        "roughness": 0.92,
+      "membrane": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8,
         "metallic": 0
       },
-      "line": {
-        "slot": "trim",
-        "localRef": "palette:#eeeac9",
-        "name": "turf markings",
-        "roughness": 0.92,
-        "metallic": 0
-      },
-      "seats": {
+      "paint": {
         "slot": "wall",
-        "localRef": "palette:#662e30",
-        "name": "black and burgundy seating",
-        "roughness": 0.78,
+        "localRef": "palette:#ffffff",
+        "name": "painted panels, seats and turf",
+        "roughness": 0.72,
         "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#546b76",
-        "name": "club and concourse glazing",
-        "roughness": 0.31,
-        "metallic": 0.15
+        "localRef": "palette:#ffffff",
+        "name": "glazing and solar panels",
+        "roughness": 0.16,
+        "metallic": 0.3
       }
     },
     "authoredLevels": {
@@ -203,54 +274,40 @@
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.83,
-            "metallic": 0
-          },
-          "trim": {
+          "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.16
+            "roughness": 0.55,
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.57,
-            "metallic": 0.16
+            "graph": "metal_standing_seam",
+            "roughness": 0.5,
+            "metallic": 0.25
           },
-          "grass": {
-            "slot": "foundation",
-            "localRef": "palette:#62824c",
-            "name": "pitch grass",
-            "roughness": 0.92,
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "line": {
-            "slot": "trim",
-            "localRef": "palette:#eeeac9",
-            "name": "turf markings",
-            "roughness": 0.92,
-            "metallic": 0
-          },
-          "seats": {
+          "paint": {
             "slot": "wall",
-            "localRef": "palette:#662e30",
-            "name": "black and burgundy seating",
-            "roughness": 0.78,
+            "localRef": "palette:#ffffff",
+            "name": "painted panels, seats and turf",
+            "roughness": 0.72,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#546b76",
-            "name": "club and concourse glazing",
-            "roughness": 0.31,
-            "metallic": 0.15
+            "localRef": "palette:#ffffff",
+            "name": "glazing and solar panels",
+            "roughness": 0.16,
+            "metallic": 0.3
           }
         }
       }
@@ -260,10 +317,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6396,
-    "vertices": 12792,
-    "materials": 8,
-    "bytes": 541544,
-    "sha256": "sha256:3e72e9338f7871879a1eb5d4de9b593e4d55a5b9c5f3b40eccff6d058651df93"
+    "triangles": 15703,
+    "vertices": 32183,
+    "materials": 6,
+    "bytes": 1350664,
+    "sha256": "sha256:bec4af4ce6356eea7ebac07ae1f3654f0410860cda6d9b490b8f6ac2c64e5868"
   }
 }

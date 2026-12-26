@@ -7,74 +7,91 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 36.27764,
-    "latitude": 33.51508
+    "longitude": 36.2777935,
+    "latitude": 33.5152675
   },
   "sourceFacts": {
     "opened": 1984,
     "storeysIncludingBasements": 9,
-    "basements": 2,
-    "grossFloorAreaSquareMeters": 22000
+    "mappedLengthMeters": 101.4,
+    "mappedDepthMeters": 36.2
   },
-  "visualBrief": "Cantilevered light-stone reading-room volumes. Dense horizontal glazing bands and a stepped theatre annex. Broad entrance stairs and pedestrian opening on the sloped plot.",
+  "visualBrief": "Long block of pink-beige travertine whose upper floors overhang the lower ones: a tall windowless wall with fine vertical grooves, a dark slit, a stone band, a deep dark ribbon, a second stone band and a row of close dark bronze fins, all above an open entrance with stone pillars and a very wide flight of steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z follows the approximate southwest approach from the square.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z is the entrance front with the wide steps; it looks southwest.",
+    "origin": "Middle of the mapped block, y = 0 at the foot of the steps"
   },
   "referencePages": [
-    "https://www.ndl.go.jp/en/cdnlao/meetings/pdf/AR2025_Syria.pdf#page=1",
-    "https://dome.mit.edu/handle/1721.3/46683",
     "https://commons.wikimedia.org/wiki/File:National_Library_of_Syria.jpg",
-    "https://mapcarta.com/35563124",
-    "https://whc.unesco.org/document/115896"
+    "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5_%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D1%8B_%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B5_%D1%81_%D0%B6%D1%91%D0%BD%D0%B0%D0%BC%D0%B8_%D0%B8_%D0%B4%D0%B5%D1%82%D1%8C%D0%BC%D0%B8_%D0%B2_%D0%94%D0%B0%D0%BC%D0%B0%D1%81%D0%BA%D0%B5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Opera_of_Damascus.jpg",
+    "https://www.openstreetmap.org/way/564818331",
+    "https://en.wikipedia.org/wiki/National_Library_of_Syria"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Procedural model made from two open photographs of the front, one open aerial view and the OpenStreetMap outline.",
   "limitations": [
-    "The mapped way describes the library parcel. The exterior is proportioned from archival photographs and the architecture description. The pedestrian passage and sloped arrival need local survey checks."
+    "Open photographs show the front near the entrance, the northwest end and the roof. The back is a plain wall and the far half of the front repeats the bands.",
+    "Heights are read from the photographs with the mapped outline as scale, not surveyed.",
+    "The seated statue beside the steps in the photographs is not modeled.",
+    "The front annex has the mapped plan; its height is read from the aerial view and its walls are plain."
   ],
   "qaCameras": [
     {
-      "name": "main entry and annex",
+      "name": "steps-and-entrance",
       "position": [
-        68,
-        42,
-        92
+        14,
+        2.2,
+        56
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        8,
+        15,
+        14
       ],
-      "fov": 39
+      "fov": 56
     },
     {
-      "name": "rear tiers",
+      "name": "front-from-the-southeast",
       "position": [
-        -70,
-        38,
-        -70
+        78,
+        22,
+        82
       ],
       "lookAt": [
-        0,
-        10,
+        2,
+        14,
         0
       ],
-      "fov": 42
+      "fov": 44
     },
     {
-      "name": "public stair",
+      "name": "northwest-end-from-the-mountain",
       "position": [
-        -28,
-        11,
-        55
+        -150,
+        95,
+        -30
+      ],
+      "lookAt": [
+        -6,
+        12,
+        0
+      ],
+      "fov": 32
+    },
+    {
+      "name": "back-and-roof",
+      "position": [
+        62,
+        62,
+        -92
       ],
       "lookAt": [
         0,
-        7,
-        5
+        14,
+        0
       ],
-      "fov": 41
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -87,85 +104,193 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
-            "graph": "stone_limestone",
+          "stone": {
+            "graph": "stone_travertine",
             "slot": "wall",
-            "roughness": 0.84,
+            "roughness": 0.85,
             "metallic": 0
           },
           "trim": {
-            "graph": "stone_limestone",
+            "graph": "stone_travertine",
             "slot": "trim",
-            "roughness": 0.75,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "steps": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
             "metallic": 0
           },
           "roof": {
-            "graph": "concrete_plain",
+            "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.89,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "plinth": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.89,
-            "metallic": 0
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "horizontal library glazing",
             "slot": "window",
-            "roughness": 0.44,
-            "metallic": 0.04
+            "roughness": 0.3,
+            "metallic": 0.05
+          },
+          "green": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.95,
+            "metallic": 0
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_travertine",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_travertine",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "steps": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.05
+          },
+          "green": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "stone_travertine",
+        "slot": "wall",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_travertine",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "steps": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "bronze": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0.05
+      },
+      "green": {
+        "localRef": "palette:#ffffff",
+        "slot": "trim",
+        "roughness": 0.95,
+        "metallic": 0
       }
     }
   },
   "size": [
-    80.6500015258789,
-    27.520000457763672,
-    50.52499961853027
+    101.5999984741211,
+    37.619998931884766,
+    53.25
   ],
   "actualBounds": {
     "min": [
-      -42.650001525878906,
-      0,
-      -22
+      -50.79999923706055,
+      -4,
+      -18.200000762939453
     ],
     "max": [
-      38,
-      27.520000457763672,
-      28.524999618530273
+      50.79999923706055,
+      33.619998931884766,
+      35.04999923706055
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4504,
-    "vertices": 8970,
-    "materials": 5,
-    "bytes": 380196,
-    "sha256": "sha256:c389e4c7f9bf337e2273931a604c52c57e5d6969de25de4110cd6eaeb94fdb86"
+    "triangles": 4758,
+    "vertices": 9520,
+    "materials": 7,
+    "bytes": 403900,
+    "sha256": "sha256:82c05d39e0183450e23239482c7afe9036c53df72fb9416d3a3f8de008a2b718"
   }
 }

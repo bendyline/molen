@@ -1,196 +1,151 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bali_mandara_toll_road_nusa_dua_shore",
-  "reviewedOn": "2026-12-19",
-  "inputHash": "sha256:ded27b3b18a68ab4511589d07e3b17d1b3d61b0c88af6187779a44e2952b957f",
-  "sourceHash": "sha256:773798b691023a6cd3ebd1b16b2ce701cac83a04c2b286c6d0299448d6f3fec3",
-  "runtimeHash": "sha256:ad92d326792d6389fa46bfa277e33a0e232308cca90f850372b6aabffdfaaccc",
-  "fixtureHash": "sha256:7d62f9f67f56bac1a6749cd0637584bc9f4c256fe67b92b34c5515b225dae182",
-  "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits.",
-  "captureReportHash": "sha256:8adaa2d46cead3638d8f535823a8d5bac9dd4e896bed69b2d2aeb50edad3ca3e",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:38fe6e3da27cffddf872bf388c4126ffcd0d276f2daba9d1365a7b388e920b8c",
+  "sourceHash": "sha256:c4e13268643605ca66c87c14c9ffd10407424b20fc1f569649de4c0ff4570019",
+  "runtimeHash": "sha256:ae9b68b7c7872570f99508e112dc3af9e093b6a6392cd0a2b2c08c38c9fd98d3",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:ded27b3b18a68ab4511589d07e3b17d1b3d61b0c88af6187779a44e2952b957f",
+    "captureReportHash": "sha256:2816768ba743437c54099a8adc9a2bcd0b10815b96b5e23bac99546b467748ae",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:3c1e95e3495941083e79056c27b9a4bb92e3660f101a2b4b4e37adfed61af258"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:66d2530153f90cc8934e5263032503512dd71b08086248b4052d5ded30f53a7d"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:74a994b4a604a82876aaee1979eddfabf44826db6c315685bd38add7c0364df6"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:5c04e4f79ce38d1d69d589b694fd7da41c4f90e73798a221f4e8eb3145e99cbe"
-      }
-    ],
-    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.86% of the closeup was seen through in its worst view before, 0.57% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay.",
-    "captureReportHash": "sha256:8adaa2d46cead3638d8f535823a8d5bac9dd4e896bed69b2d2aeb50edad3ca3e"
+    "notes": "Four separate decks run side by side through a slight bend and reach the shore at nearly the same line. Each has its own parapets, a steel rail, clean edge lines and, on the carriageways, broken center lines and lamp posts. Short piles stand below the outer decks. The deck is low and even now; the ridge that it used to climb is gone."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:ded27b3b18a68ab4511589d07e3b17d1b3d61b0c88af6187779a44e2952b957f",
-    "captureReportHash": "sha256:1a9732412fbe7707e57f3ecadc568b764cfd3434c28960ef986db4ea67c081b5",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      }
-    },
+    "captureReportHash": "sha256:6d384e8b8b529addb5e1821408b8fb0b9d8cc221eaa9611f0d92ef501b917531",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/shared/angle-0.png",
-        "hash": "sha256:1c8ebe2166de6c3be988d02a7e3bfb57d9c280be0a19131341443b8b117a747a"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:18b51865cdde948485b97472b3735daa671608ce32c560f2f3b293707caf1ff9"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:f3aee9b4a85052a44109d9dc10d6050a9b214111224c2ca42416041cb8bd1e5d",
-    "placementHash": "sha256:83f1e9e2bafa4c9b4212b63591b09e185a596ce90579c08d9cb4d02de2f40f3f",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:ded27b3b18a68ab4511589d07e3b17d1b3d61b0c88af6187779a44e2952b957f",
-    "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. The source master retains the individual road decks and support profiles. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits."
+    "notes": "With the shared materials the dark lanes and pale parapets are easy to tell apart, and the gaps between the four decks stay open and clean. Lamp posts are slim and white. No surface flickers."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:ded27b3b18a68ab4511589d07e3b17d1b3d61b0c88af6187779a44e2952b957f",
-    "captureReportHash": "sha256:2e6dc2089f91171d0ecf3e13c871959ea2f5e53f4361b9c7154defaf92686fba",
+    "captureReportHash": "sha256:5d274ade3a2c881baf2d93f49e176f6e22001040531d554d014875551c5a4f59",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:0f1b36fa4f43e90a1f7a55bc88040bf3b86f225d4d9c868e8fd2678e9c38255c"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:35d45a97be91e83be6d637a7a3e47fc2eeb927ea578aafd019576222a7b55c6e"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
+    "notes": "The four strips keep their gaps at street, block and skyline distance, at noon and late, in both modes. Lamps leave with distance. The house below the far end of the decks belongs to the test scene and does not stand there on the map."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/qw/qw3/bali_mandara_toll_road_nusa_dua_shore/models/source.glb",
-        "hash": "sha256:773798b691023a6cd3ebd1b16b2ce701cac83a04c2b286c6d0299448d6f3fec3",
-        "bytes": 2322860
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_nusa_dua_shore/model.glb",
-        "hash": "sha256:ad92d326792d6389fa46bfa277e33a0e232308cca90f850372b6aabffdfaaccc",
-        "bytes": 2322496
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_nusa_dua_shore/model.skyline.glb",
-        "hash": "sha256:7cf69c8941f9d5164198e2787974ff3d547ea0116c335607ff74441d536de2cb",
-        "bytes": 8172
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_nusa_dua_shore/model.district.glb",
-        "hash": "sha256:e36da5634a65bf3b6895a0d1de9dda03e0d325b9099e76349399e9b62ed0ce30",
-        "bytes": 76852
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_nusa_dua_shore/model.street.glb",
-        "hash": "sha256:291064238e26e6880a9d066a6127625292a211881b285d2df8431f834dbf61f1",
-        "bytes": 342864
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_nusa_dua_shore/model.closeup.glb",
-        "hash": "sha256:197afc20378fe0ca61fe4c11bca50bbedbe0a7a87727e7ecdbc6b3fe2c883589",
-        "bytes": 598780
-      }
-    ]
+  "captureReportHash": "sha256:2816768ba743437c54099a8adc9a2bcd0b10815b96b5e23bac99546b467748ae",
+  "geographicReview": {
+    "inputHash": "sha256:38fe6e3da27cffddf872bf388c4126ffcd0d276f2daba9d1365a7b388e920b8c",
+    "sourceHash": "sha256:c4e13268643605ca66c87c14c9ffd10407424b20fc1f569649de4c0ff4570019",
+    "runtimeHash": "sha256:ae9b68b7c7872570f99508e112dc3af9e093b6a6392cd0a2b2c08c38c9fd98d3",
+    "placementHash": "sha256:d2f1c3a550e22e9340b51fabe6bab4c9c451f16a3536ffd43fd7047350e6415d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "bali.mandara.toll.road.nusa.dua.shore",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:990119267fa5a142964a3967ba5b75283352f0816d7e705aff0289cb50aaa87a",
+    "notes": "The published ground held the finished road as a ridge of 9 to 12 m and covered a sixth of the lanes. site-grades.json now sets the bare earth of GEDTM30 there. The four decks reach the ground at 5.6 to 6.8 m, where the mapped bridges end, and pass their height on to the ground roads. On both terrains the drawn ground stays below the lanes, except for one point at the very end, where it is 0.02 m higher. The decks meet the Nusa Dua viaduct without a step, and no mapped bridge is drawn a second time."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Bali Mandara Toll Road, landfall at Nusa Dua: both carriageways and both motorcycle lanes from the last bend to the abutment",
+    "notes": "The lanes lie within 0.6 m of the mapped ways and end where the mapped bridges end. An aerial photograph of 2014 shows the decks low and level over the mangroves, without a hill, and the model now agrees. The height at the abutment is an estimate."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two open photographs on Wikimedia Commons (CC BY-SA), one of them of the landfall from the air, OpenStreetMap for the lines, GEDTM30 for the bare ground."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:d5acea472cb3e4efffb7a545ecd16d09c27dec48b60a89494804fd7ef43e64a1",
+    "recipeHash": "sha256:dc228a688cef6369892a789a422ac12d03131b47157a967e904f65f3377733a3",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:256060a5db324012555432755f941342a744f65c3204e38b433e3db66fa1b6f6",
-        "bytes": 14812,
-        "gzipBytes": 5652,
-        "triangles": 124,
-        "cpuBytes": 13272,
-        "gpuBytes": 13272,
+        "hash": "sha256:eb220a635bd54f0fd7c34e2132bfc02ca75d61bec2ea14c1255b57e28a05ec61",
+        "bytes": 43388,
+        "gzipBytes": 14636,
+        "triangles": 435,
+        "cpuBytes": 40664,
+        "gpuBytes": 40664,
         "errorMeters": 1.3,
-        "drawCalls": 1
+        "drawCalls": 2
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:42d5e76ec2d1159cd86e8f094a29ab16367199b9eb9e49c013eb6336eb43877e",
-        "bytes": 109568,
-        "gzipBytes": 40899,
-        "triangles": 1093,
-        "cpuBytes": 106820,
-        "gpuBytes": 106820,
+        "hash": "sha256:521fd6c8856b5b8be8d08ea0742a2c08910473803455a7cd28552f8c64939aaa",
+        "bytes": 177904,
+        "gzipBytes": 48177,
+        "triangles": 2047,
+        "cpuBytes": 173960,
+        "gpuBytes": 173960,
         "errorMeters": 1.03,
-        "drawCalls": 2
+        "drawCalls": 3
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:5830d6e62e3ebd5e84afd215914c7291cb2d6ec828a8ad4fc723c0154770c561",
-        "bytes": 428112,
-        "gzipBytes": 132814,
-        "triangles": 4704,
-        "cpuBytes": 424152,
-        "gpuBytes": 424152,
+        "hash": "sha256:9b7a3052e9328d8823b99a8d3be3fa6859e8ed033556e08d2c42370feaee479d",
+        "bytes": 307900,
+        "gzipBytes": 83538,
+        "triangles": 3690,
+        "cpuBytes": 303952,
+        "gpuBytes": 303952,
         "errorMeters": 0.31,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:162281bf8085fe5227d87960c0df1cc99a2a44a6cc354640a0ff7790f75408a1",
-        "bytes": 675348,
-        "gzipBytes": 200568,
-        "triangles": 7779,
-        "cpuBytes": 671384,
-        "gpuBytes": 671384,
+        "hash": "sha256:9b7a3052e9328d8823b99a8d3be3fa6859e8ed033556e08d2c42370feaee479d",
+        "bytes": 307900,
+        "gzipBytes": 83538,
+        "triangles": 3690,
+        "cpuBytes": 303952,
+        "gpuBytes": 303952,
         "errorMeters": 0.105,
         "drawCalls": 3
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/section.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "The heights at the abutment are estimates that fit the bare ground.",
+    "The abutment itself is not shown by an open photograph from the ground.",
+    "Pile spacing is an estimate."
+  ]
 }

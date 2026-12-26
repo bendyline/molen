@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-16,573 triangles; 49,687 vertices; 3 material groups; 1,989,968 bytes. Native bounds: -47.186, 0.000, -22.263 to 47.240, 338.885, 22.273. Source hash: `sha256:176eade9ffaa175109c569101acbdcd7b4434a8fc7849f9d1172cd8acc028c9a`.
+16,573 triangles; 49,687 vertices; 3 material groups; 1,989,988 bytes. Native bounds: -47.186, -1.600, -22.263 to 47.240, 338.885, 22.273. Source hash: `sha256:92f5c20fa58526f0ddf37f862d0b646e0716edf53d3a0329a5c4dad738e878ec`.
 
 {"up":"+Y","longitudinal":"+X southeast toward pointed low nose","front":"+Z southwest","origin":"Exact-QID mapped ground-contact footprint frame"}
 
@@ -30,6 +30,6 @@ Run `node packages/worldgen/scripts/generate-signature-towers.mjs --ids=mercury_
 
 ## Pending work
 
-- Original16573-triangle/1989968byte detailed master remains reproducible from unchanged global recipe. Seven independently mapped volumes, opposing sloped roofs, copper glazing, white folded aluminum bands, dark media faces and pointed low entrance retained.338.824m fabricator/338.8m CVU,75floors/2013; tiny raised frame reaches338.885m. Facade75000m2 contractor refers to curtain wall, owner180000m2 refers to building area. Glass pitch1.42m/4.05m, white band width1.2m, corner stripe2.5percent of edge and media datum294–304.5m are photo reconstructions, not surveyed dimensions. Owner media1350m2/floors67–68/four faces informs neutral dark bands; advertisements excluded. Exact roof mechanical equipment, doors, interiors and temporary decorations excluded. Two canonical256px concrete/paintedmetal graphs shared; opaque copper glass palette; zero embedded images and no photographic facade texture. Terrain slope and physical device/dense-city performance unmeasured.
+- The detailed master has 16573 triangles; its shape above the ground is the shared tower recipe unchanged, its northwest slopes carry dark glass, and its foundation reaches 1.6 m below the zero level, because the ground at Moscow City falls about 3 m along the tower. Seven independently mapped volumes, opposing sloped roofs, copper glazing, white folded aluminum bands, dark media faces and pointed low entrance retained.338.824m fabricator/338.8m CVU,75floors/2013; tiny raised frame reaches338.885m. Facade75000m2 contractor refers to curtain wall, owner180000m2 refers to building area. Glass pitch1.42m/4.05m, white band width1.2m, corner stripe2.5percent of edge and media datum294–304.5m are photo reconstructions, not surveyed dimensions. Owner media1350m2/floors67–68/four faces informs neutral dark bands; advertisements excluded. Exact roof mechanical equipment, doors, interiors and temporary decorations excluded. Two canonical256px concrete/paintedmetal graphs shared; opaque copper glass palette; zero embedded images and no photographic facade texture. Physical device/dense-city performance unmeasured.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.

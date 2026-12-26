@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_pavilion_1_central_hall",
+  "inputHash": "sha256:536404009b9e3f036988c269a0b5e5928724e314443639b67c337865b3a3e89c",
+  "sourceHash": "sha256:0f2be1c1ef537b500bbc7195a8f33360c1742c1bff10b840e984b66c9e9047a1",
+  "runtimeHash": "sha256:985a40154ef9e84be18e86693cf3ca44fc66926e85572f2115665f681fb978af",
+  "placementHash": "sha256:2bcb5d7985ad2059036975c481811e829cfd828533b6da2232dca5ead3ea02d5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-pavilion-1-central-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-pavilion-1-central-hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 14.3,
+    "baseElevation": 9.88,
+    "groundAtAnchor": 9.88,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 1309,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.571,
+      "modelOutsideMapped": 0.36,
+      "centroidOffsetM": 1.8,
+      "buildings": [
+        {
+          "osm": "way/1235550047",
+          "id": 35185607638879,
+          "areaM2": 503,
+          "covered": 0.84
+        },
+        {
+          "osm": "way/1235550055",
+          "id": 35185607638887,
+          "areaM2": 503,
+          "covered": 0.83
+        },
+        {
+          "osm": "way/1235550054",
+          "id": 35185607638886,
+          "areaM2": 1028,
+          "covered": 0.34
+        },
+        {
+          "osm": "way/1235550048",
+          "id": 35185607638880,
+          "areaM2": 272,
+          "covered": 0.11
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.55,
+      "gapP95": -2.33,
+      "gapMax": -2.32,
+      "zeroMin": -0.22,
+      "zeroP50": 0,
+      "zeroMax": 0.23,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.88,
+      "groundAtAnchor": 9.88,
+      "gapP50": -2.55,
+      "gapMax": -2.32,
+      "zeroMin": -0.22,
+      "zeroP50": 0,
+      "zeroMax": 0.23,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The stepped hall covers 84% of way/1235550047 and 83% of way/1235550055, and its anchor lies in way/1235550054; the record now removes all three. The last one is covered by this hall and the pavilion 1 west block together. Base 2.3 m or more in the ground on both terrains, east sill 0.30 m above it, service road 10.5 m from the north-west corner. The height is now fixed at 9.88 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.22 to 0.23 m, largest gap -2.32 m)."
+}

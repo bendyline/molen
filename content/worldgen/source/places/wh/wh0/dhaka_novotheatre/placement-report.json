@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dhaka_novotheatre",
+  "inputHash": "sha256:4dc7a38b6ba7f86ae3b4ede103a35b700c119f184daa2affd57cf9cfe72b0b44",
+  "sourceHash": "sha256:8495051a1dff922406a67d712b12cde7f6f6eb89bb3b2529d79fbcf085d89494",
+  "runtimeHash": "sha256:ef652c25cbefbf53af4b609c65003fc4b18fbb1aea2333edc408a52ef4ad2bcf",
+  "placementHash": "sha256:6691d2f3ca7f2a0a2b7237387d249f6454496e1bdd32c349e7ad3f003e01b578",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "dhaka.novotheatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dhaka.novotheatre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -177,
+    "baseElevation": 11.85,
+    "groundAtAnchor": 11.62,
+    "siteGrades": [
+      "Dhaka Novotheatre forecourt and exterior footprint"
+    ],
+    "planM2": 6370,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.81,
+      "modelOutsideMapped": 0.17,
+      "centroidOffsetM": 4.8,
+      "buildings": [
+        {
+          "osm": "way/264634214",
+          "id": 35184636723046,
+          "areaM2": 5054,
+          "covered": 1
+        },
+        {
+          "osm": "way/737537259",
+          "id": 35185109626091,
+          "areaM2": 905,
+          "covered": 1
+        },
+        {
+          "osm": "way/737546145",
+          "id": 35185109634977,
+          "areaM2": 215,
+          "covered": 0.61
+        },
+        {
+          "osm": "way/737591059",
+          "id": 35185109679891,
+          "areaM2": 204,
+          "covered": 0.59
+        },
+        {
+          "osm": "way/737535120",
+          "id": 35185109623952,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/737535119",
+          "id": 35185109623951,
+          "areaM2": 74,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.12,
+      "gapP95": -2.85,
+      "gapMax": -2.63,
+      "zeroMin": -3.39,
+      "zeroP50": -0.22,
+      "zeroMax": 1.27,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.85,
+      "groundAtAnchor": 11.62,
+      "gapP50": -4.12,
+      "gapMax": -2.53,
+      "zeroMin": -3.39,
+      "zeroP50": -0.22,
+      "zeroMax": 1.37,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Needs a level site grade of about 11.75 m for the forecourt and both porticos. The model covers way 264634214, the dome and both towers completely; the mapped porticos count as 0.6 because their roof frame is open. No road or generic building is inside and nothing floats. The present grade tilts about 2 m across the front: the ground lies 0.8 m below model zero at the east portico and up to 1.5 m above it at the west portico, where it hides the basin, while photographs show level brick paving. At the rear the ground stands up to 3.4 m above model zero."
+}

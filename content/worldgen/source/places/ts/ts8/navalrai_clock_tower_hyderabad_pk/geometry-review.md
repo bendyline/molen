@@ -1,9 +1,11 @@
 # Navalrai Clock Tower geometry review
 
-The market tower uses a tall rose-colored shaft with broad pale cornices over an ochre arched opening. Blue clock faces project slightly from the narrow upper stage.
+Reviewed December 25, 2026. The gate was rebuilt from four open photographs with solved cameras and sized by its bricks: arch with toothed stones, cornice on blocks, gables with twin windows, oriel on a bowl, clock tower with octagonal pinnacles and steep roof, sloping sides with half arches.
 
-The browser profiles keep the tall shaft, roof silhouette and balcony offsets. Closer views separate the clock dial and hands from the warm lime surfaces and retain the open market arch.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 328 |
+| District | 1,671 |
+| Closeup | 6,325 |
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:6519208df93979669b525b51a3c0f226babd09b7197af3884dbfb98b2d60221c`.
-
-The proposed placement remains a draft. Use the marker for the actual tower, then check the narrow paved approaches, gate opening and contact of all surrounding market walls. Confirm the signed orientation from the south-facing frontage.
+The generated master and all levels came out the same twice. No open holes, no solids turned inside out and no overlapping flat faces were found.

@@ -88,6 +88,16 @@ function distance(P, line) {
   }
   return best;
 }
+/** Level at a point on a surveyed line: straight between two of its corners. */
+function levelOn(P, line, levels) {
+  for (let i = 0; i < line.length; i++) {
+    const a = line[i],
+      b = line[(i + 1) % line.length];
+    if (distance(P, [a, b]) > 1e-5) continue;
+    const t = Math.hypot(P[0] - a[0], P[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return levels[i] + (levels[(i + 1) % line.length] - levels[i]) * t;
+  }
+}
 function simplify(ps, d) {
   let r = ring(ps);
   if (d > 0 || r.length < 8) return r;
@@ -110,14 +120,23 @@ function flat(o, s, polygons, Y, d, color = C[s]) {
     }
     const ids = earcut(points.flat(), starts),
       yy = typeof Y === 'function' ? Y : () => Y;
-    for (let i = 0; i < ids.length; i += 3)
+    for (let i = 0; i < ids.length; i += 3) {
+      const [a, b, c] = ids.slice(i, i + 3).map((k) => points[k]),
+        width =
+          Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) /
+          Math.max(
+            ...[a, b, c].map((v, k, r) => Math.hypot(...v.map((q, n) => q - r[(k + 1) % 3][n]))),
+          );
+      // A sliver along a wall would stand upright in the plane of that wall.
+      if (width < 0.03) continue;
       T(
         o,
         s,
-        ids.slice(i, i + 3).map((k) => [points[k][0], yy(...points[k]), points[k][1]]),
+        [a, b, c].map((v) => [v[0], yy(...v), v[1]]),
         [0, 1, 0],
         color,
       );
+    }
   }
 }
 function box(o, s, x, y, z, w, h, depth, color = C[s]) {
@@ -229,10 +248,13 @@ function wall(
   lo,
   hi,
   d,
-  { s = 'wall', th = 0.35, portal = null, slits = [], inside = false, color = C[s] } = {},
+  { s = 'wall', th = 0.35, portal = null, slits = [], inside = false, color = C[s], foot = 0 } = {},
 ) {
   const F = face(a, b),
     holes = [];
+  // Foundation below the floor; an outside face only, the floor covers the rest.
+  if (foot && d > 0) patch(o, s, F, 0, F.L, lo - foot, lo, 0, color);
+  else if (!portal && !slits.length && !inside) lo -= foot;
   if (portal)
     holes.push({
       c: F.L / 2,
@@ -335,13 +357,15 @@ function wall(
 }
 function bankBaseY(x, z) {
   const q = [x, z];
-  if (distance(q, plan.ridge) < 1e-5) return A.bankTop;
-  if (distance(q, plan.bankOuter) < 1e-5) return fortLyttonGround(x, z) - 0.12;
+  const ridge = levelOn(q, plan.ridge, A.ridgeLevels),
+    toe = levelOn(q, plan.bankOuter, A.toeLevels);
+  if (ridge !== undefined) return ridge;
+  if (toe !== undefined) return toe;
   if (distance(q, plan.court[0].outer) < 1e-5) return A.courtFloor + 0.025;
   if (distance(q, plan.mainShell[0].outer) < 1e-5) return roofY(x, z) + 0.03;
   for (const i of [1, 2, 3, 4, 7])
     if (distance(q, plan.pits[i].footprint[0].outer) < 1e-5)
-      return i === 7 ? A.bankTop - 0.25 : A.casemateTop;
+      return i === 7 ? A.pit7Top : A.casemateTop;
   // Boolean intersections on the entry cut meet the authored passage floor, not a modified DEM.
   return A.courtFloor + 0.08;
 }
@@ -351,6 +375,13 @@ function bankY(x, z) {
   return x < 12 && z > -18 && z < 7
     ? Math.min(y, A.gun4FiringBankTop + 0.15 * Math.max(0, Math.abs(z + 3.3) - 4))
     : y;
+}
+/** Top of the moat's side: the foot of the bank, the causeway, or a low lip under the outer ground. */
+function moatEdge(q) {
+  const toe = levelOn(q, plan.bankOuter, A.toeLevels);
+  if (toe !== undefined) return toe;
+  const [, a, b] = plan.entryPath;
+  return distance(q, [a, b]) < 4 ? A.entryLevels[2] - 0.15 : A.moatWater + 0.25;
 }
 function landscape(o, d) {
   flat(o, 'ground', plan.court, A.courtFloor, d);
@@ -368,8 +399,8 @@ function landscape(o, d) {
             [
               [a[0], A.moatWater - 0.35, a[1]],
               [b[0], A.moatWater - 0.35, b[1]],
-              [b[0], fortLyttonGround(...b) + 0.02, b[1]],
-              [a[0], fortLyttonGround(...a) + 0.02, a[1]],
+              [b[0], moatEdge(b), b[1]],
+              [a[0], moatEdge(a), a[1]],
             ],
             null,
             rgb('7f8767'),
@@ -380,24 +411,21 @@ function landscape(o, d) {
     const a = path[i],
       b = path[i + 1],
       F = face(a, b),
-      w = plan.entryWidth / 2;
+      w = plan.entryWidth / 2,
+      ya = A.entryLevels[i],
+      yb = A.entryLevels[i + 1];
     Q(
       o,
       'wall',
-      [
-        F.P(0, A.courtFloor, w),
-        F.P(F.L, A.courtFloor, w),
-        F.P(F.L, A.courtFloor, -w),
-        F.P(0, A.courtFloor, -w),
-      ],
+      [F.P(0, ya, w), F.P(F.L, yb, w), F.P(F.L, yb, -w), F.P(0, ya, -w)],
       [0, 1, 0],
       rgb('b5b2a1'),
     );
     for (const side of [-1, 1]) {
-      const aa = F.P(0, A.courtFloor, side * (w + 0.2)),
-        bb = F.P(F.L, A.courtFloor, side * (w + 0.2));
+      const aa = F.P(0, ya, side * (w + 0.2)),
+        bb = F.P(F.L, yb, side * (w + 0.2));
       if (i === 0)
-        wall(o, [aa[0], aa[2]], [bb[0], bb[2]], A.courtFloor, A.bankTop - 0.55, d, {
+        wall(o, [aa[0], aa[2]], [bb[0], bb[2]], A.courtFloor, A.entryWallTop, d, {
           th: 0.4,
           color: rgb('c2c1ae'),
         });
@@ -410,6 +438,19 @@ function landscape(o, d) {
           0.07,
           0.07,
           rgb('535e59'),
+        );
+        // Sides of the causeway down to the bed of the moat.
+        Q(
+          o,
+          'ground',
+          [
+            F.P(0, A.moatWater - 0.35, side * w),
+            F.P(F.L, A.moatWater - 0.35, side * w),
+            F.P(F.L, yb, side * w),
+            F.P(0, ya, side * w),
+          ],
+          F.n.map((v) => v * side),
+          rgb('7f8767'),
         );
         for (let t = 0; t <= 1; t += 0.25) {
           const q = mix(aa, bb, t);
@@ -536,8 +577,8 @@ function stairs(o, a, b, y0, y1, w, d) {
 function pits(o, d) {
   for (let i = 1; i <= 7; i++) {
     const west = i === 5 || i === 6,
-      floor = west ? A.westernFloor : i === 7 ? A.courtFloor + 2.3 : A.pitFloor,
-      top = west ? A.westernParapet : i === 7 ? A.bankTop - 0.25 : A.casemateTop,
+      floor = west ? A.westernFloor : i === 7 ? A.pit7Floor : A.pitFloor,
+      top = west ? A.westernParapet : i === 7 ? A.pit7Top : A.casemateTop,
       rr = i === 4 ? plan.pits[i].footprint[0].outer : simplify(plan.pits[i].footprint[0].outer, d),
       c = centroid(rr);
     flat(o, 'wall', plan.pits[i].footprint, floor, d, rgb('9b9f91'));
@@ -567,6 +608,7 @@ function pits(o, d) {
       } else
         wall(o, a, b, floor, top, d, {
           th: west ? 0.32 : 0.38,
+          foot: west ? A.foundation : 0,
           inside: true,
           portal:
             south && F.L > (west ? 4 : 3.5)
@@ -624,7 +666,11 @@ function pits(o, d) {
     const a = r[i],
       b = r[(i + 1) % r.length];
     if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 12)
-      wall(o, a, b, A.westernFloor, A.westernParapet, d, { th: 0.4, color: rgb('999e91') });
+      wall(o, a, b, A.westernFloor, A.westernParapet, d, {
+        th: 0.4,
+        foot: A.foundation,
+        color: rgb('999e91'),
+      });
   }
 }
 function artillery(o, d) {
@@ -634,8 +680,8 @@ function artillery(o, d) {
       [7.3029, -3.2839, A.pitFloor, -0.79, -0.61, 5.5, 'naval'],
       [-39.6375, 33.5406, A.westernFloor, -0.36, -0.93, 3.2, 'muzzle'],
       [-58.0183, 39.3292, A.westernFloor, -0.36, -0.93, 3.2, 'muzzle'],
-      [37.25, -48.1, A.courtFloor + 2.3, -0.1, -0.995, 2.6, 'twin'],
-      [38.3, -48.1, A.courtFloor + 2.3, -0.1, -0.995, 2.6, 'twin'],
+      [37.25, -48.1, A.pit7Floor, -0.1, -0.995, 2.6, 'twin'],
+      [38.3, -48.1, A.pit7Floor, -0.1, -0.995, 2.6, 'twin'],
     ],
     N = [3, 6, 12, 16][d];
   for (const [x, z, y, dx, dz, L, kind] of items) {
@@ -762,7 +808,7 @@ function stores(o, d) {
         S.floorY,
         S.floorY + H,
         d,
-        { s: 'brick', th: 0.3, slits: d === 0 ? [] : windows },
+        { s: 'brick', th: 0.3, slits: d === 0 ? [] : windows, foot: A.foundation },
       );
       for (const e of windows) {
         patch(
@@ -814,7 +860,12 @@ function stores(o, d) {
         S.floorY,
         S.floorY + H,
         d,
-        { s: 'brick', portal: d === 0 ? null : { w: dw, h: dh, arch: false }, th: 0.3 },
+        {
+          s: 'brick',
+          portal: d === 0 ? null : { w: dw, h: dh, arch: false },
+          th: 0.3,
+          foot: A.foundation,
+        },
       );
       patch(
         o,
@@ -877,6 +928,7 @@ function traces(o, d) {
       b = q[(i + 1) % q.length],
       F = face(a, b);
     wall(o, a, b, floor, top, d, {
+      foot: A.foundation,
       portal: i === 0 ? { w: Math.min(2.5, F.L - 0.4), h: 2.25, arch: false } : null,
       slits:
         i === 1 || i === 3 ? [{ c: F.L / 2, w: Math.min(3.8, F.L - 0.6), b: 3.6, h: 0.85 }] : [],
@@ -895,22 +947,37 @@ function traces(o, d) {
       slits: i === 0 || i === 3 ? [{ c: F.L * 0.5, w: F.L * 0.58, b: 3.75, h: 0.8 }] : [],
     });
   }
+  // Upper floor: without it one looks through the bank to the ground below the model.
+  flat(o, 'wall', [{ outer: ring(cp), holes: [] }], cpY + 2.9, d, rgb('8d9187'));
   // Distinct mapped fallen ruin slab beside pit7, kept askew rather than restored as a second tower.
   const fallen = feature('fallen-WWII-command-post'),
     cy = centroid(fallen),
-    fy = fortLyttonGround(...cy) + 0.08;
-  flat(
-    o,
-    'wall',
-    [{ outer: fallen, holes: [] }],
-    (x, _z) => fy + 0.35 + (x - cy[0]) * 0.17,
-    d,
-    rgb('92998b'),
-  );
+    fy = A.fallenPostGround + 0.08;
+  const slabTop = (x, _z) => fy + 0.35 + (x - cy[0]) * 0.17;
+  flat(o, 'wall', [{ outer: fallen, holes: [] }], slabTop, d, rgb('92998b'));
+  // The two open edges of the tilted slab go down into the bank; walls close the other two.
+  for (const i of [2, 3]) {
+    const a = fallen[i],
+      b = fallen[(i + 1) % 4];
+    const low = fy - A.foundation;
+    Q(
+      o,
+      'wall',
+      [
+        [a[0], low, a[1]],
+        [b[0], low, b[1]],
+        [b[0], slabTop(...b), b[1]],
+        [a[0], slabTop(...a), a[1]],
+      ],
+      [a[0] + b[0] - 2 * cy[0], 0, a[1] + b[1] - 2 * cy[1]],
+      rgb('858c7f'),
+    );
+  }
   for (let i = 0; i < 2; i++) {
     const a = fallen[i],
       b = fallen[i + 1];
     wall(o, a, b, fy - 0.2, fy + 1.5, d, {
+      foot: A.foundation,
       th: 0.35,
       portal: i === 0 ? { w: 1.75, h: 1.2, arch: false } : null,
       color: rgb('949b90'),
@@ -923,6 +990,11 @@ function traces(o, d) {
       c = centroid(r),
       y = f.role === 'inner-concrete-slab' ? A.courtFloor + 0.05 : fortLyttonGround(...c) + 0.08;
     flat(o, 'wall', [{ outer: r, holes: [] }], y, d, rgb('a3a591'));
+    if (d > 0 && f.role === 'removed-building-slab')
+      for (let i = 0; i < r.length; i++) {
+        const F = face(r[i], r[(i + 1) % r.length]);
+        patch(o, 'wall', F, 0, F.L, y - 0.6, y, 0, rgb('a3a591'));
+      }
   }
   const S = A.cottonStore,
     x = S.x,
@@ -966,7 +1038,12 @@ function traces(o, d) {
       [x - w / 2, z - D / 2],
     ],
   ])
-    wall(o, a, b, y, y + S.wallHeight, d, { s: 'brick', th: 0.35, color: rgb('8d8871') });
+    wall(o, a, b, y, y + S.wallHeight, d, {
+      s: 'brick',
+      th: 0.35,
+      foot: A.foundation,
+      color: rgb('8d8871'),
+    });
   if (d > 0) {
     for (const xx of [x - w * 0.13, x + w * 0.2])
       wall(o, [xx, z - D / 2], [xx, z + D / 2 - 0.8], y, y + 0.65, d, {
@@ -1009,7 +1086,7 @@ function traces(o, d) {
       P.floorY,
       P.floorY + 0.5,
       d,
-      { th: 0.25 },
+      { th: 0.25, foot: A.foundation },
     );
   const L = A.oldSearchlight;
   for (const [a, b] of [
@@ -1028,6 +1105,7 @@ function traces(o, d) {
   ])
     wall(o, [L.x + a[0], L.z + a[1]], [L.x + b[0], L.z + b[1]], L.floorY, L.floorY + 2.05, d, {
       th: 0.3,
+      foot: A.foundation,
       color: rgb('9da292'),
     });
   flat(
@@ -1050,7 +1128,7 @@ function traces(o, d) {
   const J = A.jettyTrace;
   box(o, 'wall', J.x, J.floorY - 0.1, J.z, 7, 0.38, 2.2, rgb('8f9789'));
   for (const [x, z] of A.winchPads)
-    box(o, 'wall', x, fortLyttonGround(x, z) + 0.05, z, 3.1, 0.45, 2.2, rgb('8f9889'));
+    box(o, 'wall', x, fortLyttonGround(x, z) - 0.35, z, 3.1, 0.85, 2.2, rgb('8f9889'));
 }
 function build(o, _f, d = 3) {
   landscape(o, d);
@@ -1094,45 +1172,45 @@ export const fortLyttonModel = {
   build: outward(build, { grade: -2 }),
   surfaces,
   brief: p.authoringDirection,
-  camera: [-170, 150, 220],
-  lookAt: [26, 3, -2],
+  camera: [-170, 147, 220],
+  lookAt: [26, 0, -2],
   mediumFiContext: { scale: 1.35 },
   qaCameras: [
     {
       name: 'whole-pentagonal-earthworks-moat-seven-pits-and-brick-stores',
-      position: [-170, 150, 220],
-      lookAt: [26, 3, -2],
+      position: [-170, 147, 220],
+      lookAt: [26, 0, -2],
       reviewLod: 'skyline',
     },
     {
       name: 'inner-court-arched-casemates-loading-gallery-and-northern-pits',
-      position: [59, 13, 7],
-      lookAt: [55, 6, -23],
+      position: [59, 9.6, 7],
+      lookAt: [55, 2.6, -23],
     },
     {
       name: 'western-open-gun-pits-cannons-searchlight-and-cotton-ruin',
-      position: [-102, 37, 76],
-      lookAt: [-48, 2, 26],
+      position: [-102, 35.4, 76],
+      lookAt: [-48, 0.4, 26],
     },
     {
       name: 'open-rectangular-pit3-and-curved-pit4-naval-gun',
-      position: [-5, 16, 12],
-      lookAt: [13, 5, -12],
+      position: [-5, 12.6, 12],
+      lookAt: [13, 1.6, -12],
     },
     {
       name: 'disappearing-gun1-open-arched-entry-and-covered-mount',
-      position: [75.37, 4.36, -15.46],
-      lookAt: [76.6, 5.36, -28],
+      position: [75.37, 0.95, -15.46],
+      lookAt: [76.6, 1.95, -28],
     },
     {
       name: 'northern-pit7-twin-guns-command-ruins-and-steep-glacis',
-      position: [10, 23, -76],
-      lookAt: [39, 7, -43],
+      position: [10, 19.6, -76],
+      lookAt: [39, 2.4, -43],
     },
     {
       name: 'causeway-whitewashed-entry-and-two-brick-store-gables',
-      position: [142, 29, 70],
-      lookAt: [87, 5, 25],
+      position: [142, 25.6, 70],
+      lookAt: [87, 1.6, 25],
     },
   ],
   quality: 'medium-fi-exterior',
@@ -1158,7 +1236,7 @@ export const fortLyttonModel = {
     p.gun4RoofDecision,
     'Complete surviving fort exterior: actual main pentagonal glacis/court/moat/causeway and entry, genuine casemate openings/loading gallery, seven mapped gun positions/fixed artillery, mapped two brick stores/slabs/western battery/WWII searchlight and separate command-post ruin components. Gun-cotton and priming-pit ruin,1903searchlight, old jetty/winch and T trace use explicit bounded primary relative-location estimates. No quarantine chimney/buildings, refinery, modern movie-set/picnic/display shelters, modern floating pontoon, museum collections, ships, vegetation, people or copied text/artwork.',
     'Four exact2010 Commander Keane creator-PD originals control inner casemate character, disappearing mounting, curved pit4 protection/naval gun and roofless cotton-store brick ruin. Three are selected local Qualla references; exact unchanged local inner-court bytes are copied into the model and bound to the native own/PD-self grant with the existing adapter because local metadata omitted a PD basis. Native vectors fix horizontal layout; primary2024-updated QHR description fixes functional forms. Hidden sections, heights/opening census/roof details/mechanical engineering and unmapped traces are estimates, not all-side surveyed reconstruction.',
-    'Six actual canonical slots: concrete wall, brick trim, painted metal roof/artillery, plain timber door, local glazing window and local tinted foundation terrain/water. Four shared graphs plus two local materials. Neutral opaque moat colour is an appearance approximation; no water physics or surveyed tidal level. Authored grass banks are construction geometry, never a modified source heightfield; source composite may occlude parts of the mapped channel or below-grade details. Geographic preview approximate/replacement disabled.',
+    'Six actual canonical slots: concrete wall, brick trim, painted metal roof/artillery, plain timber door, local glazing window and local tinted foundation terrain/water. Four shared graphs plus two local materials. Neutral opaque moat colour is an appearance approximation; no water physics or surveyed tidal level. The model draws the grass banks and the moat itself; the ground under them lies lower. Geographic preview; the model replaces the mapped buildings that it shows.',
     'All four levels retain whole fort/moat/entry/court, open pits and casemate voids, all fixed guns/stores/western structures. Skyline simplifies small plan bends, support mechanics and wall thickness; near levels restore arches/reveals, slits, gun muzzles/mechanics, six-pane windows/corrugated roof strips, brick ruin divisions/drain/rubble and stair treads. Distinct mapped command-post ruin components remain incomplete; no second intact command tower is asserted.',
   ],
 };

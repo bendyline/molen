@@ -128,10 +128,10 @@ await json('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z faces the park terraces and glazed atrium',
-    origin: 'Mapzen terrain datum at the geographic anchor',
+    origin: 'Plaza level at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior constrained by the mapped shell and architect photographs.',
+    'Original deterministic exterior constrained by the mapped contours and openly licensed photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,

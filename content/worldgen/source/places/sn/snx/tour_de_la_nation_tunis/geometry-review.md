@@ -1,16 +1,7 @@
 # Tour de la Nation geometry review
 
-Reviewed December 2, 2026. The browser views show the stepped crown, tall glass shaft, continuous forward atrium stripe and base entrance structure. The first views showed a solid side panel wider than the supplier's whole-building curtain-wall description supported. Replacing it with a visible side curtain wall preserved narrow corner piers and resolved the remaining faces in the final captures. The exact tower and podium contours within the mapped office parcel await native review.
+2026-12-24. The first draft was a rectangular shaft with a stepped crown and atrium ribs that no open photograph shows, without the conference building. The recipe was written again.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 860 |
-| District | 2,096 |
-| Street | 2,696 |
-| Closeup | 2,696 |
+Compared part by part with the open photographs: the concrete strips left and right of the bay, the bow of the glass, narrow panes at both corners, the rhythm of one tall and two low rows of panes, the plain slab above the roof, the stone base with eight windows and the white arch, the square opening and the tall slot of the east wall, the two curved roofs, the crescent and the porch.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Named site way W94346674. Recover the occupied tower and podium polygons, signed approach and adjoining setbacks. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:92569c81951d6415351215d8bbf184e044134b4fa9f575b7ba98bc446fa197ac`.
+The street level draws one pane for two columns and three rows. The district level draws larger panes and drops the small windows of the east wing. The skyline level keeps the triangular shaft, the bay, the halls and the low wings.

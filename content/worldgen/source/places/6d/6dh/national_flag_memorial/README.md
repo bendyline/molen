@@ -22,4 +22,4 @@ Figurative artwork, inscriptions and finehistoricreliefs are simplified original
 
 The original 512 m, 129 by 129 field fixes the working vertical datum. Exact foundation and stair contacts remain unverified. The geographic preview leaves native buildings and terrain in place. The isolated flat stage and synthetic neighbors support review of the model.
 
-Build: `node content/worldgen/source/places/6d/6dh/national_flag_memorial/models/generate-national-flag-memorial.mjs`. Add `--check` to verify exact regeneration. 6460 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6d/6dh/national_flag_memorial/models/generate-national-flag-memorial.mjs`. Add `--check` to verify exact regeneration. 6511 triangles; 4 materials; no embedded photographs.

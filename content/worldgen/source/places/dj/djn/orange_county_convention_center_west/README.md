@@ -1,7 +1,7 @@
 # Orange County Convention Center West Concourse
 
-Long pale exhibition halls form a stepped mass behind the International Drive arrival side. Glazed A/B and E/F entries mark the front concourse, with a separate Westwood approach.
+The west building in medium-fi, 840 m long: banded beige walls, the concave main entrance under a boat-shaped canopy with six columns, the round pavilion beside it, round lobby bays with long roof lanterns, the exhibit halls with ballroom and theater, 75 dock doors and the southwest lobby behind its two bridges.
 
-Published West exhibit space is 1,104,940 square feet, including Hall A at 720 by 510 ft. The fit of the modeled approximate 740 by 200 m overall bounding envelope remains subject to native geometry.
+Rebuild with `node content/worldgen/source/places/dj/djn/orange_county_convention_center_west/models/generate.mjs`; `--check` compares the files. Meters, +Y up, +Z northeast toward International Drive. Height 0 is the floor of the main entrance; walls and columns go down to -9 because the ground falls toward the southeast.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The position, the open references and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

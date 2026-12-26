@@ -31,6 +31,37 @@
       }
     },
     {
+      "id": "grade",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.13,
+            30
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            330,
+            0.2,
+            330
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b4b2a8",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
       "id": "environment",
       "components": {
         "environment": {
@@ -60,16 +91,16 @@
   "camera": {
     "mode": "fixed",
     "position": [
-      150,
-      76,
-      151
+      98,
+      40,
+      150
     ],
     "lookAt": [
-      0,
-      13,
-      0
+      8,
+      9,
+      18
     ],
-    "fov": 46
+    "fov": 50
   },
   "physics": {
     "engine": "none"

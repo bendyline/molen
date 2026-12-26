@@ -1,0 +1,173 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.castle_of_good_hope",
+  "inputHash": "sha256:b242673143b53480798cc9344182346ff630ef9b372aac3d993e1bee99516b0e",
+  "sourceHash": "sha256:78269a91b54226a49d1a679ca8361b8fe73c4faab9338dd83effd3a256fe448c",
+  "runtimeHash": "sha256:98f4a09f0807b3622c560a999d71d9db608d2b14d77032c8cea9282afbdad5cb",
+  "placementHash": "sha256:ecfee3f0145dd48141ebe81240d183cbaa382614621628d4057f590e0be40177",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "castle-of-good-hope",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "castle-of-good-hope",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 4.7,
+    "groundAtAnchor": 4.5,
+    "siteGrades": [
+      "Castle of Good Hope, courts, walls and moat"
+    ],
+    "planM2": 15712,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.942,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/57263",
+          "id": 52776558190511,
+          "areaM2": 14784,
+          "covered": 1
+        },
+        {
+          "osm": "way/424802392",
+          "id": 35184796891224,
+          "areaM2": 868,
+          "covered": 1
+        },
+        {
+          "osm": "way/424790376",
+          "id": 35184796879208,
+          "areaM2": 720,
+          "covered": 1
+        },
+        {
+          "osm": "way/424834774",
+          "id": 35184796923606,
+          "areaM2": 691,
+          "covered": 1
+        },
+        {
+          "osm": "way/424912998",
+          "id": 35184797001830,
+          "areaM2": 661,
+          "covered": 1
+        },
+        {
+          "osm": "way/424912997",
+          "id": 35184797001829,
+          "areaM2": 642,
+          "covered": 1
+        },
+        {
+          "osm": "way/424906114",
+          "id": 35184796994946,
+          "areaM2": 634,
+          "covered": 1
+        },
+        {
+          "osm": "way/424807697",
+          "id": 35184796896529,
+          "areaM2": 628,
+          "covered": 1
+        },
+        {
+          "osm": "way/424912996",
+          "id": 35184797001828,
+          "areaM2": 544,
+          "covered": 1
+        },
+        {
+          "osm": "way/424834802",
+          "id": 35184796923634,
+          "areaM2": 513,
+          "covered": 1
+        },
+        {
+          "osm": "way/424911899",
+          "id": 35184797000731,
+          "areaM2": 403,
+          "covered": 1
+        },
+        {
+          "osm": "way/424911903",
+          "id": 35184797000735,
+          "areaM2": 403,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395434973,
+        "osm": "way/23346141",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 105
+      },
+      {
+        "id": 35184399441205,
+        "osm": "way/27352373",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184796879225,
+        "osm": "way/424790393",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 34
+      },
+      {
+        "id": 35184796891221,
+        "osm": "way/424802389",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 45
+      },
+      {
+        "id": 35184796994918,
+        "osm": "way/424906086",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.2,
+      "gapP95": -0.2,
+      "gapMax": -0.2,
+      "zeroMin": -2.12,
+      "zeroP50": 0.2,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.7,
+      "groundAtAnchor": 4.5,
+      "gapP50": -0.2,
+      "gapMax": -0.2,
+      "zeroMin": -2.12,
+      "zeroP50": 0.2,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped castle (relation 57263, 14,420 m2) and its mapped parts go together, and the model stands on the same five-pointed outline with both yards open (overlap 0.94, 0.2 m off center); the buildings outside stay. The elevation data held roofs and trees here, 1 to 16 m, and 61% of the rim hung over it by up to 5.3 m. Two site grades now follow laser heights and the shape of a bare-earth model, and the record has a fixed height of 4.7 m: all walls stand at least 0.2 m in the ground on both terrains, more where the land outside is higher, and nothing hangs. The moat has its own level, 3.3 m, as measured. Looked at in the explorer: the path runs level through the main gate, the first courtyard lies at the doorsteps, the walls in the south rise from the ground and the water lies in the moat. One level for both yards and the moat bed at 2.2 m are assumptions."
+}

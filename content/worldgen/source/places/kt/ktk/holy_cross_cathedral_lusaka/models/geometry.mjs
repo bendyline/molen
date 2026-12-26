@@ -1,211 +1,429 @@
-import {
-  beam,
-  loft,
-  normalFor,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { outwardRing } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+/**
+ * Cathedral of the Holy Cross, Lusaka: a tall stone nave under a low folded roof whose pointed
+ * front end shelters the entrance, five zigzag bays of concrete fins on each flank, low sawtooth
+ * aisles, and pointed transept roofs. +Z is the west front. Sizes come from the mapped outline and
+ * a camera fit of an open photo (see reference-rights/open-review.md).
+ */
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import {
+  abox,
+  extrude,
+  fan,
+  quad4,
+  rgb,
+  tri,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+
 export const surfaces = {
-  concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.88 },
-  wall: { slot: 'wall', graph: 'brick', roughness: 0.87 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.72 },
-  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.82 },
+  concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9 },
+  wall: { slot: 'wall', graph: 'brick_longformat', roughness: 0.92 },
+  rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.94 },
+  trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.88 },
+  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.7 },
   glass: {
     slot: 'window',
     localRef: 'palette:#ffffff',
-    name: 'Colored cathedral glazing',
-    roughness: 0.45,
+    name: 'Cathedral glass and doors',
+    roughness: 0.4,
   },
 };
-const cream = rgb('c1beb0'),
-  gray = rgb('9d9c8e'),
-  brick = rgb('a26e55'),
-  brickDark = rgb('865742');
-const roof = rgb('667a72'),
-  roofDark = rgb('4c5e59'),
-  black = rgb('4c5047');
-const glazed = ['547681', 'a36a54', '7b8570', '8788a0', 'a28558', '566875'].map(rgb);
-function block(out, slot, x0, x1, y0, y1, z0, z1, tint) {
-  box(out, slot, [x0, y0, z0], [x1, y1, z1], tint);
+
+const stone = rgb('b79f7c');
+const rubble = rgb('8b8577');
+const pale = rgb('bdb49d');
+const fin = rgb('b3ac98');
+const paving = rgb('a9a393');
+const copper = rgb('66705f');
+const soffit = rgb('8f8877');
+const dark = rgb('2c3231');
+const wood = rgb('7a5a3e');
+const lights = ['39434d', '4a3c40', '3a4844', '504a3a', '3c3f52'].map(rgb);
+
+/** Middle of the nave in the model frame. */
+const MID = 1.6;
+const HALF = 8.4;
+const EAVE = 22.75;
+const RIDGE = 24;
+const EDGE = 9;
+const FRONT = 32.4;
+const BAYS = 25.2;
+const BAY = 7.5;
+const CROSS = BAYS - 5 * BAY;
+const REAR = -43.4;
+const SILL = 8.1;
+const DEEP = -5;
+
+const at = (s, x, y, z) => [MID + s * x, y, z];
+const roofAt = (x) => RIDGE - ((RIDGE - EAVE) * Math.abs(x)) / EDGE;
+const aisleAt = (x) => 8.1 - 0.12 * (x - HALF);
+
+/** Axis-aligned box with x measured from the nave's middle line on side s. */
+function part(out, slot, s, x0, x1, y0, y1, z0, z1, tint, bottom = false) {
+  const a = MID + s * x0;
+  const b = MID + s * x1;
+  abox(out, slot, [Math.min(a, b), y0, z0], [Math.max(a, b), y1, z1], tint, { bottom });
 }
-function panel(out, slot, pts, tint) {
-  quad(out, slot, pts, normalFor(...pts), tint);
+
+/** A flat polygon drawn so that it looks up (or down). */
+function sheet(out, slot, points, tint, up = true) {
+  const [a, b, c] = points;
+  const y = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+  fan(out, slot, y > 0 === up ? points : [...points].reverse(), tint);
 }
-function nave(out, detail) {
-  block(out, 'concrete', -18, 18, -1.85, 0.43, -28, 30, gray);
-  block(out, 'wall', -16.4, 16.4, 0.4, 6.8, -26, 25.5, brick);
-  const bays = [5, 8, 10, 10][detail];
-  const bayLength = 50.5 / bays;
-  for (const sign of [-1, 1]) {
-    const x = sign * 16.36;
-    for (let bay = 0; bay < bays; bay++) {
-      const z = -24.8 + bayLength * bay;
-      const end = z + bayLength - 0.35;
-      block(
-        out,
-        'glass',
-        x - 0.13,
-        x + 0.13,
-        6.8,
-        12.4,
-        z,
-        end,
-        glazed[(bay * 5 + (sign > 0 ? 1 : 0)) % 6],
-      );
-      block(out, 'concrete', x - 0.66, x + 0.66, 0.4, 13.35, z - 0.54, z - 0.01, cream);
-      if (detail)
-        for (const y of [8.1, 10, 11.18])
-          block(out, 'trim', x - 0.21, x + 0.21, y, y + 0.11, z, end, roofDark);
-      if (detail > 1)
-        for (const f of [0.32, 0.67])
-          block(
-            out,
-            'trim',
-            x - 0.2,
-            x + 0.2,
-            6.8,
-            12.4,
-            z + bayLength * f,
-            z + bayLength * f + 0.11,
-            roofDark,
-          );
-    }
-    const edge = sign * 17.05;
-    const points = [
-      [0, 18.7, -27],
-      [edge, 12.7, -27],
-      [edge, 12.7, 27.1],
-      [0, 18.7, 27.1],
-    ];
-    const upper = sign < 0 ? points : [...points].reverse();
-    panel(out, 'roof', upper, roof);
-    panel(
+
+/** Roof edge: a thin copper lip over a pale concrete fascia, seen from outside. */
+function fascia(out, a, b, depth, tint = pale) {
+  const low = (p, d) => [p[0], p[1] - d, p[2]];
+  quad4(out, 'roof', low(a, 0.14), low(b, 0.14), b, a, copper);
+  quad4(out, 'trim', low(a, depth), low(b, depth), low(b, 0.14), low(a, 0.14), tint);
+}
+
+/** A roof plate with an underside and a fascia on the listed edges, for either side. */
+function plate(out, s, points, depth, edges) {
+  const p = points.map(([x, y, z]) => at(s, x, y, z));
+  sheet(out, 'roof', p, copper);
+  sheet(
+    out,
+    'trim',
+    p.map(([x, y, z]) => [x, y - depth, z]),
+    soffit,
+    false,
+  );
+  for (const i of edges) {
+    const a = p[i];
+    const b = p[(i + 1) % p.length];
+    if (s > 0) fascia(out, a, b, depth);
+    else fascia(out, b, a, depth);
+  }
+}
+
+/** A convex upright polygon (x, y) between two z planes. */
+function upright(out, slot, s, outline, z0, z1, tint) {
+  let ring = outline.map(([x, y]) => [MID + s * x, y]);
+  const area = ring.reduce((sum, [x, y], i) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    return sum + x * v - u * y;
+  }, 0);
+  if (area < 0) ring = ring.reverse();
+  fan(out, slot, ring.map(([x, y]) => [x, y, z1]), tint);
+  fan(out, slot, ring.map(([x, y]) => [x, y, z0]).reverse(), tint);
+  ring.forEach(([x, y], i) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    quad4(out, slot, [x, y, z0], [u, v, z0], [u, v, z1], [x, y, z1], tint);
+  });
+}
+
+function ground(out, detail) {
+  const plan = [
+    [-10.5, 44.5],
+    [-10.5, 26],
+    [-14.8, 26],
+    [-14.8, -12],
+    [-16, -12],
+    [-16, -21.3],
+    [-15.6, -21.3],
+    [-15.6, -27.3],
+    [-8.8, -27.3],
+    [-8.8, -43.9],
+    [8.8, -43.9],
+    [8.8, -21.3],
+    [16, -21.3],
+    [16, -12],
+    [18.2, -12],
+    [18.2, 26],
+    [10.5, 26],
+    [10.5, 44.5],
+  ];
+  extrude(out, 'rubble', plan.map(([x, z]) => [MID + x, z]), DEEP, 0, rubble, {
+    topSlot: 'concrete',
+    topColor: paving,
+  });
+  const steps = [2, 8, 15, 15][detail];
+  const run = 5.4 / steps;
+  const rise = 2.7 / steps;
+  for (let i = 0; i < steps; i++) {
+    const z = 44.5 + run * i;
+    part(out, 'concrete', 1, -10.5, 10.5, DEEP, -rise * (i + 1), z, z + run, paving);
+  }
+}
+
+function walls(out, detail) {
+  // Stone front, flank panel beside it, and the long stone east end.
+  upright(
+    out,
+    'wall',
+    1,
+    [[-HALF, 0], [HALF, 0], [HALF, roofAt(HALF) - 0.4], [0, RIDGE - 0.4], [-HALF, roofAt(HALF) - 0.4]],
+    BAYS,
+    FRONT,
+    stone,
+  );
+  upright(
+    out,
+    'wall',
+    1,
+    [[-HALF, 0], [HALF, 0], [HALF, roofAt(HALF) - 0.4], [0, RIDGE - 0.4], [-HALF, roofAt(HALF) - 0.4]],
+    REAR,
+    CROSS,
+    stone,
+  );
+  part(out, 'wall', 1, -HALF + 0.4, HALF - 0.4, 0, SILL, CROSS, BAYS, stone);
+  for (const s of [-1, 1]) {
+    part(out, 'trim', s, 7.15, HALF + 0.08, 0, 22.3, FRONT - 0.2, FRONT + 0.3, pale);
+    if (detail) part(out, 'trim', s, 7.4, HALF + 0.08, 0, 22.3, REAR - 0.25, REAR + 0.4, pale);
+    // The crossing: narrow lights between concrete ribs under an upswept pointed roof.
+    part(out, 'glass', s, HALF - 0.1, HALF + 0.05, SILL, 22.2, -18.4, -16.1, lights[0]);
+    const ribs = detail ? [-18.5, -17.75, -17, -16.25] : [-17.4];
+    for (const z of ribs) part(out, 'trim', s, HALF - 0.1, HALF + 0.4, SILL - 0.3, 22.3, z, z + 0.3, fin);
+    plate(
       out,
-      'roof',
-      [...upper].reverse().map(([x, y, z]) => [x, y - 0.34, z]),
-      roofDark,
+      s,
+      [
+        [HALF - 0.2, 22.75, -13.4],
+        [HALF - 0.2, 22.75, -21],
+        [14.6, 24.15, -17.2],
+      ],
+      0.42,
+      [1, 2],
     );
-    const seams = [2, 7, 15, 23][detail];
-    for (let i = 0; i <= seams; i++) {
-      const z = -26.88 + (i * 53.86) / seams;
-      beam(out, 'roof', [0, 18.71, z], [edge, 12.72, z], 0.08, 0.05, roofDark);
-    }
-  }
-  for (const z of [-26.1, 25.65]) {
-    block(out, 'wall', -16.2, 16.2, 0.4, 12.6, z - 0.26, z + 0.26, brick);
-    const points = [
-      [-16.4, 12.6, z],
-      [16.4, 12.6, z],
-      [0.02, 18.54, z],
-      [-0.02, 18.54, z],
+    if (detail < 2) continue;
+    const slots = [
+      [-23.4, 12.2],
+      [-25.7, 17.6],
+      [-28.2, 10.4],
+      [-30.3, 15.1],
+      [-32.9, 18.3],
+      [-35.1, 11.6],
+      [-37.6, 16.2],
+      [-40.2, 13.1],
     ];
-    panel(out, 'concrete', z > 0 ? points : points.reverse(), cream);
+    for (const [z, y] of slots)
+      part(out, 'glass', s, HALF - 0.1, HALF + 0.04, y, y + 1.7, z, z + 0.34, dark);
   }
-  const z = 25.65;
-  block(out, 'glass', -11.7, 11.7, 1.06, 10.78, z + 0.27, z + 0.39, black);
-  const panes = detail ? 10 : 5,
-    paneWidth = 23.33 / panes;
-  for (let j = 0; j < panes; j++) {
-    const x = -11.66 + paneWidth * j;
-    block(out, 'glass', x, x + paneWidth - 0.06, 7.55, 10.16, z + 0.39, z + 0.46, glazed[j % 6]);
-    block(out, 'concrete', x - 0.09, x + 0.09, 0.48, 11.28, z + 0.42, z + 0.83, cream);
-  }
-  block(out, 'concrete', -16.3, 16.3, 10.8, 11.35, z + 0.31, z + 2.75, cream);
-  for (const x of [-14.8, 14.8])
-    block(out, 'concrete', x - 0.44, x + 0.44, 0.43, 11.34, z + 1.86, z + 2.71, cream);
-  for (let i = 0; i < 4; i++)
-    block(
-      out,
-      'concrete',
-      -12.2,
-      12.2,
-      -0.09,
-      0.61 - i * 0.135,
-      26.62 + i * 0.44,
-      27.08 + i * 0.44,
-      cream,
-    );
 }
-function tower(out, detail) {
-  const n = [10, 16, 24, 32][detail];
-  const ring = (y, r) => radialRing(y, r, r, n).map(([x, y, z]) => [x - 13.5, y, z + 20.8]);
-  loft(out, 'wall', [ring(-0.04, 4.45), ring(3, 4.54), ring(19.8, 4.38)], brickDark);
-  loft(out, 'concrete', [ring(19.77, 4.41), ring(20.28, 4.49)], cream);
-  loft(out, 'roof', [ring(20.26, 4.41), ring(20.8, 3.94), ring(21.29, 0.25)], roof);
-  if (detail) {
-    for (let i = 0; i < n; i += detail > 1 ? 2 : 4) {
-      const a = (i * Math.PI * 2) / n;
-      const point = (y) => [-13.5 + Math.cos(a) * 4.41, y, 20.8 + Math.sin(a) * 4.41];
-      beam(out, 'wall', point(3.05), point(19.67), 0.14, 0.13, brick);
+
+/** Five gabled bays of tall fins with glass behind them. */
+function bays(out, detail) {
+  const count = [3, 6, 9, 9][detail];
+  const top = RIDGE - 0.45;
+  const valley = roofAt(HALF) - 0.45;
+  const head = (t) => valley + (top - valley) * (1 - Math.abs(2 * t - 1));
+  for (const s of [-1, 1]) {
+    for (let bay = 0; bay < 5; bay++) {
+      const z0 = BAYS - bay * BAY;
+      const point = (x, y, t) => at(s, x, y, z0 - t * BAY);
+      for (let i = 0; i < count; i++) {
+        const a = i / count;
+        const b = (i + 1) / count;
+        const mid = a < 0.5 && b > 0.5;
+        const pane = [point(HALF - 0.3, SILL, a), point(HALF - 0.3, SILL, b)];
+        pane.push(point(HALF - 0.3, head(b), b));
+        if (mid) pane.push(point(HALF - 0.3, top, 0.5));
+        pane.push(point(HALF - 0.3, head(a), a));
+        fan(out, 'glass', s > 0 ? pane : pane.reverse(), lights[(i * 2 + bay) % lights.length]);
+        if (i === 0) continue;
+        const z = z0 - a * BAY;
+        const half = detail ? 0.09 : 0.16;
+        part(out, 'trim', s, HALF - 0.3, HALF + 0.2, SILL, head(a), z - half, z + half, fin);
+      }
+      if (detail > 1) {
+        for (let y = SILL + 1.7; y < valley - 0.6; y += 1.7)
+          part(out, 'trim', s, HALF - 0.3, HALF - 0.02, y, y + 0.12, z0 - BAY, z0, fin, true);
+      }
+      if (bay) part(out, 'trim', s, HALF - 0.4, HALF + 0.3, SILL, valley, z0 - 0.3, z0 + 0.3, pale);
+    }
+    for (const z of detail ? [BAYS, CROSS] : [])
+      part(out, 'trim', s, HALF - 0.4, HALF + 0.12, SILL, valley, z - 0.2, z + 0.2, pale);
+    if (detail) part(out, 'trim', s, HALF - 0.4, HALF + 0.25, SILL - 0.2, SILL + 0.15, CROSS, BAYS, pale);
+  }
+}
+
+function roof(out) {
+  for (const s of [-1, 1]) {
+    plate(
+      out,
+      s,
+      [
+        [0, RIDGE, BAYS],
+        [0, RIDGE, 46.6],
+        [EDGE, EAVE, 41.2],
+        [EDGE, EAVE, BAYS],
+      ],
+      0.45,
+      [1, 2],
+    );
+    plate(
+      out,
+      s,
+      [
+        [0, RIDGE, REAR - 3.2],
+        [0, RIDGE, CROSS],
+        [EDGE, EAVE, CROSS],
+        [EDGE, EAVE, REAR - 0.6],
+      ],
+      0.45,
+      [2, 3],
+    );
+    for (let bay = 0; bay < 5; bay++) {
+      const a = BAYS - bay * BAY;
+      const m = a - BAY / 2;
+      const b = a - BAY;
+      plate(out, s, [[0, RIDGE, a], [EDGE, EAVE, a], [EDGE, RIDGE, m]], 0.45, [1]);
+      plate(out, s, [[0, RIDGE, a], [EDGE, RIDGE, m], [0, RIDGE, b]], 0.45, []);
+      plate(out, s, [[0, RIDGE, b], [EDGE, RIDGE, m], [EDGE, EAVE, b]], 0.45, [1]);
     }
   }
-  const x = -13.5,
-    z = 20.8;
-  block(out, 'trim', x - 0.11, x + 0.11, 21.17, 22.6, z - 0.1, z + 0.1, roofDark);
-  block(out, 'trim', x - 0.45, x + 0.45, 22.07, 22.26, z - 0.1, z + 0.1, roofDark);
-}
-// Keep the authored nave and tower profiles while using the measured plan proportions.
-function placed(out, transform) {
-  const committedFace = (method, slot, ref, points, uv, color) => {
-    const aligned = points.map(transform);
-    out[method](slot, ref, aligned, normalFor(aligned[0], aligned[1], aligned[2]), uv, color);
-  };
-  return {
-    addTriangle(slot, ref, points, _normal, uv, color) {
-      committedFace('addTriangle', slot, ref, points, uv, color);
-    },
-    addQuad(slot, ref, points, _normal, uv, color) {
-      committedFace('addQuad', slot, ref, points, uv, color);
-    },
-    addConvexPolygon(slot, ref, points, _normal, uv, color) {
-      committedFace('addConvexPolygon', slot, ref, points, uv, color);
-    },
-  };
 }
 
 function porch(out, detail) {
-  block(out, 'concrete', -5.42, 10.1, -1.85, 0.43, 23.6, 40.7, gray);
-  if (detail) {
-    block(out, 'concrete', 4.2, 9.58, -0.65, 0.25, 40.7, 41.56, cream);
-    block(out, 'concrete', 4.2, 9.58, -0.65, 0.10, 41.56, 42.28, cream);
+  for (const s of [-1, 1]) {
+    // Portal frame: legs that widen upward and carry a shallow gable beam.
+    upright(out, 'trim', s, [[7.1, 0], [8.35, 0], [8.35, 22.4], [6.2, 22.4], [6.2, 21]], 39.5, 40.7, pale);
+    upright(out, 'trim', s, [[0, 22.2], [6.2, 21], [6.2, roofAt(6.2) - 0.42], [0, RIDGE - 0.42]], 39.6, 40.6, pale);
+    plate(
+      out,
+      s,
+      [
+        [0, 8.35, FRONT],
+        [0, 8.35, 44.4],
+        [8.95, 8.15, 41.7],
+        [8.95, 8.15, FRONT + 0.4],
+      ],
+      0.5,
+      [1, 2, 3],
+    );
+    if (detail > 1) {
+      part(out, 'trim', s, 3.95, 4.09, 0, 23, 42.2, 42.34, pale);
+      part(out, 'trim', s, 7.55, 7.69, 0, 8, 41.2, 41.34, pale);
+    }
   }
-  for (const z of detail ? [26.0, 32.3, 38.9] : [26.0, 38.9]) {
-    for (const x of [-4.61, 9.16])
-      block(out, 'concrete', x - 0.37, x + 0.37, 0.42, 10.42, z - 0.24, z + 0.24, cream);
-  }
-  const left = [[-5.35,10.39,24.0],[2.25,11.52,24.0],[2.25,11.52,40.16],[-5.35,10.39,40.16]];
-  const right = [[2.25,11.52,24.0],[9.93,10.38,24.0],[9.93,10.38,40.16],[2.25,11.52,40.16]];
-  for (const face of [left, right]) {
-    panel(out, 'roof', [...face].reverse(), roof);
-    panel(out, 'concrete', face.map(([x,y,z])=>[x,y-0.31,z]), cream);
+  // Entrance: dark glazing with a pair of tall wooden doors between grilles.
+  const z = FRONT + 0.02;
+  part(out, 'glass', 1, -5.2, 5.2, 0.05, 7.7, z - 0.1, z + 0.08, dark);
+  part(out, 'glass', 1, -2.4, 2.4, 0.05, 5.7, z, z + 0.2, wood);
+  for (const x of detail ? [-5.3, -2.55, 2.4, 5.15] : [-5.3, 5.15])
+    part(out, 'trim', 1, x, x + 0.18, 0, 7.75, z, z + 0.35, pale);
+  if (detail) part(out, 'trim', 1, -5.3, 5.33, 5.7, 5.9, z, z + 0.3, pale, true);
+  if (detail < 2) return;
+  part(out, 'glass', 1, -0.03, 0.03, 0.05, 5.7, z + 0.2, z + 0.23, dark);
+  for (const s of [-1, 1]) {
+    for (let x = 2.95; x < 5; x += 0.45) part(out, 'trim', s, x, x + 0.07, 0.05, 5.7, z + 0.08, z + 0.16, fin);
+    for (let y = 0.9; y < 5.4; y += 0.9) part(out, 'trim', s, 2.55, 5.2, y, y + 0.07, z + 0.08, z + 0.15, fin, true);
   }
 }
 
-function rearWing(out, footprint, height, detail) {
-  const plan = outwardRing(footprint);
-  const ring = (y) => plan.map(([x, z]) => [x, y, z]);
-  if (detail) loft(out, 'concrete', [ring(-1.85), ring(0.42)], gray);
-  loft(out, 'wall', [ring(detail ? 0.41 : -1.85), ring(height)], brick);
-  const [x,z] = plan.reduce(([x,z],[a,b])=>[x+a/plan.length,z+b/plan.length],[0,0]);
-  const hip = plan.map(([a,b])=>[a+(x-a)*0.15,height+0.72,b+(z-b)*0.15]);
-  loft(out, 'roof', [ring(height), hip], roofDark);
+/** Low aisles: a square end by the porch, then four sawtooth bays with raked windows. */
+function aisles(out, detail) {
+  for (const s of [-1, 1]) {
+    const x1 = 13.3;
+    const first = BAYS - BAY;
+    const quad = (slot, pts, tint) => {
+      const p = pts.map(([x, y, z]) => at(s, x, y, z));
+      quad4(out, slot, ...(s > 0 ? p : p.reverse()), tint);
+    };
+    quad('wall', [[x1, 0, BAYS], [x1, 0, first], [x1, aisleAt(x1), first], [x1, aisleAt(x1), BAYS]], stone);
+    quad('wall', [[HALF, 0, BAYS], [x1, 0, BAYS], [x1, aisleAt(x1), BAYS], [HALF, aisleAt(HALF), BAYS]], stone);
+    quad('wall', [[x1, 0, first], [11.3, 0, first], [11.3, aisleAt(11.3), first], [x1, aisleAt(x1), first]], stone);
+    part(out, 'glass', s, 8.75, 11.4, 1, 7.2, BAYS - 0.1, BAYS + 0.05, dark);
+    const bars = [1, 3, 5, 5][detail];
+    for (let i = 0; detail && i <= bars; i++) {
+      const x = 8.75 + (2.65 * i) / bars;
+      part(out, 'trim', s, x - 0.09, x + 0.09, 0.9, 7.3, BAYS, BAYS + 0.25, fin);
+    }
+    if (detail)
+      for (const y of [0.9, 2.9, 5, 7.15]) part(out, 'trim', s, 8.7, 11.45, y, y + 0.14, BAYS, BAYS + 0.17, fin, true);
+    plate(
+      out,
+      s,
+      [
+        [HALF - 0.1, aisleAt(HALF - 0.1) + 0.3, first],
+        [HALF - 0.1, aisleAt(HALF - 0.1) + 0.3, BAYS + 0.6],
+        [x1 + 0.5, aisleAt(x1 + 0.5) + 0.3, BAYS + 0.6],
+        [x1 + 0.5, aisleAt(x1 + 0.5) + 0.3, first],
+      ],
+      0.34,
+      [1, 2, 3],
+    );
+    for (let bay = 1; bay < 5; bay++) {
+      const a = BAYS - bay * BAY;
+      const b = a - BAY;
+      const inner = 11.3;
+      const outer = 14.1;
+      const on = (t, y, d = 0) => {
+        const n = [BAY / 8.006, (outer - inner) / 8.006];
+        return [inner + (outer - inner) * t + n[0] * d, y, a - BAY * t + n[1] * d];
+      };
+      const head = (t) => aisleAt(inner + (outer - inner) * t) - 0.02;
+      quad('wall', [on(0, 0), on(1, 0), on(1, head(1)), on(0, head(0))], stone);
+      quad('wall', [[outer, 0, b], [HALF, 0, b], [HALF, aisleAt(HALF), b], [outer, aisleAt(outer), b]], stone);
+      // Raked window: its sill falls from the roof at the front to the ground at the rear post.
+      const sill = (t) => 7.1 - 6.3 * t;
+      const p = [on(0.06, sill(0.06), 0.04), on(0.95, sill(0.95), 0.04), on(0.95, head(0.95), 0.04), on(0.06, head(0.06), 0.04)];
+      quad('glass', p, dark);
+      const mullions = [0, 3, 6, 6][detail];
+      for (let i = 1; i <= mullions; i++) {
+        const t = 0.06 + (0.89 * i) / (mullions + 1);
+        const w = 0.012;
+        quad('trim', [on(t - w, sill(t - w), 0.2), on(t + w, sill(t + w), 0.2), on(t + w, head(t), 0.2), on(t - w, head(t), 0.2)], fin);
+        quad('trim', [on(t - w, sill(t - w), 0.04), on(t - w, sill(t - w), 0.2), on(t - w, head(t), 0.2), on(t - w, head(t), 0.04)], fin);
+        quad('trim', [on(t + w, sill(t + w), 0.2), on(t + w, sill(t + w), 0.04), on(t + w, head(t), 0.04), on(t + w, head(t), 0.2)], fin);
+      }
+      part(out, 'trim', s, outer - 0.35, outer + 0.18, 0, aisleAt(outer), b - 0.05, b + 0.45, pale);
+      plate(
+        out,
+        s,
+        [
+          [HALF - 0.1, aisleAt(HALF - 0.1) + 0.3, b],
+          [HALF - 0.1, aisleAt(HALF - 0.1) + 0.3, a],
+          [inner + 0.45, aisleAt(inner + 0.45) + 0.3, a],
+          [outer + 0.5, aisleAt(outer + 0.5) + 0.3, b],
+        ],
+        0.34,
+        [2, 3],
+      );
+    }
+  }
+}
+
+function transepts(out, detail) {
+  for (const s of [-1, 1]) {
+    part(out, 'wall', s, HALF, 15.4, 0, 7.75, -20.8, CROSS, stone);
+    plate(
+      out,
+      s,
+      [
+        [HALF - 0.1, 7.9, -21.3],
+        [HALF - 0.1, 7.9, CROSS + 0.15],
+        [14.9, 8.15, CROSS + 0.15],
+        [21.1, 8.38, -17.2],
+        [14.9, 8.15, -21.3],
+      ],
+      0.4,
+      [1, 2, 3, 4],
+    );
+    part(out, 'glass', s, 15.3, 15.46, 0.05, 5.6, -19.4, -14.6, dark);
+    if (detail) {
+      part(out, 'glass', s, 15.4, 15.52, 0.05, 3.4, -18.3, -15.7, wood);
+      for (const z of [-19.5, -18.5, -15.7, -14.7]) part(out, 'trim', s, 15.4, 15.62, 0, 5.7, z, z + 0.18, pale);
+    }
+  }
+  // Vestry on the north side of the chancel.
+  part(out, 'wall', -1, HALF - 0.2, 15.2, 0, 4, -27, -20.8, stone);
+  part(out, 'roof', -1, HALF - 0.2, 15.5, 4, 4.35, -27.3, -21.32, copper, true);
+  if (detail) for (const z of [-25.9, -23.6]) part(out, 'glass', -1, 15.1, 15.26, 1.2, 2.9, z, z + 1.3, dark);
 }
 
 function build(out, detail) {
-  nave(placed(out, ([x, y, z]) => [0.9 + 0.735 * x, y, 5.30 + 0.613 * z]), detail);
-  tower(placed(out, ([x, y, z]) => [12.55 + x, y, 15.45 + z]), detail);
+  ground(out, detail);
+  walls(out, detail);
+  bays(out, detail);
+  roof(out);
   porch(out, detail);
-  rearWing(out, [[-12.6,-10.5],[14.05,-10.5],[13.8,-19.8],[-12.6,-19.8]], 6.5, detail);
-  rearWing(out, [[-12.62,-12.93],[-19.65,-16.72],[-14.31,-20.82],[-10.43,-20.75],[-6.28,-14.5]], 4.9, detail);
-  rearWing(out, [[-13.61,-20.45],[-13.61,-26.64],[-6.28,-27.05],[-6.28,-20.2]], 4.9, detail);
-  rearWing(out, [[11.0,-20.80],[22.7,-17.69],[14.0,-12.03],[10.8,-13.0]], 5.2, detail);
-  rearWing(out, [[-6.02,-19.5],[10.7,-19.5],[10.43,-29.75],[-5.61,-29.0]], 5.5, detail);
-  rearWing(out, [[-4.10,-28.7],[-4.32,-42.15],[3.51,-45.3],[9.89,-43.57],[10.27,-28.8]], 5.4, detail);
+  aisles(out, detail);
+  transepts(out, detail);
 }
-export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 1), { grade: -2 });
-export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
-export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
+
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2.7, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2.7, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2.7 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2.7 });

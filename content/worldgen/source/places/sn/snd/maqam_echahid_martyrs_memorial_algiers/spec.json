@@ -11,70 +11,103 @@
     "latitude": 36.74571
   },
   "sourceFacts": {
-    "heightMeters": 92,
+    "architecturalHeightMeters": 92,
     "concretePalmCount": 3,
+    "bronzeStatueCount": 3,
+    "turretDiameterMeters": 10,
     "dedicated": 1982
   },
-  "visualBrief": "Three tall concrete palms rising from separated feet. Circular upper chamber with a smaller green cap. Low ring platform on an open esplanade.",
+  "visualBrief": "Three concrete palms, each a folded slab that opens outwards and runs down behind into a long curved tail. The palms lean together high up without touching and end in six points. Between them stands a round turret with arched windows, a pierced screen in each gap, a small dome and a lattice mast. A bronze soldier on a plinth stands at the tip of every tail, on a round paved terrace.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z follows one palm-foot axis toward the open esplanade. The indexed El Madania monument point is distinct from the replica elsewhere in Algiers.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z looks out through the gap between two palms, towards the stairs on the south side. The palms lie at 60, 180 and 300 degrees from it.",
+    "origin": "Middle of the mapped outline of the monument, terrace level at zero"
   },
   "referencePages": [
-    "https://www.ambassade-algerie.ch/exposition_culturelle/medias/encyclotimbrefr.pdf#page=407",
-    "https://dspace.ummto.dz/server/api/core/bitstreams/44179c25-3395-4182-a52e-eb7f89a82f60/content#page=85",
+    "https://www.openstreetmap.org/way/1271711154",
+    "https://www.openstreetmap.org/way/247632875",
     "https://www.openstreetmap.org/node/7023985185",
-    "https://mapcarta.com/N7023985185",
-    "https://whc.unesco.org/en/list/565/maps/"
+    "https://fr.wikipedia.org/wiki/Mémorial_du_martyr",
+    "https://www.flickr.com/photos/31712587@N04/33616384611",
+    "https://www.flickr.com/photos/14913305@N00/34985839343",
+    "https://www.flickr.com/photos/60179488@N07/39666860755"
   ],
   "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
   "limitations": [
-    "Palm-section widths, the plaza steps and bronze forms beside the three feet are schematic exterior approximations.",
-    "The buried museum and wider esplanade landscape are separate from the monument model."
+    "The curve of the palms is measured in two photographs and drawn the same for all three. Small differences between the palms are not shown.",
+    "The soldiers stand for the bronze figures by size and posture only. Their dress, arms and faces are not modelled.",
+    "The terrace is a plain paved disc. The stairs, lawns, museum entrance and the esplanade around it are separate from the monument model."
   ],
   "qaCameras": [
     {
-      "name": "three concrete palms and upper chamber",
+      "name": "south-gap-front",
       "position": [
-        87,
-        62,
-        114
+        0,
+        3,
+        190
       ],
       "lookAt": [
         0,
-        43,
+        48,
         0
       ],
-      "fov": 47
+      "fov": 34
     },
     {
-      "name": "radial palms and circular platform",
+      "name": "three-quarter-from-above",
       "position": [
-        -93,
-        106,
-        -97
+        120,
+        95,
+        120
       ],
       "lookAt": [
         0,
-        43,
+        40,
         0
       ],
-      "fov": 48
+      "fov": 40
     },
     {
-      "name": "concrete feet and memorial entry",
+      "name": "palm-back-and-tail",
       "position": [
-        18,
-        16,
-        67
+        132,
+        8,
+        76
       ],
       "lookAt": [
         0,
-        21,
+        44,
         0
       ],
-      "fov": 48
+      "fov": 40
+    },
+    {
+      "name": "turret-and-points",
+      "position": [
+        8,
+        52,
+        62
+      ],
+      "lookAt": [
+        0,
+        74,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "foot-and-soldier",
+      "position": [
+        56,
+        5,
+        44
+      ],
+      "lookAt": [
+        30,
+        6,
+        16
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -105,21 +138,21 @@
             "roughness": 0.82,
             "metallic": 0
           },
-          "roof": {
-            "graph": "metal_copper",
-            "slot": "roof",
-            "roughness": 0.76,
-            "metallic": 0.17
+          "mast": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
           },
           "bronze": {
-            "graph": "metal_bronze_cast",
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.64,
-            "metallic": 0.25
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "window": {
             "localRef": "palette:#ffffff",
-            "name": "observation chamber shadow",
+            "name": "openings of the turret",
             "slot": "window",
             "roughness": 0.56,
             "metallic": 0.02
@@ -129,20 +162,20 @@
     }
   },
   "size": [
-    63.20000076293945,
-    92,
-    63.20000076293945
+    91,
+    112.5999984741211,
+    91
   ],
   "actualBounds": {
     "min": [
-      -31.600000381469727,
-      0,
-      -31.600000381469727
+      -45.5,
+      -12,
+      -45.5
     ],
     "max": [
-      31.600000381469727,
-      92,
-      31.600000381469727
+      45.5,
+      100.5999984741211,
+      45.5
     ]
   },
   "sharedSurfaces": [
@@ -152,12 +185,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -173,10 +201,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2342,
-    "vertices": 4018,
-    "materials": 6,
-    "bytes": 176468,
-    "sha256": "sha256:b73d208e31b07efc49f520899a7956e2e2d5f6e36a70ebd1d720de99fa06d863"
+    "triangles": 6217,
+    "vertices": 14733,
+    "materials": 5,
+    "bytes": 608208,
+    "sha256": "sha256:a2de12104aae660ec33bb0d46389d57c7c0f4f8b985b64198e30b6c894d5cf2f"
   }
 }

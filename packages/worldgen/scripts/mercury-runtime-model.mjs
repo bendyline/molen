@@ -12,11 +12,19 @@ import {
   shift,
   tri,
 } from './signature-tower-expansion-models.mjs';
+import { skylineGlobal } from './signature-tower-global-models.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
 const key = 'mercury_city_tower',
   map = JSON.parse(readFileSync(structureSourcePath(key, 'map-frame.json'))),
   scope = JSON.parse(readFileSync(structureSourcePath(key, 'review-scope.json')));
+// The ground falls about 3 m along the tower, up to 1.1 m below the model's zero at the low nose.
+// The foundation reaches under it; everything above y 0 keeps its height.
+const FOUNDATION_BOTTOM = -1.6;
+// Open photographs (2013, 2016, 2022) show the slopes of the northwest setbacks and of the crown as
+// dark blue glass between silver bands; only the low southeast nose has a pale roof.
+const SLOPE_GLASS = [0.07, 0.12, 0.17];
+const slopeTo = (normal) => (normal[0] < -0.1 ? 'northwest' : 'other');
 const settings = {
   closeup: { dx: 1.42, dy: 4.05 },
   street: { dx: 3.4, dy: 9 },
@@ -268,7 +276,7 @@ function buildMercury(out, m, level) {
     }
     return pieces;
   };
-  mappedSolid(out, 'foundation', localOutline(m), 0, 0.22, [0.27, 0.25, 0.22]);
+  mappedSolid(out, 'foundation', localOutline(m), FOUNDATION_BOTTOM, 0.22, [0.27, 0.25, 0.22]);
   blocks.forEach((b, index) => {
     for (const { a, c: unused, b: end, n } of edges(b.plan)) {
       void unused;
@@ -318,15 +326,17 @@ function buildMercury(out, m, level) {
       const polygon = t.map((q) => [q[0], b.roof(q), q[1]]);
       for (const p of exposed(polygon, index)) {
         if (b.id === 547413255)
-          facetedGlazing(out, p, { dx: c.dx, dy: c.dy, tint: [0.58, 0.27, 0.09], trim: dark });
-        else
+          facetedGlazing(out, p, { dx: c.dx, dy: c.dy, tint: SLOPE_GLASS, trim: dark });
+        else {
+          const glazed = slopeTo(normalFor(polygon[0], polygon[1], polygon[2])) === 'northwest';
           for (let j = 1; j < p.length - 1; j++)
             tri(
               out,
-              'metal',
+              glazed ? 'glass' : 'metal',
               [p[0], p[j], p[j + 1]].map((q) => q.map(Math.fround)),
-              [0.76, 0.78, 0.76],
+              glazed ? SLOPE_GLASS : [0.76, 0.78, 0.76],
             );
+        }
       }
     }
   });
@@ -399,6 +409,35 @@ function skylineOutput(out) {
       );
     },
   };
+}
+
+/**
+ * The detailed master of the shared tower recipe with two corrections of this model: its foundation
+ * slab goes down to the same depth, and its northwest slopes carry the dark glass of the photographs.
+ */
+export function buildMercuryMaster(out, m) {
+  const same = (a, b) => a.every((v, i) => v === b[i]);
+  const forward = (method) => (slot, ref, points, normal, uv, color) => {
+    const paleSlope =
+      slot === 'metal' && same(color, [0.76, 0.78, 0.76]) && slopeTo(normal) === 'northwest';
+    const crown = slot === 'glass' && same(color, [0.58, 0.27, 0.09]);
+    out[method](
+      paleSlope ? 'glass' : slot,
+      ref,
+      slot === 'foundation' ? points.map(([x, y, z]) => [x, y ? y : FOUNDATION_BOTTOM, z]) : points,
+      normal,
+      uv,
+      paleSlope || crown ? SLOPE_GLASS : color,
+    );
+  };
+  skylineGlobal
+    .find((tower) => tower.id === key)
+    .build(
+      Object.fromEntries(
+        ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [name, forward(name)]),
+      ),
+      m,
+    );
 }
 
 export const buildMercuryCloseup = (out) => buildMercury(out, map, 'closeup');

@@ -245,7 +245,14 @@ export function withoutBuildingCutouts(
       return [];
     }
     let featureChanged = false;
-    const polygons = feature.polygons.flatMap((polygon) => {
+    const sourcePolygonIndices: number[] = [];
+    let nextIndex = feature.polygons.length;
+    for (const index of feature.sourcePolygonIndices ?? []) {
+      nextIndex = Math.max(nextIndex, index + 1);
+    }
+    const polygons: TerrainSemanticPolygon[] = [];
+    for (const [index, polygon] of feature.polygons.entries()) {
+      const sourceIndex = feature.sourcePolygonIndices?.[index] ?? index;
       const bounds = polygonBounds(polygon);
       const near = masks.filter(
         (m) =>
@@ -254,27 +261,37 @@ export function withoutBuildingCutouts(
           m.bounds[1] < bounds[3] &&
           m.bounds[3] > bounds[1],
       );
-      if (!near.length) return [polygon];
-      try {
-        const remaining: MultiPolygon = polygonClipping.difference(
-          [polygon.outer, ...(polygon.holes ?? [])],
-          ...near.map((m) => m.polygon),
-        );
-        const result = remaining.map(semantic);
-        const area = result.reduce((sum, p) => sum + polygonArea(p), 0);
-        if (Math.abs(area - polygonArea(polygon)) <= 1e-12) return [polygon];
-        featureChanged = true;
-        return leastThickness > 0
-          ? result.filter((piece) => meanThickness(piece) >= leastThickness)
-          : result;
-      } catch {
-        // Preserve malformed source data rather than erasing an unrelated map feature.
-        return [polygon];
+      if (near.length) {
+        try {
+          const remaining: MultiPolygon = polygonClipping.difference(
+            [polygon.outer, ...(polygon.holes ?? [])],
+            ...near.map((m) => m.polygon),
+          );
+          const result = remaining.map(semantic);
+          const area = result.reduce((sum, p) => sum + polygonArea(p), 0);
+          if (Math.abs(area - polygonArea(polygon)) > 1e-12) {
+            featureChanged = true;
+            const kept =
+              leastThickness > 0
+                ? result.filter((piece) => meanThickness(piece) >= leastThickness)
+                : result;
+            // The first piece that stays keeps the source polygon's identity.
+            for (const [fragment, piece] of kept.entries()) {
+              polygons.push(piece);
+              sourcePolygonIndices.push(fragment === 0 ? sourceIndex : nextIndex++);
+            }
+            continue;
+          }
+        } catch {
+          // Preserve malformed source data rather than erasing an unrelated map feature.
+        }
       }
-    });
+      polygons.push(polygon);
+      sourcePolygonIndices.push(sourceIndex);
+    }
     if (!featureChanged) return [feature];
     changed = true;
-    return polygons.length ? [{ ...feature, polygons }] : [];
+    return polygons.length ? [{ ...feature, polygons, sourcePolygonIndices }] : [];
   });
   return changed ? { ...tile, buildings } : tile;
 }

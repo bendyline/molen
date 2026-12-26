@@ -1,5 +1,4 @@
-/** Restored ochre municipal theatre, with brick Indaburo wall and public portals. */
-import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+/** Municipal theatre in its turquoise and white finish: five-bay front, low side wing and plain Indaburo flank. */
 import {
   fbox,
   outwardRing,
@@ -8,411 +7,346 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.88 },
-  brick: { slot: 'wall', graph: 'brick_flemish', roughness: 0.94 },
+  stucco: { slot: 'trim', graph: 'stucco', roughness: 0.86 },
   stone: { slot: 'foundation', graph: 'stone_granite', roughness: 0.89 },
   roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.67, metallic: 0.13 },
   wood: { slot: 'door', graph: 'wood_plain', roughness: 0.79 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.68 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.4 },
 };
-const ochre = rgb('d2c4aa');
-const pale = rgb('e1d5ba');
-const plasterDark = rgb('afa28a');
-const masonry = rgb('87847a');
-const brick = rgb('957266');
-const brickDark = rgb('7e5c50');
-const brickLight = rgb('a08070');
-const roof = rgb('726e68');
-const sky = rgb('5f655e');
-const wood = rgb('665349');
-const warmWood = rgb('816b57');
-const recess = rgb('424842');
-const yEave = 11.86;
-const tau = 2 * Math.PI;
+const turquoise = rgb('a8d2d2');
+const turquoiseDeep = rgb('98c6c6');
+const white = rgb('ebe9e2');
+const relief = rgb('d3dcd8');
+const cream = rgb('ddd5bd');
+const creamStrip = rgb('e9e4d3');
+const plinth = rgb('a5a297');
+const flankPlinth = rgb('8f8d86');
+const roofTint = rgb('6f665f');
+const wood = rgb('8a5430');
+const woodDark = rgb('5b3a26');
+const pane = rgb('60717a');
+
+// Levels in model metres. The square-on photograph gives them as shares of the mapped 18.7 m front.
+const DOOR = 4.1;
+const LEDGE = 4.75;
+const SILL = 5.45;
+const SPRING = 7.75;
+const CAPITAL = 8.45;
+const FRIEZE = 9.05;
+const CORNICE = 10.15;
+const ATTIC = 11;
+const SIDE_TOP = 12;
+const CROWN = 13;
+const FLANK_EAVE = 9.55;
+const RIDGE = 12.3;
+const WING_TOP = 8.7;
+const JOINT = -4.1;
+const RIDGE_X = 7.1;
 const point = ([x, z], y) => [x, y, z];
+const frontF = wallFace(site.face.a, site.face.b);
+const middle = frontF.length / 2;
+const bays = [-6.05, -2.3, 0, 2.3, 6.05].map((u) => middle + u);
+const lerp = (a, b, t) => a + (b - a) * t;
+/** Open terrain along the front, in model metres. */
+const plaza = (u) => lerp(site.grade.front[0], site.grade.front[1], u / frontF.length);
 
 function panel(out, slot, F, l, r, a, b, d, color) {
   quad4(out, slot, F.P(l, a, d), F.P(r, a, d), F.P(r, b, d), F.P(l, b, d), color);
 }
-function faceNormal(a, b) {
-  return wallFace(a, b).normal;
-}
-function cap(out, slot, r, high, color) {
-  const indices = earcut(r.flat(), null, 2);
+function cap(out, slot, ring, high, color) {
+  const indices = earcut(ring.flat(), null, 2);
   for (let i = 0; i < indices.length; i += 3) {
-    const [a, b, c] = indices.slice(i, i + 3).map((j) => r[j]);
+    const [a, b, c] = indices.slice(i, i + 3).map((j) => ring[j]);
     const cross = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]);
     if (Math.abs(cross) < 0.0001) continue;
     const [q, t] = cross > 0 ? [b, c] : [c, b];
     tri(out, slot, point(a, high(a)), point(q, high(q)), point(t, high(t)), color);
   }
 }
-function contour(out, slot, raw, lo, hi, col) {
-  const r = outwardRing(raw);
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    quad4(out, slot, point(a, lo), point(b, lo), point(b, hi), point(a, hi), col);
-  }
-  cap(out, slot, r, () => hi, col);
+const zAt = (a, b, x) => a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+const [west, back, rear, corner, right, left, link, wingEnd] = site.outline;
+const splitFront = [JOINT, zAt(link, left, JOINT)];
+const splitBack = [JOINT, zAt(back, rear, JOINT)];
+const hallHeight = ([x]) =>
+  x < RIDGE_X
+    ? lerp(FLANK_EAVE, RIDGE, (x - JOINT) / (RIDGE_X - JOINT))
+    : lerp(FLANK_EAVE, RIDGE, Math.max(0, (18.4 - x) / (18.4 - RIDGE_X)));
+const wingHeight = ([x]) => lerp(8, 8.6, (x + 15.6) / (JOINT + 15.6));
+
+function wall(out, slot, a, b, y0, ya, yb, color) {
+  quad4(out, slot, point(a, y0), point(b, y0), point(b, yb), point(a, ya), color);
 }
-function clippedHalf(input, sign) {
-  const x0 = 1.2;
-  const r = [];
-  for (let i = 0; i < input.length; i++) {
-    const a = input[i],
-      b = input[(i + 1) % input.length];
-    const az = sign * (a[0] - x0),
-      bz = sign * (b[0] - x0);
-    if (az >= 0) r.push(a);
-    if (az * bz < 0) r.push([x0, a[1] + ((b[1] - a[1]) * az) / (az - bz)]);
+function masses(out) {
+  const splitBase = -1.5;
+  // Hall: front, street corner, flank, back and the wall above the wing.
+  const front = [splitFront, left, right, corner];
+  for (let i = 0; i + 1 < front.length; i++) {
+    const [a, b] = [front[i], front[i + 1]];
+    wall(out, 'stone', a, b, site.foot, splitBase, splitBase, plinth);
+    wall(out, 'plaster', a, b, splitBase, ATTIC, ATTIC, turquoise);
   }
-  return r;
-}
-const roofY = ([x]) => yEave + 2.89 * Math.max(0, 1 - Math.abs((x - 1.2) / 19));
-function shell(out, detail) {
-  const exact = outwardRing(site.outline);
-  const ridge = 1.2;
-  const ring = exact.flatMap((a, i) => {
-    const b = exact[(i + 1) % exact.length];
-    if ((a[0] - ridge) * (b[0] - ridge) >= 0) return [a];
-    return [a, [ridge, a[1] + ((b[1] - a[1]) * (ridge - a[0])) / (b[0] - a[0])]];
-  });
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i],
-      b = ring[(i + 1) % ring.length];
-    const [nx, nz] = faceNormal(a, b);
-    const service = nx > 0.71 || nz < -0.8;
-    const slot = service ? 'brick' : 'plaster';
-    const tint = service ? (i % 2 ? brick : brickLight) : ochre;
-    const base = (a[0] + b[0]) * 0.5 > 15 ? 3.9 : 0.15;
-    quad4(
-      out,
-      'stone',
-      point(a, site.foot),
-      point(b, site.foot),
-      point(b, base),
-      point(a, base),
-      masonry,
-    );
-    quad4(out, slot, point(a, base), point(b, base), point(b, yEave), point(a, yEave), tint);
-    const aTip = point(a, roofY(a)),
-      bTip = point(b, roofY(b));
-    if (Math.min(roofY(a), roofY(b)) - yEave > 0.004)
-      quad4(out, slot, point(a, yEave), point(b, yEave), bTip, aTip, tint);
-    else {
-      if (roofY(a) - yEave > 0.003) tri(out, slot, point(a, yEave), point(b, yEave), aTip, tint);
-      if (roofY(b) - yEave > 0.003) tri(out, slot, point(a, yEave), point(b, yEave), bTip, tint);
-    }
+  const top = 5;
+  wall(out, 'stone', corner, rear, site.foot, top, top, flankPlinth);
+  wall(out, 'plaster', corner, rear, top, FLANK_EAVE, hallHeight(rear), cream);
+  const ridgeBack = [RIDGE_X, zAt(back, rear, RIDGE_X)];
+  for (const [a, b] of [
+    [rear, ridgeBack],
+    [ridgeBack, splitBack],
+  ]) {
+    wall(out, 'stone', a, b, site.foot, 3.2, 3.2, flankPlinth);
+    wall(out, 'plaster', a, b, 3.2, hallHeight(a), hallHeight(b), cream);
   }
-  cap(out, 'roof', clippedHalf(ring, -1), roofY, roof);
+  wall(out, 'plaster', splitBack, splitFront, 7.6, FLANK_EAVE, FLANK_EAVE, cream);
+  const rise = lerp(FLANK_EAVE, RIDGE, 0.98);
+  const frontRidge = [RIDGE_X, zAt(left, right, RIDGE_X)];
+  cap(out, 'roof', outwardRing([splitFront, left, frontRidge, ridgeBack, splitBack]), hallHeight, roofTint);
   cap(
     out,
     'roof',
-    clippedHalf(ring, 1),
-    roofY,
-    roof.map((x) => x * 0.93),
+    outwardRing([frontRidge, right, corner, rear, ridgeBack]),
+    hallHeight,
+    roofTint.map((v) => v * 0.93),
   );
-  if (detail) {
-    contour(
+  // Inner side of the front above the lower roof, seen from the hills around the city.
+  for (const [a, b] of [
+    [corner, right],
+    [left, splitFront],
+  ])
+    quad4(
       out,
-      'brick',
-      [
-        [-12, -19],
-        [12, -19],
-        [12, -15],
-        [-12, -15],
-      ],
-      13.1,
-      15.12,
-      brickDark,
+      'plaster',
+      point(a, Math.min(rise, hallHeight(a))),
+      point(b, Math.min(rise, hallHeight(b))),
+      point(b, ATTIC),
+      point(a, ATTIC),
+      cream,
     );
-    contour(
-      out,
-      'roof',
-      [
-        [-12.2, -19.12],
-        [12.2, -19.12],
-        [12.2, -14.86],
-        [-12.2, -14.86],
-      ],
-      15.1,
-      15.24,
-      roof,
-    );
+  // Wing.
+  for (const [a, b] of [
+    [wingEnd, link],
+    [link, splitFront],
+  ]) {
+    wall(out, 'stone', a, b, site.foot, 0.75, 0.75, plinth);
+    wall(out, 'plaster', a, b, 0.75, WING_TOP, WING_TOP, turquoise);
   }
+  for (const [a, b] of [
+    [splitBack, back],
+    [back, west],
+    [west, wingEnd],
+  ]) {
+    wall(out, 'stone', a, b, site.foot, 3.2, 3.2, flankPlinth);
+    wall(out, 'plaster', a, b, 3.2, wingHeight(a), wingHeight(b), cream);
+  }
+  cap(
+    out,
+    'roof',
+    outwardRing([wingEnd, link, splitFront, splitBack, back, west]),
+    wingHeight,
+    roofTint,
+  );
 }
-function arch(out, F, x, y, w, h, detail, slot = 'glass', color = sky) {
-  const half = w * 0.5,
-    spring = y + h * 0.65,
-    r = h * 0.35;
-  panel(out, slot, F, x - half, x + half, y, spring, 0.054, color);
-  const n = detail >= 2 ? 10 : 5;
-  const at = (a, thick, d) =>
-    F.P(x + (half + thick) * Math.cos(a), spring + (r + thick) * Math.sin(a), d);
+
+/** Tall arched window: white arch and keystone, timber frame, two leaves and a fanlight. */
+function archedWindow(out, F, u, detail) {
+  const half = 0.66;
+  const n = [4, 6, 8, 12][detail];
+  const at = (a, r, d) => F.P(u + r * Math.cos(a), SPRING + r * Math.sin(a), d);
+  panel(out, 'wood', F, u - half, u + half, SILL, SPRING, 0.04, wood);
+  panel(out, 'glass', F, u - 0.5, detail ? u - 0.06 : u + 0.5, SILL + 0.2, SPRING - 0.1, 0.08, pane);
+  if (detail) panel(out, 'glass', F, u + 0.06, u + 0.5, SILL + 0.2, SPRING - 0.1, 0.08, pane);
   for (let i = 0; i < n; i++) {
-    const a = (Math.PI * i) / n,
-      b = (Math.PI * (i + 1)) / n;
-    tri(out, slot, F.P(x, spring, 0.054), at(a, 0, 0.054), at(b, 0, 0.054), color);
-    if (detail)
-      quad4(
-        out,
-        'plaster',
-        at(a, 0.14, 0.122),
-        at(b, 0.14, 0.122),
-        at(b, 0, 0.122),
-        at(a, 0, 0.122),
-        pale,
-      );
+    const [a, b] = [(Math.PI * i) / n, (Math.PI * (i + 1)) / n];
+    tri(out, 'wood', F.P(u, SPRING, 0.04), at(a, half, 0.04), at(b, half, 0.04), wood);
+    if (detail) tri(out, 'glass', F.P(u, SPRING + 0.08, 0.08), at(a, 0.48, 0.08), at(b, 0.48, 0.08), pane);
+    quad4(out, 'stucco', at(a, 0.95, 0.12), at(b, 0.95, 0.12), at(b, half, 0.12), at(a, half, 0.12), white);
+    if (detail > 1)
+      quad4(out, 'stucco', at(a, half, 0.12), at(b, half, 0.12), at(b, half, 0.03), at(a, half, 0.03), relief);
   }
-  if (detail) {
-    panel(out, 'plaster', F, x - half - 0.14, x - half, y, spring, 0.121, pale);
-    panel(out, 'plaster', F, x + half, x + half + 0.14, y, spring, 0.121, pale);
-    panel(out, 'plaster', F, x - 0.038, x + 0.038, y, y + h * 0.93, 0.106, pale);
-    panel(out, 'plaster', F, x - half, x + half, spring - 0.045, spring + 0.045, 0.107, pale);
-    if (detail >= 2)
-      fbox(
-        out,
-        'stone',
-        F,
-        x - half - 0.14,
-        x + half + 0.14,
-        y - 0.11,
-        y + 0.01,
-        0.027,
-        0.21,
-        masonry,
-      );
+  if (detail > 1) fbox(out, 'stucco', F, u - 0.17, u + 0.17, SPRING + 0.8, CAPITAL + 0.4, 0, 0.26, white);
+}
+function balustrade(out, F, u, half, detail) {
+  if (detail < 2) {
+    panel(out, 'stucco', F, u - half, u + half, LEDGE, SILL, 0.09, relief);
+    return;
+  }
+  panel(out, 'stucco', F, u - half, u + half, LEDGE, SILL, 0.05, turquoiseDeep);
+  fbox(out, 'stucco', F, u - half, u + half, SILL - 0.13, SILL, 0.05, 0.3, white);
+  const n = detail === 3 ? 7 : 5;
+  for (let i = 0; i < n; i++) {
+    const x = u - half + ((i + 0.5) * 2 * half) / n;
+    fbox(out, 'stucco', F, x - 0.055, x + 0.055, LEDGE, SILL - 0.13, 0.12, 0.24, white);
   }
 }
-function post(out, F, x, y0, y1, detail) {
-  fbox(out, 'plaster', F, x - 0.3, x + 0.3, y0, y1, 0.004, 0.31, pale);
-  fbox(out, 'stone', F, x - 0.45, x + 0.45, y0 - 0.16, y0 + 0.19, 0.012, 0.39, masonry);
-  fbox(out, 'plaster', F, x - 0.48, x + 0.48, y1 - 0.18, y1 + 0.09, 0.023, 0.48, pale);
-  if (detail >= 2) {
-    for (let j = -3; j <= 3; j++) {
-      const t = x + j * 0.07;
-      panel(out, 'plaster', F, t - 0.012, t + 0.012, y0 + 0.24, y1 - 0.24, 0.32, plasterDark);
-    }
+function slimPilaster(out, F, u, half, detail) {
+  fbox(out, 'stucco', F, u - half, u + half, LEDGE, SPRING - 0.3, 0, 0.16, white);
+  if (detail) fbox(out, 'stucco', F, u - half - 0.07, u + half + 0.07, SPRING - 0.3, SPRING, 0, 0.24, white);
+}
+/** Wide pilaster with a white outlined panel and a broad capital. */
+function greatPilaster(out, F, u, half, ground, detail) {
+  fbox(out, 'stone', F, u - half - 0.05, u + half + 0.05, site.foot, ground + 0.85, 0, 0.36, plinth);
+  fbox(out, 'plaster', F, u - half, u + half, ground + 0.85, CAPITAL, 0, 0.28, turquoise);
+  fbox(out, 'stucco', F, u - half - 0.1, u + half + 0.1, CAPITAL, FRIEZE, 0, 0.42, white);
+  if (detail < 1) return;
+  const [y0, y1, w] = [ground + 1.25, CAPITAL - 0.35, half * 0.62];
+  for (const side of [-1, 1])
+    panel(out, 'stucco', F, u + side * w - 0.05, u + side * w + 0.05, y0, y1, 0.31, white);
+  if (detail < 2) return;
+  for (const y of [y0, y1 - 0.1]) panel(out, 'stucco', F, u - w + 0.05, u + w - 0.05, y, y + 0.1, 0.31, white);
+  for (const side of [-1, 1])
+    fbox(out, 'stucco', F, u + side * half * 0.5 - 0.13, u + side * half * 0.5 + 0.13, FRIEZE, CORNICE, 0.1, 0.5, white);
+}
+/** Timber street door between white piers, under one shared head line. */
+function streetDoor(out, u, half, detail) {
+  const F = frontF;
+  const foot = plaza(u) + 0.05;
+  panel(out, 'stone', F, u - half, u + half, site.foot, foot, 0.12, plinth);
+  panel(out, 'wood', F, u - half, u + half, foot, DOOR, 0.04, detail ? woodDark : wood);
+  if (detail < 1) return;
+  for (const side of [-1, 1]) {
+    const x = u + side * half * 0.5;
+    const w = half * 0.42;
+    panel(out, 'wood', F, x - w, x + w, foot + 0.12, DOOR - 1, 0.08, wood);
+    panel(out, 'wood', F, x - w, x + w, DOOR - 0.88, DOOR - 0.12, 0.08, detail > 1 ? woodDark : wood);
   }
 }
 
-function entrance(out, F, layout, detail, isMain) {
-  const { u, width, depth, grade, crossfall = 0 } = layout;
-  const start = u - width * 0.5,
-    end = u + width * 0.5;
-  const delta = Math.max(-0.11, Math.min(0.11, crossfall));
-  const lower = (x, b) => grade + b + (x - u) * delta;
-  const step = (near, far, inner, outer) => {
-    const a = F.P(start, lower(start, inner), near),
-      b = F.P(end, lower(end, inner), near);
-    const c = F.P(end, lower(end, outer), far),
-      d = F.P(start, lower(start, outer), far);
-    quad4(out, 'stone', d, c, b, a, masonry);
-    quad4(out, 'stone', F.P(start, site.foot, far), F.P(end, site.foot, far), c, d, masonry);
-    quad4(out, 'stone', F.P(start, site.foot, near), F.P(start, site.foot, far), d, a, masonry);
-    quad4(out, 'stone', F.P(end, site.foot, far), F.P(end, site.foot, near), b, c, masonry);
-  };
-  if (isMain) {
-    step(0.01, 0.66, 0.31, 0.3);
-    step(0.66, depth, 0.105, 0.088);
-  } else {
-    step(0.006, depth, 0.105, 0.1);
-  }
-  const bottom = grade + (isMain ? 0.31 : 0.1);
-  const h = isMain ? 4.4 : 2.94;
-  const top = bottom + h;
-  const doorWidth = width * 0.84;
-  arch(out, F, u, bottom, doorWidth, h, detail, 'wood', wood);
-  if (detail === 3) {
-    const half = doorWidth * 0.5;
-    for (const x of [-half * 0.82, -half * 0.42, half * 0.42, half * 0.82]) {
-      fbox(
-        out,
-        'wood',
-        F,
-        u + x - 0.031,
-        u + x + 0.031,
-        bottom + 0.12,
-        bottom + h * 0.59,
-        0.075,
-        0.123,
-        warmWood,
-      );
-    }
-  }
-  fbox(
-    out,
-    'plaster',
-    F,
-    u - doorWidth * 0.5 - 0.26,
-    u - doorWidth * 0.5 - 0.05,
-    bottom,
-    top - 0.51,
-    0.02,
-    0.23,
-    pale,
-  );
-  fbox(
-    out,
-    'plaster',
-    F,
-    u + doorWidth * 0.5 + 0.05,
-    u + doorWidth * 0.5 + 0.26,
-    bottom,
-    top - 0.51,
-    0.02,
-    0.23,
-    pale,
-  );
-  if (detail) {
-    const count = isMain ? 8 : 4;
-    const half = doorWidth * 0.5;
-    for (let j = 0; j < count; j++) {
-      const x = u - half + ((j + 0.5) * doorWidth) / count;
-      const w = doorWidth / count;
-      panel(
-        out,
-        'wood',
-        F,
-        x - w * 0.31,
-        x + w * 0.31,
-        bottom + 0.22,
-        top - h * 0.43,
-        0.077,
-        j % 2 ? warmWood : wood,
-      );
-      if (detail >= 2)
-        panel(
-          out,
-          'wood',
-          F,
-          x - w * 0.29,
-          x + w * 0.29,
-          top - h * 0.38,
-          top - h * 0.26,
-          0.078,
-          warmWood,
-        );
-    }
-    panel(out, 'wood', F, u - half, u + half, top - h * 0.63, top - h * 0.6, 0.082, recess);
-  }
+/** The cornice, side attic and raised centre as one stepped profile over the front and the street corner. */
+function crown(out, F, u0, u1, detail) {
+  const strips = detail
+    ? [
+        [FRIEZE, FRIEZE + 0.14, 0.18, white],
+        [FRIEZE + 0.3, FRIEZE + 0.78, 0.1, relief],
+        [CORNICE - 0.12, CORNICE + 0.33, 0.5, white],
+        [CORNICE + 0.33, ATTIC, 0.78, white],
+      ]
+    : [[CORNICE, ATTIC, 0.7, white]];
+  for (const [y0, y1, d, color] of strips)
+    fbox(out, 'stucco', F, u0, u1, y0, y1, 0, d, color, { bottom: d > 0.4 });
+  fbox(out, 'plaster', F, u0, u1, ATTIC, SIDE_TOP - 0.28, -0.5, 0.06, turquoise);
+  fbox(out, 'stucco', F, u0, u1, SIDE_TOP - 0.28, SIDE_TOP, -0.56, 0.2, white, { bottom: true });
+  if (detail > 1) panel(out, 'stucco', F, u0 + 0.5, u1 - 0.5, ATTIC + 0.18, ATTIC + 0.5, 0.1, relief);
 }
 function front(out, detail) {
-  const F = wallFace(site.face.a, site.face.b);
-  const middle = F.length * 0.5;
-  for (const [a, b, p] of [
-    [4.72, 4.9, 0.27],
-    [10.76, 10.98, 0.35],
-    [11.56, 11.88, 0.47],
-  ]) {
-    fbox(out, 'plaster', F, 0.015, F.length - 0.015, a, b, 0.015, p, pale);
+  const F = frontF;
+  const doors = [1.05, 0.88, 0.88, 0.88, 1.05];
+  bays.forEach((u, i) => {
+    streetDoor(out, u, doors[i], detail);
+    archedWindow(out, F, u, detail);
+    balustrade(out, F, u, 0.72, detail);
+  });
+  // White piers beside the doors, then the ledge that carries the balustrades.
+  const piers = [
+    [bays[0] - 1.28, 0.22],
+    [bays[0] + 1.28, 0.22],
+    [bays[1] - 1.12, 0.22],
+    [(bays[1] + bays[2]) / 2, 0.26],
+    [(bays[2] + bays[3]) / 2, 0.26],
+    [bays[3] + 1.12, 0.22],
+    [bays[4] - 1.28, 0.22],
+    [bays[4] + 1.28, 0.22],
+  ];
+  for (const [u, half] of piers) {
+    fbox(out, 'stucco', F, u - half, u + half, plaza(u) + 0.35, DOOR, 0, 0.24, white);
+    if (detail) fbox(out, 'stone', F, u - half - 0.03, u + half + 0.03, site.foot, plaza(u) + 0.35, 0, 0.29, plinth);
   }
-  entrance(out, F, site.exterior.plaza, detail, true);
-  for (const x of [middle - 3.23, middle + 3.23]) post(out, F, x, 5.0, 11.57, detail);
-  if (detail) {
-    for (const [x, l] of [
-      [middle - 5.98, 2.55],
-      [middle, 2.98],
-      [middle + 5.98, 2.55],
-    ])
-      arch(out, F, x, 6.31, l, 3.56, detail);
-    for (const x of [middle - 6.21, middle + 6.21]) {
-      arch(out, F, x, 1.06, 2.27, 2.84, detail, 'wood', wood);
-      if (detail >= 2) fbox(out, 'plaster', F, x - 1.44, x + 1.44, 4.0, 4.13, 0.015, 0.2, pale);
-    }
-    fbox(out, 'stone', F, middle - 2.18, middle + 2.18, 6.04, 6.28, 0.015, 0.67, masonry);
-    fbox(out, 'plaster', F, middle - 2.16, middle + 2.16, 7.06, 7.16, 0.56, 0.71, pale);
-    const n = detail >= 2 ? 13 : 7;
-    for (let i = 0; i < n; i++) {
-      const x = middle - 2.12 + ((i + 0.5) * 4.24) / n;
-      panel(out, 'wood', F, x - 0.026, x + 0.026, 6.26, 7.065, 0.644, recess);
-    }
-  }
-  const d = 0.36,
-    base = 11.72,
-    crown = 15.6,
-    half = 6.35;
-  const l = F.P(middle - half, base, d),
-    m = F.P(middle, crown, d),
-    r = F.P(middle + half, base, d);
-  tri(out, 'plaster', l, r, m, ochre);
-  tri(
-    out,
-    'plaster',
-    F.P(middle - half, base, -0.025),
-    F.P(middle, crown, -0.025),
-    F.P(middle + half, base, -0.025),
-    pale,
-  );
   for (const [a, b] of [
-    [l, m],
-    [m, r],
+    [bays[0] - 1.52, bays[0] + 1.52],
+    [bays[1] - 1.36, bays[3] + 1.36],
+    [bays[4] - 1.52, bays[4] + 1.52],
   ]) {
-    quad4(out, 'plaster', a, b, [b[0], b[1] - 0.22, b[2]], [a[0], a[1] - 0.22, a[2]], pale);
+    fbox(out, 'stucco', F, a, b, DOOR, LEDGE - 0.16, 0, 0.3, relief, { bottom: true });
+    fbox(out, 'stucco', F, a - 0.04, b + 0.04, LEDGE - 0.16, LEDGE, 0, 0.42, white, { bottom: true });
   }
-  if (detail === 3) {
-    for (let i = 1; i < 14; i++) {
-      const x = middle + (i - 7) * 0.65;
-      fbox(out, 'plaster', F, x - 0.08, x + 0.08, 11.51, 11.72, 0.36, 0.49, pale);
+  for (const u of [bays[0], bays[4]])
+    for (const side of [-1, 1]) slimPilaster(out, F, u + side * 1.18, 0.2, detail);
+  for (const u of [bays[1] - 1.13, (bays[1] + bays[2]) / 2, (bays[2] + bays[3]) / 2, bays[3] + 1.13])
+    slimPilaster(out, F, u, 0.17, detail);
+  for (const u of [middle - 4.12, middle + 4.12]) greatPilaster(out, F, u, 0.55, plaza(u), detail);
+  for (const u of [0.62, F.length - 0.62]) greatPilaster(out, F, u, 0.52, plaza(u), detail);
+
+  crown(out, F, 0, F.length, detail);
+  // Raised centre with its deep cap, the city arms and two masks.
+  const [c0, c1] = [middle - 4.75, middle + 4.75];
+  fbox(out, 'plaster', F, c0, c1, ATTIC, CROWN - 0.5, -0.8, 0.22, turquoise);
+  fbox(out, 'stucco', F, c0 - 0.16, c1 + 0.16, CROWN - 0.5, CROWN, -0.9, 0.44, white, { bottom: true });
+  if (detail < 1) return;
+  const round = (u, y, rx, ry, d, sides, color) => {
+    for (let i = 0; i < sides; i++) {
+      const p = (k) =>
+        F.P(u + rx * Math.cos((2 * Math.PI * k) / sides), y + ry * Math.sin((2 * Math.PI * k) / sides), d);
+      tri(out, 'stucco', F.P(u, y, d), p(i), p(i + 1), color);
     }
-  }
-  if (detail) {
-    const n = detail >= 2 ? 18 : 8;
-    const x = middle,
-      y = 13.43;
-    for (let i = 0; i < n; i++) {
-      const a = (tau * i) / n,
-        b = (tau * (i + 1)) / n;
-      const p = (t) => F.P(x + 0.52 * Math.cos(t), y + 0.63 * Math.sin(t), 0.42);
-      tri(out, 'stone', F.P(x, y, 0.42), p(a), p(b), masonry);
+  };
+  round(middle, 11.75, 0.62, 0.66, 0.3, detail > 1 ? 12 : 8, white);
+  if (detail > 1)
+    for (const side of [-1, 1]) {
+      round(middle + side * 2.35, 11.75, 0.34, 0.34, 0.3, 10, relief);
+      fbox(out, 'stucco', F, middle + side * 4.1 - 0.4, middle + side * 4.1 + 0.4, ATTIC, CROWN - 0.5, 0.22, 0.32, turquoise);
     }
+}
+function streetCorner(out, detail) {
+  const F = wallFace(site.side.a, site.side.b);
+  greatPilaster(out, F, F.length / 2, 0.75, lerp(site.grade.front[1], site.grade.flank[0], 0.5), detail);
+  crown(out, F, 0.02, F.length, detail);
+}
+/** Lower wing in the same finish: two doors, two pedimented windows and a plain parapet. */
+function wing(out, detail) {
+  const F = wallFace(site.wing.a, site.wing.b);
+  const ground = (u) => lerp(site.grade.wing[0], site.grade.wing[1], u / F.length);
+  fbox(out, 'stucco', F, 0.02, F.length - 0.02, 7.7, 7.98, 0, 0.32, white, { bottom: true });
+  fbox(out, 'stucco', F, 0.02, F.length - 0.02, WING_TOP - 0.2, WING_TOP, -0.3, 0.14, white, { bottom: true });
+  fbox(out, 'stucco', F, 0.02, F.length - 0.02, 3.95, 4.15, 0, 0.16, white, { bottom: true });
+  for (const u of [F.length * 0.27, F.length * 0.73]) {
+    panel(out, 'stone', F, u - 0.8, u + 0.8, site.foot, ground(u) + 0.05, 0.1, plinth);
+    panel(out, 'wood', F, u - 0.8, u + 0.8, ground(u) + 0.05, 3.15, 0.05, woodDark);
+    panel(out, 'glass', F, u - 0.55, u + 0.55, 4.45, 6.6, 0.05, pane);
+    if (detail < 1) continue;
+    for (const side of [-1, 1]) fbox(out, 'stucco', F, u + side * 0.68 - 0.13, u + side * 0.68 + 0.13, 4.45, 6.6, 0, 0.12, white);
+    fbox(out, 'stucco', F, u - 0.95, u + 0.95, 6.6, 6.78, 0, 0.22, white, { bottom: true });
+    tri(out, 'stucco', F.P(u - 0.95, 6.78, 0.16), F.P(u + 0.95, 6.78, 0.16), F.P(u, 7.3, 0.16), white);
+    if (detail > 1) fbox(out, 'stucco', F, u - 0.8, u + 0.8, 4.25, 4.45, 0, 0.4, white, { bottom: true });
   }
 }
-function service(out, detail) {
+/** Plain side wall on Calle Indaburo: pale strips over a tall grey base, one doorway and deep eaves. */
+function flank(out, detail) {
   const F = wallFace(site.flank.a, site.flank.b);
-  const l = F.length;
-  const entranceU = site.exterior.indaburo.u;
-  for (const z of [5.48, 8.7, 11.5]) {
-    fbox(out, 'brick', F, 0.015, l - 0.015, z, z + 0.17, 0.003, 0.115, brickLight);
+  const n = 9;
+  for (let i = 1; i < n; i++) {
+    const u = (F.length * i) / n;
+    const step = detail ? 0.14 : 0.1;
+    if (detail) fbox(out, 'stucco', F, u - 0.22, u + 0.22, 5, FLANK_EAVE, 0, step, creamStrip);
+    else panel(out, 'stucco', F, u - 0.25, u + 0.25, 5, FLANK_EAVE, step, creamStrip);
   }
-  entrance(out, F, site.exterior.indaburo, detail, false);
-  if (detail) {
-    const count = detail >= 2 ? 9 : 6;
-    for (let i = 0; i < count; i++) {
-      const mid = (l * (i + 0.5)) / count;
-      if (Math.abs(mid - entranceU) > 2.35 && (i % 2 === 0 || detail >= 2)) {
-        panel(out, 'brick', F, mid - 0.27, mid + 0.27, 8.34, 10.94, 0.115, brickDark);
-        panel(out, 'brick', F, mid - 0.11, mid + 0.11, 8.51, 10.82, 0.125, brickLight);
-      }
-    }
-  }
-  const wing = wallFace(site.wing.a, site.wing.b);
-  if (detail) {
-    for (const x of [0.24, 0.61]) {
-      arch(out, wing, wing.length * x, 6.43, 1.75, 2.73, detail);
-      panel(
-        out,
-        'wood',
-        wing,
-        wing.length * x - 0.9,
-        wing.length * x + 0.9,
-        0.38,
-        3.43,
-        0.06,
-        wood,
-      );
-    }
-    fbox(out, 'plaster', wing, 0.015, wing.length - 0.015, 5.82, 6.01, 0.016, 0.18, pale);
-  }
+  const door = F.length / 6;
+  panel(out, 'wood', F, door - 1.1, door + 1.1, lerp(site.grade.flank[0], site.grade.flank[1], 1 / 6), 5.9, 0.06, woodDark);
+  // Tiled edge and boarded underside of the eaves.
+  const [y0, y1] = [FLANK_EAVE - 0.24, FLANK_EAVE - 0.02];
+  const [a, b] = [1.2, F.length];
+  quad4(out, 'stucco', F.P(a, y0, 0), F.P(b, y0, 0), F.P(b, y0, 0.7), F.P(a, y0, 0.7), creamStrip);
+  quad4(out, 'roof', F.P(a, y0, 0.7), F.P(b, y0, 0.7), F.P(b, y1, 0.7), F.P(a, y1, 0.7), roofTint);
+  quad4(
+    out,
+    'roof',
+    F.P(a, y1, 0.7),
+    F.P(b, y1, 0.7),
+    F.P(b, hallHeight(rear), 0),
+    F.P(a, FLANK_EAVE + 0.02, 0),
+    roofTint,
+  );
+  tri(out, 'roof', F.P(a, y0, 0), F.P(a, y0, 0.7), F.P(a, y1, 0.7), roofTint);
+  tri(out, 'roof', F.P(b, y0, 0.7), F.P(b, y0, 0), F.P(b, y1, 0.7), roofTint);
 }
 function build(out, detail) {
-  shell(out, detail);
+  masses(out);
   front(out, detail);
-  service(out, detail);
+  streetCorner(out, detail);
+  wing(out, detail);
+  flank(out, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

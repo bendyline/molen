@@ -14,4 +14,4 @@ The named overall outline and mapped parts fix the roots, galleries and tower in
 
 The museum’s published 100-metre tower height sets the overall height. Original independent terrain is preserved. The approximate terrain datum is referenced to the south approach.
 
-Build: `node content/worldgen/source/places/cb/cbf/canadian_museum_for_human_rights/models/generate-canadian-museum-for-human-rights.mjs`. Add `--check` to verify exact regeneration. 12994 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/cb/cbf/canadian_museum_for_human_rights/models/generate-canadian-museum-for-human-rights.mjs`. Add `--check` to verify exact regeneration. 13082 triangles; 5 materials; no embedded photographs.

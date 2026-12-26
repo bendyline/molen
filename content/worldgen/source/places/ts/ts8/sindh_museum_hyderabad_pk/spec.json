@@ -2,76 +2,93 @@
   "id": "sindh_museum_hyderabad_pk",
   "assetId": "molen.worldgen.structure.sindh_museum_hyderabad_pk",
   "title": "Sindh Museum",
-  "category": "regional museum",
+  "category": "museum",
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 68.33777,
-    "latitude": 25.385
+    "longitude": 68.3378637,
+    "latitude": 25.3849431
   },
   "sourceFacts": {
-    "established": 1971,
-    "osmWay": 93841136
+    "city": "Hyderabad, Sindh",
+    "use": "museum"
   },
-  "visualBrief": "Long ochre brick pavilion with flat parapet. Central recessed entrance and projecting shallow awning. Regular shaded piers and blue-green screened door panels.",
+  "visualBrief": "Low flat-roofed museum with an ochre roof band over stepped cream mouldings, a rounded entrance canopy in the middle of the front, pierced panels standing on their corners in cream walls, and a small tiled hip roof with a white lattice band above the entrance.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The roadside public pavilion is modeled at the front, tentatively toward the National Highway approach.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z looks southwest over the forecourt.",
+    "origin": "Middle of the building outline, forecourt at zero"
   },
   "referencePages": [
-    "https://heritage.eftsindh.com/site/434/hyderabad/sindh-provincial-museum",
-    "https://en.wikipedia.org/wiki/Sindh_Museum",
-    "https://commons.wikimedia.org/wiki/File:Sindh_museum.JPG",
-    "https://whc.unesco.org/en/statesparties/pk",
-    "https://mapcarta.com/W93841136",
-    "https://whc.unesco.org/en/statesparties/pk"
+    "https://www.openstreetmap.org/way/93841136",
+    "https://github.com/microsoft/GlobalMLBuildingFootprints",
+    "https://commons.wikimedia.org/wiki/File:Sindhi_Cultural_Day_2019_celebrations_at_Sindh_museum_Hyderabad,_Sindh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sindhi_Cultural_Day_celebration_at_Sindh_Museum_Hyderabad_Sindh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sindh_Museum_-_inside_view_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Sindh_Museum_-_inside_view_3.JPG"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from the mapped outline and openly licensed photographs.",
   "limitations": [
-    "The public-facing museum volumes follow dated photos. The mapped way identity and reference building center do not supply an exact perimeter. The rear is schematic."
+    "Open photographs show only the middle of the entrance front from outside. The other walls repeat its roof band and pierced panels or are left plain.",
+    "Where the canopy sits along the front is not known; it is drawn in the middle. A stage hides the middle door.",
+    "Heights and the size of the tiled hall come from two photographs taken close together; expect errors of about half a meter at the canopy and one to two meters at the hall behind it.",
+    "The two galleries on the roof are placed by estimate. The tiled street gate and the neighbouring blocks are left out."
   ],
   "qaCameras": [
     {
-      "name": "roadside entry pavilion",
+      "name": "forecourt",
       "position": [
-        56,
-        31,
-        68
+        -6,
+        2,
+        56
       ],
       "lookAt": [
         0,
-        7,
-        0
+        4.6,
+        30
+      ],
+      "fov": 42
+    },
+    {
+      "name": "canopy-and-tiled-roof",
+      "position": [
+        -13,
+        8.5,
+        50
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        32
       ],
       "fov": 44
     },
     {
-      "name": "rear exhibition volumes",
+      "name": "aerial-from-the-west",
       "position": [
-        -56,
+        -48,
         34,
-        -60
+        62
       ],
       "lookAt": [
         0,
-        8,
-        0
+        1,
+        4
       ],
-      "fov": 43
+      "fov": 46
     },
     {
-      "name": "brick and screened entry",
+      "name": "back-from-the-east",
       "position": [
-        17,
-        6,
-        37
+        52,
+        20,
+        -52
       ],
       "lookAt": [
-        0,
-        6,
-        6
+        4,
+        2,
+        -8
       ],
       "fov": 48
     }
@@ -86,82 +103,121 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "brick": {
-            "graph": "brick_longformat",
-            "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "line": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.84,
-            "metallic": 0
-          },
           "plaster": {
             "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "band": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "membrane",
             "slot": "roof",
             "roughness": 0.92,
             "metallic": 0
           },
-          "post": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.71,
-            "metallic": 0.05
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
           },
-          "foundation": {
+          "floor": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
           },
-          "door": {
-            "localRef": "palette:#ffffff",
-            "name": "screened doorway",
+          "screen": {
+            "localRef": "palette:#fefefe",
+            "name": "Lattice, doors and windows",
             "slot": "door",
-            "roughness": 0.66,
-            "metallic": 0.1
+            "roughness": 0.78,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "band": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "deck": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "tile": {
+        "graph": "tile_ceramic",
+        "slot": "roof",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "floor": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "screen": {
+        "localRef": "palette:#fefefe",
+        "name": "Lattice, doors and windows",
+        "slot": "door",
+        "roughness": 0.78,
+        "metallic": 0
       }
     }
   },
   "size": [
-    67,
-    12.819999694824219,
-    44.19000053405762
+    66.5999984741211,
+    10.950000047683716,
+    69.77400207519531
   ],
   "actualBounds": {
     "min": [
-      -33.5,
-      0,
-      -23.100000381469727
+      -33.29999923706055,
+      -2.200000047683716,
+      -33.400001525878906
     ],
     "max": [
-      33.5,
-      12.819999694824219,
-      21.09000015258789
+      33.29999923706055,
+      8.75,
+      36.374000549316406
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -172,10 +228,10 @@
     }
   ],
   "mesh": {
-    "triangles": 346,
-    "vertices": 688,
+    "triangles": 3120,
+    "vertices": 9360,
     "materials": 6,
-    "bytes": 32572,
-    "sha256": "sha256:4cec9947ba78d5ae88eedc3eb17fb261d4c6d07ba889f466e4c581a75e0f8a5e"
+    "bytes": 378084,
+    "sha256": "sha256:acfd2a1b28b257ff167d0e739e2e0bae9780c2df2aa419ddbc0ee9fa5bc280fa"
   }
 }

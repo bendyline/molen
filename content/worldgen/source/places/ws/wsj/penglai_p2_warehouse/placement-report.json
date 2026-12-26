@@ -1,0 +1,454 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "penglai_p2_warehouse",
+  "assetId": "molen.worldgen.structure.penglai_p2_warehouse",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "placementId": "penglai-p2-warehouse",
+  "status": "passed",
+  "placementHash": "sha256:50b1851ee2a4299236773e5432a29ab00623d271197a8c9cdcd59da2290b710d",
+  "priorPlacementHash": "sha256:08d805b26818830532a634864d8ca527fc81b9cde2cd633d051d2a1eef9ca1c7",
+  "inputHash": "sha256:45ae1af4e7b1b8ac4d0701f5656e23ba504ab183b551341a22d70e84e9326ceb",
+  "sourceHash": "sha256:94a41192dd09d171eba4367a784f07b1505e86e056cfa5a6130f48a86cc55964",
+  "runtimeHash": "sha256:296f6d967838ff921fcde0917188ffe5b4f20c131bd782b0b2baab4ed0895b81",
+  "firstModelCheck": "31bc8f264c056624",
+  "currentModelCheck": "31bc8f264c056624",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "exactVerticalSurvey": false,
+  "terrainBasis": "reference-rights/quay-placement.md",
+  "gradeSites": [
+    "Penglai P2 and P3 quay"
+  ],
+  "apron": "penglai-p2-warehouse-loading",
+  "mapGeometryHash": "sha256:b31a29f028cb6962011934629e369b5967d03463d5267898075a70067541f741",
+  "footprint": {
+    "status": "passed",
+    "source": "https://www.openstreetmap.org/way/203315632/history/4",
+    "license": "OpenStreetMap contributors, ODbL 1.0",
+    "mapFile": "native-map/whole-warehouse-and-context.json",
+    "controlCount": 4,
+    "projectedControlResidualM": 0.000017714122327833173,
+    "areaM2": 1229.255,
+    "maskBasis": "OpenStreetMap contributors, ODbL way 203315632 v4 with the matching High outline from the 17 December 2026 Protomaps archive. Include a 5 mm numerical margin in the local metric frame. Include the matching independent Economy proxy.",
+    "independentOverlapM2": 0,
+    "neighbourOverlapM2": 0,
+    "frame": "Ground metres in the original four-corner frame. Residuals describe numerical agreement with the archived way, not surveyed accuracy."
+  },
+  "references": [
+    {
+      "source": "https://www.openstreetmap.org/way/203315632/history/4",
+      "license": "OpenStreetMap contributors, ODbL 1.0",
+      "use": "Warehouse perimeter and orientation"
+    },
+    {
+      "source": "https://www.flickr.com/photos/137596559@N07/53500205916/",
+      "license": "CC0",
+      "use": "Neighbouring C5 warehouse family only"
+    },
+    {
+      "source": "https://build.protomaps.com/20261217.pmtiles",
+      "license": "Protomaps with OpenStreetMap contributors, ODbL 1.0",
+      "use": "Procedural building and shoreline controls at two levels"
+    },
+    {
+      "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "license": "Mapzen open terrain, attribution by provider",
+      "tiles": [
+        {
+          "z": 14,
+          "x": 13666,
+          "y": 7134,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/13666/7134.png",
+          "terrainSha256": "d52acfa592d0d2d2f76d06f806767fecbab4a4926551cb2d5293a4c246f7ac14",
+          "mapSha256": "a27ddc3acad30241373b540bc41876b3ec60a7c2673119411da24872b3c8a35c"
+        },
+        {
+          "z": 15,
+          "x": 27332,
+          "y": 14269,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27332/14269.png",
+          "terrainSha256": "8ca9e0b624e8ad00a198d8f6812138a83f373b2bdf4f58af2f1a1305357ac62c",
+          "mapSha256": "0f7ed1b8f2b1c30350f0b2b6e1fb20b5b914b8bf42a6b1435fa98bab947b7e6f"
+        }
+      ]
+    },
+    {
+      "source": "https://data.gov.tw/dataset/35430",
+      "license": "政府資料開放授權條款-第1版 (Open Government Data License, version 1.0)",
+      "use": "Quay terrain estimate",
+      "record": "reference-rights/quay-placement.md"
+    }
+  ],
+  "inspection": "Compare matched daylight roof, shutter and water views in World Explorer for 2015-11-29. Additional close views check both gables and the harbourside. Signed ranges are relative to the estimated floor. Negative values show exposed plinth. The physical surface excludes the visible ground cover. The narrow apron keeps generated planting clear of the loading faces.",
+  "networkReview": {
+    "basis": "Pairs compare original and revised grades over the same road and light rail controls. The nine previously checked Dayong perimeters were unchanged. The coarse surface also affects the bicycle warehouse and observation tower. The tower has residual footing exposure outside this approval. Physical offshore samples do not rise. The displayed water mesh follows the adjusted ground. The matched offshore probes in the P2 report check the same length of quay for both warehouses.",
+    "samples": [
+      {
+        "level": 14,
+        "affectedPositiveCells": 25,
+        "meanAbsoluteErrorM": [
+          0.846,
+          0.825
+        ],
+        "railPeakGrade": [
+          0.018,
+          0.018
+        ],
+        "otherPeakGrade": [
+          0.105,
+          0.105
+        ],
+        "visibleChangeAtZeroCellsM": [
+          0,
+          0.181
+        ],
+        "physicalChangeAtZeroCellsM": [
+          -0.31973006688167516,
+          0
+        ],
+        "nearbyPerimeterChangesM": [
+          {
+            "id": "pier-2-observation-tower",
+            "visible": [
+              0,
+              0.092
+            ],
+            "physical": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "penglai-p2-warehouse",
+            "visible": [
+              0.128,
+              0.408
+            ],
+            "physical": [
+              -0.414,
+              0.443
+            ]
+          },
+          {
+            "id": "penglai-p3-warehouse",
+            "visible": [
+              0,
+              0.339
+            ],
+            "physical": [
+              -0.481,
+              0.443
+            ]
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "affectedPositiveCells": 23,
+        "meanAbsoluteErrorM": [
+          0.977,
+          0.789
+        ],
+        "railPeakGrade": [
+          0.091,
+          0.091
+        ],
+        "otherPeakGrade": [
+          0.152,
+          0.152
+        ],
+        "visibleChangeAtZeroCellsM": [
+          -0.004,
+          0
+        ],
+        "physicalChangeAtZeroCellsM": [
+          -0.012597122095769464,
+          0
+        ],
+        "nearbyPerimeterChangesM": [
+          {
+            "id": "pier-2-observation-tower",
+            "visible": [
+              0,
+              0
+            ],
+            "physical": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "penglai-p2-warehouse",
+            "visible": [
+              -2.512,
+              -0.207
+            ],
+            "physical": [
+              -2.186,
+              0.268
+            ]
+          },
+          {
+            "id": "penglai-p3-warehouse",
+            "visible": [
+              -2.426,
+              0.761
+            ],
+            "physical": [
+              -1.781,
+              1.081
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "baseline": [
+        {
+          "name": "penglai_p2_warehouse-roof",
+          "sha256": "sha256:3b93dd499a853a084b7fde1b34cf822262164d80af4b16ea7b71458d9278105b"
+        },
+        {
+          "name": "penglai_p2_warehouse-door",
+          "sha256": "sha256:3c9efc281afba3bae3710007dbf95fcee0dc85b965ed369f42218e089981acd8"
+        },
+        {
+          "name": "penglai_p2_warehouse-water",
+          "sha256": "sha256:27e0780e986f707919e4485775edf02ea724f9730bb43246cd9ddf1833e2100d"
+        }
+      ],
+      "priorInteriorProxies": 795,
+      "wallProxies": 0,
+      "priorWallProxies": 30,
+      "priorVisibleCoverM": -0.737,
+      "portalM": [
+        -0.744,
+        -0.355
+      ],
+      "rollerM": [
+        -0.706,
+        0.312
+      ],
+      "mode": "economy",
+      "level": 14,
+      "images": [
+        {
+          "name": "penglai_p2_warehouse-roof",
+          "sha256": "sha256:932b2f36fce41ffcb7d39dd0021eafe4164c77913f557b176b84d05d24b7eba1",
+          "triangles": 2722
+        },
+        {
+          "name": "penglai_p2_warehouse-door",
+          "sha256": "sha256:48ca95990771d78b257188624db01627ad28246f5be6a5ce4cb4cd4f3e9ce737",
+          "triangles": 5026
+        },
+        {
+          "name": "penglai_p2_warehouse-water",
+          "sha256": "sha256:7a1615836f076ff7bd1aa7b7238ab904972e671ea88080dd6dbbf27151a36a48",
+          "triangles": 2722
+        },
+        {
+          "name": "penglai_p2_warehouse-north",
+          "sha256": "sha256:609b228d79fc1dcd53ebf3df954f60cbda9e13f815530405be2e42856e84b771",
+          "triangles": 5026
+        },
+        {
+          "name": "penglai_p2_warehouse-south",
+          "sha256": "sha256:b60a04785817cd973ad8a3cac2715c21ee02e78337740aa5f3ac2d03a86396b6",
+          "triangles": 5026
+        },
+        {
+          "name": "penglai_p2_warehouse-shore",
+          "sha256": "sha256:b2e514bd80cf1104682b43471d926c444b6659daf2dcfe3efdf9f4f0f0e9b783",
+          "triangles": 5026
+        }
+      ],
+      "before": "sha256:3b93dd499a853a084b7fde1b34cf822262164d80af4b16ea7b71458d9278105b",
+      "oldFloorM": 3.153,
+      "newFloorM": 2.25,
+      "priorWallM": [
+        -2.137,
+        -1.232
+      ],
+      "priorEntryM": [
+        -1.911,
+        -0.931
+      ],
+      "wallM": [
+        -1.053,
+        0.046
+      ],
+      "entryM": [
+        -0.744,
+        0.312
+      ],
+      "minimumFoundationCoverM": 0.347,
+      "surfaceSamples": 96,
+      "approachSamples": 72,
+      "insideCount": 795,
+      "duplicateRoofs": 0,
+      "retainedPeers": 4,
+      "previousPeers": 4,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -1.427,
+        -0.25
+      ],
+      "physicalWallM": [
+        -1.105,
+        -0.25
+      ],
+      "physicalCoverM": 0.295,
+      "physicalPriorCoverM": -0.196,
+      "beforeDoor": "sha256:3c9efc281afba3bae3710007dbf95fcee0dc85b965ed369f42218e089981acd8",
+      "water": {
+        "probes": 468,
+        "prior": 416,
+        "after": 416,
+        "lostMesh": 0,
+        "priorVisible": 416,
+        "lostVisible": 0,
+        "waterChange": [
+          0,
+          0.304
+        ],
+        "heightBefore": [
+          0.623,
+          2.15
+        ],
+        "heightAfter": [
+          0.625,
+          2.15
+        ],
+        "minOffsetLoss": null
+      }
+    },
+    {
+      "baseline": [
+        {
+          "name": "penglai_p2_warehouse-roof",
+          "sha256": "sha256:7b7a51bf95d2231dbb073a0af95a89add6b8f4eb48ad75713b2cd299add175e8"
+        },
+        {
+          "name": "penglai_p2_warehouse-door",
+          "sha256": "sha256:d8ee25ea144fa48175d7434261427f73fba96ccb36b0c18ce0923bf11687c94a"
+        },
+        {
+          "name": "penglai_p2_warehouse-water",
+          "sha256": "sha256:da034f637ac506010b61b0d08bb2ab38f731467dec2494134cdd49bb9d8670b0"
+        }
+      ],
+      "priorInteriorProxies": 795,
+      "wallProxies": 0,
+      "priorWallProxies": 46,
+      "priorVisibleCoverM": -0.031,
+      "portalM": [
+        -0.07,
+        0.438
+      ],
+      "rollerM": [
+        -1.149,
+        0.136
+      ],
+      "mode": "high",
+      "level": 15,
+      "images": [
+        {
+          "name": "penglai_p2_warehouse-roof",
+          "sha256": "sha256:40fe2a3736a8220e4c192c7c317cd24d752a81fdf1b2182824f0518e4f7c49c4",
+          "triangles": 2722
+        },
+        {
+          "name": "penglai_p2_warehouse-door",
+          "sha256": "sha256:6a0b56d79c70a6da78ea8de497de8f4996906d52c1767e470a52e35c57e40d72",
+          "triangles": 5026
+        },
+        {
+          "name": "penglai_p2_warehouse-water",
+          "sha256": "sha256:2938131ff34f704ce718eb58874a967c1c4526702237b3065976650b41a4b008",
+          "triangles": 2722
+        },
+        {
+          "name": "penglai_p2_warehouse-north",
+          "sha256": "sha256:63892969eb4bc698a8c0528f94ca1c8bd854b4f03c68c6668405a528cbe65366",
+          "triangles": 5026
+        },
+        {
+          "name": "penglai_p2_warehouse-south",
+          "sha256": "sha256:9ee53a6e56073a22aee700f3e95a311fdea6e41544b8e0df3ee8d74929421910",
+          "triangles": 5026
+        },
+        {
+          "name": "penglai_p2_warehouse-shore",
+          "sha256": "sha256:4fae5f5a7658ccdbe3c048dfbb49dec1e3c31c443a69477595e6a71dc2cb2fa3",
+          "triangles": 5026
+        }
+      ],
+      "before": "sha256:7b7a51bf95d2231dbb073a0af95a89add6b8f4eb48ad75713b2cd299add175e8",
+      "oldFloorM": 3.135,
+      "newFloorM": 2.25,
+      "priorWallM": [
+        -1.431,
+        1.554
+      ],
+      "priorEntryM": [
+        -1.152,
+        1.681
+      ],
+      "wallM": [
+        -1.016,
+        0.363
+      ],
+      "entryM": [
+        -1.149,
+        0.438
+      ],
+      "minimumFoundationCoverM": 0.384,
+      "surfaceSamples": 96,
+      "approachSamples": 72,
+      "insideCount": 795,
+      "duplicateRoofs": 0,
+      "retainedPeers": 5,
+      "previousPeers": 5,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -1.49,
+        -0.235
+      ],
+      "physicalWallM": [
+        -0.885,
+        -0.17
+      ],
+      "physicalCoverM": 0.515,
+      "physicalPriorCoverM": -0.353,
+      "beforeDoor": "sha256:d8ee25ea144fa48175d7434261427f73fba96ccb36b0c18ce0923bf11687c94a",
+      "water": {
+        "probes": 468,
+        "prior": 416,
+        "after": 416,
+        "lostMesh": 0,
+        "priorVisible": 416,
+        "lostVisible": 0,
+        "waterChange": [
+          -0.886,
+          0.275
+        ],
+        "heightBefore": [
+          0.256,
+          2.15
+        ],
+        "heightAfter": [
+          0.251,
+          2.15
+        ],
+        "minOffsetLoss": null
+      }
+    }
+  ],
+  "notes": "P2 keeps the dark pitched roof, pale concrete framing and blue-gray warehouse panels. The duplicate facade and roof no longer intersect the shutters. The narrow apron clears the loading faces of tall grass. The solid plinth stays buried beneath the visible and physical surfaces. At the waterfront the High approach falls as much as 1.149 m below the nominal loading floor. On the other side High rises up to 0.438 m above the floor near the rear shutter. The closed shutters are treated as loading bays. This exterior check does not establish level pedestrian access or surveyed threshold heights."
+}

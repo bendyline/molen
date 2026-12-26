@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-    "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d"
+    "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971"
   },
-  "sourceHash": "sha256:90df5f88057b6a7084f4811ff65bb0f7de2c89156e2fbf0ad0714e51650ff62d",
-  "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:e823172ada5bea3e4c5e24598bf1a8bf26d4a35ab3e47f351b5f9fafc5b9870f",
+  "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
-      "bytes": 100364,
-      "gzipBytes": 37104,
-      "triangles": 942,
-      "cpuBytes": 95404,
-      "gpuBytes": 95404,
+      "hash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
+      "bytes": 100808,
+      "gzipBytes": 37273,
+      "triangles": 944,
+      "cpuBytes": 95848,
+      "gpuBytes": 95848,
       "errorMeters": 9,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
-      "bytes": 253428,
-      "gzipBytes": 92045,
+      "hash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
+      "bytes": 253644,
+      "gzipBytes": 92502,
       "triangles": 2437,
-      "cpuBytes": 248444,
-      "gpuBytes": 248444,
+      "cpuBytes": 248660,
+      "gpuBytes": 248660,
       "errorMeters": 4,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c4f7ac58b63a54fbbe345e6cdd4a7b5d045b96d0b25a3f275f94386c11408a1c",
-      "bytes": 506360,
-      "gzipBytes": 175854,
-      "triangles": 5008,
-      "cpuBytes": 501364,
-      "gpuBytes": 501364,
+      "hash": "sha256:bcad0c132e3f5d7225fda3af5e36a9d99663ae115e2bc86eba33bf9f6a506c0f",
+      "bytes": 507128,
+      "gzipBytes": 176884,
+      "triangles": 5010,
+      "cpuBytes": 502132,
+      "gpuBytes": 502132,
       "errorMeters": 1.5,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
-      "bytes": 992716,
-      "gzipBytes": 341035,
+      "hash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
+      "bytes": 997036,
+      "gzipBytes": 345183,
       "triangles": 9625,
-      "cpuBytes": 987704,
-      "gpuBytes": 987704,
+      "cpuBytes": 992024,
+      "gpuBytes": 992024,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:821d59d6719617abccbc1b429afd0b1ebdf86356f9e170dff4a2a4e7fc76effa",
+      "hash": "sha256:19677d3d923cfd1a1d4b06c88d66a9521d816f75dd4e6459dd437df2b05f1f0d",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           191.832,
-          126.989,
+          131.6961,
           332
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -133,6 +140,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -150,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2eda4c579919645f3f37c5408944fd8b92b09e34e8b1dfe7e6b0c3c5045775e3",
+      "hash": "sha256:defc3330c291669468e8413860a3479fb3ec38f558daacc8729436415f2d1cef",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -168,12 +183,12 @@
         },
         "position": [
           191.832,
-          126.989,
+          131.6961,
           332
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -186,6 +201,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -203,17 +226,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:af0ca6e953dcd278eefc8ea2099a282aecf33e3abf407c8bcd6117063359e338",
+      "hash": "sha256:0231f5033ecc6c4bb0fa098afa8a904e65c71c4df3542d4a05cca2c87a4c631d",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -221,12 +244,12 @@
         },
         "position": [
           191.832,
-          126.989,
+          131.6961,
           332
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -239,6 +262,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -256,17 +287,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:cef8c08820fea07a4384166f41336c027ff42ce76591ca91f74144a6fa65db2f",
+      "hash": "sha256:eaf5eddadc55310bd9e4b5e585d6f9bba03efb6257847577912dd65fd7f22342",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -274,12 +305,12 @@
         },
         "position": [
           191.832,
-          126.989,
+          131.6961,
           332
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -292,6 +323,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -309,17 +348,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b6b907ca5c683fbd830b34b71144c1c537ce0f35c1da5a7a50c8666b278b8a94",
+      "hash": "sha256:d7acacc67ec13649ea97c88bcb079d7af1da679b216931aa84837dd0ca8c3c2e",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39254,
+        "triangles": 39192,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -327,12 +366,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -345,6 +384,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -362,17 +409,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5a114a1c3db131257f6d5d9ce50433397dba717cfcc07009fec5dffd9267521b",
+      "hash": "sha256:3a36d63f50adc713fa1a68650295220f296ce0684c13e3c2dbdb1e34ca76f373",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39254,
+        "triangles": 39192,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -380,12 +427,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -398,6 +445,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -415,17 +470,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6df0f5eaa5e99c3206d335a6344b8932ccedd4963dd63ba354d30bdde92e7540",
+      "hash": "sha256:8e689466a874bbf8862f85c2516eabb03f447807c4fdae9198c822c005314b8c",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39254,
+        "triangles": 39192,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -433,12 +488,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -451,6 +506,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -468,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4e279a8dfd3f284f3fc7a46848945ff34b93304c60072dd42d1a5b2a57cc1d20",
+      "hash": "sha256:69763c7b41dc319dc542b9d97652a950a2b62f1adc7d4d0b9a3229edc03ffe02",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39254,
+        "triangles": 39192,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -486,12 +549,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -504,6 +567,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -521,17 +592,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d567ce7d47ee6967ea7f0acc5274b9c55e133fcd701aee8d9c9ee6e1d426678c",
+      "hash": "sha256:86719000ccb12339d4cc0cf78c6e2142784101244c46d2256bc374eecbc47b3f",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 37759,
+        "triangles": 37699,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -539,12 +610,12 @@
         },
         "position": [
           775.832,
-          422.989,
+          427.6961,
           1344
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -557,6 +628,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -574,17 +653,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e29a651518313773ecfcf14ab88e84b63da08e9d3f6c7af7cf01e017ff19daf6",
+      "hash": "sha256:c35c9e969c2d0e59c771d7e481a5c6ff4c12880d3dd18562a2d0e522b326dca8",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 37759,
+        "triangles": 37699,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -592,12 +671,12 @@
         },
         "position": [
           775.832,
-          422.989,
+          427.6961,
           1344
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -610,6 +689,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -627,17 +714,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b9502bd1ee1798909be01176ed94d1b562037ed68d64390790e3ffe6f1ac503e",
+      "hash": "sha256:9b431110ad32b35527b1e4e4dc34b5bd7093793a34f536c7e369c5c309093b8a",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 37759,
+        "triangles": 37699,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -645,12 +732,12 @@
         },
         "position": [
           775.832,
-          422.989,
+          427.6961,
           1344
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -663,6 +750,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -680,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ed38a80b0bf09045269f24e8fe9ad43d1fe81215d439914c266d94542a2dae01",
+      "hash": "sha256:4c271fba0c40357f690d8aeb74b4f4ae44f46bd832bec01ba751b21bf9f60450",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 37759,
+        "triangles": 37699,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -698,12 +793,12 @@
         },
         "position": [
           775.832,
-          422.989,
+          427.6961,
           1344
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -716,6 +811,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -733,17 +836,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:955725e4b80d85c9576812e48292ab8df638039c72bfd41027e53af5f21c5ad8",
+      "hash": "sha256:52d06db85c48e82aef9b802696206e10860c3624c55a79abcd485f9ceaee2e02",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 31519,
+        "triangles": 31459,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -751,12 +854,12 @@
         },
         "position": [
           775.832,
-          422.989,
+          427.6961,
           1344
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -769,6 +872,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -786,17 +897,17 @@
     },
     {
       "path": "medium-fi/whole-asymmetric-covered-mound-and-southern-excavations.png",
-      "hash": "sha256:f6c06b253c191830c3fb13fbcc139faf96fee0b69a374933b22a9d51662a70eb",
+      "hash": "sha256:bd07bc27fa4552725b6b651d0c8f0699c28d1e6e4bca98d453197184613c4207",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -822,6 +933,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -839,17 +958,17 @@
     },
     {
       "path": "medium-fi/whole-native-pyramid-west-south-ruins-plan.png",
-      "hash": "sha256:003cc8257eb010aa94ac931b03fa16feb91eb9e1a239258ae000cd60e30c6a1a",
+      "hash": "sha256:4efb1e76e7da94e6490ef37c1bcb4065e3b6744e37e3f431cb5b1265f6c5a7a5",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -875,6 +994,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -892,17 +1019,17 @@
     },
     {
       "path": "medium-fi/western-exposed-ruin-and-whole-mound.png",
-      "hash": "sha256:6ec2400ec131a219657f8ff5a7b141587102cc6af2d6c51ccadf0e7c0a2bf885",
+      "hash": "sha256:724eeb7ab114e386b83e56eb34620dc2bbc385dbe1d4460ad4cb84a6302e2fe2",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -928,6 +1055,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -945,17 +1080,17 @@
     },
     {
       "path": "medium-fi/southern-terraces-and-physical-stair-flights.png",
-      "hash": "sha256:0ee047d8b532eafea832ceada36c47173572daeb96a35e4d4b32a7b5d240b709",
+      "hash": "sha256:ea23abe74dada7da24474cf2bcb001a4384502a9f3051e6117d1cc192f1a3e29",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -981,6 +1116,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -998,17 +1141,17 @@
     },
     {
       "path": "medium-fi/low-stucco-altar-and-native-court-platform.png",
-      "hash": "sha256:67516819dfca9d54280495dfba26b475594120455010789535e8bc3e74400cee",
+      "hash": "sha256:504679e8b691ad15a0a4d242539aad431612d83515f040575a245cc318548ad7",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1034,6 +1177,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1051,17 +1202,17 @@
     },
     {
       "path": "medium-fi/whole-pyramid-skyline.png",
-      "hash": "sha256:c6d16cd7f686a9e0e41759516d6e5604ebb1a63dcc15f7520f59c46baf62f988",
+      "hash": "sha256:3960a9c09428d0675b920cb9b6b23d15c64fe50abf761d4b8058ef0cea59d234",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 37759,
+        "triangles": 37699,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1087,6 +1238,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1104,17 +1263,17 @@
     },
     {
       "path": "medium-fi/whole-pyramid-district.png",
-      "hash": "sha256:b56bfe5466188f1211a3103d2dc136d1ca2ea3b128c4f074bd433002e87ec355",
+      "hash": "sha256:68507deeca9abb00cc3907b99cfb50748b660e3ca00e8fdef5c73234fd02b24b",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39254,
+        "triangles": 39192,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1140,6 +1299,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1157,17 +1324,17 @@
     },
     {
       "path": "medium-fi/whole-pyramid-street.png",
-      "hash": "sha256:c8320daf36e917941fb342a795508c8899e01a8a0f25ae3dd500c32a4e271ff4",
+      "hash": "sha256:175aa018d3fc891781179dcfe7ef01a1ee44b053465ebfe8e57ec6aa7056b071",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c4f7ac58b63a54fbbe345e6cdd4a7b5d045b96d0b25a3f275f94386c11408a1c",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:bcad0c132e3f5d7225fda3af5e36a9d99663ae115e2bc86eba33bf9f6a506c0f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41825,
+        "triangles": 41765,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1193,6 +1360,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1210,17 +1385,17 @@
     },
     {
       "path": "medium-fi/whole-pyramid-closeup.png",
-      "hash": "sha256:f6c06b253c191830c3fb13fbcc139faf96fee0b69a374933b22a9d51662a70eb",
+      "hash": "sha256:bd07bc27fa4552725b6b651d0c8f0699c28d1e6e4bca98d453197184613c4207",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1246,6 +1421,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1263,17 +1446,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d3e10b8bba388bed3a37d78ec12bd42545906cb8a79d76086a6e583efb010549",
+      "hash": "sha256:8d8624e2f7c668dffc1ca73f8cd52ac37fa2c1c52c4745fc2c71f8c9c619aa0e",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:420fce7b255edbab31e57f7dfef5e414cc334893b31116ccd3f8f7be94ed05a9",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:ff67e552c88cf1c9ee7900e933939a8c5bbf4914237368cd17729ca2b2ab816c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 37759,
+        "triangles": 37699,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1281,12 +1464,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -1299,6 +1482,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1316,17 +1507,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5a114a1c3db131257f6d5d9ce50433397dba717cfcc07009fec5dffd9267521b",
+      "hash": "sha256:3a36d63f50adc713fa1a68650295220f296ce0684c13e3c2dbdb1e34ca76f373",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c6bfb26f0ef936d26fba2d509be18ae98f99931fd538536409862bd1b4c00d03",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:4b648d1b9167e12d9cfb14672a5a7c01d85a2a84e477f1fc7f40b638a0c1a06a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39254,
+        "triangles": 39192,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1334,12 +1525,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -1352,6 +1543,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1369,17 +1568,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a4793f7626d32b3a0e8e61e01da66237c72b0a86303e1eb35afb4585a04fd8e9",
+      "hash": "sha256:805b7ac91c85175279156d52f673a09f17c1e6d0148860ff360c6c131fa75213",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:c4f7ac58b63a54fbbe345e6cdd4a7b5d045b96d0b25a3f275f94386c11408a1c",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:bcad0c132e3f5d7225fda3af5e36a9d99663ae115e2bc86eba33bf9f6a506c0f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41825,
+        "triangles": 41765,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1387,12 +1586,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -1405,6 +1604,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1422,17 +1629,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e559d0c08cd40c154c019adc97e5043b3750c2268088d158118530092820cc41",
+      "hash": "sha256:1f6cd6f591e0544a0b9526e725973746a2476a858759dfca716b1c8acb9df6ef",
       "state": {
         "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-        "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-        "lodHash": "sha256:d4cc74cd7882644b2e07f62a3e63e5a0b7bba151a9357286ac42b0c1420399f5",
+        "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+        "lodHash": "sha256:aaed655a6860e9fa036972bfcf04cd7ecfce9db4b4a6f5a2486a00073edefff4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46442,
+        "triangles": 46380,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/great_pyramid_of_cholula/terrain-review.terrain.json",
@@ -1440,12 +1647,12 @@
         },
         "position": [
           387.832,
-          270.989,
+          275.6961,
           672
         ],
         "lookAt": [
           -0.168,
-          66.989,
+          71.6961,
           0
         ],
         "graphReads": {
@@ -1458,6 +1665,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 4,
+        "reviewCenter": [
+          -0.168,
+          27.6961,
+          0
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {

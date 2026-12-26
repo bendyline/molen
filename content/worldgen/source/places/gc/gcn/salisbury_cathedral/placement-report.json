@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.salisbury_cathedral",
-  "inputHash": "sha256:a49adcd6ecb546ea7fa6fc0812edf8031afff5276283c8ad93a1ccbe0e57c045",
+  "inputHash": "sha256:8ebe10011caeab4d5c16d21baefad535d645d61385f0691da53f11d52b1d9efb",
+  "sourceHash": "sha256:f5a3dc66cdb98f78732a10c215acd33a98e45f9990a1f434a06254579f70de63",
+  "runtimeHash": "sha256:8adc6393f8db1515c67922130a4777124cc568f750270a2d584de320316b99e9",
   "placementHash": "sha256:11a5ae437efb7cfd9d86877bae647d05b7b78b98ba27e454256df6fa2b8a1caa",
   "entry": {
     "id": "salisbury.cathedral",
@@ -193,5 +195,131 @@
     "source": "https://www.openstreetmap.org/way/149498084",
     "note": "The anchor is the crossing tower; +X runs to the Trinity Chapel. The lawn is level within 0.3 m, so it is not graded. The Yard south-west of the cloister stays. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "salisbury.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "salisbury.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -0.6,
+    "baseElevation": 45.1,
+    "groundAtAnchor": 45.09,
+    "siteGrades": [],
+    "planM2": 8608,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.89,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/149498084",
+          "id": 35184521586916,
+          "areaM2": 5137,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/929009816",
+          "id": 35185301098648,
+          "areaM2": 3235,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009815",
+          "id": 35185301098647,
+          "areaM2": 2249,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009819",
+          "id": 35185301098651,
+          "areaM2": 1672,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009805",
+          "id": 35185301098637,
+          "areaM2": 1279,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009817",
+          "id": 35185301098649,
+          "areaM2": 903,
+          "covered": 1
+        },
+        {
+          "osm": "way/929166112",
+          "id": 35185301254944,
+          "areaM2": 583,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009818",
+          "id": 35185301098650,
+          "areaM2": 495,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009814",
+          "id": 35185301098646,
+          "areaM2": 462,
+          "covered": 1
+        },
+        {
+          "osm": "way/929009810",
+          "id": 35185301098642,
+          "areaM2": 451,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/929009809",
+          "id": 35185301098641,
+          "areaM2": 333,
+          "covered": 1
+        },
+        {
+          "osm": "way/205140178",
+          "id": 35184577229010,
+          "areaM2": 319,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.19,
+      "gapP95": -1.19,
+      "gapMax": -1.15,
+      "zeroMin": -0.22,
+      "zeroP50": 0.01,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 45.1,
+      "groundAtAnchor": 45.12,
+      "gapP50": -1.2,
+      "gapMax": -1.09,
+      "zeroMin": -0.26,
+      "zeroP50": 0,
+      "zeroMax": 0.11,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All mapped parts of the church, cloister and chapter house lie under the model (overlap 0.89; the rest is buttresses, the west steps and the ground work beside the cloister). The ground is level within 0.3 m on both terrains, the base reaches at least 1.1 m into it, and neither roads nor neighbouring buildings touch the model."
 }

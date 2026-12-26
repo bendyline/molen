@@ -1,122 +1,123 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "hiroshima_castle",
+  "assetId": "molen.worldgen.structure.hiroshima_castle",
+  "inputHash": "sha256:56b98d67c0338c1b035d02f14839cbfa41596e5a2563d79ab5129b51672f8e6d",
+  "sourceHash": "sha256:5db467243b04c7a5021c252a7a9267a403f3cf6f06186b817c13768329d951a2",
+  "runtimeHash": "sha256:dcdcd489d3fc5b1d79f9f058bca13062213d44000c1d17d68ab4a7280bb8265d",
+  "placementHash": "sha256:5bad186756fcd58348abef5568e426639df14074db072da70ae293e3acb85ec9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "hiroshima-castle",
-  "placementHash": "sha256:3d931e79a1074d16ba29a8eb0bb69b1297f651b37ec84c5681cdf24997472b86",
-  "anchor": [
-    132.4590278,
-    34.40275
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28440,
-        "y": 13044,
-        "hash": "sha256:a010d8dc1a2bb187db66fb371e7cc8f0cacfcbeecdad184b5da501adfdda7438"
-      },
-      "replaced": [],
-      "preserved": 680
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28440,
-        "y": 13045,
-        "hash": "sha256:3afc1cabefa7ace18c1a8a86a5a121a33fd533c6b23bb151ed131ca81bfc1aa5"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hiroshima-castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 7.63,
+    "groundAtAnchor": 3.9,
+    "siteGrades": [
+      "Hiroshima Castle island, moat and banks"
+    ],
+    "planM2": 2593,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.473,
+      "modelOutsideMapped": 0.52,
+      "centroidOffsetM": 4.4,
+      "buildings": [
         {
-          "id": 105823448,
-          "coverage": 0.9964
+          "osm": "way/105823448",
+          "id": 35184477912280,
+          "areaM2": 563,
+          "covered": 0.95
         },
         {
-          "id": 360016452,
-          "coverage": 0.9916
+          "osm": "way/360016455",
+          "id": 35184732105287,
+          "areaM2": 380,
+          "covered": 1
         },
         {
-          "id": 360016453,
-          "coverage": 0.9866
+          "osm": "way/360016452",
+          "id": 35184732105284,
+          "areaM2": 129,
+          "covered": 1
         },
         {
-          "id": 360016454,
-          "coverage": 0.9984
+          "osm": "way/360016454",
+          "id": 35184732105286,
+          "areaM2": 96,
+          "covered": 0.97
         },
         {
-          "id": 360016455,
-          "coverage": 0.9891
+          "osm": "way/360016453",
+          "id": 35184732105285,
+          "areaM2": 76,
+          "covered": 1
         },
         {
-          "id": 1470039438,
-          "coverage": 0.9915
+          "osm": "way/105823464",
+          "id": 35184477912296,
+          "areaM2": 42,
+          "covered": 0.73
+        },
+        {
+          "osm": "way/364721982",
+          "id": 35184736810814,
+          "areaM2": 48,
+          "covered": 0.47
         }
-      ],
-      "preserved": 487
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28441,
-        "y": 13044,
-        "hash": "sha256:3dc21e9dd987ce0a266ee4a1194e652c9ef10265d946552ac152fa3557a934eb"
-      },
-      "replaced": [],
-      "preserved": 535
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28441,
-        "y": 13045,
-        "hash": "sha256:fa4a20ca3d67e3fbd9a5148817f6e1602459f5d280f41a4a267c9ecba58a30a6"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184402520272,
+        "osm": "way/30431440",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 24
       },
-      "replaced": [],
-      "preserved": 752
+      {
+        "id": 35184405822677,
+        "osm": "way/33733845",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.03,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.75,
+      "gapP95": -0.28,
+      "gapMax": 2.52,
+      "zeroMin": -4.25,
+      "zeroP50": 4.59,
+      "zeroMax": 7.43,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.63,
+      "groundAtAnchor": 3.9,
+      "gapP50": -2.75,
+      "gapMax": 2.52,
+      "zeroMin": -4.25,
+      "zeroP50": 4.59,
+      "zeroMax": 7.43,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 105823448,
-  "namedArea": 105823448,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28440,
-        "y": 13044
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28440/13044.png",
-      "sha256": "sha256:e01a2316a36f28ef27e7972279b6fb8222c6535168c357d52e4833a564a811a7"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28440,
-        "y": 13045
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28440/13045.png",
-      "sha256": "sha256:4e6e47d681d5da802aa41312396a64a741c4ad31b585f0d436d1ab31e6c43707"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28441,
-        "y": 13044
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28441/13044.png",
-      "sha256": "sha256:9b5726826e07b651ca66d59ef8e38b7701f0e21ae14252e987675da2c1dd1ce4"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 28441,
-        "y": 13045
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28441/13045.png",
-      "sha256": "sha256:eec6d8be2df7499384704b2c5018a8f47e924903ad693557ca1ff47cb13a06d3"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 7.627971,
-  "notes": "The castle grounds carry the named Wikidata identity. The keep, entry canopy and the four Ninomaru roof footprints align to the mapped buildings. The replacement bridge follows the mapped footway and meets the gate passage. The moat surface, shrine, park paths and buildings beyond the mapped replacement footprints remain supplied by the host."
+  },
+  "notes": "The keep, its entrance house and the four Ninomaru buildings stand on their mapped outlines, and nothing generic is left inside the model. The mapped bridge to the gate (way 69707340) is left out and its path joins the deck at the west end. The base of 7.63 m agrees with the airborne laser survey DEM5A, 7.4 to 7.7 m beside the keep. The ground was wrong: the viewer leveled the island to about 5 m, so the ruined walls hung 1.5 to 4.0 m in the air and the Ninomaru buildings 0.6 to 1.5 m. Two site grades now set the island, the banks and the streets round the moat from the survey, and the moat (water feature 15062833) has its own level of 1.3 m, an estimate from the lowest dry survey cells. The Ninomaru court lies at 2.9 to 3.4 m, the gate and the bridge deck at 3.1 m, 1.8 m above the water, and the floors of the three halls at 4.8 m. After the rebuild no wall hangs on either elevation source; the only open place on the rim, 2.5 m, is the span under the bridge deck. Both sources give the same ground within 170 m."
 }

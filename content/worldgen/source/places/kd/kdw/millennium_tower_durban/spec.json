@@ -6,15 +6,15 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 31.057553,
-    "latitude": -29.875781
+    "longitude": 31.0575748,
+    "latitude": -29.8757612
   },
-  "visualBrief": "A tapered concrete shaft supporting three offset blue-glazed discs and a sculptural crown inspired by cane shoots and nautical forms. Model records the documented original architectural profile.",
+  "visualBrief": "Harbour control tower of 2002 on the Bluff, 75 m high. Two round concrete columns, the slimmer one inside an open spiral stair, carry three stacked round decks; the top one is a sea-green glazed control room that widens upward. Above it stands the turning cowl: a tall dark steel cage cut off at a slant, with a white band along the cut and a yellow vane. A fixed mast in red and white bands with a yellow tide collar rises through it.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The architecture register coordinate locates the tower on the Bluff. The owner’s public procurement point identifies the wider property sector. Model frames orient the glazed terraces approximately toward the harbour and retain draft terrain clearance."
+    "origin": "Center of the mapped tower at ground level",
+    "note": "Local +Z is the side that the slanting edge of the cowl faces. OpenStreetMap way 638211966 gives the position; the cowl turned with the wind, so the heading is a free choice."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 75,
@@ -24,22 +24,24 @@
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/638211966",
+    "https://commons.wikimedia.org/wiki/File:Durban_Millennium_VTS_Tower_(33411239005).jpg",
     "https://saiakzn.org.za/building/millennium-tower/",
     "https://civils.org.za/pdf/magazine/CivilEngFeb05.pdf#page=18",
     "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=10490",
     "https://iol.co.za/dailynews/news/2020-01-13-millennium-tower-may-take-years-to-be-fixed/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      31.057553,
-      -29.875781
+      31.0575748,
+      -29.8757612
     ],
-    "heading": 0.3,
+    "heading": 3.787,
     "groundModelY": 0,
-    "source": "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=10490",
+    "source": "https://www.openstreetmap.org/way/638211966",
     "sourceDocument": "site-reference.json",
-    "note": "The architecture register coordinate locates the tower on the Bluff. The owner’s public procurement point identifies the wider property sector. Model frames orient the glazed terraces approximately toward the harbour and retain draft terrain clearance. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 638211966 fixes the position. In open photographs of 2008 and 2017 the mapped warehouse way 638211967 stands 52 m and 44 m to the left of the tower, so they look about 134 and 143 degrees from north; the two columns stand almost square to that view. The front therefore faces about 323 degrees, within about 20 degrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,30 +55,24 @@
         "roughness": 0.91,
         "metallic": 0
       },
-      "base": {
-        "graph": "stone_ashlar",
-        "slot": "foundation",
-        "roughness": 0.94,
-        "metallic": 0
-      },
-      "shell": {
-        "graph": "metal_stainless_beadblasted",
-        "slot": "roof",
-        "roughness": 0.63,
-        "metallic": 0.38
-      },
       "steel": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.67,
-        "metallic": 0.26
+        "roughness": 0.68,
+        "metallic": 0.15
+      },
+      "paint": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.6,
+        "metallic": 0.05
       },
       "glass": {
         "localRef": "palette:#ffffff",
-        "name": "storm-blue accommodation glazing",
+        "name": "sea-green control room glazing",
         "slot": "window",
-        "roughness": 0.36,
-        "metallic": 0.12
+        "roughness": 0.34,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -90,30 +86,24 @@
             "roughness": 0.91,
             "metallic": 0
           },
-          "base": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.94,
-            "metallic": 0
-          },
-          "shell": {
-            "graph": "metal_stainless_beadblasted",
-            "slot": "roof",
-            "roughness": 0.63,
-            "metallic": 0.38
-          },
           "steel": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.67,
-            "metallic": 0.26
+            "roughness": 0.68,
+            "metallic": 0.15
+          },
+          "paint": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "storm-blue accommodation glazing",
+            "name": "sea-green control room glazing",
             "slot": "window",
-            "roughness": 0.36,
-            "metallic": 0.12
+            "roughness": 0.34,
+            "metallic": 0.1
           }
         }
       }
@@ -122,68 +112,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Shapes and heights are read from an open photograph of March 2017 with the published height of 75 m and the mapped width of 14 m as scale; a small, distant view of 2008 agrees with them. Allow about 1 m.",
+    "The model shows the tower with its cowl. A storm in October 2017 led to the removal of the cowl, and a report of January 2020 had it still missing; its present state is not known from an open source.",
+    "Both photographs show the north-west side. Trees hide the lowest 7 m, so the columns run down plainly to a round slab; buildings at the foot are left out.",
+    "Whether a third column stands behind the two visible ones is not known.",
+    "The cowl turned with the wind; it is drawn in the direction of the photograph of 2017. The orange parts it carried in 2008 are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "slope-view",
       "position": [
-        78,
-        48,
-        106
+        14,
+        6,
+        150
       ],
       "lookAt": [
         0,
-        36,
+        40,
+        0
+      ],
+      "fov": 32
+    },
+    {
+      "name": "cowl-side",
+      "position": [
+        -66,
+        58,
+        30
+      ],
+      "lookAt": [
+        0,
+        50,
         0
       ],
       "fov": 45
     },
     {
-      "name": "reverse-overview",
+      "name": "control-decks",
       "position": [
-        -77,
-        52,
-        -105
+        16,
+        26,
+        28
       ],
       "lookAt": [
         0,
-        36,
+        33,
         0
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "close-detail",
+      "name": "columns-and-stair",
       "position": [
-        25,
-        38,
-        48
+        14,
+        5,
+        24
       ],
       "lookAt": [
         0,
-        54,
+        16,
         0
       ],
-      "fov": 45
+      "fov": 60
     }
   ],
   "size": [
-    17.62460947036743,
-    75,
-    13.776000022888184
+    14.239999771118164,
+    79,
+    14.869999885559082
   ],
   "actualBounds": {
     "min": [
-      -7.154609203338623,
-      0,
-      -5.776000022888184
+      -7.119999885559082,
+      -4,
+      -7.119999885559082
     ],
     "max": [
-      10.470000267028809,
+      7.119999885559082,
       75,
-      8
+      7.75
     ]
   },
   "sharedSurfaces": [
@@ -193,7 +200,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -201,18 +208,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3296,
-    "vertices": 6324,
-    "materials": 5,
-    "bytes": 270476,
-    "sha256": "sha256:e1889b7001d7a8e8576133c790783e0d4712b3f8c0801e3eb95c71bfe8643358"
+    "triangles": 9088,
+    "vertices": 19936,
+    "materials": 4,
+    "bytes": 829532,
+    "sha256": "sha256:e2a11416cfcf1b21a5cee5a8ef29a5175004a2b8ae888a6d42037a671661108d"
   }
 }

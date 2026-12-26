@@ -1,0 +1,60 @@
+{
+  "readOn": "2026-12-22",
+  "placementId": "fray-bentos-mill-east-perimeter-block",
+  "references": [
+    {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00067-1181d434-c3af-5678-9485-b9d3425e9dc0-c000.zstd.parquet",
+      "catalogueUrl": "https://docs.overturemaps.org/guides/buildings/",
+      "licence": "Open Data Commons Open Database License (ODbL) v1.0",
+      "licenceUrl": "https://docs.overturemaps.org/attribution/",
+      "attribution": "Overture Maps Foundation and Google Open Buildings contributors",
+      "observed": "The bundle’s Overture record 22bc9252-8789-45b2-990c-330851a4965e is an automated building roof polygon, not an administrative parcel or a surveyed foundation outline. Its four original numerical corners supply the retained placement heading and dimensions."
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/way/119015899/full.json",
+      "versionUrl": "https://www.openstreetmap.org/way/119015899/history/11",
+      "licence": "Open Data Commons Open Database License (ODbL) v1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "observed": "Planta UPM industrial boundary, way 119015899 version 11, 2025-10-14T17:03:47Z. All four current model corners lie inside the site. The 2026-12-22 OSM site query contains no separately mapped building outline at the anchor."
+    },
+    {
+      "url": "https://visualizador.ide.uy/descargas/datos/CU_Remesa_09/02_Ortoimagenes/01_Ciudad_FBS/02_RGBI_8bits/P19C5O7_RGBI_8_Remesa_09_FBS.tif",
+      "catalogueUrl": "https://catalogodatos.gub.uy/dataset/ide-ortofotos-urbano",
+      "licence": "Licencia de DAG de Uruguay",
+      "licenceUrl": "https://www.gub.uy/agencia-reguladora-compras-estatales/datos-y-estadisticas/datos/licencia-datos-abiertos",
+      "attribution": "Infraestructura de Datos Espaciales de Uruguay (IDE Uruguay)",
+      "observed": "P19C5O7, 2017–2018 flight, 0.10 m red/green/blue cutout in EPSG:5382. The current four corners run along the independently visible narrow metal storage roof. The south short edge appears a little outside the traced extent and tree shadow conceals part of the north end. Retain at least 5 m uncertainty and no building-specific current function or finish claim.",
+      "cropHash": "sha256:1358251b9cd12522147455ce0efc5071132508ce96fbb82e182c85fee655b5ae"
+    },
+    {
+      "url": "https://visualizador.ide.uy/descargas/datos/CU_Remesa_09/01_MDT_MDS/01_Ciudad_FBS/04_MDT_GeoTIFF_Resolucion_100cm/P19C5O7_MDT_Remesa_09_FBS.tif",
+      "catalogueUrl": "https://catalogodatos.gub.uy/dataset/ide-ortofotos-urbano",
+      "licence": "Licencia de DAG de Uruguay",
+      "licenceUrl": "https://www.gub.uy/agencia-reguladora-compras-estatales/datos-y-estadisticas/datos/licencia-datos-abiertos",
+      "attribution": "Infraestructura de Datos Espaciales de Uruguay (IDE Uruguay)",
+      "observed": "P19C5O7 1 m bare-earth raster, 2017–2018 flight. Synthetic vertical-datum cross-registration was avoided by comparing relative ground around the anchor.",
+      "groundOffsetsMeters": [
+        -0.574,
+        0.667
+      ],
+      "tileHash": "sha256:aba42feab7101f931d79bc6191ec43677fb9d6019decac765ac3024c3c971905"
+    },
+    {
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "licence": "Public domain and source-specific open-data terms",
+      "licenceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "attribution": "Mapzen Terrain Tiles and upstream open contributors",
+      "observed": "z14 and z15 fixture terrain and independent samples at all 48 perimeter points with each level’s own center height. The browser then samples the same ring through the actual streamed Earth surface while measuring the vertical placement offset.",
+      "archiveHash": "sha256:0b2f5e58d86eb02526f0d5e6b5d70cadf7cb70f5d54c0f9586ce1e5ffba6daee"
+    },
+    {
+      "url": "https://build.protomaps.com/20261217.pmtiles",
+      "licence": "ODbL v1.0 for OpenStreetMap; CC BY 4.0 for ESA WorldCover landcover; public domain for Natural Earth",
+      "licenceUrl": "https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md",
+      "attribution": "© OpenStreetMap contributors, ESA WorldCover consortium, Natural Earth, Protomaps",
+      "observed": "12-17 regional basemap context for the site and road placement in the offline native browser review.",
+      "archiveHash": "sha256:23ba6585bd3348d8de66cf0edb966e82a91431952ad5452e8aef65d0a4560a26"
+    }
+  ]
+}

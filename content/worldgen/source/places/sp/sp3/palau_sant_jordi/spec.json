@@ -6,53 +6,48 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 2.152669,
-    "latitude": 41.363437
+    "longitude": 2.1525613,
+    "latitude": 41.363433
   },
-  "visualBrief": "A broad glazed-ceramic dome with curved zinc ribs rises from a low stone and brick base on Montjuïc. Shallow concourse steps frame the Olympic arena approach.",
+  "visualBrief": "A broad dome of dark glazed tiles on thin ribs, with a pale translucent strip at each of its four corners and a raised pale metal crown dotted with round roof lights. It rests on a louvred eave above a waving metal roof and mesh front, with square stone porticos lettered PALAU SANT JORDI at the corners of the Olympic esplanade. Warm stone terrace walls with small windows and a pierced parapet carry the walk around it and step down with broad stairs to a yard fifteen meters lower, where a low white training hall stands behind a sunken court.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points toward Plaça de Nemesi Ponsati from the main arena roof-center reference.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the Olympic esplanade on the north side; +X points west.",
+    "origin": "Level of the esplanade beneath the middle of the dome"
   },
   "sourceFacts": {
     "architect": "Arata Isozaki",
-    "structuralEngineer": "Julio Martínez Calzón with Mamoru Kawaguchi",
     "opened": 1990,
-    "architecturalHeightMeters": 45,
-    "mainRoofWidthMeters": 126,
-    "mainRoofLengthMeters": 140,
-    "mainRoofMaximumSpansMeters": [
-      105.6,
-      127.8
-    ],
-    "structuralSystem": "Pantadome",
-    "finishes": "Glazed ceramic, zinc, brick and travertine"
+    "publishedHeightMeters": 45,
+    "heightNote": "The published 45 m count from the sunken hall floor. In the laser survey of Catalonia the crown rises 31.8 m above the paving of the esplanade and the yard behind the training hall lies 14.9 m below it.",
+    "structuralSystem": "Pantadome"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from OpenStreetMap outlines, heights and levels of the open laser survey of Catalonia (ICGC, CC BY 4.0) and finishes seen in openly licensed photographs.",
   "referencePages": [
-    "https://www.mc2.es/en/proyect/sant-jordi-sports-arena/",
-    "https://www.arquitecturacatalana.cat/es/obras/palau-sant-jordi",
-    "https://www.pritzkerprize.com/sites/default/files/inline-files/2019PritzkerPrize_ImageBook.pdf#page=19",
-    "https://www.theiet.org/media/8755/smart-buildings-in-action.pdf#page=1",
-    "https://www.escofet.com/en/blog/arata-isozaki-1931-2022",
-    "https://palausantjordi.barcelona/en/palau-sant-jordi-celebrates-35-years-history-leading-venue-concerts-national-and-international",
-    "https://www2.poblesdecatalunya.cat/mapa_element.php?e=10262",
-    "https://bcnsostenible.cat/en/web/punt/palau-sant-jordi",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8289/6120.png",
-    "https://whc.unesco.org/en/statesparties/es/"
+    "https://www.openstreetmap.org/way/35793637",
+    "https://www.flickr.com/photos/monstermunch/2929831078/",
+    "https://www.flickr.com/photos/teresa_grau_ros/29627179770/",
+    "https://www.flickr.com/photo.gne?id=14739468784",
+    "https://www.flickr.com/photos/oh-barcelona/7419605692/",
+    "https://www.flickr.com/photos/129231073@N06/53694252693/",
+    "https://www.flickr.com/photos/eibar/414892992/",
+    "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/Models-delevacions",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_-_panoramio_(116).jpg",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_Palau_San_Jordi_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Botanical_garden_of_Barcelona_-_2004_-_07.JPG",
+    "https://commons.wikimedia.org/wiki/File:BCN-EstadiOlimpic-4860.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      2.152669,
-      41.363437
+      2.1525613,
+      41.363433
     ],
-    "heading": -0.182,
+    "heading": 3.12546,
     "groundModelY": 0,
-    "source": "https://www.mc2.es/en/proyect/sant-jordi-sports-arena/",
+    "source": "https://www.openstreetmap.org/way/35793637",
     "sourceDocument": "site-reference.json",
-    "note": "The structural engineer’s project marker falls in the main roof area, near the independently published building midpoint. The bearing from that marker to the documented Plaça de Nemesi Ponsati coordinate suggests a 0.182 radian west-of-south direction. The thin approach coordinate is an address reference and the alignment remains provisional. The retained coarse terrain covers the center and south/west interfaces. Exact roof fit, eastern ground and street contact require native review."
+    "note": "The mapped outline of the arena and its two roof parts in OpenStreetMap fix position and heading: the long axis runs 0.9 degrees west of north."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -64,40 +59,34 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "ground": {
-            "graph": "stone_travertine",
-            "slot": "foundation",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "tile_glazed",
+          "tile": {
+            "localRef": "palette:#ffffff",
             "slot": "roof",
-            "roughness": 0.61,
-            "metallic": 0.06
+            "roughness": 0.42,
+            "metallic": 0.05
           },
-          "zinc": {
-            "graph": "metal_standing_seam",
+          "metal": {
+            "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.55,
-            "metallic": 0.18
+            "metallic": 0.12
           },
-          "wall": {
+          "stone": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.88,
+            "roughness": 0.86,
             "metallic": 0
           },
-          "brick": {
-            "graph": "brick_longformat",
-            "slot": "wall",
-            "roughness": 0.88,
+          "plinth": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.26,
+            "roughness": 0.24,
             "metallic": 0.12
           }
         }
@@ -107,119 +96,111 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the main arena shell, ribbed roof, entrance glazing and approach stairs. The adjacent club, Olympic Ring precinct and venue interiors are external.",
-    "The roof is sized to the engineer’s enclosing rectangle and published height. Gate arrangement and seam pitch approximate completed photographs. Retained coarse elevations are documented as observations. Native review should fit the exact footprint and surrounding grade."
+    "Heights follow the open 1 m laser survey of Catalonia; seen from above, the roofs of the model lie within about a quarter of a meter of it. The flue on the plant block is measured in one photograph.",
+    "The gates at the foot of the hall's south wall and in the sunken court are estimates: trees or walls hide them in every open photograph found. The windows of the hall's west side repeat those of the east side.",
+    "The eastern part of the sunken court is drawn at the level of the rest; the survey shows it 5.4 m deeper there. Two blocks four meters high in the yard, perhaps vehicles, are left out.",
+    "The paving, steps, stone posts and olive trees of the esplanade are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "olympic-plaza-and-dome",
+      "name": "esplanade-northeast",
       "position": [
-        112,
-        51,
-        191
+        -98,
+        8,
+        150
       ],
       "lookAt": [
-        0,
-        21,
-        5
+        4,
+        11,
+        10
       ],
-      "fov": 53
+      "fov": 52
     },
     {
-      "name": "terraced-entrance",
+      "name": "portico-and-wave",
       "position": [
-        41,
-        8.1,
-        103
+        -22,
+        3,
+        122
       ],
       "lookAt": [
-        0,
-        15,
-        36
+        -30,
+        8,
+        60
       ],
-      "fov": 62
+      "fov": 56
     },
     {
-      "name": "pantadome-crown",
+      "name": "crown-and-strips",
       "position": [
-        -67,
-        150,
-        128
-      ],
-      "lookAt": [
-        0,
-        23,
-        0
-      ],
-      "fov": 58
-    },
-    {
-      "name": "rear-shell-and-ribs",
-      "position": [
-        -124,
+        -120,
         78,
-        -154
+        110
       ],
       "lookAt": [
         0,
-        20,
+        12,
         0
       ],
-      "fov": 57
+      "fov": 50
+    },
+    {
+      "name": "west-side-and-hall",
+      "position": [
+        150,
+        26,
+        -150
+      ],
+      "lookAt": [
+        4,
+        6,
+        -20
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    130.03199768066406,
-    45,
-    159.63999938964844
+    124.13999938964844,
+    48.167869567871094,
+    203.5500030517578
   ],
   "actualBounds": {
     "min": [
-      -65.01599884033203,
-      0,
-      -72.23999786376953
+      -62.119998931884766,
+      -15.75,
+      -125.5
     ],
     "max": [
-      65.01599884033203,
-      45,
-      87.4000015258789
+      62.02000045776367,
+      32.417869567871094,
+      78.05000305175781
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_glazed",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4786,
-    "vertices": 9144,
-    "materials": 6,
-    "bytes": 390332,
-    "sha256": "sha256:95ac61278e294fb87e26f1b9fcec9ea7814b8ab5e55a754e36d0c5ec6f938ad5"
+    "triangles": 15224,
+    "vertices": 33718,
+    "materials": 5,
+    "bytes": 1399700,
+    "sha256": "sha256:eae8dc6b13f0cba07e569eb6b3d59ec5f70ca1475ff4bf1a335b17c1c097dd28"
   }
 }

@@ -1,0 +1,153 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.stadio_olimpico_rome",
+  "inputHash": "sha256:d62e3e8263de0a707bbf24b7fcddb8a435ec5b912da03807d06f81e9fa13d7d5",
+  "sourceHash": "sha256:7923b252dab9de1d713128e1d86d4901979a8aeddd1690edcfe4339390601f5d",
+  "runtimeHash": "sha256:7b52227b269bf439ed9141902eff984b79c1c5a0421dda54480447ed6b319acd",
+  "placementHash": "sha256:8169ed7a43ab10617336b48d5b34d35dd409e69e7becd305a6673f7c2a81bfb2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rome.stadio.olimpico",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rome.stadio.olimpico",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 14.4,
+    "baseElevation": 21.1,
+    "groundAtAnchor": 20.6,
+    "siteGrades": [
+      "Stadio Olimpico and Foro Italico, forecourts and streets round the stadium",
+      "Stadio Olimpico, bank and street behind the west stand"
+    ],
+    "planM2": 38081,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.936,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "relation/8365200",
+          "id": 52776566498448,
+          "areaM2": 37311,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761740",
+          "id": 35185611850572,
+          "areaM2": 1601,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761721",
+          "id": 35185611850553,
+          "areaM2": 1601,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761723",
+          "id": 35185611850555,
+          "areaM2": 1068,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761739",
+          "id": 35185611850571,
+          "areaM2": 1065,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761758",
+          "id": 35185611850590,
+          "areaM2": 1063,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761741",
+          "id": 35185611850573,
+          "areaM2": 1060,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761738",
+          "id": 35185611850570,
+          "areaM2": 1056,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761742",
+          "id": 35185611850574,
+          "areaM2": 1049,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761757",
+          "id": 35185611850589,
+          "areaM2": 1042,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1239761722",
+          "id": 35185611850554,
+          "areaM2": 1047,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/1239761743",
+          "id": 35185611850575,
+          "areaM2": 1010,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185596892790,
+        "osm": "way/1224803958",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185596892791,
+        "osm": "way/1224803959",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 24.16,
+      "gapP95": 24.57,
+      "gapMax": 24.7,
+      "zeroMin": -0.47,
+      "zeroP50": 0.28,
+      "zeroMax": 0.5,
+      "floatingRimShare": 0.85
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 21.1,
+      "groundAtAnchor": 20.6,
+      "gapP50": 24.16,
+      "gapMax": 24.7,
+      "zeroMin": -0.47,
+      "zeroP50": 0.28,
+      "zeroMax": 0.5,
+      "floatingRimShare": 0.85
+    }
+  },
+  "notes": "The stadium now stands at 21.1 m on level forecourts, and two new site grades take away the false hill that the open terrain drew over it (30 to 45 m, so that it stood up to 22 m deep in soil). Laser heights of ICESat-2 put the north forecourt at 20.9 to 21.4 m, the south one at 20.6 to 21.2 m and Via della Pallacanestro behind the west stand at 32.5 to 32.7 m; the draft value of 22.6 m came from a coarser model. The outer wall and the columns now go 0.5 m or more into the ground on both terrains and no part of the foot hangs free. The large gap that the fit tool prints (24 m) is the roof ring, which stands out over the wall; the check of the wall foot leaves it out. Position and plan are good: overlap 0.94 with the mapped outline, no road runs through the model. Seen in the explorer from both forecourts, the west foot, the upper road and the air: doors and windows meet the paving, the bank behind the west stand climbs to the upper road, and Monte Mario stays as it is. Still wrong: the explorer scatters a few trees over the edge of the running track, and pitch and track lie at forecourt level, while the laser reads them 6.7 and 4.3 m lower."
+}

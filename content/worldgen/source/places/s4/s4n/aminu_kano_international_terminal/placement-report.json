@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.aminu_kano_international_terminal",
+  "inputHash": "sha256:7a26e0423641fc08cf3d6f7422ba4629ce764485363dfd29ccdcbece19df01f2",
+  "sourceHash": "sha256:307ac4d06b543b0d31e5eb7788d2ff8d10ef9d92d6f9d4225411ac38e7dc9203",
+  "runtimeHash": "sha256:384eb46ba6493534596546979c180e1ae284b35d725271cdfc274033478decbb",
+  "placementHash": "sha256:30ebb2feb62d144d7b6379b538c4fb5ea49771501d9f7c0791743cf2844bbacc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "aminu.kano.international.terminal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "aminu.kano.international.terminal",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 28.3,
+    "baseElevation": 468.9,
+    "groundAtAnchor": 468.9,
+    "siteGrades": [
+      "Mallam Aminu Kano International Terminal, hall and forecourt"
+    ],
+    "planM2": 17053,
+    "footprint": {
+      "mappedIdentity": "way/774550412",
+      "overlapIoU": 0.931,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 3.1,
+      "buildings": [
+        {
+          "osm": "way/774550412",
+          "id": 35185146639244,
+          "areaM2": 15873,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185010005740,
+        "osm": "way/637916908",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6,
+      "gapP95": 5,
+      "gapMax": 5,
+      "zeroMin": -0.37,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.25
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 468.9,
+      "groundAtAnchor": 468.9,
+      "gapP50": -6,
+      "gapMax": 5,
+      "zeroMin": -0.45,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.25
+    }
+  },
+  "notes": "The model covers the mapped terminal with an overlap of 0.93, the long front faces the mapped approach roads on the south-south-east side, and the six modeled bridges replace the mapped ones on the apron side. The site grade holds hall and forecourt level at 468.9 m on both terrains, so no ground buries the landside front and the east end no longer stands in the air. The viewer lays the apron at 468.7 m with the planet terrain and at 469.2 m with the regional one, so the ground meets the apron side of the hall within 0.3 m of the model zero. The red dots are the six boarding bridges, whose floors stand about 5 m above the apron; the mapped service road passes below them."
+}

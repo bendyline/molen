@@ -10,9 +10,9 @@
     "longitude": 106.89008387330263,
     "latitude": -6.190968406738864
   },
-  "visualBrief": "Paired pale half-oval membrane shells with transverse seams over a luminous ribbed facade, red terracotta podium and raised concourse between planted earth berms.",
+  "visualBrief": "Paired pale membrane half-ovals over a tall seamed silver-white band, gold lettering above a raised glazed concourse, a white and terracotta podium, and two splayed stairs between lawns and white retaining walls.",
   "sourceFacts": {
-    "heightMeters": 23,
+    "heightMeters": 25.2,
     "roofLengthMeters": 122.2,
     "roofWidthMeters": 107.2,
     "roofPanelsPublished": 20,
@@ -21,20 +21,20 @@
   },
   "actualBounds": {
     "min": [
-      -61.23241424560547,
+      -61.175811767578125,
       -2.200000047683716,
-      -53.809452056884766
+      -53.735530853271484
     ],
     "max": [
-      61.23241424560547,
-      23.03248405456543,
-      71.04499816894531
+      61.175811767578125,
+      25.23248863220215,
+      76.6729965209961
     ]
   },
   "size": [
-    122.46482849121094,
-    25.232484102249146,
-    124.85445022583008
+    122.35162353515625,
+    27.432488679885864,
+    130.40852737426758
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -83,7 +83,7 @@
     "heading": 0.648,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/29483769",
-    "note": "The exact W29483769 sports hall outline and its southeast entrance fix the signed roof axis. Local +Z faces the lower forecourt and twin stairs toward Jalan Pemuda."
+    "note": "The outline of W29483769 and its southeast entrance fix the roof axis. Local +Z faces the lower forecourt and twin stairs toward Jalan Pemuda."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -120,19 +120,12 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "polycarbonate": {
+          "skin": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.4,
-            "metallic": 0.08,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.9
-            ],
-            "doubleSided": true
+            "name": "seamed facade membrane",
+            "roughness": 0.7,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
@@ -177,19 +170,12 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "polycarbonate": {
+          "skin": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.4,
-            "metallic": 0.08,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.9
-            ],
-            "doubleSided": true
+            "name": "seamed facade membrane",
+            "roughness": 0.7,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
@@ -234,19 +220,12 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "polycarbonate": {
+          "skin": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.4,
-            "metallic": 0.08,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.9
-            ],
-            "doubleSided": true
+            "name": "seamed facade membrane",
+            "roughness": 0.7,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
@@ -267,22 +246,22 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The measured footprint fits a 122.2 by 107.2 m oval. The 23 m model height is an exterior estimate informed by the roof supplier's photographs.",
-    "The retained Mapzen grade and comparison Copernicus elevations establish relative approach slopes. The exterior uses representative thresholds tied to those terrain samples.",
-    "The exterior includes the immediate raised approach. The track and spectator seating, site signage and the wider sports compound are outside the model."
+    "The mapped outline fits a 122.2 by 107.2 m oval. No height is published: the 5.5 m concourse, the 9 to 19 m band and the 25.2 m crown are estimates read from one photograph against the mapped plan, good to about 15 percent.",
+    "The roof between the seams, the ridge and the far side follow the published description of paired membrane halves; no open photograph shows them.",
+    "The model includes the raised approach. The track, the seating, flagpoles, forecourt paving and the wider sports compound are outside it."
   ],
   "qaCameras": [
     {
       "name": "pemuda-approach",
       "position": [
-        94,
-        48,
-        116
+        84,
+        46,
+        132
       ],
       "lookAt": [
         0,
-        9,
-        8
+        10,
+        12
       ],
       "fov": 49
     },
@@ -317,26 +296,26 @@
     {
       "name": "public-concourse",
       "position": [
-        18,
-        6.7,
-        87
+        -26,
+        2.2,
+        103
       ],
       "lookAt": [
-        0,
-        10,
-        39
+        -3,
+        13,
+        50
       ],
-      "fov": 70
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 11166,
-    "vertices": 24390,
+    "triangles": 17019,
+    "vertices": 36957,
     "materials": 7,
-    "bytes": 1015940,
-    "sha256": "sha256:a710a92290af3d5ba9f87af8c3a978c6f6b87c8837b456cf1bc2adadb68bce45"
+    "bytes": 1538588,
+    "sha256": "sha256:5ca6eb85f6abe90d1433f7a28f495864db63ee586edae4bab3a8c015ee6288ff"
   }
 }

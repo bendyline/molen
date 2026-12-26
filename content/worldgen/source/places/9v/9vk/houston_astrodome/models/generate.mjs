@@ -33,6 +33,8 @@ const {
   heading,
   headingBasis,
   brief,
+  origin,
+  placementNote,
   facts,
   limits,
   cameras,
@@ -74,7 +76,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] < 0, 'the foundation reaches below the arcade floor');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -115,21 +117,21 @@ await json('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    origin,
   },
   geometrySource:
-    'Original deterministic exterior based on the published dimensions and credited views.',
+    'Original deterministic exterior from the mapped outline, published dimensions and public-domain photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
     source: mapSource,
-    note: headingBasis,
+    note: placementNote,
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -143,6 +145,7 @@ await json('spec.json', {
         .map(({ name, export: fn, errorMeters }) => [name, { export: fn, errorMeters, surfaces }]),
     ),
   },
+  mediumFiContext: { scale: 2.4 },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: limits,

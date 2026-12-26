@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_northwest_inner_building",
+  "inputHash": "sha256:9e1716031e457102eaa9b23c0b0e2d430374f63b0610f89eb5b3a9cdafe4b4e8",
+  "sourceHash": "sha256:f5d8e1374d99cbd5cc33aaed33dd92ba66c3c47a66bce08fa4e595b5d6d551e5",
+  "runtimeHash": "sha256:33f8fa98272a669ba73f853449f6b72181aa31f2525736ef5d859832bf97bb51",
+  "placementHash": "sha256:cc19310a23f1dc86d1136478a7736fa36f0079e17a11a8ea4582754442754af2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-northwest-inner-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-northwest-inner-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -76.2,
+    "baseElevation": 9.93,
+    "groundAtAnchor": 9.93,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 269,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.321,
+      "modelOutsideMapped": 0.54,
+      "centroidOffsetM": 6.4,
+      "buildings": [
+        {
+          "osm": "way/1236637607",
+          "id": 35185608726439,
+          "areaM2": 237,
+          "covered": 0.52
+        },
+        {
+          "osm": "way/1235550051",
+          "id": 35185607638883,
+          "areaM2": 584,
+          "covered": 0.11
+        },
+        {
+          "osm": "way/1235550052",
+          "id": 35185607638884,
+          "areaM2": 524,
+          "covered": 0.1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.7,
+      "gapP95": -1.65,
+      "gapMax": -1.65,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.93,
+      "groundAtAnchor": 9.93,
+      "gapP50": -1.7,
+      "gapMax": -1.65,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The building stands across the mapped way/1236637607 with its centre 6.4 m to the west, so it covers 52% of it; the record now takes that mapped building away. The rest of the model lies over two mapped buildings, way/1235550051 and way/1235550052, which the records of the northwest central building and the pavilion 2 western low building remove. Its base is 1.65 m or more in the ground on both terrains and the north sill 0.26 m above it. The height is now fixed at 9.93 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.05 to 0.05 m, largest gap -1.65 m)."
+}

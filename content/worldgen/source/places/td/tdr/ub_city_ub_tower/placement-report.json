@@ -1,0 +1,131 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ub_city_ub_tower",
+  "inputHash": "sha256:ed01ff3b18505faec27f7dfa69f31a057e80dc5f3e64e56dbf32caab49f51d66",
+  "sourceHash": "sha256:e2b784e1c8c096bcb8205e9a54b1b25b7bded239fec77b5e628523b47566103b",
+  "runtimeHash": "sha256:8a8d0c1bcd52a7c921f9f0cd9e58f940371b7433fec554e6bd9cdc5e5e35bba7",
+  "placementHash": "sha256:afd902e2b7bc20d10b66ea9e260c9ffcf0794c41b29466a66616f4e33fc490d4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bengaluru.ub.city.ub.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bengaluru.ub.city.ub.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -21.7,
+    "baseElevation": 907.35,
+    "groundAtAnchor": 911.59,
+    "siteGrades": [
+      "UB Tower plaza viaduct south toe"
+    ],
+    "planM2": 3448,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.838,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 9.4,
+      "buildings": [
+        {
+          "osm": "way/372861582",
+          "id": 35184744950414,
+          "areaM2": 2890,
+          "covered": 1
+        },
+        {
+          "osm": "way/340236135",
+          "id": 35184712324967,
+          "areaM2": 565,
+          "covered": 1
+        },
+        {
+          "osm": "way/372861575",
+          "id": 35184744950407,
+          "areaM2": 393,
+          "covered": 1
+        },
+        {
+          "osm": "way/372861579",
+          "id": 35184744950411,
+          "areaM2": 234,
+          "covered": 1
+        },
+        {
+          "osm": "way/372861576",
+          "id": 35184744950408,
+          "areaM2": 94,
+          "covered": 1
+        },
+        {
+          "osm": "way/372861574",
+          "id": 35184744950406,
+          "areaM2": 40,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184514410358,
+        "osm": "way/142321526",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184514410359,
+        "osm": "way/142321527",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35184485375918,
+        "osm": "way/113287086",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 60
+      },
+      {
+        "id": 35184514410358,
+        "osm": "way/142321526",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.64,
+      "gapP95": 2.33,
+      "gapMax": 3.08,
+      "zeroMin": -7.66,
+      "zeroP50": -3.25,
+      "zeroMax": -0.74,
+      "floatingRimShare": 0.24
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 907.35,
+      "groundAtAnchor": 910.13,
+      "gapP50": -0.79,
+      "gapMax": 4.55,
+      "zeroMin": -6.36,
+      "zeroP50": -2.3,
+      "zeroMax": -0.65,
+      "floatingRimShare": 0.27
+    }
+  },
+  "notes": "The round terrace covers its mapped outline and the tower stands on the mapped square shaft at the mapped angle, with no generic mapped building left inside. The terrace foot is below ground all round; only the raised viaduct deck stands clear of the terrain, by up to 3.1 m on the planet terrain, and it runs along the mapped service roads down to its graded toe."
+}

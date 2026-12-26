@@ -4,6 +4,8 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { box, prism } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
@@ -29,7 +31,7 @@ export const surfaces = {
     localRef: 'palette:#d0dce0',
     name: 'Silvery curved glazing',
     alphaMode: 'BLEND',
-    baseColorFactor: [0.95, 0.98, 1, 0.73],
+    baseColorFactor: [0.95, 0.98, 1, 0.66],
     roughness: 0.27,
     metallic: 0.14,
     doubleSided: true,
@@ -39,7 +41,7 @@ export const surfaces = {
     localRef: 'palette:#e2e8e8',
     name: 'Pale fritted sail glazing',
     alphaMode: 'BLEND',
-    baseColorFactor: [0.96, 0.98, 1, 0.87],
+    baseColorFactor: [0.96, 0.98, 1, 0.74],
     roughness: 0.33,
     metallic: 0.22,
     doubleSided: true,
@@ -64,60 +66,35 @@ const skylight = rgb('455657');
 const doorGlass = rgb('7b8c8f');
 const glassTints = ['ccd8db', 'cbd5d7', 'beccd5', 'd0d9d7'].map(rgb);
 
+/**
+ * The three roof sails are read off the IGN LiDAR HD surface model: rows of [x, height, z] triples from
+ * the low outer edge to the crest. The nine sails under them are drawn from a foot, a fold and a rim,
+ * whose rims follow the same survey where it sees them.
+ */
 const sails = [
-  // east roof
+  // east roof: from the garden edge up to the crest over the avenue
   [
-    [
-      [20.7, 10, 29.5],
-      [52.4, 13, 26.5],
-      [68.8, 11, 21.1],
-    ],
-    [
-      [17.5, 28, 12.6],
-      [46.9, 31, 11.5],
-      [79.6, 29, 11.0],
-    ],
-    [
-      [15.8, 36, -6.8],
-      [49.0, 46, -14.9],
-      [68.7, 40, -10.7],
-    ],
+    [15, 29.9, -7.5, 21.4, 31.9, -10, 28.7, 33.4, -12.3, 36.9, 34, -14.1, 46.1, 33.9, -14.9, 54.9, 34, -14.1, 63, 34.6, -11.9, 70.5, 36.2, -8],
+    [16.3, 33.7, -0.1, 23.2, 35.8, -2.3, 30.8, 37, -4.5, 39, 37.5, -6.6, 48, 37.4, -7.8, 56.5, 37.4, -8, 64.4, 37.4, -7.3, 71.6, 36.9, -5.4],
+    [17.6, 36.9, 7.3, 25, 38.5, 5.4, 32.9, 39.8, 3.2, 41.1, 40.7, 1, 49.9, 40.6, -0.8, 58.1, 40.3, -1.9, 65.8, 39.6, -2.6, 72.7, 38.8, -2.8],
+    [18.9, 39, 14.7, 26.8, 40.9, 13.1, 35, 42.5, 11, 43.3, 43.7, 8.6, 51.7, 43.9, 6.2, 59.7, 43.1, 4.2, 67.2, 41.8, 2.1, 73.8, 40.4, -0.2],
+    [20.2, 37.7, 22.1, 28.6, 41.1, 20.7, 37.1, 44.3, 18.7, 45.4, 46.5, 16.2, 53.6, 47, 13.2, 61.4, 46, 10.3, 68.5, 43.9, 6.8, 74.9, 41.1, 2.4],
+    [21.5, 32.6, 29.5, 30.4, 34.2, 28.4, 39.1, 35.8, 26.5, 47.6, 37.5, 23.8, 55.4, 39.5, 20.2, 63, 41.4, 16.4, 69.9, 42.6, 11.4, 76, 41.5, 5],
   ],
   // central roof
   [
-    [
-      [-41.4, 6, -17.3],
-      [-23.8, 12, 5.2],
-      [-10.2, 14, 7.2],
-    ],
-    [
-      [-33.3, 18, -24.3],
-      [-13.4, 31, -7.9],
-      [2.0, 29, -10.8],
-    ],
-    [
-      [-21.6, 28, -40.1],
-      [-4.2, 34, -27.9],
-      [12.0, 28, -16.8],
-    ],
+    [-21.5, 20.8, -37, -15.2, 23.5, -33.7, -9, 25, -30.2, -3, 25.9, -26.3, 2.2, 26.8, -22.2, 7, 27.9, -18],
+    [-25.8, 27.7, -32.4, -19.8, 27.5, -28.3, -14, 28.9, -24.1, -8.4, 30.2, -19.9, -4, 31.4, -16, -0.5, 31.6, -12.4],
+    [-30, 28.5, -27.8, -24.5, 30.2, -22.8, -19, 31.6, -18, -13.8, 32.7, -13.5, -8.9, 33.4, -9.1, -5.5, 32.7, -6],
+    [-34.3, 30.2, -23.1, -29.1, 31.4, -17.4, -24, 32.3, -11.9, -19.1, 32.9, -7.1, -14.4, 32.7, -2.5, -11, 31.6, 0.9],
+    [-38.5, 30.3, -18.5, -33.7, 31.4, -11.9, -29, 31.8, -5.8, -24.5, 31.4, -0.7, -20, 30.3, 4, -15.5, 28.6, 8.5],
   ],
   // west roof
   [
-    [
-      [-54.5, 5, -29.5],
-      [-50.4, 7, -18.6],
-      [-34.1, 13, -22.8],
-    ],
-    [
-      [-56.9, 17, -41.3],
-      [-44.9, 25, -36.5],
-      [-25.8, 23, -30.0],
-    ],
-    [
-      [-55.6, 28, -50.6],
-      [-42.6, 35, -49.2],
-      [-23.0, 25, -36.8],
-    ],
+    [-58.5, 5.8, -36, -56, 8.7, -44.5, -49, 7.6, -49.5, -40, 11, -47, -32.5, 19.5, -40.5, -26.5, 25.4, -35.5],
+    [-55.8, 16.3, -29.8, -53.2, 15.9, -36.7, -47, 16.8, -41.5, -39.2, 18.9, -41, -32.3, 23.1, -37.5, -26.7, 26.2, -34.8],
+    [-53.2, 23.2, -23.7, -50.3, 23.2, -28.8, -45, 24.6, -33.5, -38.3, 25.6, -35, -32.2, 26.6, -34.5, -26.8, 27.2, -34.2],
+    [-50.5, 26.9, -17.5, -47.5, 30.2, -21, -43, 31.7, -25.5, -37.5, 31.9, -29, -32, 30.1, -31.5, -27, 27.8, -33.5],
   ],
   // west street sail
   [
@@ -127,14 +104,14 @@ const sails = [
       [-40.4, 6, -4.7],
     ],
     [
-      [-58.7, 11, -28.8],
-      [-55.1, 19, -10.5],
-      [-39.7, 15, 3.7],
+      [-58.7, 9, -28.8],
+      [-53.5, 14, -10.5],
+      [-41, 16, 3],
     ],
     [
-      [-57.2, 21, -34.5],
-      [-49.6, 27, -17.7],
-      [-32.7, 22, -4.5],
+      [-58, 16.5, -29.5],
+      [-50.2, 25.4, -9.5],
+      [-38.4, 28.6, 5],
     ],
   ],
   // west street lower sail
@@ -145,14 +122,14 @@ const sails = [
       [-18.7, 4, 20.0],
     ],
     [
-      [-42.8, 8, 0.3],
-      [-31.9, 15, 13.6],
-      [-15.3, 10, 24.6],
+      [-41, 9, 1],
+      [-31, 12, 13],
+      [-18.4, 12, 23.8],
     ],
     [
-      [-39.5, 15, -7.7],
-      [-26.6, 24, 5.7],
-      [-13.7, 16, 16.7],
+      [-38, 19.6, 5.4],
+      [-28, 21.6, 14.2],
+      [-18.8, 24, 22.6],
     ],
   ],
   // street entrance blade
@@ -163,14 +140,14 @@ const sails = [
       [-5.0, 2.5, 30.6],
     ],
     [
-      [-8.1, 14, 11.2],
-      [-3.9, 15.5, 22.1],
-      [-3.2, 9, 30.5],
+      [-8.1, 14, 13],
+      [-4.5, 15.5, 23],
+      [-3.2, 14, 31],
     ],
     [
-      [-11.1, 29, 4.5],
-      [-4.5, 28, 13.2],
-      [1.6, 15, 23.4],
+      [-9, 25.2, 15],
+      [-5, 25.8, 24],
+      [-1.6, 25.6, 31],
     ],
   ],
   // east street sail
@@ -182,31 +159,31 @@ const sails = [
     ],
     [
       [19.5, 14, 27.6],
-      [40.1, 21, 29.3],
+      [40.1, 20, 29.3],
       [59.0, 19, 27.8],
     ],
     [
-      [18.3, 21, 7.2],
-      [36.2, 32, 16.9],
-      [61.9, 29, 17.9],
+      [20.6, 31.4, 27],
+      [38, 35, 25.6],
+      [57.5, 37.6, 18.6],
     ],
   ],
   // far east sail
   [
     [
-      [63.6, -1, 16.7],
-      [73.4, -2.5, 14.8],
-      [79.1, 6, 10.0],
+      [62, 0, 17],
+      [66, -2.5, 15],
+      [72, 6, 10],
     ],
     [
-      [71.1, 12, 28.0],
-      [79.3, 21, 25.0],
-      [80.8, 24, 14.2],
+      [57, 17, 27],
+      [64, 16, 24],
+      [73, 17, 17],
     ],
     [
-      [61.0, 32, 12.1],
-      [76.2, 39, 7.8],
-      [77.0, 36, 3.6],
+      [47, 31, 28.6],
+      [60, 32.4, 29.4],
+      [71.5, 29.5, 27.6],
     ],
   ],
   // west garden sail
@@ -217,14 +194,14 @@ const sails = [
       [-35.5, 3, -32.1],
     ],
     [
-      [-53.9, 12, -46.8],
-      [-41.6, 19, -45.2],
-      [-28.1, 18, -36.0],
+      [-55.5, 3.6, -41.6],
+      [-42, 5.5, -43],
+      [-30, 12, -34],
     ],
     [
-      [-48.7, 24, -47.8],
-      [-37.3, 32, -42.1],
-      [-25.4, 24, -32.0],
+      [-57, 7.2, -41.5],
+      [-43.4, 8.6, -47.4],
+      [-29, 21.8, -37.4],
     ],
   ],
   // middle west garden sail
@@ -235,14 +212,14 @@ const sails = [
       [-15.5, 2, -19.8],
     ],
     [
-      [-35.2, 12, -34.6],
-      [-26.8, 23, -28.7],
-      [-11.6, 17, -21.2],
+      [-33, 11, -33.5],
+      [-25, 12, -30],
+      [-11, 14, -23],
     ],
     [
-      [-28.5, 21, -38.5],
-      [-18.6, 31, -33.3],
-      [-5.2, 25, -23.9],
+      [-29, 20.6, -36.5],
+      [-19.4, 20.4, -35.2],
+      [-6, 24.2, -27.8],
     ],
   ],
   // middle east garden sail
@@ -253,14 +230,14 @@ const sails = [
       [33.4, 4, -7.8],
     ],
     [
-      [8.8, 13, -20.2],
-      [25.6, 19, -18.1],
-      [39.8, 17, -12.9],
+      [9.5, 11, -19],
+      [24, 12, -16.5],
+      [38, 15, -12.5],
     ],
     [
-      [11.9, 22, -20.8],
-      [25.2, 32, -16.7],
-      [40.3, 31, -8.8],
+      [10.5, 18.6, -19.8],
+      [22, 19.6, -18.8],
+      [36, 28, -14.4],
     ],
   ],
   // east garden sail
@@ -271,14 +248,14 @@ const sails = [
       [66.1, 0.15, 2.7],
     ],
     [
-      [30.0, 17, -15.2],
-      [53.1, 22, -10.8],
+      [32, 16, -14],
+      [53, 20, -11.8],
       [70.1, 17, -7.3],
     ],
     [
-      [37.5, 25, -16.7],
-      [54.9, 35, -16.0],
-      [69.6, 30, -7.3],
+      [36, 33.4, -13.8],
+      [54.9, 33.6, -13.9],
+      [69.8, 35.8, -7.8],
     ],
   ],
 ];
@@ -315,12 +292,12 @@ const masses = [
   // westLightWell
   [
     [
-      [-34.7, 22, -13.1],
-      [-28.8, 26, -9.5],
-      [-26.1, 26, -1.2],
-      [-30.1, 23, 4.0],
-      [-39.1, 23, 0.3],
-      [-41.9, 24, -6.2],
+      [-37.6, 30, -12.2],
+      [-30.6, 31.6, -9.6],
+      [-27.6, 29.4, -1.4],
+      [-29.4, 28, 4.4],
+      [-37.2, 28, 3.6],
+      [-40.4, 29, -4.8],
     ],
     7.2,
     [1.8, 1.7],
@@ -344,12 +321,12 @@ const masses = [
   // centreLightWell
   [
     [
-      [0.2, 23, -11.4],
-      [7.3, 24, -7.2],
-      [9.6, 22, 2.5],
-      [1.2, 21, 11.2],
-      [-8.1, 21, 5.5],
-      [-7.0, 22, -2.4],
+      [-3.6, 32.6, -7.4],
+      [4.4, 31, -9.4],
+      [8.8, 32, -3.4],
+      [7.6, 33, 5.4],
+      [1, 33.2, 8],
+      [-4.2, 33, 2.6],
     ],
     9.5,
     [0.5, -0.8],
@@ -358,16 +335,32 @@ const masses = [
   // eastLightWell
   [
     [
-      [7.7, 24, 10.1],
-      [18.1, 27, 11.3],
-      [20.6, 23, 20.4],
-      [13.8, 23, 27.6],
-      [2.5, 21, 29.0],
-      [-0.3, 23, 21.1],
+      [8.6, 31.6, 12.6],
+      [15.6, 31, 14.2],
+      [16.2, 32, 21],
+      [12.8, 32.2, 28],
+      [4.2, 32.6, 29],
+      [2.6, 31.6, 23.4],
     ],
     0.1,
-    [-1.1, -3.6],
+    [-0.6, -1.2],
     true,
+  ],
+  // middle terrace, the open deck between the sails
+  [
+    [
+      [-12.6, 23.2, 3.4],
+      [-6.8, 23.2, -9.6],
+      [4.2, 23.2, -16.2],
+      [13.2, 23.2, -13.4],
+      [17.4, 23.2, 1.6],
+      [15.8, 23.2, 14.6],
+      [2.6, 23.2, 20.2],
+      [-8.2, 23.2, 15.8],
+    ],
+    0.19,
+    [0.8, -0.8],
+    false,
   ],
   // eastIceberg
   [
@@ -429,14 +422,40 @@ function arch([a, mid, b], t) {
   );
 }
 
+/** A smooth surface through the surveyed heights, by Catmull-Rom splines along and across. */
+function surveyed(rows, u, v) {
+  const spline = (a, b, c, d, t) =>
+    a.map(
+      (p, i) =>
+        b[i] +
+        0.5 *
+          t *
+          (c[i] - p + t * (2 * p - 5 * b[i] + 4 * c[i] - d[i] + t * (3 * (b[i] - c[i]) + d[i] - p))),
+    );
+  const at = (list, t) => {
+    const k = Math.min(list.length - 1.000001, t * (list.length - 1));
+    const i = Math.floor(k);
+    const pick = (n) => list[Math.max(0, Math.min(list.length - 1, n))];
+    return spline(pick(i - 1), pick(i), pick(i + 1), pick(i + 2), k - i);
+  };
+  const across = rows.map((row) =>
+    at(
+      Array.from({ length: row.length / 3 }, (_, i) => row.slice(3 * i, 3 * i + 3)),
+      u,
+    ),
+  );
+  return at(across, v);
+}
+
 function sail(out, detail, rows, index) {
   const [across, rising] = [
     [4, 4],
     [5, 4],
     [10, 8],
-    [17, 14],
+    [18, 14],
   ][detail];
   function point(u, v) {
+    if (index < 3) return surveyed(rows, u, v);
     const [foot, fold, rim] = rows.map((row) => arch(row, u));
     const left = v <= 0.5;
     const t = left ? 2 * v : 2 * v - 1;
@@ -478,14 +497,18 @@ function sail(out, detail, rows, index) {
       beam(out, 'timber', sheet[j][i], sheet[j + 1][i], 0.36, 0.52, wood);
     }
   }
-  for (const u of [0.22, 0.74]) {
-    const join = point(u, 0.72);
-    const foot = point(u, 0.1);
-    const hinge = [
-      foot[0] + (index < 3 ? 3.1 : -1.4),
-      Math.max(-3.3, foot[1] - 3.9),
-      foot[2] + (index >= 8 ? 3.3 : -3.5),
-    ];
+  const roof = index < 3;
+  for (const u of roof && detail === 3 ? [0.18, 0.42, 0.66, 0.88] : [0.22, 0.74]) {
+    const join = point(u, roof ? 0.86 : 0.72);
+    const foot = point(u, roof ? 0.45 : 0.1);
+    // The struts of the roof sails stand on the galleries below, the others beside their foot.
+    const hinge = roof
+      ? [foot[0], 20.5, foot[2]]
+      : [
+          foot[0] - 1.4,
+          Math.max(-3.3, foot[1] - 3.9),
+          foot[2] + (index >= 8 ? 3.3 : -3.5),
+        ];
     beam(out, 'metal', hinge, join, 0.31, 0.44, column);
     if (detail >= 2) {
       const branch = [hinge[0] - 1.55, hinge[1], hinge[2] + 2.8];
@@ -512,10 +535,8 @@ function gallery(out, detail, points, bottom, footOffset, lightWell) {
     if (lightWell) {
       face(out, 'wall', a, inner(a), inner(b), b, ivory);
       triangle(out, 'window', center, inner(b), inner(a), skylight);
-      continue;
-    }
-    triangle(out, 'wall', center, b, a, ivory);
-    if (detail < 2) continue;
+    } else triangle(out, 'wall', center, b, a, ivory);
+    if (detail < (lightWell ? 3 : 2)) continue;
     for (const t of [0.28, 0.49, 0.7]) {
       const p = between(foot(a), a, t),
         q = between(foot(b), b, t);
@@ -590,23 +611,32 @@ function cascade(out, detail) {
     y - 0.04 * Math.sin(Math.PI * t),
     near + (far - near) * t,
   ];
-  for (let i = 1; i < cascadeStations.length; i++) {
-    const a = cascadeStations[i - 1],
-      b = cascadeStations[i];
-    face(out, 'chute', row(a, 0), row(a, 1), row(b, 1), row(b, 0), wetSlate[i % 3]);
-    if (detail >= 2) {
-      const lip = between(a, b, 0.97);
-      const crest = (station, t) => row(station, t).map((v, j) => (j === 1 ? v + 0.024 : v));
-      face(
-        out,
-        'chute',
-        crest(lip, 0.025),
-        crest(lip, 0.975),
-        crest(b, 0.975),
-        crest(b, 0.025),
-        rgb('737b80'),
-      );
+  if (detail < 2) {
+    for (let i = 1; i < cascadeStations.length; i++) {
+      const a = cascadeStations[i - 1],
+        b = cascadeStations[i];
+      face(out, 'chute', row(a, 0), row(a, 1), row(b, 1), row(b, 0), wetSlate[i % 3]);
     }
+    return;
+  }
+  // Wide slate treads, the water breaking white over every lip.
+  const treads = detail === 3 ? 28 : 14;
+  const station = (t) => {
+    const k = Math.min(cascadeStations.length - 1.000001, t * (cascadeStations.length - 1));
+    const i = Math.floor(k);
+    return between(cascadeStations[i], cascadeStations[i + 1], k - i);
+  };
+  for (let i = 0; i < treads; i++) {
+    const a = station(i / treads);
+    const b = station((i + 1) / treads);
+    const low = (s, y) => [s[0], y, s[2], s[3]];
+    const [near, far] = [low(a, a[1]), low(b, a[1])];
+    face(out, 'chute', row(near, 0), row(near, 1), row(far, 1), row(far, 0), wetSlate[i % 3]);
+    face(out, 'chute', row(far, 0), row(far, 1), row(b, 1), row(b, 0), rgb('363c40'));
+    const lip = low(b, b[1] + 0.03);
+    const edge = [b[0] + 0.32, b[1] + 0.03, b[2], b[3]];
+    const [from, to] = [0.04 + 0.11 * (i % 4), 0.62 + 0.09 * ((i * 3) % 5)];
+    face(out, 'chute', row(lip, from), row(lip, to), row(edge, to), row(edge, from), rgb('b9c4ca'));
   }
 }
 
@@ -817,7 +847,16 @@ function museum(out, detail) {
   for (let i = 0; i < sails.length; i++) sail(out, detail, sails[i], i);
 }
 
-export const buildSkyline = (out) => museum(out, 0);
-export const buildDistrict = (out) => museum(out, 1);
-export const buildStreet = (out) => museum(out, 2);
-export const buildCloseup = (out) => museum(out, 3);
+const made = (detail) =>
+  layered(
+    outward((out) => museum(out, detail), {
+      open: ['clear', 'frit'],
+      grade: -7,
+      ...(detail ? {} : { maxTriangles: 1000 }),
+    }),
+    { over: ['paving', 'chute', 'wall', 'metal', 'timber', 'window'], grade: -6 },
+  );
+export const buildSkyline = made(0);
+export const buildDistrict = made(1);
+export const buildStreet = made(2);
+export const buildCloseup = made(3);

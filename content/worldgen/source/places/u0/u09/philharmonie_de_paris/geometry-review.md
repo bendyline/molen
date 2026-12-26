@@ -1,16 +1,17 @@
 # Philharmonie de Paris geometry review
 
-Reviewed December 11, 2026. The IGN orthophoto locates the concert hall on the north–south footprint and the aluminium screen along its southern ridge. IGN BD TOPO places the screen at 100.8 m NGF, the highest recorded roof folds at 86.6 m NGF and the upper arrival platform at 63.1 m NGF. The operator gives nominal heights of 52 m for the building and 37 m for the belvédère. Five [settled native views](native-placement-review.json) verified the screen, park-level glazing, sunlit north roof folds and the separate stair and triangular ramp to the upper entry.
+Reviewed December 24, 2026. The earlier model showed the south screen as a panel on two legs with an open space below. Open photographs show one continuous folded wall that stands on the raised forecourt, so the recipe was written again.
+
+- Roof: 44 corners and 62 plates fitted to the IGN LiDAR HD surface grid (0.5 m), median error 0.16 m, nine tenths within 0.66 m.
+- Screen: the top edges follow the LiDAR grid, 47.4 m at the west tip and 52 m toward the east end above the 51.3 m NGF datum.
+- South front: creases, ledge, opening and forecourt edge were measured in an open photograph of July 2026 with a camera solved from five known points; its errors reach about 20 of 1,280 pixels, roughly 2 m at the wall.
+- East side: estimated, see the open review.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 382 |
-| District | 1,482 |
-| Street | 3,532 |
-| Closeup | 7,500 |
+| Skyline | 495 |
+| District | 1,537 |
+| Street | 6,443 |
+| Closeup | 19,157 |
 
-Low levels carry the diagonal ridge, tiered park-facing folds and both public approaches. Close levels add varied neutral aluminium facets, dark recessed glazing, stair treads and parapet rails. The authored angular subdivisions stand in for the fine cast bird-shaped cladding. Each runtime level uses shared architectural material bindings and the model reproduces byte-for-byte.
-
-The exact placement replaces the two archived level-15 fragments of mapped venue way 21502894. Nearby park follies, Cité de la Musique, paths and traffic lanes remain present. The sampled terrain and the visible ramp, stair and door joins are recorded in the placement review.
-
-Master hash `sha256:22aeb5e42de7dd6ae8d0dc489eb1e448c6bb5da3d5c9679535d4d058f1b0372f`.
+Every level keeps the folded roof, the screen with its narrow light plate, the ledge, the steel folds, the forecourt, the steps and the ramp. Birds appear from the district level on, and grow smaller and denser toward the near levels.

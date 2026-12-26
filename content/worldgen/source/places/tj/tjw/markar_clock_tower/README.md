@@ -20,4 +20,6 @@ Complete independent tower and intrinsic base/roof/clock/inscription exterior on
 
 Every image/figure/video unused. Questionable underlying authorship/release and attribution-only photos excluded without questions or source repairs. Primary written historian/museum facts only; no photographic fidelity claimed.
 
+The stepped plinth includes a plain 0.70 m lower footing extension to meet the drawn terrain at the supported Economy level. The underlying approach grade is approximate. The upper plinth courses and architectural exterior keep their original dimensions.
+
 Build: `node content/worldgen/source/places/tj/tjw/markar_clock_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 5868 triangles; 6 materials; no embedded photographs.

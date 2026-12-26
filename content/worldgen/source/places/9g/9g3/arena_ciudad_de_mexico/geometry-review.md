@@ -1,5 +1,9 @@
 # Arena Ciudad de México geometry review
 
+## Rebuilt from open street photographs · 2026-12-24
+
+The box now slopes: the front edge stands at the published 45 m, the roof falls to about 39.5 m at the rear step, and the foot falls from 19.3 m to about 12 m. The screen covers the front and only the first 25 m of the two long sides. The panel pattern, the light rear part, the set-back glass, the balcony and the beams under the overhang follow the photographs in the [open review](reference-rights/open-review.md). The ground is level at the 2,243.0 m site grade: the foot of the glass stands 3 m above it on all sides, and the Rosario landing at the rear has the same height and a plain stair. The older sections below describe earlier versions of the model.
+
 ## Native model and placement · 2026-12-10
 
 OpenStreetMap way 284698840 establishes the stepped rectangular envelope; the pale low-pitched roof is a generic choice for an arena of this type. The signed +Z axis faces the dark screen above the glazed Avenida de las Granjas entrance. KMD’s photographs show the patterned silver side and recessed teal-gray glass. The venue appears in the preview with its exterior screen unlit.

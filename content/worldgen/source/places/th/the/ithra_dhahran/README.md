@@ -1,5 +1,7 @@
 # King Abdulaziz Center for World Culture
 
-A tall leaning pebble over the auditorium, Great Hall and library, with the suspended Keystone completing the joint silhouette. Suggest close-following stainless tubes with slate-gray reflective cladding, low-frequency striation and occasional blue-black glazing between volumes.
+The King Abdulaziz Center for World Culture (Ithra) in Dhahran: five rounded volumes clad in steel tubes, among them a 90 m tower. The model shows the five volumes without the garden and plaza.
 
-Model +Z shows the tower-left approach composition. Anchor uses a mapped component of the multi-part complex. The combined footprint origin and signed approach heading require site registration. Pending native viewer footprint, terrain contact and overlap review.
+Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/th/the/ithra_dhahran/models/generate.mjs`; add `--check` to compare.

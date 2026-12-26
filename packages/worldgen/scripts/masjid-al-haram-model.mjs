@@ -349,7 +349,7 @@ function facade(face, r, floor, height, d, inward = false) {
           floor + 0.8 + ((j + 1) * (height - 0.8)) / rows,
           d,
           'wall',
-          (i + k) % [1, 1, 6, 4, 4][d] === 0,
+          (i + k) % [1, 1, 8, 4, 5][d] === 0,
         );
   }
 }
@@ -368,6 +368,77 @@ function hall(face, p, floor, height, d, decorate = true) {
     sides(face, r, floor + height - 0.65, floor + height + 0.5, 'trim');
     for (const h of holes)
       sides(face, h, floor + height - 0.65, floor + height + 0.5, 'trim', true);
+  }
+}
+/**
+ * The covered bridges between the wings: level boxes of the halls' own stone, their ends inside the
+ * walls they join. Corners run along the first hall's wall and back along the second's.
+ */
+function linkBridges(face, d) {
+  for (const { corners, bottom, top, rows } of rec.links.bridges) {
+    // The short links between the inner wings do not show from far away.
+    if (d === 0 && rows === 1) continue;
+    const [a0, a1, b1, b0] = corners,
+      into = (p, q) => {
+        const n = Math.hypot(p[0] - q[0], p[1] - q[1]);
+        return p.map((v, k) => v + ((v - q[k]) / n) * 2.5);
+      },
+      r = [into(a0, b0), into(a1, b1), into(b1, a1), into(b0, a0)],
+      s = sign(r);
+    cap(face, r, top, 'roof');
+    for (const t of [
+      [0, 1, 2],
+      [0, 2, 3],
+    ])
+      face(
+        'wall',
+        t.map((k) => at(r[k], bottom)),
+        [0, -1, 0],
+      );
+    for (const [p, q] of [
+      [r[1], r[2]],
+      [r[3], r[0]],
+    ]) {
+      const n = [(q[1] - p[1]) * s, 0, (p[0] - q[0]) * s];
+      // From the street level on the window panels bring their own wall.
+      if (d <= 1) face('wall', [at(p, bottom), at(q, bottom), at(q, top), at(p, top)], n);
+      if (d === 0) continue;
+      if (d >= 3)
+        face(
+          'trim',
+          [at(p, top - 0.65), at(q, top - 0.65), at(q, top), at(p, top)].map((v) => [
+            v[0] + (n[0] / Math.hypot(n[0], n[2])) * 0.05,
+            v[1],
+            v[2] + (n[2] / Math.hypot(n[0], n[2])) * 0.05,
+          ]),
+          n,
+        );
+      const length = Math.hypot(q[0] - p[0], q[1] - p[1]),
+        count = d === 1 ? 1 : Math.max(1, Math.round((length - 2) / (d === 2 ? 22 : 7.5))),
+        // The window panels want their wall on the left of the way they run.
+        [from, to] = s > 0 ? [q, p] : [p, q];
+      for (let k = 0; k < count; k++)
+        for (let j = 0; j < rows; j++) {
+          const low = bottom + (j * (top - bottom)) / rows,
+            high = bottom + ((j + 1) * (top - bottom)) / rows,
+            step = (t) => mix(from, to, (1 + ((length - 2) * t) / count) / length);
+          if (d === 1) {
+            const w = mix(from, to, 5 / length),
+              e = mix(from, to, 1 - 5 / length),
+              m = (low + high) / 2,
+              o = [(n[0] / Math.hypot(n[0], n[2])) * 0.08, (n[2] / Math.hypot(n[0], n[2])) * 0.08];
+            face(
+              'glass',
+              [at(w, m - 1.3), at(e, m - 1.3), at(e, m + 1.3), at(w, m + 1.3)].map((v) => [
+                v[0] + o[0],
+                v[1],
+                v[2] + o[1],
+              ]),
+              n,
+            );
+          } else archPanel(face, step(k), step(k + 1), low, high, d, 'wall', false);
+        }
+    }
   }
 }
 function campus(face, d) {
@@ -772,6 +843,8 @@ function build(target, d) {
     },
     face = writer(out, d);
   campus(face, d);
+  // Drawn past the tessellation above: whole faces are enough for plain boxes.
+  linkBridges(writer(target, d), d);
   minarets(face, d);
   kaaba(face, d);
 }
@@ -823,5 +896,7 @@ export const masjidHaramStudy = {
     cam('central-expansion-domes-and-minarets', [0, 215, 360], [0, 42, -50]),
     cam('outer-expansion-and-terraces', [-700, 310, 190], [-220, 41, -15]),
     cam('roof-and-signed-campus-plan', [0, 1280, 0.1], [0, 25, -20]),
+    cam('covered-bridges-to-the-outer-wing', [120, 85, 330], [-50, 18, 140]),
+    cam('short-links-to-the-old-mosque', [190, 32, 40], [108, -14, -48]),
   ],
 };

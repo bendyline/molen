@@ -370,7 +370,7 @@ function roof(out, detail) {
     if (i % 2 && i > 2 && i < bays.length - 3) {
       const t = along(v),
         P = (d, h, k) => { const p = at(v, d, h); return [p[0] + t[0] * k, p[1], p[2] + t[1] * k]; };
-      for (const k of [-0.04, 0.04]) face(out, 'detail', [P(-1.1, LOW + 0.15, k), P(1.1, LOW + 0.15, k), P(0, TOP - 0.85, k)], [t[0] * k, 0, t[1] * k], ['a8745a', '8d876f', 'b39262', '7d8b92'].map(rgb)[(i >> 1) % 4]);
+      for (const k of [-0.04, 0.04]) face(out, 'detail', [P(-0.9, LOW - 0.06, k), P(0.9, LOW - 0.06, k), P(0, LOW + 0.88, k)], [t[0] * k, 0, t[1] * k], ['96705a', '857d64', 'a3865f', '7a7263'].map(rgb)[(i >> 1) % 4]);
     }
     for (const s of [-1, 1]) beam(out, 'beam', at(v, s * (HALF - 0.1), 0.1), at(v, s * (HALF - 0.1), RAIL), 0.14, 0.14, POST);
   }

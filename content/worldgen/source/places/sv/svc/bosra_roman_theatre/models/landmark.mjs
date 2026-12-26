@@ -705,6 +705,10 @@ function stage(out, level) {
   }
 }
 
+// Walls go this far below the sampled ground, so they also reach the coarser terrain of the planet
+// release, which lies up to 0.9 m lower at the north-east and south-west towers.
+const FOOTING = 1.3;
+
 function bastion(out, tower, level, index) {
   const hull = tower.outline,
     top = tower.top;
@@ -720,7 +724,7 @@ function bastion(out, tower, level, index) {
     let ground = 10.05;
     for (const [k, p] of plans.entries())
       if (dist(hull[i], p) < 2.1 || dist(hull[j], p) < 2.1)
-        ground = Math.min(ground, footwallHeights[k] - 0.18);
+        ground = Math.min(ground, footwallHeights[k] - FOOTING + 0.27);
     if (ground < 10.05) {
       quad4(
         out,
@@ -878,7 +882,7 @@ function fort(out, level) {
     const next = (i + 1) % plans.length,
       b = plans[next];
     const F = wallFace(XZ(a), XZ(b)),
-      base = footwallHeights[i] - 0.45;
+      base = footwallHeights[i] - FOOTING;
     const c = tint(basal, 0.94 + 0.119 * tone(i, 2));
     if (i === entry.i) {
       const center = F.length * entry.t;

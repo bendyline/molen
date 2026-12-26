@@ -60,6 +60,9 @@ const surfaces = {
   window: { slot: 'window', localRef: 'palette:#feffff', roughness: 0.77, metallic: 0.03 },
   seats: { slot: 'trim', localRef: 'palette:#fffffd', roughness: 0.89, metallic: 0 },
 };
+// The wall below the concourse reaches under the service road on the west side: the open 1 m lidar
+// of the Environment Agency has that road at 5.9 to 6.0 m above sea level, 5.6 m below model zero.
+const WALL_FOOT = -6.2;
 const tau = Math.PI * 2;
 const up = [0, 1, 0];
 const as3 = ([x, z], y) => [x, y, z];
@@ -387,8 +390,8 @@ function exterior(out, rings, detail) {
   for (let i = 0; i < rings.length; i++) {
     const a = rings[i],
       b = rings[(i + 1) % rings.length];
-    const baseA = grade(roof(a, 0.89)) - 0.6;
-    const baseB = grade(roof(b, 0.89)) - 0.6;
+    const baseA = Math.min(grade(roof(a, 0.89)) - 0.6, WALL_FOOT);
+    const baseB = Math.min(grade(roof(b, 0.89)) - 0.6, WALL_FOOT);
     const endA = roof(a, 0.94),
       endB = roof(b, 0.94);
     const topA = roof(a, 0.992),
@@ -396,6 +399,9 @@ function exterior(out, rings, detail) {
     wall(out, 'wall', a, b, 0.87, baseA, d.concourseY, c.cement, compass(a), roof, baseB);
     band(out, 'foundation', a, b, 0.85, 0.997, d.concourseY, d.concourseY, c.apron);
     wall(out, 'wall', a, b, 0.997, d.concourseY - 0.48, d.concourseY + 0.22, c.edge, compass(a));
+    // Back wall of the open concourse: without it one looks under the stands across the whole bowl.
+    if (detail >= 1)
+      wall(out, 'wall', a, b, 0.87, d.concourseY, 11.6, c.film, compass(a));
     face(
       out,
       'wall',
@@ -626,10 +632,10 @@ function draw(out, detail) {
   boards(out, detail);
 }
 
-export const skyline = outward((out) => draw(out, 0), { grade: -4, maxTriangles: 1000 });
-export const district = outward((out) => draw(out, 1), { grade: -4, maxTriangles: 4000 });
-export const street = outward((out) => draw(out, 2), { grade: -4, maxTriangles: 16000 });
-export const closeup = outward((out) => draw(out, 3), { grade: -4, maxTriangles: 64000 });
+export const skyline = outward((out) => draw(out, 0), { grade: -4, bowl: true, maxTriangles: 1000 });
+export const district = outward((out) => draw(out, 1), { grade: -4, bowl: true, maxTriangles: 4000 });
+export const street = outward((out) => draw(out, 2), { grade: -4, bowl: true, maxTriangles: 16000 });
+export const closeup = outward((out) => draw(out, 3), { grade: -4, bowl: true, maxTriangles: 64000 });
 
 const id = plan.model,
   slug = id.replaceAll('_', '-');

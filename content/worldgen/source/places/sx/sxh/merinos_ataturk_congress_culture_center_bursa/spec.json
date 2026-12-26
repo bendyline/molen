@@ -9,21 +9,21 @@
     "longitude": 29.05053377,
     "latitude": 40.19946001
   },
-  "visualBrief": "Former Bursa fibre factory converted into public exhibition and museum space. Retain broad repeating grey industrial roof bays and warm low masonry beside a taller silver congress wing with a glazed curved foyer and cream columns.",
+  "visualBrief": "Former Bursa fibre factory reused for museums and events: low sawtooth halls and a tall front block in terracotta panels with deep pale metal piers. Beside it in the east stands the glazed congress hall under one wide dark metal roof with a rounded edge.",
   "size": [
-    300.54117584228516,
-    37.5,
-    187.1453628540039
+    304.47225189208984,
+    34.25,
+    192.17212677001953
   ],
   "actualBounds": {
     "min": [
-      -194.44937133789062,
+      -198.09078979492188,
       -9.5,
-      -61.145362854003906
+      -66.17212677001953
     ],
     "max": [
-      106.09180450439453,
-      28,
+      106.38146209716797,
+      24.75,
       126
     ]
   },
@@ -33,18 +33,13 @@
     "origin": "Ministry destination inside the west factory hall, 130 m sea level"
   },
   "sourceFacts": [
-    "The congress project retained the former Merinos fibre factory and added purpose-built auditorium and opera spaces beside it.",
-    "The former factory and congress centre share the Merinos operation. The cultural venue opened in June 2010.",
-    "The documented modern wing and the historic factory occupy separate large retained footprints. The attached curved foyer is mapped independently.",
-    "The exact plan excludes the former electrical plant and the separately retained park structures."
+    "The Merinos factory opened on 2 February 1938 and closed in 2000. It reopened as a congress and culture center in 2010.",
+    "The architects kept the factory halls and closed their east front with a new opera and concert hall under a wide metal roof. The new hall takes up the height of the factory.",
+    "The halls seat 1650, 840 and 400 people.",
+    "The factory, the congress hall and its curved foyer have their own mapped outlines. The former power plant and the other park buildings are separate."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
@@ -82,11 +77,54 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Height, roof rib spacing, glazing divisions and finish variation are representative exterior values.",
-    "The scene retains the mapped service roads, walkways, vegetation, adjacent museums and slopes.",
-    "The retained elevation samples the available level 13 terrain source in the level 15 scene."
+    "One open photograph shows the outside: the south end of the tall block with the southwest corner of the congress hall. Heights there were scaled from a car and a door and are good to about two meters.",
+    "The west and north walls of the factory and the other sides of the congress hall repeat what this photograph shows. The crown of the hall roof is an estimate.",
+    "The curved foyer follows its mapped outline. Its height and columns are estimates.",
+    "Lettering, signs, trees and the inside of the halls are left out."
   ],
   "qaCameras": [
+    {
+      "name": "south-front-and-hall",
+      "position": [
+        -92.8,
+        9.1,
+        -110.3
+      ],
+      "lookAt": [
+        -104.9,
+        18.5,
+        -62.7
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-foyer",
+      "position": [
+        -168,
+        1.2,
+        158
+      ],
+      "lookAt": [
+        -150,
+        9.5,
+        105
+      ],
+      "fov": 58
+    },
+    {
+      "name": "factory-roofs-from-southwest",
+      "position": [
+        150,
+        130,
+        -190
+      ],
+      "lookAt": [
+        -30,
+        5,
+        10
+      ],
+      "fov": 45
+    },
     {
       "name": "north-east",
       "position": [
@@ -100,20 +138,6 @@
         28
       ],
       "fov": 48
-    },
-    {
-      "name": "west-rear",
-      "position": [
-        221,
-        140,
-        -218
-      ],
-      "lookAt": [
-        -48,
-        8,
-        22
-      ],
-      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -127,29 +151,24 @@
         "slot": "foundation",
         "roughness": 0.86
       },
-      "finish": {
-        "graph": "stone_ashlar",
+      "panel": {
         "slot": "wall",
-        "roughness": 0.83
+        "localRef": "palette:#ffffff",
+        "name": "Terracotta and pale panels",
+        "roughness": 0.8
       },
       "metal": {
         "graph": "metal_painted",
         "slot": "roof",
-        "roughness": 0.55,
+        "roughness": 0.6,
         "metallic": 0.22
       },
       "glass": {
-        "localRef": "palette:#597276",
-        "name": "blue grey glazing",
+        "localRef": "palette:#ffffff",
+        "name": "Dark hall glazing",
         "slot": "window",
         "roughness": 0.34,
-        "metallic": 0.16,
-        "baseColorFactor": [
-          0.31,
-          0.4,
-          0.43,
-          1
-        ]
+        "metallic": 0.16
       }
     },
     "authoredLevels": {
@@ -161,29 +180,24 @@
             "slot": "foundation",
             "roughness": 0.86
           },
-          "finish": {
-            "graph": "stone_ashlar",
+          "panel": {
             "slot": "wall",
-            "roughness": 0.83
+            "localRef": "palette:#ffffff",
+            "name": "Terracotta and pale panels",
+            "roughness": 0.8
           },
           "metal": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.55,
+            "roughness": 0.6,
             "metallic": 0.22
           },
           "glass": {
-            "localRef": "palette:#597276",
-            "name": "blue grey glazing",
+            "localRef": "palette:#ffffff",
+            "name": "Dark hall glazing",
             "slot": "window",
             "roughness": 0.34,
-            "metallic": 0.16,
-            "baseColorFactor": [
-              0.31,
-              0.4,
-              0.43,
-              1
-            ]
+            "metallic": 0.16
           }
         },
         "errorMeters": 2.2
@@ -196,29 +210,24 @@
             "slot": "foundation",
             "roughness": 0.86
           },
-          "finish": {
-            "graph": "stone_ashlar",
+          "panel": {
             "slot": "wall",
-            "roughness": 0.83
+            "localRef": "palette:#ffffff",
+            "name": "Terracotta and pale panels",
+            "roughness": 0.8
           },
           "metal": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.55,
+            "roughness": 0.6,
             "metallic": 0.22
           },
           "glass": {
-            "localRef": "palette:#597276",
-            "name": "blue grey glazing",
+            "localRef": "palette:#ffffff",
+            "name": "Dark hall glazing",
             "slot": "window",
             "roughness": 0.34,
-            "metallic": 0.16,
-            "baseColorFactor": [
-              0.31,
-              0.4,
-              0.43,
-              1
-            ]
+            "metallic": 0.16
           }
         },
         "errorMeters": 1.2
@@ -229,10 +238,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2756,
-    "vertices": 5320,
+    "triangles": 8120,
+    "vertices": 16376,
     "materials": 4,
-    "bytes": 227380,
-    "sha256": "sha256:ebc06ea427668457fa01ac96c9571527e6b6b140f9615a8968bbdc4fc6ec8f4e"
+    "bytes": 689672,
+    "sha256": "sha256:2c0eeebbe69d6cb7f7ef93b349c27e0e92500eb807a0c9c4f3b7171d55ee2c23"
   }
 }

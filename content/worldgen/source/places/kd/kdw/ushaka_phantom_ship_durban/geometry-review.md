@@ -1,11 +1,13 @@
-# uShaka Phantom Ship exterior review
+# uShaka Phantom Ship geometry review
 
-The static 80 m hull, ruddy weathered plates, narrow portholes, open rails and masts define the aquarium entrance and restaurant building. The surrounding park and pools remain separate from the model.
+Rebuilt on 24 December 2026 on the mapped outline. The older model was a tapered box of 80 m that did not follow it.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+| Level | Triangles | Budget |
+| --- | ---: | ---: |
+| skyline | 937 | 1000 |
+| district | 2673 | 4000 |
+| street and closeup | 6293 | 16000 |
 
-Source hash sha256:7601154746133a72f1797886bb5c3b6f77c8773e0fdd268efdc6bacb8f0b534c
-
-Staged runtime hash sha256:cf26f8c155085722f6462d52ebeb448fda74b55f01b0aea66f2b829e81580478
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+- Hull: 24 stations on the mapped outline, each with a place on the deck edge and one at the ground; the bow flares out and the stern overhangs.
+- The hull reaches 3 m below the ground, so uneven ground leaves no gap.
+- Estimated: all heights, the deck houses, funnel, masts, windows and colors.

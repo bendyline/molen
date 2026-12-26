@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.two_prudential_plaza",
   "inputHash": "sha256:1c67c690663432d2cee6d2e44e5c1becd50de0d752e519b4ca77cd324dbe4719",
-  "placementHash": "sha256:11349593cba5eb19d936405725c1a354b2cf8ac2470bf9bd38fb5122f521a331",
+  "sourceHash": "sha256:c85bd1ad1556ec7647d576b6a077f35b509105ca9687ecc8c9f7ee40a61e9bfe",
+  "runtimeHash": "sha256:8523827d5329938b8bd8f422301e422a7a19366115e9a650951c1dc17745770b",
+  "placementHash": "sha256:fecc9e89002e76b884e70bd7a41033c0424dea0d0c0af53e83ae4428ddf6d7b0",
   "entry": {
     "id": "two.prudential.plaza",
     "title": "Two Prudential Plaza",
@@ -19,11 +21,91 @@
       "wikidata": "Q1121971",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-87.6237,41.8848,-87.6217,41.8861",
-    "note": "Fresh raw Q1121971 way 64388666 matches the independently preserved outline within 0.002 m projection rounding. Anchor [-87.622721048,41.885419934] and heading -1.551105215919 remain fixed: native +X approximately south at bearing 178.872 degrees, native -Z approximately east at 88.872 degrees. Actually inspected owner north-annotated floor-28 and floor-30 plans sign the north/south projecting ends and east Stetson/Lake Michigan side against south Randolph/Millennium Park. The owner filming brochure explicitly assigns Two Pru entrance to 180 N Stetson and separately One Pru to 130 E Randolph; its actual lobby photographs support revolving glazed drums and tall double-height glazing. This signs the east entrance side independently of the map rectangle, but its exact offset and door count are approximate. Model extents remain the tower envelope, separate from neighboring One Pru, shared plaza, fountain and wider connector. Registry 303.3 m tip/architecture and 250 m occupied datum are recorded separately from map 303 m and reconstructed floor/crown levels. Y0 is approximate local Stetson entrance pavement; grade is not surveyed. No footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh raw Q1121971 way 64388666 matches the independently preserved outline within 0.002 m projection rounding. Anchor [-87.622721048,41.885419934] and heading -1.551105215919 remain fixed: native +X approximately south at bearing 178.872 degrees, native -Z approximately east at 88.872 degrees. Actually inspected owner north-annotated floor-28 and floor-30 plans sign the north/south projecting ends and east Stetson/Lake Michigan side against south Randolph/Millennium Park. The owner filming brochure explicitly assigns Two Pru entrance to 180 N Stetson and separately One Pru to 130 E Randolph; its actual lobby photographs support revolving glazed drums and tall double-height glazing. This signs the east entrance side independently of the map rectangle, but its exact offset and door count are approximate. Model extents remain the tower envelope, separate from neighboring One Pru, shared plaza, fountain and wider connector. Registry 303.3 m tip/architecture and 250 m occupied datum are recorded separately from map 303 m and reconstructed floor/crown levels. Y0 is approximate local Stetson entrance pavement; grade is not surveyed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "two.prudential.plaza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "two.prudential.plaza",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -88.9,
+    "baseElevation": 177.84,
+    "groundAtAnchor": 177.84,
+    "siteGrades": [],
+    "planM2": 2340,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.972,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/64388666",
+          "id": 35184436477498,
+          "areaM2": 2275,
+          "covered": 1
+        },
+        {
+          "osm": "way/685493610",
+          "id": 35185057582442,
+          "areaM2": 1445,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/127107034",
+          "id": 35184499195866,
+          "areaM2": 2999,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184505578191,
+        "osm": "way/133489359",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 34
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0.01,
+      "gapMax": 0.02,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 177.91,
+      "groundAtAnchor": 177.91,
+      "gapP50": 0.04,
+      "gapMax": 0.13,
+      "zeroMin": 0,
+      "zeroP50": 0.04,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower fills way 64388666 on its corner of Stetson Avenue and Lake Street (2,275 m2, overlap 0.97, centers 0.1 m apart). That mapped building now goes. The older Prudential building, which touches it on the south, and the block on the west stay. No street crosses the plan; a tunnel of the pedestrian way passes below for 34 m. The ground is flat and level with the model's zero: within 0.02 m on the planet terrain and 0.13 m on the regional one. The model has no footing, so the wall ends just at the ground."
 }

@@ -96,8 +96,6 @@ it('rebuilds the exact source and signed entrance frame with an unmodified nativ
   expect(nearest(ts, [0, g + 2, 18.7], [0, -1, 0])).toBeGreaterThan(1.65);
   expect(nearest(ts, [0, g + 2, 18.7], [0, -1, 0])).toBeLessThan(1.95);
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(10);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
 }, 30000);

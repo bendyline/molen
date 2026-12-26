@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:b5e0d5af98ba19aebb24cea6f5e6ae6a9430ee6d95d6f1af0c6f37c084ccc2b7",
   "geographicReview": {
+    "inputHash": "sha256:a183625f5307605d18af3fd2c39aca1c03cc82ae4c57df99ce5faaca40f132f6",
+    "sourceHash": "sha256:b53e78f785d3a73d32ecefc6c13682f43781ad7420da2897718eee32abb990ed",
+    "runtimeHash": "sha256:1aca468a139f7f40e9e4238164c143f402df7d14569a95764eced9f8a7225392",
+    "placementHash": "sha256:724c5568ff1b9277e9ea40ec3239d6afc8db50490adb32f84b6ce8095af1928d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:5fadbb60e1aa4217bab137b3f0a4bf8f8db7e8bb7f75c89f172fe188ee5835f3",
-    "mapGeometryHash": "sha256:b1039d31018b86d4d6a011ae674859d9688a08dbfbb49147e442dff03d24a53f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:3fad0d2ca39c219896fe327a54767f6ebea19a2704ccd9ca3afd7dfc7ca9cb99",
-      "descriptorHash": "sha256:d8bf3546b89c329853cdb3f81c9d3ce5267a2c9f1a431b79106a25bcc5c924ac",
-      "heightfieldHash": "sha256:f57e58dbd811f8457d98031514fa1165923c85a8d96f5aeb61fd5b4bf7d7f466",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 16.2245,
-      "absoluteHeightRangeMeters": [
-        6,
-        20.7811
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00013012046813898337,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Personally inspected the complete southeast block on its own original unmasked field. Grade slopes beneath the near entrance end, leaving a gap below the base and a raised threshold; far lower walls are partly buried. Full roof, closed door and high windows remain visible from this side. Reverse context ground covers parts of the lower opposite wall. Precise vertical contact remains approximate and unverified."
-    },
-    "groundContactVerified": false,
+    "placementId": "litoral-pavilion-4-southeast-block",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Whole original Google/Microsoft/Overture numerical roof ed166266-de7f-4827-9052-222accb65743 at [-79.9442386,-2.0524009], heading 0.26371905580930344 radians. All 4 original corners retained. Named Pavilion 4 compound context is generalized, not a survey; boundaries may differ from individual automated roof outlines. Own 256 m field/129 x 129/16641 heights and 1 raw tiles fixed before floor 0.25 m, foundation -1.2 m, eave 5.13 m and roof 5.25 m. Horizontal uncertainty about 3 m; 2023 continuity and vertical tie approximate. Personally inspected the complete southeast block on its own original unmasked field. Grade slopes beneath the near entrance end, leaving a gap below the base and a raised threshold; far lower walls are partly buried. Full roof, closed door and high windows remain visible from this side. Reverse context ground covers parts of the lower opposite wall. Precise vertical contact remains approximate and unverified. Original frame, field, floor and main sections unchanged; no masking or fitting."
+    "report": "placement-report.json",
+    "reportHash": "sha256:201d4e5218706ec0d5c58773025eaca3d2ceedeeb061b046ae9458b565fb4c88",
+    "notes": "The outline of 268 m2 matches its recorded roof, close along the south side of the central east block of pavilion 4, whose roof is 2.5 m higher. The map has no buildings in this part of the prison, so nothing is doubled, and no road comes near. Foundation 1.11 to 1.20 m in the ground at 9.95 m on both terrains, floor 0.16 to 0.34 m above it. The height is now fixed at 9.95 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.09 to 0.08 m, largest gap -1.12 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -212,5 +196,16 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "geographicReviewPending": {
+    "status": "pending",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "placementId": "litoral-pavilion-4-southeast-block",
+    "placementHash": "sha256:f8c80368c261c58a02cd771ab34115420d1093d0902881f8342fa34fe5f93ff7",
+    "inputHash": "sha256:a183625f5307605d18af3fd2c39aca1c03cc82ae4c57df99ce5faaca40f132f6",
+    "reportHash": "sha256:eb44b55359e5b02901f0fbae230ccb7ba759ad896775fedbe22af84b71d9bd91",
+    "groundContactVerified": false,
+    "notes": "Geographic review remains pending. The four examined approaches share a 76.4 m stock coarse terrain cell. Matching their open bare-earth controls would lower independently preserved Pavilion 5 approaches by 1.81–3.61 m. The best sampled solution that preserves those approaches within 0.05 m leaves a 4.34 m maximum error. Rear eave, foundation and approach checks also ruled out the sampled alternative walls with one stable seat."
+  }
 }

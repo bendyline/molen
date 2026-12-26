@@ -1,207 +1,99 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_shivaji_nagar",
-  "reviewedOn": "2026-11-10",
-  "inputHash": "sha256:d582f512caee9ff275951d0b0fe517fdd6d973fb70e1f09a4409573d5b2642ef",
-  "sourceHash": "sha256:325f1ddc008527ad280c7288f17914c45df304025f1bf87da3c069f6985b2a58",
-  "runtimeHash": "sha256:5f3c4d7464a717d826a5f60576a211d841677eff1236ccbc9facbf06ccf02eff",
-  "fixtureHash": "sha256:0a11ccf64afe8efb31aa9dd648c7fcc37f83550389ed1d874e3c0bfcccd56972",
-  "notes": "The two mapped carriageways have separate box girders and piers, striped barriers and median lamps. The channel sections preserve the longer steel spans. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates.",
-  "captureReportHash": "sha256:a59e4fcd4ac03d69fcbd84b08b39d97f53a77d20d5b6e5220edbf12f917a213a",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:5834480fc88e15d45a5429871bd8663d27a8f7e862795647e3c40381d9f0c5ab",
+  "sourceHash": "sha256:0ab58ddd870513ba0c6d19ac50aafce1c43a36271f60cf6062fda6f8d257502d",
+  "runtimeHash": "sha256:edbd60028c9594b377915a64ffaeadd8cd9716b10a1ef496ff63cc0a5f3d2ba7",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:d582f512caee9ff275951d0b0fe517fdd6d973fb70e1f09a4409573d5b2642ef",
+    "captureReportHash": "sha256:7935ff2f4b140d5818573d6cd41882b8350e7d451911e3833f23255815d1cc75",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "preview.png",
-        "hash": "sha256:8d6c96e6b2ee5a36926138f2fda3871f87d954d31fc870e2ee9775a323caf7d7"
-      }
-    ],
-    "notes": "The two mapped carriageways have separate box girders and piers, striped barriers and median lamps. The channel sections preserve the longer steel spans."
+    "notes": "The four turns show two parallel decks nearly two kilometres long that climb evenly to the hillside end, the west ramp winding away on one side and the round exit loop on the other. The level stretch that used to lie before the landing is gone; the rise now runs through without a kink. The decks, piers and the two ramps are closed, and no part is torn or missing."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:d582f512caee9ff275951d0b0fe517fdd6d973fb70e1f09a4409573d5b2642ef",
-    "captureReportHash": "sha256:287192ab6b9568690b7a5946c393c3c6de40916bf6fa04708541ee0f4f0c94f1",
-    "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      }
-    },
+    "captureReportHash": "sha256:89ab76cc47904b86f8c8003124cbf1d06ccc1a68e71c7680e8f7a72f580b40b8",
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:82bc1223dd9bf1769b1e7abbce105bb251c4cf3be845519deec192005b3338af"
-      }
-    ],
-    "notes": "The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:d582f512caee9ff275951d0b0fe517fdd6d973fb70e1f09a4409573d5b2642ef",
-    "placementHash": "sha256:ea1456913b9fdb214f9cb25b6ffdf5dea59571587bd934265ea51a83a3de8326",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:d582f512caee9ff275951d0b0fe517fdd6d973fb70e1f09a4409573d5b2642ef",
-    "notes": "The two mapped carriageways have separate box girders and piers, striped barriers and median lamps. The channel sections preserve the longer steel spans. The source master retains the individual road decks and support profiles. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
+    "notes": "With the shared materials both decks have dark asphalt with white dashes, light and tan parapet blocks and a thin rail, and pale piers with a flared head. The lamp posts stand between the carriageways and carry two arms. The slanting sides of the girders are dark below the pale deck edge, and no patchy or flickering face shows."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:d582f512caee9ff275951d0b0fe517fdd6d973fb70e1f09a4409573d5b2642ef",
-    "captureReportHash": "sha256:d45b6aa9df23bf4cf0a03b20ecf4af927382965ae1a71759a18571b86ed437a2",
+    "captureReportHash": "sha256:2b20145c3497697371b8ea10fb0375fcad0d3265e5903803a3bc651dc12097be",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
       "medium-fi/block-noon-economy.png",
       "medium-fi/block-noon-high.png",
       "medium-fi/block-late-economy.png",
       "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:9d43a9ac9f5ca0aa0e8489af240b5282e096e2392a4de18cc22085b8e0815bfd"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:ddb96fbd75ab4e12912fcbf91aea4287296b8c88e373599b4797f98860c4ba2d"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:9d43a9ac9f5ca0aa0e8489af240b5282e096e2392a4de18cc22085b8e0815bfd"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:bc7678e19d80a9a270490e1f68382e0f1c4f151517ca3507eda1612f3bf0cc7e"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:a0ab614563710a9225f4ef9b82eecd6dbaf0cd5df5e9b96454b7d0ac94416655"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:77b5a3fa8ee3af1dce057ba56f20404114e467067d2df6adeb719b0d807f4da3"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:d7c296c775d01dfe4fa6441cbf5e2322f4cb9ebd14b1d0a5ad99d8cfe199fdd2"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:49bdf289a77d2ea82b469fd15a4c1067863348f39a3a47a5e017a6052662a0db"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:a5fd07c31b8ac449ccfbc91a3d06dfcb2460868732a406b15a2ed572361a2c97"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:01361438d83236da92537aeb4902143993c7b65d43d4532feefb593f3470f184"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:bbbba4b90a7b7111e315332523df71690aaabb417dc08f5a086f04e69da59fc6"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:a99bfa901c50e115f538923eeb1bd70f8c995049c9b622f990388b2a5a8654eb"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:82bc1223dd9bf1769b1e7abbce105bb251c4cf3be845519deec192005b3338af"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:050bc6b0e26ecc37189efdc77090048746bb19f4f066a6b8375f5f13755266d4"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:82bc1223dd9bf1769b1e7abbce105bb251c4cf3be845519deec192005b3338af"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:3c1aa27a2bd1070e432ec89f99ebc6f33ef86d7606b27577bf7c54dc782ea7ca"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:04e242c87208e56a192368a959c235c570ae0760b02e34865060179a4114113f"
-      }
-    ]
+    "notes": "At street distance the twin decks, pier rows and ring lamps read at once, at noon and late, in economy and high. At block distance lamps and parapet blocks go and the two decks stay apart; the skyline level merges the pair into one dark band with few piers but keeps the loop and the west ramp. All four transitions keep the line. The capture ground is flat, so the hillside itself is not shown."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/te/te7/mumbai_trans_harbour_link_shivaji_nagar/models/source.glb",
-        "hash": "sha256:325f1ddc008527ad280c7288f17914c45df304025f1bf87da3c069f6985b2a58",
-        "bytes": 5913292
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_shivaji_nagar/model.glb",
-        "hash": "sha256:5f3c4d7464a717d826a5f60576a211d841677eff1236ccbc9facbf06ccf02eff",
-        "bytes": 5912904
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_shivaji_nagar/model.skyline.glb",
-        "hash": "sha256:d2516d40a36ac53cefad5a1d8c643a09f66a8159d8653a7f5d3120edf33362fd",
-        "bytes": 100856
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_shivaji_nagar/model.district.glb",
-        "hash": "sha256:81258c512d88815280b332239090a1fd64d2e30183fd0fc928735b9083160f72",
-        "bytes": 371280
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_shivaji_nagar/model.street.glb",
-        "hash": "sha256:4cac9b81ce18121a5d1f456f0e931471c0e9144381ec48f9179365372463de26",
-        "bytes": 1317644
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_shivaji_nagar/model.closeup.glb",
-        "hash": "sha256:69955c6fb82e52ae3e8168db575922346978740ff03d98fc94f534e5cfbb549c",
-        "bytes": 4375164
-      }
-    ]
+  "captureReportHash": "sha256:7935ff2f4b140d5818573d6cd41882b8350e7d451911e3833f23255815d1cc75",
+  "geographicReview": {
+    "inputHash": "sha256:5834480fc88e15d45a5429871bd8663d27a8f7e862795647e3c40381d9f0c5ab",
+    "sourceHash": "sha256:0ab58ddd870513ba0c6d19ac50aafce1c43a36271f60cf6062fda6f8d257502d",
+    "runtimeHash": "sha256:edbd60028c9594b377915a64ffaeadd8cd9716b10a1ef496ff63cc0a5f3d2ba7",
+    "placementHash": "sha256:a317b4a54d73513c0a157e141fe6066454382c684744b9e4c449571165d3040a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "mumbai.trans.harbour.link.shivaji.nagar",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:fcb0de335aa9f54d8f81a12d5e5415d6ec0099c1b20ee39f905ca883bac1c53b",
+    "notes": "The two decks lie on the mapped motorway from the joint with nhava_east, where the steps are 0.00 m in the lanes, to the hillside, where the ground motorway way/1339802166 takes over at 40.85 and 41.15 m. Before, the last 29 m lay up to 2.2 m under the planet terrain; now the road surface clears the higher of both terrains by at least 0.1 m up to the end. On the finer regional terrain the landing stands about 2 m above the hillside, and the viewer ramps the ground road up to it. The west ramp and the loop land at 0.30 and 0.10 m, clear of the ground, and the ramp hands its height to the link way/1244636931. All 152 piers stand at least 0.46 m deep in both terrains; the red dots are open spans, and the blue ones at the south-east end are the girder over the regional ground. The mapped west ramp way/848968691 runs up to 13 m beside the model in the published tiles and is removed along its whole length; today's OpenStreetMap line follows the model within about 3 m. The Ulwe Exit way/815230519 is removed along the loop only and passes under the decks as a mapped road, as do the Uran rail line and several streets. One mapped building without a mapped height, way/416144207, stands under the westbound deck, whose road surface is 16.4 m up there."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Both main carriageways from the shore to the hillside landing, with the west ramp and the exit loop",
+    "notes": "Lane count, wide shoulder, block parapet with pipe rail, two-armed ring lamps and separate single piers for each carriageway match the open photographs of the link. The real parapet blocks are white and nearly black; the model's are lighter. Heights, pier stations and girder depth are estimates from open terrain."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC0 daylight photograph from the deck and one CC BY-SA 4.0 photograph of the piers for the appearance; OpenStreetMap for both carriageways, the ramp and the loop; open terrain for heights."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:43ba4f633a0367a3750de41d37c78a678c4cacd8ec7021a1193e2146080774e9",
+    "recipeHash": "sha256:565b6d98b47f018ef26fca018abe42e2ecccb341ec0d1e8e8c42119583f9c640",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:d2516d40a36ac53cefad5a1d8c643a09f66a8159d8653a7f5d3120edf33362fd",
+        "hash": "sha256:4d6a4b0ee65530e5b77c2653f11be023262b567c515581edb50ab5834e0384bb",
         "bytes": 100856,
-        "gzipBytes": 41072,
+        "gzipBytes": 41093,
         "triangles": 992,
         "cpuBytes": 98112,
         "gpuBytes": 98112,
@@ -211,39 +103,49 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:81258c512d88815280b332239090a1fd64d2e30183fd0fc928735b9083160f72",
-        "bytes": 371280,
-        "gzipBytes": 140084,
-        "triangles": 3868,
-        "cpuBytes": 368520,
-        "gpuBytes": 368520,
+        "hash": "sha256:ff582002bad40fdcb1c66b060f37cfe66653ca5b35fed065cee2c26cbcccd700",
+        "bytes": 365808,
+        "gzipBytes": 138207,
+        "triangles": 3820,
+        "cpuBytes": 363048,
+        "gpuBytes": 363048,
         "errorMeters": 0.45,
         "drawCalls": 2
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:4cac9b81ce18121a5d1f456f0e931471c0e9144381ec48f9179365372463de26",
-        "bytes": 1317644,
-        "gzipBytes": 409689,
-        "triangles": 15338,
-        "cpuBytes": 1313652,
-        "gpuBytes": 1313652,
+        "hash": "sha256:abab351c305a9e165c6b1e8f2997b69c2a8b40c06d43712676961afc9668431c",
+        "bytes": 1309432,
+        "gzipBytes": 406762,
+        "triangles": 15266,
+        "cpuBytes": 1305444,
+        "gpuBytes": 1305444,
         "errorMeters": 0.27,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:69955c6fb82e52ae3e8168db575922346978740ff03d98fc94f534e5cfbb549c",
-        "bytes": 4375164,
-        "gzipBytes": 1355033,
-        "triangles": 51570,
-        "cpuBytes": 4371156,
-        "gpuBytes": 4371156,
+        "hash": "sha256:59275de4537c932180cba7d4d272faa37af1506810babb2f1ff281c75b6a414b",
+        "bytes": 4375844,
+        "gzipBytes": 1355349,
+        "triangles": 51576,
+        "cpuBytes": 4371840,
+        "gpuBytes": 4371840,
         "errorMeters": 0,
         "drawCalls": 3
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, shots/shared/section.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "No open photograph shows the hillside end; its landing heights come from open terrain, which differs by about 2 m between the two sets there.",
+    "Pier stations, girder depth and lamp spacing are estimates.",
+    "The parapet blocks have less contrast than in the photograph."
+  ]
 }

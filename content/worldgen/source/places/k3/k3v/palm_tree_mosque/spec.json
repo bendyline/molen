@@ -11,27 +11,27 @@
     "latitude": -33.92481336363637
   },
   "size": [
-    16.886442184448242,
-    11.547826766967773,
-    17.625500679016113
+    14.326529502868652,
+    12.821845531463623,
+    24.479076862335205
   ],
   "actualBounds": {
     "min": [
-      -10.986942291259766,
-      -1.25,
-      -11.266500473022461
+      -8.548529624938965,
+      -2.4000000953674316,
+      -17.937726974487305
     ],
     "max": [
-      5.899499893188477,
-      10.297826766967773,
-      6.359000205993652
+      5.7779998779296875,
+      10.421845436096191,
+      6.5413498878479
     ]
   },
-  "visualBrief": "A Cape Georgian house turned mosque with a simple parapet, multi-light sash windows, a low Long Street threshold and one date palm.",
+  "visualBrief": "A Cape Georgian house turned mosque: a dark green front on Long Street with a plain parapet, white window surrounds, a door at pavement level and one tall date palm.",
   "nativeAxes": {
-    "x": "from Long Street into the building",
+    "x": "northeast along Long Street",
     "y": "up",
-    "z": "toward the southeast end of the facade"
+    "z": "southeast, from Long Street into the building"
   },
   "appearance": {
     "standard": "docs-src/guide/medium-fi.md",
@@ -223,13 +223,13 @@
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 1,
-    "cameraYaw": -2.1,
+    "cameraYaw": 2.8,
     "groundY": 0,
     "focus": {
       "center": [
-        -2,
-        4.2,
-        -2.7
+        -1,
+        4,
+        -8
       ]
     },
     "terrain": {
@@ -243,7 +243,7 @@
     "orientationPolicy": "mapped-footprint",
     "status": "geographic-preview",
     "groundContactReviewed": true,
-    "groundContactBasis": "Original terrain sets the entrance datum. The low raised-street threshold, historic sash and plain cornice follow the archival evidence. Unpictured heights are estimates.",
+    "groundContactBasis": "The ground of Long Street in front of the door is the zero. Heights, bays, surrounds, parapet and palm are read off an open photograph of 2012 with the mapped 12.4 m front as scale. Unpictured heights are estimates.",
     "anchor": [
       18.416865527272726,
       -33.92481336363637
@@ -254,11 +254,11 @@
     "groundModelY": 0,
     "terrainReference": {
       "anchor": [
-        18.416768147987426,
-        -33.92483649634693
+        18.416762307535404,
+        -33.92473789824784
       ],
       "modelHeight": 0,
-      "basis": "Long Street ground immediately in front of the historic double-storey front wall."
+      "basis": "Long Street ground 1.5 m in front of the door, on the northwest side of the mosque."
     },
     "replaceFootprint": false,
     "featureIds": [
@@ -266,7 +266,7 @@
     ],
     "source": "https://www.openstreetmap.org/way/1006207472",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:cc1514d7cbe7ce8bcc332b5bbe45e993de5cc3f2c432b5e5d0c968bd6f667b37"
+    "mapGeometryHash": "sha256:2df59b444573224b80dc8283094e158200fa2d22bb0301643a50de970988111e"
   },
   "sharedSurfaces": [
     {
@@ -307,93 +307,93 @@
     }
   ],
   "limitations": [
-    "The front uses the original archival elevation. Concealed rear joinery, finishes, roof profiles and planter details are approximate.",
-    "The single date palm records the current street context. Its exact position and crown are approximate."
+    "The front follows photographs of 1988, 2012 and 2018. The rear, its windows, finishes and the roof are not pictured and are approximate.",
+    "The single date palm on the pavement is placed after the photograph of 2012. Its exact position and crown are approximate."
   ],
-  "sourceLicense": "Original architectural geometry based on the exact public-domain Qualla photograph by Arthur Elliott, local heritage accounts, the surveyed plan and original terrain.",
+  "sourceLicense": "Original architectural geometry based on open photographs of 1915 to 2018 (Arthur Elliott, public domain; Janek Szymanowski and Discott, CC BY-SA 3.0; Reem Al-Kashif, CC BY-SA 4.0), local heritage accounts, the surveyed plan and original terrain.",
   "qaLodCameras": [
     {
       "name": "palm-tree-mosque-skyline",
       "position": [
-        -27,
         13,
-        -25
+        9,
+        -36
       ],
       "lookAt": [
-        -2,
-        4.2,
-        -2.7
+        -1,
+        4,
+        -8
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "palm-tree-mosque-district",
       "position": [
-        -27,
         13,
-        -25
+        9,
+        -36
       ],
       "lookAt": [
-        -2,
-        4.2,
-        -2.7
+        -1,
+        4,
+        -8
       ],
       "reviewLod": "district"
     },
     {
       "name": "palm-tree-mosque-street",
       "position": [
-        -27,
         13,
-        -25
+        9,
+        -36
       ],
       "lookAt": [
-        -2,
-        4.2,
-        -2.7
+        -1,
+        4,
+        -8
       ],
       "reviewLod": "street"
     },
     {
       "name": "palm-tree-mosque-closeup",
       "position": [
-        -27,
         13,
-        -25
+        9,
+        -36
       ],
       "lookAt": [
-        -2,
-        4.2,
-        -2.7
+        -1,
+        4,
+        -8
       ],
       "reviewLod": "closeup"
     }
   ],
   "qaCameras": [
     {
-      "name": "long-street-sashes-and-cornice",
+      "name": "long-street-front-and-palm",
       "position": [
-        -25,
-        5.7,
-        -13
+        6,
+        2.2,
+        -29
       ],
       "lookAt": [
-        -5,
-        4.13,
-        -3.7
+        -1,
+        4.6,
+        -11
       ]
     },
     {
-      "name": "lowered-door-and-palm",
+      "name": "door-sashes-and-surrounds",
       "position": [
-        -17,
-        2.65,
-        -7.4
+        3.5,
+        1.9,
+        -18.5
       ],
       "lookAt": [
-        -6.2,
-        1.95,
-        -3.2
+        0.6,
+        2.9,
+        -11.2
       ]
     },
     {
@@ -414,10 +414,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3186,
-    "vertices": 9558,
+    "triangles": 4728,
+    "vertices": 14184,
     "materials": 6,
-    "bytes": 531116,
-    "sha256": "sha256:291560a740f4cfa274c77352ea41975323f680eb3ffb5fe0945d2dee54bd026b"
+    "bytes": 716200,
+    "sha256": "sha256:8a6881e311ec651517156cdf7d6b7db4e1f7b6ba0664a88c7df96c2663bf1a61"
   }
 }

@@ -1,0 +1,64 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mubarak_mandi_northeastern_residential_range",
+  "inputHash": "sha256:170599f301ca17f3843d2b02377ad509a751b750b205df392d5779ea69c1dd5f",
+  "sourceHash": "sha256:95ad92d4bfbf5570cfd4014626fbe3f6d52db19b0388468a54c9ea51f9781565",
+  "runtimeHash": "sha256:f282eb6d736857da7f785c02e18070ae9b7d80d75aa5ea64dbae106d16d907b7",
+  "placementHash": "sha256:2425899682cb074a2d278318a60f43a8e67ffa1c3b3d84376f85494080288960",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mubarak-mandi-northeastern-residential-range",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mubarak-mandi-northeastern-residential-range",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 404.05,
+    "groundAtAnchor": 402.11,
+    "siteGrades": [
+      "Mubarak Mandi palace, outer court and southern halls"
+    ],
+    "planM2": 1146,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -13.45,
+      "gapP95": -2.59,
+      "gapMax": -0.89,
+      "zeroMin": -0.08,
+      "zeroP50": 1.85,
+      "zeroMax": 14.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 404.05,
+      "groundAtAnchor": 402.76,
+      "gapP50": -14.27,
+      "gapMax": -2.69,
+      "zeroMin": -0.08,
+      "zeroP50": 1.03,
+      "zeroMax": 12.61,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The angled range closes the inner court in the north-east. Nothing mapped lies under it: the northern hall's outline ends about 33 m to the west and the road below passes about 44 m to the east. It shares the level of the inner court, 404.05 m on both terrains, and there the ground meets it within 0.1 m along the walls to the court and from the middle of the door front southwards; at the northern end of that front it is 2.3 m lower. The eastern end stands over the slope, where the ground lies up to 15 m lower. The walls had hung up to 9.1 m in the air there; the foundation now goes 15.3 m down and ends at least 0.89 m inside the ground on the planet terrain and as drawn, 2.69 m on the regional one (1.87 m as drawn). The height is now fixed at 404.05 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.08 to 14.41 m, largest gap -0.89 m)."
+}

@@ -9,39 +9,44 @@
     "longitude": 15.2793753,
     "latitude": -4.2785509
   },
-  "visualBrief": "The ivory rotunda and glazed arches sit on a raised central terrace, with a four-column classical pediment and descending front stairs.",
+  "visualBrief": "A rotunda of 34 m with tall plain marble columns under a white, dark and sand-colored entablature, arched windows from floor to ceiling, a portico with paired columns and a gable, dark steps, a low glass dome, and in front the white marble figure of Brazza on a pedestal in a basin.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z points to the northern forecourt. Confirm anchor and yaw with the rotunda and actual portico line."
+    "origin": "Paving in front of the steps, under the middle of the rotunda",
+    "note": "OpenStreetMap way 370986946 fixes the middle of the rotunda, a circle of 17 m radius. Local +Z is the portico, which faces about 12 degrees west of north; the mapped portico and the camera places of two open photographs agree on this within about 3 degrees."
   },
   "sourceFacts": {
-    "estimatedRotundaDiameterMeters": 34,
-    "estimatedPedimentHeightMeters": 15,
+    "mappedRotundaDiameterMeters": 34,
+    "publishedStatueWithPedestalMeters": 8,
+    "publishedDomeDiameterMeters": 12,
     "openedYear": 2006
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original deterministic geometry after open photographs and the mapped circle.",
   "referencePages": [
-    "https://yannmessimabiald.wixsite.com/memorial-de-brazza/homebrazza",
-    "https://obs.agenda21culture.net/sites/default/files/2022-03/Brazzaville_FR.pdf#page=1",
-    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/75443D7D802C552CD7F049FEDA7BF095#page=14",
-    "https://www.atlasobscura.com/places/de-brazza-s-mausoleum",
-    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_31.jpg",
-    "https://cg.near-place.com/pierre-savorgnan-de-brazza-memorial-brazzaville/en",
-    "https://whc.unesco.org/en/statesparties/cg/"
+    "https://www.openstreetmap.org/way/370986946",
+    "https://www.openstreetmap.org/node/3746392855",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_22.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_21.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_16.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_20.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_30.jpg",
+    "https://yannmessimabiald.wixsite.com/memorial-de-brazza/quest-ce-que-le-memorial-pierre-savorgn",
+    "https://fr.wikipedia.org/wiki/M%C3%A9morial_Pierre-Savorgnan-de-Brazza"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      15.2793753,
-      -4.2785509
+      15.2793798,
+      -4.2785111
     ],
-    "heading": 3.142,
+    "heading": 3.354,
     "groundModelY": 0,
-    "source": "https://cg.near-place.com/pierre-savorgnan-de-brazza-memorial-brazzaville/en",
+    "source": "https://www.openstreetmap.org/way/370986946",
     "sourceDocument": "site-reference.json",
-    "note": "Use the mapped memorial building point on the public plaza near city hall. Confirm the rotunda center and axis through the front steps and forecourt sculpture. Review the surrounding garden and foundation grade."
+    "note": "OpenStreetMap way 370986946 fixes the middle of the rotunda, a circle of 17 m radius. Local +Z is the portico, which faces about 12 degrees west of north; the mapped portico and the camera places of two open photographs agree on this within about 3 degrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,30 +58,36 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "foundation": {
+          "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.85
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "stone": {
+          "marble": {
             "slot": "wall",
             "graph": "stone_marble",
-            "roughness": 0.72
+            "roughness": 0.78,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_granite",
-            "roughness": 0.72
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.78
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.05
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.21
+            "name": "blue tinted glazing, pool tiles and planting",
+            "roughness": 0.38,
+            "metallic": 0.05
           }
         }
       }
@@ -85,71 +96,87 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights and widths are read from two open photographs with solved camera places; allow about 5%. The portico comes out 15 m wide, the map draws it 12 m wide.",
+    "The glass dome cannot be seen from the ground. Its diameter of 12 m is published; its height and glazing bars are estimates.",
+    "No open photograph shows the back of the rotunda: its columns and windows repeat the rhythm of the front.",
+    "The inscription on the dark band, the palms, the lobed edge of the basin, flower beds, lamps, the open-book monument and the later library building behind the memorial are left out."
   ],
   "qaCameras": [
     {
-      "name": "neoclassical-entrance",
+      "name": "forecourt-left",
       "position": [
-        32,
-        23,
-        57
+        -19.3,
+        1.7,
+        34
       ],
       "lookAt": [
-        0,
-        7,
-        3
+        -3,
+        8.5,
+        13
       ],
-      "fov": 45
+      "fov": 56
     },
     {
-      "name": "glazed-rotunda",
+      "name": "statue-and-portico",
       "position": [
-        -38,
-        28,
-        -56
+        -12.1,
+        1.7,
+        56
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -1,
+        8,
+        22
       ],
-      "fov": 45
+      "fov": 56
     },
     {
-      "name": "front-steps",
+      "name": "roof-and-dome",
       "position": [
-        5,
-        5,
-        37
+        -44,
+        34,
+        40
       ],
       "lookAt": [
         0,
-        7,
-        12
+        8,
+        4
       ],
-      "fov": 51
+      "fov": 42
+    },
+    {
+      "name": "rotunda-side",
+      "position": [
+        36,
+        7,
+        -16
+      ],
+      "lookAt": [
+        2,
+        8.5,
+        2
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    37.400001525878906,
-    15.390000343322754,
-    56.26000213623047
+    39.688297271728516,
+    22.67182731628418,
+    67.9000015258789
   ],
   "actualBounds": {
     "min": [
-      -18.700000762939453,
-      0,
-      -18.700000762939453
+      -19.844148635864258,
+      -2.5,
+      -17.450000762939453
     ],
     "max": [
-      18.700000762939453,
-      15.390000343322754,
-      37.560001373291016
+      19.844148635864258,
+      20.17182731628418,
+      50.45000076293945
     ]
   },
   "sharedSurfaces": [
@@ -159,12 +186,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -175,10 +202,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2792,
-    "vertices": 5668,
+    "triangles": 10958,
+    "vertices": 22332,
     "materials": 5,
-    "bytes": 240804,
-    "sha256": "sha256:f2ae2ac4b275c5f442168970e6289a6895f3535f2b850f7a8a65a4414453d80f"
+    "bytes": 938748,
+    "sha256": "sha256:bc9aaaa8dc39a1fb6ac12f55fba6dd2067d3dc835c617d347ac1b532acb7b8d3"
   }
 }

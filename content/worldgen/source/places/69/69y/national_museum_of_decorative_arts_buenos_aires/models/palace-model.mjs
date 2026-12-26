@@ -14,8 +14,12 @@ import {
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
-const { outline, section } = plan;
-const { foundationBottom, principalThreshold, wallTop, roofSpring, roofTop } = section;
+const { section } = plan;
+// The mapped outline runs around the round portico. Behind it stands a square corner block, whose
+// outer corner is added here as the last point.
+const outline = [...plan.outline, plan.porticoBlockCorner];
+const blockCorner = outline.length - 1;
+const { foundationBottom, principalThreshold, wallTop, roofSpring, roofTop, parapetHeight } = section;
 
 const surfaces = {
   wall: { slot: 'wall', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
@@ -30,7 +34,8 @@ const palette = Object.fromEntries(
     trim: 'ded8ca',
     base: 'aaa495',
     accent: 'bdb097',
-    roof: '515254',
+    roof: '46484b',
+    lead: '5d6266',
     pane: '747b79',
     shadow: '343935',
     sash: 'c0bcad',
@@ -50,7 +55,7 @@ function face(out, slot, points, toward, color = palette[slot]) {
   else out.addConvexPolygon(slot, 'palette:#ffffff', points, normal, ([x, y]) => [x, y], color);
 }
 
-function solid(out, slot, ring, bottom, top, color) {
+function solid(out, slot, ring, bottom, top, color, topOnly = false) {
   const buffer = new MeshBufferBuilder();
   poly(buffer, slot, ring, bottom, top, color);
   const mesh = buffer.finalize();
@@ -60,6 +65,7 @@ function solid(out, slot, ring, bottom, top, color) {
     );
     const start = mesh.indices[i] * 3;
     const normal = Array.from(mesh.normals.slice(start, start + 3));
+    if (topOnly && normal[1] < 0.5) continue;
     face(out, slot, positions, normal, color);
   }
 }
@@ -343,8 +349,8 @@ const elevations = [
   { start: 4, end: 5 },
   { start: 5, end: 6, lower: 2 },
   { start: 6, end: 7, lower: 2, character: 'portico-flank' },
-  { start: 7, end: 21, lower: 1, character: 'portico' },
-  { start: 21, end: 22 },
+  { start: 7, end: blockCorner, lower: 1, character: 'portico-flank' },
+  { start: blockCorner, end: 22, lower: 1, character: 'portico' },
   { start: 22, end: 23, lower: 1, character: 'portico-flank' },
   { start: 23, end: 24, lower: 1, character: 'portico-flank' },
   { start: 24, end: 25 },
@@ -379,7 +385,12 @@ function distantElevation(out, side, definition, lod, windows) {
     }
   }
   panel(out, 'trim', side, 0, length, 6.19, 6.34, 0.035);
-  ledge(out, side, 0, length, wallTop, roofSpring, 0.5);
+  if (lod > 0) ledge(out, side, 0, length, wallTop, roofSpring, 0.5);
+  else {
+    panel(out, 'trim', side, 0, length, wallTop, roofSpring, 0.5, palette.trim);
+    const rim = [point(0, roofSpring, 0.5), point(length, roofSpring, 0.5)];
+    face(out, 'trim', [...rim, point(length, roofSpring), point(0, roofSpring)], [0, 1, 0]);
+  }
   if (garden || avenue) {
     const piers = garden ? gardenPilasterCenters(windows) : [12.63, 17.37, 22.27, 27.05];
     for (const u of piers) {
@@ -391,8 +402,15 @@ function distantElevation(out, side, definition, lod, windows) {
         B(out, 'trim', x, 11.93, z, 0.83, 0.44, 0.83, palette.trim);
       } else panel(out, 'trim', side, u - 0.28, u + 0.28, 0.07, 12.37, 0.045);
     }
-    if (avenue) pediment(out, side, 11.75, 27.95, roofSpring - 0.05, 2.56, lod);
+    if (avenue) pediment(out, side, 11.75, 27.95, roofSpring - 0.05, 3.15, lod);
   }
+}
+
+const porticoCenter = [-23.92, -2.66];
+function doorPlace(side) {
+  const [ax, , az] = side.point(0, 0);
+  const [bx, , bz] = side.point(1, 0);
+  return (porticoCenter[0] - ax) * (bx - ax) + (porticoCenter[1] - az) * (bz - az);
 }
 
 function decorateElevation(out, side, definition, lod) {
@@ -412,7 +430,12 @@ function decorateElevation(out, side, definition, lod) {
         side,
         count,
         garden ? 2.95 : entrance ? 2.55 : Math.min(1.8, (length / (count + 1)) * 0.66),
-      ).map((b) => ({ ...b, shuttered: garden || character === 'portico-flank' }));
+      ).map((b) => ({
+        ...b,
+        // The door stands in the axis of the portico, not in the middle of its wall.
+        u: entrance ? doorPlace(side) : b.u,
+        shuttered: garden || character === 'portico-flank',
+      }));
   if (lod < 2) {
     distantElevation(out, side, definition, lod, streetBays);
     return;
@@ -466,7 +489,7 @@ function decorateElevation(out, side, definition, lod) {
         column(out, x, z, baseline, 12.37, 0.42, lod, 'giant');
       }
     }
-    if (avenue) pediment(out, side, 11.75, 27.95, roofSpring - 0.05, 2.56, lod);
+    if (avenue) pediment(out, side, 11.75, 27.95, roofSpring - 0.05, 3.15, lod);
   }
   if (lod === 3) {
     for (let u = 0.37; u < length - 0.25; u += 0.64) {
@@ -518,14 +541,21 @@ function pediment(out, side, left, right, base, rise, lod) {
   face(
     out,
     'roof',
-    [a, crown, point(middle, base + rise - 0.3, -1.28), point(left, base, -1.28)],
+    [a, crown, point(middle, base + rise, -1.6), point(left, base, -1.6)],
     [0, 1, 0],
   );
   face(
     out,
     'roof',
-    [crown, b, point(right, base, -1.28), point(middle, base + rise - 0.3, -1.28)],
+    [crown, b, point(right, base, -1.6), point(middle, base + rise, -1.6)],
     [0, 1, 0],
+  );
+  face(
+    out,
+    'trim',
+    [point(left, base, -1.6), point(right, base, -1.6), point(middle, base + rise, -1.6)],
+    normal.map((n) => -n),
+    palette.wall,
   );
   ledge(out, side, left - 0.28, right + 0.28, base - 0.17, base + 0.1, 0.72);
   beam(out, 'trim', a, crown, 0.2, 0.34, palette.trim);
@@ -565,107 +595,315 @@ function balusters(out, side, left, right, base, lod) {
   }
 }
 
+/** A closed block on an outer wall: along the wall, up, and from depth `front` back to `back`. */
+function wallBlock(out, side, left, right, bottom, top, front, back, color = palette.wall) {
+  ledge(out, side, left, right, bottom, top, front, color, back);
+  const { point, normal } = side;
+  face(
+    out,
+    'trim',
+    [
+      point(left, bottom, back),
+      point(right, bottom, back),
+      point(right, top, back),
+      point(left, top, back),
+    ],
+    normal.map((n) => -n),
+    color,
+  );
+}
+
+/** The stone parapet on the cornice: solid at the ends and piers, balusters in the fields between. */
+function parapet(out, side, character, lod) {
+  const { length } = side;
+  const top = roofSpring + parapetHeight;
+  const fields =
+    character === 'avenue'
+      ? [
+          [2.1, 5.7],
+          [6.5, 9.4],
+          [30.9, 34.4],
+          [35.2, 38.6],
+        ]
+      : length < 3.4
+        ? []
+        : (() => {
+            const count = Math.max(1, Math.floor((length - 1.2) / 4.6));
+            const pitch = (length - 1.2) / count;
+            return Array.from({ length: count }, (_, i) => [
+              0.6 + pitch * i + 0.42,
+              0.6 + pitch * (i + 1) - 0.42,
+            ]);
+          })();
+  if (lod === 0) {
+    panel(out, 'trim', side, 0, length, roofSpring - 0.02, top, 0.05, palette.wall);
+    return;
+  }
+  if (lod === 1) {
+    wallBlock(out, side, 0, length, roofSpring - 0.02, top, 0.05, -0.33);
+    return;
+  }
+  wallBlock(out, side, 0, length, roofSpring - 0.02, roofSpring + 0.42, 0.06, -0.34);
+  wallBlock(out, side, 0, length, top - 0.2, top, 0.1, -0.38, palette.trim);
+  let cursor = 0;
+  for (const [a, b] of [...fields, [length, length]]) {
+    if (a - cursor > 0.02)
+      wallBlock(out, side, cursor, a, roofSpring + 0.42, top - 0.2, 0.05, -0.33);
+    cursor = b;
+    const count = Math.round((b - a) / 0.34);
+    for (const { u } of bays(side, count, 0, a, b - a)) baluster(out, side, u, lod);
+  }
+}
+
+function baluster(out, side, u, lod) {
+  const low = roofSpring + 0.42;
+  const height = parapetHeight - 0.62;
+  const [x, , z] = side.point(u, 0, -0.14);
+  const sides = lod === 3 ? 6 : 4;
+  const profile = lod === 3 ? [[0, 0.075], [0.32, 0.125], [0.78, 0.055], [1, 0.085]] : [[0, 0.11], [1, 0.07]];
+  const at = (k, [h, radius]) => {
+    const t = ((k + 0.5) * 2 * Math.PI) / sides;
+    return [x + radius * Math.cos(t), low + h * height, z + radius * Math.sin(t)];
+  };
+  for (let j = 1; j < profile.length; j++)
+    for (let k = 0; k < sides; k++) {
+      const mid = ((k + 1) * 2 * Math.PI) / sides;
+      face(
+        out,
+        'trim',
+        [at(k, profile[j - 1]), at(k + 1, profile[j - 1]), at(k + 1, profile[j]), at(k, profile[j])],
+        [Math.cos(mid), 0, Math.sin(mid)],
+        palette.trim,
+      );
+    }
+}
+
+/** A stone figure as a stack of rounded rings; `lean` moves the upper body along the wall. */
+function figure(out, side, u, base, height, lean, lod) {
+  const sides = lod === 3 ? 9 : 6;
+  const stack = [
+    [0, 0.25, 0],
+    [0.28, 0.26, 0.05],
+    [0.42, 0.2, 0.3],
+    [0.58, 0.15, 0.55],
+    [0.74, 0.18, 0.85],
+    [0.82, 0.07, 1],
+    [0.87, 0.085, 1.05],
+    [0.95, 0.085, 1.05],
+    [1, 0.04, 1.05],
+  ];
+  const at = (k, [h, radius, shift]) => {
+    const t = (k * 2 * Math.PI) / sides;
+    const [x, , z] = side.point(u + lean * shift, 0, -0.12);
+    return [x + radius * height * Math.cos(t), base + h * height, z + radius * height * 0.8 * Math.sin(t)];
+  };
+  for (let j = 1; j < stack.length; j++)
+    for (let k = 0; k < sides; k++) {
+      const mid = ((k + 0.5) * 2 * Math.PI) / sides;
+      face(
+        out,
+        'trim',
+        [at(k, stack[j - 1]), at(k + 1, stack[j - 1]), at(k + 1, stack[j]), at(k, stack[j])],
+        [Math.cos(mid), 0, Math.sin(mid)],
+        palette.trim,
+      );
+    }
+}
+
+/** An arm of a figure, bent at the elbow; places are along the wall and up from the figure's foot. */
+function arm(out, side, places) {
+  const at = ([u, y, d]) => side.point(u, y, d);
+  for (let i = 1; i < places.length; i++)
+    beam(out, 'trim', at(places[i - 1]), at(places[i]), 0.17, 0.17, palette.trim);
+}
+
+/** A group of figures on a broad plinth, one on each side of the pediment. */
+function figureGroup(out, side, u, lod) {
+  const plinth = roofSpring + parapetHeight + 0.12;
+  if (lod === 0) {
+    wallBlock(out, side, u - 1, u + 1, roofSpring - 0.02, plinth + 1.7, 0.2, -0.5, palette.trim);
+    return;
+  }
+  wallBlock(out, side, u - 1.45, u + 1.45, roofSpring - 0.02, plinth, 0.3, -0.75, palette.trim);
+  if (lod < 2) {
+    wallBlock(out, side, u - 0.95, u + 0.95, plinth, plinth + 1.25, 0.12, -0.45, palette.trim);
+    wallBlock(out, side, u - 0.32, u + 0.32, plinth + 1.25, plinth + 2.2, 0.02, -0.35, palette.trim);
+    return;
+  }
+  wallBlock(out, side, u - 1.1, u + 1.1, plinth, plinth + 0.35, 0.22, -0.62, palette.trim);
+  figure(out, side, u - 0.05, plinth + 0.3, 2.05, 0.2, lod);
+  figure(out, side, u - 0.8, plinth + 0.3, 1.5, -0.12, lod);
+  figure(out, side, u + 0.82, plinth + 0.3, 1.25, 0.1, lod);
+  const y = plinth + 0.3;
+  arm(out, side, [[u + 0.34, y + 1.52, -0.1], [u + 0.72, y + 1.62, 0], [u + 0.8, y + 2.05, 0]]);
+  arm(out, side, [[u - 0.16, y + 1.52, -0.05], [u - 0.42, y + 1.15, 0.16], [u - 0.62, y + 0.98, 0.18]]);
+  arm(out, side, [[u - 1.12, y + 1.05, -0.05], [u - 1.22, y + 0.72, 0.16], [u - 0.9, y + 0.6, 0.24]]);
+  arm(out, side, [[u + 1.05, y + 0.92, -0.05], [u + 1.18, y + 0.6, 0.12], [u + 0.95, y + 0.45, 0.2]]);
+}
+
+/** One round-headed dormer in the slope of the roof behind the parapet. */
+function dormer(out, side, u, lod) {
+  const radius = 0.82,
+    rise = 0.78,
+    base = roofSpring + 1.5,
+    front = -0.95,
+    rear = -2.1;
+  const { point, normal } = side;
+  const segments = lod === 1 ? 4 : 8;
+  const section = (t, d, inner = 0) =>
+    point(u + (radius - inner) * Math.cos(t), base + (rise - inner) * Math.sin(t), d);
+  wallBlock(out, side, u - radius, u + radius, roofSpring + 0.3, base, front, rear, palette.roof);
+  for (let i = 0; i < segments; i++) {
+    const a = (Math.PI * i) / segments,
+      b = (Math.PI * (i + 1)) / segments;
+    const across = Math.cos((a + b) / 2);
+    face(
+      out,
+      'roof',
+      [section(a, front), section(b, front), section(b, rear), section(a, rear)],
+      [normal[2] * across, 1, -normal[0] * across],
+      palette.roof,
+    );
+    face(
+      out,
+      'trim',
+      [section(a, front), section(b, front), section(b, front, 0.13), section(a, front, 0.13)],
+      normal,
+      palette.accent,
+    );
+    face(
+      out,
+      'pane',
+      [point(u, base, front - 0.02), section(a, front - 0.02, 0.13), section(b, front - 0.02, 0.13)],
+      normal,
+      palette.shadow,
+    );
+  }
+}
+
+/** The four-sided dome over the corner block behind the portico, with its small platform and urn. */
+function cornerDome(out, lod) {
+  const { center, half, base, top } = plan.cornerDome;
+  const profile =
+    lod === 0
+      ? [
+          [0, 1],
+          [0.55, 0.86],
+          [1, 0.34],
+        ]
+      : [
+          [0, 1],
+          [0.25, 0.97],
+          [0.48, 0.88],
+          [0.7, 0.73],
+          [0.87, 0.54],
+          [1, 0.34],
+        ];
+  const per = lod < 2 ? 2 : 4;
+  const ring = ([h, scale]) => {
+    const points = [];
+    for (let k = 0; k < per * 4; k++) {
+      const t = (k * 2 * Math.PI) / (per * 4) + Math.PI / 4;
+      const round = (v) => Math.sign(v) * Math.abs(v) ** 0.32;
+      const c = Math.cos(t),
+        s = Math.sin(t);
+      points.push([
+        center[0] + half[0] * scale * round(c),
+        base + (top - base) * h,
+        center[1] + half[1] * scale * round(s),
+      ]);
+    }
+    return points;
+  };
+  const rings = profile.map(ring);
+  for (let j = 1; j < rings.length; j++)
+    for (let k = 0; k < per * 4; k++) {
+      const n = (k + 1) % (per * 4);
+      const mid = [0, 2].map((i) => (rings[j][k][i] + rings[j][n][i]) / 2);
+      face(
+        out,
+        'roof',
+        [rings[j - 1][k], rings[j - 1][n], rings[j][n], rings[j][k]],
+        [mid[0] - center[0], 0.5, mid[1] - center[1]],
+        palette.lead,
+      );
+    }
+  face(out, 'roof', rings.at(-1), [0, 1, 0], palette.lead);
+  const [w, d] = half.map((v) => v * 0.8);
+  B(out, 'trim', center[0], top - 0.1, center[1], w, 0.34, d, palette.trim);
+  if (lod < 1) return;
+  B(out, 'trim', center[0], top + 0.24, center[1], 0.6, 0.4, 0.6, palette.trim);
+  B(out, 'trim', center[0], top + 0.64, center[1], 0.34, 0.75, 0.34, palette.trim);
+}
+
 function mainRoof(out, lod) {
   const eaves = elevations.map(({ start }) => outline[start]);
-  // Intersect adjacent inset edges so the mansard closes around the re-entrant garden corners.
-  const roofSetbacks = elevations.map(({ character }) =>
-    character === 'avenue' ? 1.48 : character === 'garden' ? 1.62 : 0.95,
-  );
   const roofEdges = eaves.map((a, i) => edge(a, eaves[(i + 1) % eaves.length]));
-  const inset = eaves.map(([x, z], i) => {
-    const prev = (i + eaves.length - 1) % eaves.length;
-    const [a, , b] = roofEdges[prev].normal;
-    const [c, , d] = roofEdges[i].normal;
-    const p = -roofSetbacks[prev],
-      q = -roofSetbacks[i];
-    const det = a * d - b * c;
-    return [x + (p * d - b * q) / det, z + (a * q - p * c) / det];
-  });
+  // Intersect adjacent inset edges so the slope closes around the re-entrant corners.
+  const inset = (distance) =>
+    eaves.map(([x, z], i) => {
+      const prev = (i + eaves.length - 1) % eaves.length;
+      const [a, , b] = roofEdges[prev].normal;
+      const [c, , d] = roofEdges[i].normal;
+      const det = a * d - b * c;
+      return [x + (distance * (b - d)) / det, z + (distance * (c - a)) / det];
+    });
+  // A stone gutter lies behind the parapet; the dark roof rises steeply from its inner edge.
+  const outer = inset(0.2),
+    foot = inset(0.75),
+    crown = inset(1.75);
   for (let i = 0; i < eaves.length; i++) {
     const j = (i + 1) % eaves.length;
+    if (lod > 0) face(
+      out,
+      'trim',
+      [
+        atY(outer[i], roofSpring + 0.02),
+        atY(outer[j], roofSpring + 0.02),
+        atY(foot[j], roofSpring + 0.02),
+        atY(foot[i], roofSpring + 0.02),
+      ],
+      [0, 1, 0],
+      palette.base,
+    );
     face(
       out,
       'roof',
       [
-        atY(eaves[i], roofSpring - 0.04),
-        atY(eaves[j], roofSpring - 0.04),
-        atY(inset[j], roofTop),
-        atY(inset[i], roofTop),
+        atY(foot[i], roofSpring + 0.02),
+        atY(foot[j], roofSpring + 0.02),
+        atY(crown[j], roofTop),
+        atY(crown[i], roofTop),
       ],
-      [0, 1, 0],
+      [roofEdges[i].normal[0], 0.4, roofEdges[i].normal[2]],
     );
   }
-  solid(out, 'roof', inset, roofTop - 0.12, roofTop, palette.roof);
-  for (const [a, b] of [
-    [inset[0], inset[1]],
-    [inset[1], inset[2]],
-    [inset.at(-1), inset[0]],
-  ]) {
-    const side = edge(a, b);
-    if (side.length > 4 && lod > 0) balusters(out, side, 0, side.length, roofTop - 0.19, lod);
+  solid(out, 'roof', crown, roofTop - 0.12, roofTop, palette.roof, lod === 0);
+  for (const [i, side] of roofEdges.entries()) {
+    const { character } = elevations[i];
+    parapet(out, side, character, lod);
+    if (character !== 'avenue') continue;
+    for (const u of [10.45, 29.25]) figureGroup(out, side, u, lod);
+    if (lod > 0) for (const u of [4.0, 7.9, 32.6, 36.9]) dormer(out, side, u, lod);
   }
+  if (lod > 0) dormer(out, roofEdges.at(-3), roofEdges.at(-3).length / 2, lod);
+  cornerDome(out, lod);
   for (const [x, z, w, h, d] of [
-    [-11.3, 2.0, 2.4, 1.72, 1.55],
-    [14.2, -3.4, 2.7, 2.3, 1.6],
-    [20.1, 2.7, 1.38, 1.53, 1.1],
+    [14.2, -3.4, 2.7, 1.9, 1.6],
+    [20.1, 2.7, 1.38, 1.3, 1.1],
   ]) {
     B(out, 'wall', x, roofTop - 0.3, z, w, h, d, palette.wall);
     if (lod >= 1) B(out, 'trim', x, roofTop + h - 0.45, z, w + 0.22, 0.16, d + 0.22, palette.trim);
-  }
-  if (lod >= 1) {
-    for (const x of [-8.9, -3.8, 15.4, 20.55]) {
-      const rise = 0.61,
-        radius = 0.74,
-        base = 14.22,
-        front = 11.61,
-        rear = 10.55;
-      B(out, 'roof', x, 13.81, 11.06, 1.48, 0.45, 1.13, palette.roof);
-      B(out, 'pane', x, 13.95, front, 1.08, 0.27, 0.06, palette.shadow);
-      const segments = lod === 1 ? 4 : 8;
-      const section = (t, z, inner = false) => [
-        x + (radius - (inner ? 0.11 : 0)) * Math.cos(t),
-        base + (rise - (inner ? 0.105 : 0)) * Math.sin(t),
-        z,
-      ];
-      for (let i = 0; i < segments; i++) {
-        const a = (Math.PI * i) / segments,
-          b = (Math.PI * (i + 1)) / segments;
-        const first = section(a, front),
-          next = section(b, front);
-        const frontInner = section(a, front, true),
-          nextInner = section(b, front, true);
-        face(
-          out,
-          'roof',
-          [first, next, section(b, rear), section(a, rear)],
-          [Math.cos((a + b) / 2), 1, 0],
-          palette.roof,
-        );
-        face(out, 'trim', [first, next, nextInner, frontInner], [0, 0, 1], palette.accent);
-        face(
-          out,
-          'pane',
-          [
-            [x, base, front - 0.018],
-            section(a, front - 0.018, true),
-            section(b, front - 0.018, true),
-          ],
-          [0, 0, 1],
-          palette.shadow,
-        );
-      }
-    }
   }
 }
 
 function porch(out, lod) {
   const projection = outline.slice(8, 21);
-  const [near, far] = [outline[7], outline[21]];
+  const [near, far] = [outline[blockCorner], outline[21]];
   const ring = [near, ...projection, far];
   solid(out, 'wall', ring, -3.96, 0.07, palette.base);
   solid(out, 'trim', ring, 0.07, principalThreshold, palette.trim);
-  const x = -23.92,
-    z = -2.66;
+  const [x, z] = porticoCenter;
   const crown = ring.map(([u, v]) => [x + (u - x) * 1.04, z + (v - z) * 1.04]);
   if (lod === 0) solid(out, 'trim', crown, 6.36, 7.15, palette.trim);
   else {
@@ -761,16 +999,17 @@ function porch(out, lod) {
       B(out, 'iron', px, 7.24, pz, 0.037, 0.69, 0.037, palette.iron);
     }
   }
-  const doorFace = edge(near, far);
-  for (const offset of [1.1, doorFace.length - 1.1]) {
+  // One round niche between the portico and the corner toward the avenue.
+  const doorFace = edge(near, outline[22]);
+  for (const offset of [doorFace.length - 1.55]) {
     if (lod === 0) continue;
     const segments = lod === 3 ? 12 : 8;
     for (let j = 0; j < segments; j++) {
       const a = (j * 2 * Math.PI) / segments,
         b = ((j + 1) * 2 * Math.PI) / segments;
       const p = (theta, r) =>
-        doorFace.point(offset + r * Math.cos(theta), 8.44 + r * Math.sin(theta), 0.12);
-      face(out, 'trim', [p(a, 0.48), p(b, 0.48), p(b, 0.61), p(a, 0.61)], doorFace.normal);
+        doorFace.point(offset + r * Math.cos(theta), 9.3 + r * Math.sin(theta), 0.12);
+      face(out, 'trim', [p(a, 0.62), p(b, 0.62), p(b, 0.84), p(a, 0.84)], doorFace.normal);
     }
   }
 }
@@ -925,7 +1164,7 @@ export const palaceModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'The French neoclassical Palacio Errázuriz Alvear in Buenos Aires, with its limestone avenue front, arched garden doors and open circular entrance portico.',
+    'The French neoclassical Palacio Errázuriz Alvear in Buenos Aires: pale limestone fronts under a stone balustrade that stands on the cornice, a low dark roof with round dormers behind it, an avenue pediment between two groups of figures, arched garden doors, and an open round entrance portico below a corner dome.',
   camera,
   lookAt,
   mediumFiContext: {

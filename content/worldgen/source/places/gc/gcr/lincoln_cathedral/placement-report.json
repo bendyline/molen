@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lincoln_cathedral",
-  "inputHash": "sha256:1e376c5bae3287fdf5fc816923f25e2cada0b01a919a14e46a0391fcb69d3ee4",
+  "inputHash": "sha256:fa3e9988797a1943fe9fd42518a0dd63b512fdeb504723311f288c8d9aa3818d",
+  "sourceHash": "sha256:f068844104dea13aaf625996617d490e0124739577ec90939126ca82dfb9f96a",
+  "runtimeHash": "sha256:9a7734873d1b12c5cfa0013b36c2e255fe0756a29a20dce235a6be4d388555af",
   "placementHash": "sha256:1e563229ac62a8d7d4509a32189260ea9255796a7f2c9ef70cd0c145e15febd7",
   "entry": {
     "id": "lincoln.cathedral",
@@ -153,5 +155,141 @@
     "source": "https://www.openstreetmap.org/way/747923968",
     "note": "The crossing tower stands at the anchor and the heading runs up the nave to the Angel Choir. The outline replaces the cathedral, its cloister, chapter house and library (35185120012800, 35185301086836, 35185301086808) and their parts. The elevation data falls 4 m across the plan from the library to the south-east corner, so the site is graded level at 65.0 m in terrain/site-grades.json; walls go down 3.2 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lincoln.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lincoln.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -5.6,
+    "baseElevation": 65,
+    "groundAtAnchor": 65,
+    "siteGrades": [
+      "lincoln-cathedral-close"
+    ],
+    "planM2": 8523,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.903,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/747923968",
+          "id": 35185120012800,
+          "areaM2": 6860,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/928795383",
+          "id": 35185300884215,
+          "areaM2": 3763,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/928795386",
+          "id": 35185300884218,
+          "areaM2": 2084,
+          "covered": 1
+        },
+        {
+          "osm": "way/928795388",
+          "id": 35185300884220,
+          "areaM2": 1127,
+          "covered": 1
+        },
+        {
+          "osm": "way/928998004",
+          "id": 35185301086836,
+          "areaM2": 1047,
+          "covered": 1
+        },
+        {
+          "osm": "way/928795387",
+          "id": 35185300884219,
+          "areaM2": 542,
+          "covered": 1
+        },
+        {
+          "osm": "way/928997976",
+          "id": 35185301086808,
+          "areaM2": 420,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/928795382",
+          "id": 35185300884214,
+          "areaM2": 441,
+          "covered": 0.89
+        },
+        {
+          "osm": "way/928997999",
+          "id": 35185301086831,
+          "areaM2": 326,
+          "covered": 1
+        },
+        {
+          "osm": "way/928795376",
+          "id": 35185300884208,
+          "areaM2": 303,
+          "covered": 1
+        },
+        {
+          "osm": "way/928795390",
+          "id": 35185300884222,
+          "areaM2": 228,
+          "covered": 1
+        },
+        {
+          "osm": "way/928795381",
+          "id": 35185300884213,
+          "areaM2": 227,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184629865871,
+        "osm": "way/257777039",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.2,
+      "gapP95": -3.2,
+      "gapMax": 0,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 65,
+      "groundAtAnchor": 65,
+      "gapP50": -3.2,
+      "gapMax": 0,
+      "zeroMin": -0.11,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on way 747923968 and its parts with an overlap of 0.90 and a centre offset of 1.7 m. What is left out are small mapped corners between the aisles and transepts; what reaches past the outline are buttress feet, porches and the detached piers of the chapter house. The one path that crosses the plan, way 257777039, runs round the chapter house about 13 m from its middle, between the wall and the free-standing piers and so under the half arches. The site is graded level at 65 m, the walls go 3.2 m below it, and no part of the rim floats on either terrain."
 }

@@ -79,7 +79,7 @@ it('rebuilds exact shared-material browser tiers, preserves the detailed source 
   const before = JSON.parse(await readFile(sidecar)),
     src = digest(await readFile(`${source}/models/source.glb`)),
     master = digest(await readFile(resolve(sidecar, '../model.glb')));
-  expect(src).toBe('4174dd4eee0cbfef851a50a703a7f5b07746b3dbf4600caf1ded25635a397cf5');
+  expect(src).toBe('ce3d5e805fdca0fba1df6eefe938983bc5c56b602849bc993bad769d035d8832');
   await buildModelLandmarkLods(sidecar, { force: true });
   const after = JSON.parse(await readFile(sidecar));
   expect(after.runtimeLods.levels).toEqual(before.runtimeLods.levels);

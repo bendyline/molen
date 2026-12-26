@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.eureka_tower",
+  "inputHash": "sha256:6a9450d66722d4c5a314f40cb77fb7661ebedba3c05c991e2f7e69b55d56ca32",
+  "sourceHash": "sha256:3b0e3f507f73c603d1ba7e53279449b7a6f17ead7b575ae3ae800270c31f6794",
+  "runtimeHash": "sha256:c2c35dc576d0bce89ce337dfd4fc7eaf7e882b3c582b180652d741e75c090eda",
+  "placementHash": "sha256:3e8d750c49c56ebb802731bd111547bdcfc627c9ddd34c03d589a8fe32ee6b23",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "melbourne.eureka.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "melbourne.eureka.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 180,
+    "baseElevation": 10.1,
+    "groundAtAnchor": 10.1,
+    "siteGrades": [
+      "Eureka Tower, Melbourne, Southbank blocks at the river"
+    ],
+    "planM2": 5636,
+    "footprint": {
+      "mappedIdentity": "way/13307317",
+      "overlapIoU": 0.976,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/13307317",
+          "id": 35184385396149,
+          "areaM2": 5500,
+          "covered": 1
+        },
+        {
+          "osm": "way/272730141",
+          "id": 35184644818973,
+          "areaM2": 733,
+          "covered": 1
+        },
+        {
+          "osm": "way/272731350",
+          "id": 35184644820182,
+          "areaM2": 587,
+          "covered": 1
+        },
+        {
+          "osm": "way/796349960",
+          "id": 35185168438792,
+          "areaM2": 372,
+          "covered": 1
+        },
+        {
+          "osm": "way/796349959",
+          "id": 35185168438791,
+          "areaM2": 363,
+          "covered": 1
+        },
+        {
+          "osm": "way/270552645",
+          "id": 35184642641477,
+          "areaM2": 1606,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8,
+      "gapP95": -8,
+      "gapMax": -8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.1,
+      "groundAtAnchor": 10.1,
+      "gapP50": -8,
+      "gapMax": -8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped podium and tower with an overlap of 0.976 and a centre offset of 0.2 m; no street crosses the model and no plain block is left inside it. The open terrain showed the roofs of the block, 11 to 31 m under the podium. A site grade now follows the lidar ground of Geoscience Australia, raised by 8 m so that the river bank and City Road join the terrain around them. The street round the podium is level at 10.1 m on both terrains, the model's street level lies exactly on it, and the walls go 8 m deeper along the whole rim. The true street lies at about 2 m; the difference is that of the whole district in the open terrain. The height is now fixed at 10.1 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -8 m)."
+}

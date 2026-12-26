@@ -1,5 +1,5 @@
 # Hejaz Railway Station
 
-Fernando de Aranda designed this historic railway station in Hejaz Square, Damascus. The exterior model depicts symmetrical pale and dark stone façade with three gables, clock and column-supported central balcony over a triple entrance, raised dark basalt plinth and eight front steps.
+Fernando de Aranda's station on Hejaz Square in Damascus: a two-story limestone front with a clock gable, a marble-columned porch over eight steps, paired arched windows under a blue tile band, and two end pavilions with balcony windows.
 
-The façade follows published architectural descriptions and photographs. The extent and height of the rear stay provisional. This model covers the station building without rail infrastructure.
+The front follows one open photograph that shows all of it, scaled by the outline mapped in OpenStreetMap. The rear repeats the pattern of the front. The tracks and the train hall are not part of the model. Sources: `reference-rights/open-review.md`.

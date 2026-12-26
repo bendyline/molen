@@ -1,4 +1,4 @@
-/** Complete Nottingham Albert Hall, native envelope with researched Baroque terracotta front. */
+/** Albert Hall, Nottingham: terracotta front and tower, brick hall and tiled rear on the mapped outline. */
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -15,6 +15,8 @@ const plan = JSON.parse(
   ),
   ref = 'palette:#ffffff',
   tau = Math.PI * 2,
+  FOUNDATION = -4.1,
+  FRONT_FOOT = -0.9,
   C = {
     buff: rgb('b7a58b'),
     brick: rgb('89624e'),
@@ -353,7 +355,7 @@ function pediment(o, x, y, w, h, z, d, fill = true) {
 }
 function festoon(o, x, y, z, w, h, d) {
   if (d < 2) return;
-  const n = d === 3 ? 15 : 8;
+  const n = d === 3 ? 15 : 5;
   for (let i = 0; i < n; i++) {
     const a = i / n,
       b = (i + 1) / n,
@@ -428,48 +430,323 @@ function balustrade(o, x0, x1, y, z, d) {
       );
   }
 }
-function body(o, d) {
-  prism(o, 'buff', plan.outline, -0.65, 0.25);
-  prism(o, 'brick', plan.outline, 0.25, 16.4);
-  prism(o, 'buff', rect(-3, 0.12, 24.3, 0.45), 0, 16.5);
-  for (const [y, h, dep] of [
-    [0.28, 0.28, 0.5],
-    [4.8, 0.35, 0.62],
-    [15.8, 0.28, 0.62],
-    [16.25, 0.32, 0.85],
-    [16.7, 0.28, 1.0],
-  ])
-    prism(o, 'buff', rect(-3, 0.08, 24.7, dep), y, y + h);
-  if (d >= 2) {
-    for (let y = 0.65; y < 4.7; y += 0.48)
+// Heights of the hall behind the front, read from two open photographs with the mapped width of 27 m:
+// rear eaves 10 m, ridge about 17.5 m above the pavement before the west front.
+const EAVES = 10,
+  RIDGE = 17.5,
+  HIP = -29.2,
+  ROOF = { x0: -15.42, x1: 12.08, z0: -43.05, z1: -4.6, cx: -1.7 },
+  FALL = (RIDGE - EAVES) / (HIP - ROOF.z0);
+const cream = rgb('d9d3c3'),
+  creamJoint = rgb('bcb5a4'),
+  band = rgb('8c5b48'),
+  frameBrown = rgb('4a3935'),
+  spandrel = rgb('4b302b'),
+  doorRed = rgb('6c3631'),
+  hungTile = rgb('a9a59a');
+const domeStone = vary(C.buff, 0.8);
+const northX = (z) => -15.09 + 0.0037 * z;
+function flatArch(o, s, x, y, w, spring, rise, z, d, col = C[s]) {
+  if (d === 3) return archFill(o, s, x, y, w, spring, rise, z, d, col);
+  const n = [4, 6, 14][d],
+    p = [
+      [x - w / 2, y],
+      [x + w / 2, y],
+    ].concat(
+      Array.from({ length: n + 1 }, (_, i) => {
+        const a = (i * Math.PI) / n;
+        return [x + (w / 2) * Math.cos(a), spring + rise * Math.sin(a)];
+      }),
+    );
+  for (let i = 1; i < p.length - 1; i++)
+    tri(
+      o,
+      s,
+      [
+        [...p[0], z],
+        [...p[i], z],
+        [...p[i + 1], z],
+      ],
+      [0, 0, 1],
+      col,
+    );
+}
+const pane = (o, s, x0, x1, y0, y1, z, col = C[s]) =>
+  Q(
+    o,
+    s,
+    [
+      [x0, y0, z],
+      [x1, y0, z],
+      [x1, y1, z],
+      [x0, y1, z],
+    ],
+    [0, 0, 1],
+    col,
+  );
+function bar(o, x0, y0, x1, y1, z, w, d, col) {
+  if (d === 3) return B(o, 'metal', [x0, y0, z], [x1, y1, z], w, 0.07, col);
+  if (x0 === x1) pane(o, 'metal', x0 - w / 2, x0 + w / 2, y0, y1, z + 0.035, col);
+  else pane(o, 'metal', x0, x1, y0 - w / 2, y0 + w / 2, z + 0.035, col);
+}
+/** Wall skin with real openings: the outer face, the reveals and the outer edges. */
+function skin(o, s, x0, x1, y0, y1, zBack, zFace, holes, col) {
+  const outer = [
+      [x0, y0],
+      [x1, y0],
+      [x1, y1],
+      [x0, y1],
+    ],
+    at = [],
+    flat = outer.flat();
+  let count = 4;
+  for (const hole of holes) {
+    at.push(count);
+    count += hole.length;
+    flat.push(...hole.flat());
+  }
+  const ix = earcut(flat, at);
+  for (let i = 0; i < ix.length; i += 3)
+    tri(
+      o,
+      s,
+      ix.slice(i, i + 3).map((j) => [flat[2 * j], flat[2 * j + 1], zFace]),
+      [0, 0, 1],
+      col,
+    );
+  const ring = (p, outward) => {
+    const mx = p.reduce((t, q) => t + q[0], 0) / p.length,
+      my = p.reduce((t, q) => t + q[1], 0) / p.length;
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i],
+        b = p[(i + 1) % p.length],
+        h = [((a[0] + b[0]) / 2 - mx) * outward, ((a[1] + b[1]) / 2 - my) * outward, 0];
       Q(
         o,
-        'joint',
+        s,
         [
-          [-15.1, y - 0.012, 0.365],
-          [9.1, y - 0.012, 0.365],
-          [9.1, y + 0.012, 0.365],
-          [-15.1, y + 0.012, 0.365],
+          [...a, zBack],
+          [...b, zBack],
+          [...b, zFace],
+          [...a, zFace],
+        ],
+        h,
+        col,
+      );
+    }
+  };
+  ring(outer, 1);
+  for (const hole of holes) ring(hole, -1);
+}
+const disc = (x, y, r, n) =>
+  Array.from({ length: n }, (_, i) => [
+    x + r * Math.cos((i * tau) / n),
+    y + r * Math.sin((i * tau) / n),
+  ]);
+/** East side on the yard: cream tiles, glazed bays, round windows and a balcony (1988 conversion). */
+function rear(o, d) {
+  // Local x runs to the right when one looks at the rear; z points away from the wall.
+  const p = rotated(o, 0, -42.6, Math.PI),
+    FACE = 0.25,
+    PLINTH = -1.82,
+    TOP = 9.2;
+  const tiles = [
+      [-11.84, -7.3],
+      [-4.27, -2.2],
+      [4.92, 7.5],
+      [10.84, 15.25],
+    ],
+    rounds = [
+      [-9.93, 6.8],
+      [-9.93, 3.95],
+      [-9.93, 1.3],
+      [12.99, 6.8],
+      [12.99, 3.9],
+      [12.99, 1.15],
+    ],
+    doors = [
+      [11.6, 12.42],
+      [13.15, 14.65],
+    ],
+    bays = [
+      [-7.3, -4.27, 3],
+      [-2.2, -0.14, 2],
+      [0.47, 2.5, 2],
+      [3.04, 4.92, 2],
+      [7.5, 10.84, 3],
+    ];
+  const n = [6, 8, 14, 28][d];
+  prism(p, 'brick', rect(1.705, 0.16, 27.09, 0.36), TOP, EAVES, band);
+  for (const [a, b] of tiles) {
+    if (d < 2) {
+      pane(p, 'joint', a, b, PLINTH, TOP, FACE, cream);
+      pane(p, 'brick', a, b, FOUNDATION, PLINTH, FACE, band);
+      continue;
+    }
+    const inside = rounds.filter(([x]) => x > a && x < b).map(([x, y]) => disc(x, y, 0.56, n)),
+      gates = doors.filter(([x]) => x > a && x < b);
+    if (gates.length) {
+      const LINTEL = -0.34,
+        xs = [a, ...gates.flat(), b];
+      skin(p, 'joint', a, b, LINTEL, TOP, 0, FACE, inside, cream);
+      for (let i = 0; i < xs.length; i += 2)
+        skin(p, 'joint', xs[i], xs[i + 1], PLINTH, LINTEL, 0, FACE, [], cream);
+    } else skin(p, 'joint', a, b, PLINTH, TOP, 0, FACE, inside, cream);
+    if (gates.length) {
+      const xs = [a, ...doors.flat(), b];
+      for (let i = 0; i < xs.length; i += 2)
+        skin(p, 'brick', xs[i], xs[i + 1], FOUNDATION, PLINTH, 0, FACE, [], band);
+      for (const [u, v] of doors)
+        skin(p, 'brick', u, v, FOUNDATION, -2.45, 0, FACE + 0.04, [], vary(band, 0.8));
+    } else skin(p, 'brick', a, b, FOUNDATION, PLINTH, 0, FACE, [], band);
+    const step = d === 3 ? 0.38 : 0.76;
+    for (let y = PLINTH + step; y < TOP - 0.1; y += step) {
+      // The joint lines stop at the round windows and doors.
+      const cuts = [
+        ...rounds
+          .filter(([x, yy]) => x > a && x < b && Math.abs(yy - y) < 0.9)
+          .map(([x]) => [x - 0.92, x + 0.92]),
+        ...(y < -0.3 ? doors.filter(([x]) => x > a && x < b) : []),
+      ];
+      let from = a;
+      for (const [u, v] of [...cuts, [b, b]]) {
+        if (u - from > 0.05)
+          pane(p, 'joint', from, u, y - 0.012, y + 0.012, FACE + 0.03, creamJoint);
+        from = v;
+      }
+    }
+  }
+  for (const [x, y] of rounds) {
+    if (d === 0) continue;
+    const z = d === 1 ? FACE + 0.05 : 0.04,
+      q = disc(x, y, d === 1 ? 0.6 : 0.62, n);
+    for (let i = 1; i < n - 1; i++)
+      tri(
+        p,
+        'glass',
+        [
+          [...q[0], z],
+          [...q[i], z],
+          [...q[i + 1], z],
         ],
         [0, 0, 1],
       );
+    archRing(p, 'brick', x, y, 0.56, 0.56, d === 3 ? FACE : FACE + 0.08, 0.3, d, band, 0, tau);
+    if (d === 3) {
+      bar(p, x - 0.56, y, x + 0.56, y, 0.1, 0.06, d, frameBrown);
+      bar(p, x, y - 0.56, x, y + 0.56, 0.1, 0.06, d, frameBrown);
+    }
   }
-  const x0 = -15.1,
-    x1 = 11.9,
-    z0 = -42.8,
-    z1 = -0.1,
-    cx = (x0 + x1) / 2,
-    h = 21.6,
-    e = 16.4,
-    inset = (x1 - x0) / 2;
+  for (const [u, v] of doors) {
+    const z = d < 2 ? FACE + 0.05 : 0.05;
+    pane(p, 'metal', u, v, -2.45, -0.34, z, doorRed);
+    if (d < 2) continue;
+    const leaves = v - u > 1 ? 2 : 1,
+      w = (v - u) / leaves;
+    for (let i = 0; i < leaves; i++)
+      pane(p, 'glass', u + i * w + 0.14, u + (i + 1) * w - 0.14, -1.25, -0.6, z + 0.04);
+    if (d === 3) {
+      for (let i = 0; i <= leaves; i++)
+        bar(p, u + i * w, -2.45, u + i * w, -0.34, z + 0.02, 0.09, d, vary(doorRed, 0.8));
+      for (const y of [-2.3, -1.4, -0.4]) bar(p, u, y, v, y, z + 0.02, 0.09, d, vary(doorRed, 0.8));
+    }
+  }
+  for (const [a, b, columns] of bays) {
+    const entrance = columns === 2,
+      bottom = entrance ? -1.67 : -1.45,
+      rows = entrance
+        ? [8.2, 7.2, 6.55, 5.5, 4.4, 3.1, 2.5, 1.5, 0.6]
+        : [8.2, 7.16, 6.39, 5.4, 4.5, 3.57, 2.58, 1.4, 0.2, -0.45];
+    pane(p, 'glass', a, b, bottom, TOP, 0.04);
+    if (d < 2) pane(p, 'brick', a, b, FOUNDATION, bottom, FACE - 0.05, vary(band, 0.75));
+    else skin(p, 'brick', a, b, FOUNDATION, bottom, 0, FACE - 0.05, [], vary(band, 0.75));
+    for (const [y0, y1] of entrance
+      ? [
+          [6.55, 7.2],
+          [2.5, 3.1],
+        ]
+      : [
+          [6.39, 7.16],
+          [2.58, 3.57],
+        ])
+      pane(p, 'metal', a, b, y0, y1, 0.08, spandrel);
+    if (d === 0) continue;
+    for (let i = d === 1 ? 1 : 0; i <= columns - (d === 1 ? 1 : 0); i++) {
+      const x = a + ((b - a) * i) / columns;
+      bar(p, x, bottom, x, TOP, 0.1, 0.1, d, frameBrown);
+    }
+    for (const y of d === 1 ? rows.filter((_, i) => i % 3 === 0) : [bottom + 0.05, ...rows])
+      bar(p, a, y, b, y, 0.1, 0.09, d, frameBrown);
+  }
+  for (const x of [0.165, 2.77])
+    lathe(
+      p,
+      'joint',
+      x,
+      0.02,
+      [
+        [-1.75, 0.29],
+        [TOP + 0.02, 0.29],
+      ],
+      [4, 6, 12, 24][d],
+      cream,
+    );
+  // Steps and landing before the three glazed doors.
+  if (d >= 1) {
+    prism(p, 'brick', rect(1.3, 0.85, 8.1, 1.3), -3.3, -1.67, vary(band, 0.85));
+    if (d >= 2)
+      for (let i = 1; i < 4; i++)
+        prism(
+          p,
+          'joint',
+          rect(1.3, 1.5 + i * 0.32 - 0.17, 8.1, 0.36),
+          -3.3,
+          -1.67 - i * 0.2,
+          vary(cream, 0.82),
+        );
+  }
+  if (d >= 1) {
+    const a = -2.55,
+      b = 5.3,
+      y = 3.05,
+      z0 = 0.2,
+      z1 = 1.35;
+    prism(p, 'metal', rect((a + b) / 2, (z0 + z1) / 2, b - a, z1 - z0), y, y + 0.16, frameBrown);
+    B(p, 'metal', [a, y + 1.25, z1 - 0.05], [b, y + 1.25, z1 - 0.05], 0.07, 0.07);
+    if (d >= 2) {
+      for (const x of [a + 0.04, b - 0.04])
+        B(p, 'metal', [x, y + 1.25, z0], [x, y + 1.25, z1], 0.07, 0.07);
+      B(p, 'metal', [a, y + 0.32, z1 - 0.05], [b, y + 0.32, z1 - 0.05], 0.045, 0.045);
+      for (const x of [a + 0.6, 0.165, 2.77, b - 0.6])
+        B(p, 'metal', [x, y - 0.1, z0], [x, y - 0.1, z1 - 0.1], 0.12, 0.2);
+      const posts = d === 3 ? 40 : 5;
+      for (let i = 0; i <= posts; i++) {
+        const x = a + 0.04 + ((b - a - 0.08) * i) / posts,
+          w = i % 10 === 0 || d === 2 ? 0.07 : 0.025;
+        B(p, 'metal', [x, y + 0.16, z1 - 0.05], [x, y + 1.25, z1 - 0.05], w, w);
+      }
+    }
+  }
+  if (d === 3) {
+    B(p, 'joint', [7.3, -1.8, FACE + 0.06], [7.3, TOP, FACE + 0.06], 0.11, 0.11, cream);
+    for (const x of [-2.6, -0.1, 2.6, 5.2]) {
+      B(p, 'metal', [x, -0.75, 1.4], [x, -1.4, 2.6], 0.05, 0.05);
+      B(p, 'metal', [x, -1.7, 1.4], [x, -0.75, 1.4], 0.05, 0.05);
+      B(p, 'metal', [x, -2.6, 2.6], [x, -1.4, 2.6], 0.05, 0.05);
+    }
+  }
+}
+function hallRoof(o, d) {
+  const { x0, x1, z0, z1, cx } = ROOF,
+    up = (z) => EAVES + (z - z0) * FALL;
   Q(
     o,
     'roof',
     [
-      [x0, e, z0],
-      [x0, e, z1],
-      [cx, h, z1 - inset],
-      [cx, h, z0 + inset],
+      [x0, EAVES, z0],
+      [x0, EAVES, z1],
+      [cx, RIDGE, z1],
+      [cx, RIDGE, HIP],
     ],
     [-1, 1, 0],
   );
@@ -477,10 +754,10 @@ function body(o, d) {
     o,
     'roof',
     [
-      [x1, e, z1],
-      [x1, e, z0],
-      [cx, h, z0 + inset],
-      [cx, h, z1 - inset],
+      [x1, EAVES, z1],
+      [x1, EAVES, z0],
+      [cx, RIDGE, HIP],
+      [cx, RIDGE, z1],
     ],
     [1, 1, 0],
   );
@@ -488,54 +765,281 @@ function body(o, d) {
     o,
     'roof',
     [
-      [x0, e, z1],
-      [x1, e, z1],
-      [cx, h, z1 - inset],
+      [x1, EAVES, z0],
+      [x0, EAVES, z0],
+      [cx, RIDGE, HIP],
     ],
-    [0, 1, 1],
+    [0, 1, -1],
   );
   tri(
     o,
     'roof',
     [
-      [x1, e, z0],
-      [x0, e, z0],
-      [cx, h, z0 + inset],
+      [x0, EAVES, z1],
+      [x1, EAVES, z1],
+      [cx, RIDGE, z1],
     ],
-    [0, 1, -1],
+    [0, 0, 1],
   );
-  B(o, 'roof', [cx, h, z0 + inset], [cx, h, z1 - inset], 0.22, 0.22);
+  // Soffit under the eaves.
   Q(
     o,
     'roof',
     [
-      [11.9, 17.4, -15.1],
-      [15.35, 16.4, -15.1],
-      [15.35, 16.4, -0.1],
-      [11.9, 17.4, -0.1],
+      [x0, EAVES, z0],
+      [x1, EAVES, z0],
+      [x1, EAVES, z1],
+      [x0, EAVES, z1],
+    ],
+    [0, -1, 0],
+  );
+  // Lean-to roof over the lower south-west projection behind the tower.
+  const w = 15.55,
+    y = EAVES - (w - x1) * ((RIDGE - EAVES) / (x1 - cx)),
+    e = -15.3;
+  Q(
+    o,
+    'roof',
+    [
+      [x1, EAVES, e],
+      [w, y, e],
+      [w, y, -5],
+      [x1, EAVES, -5],
     ],
     [1, 1, 0],
   );
-  // The rear and side are brick hall architecture within the exact parent, not neighboring buildings.
+  Q(
+    o,
+    'roof',
+    [
+      [x1, EAVES - 0.12, e],
+      [w, y - 0.12, e],
+      [w, y - 0.12, -5],
+      [x1, EAVES - 0.12, -5],
+    ],
+    [-1, -1, 0],
+  );
+  Q(
+    o,
+    'roof',
+    [
+      [x1, EAVES, e],
+      [w, y, e],
+      [w, y - 0.12, e],
+      [x1, EAVES - 0.12, e],
+    ],
+    [0, 0, -1],
+  );
+  Q(
+    o,
+    'roof',
+    [
+      [w, y, e],
+      [w, y, -5],
+      [w, y - 0.12, -5],
+      [w, y - 0.12, e],
+    ],
+    [1, 0, 0],
+  );
+  tri(
+    o,
+    'brick',
+    [
+      [11.7, 8.05, -15.08],
+      [15.38, 8.05, -15.08],
+      [11.7, EAVES, -15.08],
+    ],
+    [0, 0, -1],
+  );
+  // Roof box hung with pale tiles on the rear slope, under its own hipped slate roof.
+  const bx = -0.9,
+    front = -37.6,
+    top = 14.5;
+  prism(o, 'joint', rect(bx, (front - 33.4) / 2, 6.2, 4.2), up(front) - 0.6, top, hungTile);
+  const a = bx - 3.35,
+    b = bx + 3.35,
+    f = front - 0.25,
+    peak = 16.5,
+    back = z0 + (top - EAVES) / FALL + 0.6;
+  tri(
+    o,
+    'roof',
+    [
+      [b, top, f],
+      [a, top, f],
+      [bx, peak, f + 3.3],
+    ],
+    [0, 1, -1],
+  );
+  for (const [x, s] of [
+    [a, -1],
+    [b, 1],
+  ])
+    Q(
+      o,
+      'roof',
+      [
+        [x, top, f],
+        [x, top, back],
+        [bx, peak, z0 + (peak - EAVES) / FALL + 0.6],
+        [bx, peak, f + 3.3],
+      ],
+      [s, 1, 0],
+    );
+  Q(
+    o,
+    'roof',
+    [
+      [a, top, f],
+      [b, top, f],
+      [b, top, back],
+      [a, top, back],
+    ],
+    [0, -1, 0],
+  );
+  prism(o, 'brick', rect(2.4, -42.45, 1.6, 1.2), EAVES - 0.3, 11.05, band);
+  if (d >= 1) prism(o, 'brick', rect(2.4, -42.45, 1.8, 1.4), 11.0, 11.2, vary(band, 0.85));
+  // Long rooflight in the upper part of the north slope.
+  const on = (t, z, lift) => [
+      x0 + t * (cx - x0) - lift * 0.48,
+      EAVES + t * (RIDGE - EAVES) + lift * 0.88,
+      z,
+    ],
+    r0 = -26.5,
+    r1 = -8.5;
+  Q(
+    o,
+    'glass',
+    [on(0.6, r0, 0.08), on(0.6, r1, 0.08), on(0.84, r1, 0.08), on(0.84, r0, 0.08)],
+    [-1, 1, 0],
+  );
+  if (d === 0) return;
+  B(o, 'roof', [cx, RIDGE, HIP], [cx, RIDGE, z1], 0.22, 0.22);
+  if (d >= 2) {
+    const bars = d === 3 ? 18 : 6;
+    for (let i = 0; i <= bars; i++) {
+      const z = r0 + ((r1 - r0) * i) / bars;
+      B(o, 'joint', on(0.59, z, 0.11), on(0.85, z, 0.11), 0.07, 0.07, pale);
+    }
+    for (const t of [0.6, 0.84]) B(o, 'joint', on(t, r0, 0.11), on(t, r1, 0.11), 0.1, 0.08, pale);
+  }
+  if (d >= 2) {
+    B(o, 'metal', [x0 - 0.05, EAVES, z0], [x0 - 0.05, EAVES, z1], 0.14, 0.14);
+    B(o, 'metal', [x1 + 0.05, EAVES, z0], [x1 + 0.05, EAVES, -15.3], 0.14, 0.14);
+    B(o, 'metal', [x0, EAVES, z0 - 0.05], [x1, EAVES, z0 - 0.05], 0.14, 0.14);
+  }
+}
+function body(o, d) {
+  // Zero is the pavement before the west front; behind the hall the ground lies up to 2.8 m lower.
+  // The brick walls go on below the ground as their own foundation.
+  const line = plan.outline,
+    hall = [
+      [11.838, -42.6],
+      [-15.247, -42.6],
+      line[2],
+      line[3],
+      line[4],
+      [11.55, -0.7],
+      line[14],
+      line[15],
+      line[16],
+    ],
+    wing = [[11.5, -0.7], [15.1, -0.7], line[13], [11.5, -15.083]];
+  prism(o, 'brick', hall, FOUNDATION, EAVES);
+  prism(o, 'brick', wing, FOUNDATION, 8.1);
+  hallRoof(o, d);
+  rear(o, d);
+  // The terracotta front stands up as a block one bay deep before the lower hall.
+  prism(o, 'buff', rect(-3, -2.35, 24.28, 4.5), FRONT_FOOT, 16.5);
+  prism(o, 'buff', rect(-3, 0.12, 24.3, 0.45), FRONT_FOOT, 16.5);
+  for (const [y, h, dep] of [
+    [0.28, 0.28, 0.5],
+    [4.8, 0.35, 0.62],
+    [15.8, 0.28, 0.62],
+    [16.25, 0.32, 0.85],
+    [16.7, 0.28, 1.0],
+  ]) {
+    prism(o, 'buff', rect(-3, 0.08, 24.7, dep), y, y + h);
+    if (d >= 1 && y > 1)
+      prism(o, 'buff', rect(-15.12, -2.35, dep * 0.6, 4.62), y + 0.01, y + h - 0.01);
+  }
   if (d >= 1) {
-    for (let i = 0; i < 5; i++) {
-      const z = -7.5 - i * 7.0,
-        x = z < -15.1 ? 11.92 : 15.35,
-        proxy = rotated(o, x, z, Math.PI / 2);
-      archFill(proxy, 'glass', 0, 11.5, 5.0, 11.5, 2.15, 0.08, d);
-      archRing(proxy, 'buff', 0, 11.5, 2.5, 2.15, 0.16, 0.16, d);
-      if (d >= 2)
-        for (const u of [-0.82, 0.82])
-          B(proxy, 'buff', [u, 11.5, 0.2], [u, 13.5, 0.2], 0.08, 0.08, pale);
-      window(proxy, 0, 2.0, 1.7, 2.1, 0.08, d);
+    const side = rotated(o, -15.1, 0, -Math.PI / 2);
+    balustrade(side, -3.6, -2.2, 16.95, 0, d);
+    prism(o, 'buff', rect(-14.95, -4.1, 0.5, 0.95), 16.9, 18.1);
+  }
+  if (d >= 2) {
+    for (let y = 0.65; y < 4.7; y += 0.48)
+      Q(
+        o,
+        'joint',
+        [
+          [-15.1, y - 0.012, 0.385],
+          [9.1, y - 0.012, 0.385],
+          [9.1, y + 0.012, 0.385],
+          [-15.1, y + 0.012, 0.385],
+        ],
+        [0, 0, 1],
+      );
+  }
+  if (d === 0) return;
+  // South side: five semicircular windows in three lights, each over a small window.
+  for (let i = 0; i < 5; i++) {
+    const proxy = rotated(o, 11.94, -18 - i * 5.25, Math.PI / 2);
+    flatArch(proxy, 'glass', 0, 6.6, 4.6, 6.6, 2.1, 0.06, d);
+    archRing(proxy, 'buff', 0, 6.6, 2.3, 2.1, 0.12, 0.16, d);
+    if (d >= 2) {
+      for (const u of [-0.8, 0.8])
+        B(proxy, 'buff', [u, 6.6, 0.16], [u, 8.52, 0.16], 0.12, 0.12, pale);
+      B(proxy, 'buff', [-2.45, 6.52, 0.12], [2.45, 6.52, 0.12], 0.18, 0.16);
+    }
+    window(proxy, 0, 1.6, 1.7, 2.1, 0.06, d);
+  }
+  // North side: tall round-headed windows and two small ones beside the rear corner.
+  for (let i = 0; i < 9; i++) {
+    const z = -35.1 + i * 3.05,
+      proxy = rotated(o, northX(z), z, -Math.PI / 2);
+    flatArch(proxy, 'glass', 0, 4.5, 1.15, 7.1, 0.57, 0.06, d);
+    if (d < 2) continue;
+    archRing(
+      proxy,
+      'brick',
+      0,
+      7.1,
+      0.575,
+      0.57,
+      d === 3 ? 0.06 : 0.1,
+      0.22,
+      d,
+      vary(C.brick, 0.85),
+    );
+    B(proxy, 'buff', [-0.7, 4.42, 0.08], [0.7, 4.42, 0.08], 0.16, 0.2);
+    if (d === 3) {
+      B(proxy, 'buff', [0, 4.5, 0.12], [0, 7.6, 0.12], 0.06, 0.06, pale);
+      for (const y of [5.4, 6.3, 7.1])
+        B(proxy, 'buff', [-0.56, y, 0.12], [0.56, y, 0.12], 0.05, 0.06, pale);
     }
   }
-  if (d === 3) {
-    for (let i = 0; i < 7; i++)
-      window(rotated(o, -15.2, -5 - i * 5.4, -Math.PI / 2), 0, 6.7, 1.5, 5.0, 0.06, 2);
-    for (let i = 0; i < 5; i++)
-      window(rotated(o, -12 + i * 4.5, -42.85, Math.PI), 0, 5.2, 1.6, 5.0, 0.06, 2);
+  if (d >= 2)
+    for (const y of [7.8, -0.45])
+      window(rotated(o, northX(-39.9), -39.9, -Math.PI / 2), 0, y, 0.7, 1.2, 0.05, 2);
+  if (d === 3)
+    for (const z of [-41.9, -33.6, -21.4])
+      B(o, 'metal', [northX(z) - 0.09, -1.5, z], [northX(z) - 0.09, EAVES, z], 0.11, 0.11);
+}
+function entrance(o, x, w, h, z, d) {
+  pane(o, 'metal', x - w / 2, x + w / 2, -0.5, h, z, doorRed);
+  if (d < 2) return;
+  for (const s of [-1, 1]) {
+    const c = x + (s * w) / 4;
+    pane(o, 'glass', c - w / 4 + 0.12, c + w / 4 - 0.1, 1.15, h - 0.25, z + 0.04);
+    if (d < 3) continue;
+    for (const y of [0.2, 1.05, h - 0.15])
+      B(o, 'metal', [c - w / 4, y, z + 0.04], [c + w / 4, y, z + 0.04], 0.13, 0.07, doorRed);
+    B(o, 'metal', [c, 0.2, z + 0.05], [c, h - 0.2, z + 0.05], 0.04, 0.06, doorRed);
   }
+  for (const u of [-w / 2, 0, w / 2])
+    B(o, 'metal', [x + u, -0.4, z + 0.05], [x + u, h, z + 0.05], 0.1, 0.09, vary(doorRed, 0.8));
 }
 function facade(o, d) {
   for (const x of [-13, -8, -3, 2, 7]) {
@@ -547,52 +1051,42 @@ function facade(o, d) {
       archRing(o, 'buff', x, 14.4, 2.65, 1.25, 0.9, 0.3, d, C.buff, 0.57 * Math.PI, 0.9 * Math.PI);
       pediment(o, x, 17, 8.8, 2.8, 0.28, d);
       shield(o, x, 18.0, 0.58, d);
-      prism(o, 'buff', rect(x, -0.25, 5.4, 1), 19.6, 21.5);
-      prism(o, 'buff', rect(x, -0.2, 5.9, 1.25), 21.3, 21.7);
+      prism(o, 'buff', rect(x, -0.55, 7.4, 0.9), 16.6, 19.0);
+      prism(o, 'buff', rect(x, -0.55, 5.4, 1), 18.9, 21.5);
+      prism(o, 'buff', rect(x, -0.55, 5.9, 1.25), 21.3, 21.7);
       for (let i = 0; i < 4; i++) window(o, x + (i - 1.5) * 1.18, 0.9, 0.75, 2.8, 0.43, d);
     } else if (x === -8 || x === 2) {
       window(o, x, 5.8, 1.7, 6.2, 0.44, d);
       pediment(o, x, 12.3, 2.6, 0.8, 0.48, d);
       roundWindow(o, x, 14.25, 0.82, 0.45, d);
       festoon(o, x, 13.5, 0.62, 2.3, 0.7, d);
-      archFill(o, 'metal', x, 0.2, 3.7, 2.4, 1.85, 0.41, d);
+      // Blind arch with a plain field over two pairs of brown doors.
+      flatArch(o, 'buff', x, 2.42, 3.7, 2.42, 1.85, 0.43, d, vary(C.buff, 0.95));
       archRing(o, 'buff', x, 2.4, 1.85, 1.85, 0.66, 0.27, d);
-      for (const s of [-1, 1]) prism(o, 'buff', rect(x + s * 2.05, 0.5, 0.42, 0.55), 0.1, 2.5);
-      if (d >= 1) {
-        B(o, 'buff', [x, 0.2, 0.55], [x, 2.5, 0.55], 0.12, 0.12);
-        for (const s of [-1, 1]) window(o, x + s * 0.92, 0.65, 1.4, 1.8, 0.56, d);
-      }
+      for (const s of [-1, 1]) prism(o, 'buff', rect(x + s * 2.05, 0.5, 0.42, 0.55), -0.5, 2.5);
+      for (const s of [-1, 1]) entrance(o, x + s * 0.94, 1.5, 2.4, 0.43, d);
+      if (d >= 1) prism(o, 'buff', rect(x, 0.5, 0.36, 0.4), -0.5, 2.42);
     } else {
       window(o, x, 5.8, 1.5, 5.2, 0.44, d);
       window(o, x, 12.2, 1.25, 2.8, 0.44, d);
       pediment(o, x, 15.3, 2.5, 0.7, 0.46, d);
-      archFill(o, 'metal', x, 0.15, 2.5, 2.1, 1.0, 0.43, d);
-      archRing(o, 'buff', x, 2.1, 1.25, 1.0, 0.66, 0.24, d);
-      prism(o, 'buff', rect(x, -0.25, 3.3, 1.3), 17, 19);
+      entrance(o, x, 2.3, 2.3, 0.43, d);
+      flatArch(o, 'metal', x, 2.3, 2.3, 2.3, 0.28, 0.43, d, doorRed);
+      archRing(o, 'buff', x, 2.3, 1.15, 0.28, 0.6, 0.3, d);
+      prism(o, 'buff', rect(x, -0.85, 3.3, 2.5), 16.6, 19.05);
       archFill(o, 'glass', x, 17.1, 1.7, 17.9, 0.85, 0.46, d);
       archRing(o, 'buff', x, 17.9, 0.85, 0.85, 0.61, 0.2, d);
       pediment(o, x, 19.0, 4.0, 1.45, 0.43, d);
-      Q(
+      extrude(
         o,
-        'roof',
+        'buff',
         [
-          [x - 1.8, 19.05, -0.5],
-          [x, 20.5, -0.5],
-          [x, 20.5, -2.2],
-          [x - 1.8, 19.05, -2.2],
+          [x - 1.8, 19.05],
+          [x + 1.8, 19.05],
+          [x, 20.5],
         ],
-        [-1, 1, 0],
-      );
-      Q(
-        o,
-        'roof',
-        [
-          [x, 20.5, -0.5],
-          [x + 1.8, 19.05, -0.5],
-          [x + 1.8, 19.05, -2.2],
-          [x, 20.5, -2.2],
-        ],
-        [1, 1, 0],
+        -2.2,
+        0.05,
       );
     }
   }
@@ -602,7 +1096,9 @@ function facade(o, d) {
       prism(o, 'buff', rect(x, 0.45, 0.7, 0.5), 5.0, 16.5);
       continue;
     }
-    for (let i = 0; i < 18; i++) {
+    // Street level: every second block on a plain shaft.
+    if (d === 2) prism(o, 'buff', rect(x, 0.48, 0.74, 0.56), 5, 15.74);
+    for (let i = 0; i < 18; i += d === 3 ? 1 : 2) {
       const y = 5 + i * 0.6;
       prism(
         o,
@@ -673,15 +1169,15 @@ function portal(o, y, d) {
 function tower(o, d) {
   const x = 12.2,
     z = -3.25;
-  prism(o, 'buff', rect(x, z, 6.2, 6.3), 0, 24.6);
+  prism(o, 'buff', rect(x, z, 6.2, 6.3), FRONT_FOOT, 24.6);
   for (const y of [4.8, 18.8, 23.9, 24.5]) prism(o, 'buff', rect(x, z, 6.7, 6.8), y, y + 0.35);
   for (const s of [-1, 1])
     for (const t of [-1, 1]) {
       const px = x + s * 2.65,
         pz = z + t * 2.7;
-      prism(o, 'buff', rect(px, pz, 0.9, 0.95), 0, 25.3);
+      prism(o, 'buff', rect(px, pz, 0.9, 0.95), FRONT_FOOT, 25.3);
       if (d >= 2)
-        for (let j = 0; j < 35; j++) {
+        for (let j = 0; j < 35; j += d === 3 ? 1 : 2) {
           const y = 0.3 + j * 0.7;
           for (const side of [-1, 1])
             Q(
@@ -765,11 +1261,12 @@ function tower(o, d) {
   ];
   lathe(
     o,
-    'roof',
+    'buff',
     x,
     z,
     d === 0 ? prof.filter((_, i) => i % 2 === 0) : prof,
     d === 0 ? 8 : d === 1 ? 12 : d === 2 ? 24 : 40,
+    domeStone,
   );
   lathe(
     o,
@@ -840,7 +1337,7 @@ function skyline(o) {
       0.4,
     );
   }
-  prism(o, 'buff', rect(-3, -0.2, 5.5, 1.1), 19.7, 21.7);
+  prism(o, 'buff', rect(-3, -0.55, 5.5, 1.1), 16.6, 21.7);
   for (const x of [-5.8, -0.2])
     lathe(
       o,
@@ -853,10 +1350,10 @@ function skyline(o) {
       ],
       4,
     );
-  for (const x of [-8, 2]) archFill(o, 'metal', x, 0.2, 3.6, 2.4, 1.8, 0.42, 0);
+  for (const x of [-8, 2]) pane(o, 'metal', x - 1.75, x + 1.75, -0.5, 2.4, 0.42, doorRed);
   const tx = 12.2,
     tz = -3.25;
-  prism(o, 'buff', rect(tx, tz, 6.2, 6.3), 0, 24.6);
+  prism(o, 'buff', rect(tx, tz, 6.2, 6.3), FRONT_FOOT, 24.6);
   prism(o, 'buff', rect(tx, tz, 6.7, 6.8), 24.5, 25);
   for (const sx of [-1, 1])
     for (const sz of [-1, 1])
@@ -887,7 +1384,7 @@ function skyline(o) {
   );
   lathe(
     o,
-    'roof',
+    'buff',
     tx,
     tz,
     [
@@ -897,6 +1394,7 @@ function skyline(o) {
       [35, 0.3],
     ],
     8,
+    domeStone,
   );
   B(o, 'metal', [tx, 35, tz], [tx, 37, tz], 0.12, 0.12);
 }
@@ -914,7 +1412,7 @@ export const albertHallModel = {
   build,
   surfaces,
   brief:
-    'Complete native Nottingham Albert Hall: deep brick hall/hipped slate roof, warmbuffterracotta5bayBaroque front with rusticatedpiers, closedcasement/roundwindows, heavycornices/atticdormers/piercedbalustrade, centralIonicaedicule/brokensegmentalpediment/cartouche/festoons; attachedsquare3stagetower/claspingbuttresses/domespinnacles, genuine4openIonicportalrotunda/curvedpediments, closedogeedome/finial;5Diocletianwindows onbrickreturn. Original representative carving; no neighboringPlayhouse/missionhouse outsideparent/interior/streetscape.',
+    'The complete Albert Hall in Nottingham: the five-bay Baroque front in buff terracotta with rusticated piers, central columns, broken pediment, cartouche, end dormers and pierced balustrade; the square tower with corner pinnacles, open turret, stone dome and finial; behind them the lower brick hall under its hipped slate roof with roof box and rooflight, five semicircular windows on the south side, round-headed windows on the north side, and the cream-tiled rear with glazed bays, round windows, balcony and steps.',
   camera: [-43, 30, 63],
   lookAt: [0, 14, -12],
   portableGroundY: -0.7,
@@ -932,6 +1430,11 @@ export const albertHallModel = {
       lookAt: [0, 15, 0],
     },
     {
+      name: 'cream-tiled-rear-with-round-windows-balcony-and-roof-box',
+      position: [-17, 7, -76],
+      lookAt: [-1, 5.5, -41],
+    },
+    {
       name: 'deep-brick-return-five-diocletian-windows-and-slate-roof',
       position: [50, 31, -33],
       lookAt: [0, 13, -22],
@@ -941,7 +1444,7 @@ export const albertHallModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   groundContactBasis:
-    'Fixed pavement point[0,4]outside original westernfront before rawterrain acquisition. Complete native outline retained; frontage slope/threshold and concealed foundation levels approximate, no street terrain flattening/fitting.',
+    'Zero is the pavement 4 m before the west front, chosen before the model was built. The height of the door sill was not surveyed.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-albert-hall-nottingham.mjs',
     level: 'skyline',
@@ -955,9 +1458,10 @@ export const albertHallModel = {
   },
   limitations: [
     plan.geometryBasis,
-    'Three exact already-published Qualla own-workPD/CC0architectural originals inspected, nativeSHA1matched and primary creator releases bound. Fourth2025near-duplicate unused; interiors/organ/unrelatedlandmarks/other-licensed imagery not used. No photographic textures or generated bitmaps; nativegeometry/originalrepresentative carving and sharedPBRsurfaces.',
-    'Whole17vertexparent retained with deep brick hall/attached footprint projections and hippedslateroof. Roof ridge/hip partition, front/tower heights, side/rear window subdivisions, concealed return/threshold levels and fine carvings are photographic/primarytext estimates. Main37mfinial height is not surveyed. Original cartouche/festoons/capitals/pediments are medium-fi motifs rather than exact sculptural census or copied lettering.',
-    'Four turret portals genuinely open beneath closedconnectedrotundacornice/ogeedome, glazing and gated entries closed with3Dframing. Upperfrontstonebalustrade pierced at nearlevels, simplified distant silhouette. Separate neighboringNottinghamPlayhouse/missionhouse/cathedral and all interiors/streetfixtures/people/landscape excluded.',
-    'Independent original source terrain retained, fixed westfront pavement chosen before geometry. No terrain flattening/fitting or replacement footprint, street/threshold slope/host attachment remains approximate preview. Flat review stageY-.7shows architecture, not a surveyed certified sidewalk/contact surface.',
+    'Heights are estimates from photographs, not a survey. The front was compared with a person at its foot; the eaves and ridge of the hall follow from two photographs of the rear and the mapped width of 27 m, to about half a metre. The tower height of 37 m with its finial is an estimate.',
+    'The rear follows a photograph of 28 September 2026. The lettering, the ramp beside the steps, lamps, vents and cooling units are left out. Of the round-headed windows on the north side only the four nearest the rear can be seen in the photograph; the others repeat their spacing.',
+    'The south side is described in the official list entry but appears in none of the open photographs found: the five semicircular windows are recorded, their exact places and the small windows below them are assumed. The roof of the low wing behind the tower is also assumed.',
+    'Carving, capitals and festoons are simplified. The turret is open; glazing and doors are closed. The neighbouring Playhouse, the former mission house, interiors and street furniture are not part of the model.',
+    'The placement record replaces the mapped building. The brick walls continue 4.1 m below the pavement before the front, because the ground falls by about 2.5 m towards the rear; the real depth of the foundation is not known.',
   ],
 };

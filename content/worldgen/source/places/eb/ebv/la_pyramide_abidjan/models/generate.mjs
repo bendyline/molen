@@ -54,7 +54,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
 }
 assert(min[1] < 0 && min[1] > -9, 'Source podium foundation must follow the site grade');
 if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
+  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });

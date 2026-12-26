@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
-  "inputHash": "sha256:29fa91cfbffd2e10f7ad7cdc68c98650564db5bd5d84d0f626a5ff71ad93bf21",
-  "placementHash": "sha256:a767e19fada56dc7ef54c0a1f83570a0b93d076c69078c65998aa3a601bba4b6",
+  "inputHash": "sha256:e0df2caaca920d9124063ec65059a75754f17ac92485b3a9467f18ddc824f508",
+  "sourceHash": "sha256:147b50ad1b8233800e3a5dd94d76b0d43fd63a482a62376d6d5010a529056a78",
+  "runtimeHash": "sha256:f9f9d4a7069eea4565f727689e5bdec066eae2533334481c7838f174096ee9fc",
+  "placementHash": "sha256:908dfd9f7293cf19994df26b0244d75ae971bf39b02203bd3fd303099f3c3913",
   "entry": {
     "id": "london.kings.cross.railway.station",
     "title": "London King's Cross railway station",
@@ -19,7 +21,7 @@
       "wikidata": "Q219867",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -174,5 +176,223 @@
     "source": "https://www.openstreetmap.org/way/260720558",
     "note": "The inspected aerial picture identifies the western semicircular concourse beside the long train sheds. Standard viewer PMTiles retains a combined building envelope approximately164m across and256m long; source bounds are165.4x250.1m. Retained heading places native+Z at the southern clock facade and the concourse to the west. Working PMTiles datum16.271386566468557m sets approximate floor contact. A bounded inset opening only under the authored covered floor avoids coarse urban terrain through platforms/concourse; surrounding raw PMTiles remain. Member footprints, exact entry thresholds and signed bearing are approximate visualization, not surveys. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "london.kings.cross.railway.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "london.kings.cross.railway.station",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -2.3,
+    "baseElevation": 16.12,
+    "groundAtAnchor": 16.12,
+    "siteGrades": [],
+    "planM2": 32461,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.932,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 3.5,
+      "buildings": [
+        {
+          "osm": "way/260720558",
+          "id": 35184632809390,
+          "areaM2": 33397,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/971212668",
+          "id": 35185343301500,
+          "areaM2": 1150,
+          "covered": 1
+        },
+        {
+          "osm": "way/416601731",
+          "id": 35184788690563,
+          "areaM2": 839,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/416601761",
+          "id": 35184788690593,
+          "areaM2": 679,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/416601764",
+          "id": 35184788690596,
+          "areaM2": 543,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/416601750",
+          "id": 35184788690582,
+          "areaM2": 405,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/416601721",
+          "id": 35184788690553,
+          "areaM2": 236,
+          "covered": 1
+        },
+        {
+          "osm": "way/46821177",
+          "id": 35184418910009,
+          "areaM2": 895,
+          "covered": 0.26
+        },
+        {
+          "osm": "way/416601757",
+          "id": 35184788690589,
+          "areaM2": 230,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/416601722",
+          "id": 35184788690554,
+          "areaM2": 195,
+          "covered": 1
+        },
+        {
+          "osm": "way/416601706",
+          "id": 35184788690538,
+          "areaM2": 194,
+          "covered": 1
+        },
+        {
+          "osm": "way/416601711",
+          "id": 35184788690543,
+          "areaM2": 171,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184387797845,
+        "osm": "way/15709013",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 417
+      },
+      {
+        "id": 35184412519781,
+        "osm": "way/40430949",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 1808
+      },
+      {
+        "id": 35184380267402,
+        "osm": "way/8178570",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 817
+      },
+      {
+        "id": 35184401319221,
+        "osm": "way/29230389",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 92
+      },
+      {
+        "id": 35184417945052,
+        "osm": "way/45856220",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 61
+      },
+      {
+        "id": 35184449505993,
+        "osm": "way/77417161",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 427
+      },
+      {
+        "id": 35184577708761,
+        "osm": "way/205619929",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 178
+      },
+      {
+        "id": 35184629525310,
+        "osm": "way/257436478",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 136
+      },
+      {
+        "id": 35184629525311,
+        "osm": "way/257436479",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 79
+      },
+      {
+        "id": 35184387808050,
+        "osm": "way/15719218",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 476
+      },
+      {
+        "id": 35184449694859,
+        "osm": "way/77606027",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 33
+      },
+      {
+        "id": 35184917768334,
+        "osm": "way/545679502",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 32
+      },
+      {
+        "id": 35185343301492,
+        "osm": "way/971212660",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.5,
+      "gapP95": -0.31,
+      "gapMax": -0.15,
+      "zeroMin": -1.6,
+      "zeroP50": -0.49,
+      "zeroMax": 0.78,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 16.37,
+      "groundAtAnchor": 16.37,
+      "gapP50": -1.21,
+      "gapMax": 0.07,
+      "zeroMin": -1.75,
+      "zeroP50": -0.33,
+      "zeroMax": 1.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Thirty mapped parts of the station give way to the model, the same on the far level and on the near one: the main outline (way/260720558) with the sheds, ranges and the western concourse. Overlap 0.93, centers 3.5 m apart. The station stands on the reference point in front of the clock facade at 16.1 m; the tracks and the yard at the north end lie 0.7 m lower (15.4 m surveyed), so the west, north and east edges had shown a gap of up to 0.78 m on the planet terrain and 1.05 m on the regional one. A closed skirt now goes 2 m below the floor along these three sides; the largest gap left is 0.11 m under one corner of the regional terrain. The tracks and footways into the station stay mapped. The River Fleet, which runs in a sewer under Euston Road, was drawn as open water before the facade; a water entry now keeps its covered part hidden."
 }

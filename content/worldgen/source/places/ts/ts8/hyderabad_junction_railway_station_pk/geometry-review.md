@@ -1,9 +1,11 @@
 # Hyderabad Junction Railway Station geometry review
 
-The passenger building preserves the broad shallow central gable, repeated arched arrivals and muted blue-green doors over a pale masonry front.
+Reviewed December 25, 2026. The station was rebuilt from the mapped outline and an open photograph of its forecourt side: hall, porch, tiled arcade, set-back upper storey, pierced parapets and kiosks.
 
-Traveling from a wide profile to the close camera reveals the curved front pediment, shaded portico, and repeated pale arched trim around darker entrance bays.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 938 |
+| District | 2,768 |
+| Closeup | 15,886 |
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:b258cdacbf77cacb5932c8091fff3dd2262c293a982513d6eae53d07fa5f3552`.
-
-The proposed placement remains a draft. Verify the exact main passenger wing polygon, signed orientation and approach level with native map and terrain. Check platform and track clearance separately from the public road frontage.
+The generated master and all levels came out the same twice. No open holes and no solids turned inside out were found. Twenty small double faces remain on the upper walls, 1.2 m² together.

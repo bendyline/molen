@@ -1,16 +1,9 @@
-# Ernst Barlach Haus exterior review
+# Ernst Barlach Haus geometry review
 
-The low gallery follows both retained fragments of W34630864. The recessed west entrance opens onto the park footway, and the curved glazed canopy marks the former courtyard. All 91 footings sit below visible grade. All three first-tread checks are 3.5 cm above visible grade. The independent park paths, lakes and Jenisch Haus remain separate.
+The main block, the lower north wing and the slightly higher south wing are three closed bodies on the mapped outline. Walls go down to 3 m below the model zero, because the ground falls by 1.7 m toward the north-east corner.
 
-The façade, roof detail and stair dimensions use representative exterior proportions. The visible floor elevation is fitted to the retained terrain near the west entrance.
+The walls use the shared glazed brick surface, because its even white and thin joints come closest to the painted brick in the photographs. The doorway is a real recess of 1.4 m. The poster frame, letters, lamp, platform and handrails stand free of the wall by at least 5 cm.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 254 |
-| district | 600 |
-| street | 1704 |
-| closeup | 2096 |
+Far levels keep the three roof heights, the platform, the dark doorway and the bowed glass roof. The second level adds the roof edge, the recess and the poster, the third level the lamp, handrails, name and roof ribs.
 
-Source sha256:ea8cc3bdbe2425965648ade01212b0710a2b1cc90da17d570c6f5840897caede. Runtime sha256:4039ba35ba700189dc2ceefc6edd002f1ff571282790e97fb4fe3c943a2d2610.
-
-[Native geographic placement review](native-placement-review.json)
+[The earlier native placement review](native-placement-review.json) describes the shape before 2026-12-24.

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.dancing_house",
   "inputHash": "sha256:922ae47373bee672ad7dcb32aeaf182d6c993403f4cc968541e4584a3066b4ab",
+  "sourceHash": "sha256:c23563a977a66a5ca1309bcffd4181ed3173eb331912d96ccde4203e11296297",
+  "runtimeHash": "sha256:8fb7ac36f8895f6a625036ce856740f65087872dce2b2329ae30428ceb4f76fc",
   "placementHash": "sha256:5b483bc6598d444afb54b0bd7de4f3b9db1a2463efebcfc4d0a6513f4efa2dd5",
   "entry": {
     "id": "dancing.house",
@@ -85,5 +87,150 @@
     "source": "https://www.openstreetmap.org/relation/6751056",
     "note": "The anchor lies in the middle of the block; +X runs south along the embankment and +Z looks over the river. The elevation data slopes 9 m across the house where the real ground is flat, so the site is graded level at 195.05 m, clear of the river bank. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "dancing.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dancing.house",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -86.6,
+    "baseElevation": 195.05,
+    "groundAtAnchor": 195.05,
+    "siteGrades": [
+      "Dancing House"
+    ],
+    "planM2": 732,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.914,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "relation/6751056",
+          "id": 52776564884304,
+          "areaM2": 662,
+          "covered": 1
+        },
+        {
+          "osm": "way/456783390",
+          "id": 35184828872222,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/1201366338",
+          "id": 35185573455170,
+          "areaM2": 66,
+          "covered": 1
+        },
+        {
+          "osm": "way/456783389",
+          "id": 35184828872221,
+          "areaM2": 64,
+          "covered": 1
+        },
+        {
+          "osm": "way/456783391",
+          "id": 35184828872223,
+          "areaM2": 28,
+          "covered": 1
+        },
+        {
+          "osm": "way/1201366340",
+          "id": 35185573455172,
+          "areaM2": 9,
+          "covered": 1
+        },
+        {
+          "osm": "way/1201366339",
+          "id": 35185573455171,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/456783392",
+          "id": 35184828872224,
+          "areaM2": 7,
+          "covered": 1
+        },
+        {
+          "osm": "way/1201366341",
+          "id": 35185573455173,
+          "areaM2": 6,
+          "covered": 1
+        },
+        {
+          "osm": "way/319383484",
+          "id": 35184691472316,
+          "areaM2": 3,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184542750545,
+        "osm": "way/170661713",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184376142350,
+        "osm": "way/4053518",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 30
+      },
+      {
+        "id": 35184542750545,
+        "osm": "way/170661713",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184398665493,
+        "osm": "way/26576661",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 35
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": 6,
+      "gapMax": 6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.19
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 195.05,
+      "groundAtAnchor": 195.05,
+      "gapP50": -1.2,
+      "gapMax": 6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.19
+    }
+  },
+  "notes": "Both towers, wing, legs and pillars lie on their parts of relation 6751056 with an overlap of 0.914 and a centre offset of 0.8 m; the neighbours in both streets stay and touch the blind walls. The site is levelled at 195.05 m and walls, legs and pillars go 1.2 m into it. The part of the edge that hangs up to 6 m above ground is the overhang of the towers, under which the mapped pavement runs as in reality."
 }

@@ -70,31 +70,19 @@
   },
   "captureReportHash": "sha256:a0e49aef4a2ccdcdf5b6046ad3b7f06ad79a499f1e78e012828eae093bd71dd3",
   "geographicReview": {
+    "inputHash": "sha256:e175a9bd1cdd4925c4163962d4044f3f9df15c4d21f626dce701b5e464177461",
+    "sourceHash": "sha256:edf8927e5c6e1a0c4ed5ed301c648b7aaa9a940124806a3c059a3b2c40a47468",
+    "runtimeHash": "sha256:05cc3dee688b2c8b1d95e09a0eaa4ffdc9d9c18ac04f2095e07804bd6cb1ecbc",
+    "placementHash": "sha256:8e971d2dca4c088e6647597bf61b7a63ba9653385f5627d49c7c15f3129b9087",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:8e64450ca1be3006c8981a1780a3afe9cbe2aeaa72be93f6e6c86f7c178c57ab",
-    "mapGeometryHash": "sha256:903b20e91ba912c75cd8526a050ddd539178d3d145d39d22e953eeaff9aae858",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:7fe132721a035d32a485b3027cacabac5331ec906c6e4f8ec6532bf513b7f356",
-      "descriptorHash": "sha256:574378dd881aa3f5339bd1ec7532929d85bb796e7b44b8381e33315a024fa49b",
-      "heightfieldHash": "sha256:2fcf5f28bd4dfad68102bc64d2076b719e0046f984300c87745d048094317a05",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 160,
-      "rawTiles": 1,
-      "datumElevationMeters": 20.0385,
-      "absoluteHeightRangeMeters": [
-        8.9034,
-        25
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "hotel-nacional-de-cuba",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The main hotel way and separate roof and lower-range ways establish the exterior. The unmasked original 160-meter terrain field covers the entire hotel including its low western range. The landward steps meet the forecourt and local grades remain approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:51f185f2d7ad7534eed59ff37ca432845ce0bc63f5b62e4d6d8fa9cd833ac032",
+    "notes": "The double-cross plan covers way 23866797 and the round-ended wing (way 965808705) with an overlap of 0.951 and a centre offset of 0.3 m. The entrance porch faces south-west to the loop at the head of the drive and stays clear of it; no street or path crosses the model. The cutouts follow the mapped outlines, tower parts included. The ground rises 4.9 m and falls 1.3 m from the entrance level across the long plan, and the whole rim ends at least 1.08 m below it."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -202,5 +190,353 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "modelCheck": "1448ca377dd5b029",
+    "firstModelCheck": "fbb9e6abf1982103",
+    "originalQaHash": "sha256:257132070caf0f75161b8f41dc7216a5a12da3cd878087462891a4f3dd08ee54",
+    "inputHash": "sha256:5c70d1b2759c2dd6c9ed33b76cf37930bfc5bb75918dfb7c3c571a7814a2f3f5",
+    "sourceHash": "sha256:edf8927e5c6e1a0c4ed5ed301c648b7aaa9a940124806a3c059a3b2c40a47468",
+    "runtimeHash": "sha256:05cc3dee688b2c8b1d95e09a0eaa4ffdc9d9c18ac04f2095e07804bd6cb1ecbc",
+    "recipeHash": "sha256:7e3fb32ece8525f55ffdaf6bd48e3de467776aab34cc676c0c20367df014910b",
+    "runtimeLevels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:4ff5314f29362c07e6fd5452b9cc664e26553df530d25644d0c85561caaacad6",
+        "bytes": 68428,
+        "gzipBytes": 18749,
+        "triangles": 844,
+        "cpuBytes": 62304,
+        "gpuBytes": 62304,
+        "errorMeters": 0.31,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:c05cc7bb5b01c763e864b8a9396d238adbece3c613cfad20b2f2a06c6acd9faf",
+        "bytes": 283168,
+        "gzipBytes": 71421,
+        "triangles": 3738,
+        "cpuBytes": 276984,
+        "gpuBytes": 276984,
+        "errorMeters": 0.18,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:3fd7747d8413ab1f47033c229fa5dcbfde401fe384d1f24932a48a217a1d92fe",
+        "bytes": 470744,
+        "gzipBytes": 111157,
+        "triangles": 6248,
+        "cpuBytes": 464556,
+        "gpuBytes": 464556,
+        "errorMeters": 0.071,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2c18cbe2ae95180442caa3835a335c7dd41c972e8811f31fe8798e34dfc994a4",
+        "bytes": 780796,
+        "gzipBytes": 197581,
+        "triangles": 10256,
+        "cpuBytes": 774588,
+        "gpuBytes": 774588,
+        "errorMeters": 0.026,
+        "drawCalls": 5
+      }
+    ],
+    "scope": "Local revision to the one central landward portico and curb of the October 2007 exterior.",
+    "controls": "A single central clear arch and shallow drive-up platform follow the two entrance photographs. The arch span (5 m), apex (4.55 m) and rise (0.12 m) are generic estimates based on the same retained projection and vehicle scale. Flanking bays, adjoining walls, towers and terraces retain their geometry.",
+    "geometryProofHash": "sha256:7ee12095fce2ebc2642125d3b15907195bc6633a2d81ac2c6d7bb531c3f46d42",
+    "portable": {
+      "captureReportHash": "sha256:1d42f6390cea81d4eff099407af8ce8b6c8b79c1d0a1bdea29e9fee238274155",
+      "frames": [
+        {
+          "path": "preview.png",
+          "hash": "sha256:69e0bcd2a1698460aceebb62e2fefcc24390f9b857de5ec911ebb9fb1f4f838a"
+        },
+        {
+          "path": "shots/turntable/angle_0.png",
+          "hash": "sha256:4be9ef0dc6770ac2a130237e7db836f3a34ee52f123fe976f6b2f7a3ad288728"
+        },
+        {
+          "path": "shots/turntable/angle_1.png",
+          "hash": "sha256:1c0cfc5ace9cdcbb327cfffc9627a2beb81c4f2a0c73d5c6eea10954c2cf2f60"
+        },
+        {
+          "path": "shots/turntable/angle_2.png",
+          "hash": "sha256:385aaafbd59908df709d8cfb247cc6e0a98405862c895f8229a068fafa2df0b3"
+        },
+        {
+          "path": "shots/turntable/angle_3.png",
+          "hash": "sha256:2fb1b48810cca2daaa2646b99725ad11763613576f1d58e3d50111f868b90e69"
+        },
+        {
+          "path": "shots/landward-entrance-and-twin-towers.png",
+          "hash": "sha256:25639fb5dca65c19932634135a1114e0d2f31ff723b34884ce6bed47b39f8cab"
+        },
+        {
+          "path": "shots/seaward-wing-and-corner-turrets.png",
+          "hash": "sha256:cc476d35db20889a37685c57accd221a49728023d46299163bbe2663c9821a7b"
+        },
+        {
+          "path": "shots/tower-crowns-and-courtyard.png",
+          "hash": "sha256:b3ad265f0cdd9b62d57036ed4c2b7d8082ac13d18d1f6e715d072d0156b5ca80"
+        }
+      ]
+    },
+    "native": [
+      {
+        "captureReportHash": "sha256:fabf38d3e73b7f3fbdebd7bf1b26ea32b95a7a65790c6fbe09877ab7b9c5da5d",
+        "frames": [
+          {
+            "view": "landward-stairs-z15-economy",
+            "imageHash": "sha256:25de137f71ae7a7812da7e7623ea790f0ce1062894ab10a2331ce3d10a1ae407"
+          },
+          {
+            "view": "seaward-terrace-z15-economy",
+            "imageHash": "sha256:583b74692fdb88d305ac767ea2bcaa79f1d279abf0bd460eaa8b6b69872d4733"
+          },
+          {
+            "view": "shoreward-bluff-and-retained-coast-z15-economy",
+            "imageHash": "sha256:c3c37a3b0b290f551d1c12efd64f8b504f4eb0e0f34105d6100acc417e58f32c"
+          },
+          {
+            "view": "landward-stairs-z14-economy",
+            "imageHash": "sha256:e1196d3543391e9696cfe321c2600804e5987318ac1ca8c10b138085de675406"
+          },
+          {
+            "view": "seaward-terrace-z14-economy",
+            "imageHash": "sha256:eff6301d31788c3ff669da537bdc95ae91991b4f1c586320f9c7f8e5af45f667"
+          },
+          {
+            "view": "west-range-and-neighbor-z15-high",
+            "imageHash": "sha256:1de238baef86b9ed935185efca743c1f1ad738378e75db54f34ffa33ce925086"
+          },
+          {
+            "view": "landward-stairs-z15-high",
+            "imageHash": "sha256:125625d6f19d08e0a838ed3390103c0a21eb30d4e18ced6c29a15e3947f9fe43"
+          },
+          {
+            "view": "gate-wide-and-campus-z15-economy",
+            "imageHash": "sha256:9baffe094ef337ff610cc66eb26a2a66da441da49cf759d62e33044d59ec88b5"
+          }
+        ]
+      },
+      {
+        "captureReportHash": "sha256:f20c44c7ff8aac5a5ae65108c15b2ff1700b982a58abea7a6eab8f338a74c640",
+        "frames": [
+          {
+            "view": "landward-stairs-z15-economy",
+            "imageHash": "sha256:74c7d79283b997d509f1791af9e968f6a208eb1b1e550212f363ac3df703772b"
+          },
+          {
+            "view": "seaward-terrace-z15-economy",
+            "imageHash": "sha256:d21cc4a03e2a2ae5c979d2ca03d1426f10099467cf59cfd8ac3844f911c4861b"
+          },
+          {
+            "view": "landward-stairs-z14-economy",
+            "imageHash": "sha256:d80b47c56d75d85b2971569f0008d6f50442a309ca46adde765bc77413558ee8"
+          },
+          {
+            "view": "seaward-terrace-z14-economy",
+            "imageHash": "sha256:d4de06c593489d07b0a7e72f549497ea04fc5eba00d1f5b5b27fbd6f13264bb2"
+          },
+          {
+            "view": "landward-stairs-z15-high",
+            "imageHash": "sha256:6c173256d3de7f84de56b77dcfcf5a246bb41192e71f213b0f34c99d70d2396a"
+          }
+        ]
+      },
+      {
+        "captureReportHash": "sha256:aa4e93108668096400229cacad61461e093e1bdc47ef079cbbbe4ce6980610fc",
+        "frames": [
+          {
+            "view": "landward-stairs-z15-economy",
+            "imageHash": "sha256:bdb76686a6c74e6140115b59d27e5eaaf21e361318a10cf7462cd833f01e8a86"
+          },
+          {
+            "view": "seaward-terrace-z15-economy",
+            "imageHash": "sha256:d21cc4a03e2a2ae5c979d2ca03d1426f10099467cf59cfd8ac3844f911c4861b"
+          },
+          {
+            "view": "landward-stairs-z14-economy",
+            "imageHash": "sha256:61c966d7159d95b7b2d282b7cee5fa10ff7149b4a777fd25284b25174177ddeb"
+          },
+          {
+            "view": "seaward-terrace-z14-economy",
+            "imageHash": "sha256:d4de06c593489d07b0a7e72f549497ea04fc5eba00d1f5b5b27fbd6f13264bb2"
+          },
+          {
+            "view": "landward-stairs-z15-high",
+            "imageHash": "sha256:0dda392728aca1bf3970ad2381e0cc579bde5f4790a850e357edc9a9c17690dc"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Hotelnacionale.jpg",
+        "credit": "Jongleur100",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "date": "2007-10-04",
+        "revision": 1303066087,
+        "imageSha1": "85b11f7d95012ebdbaed9aea0fff06b8a63ee32e",
+        "imageHash": "sha256:69abe234760c07a5f2b26915cf2afcc975760cdacbf8c81bf0b59110e6aa43f2",
+        "use": "Opening, entry canopy and drive-up curb in the represented 2007 photograph."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nacional_de_Cuba_La_Habana.jpg",
+        "credit": "Entropy1963",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "date": "2006-01-16",
+        "revision": 1302778675,
+        "imageSha1": "b7086f353c7489ab3871a5fdf6a1c517e87a59e2",
+        "imageHash": "sha256:29dc78ff2ba3a1249c8e2435a1268a90a68d6816de6f6fd43420643894534068",
+        "use": "Approach envelope and attached wing in the close 2006 period view."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nacional_de_Cuba,_Havana,_Cuba-12May2012.jpg",
+        "credit": "momo from Hong Kong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "date": "2012-05-12",
+        "revision": 1302981334,
+        "imageSha1": "b1232feae6f5a12a5ed8d09e8894ebefe6aff259",
+        "imageHash": "sha256:ded744101e7596e32b8a6f18b883563dc82cc337b394febafdd63293a23ad99c",
+        "use": "Seaward rocky bluff and grass terrace composition in 2012."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Hotel_Nacional_de_Cuba_in_Old_Havana.JPG",
+        "credit": "Gotanero",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "date": "2015-11-19",
+        "revision": 1230979128,
+        "imageSha1": "2dcba8550651ea2bf5d05459149d4f6be65b333b",
+        "imageHash": "sha256:fe4d0afa93691dabc6f59fd9cbe12345e5f91cce38ffe92c54ad5dbe83212f84",
+        "use": "Later detail confirms the open central vehicle approach and shallow curb."
+      }
+    ]
+  },
+  "geographicReviewPending": {
+    "status": "pending",
+    "reviewedOn": "2026-12-23",
+    "placementHash": "sha256:8e971d2dca4c088e6647597bf61b7a63ba9653385f5627d49c7c15f3129b9087",
+    "modelSourceHash": "sha256:edf8927e5c6e1a0c4ed5ed301c648b7aaa9a940124806a3c059a3b2c40a47468",
+    "map": {
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "attribution": "OpenStreetMap contributors",
+      "way": "https://www.openstreetmap.org/way/23866797/history/21",
+      "site": "https://www.openstreetmap.org/way/1497720993/history/1",
+      "nativeVectorArchive": "https://build.protomaps.com/20261217.pmtiles",
+      "ownedParts": [
+        {
+          "id": 23866797,
+          "version": 21
+        },
+        {
+          "id": 390924258,
+          "version": 1
+        },
+        {
+          "id": 965808705,
+          "version": 6
+        },
+        {
+          "id": 965808701,
+          "version": 2
+        },
+        {
+          "id": 965808694,
+          "version": 1
+        },
+        {
+          "id": 965808699,
+          "version": 1
+        },
+        {
+          "id": 314642676,
+          "version": 5
+        },
+        {
+          "id": 965808695,
+          "version": 1
+        },
+        {
+          "id": 965808696,
+          "version": 1
+        },
+        {
+          "id": 965808697,
+          "version": 1
+        },
+        {
+          "id": 965808698,
+          "version": 1
+        },
+        {
+          "id": 965808700,
+          "version": 1
+        },
+        {
+          "id": 965808702,
+          "version": 1
+        },
+        {
+          "id": 965808703,
+          "version": 1
+        },
+        {
+          "id": 965808704,
+          "version": 1
+        }
+      ],
+      "nativeTerrain": "Mapzen/AWS public elevation tiles (Terrarium), with the local source identified as USGS",
+      "terrainRegistry": "https://registry.opendata.aws/terrain-tiles/",
+      "cutoutAuditHash": "sha256:aa5d2eeec479a3390a9575955a0dd471f1505e062c48b6b77010fbd7d5f8f735"
+    },
+    "terrainSources": [
+      {
+        "url": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://zenodo.org/records/15645631",
+        "attribution": "Yu-Feng Ho and Tomislav Hengl, OpenGeoHub",
+        "verticalDatum": "EGM2008 geoid",
+        "resolutionDegrees": [
+          0.00025000000000010317,
+          0.00025000000000010317
+        ],
+        "sampleHash": "sha256:6306c9755e9f49087122e46e716cf80eded415c108b7f355eef198fe4d572fd4"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W083_00_DEM/Copernicus_DSM_COG_10_N23_00_W083_00_DEM.tif",
+        "license": "Copernicus DEM GLO-30 data license",
+        "licenseUrl": "https://registry.opendata.aws/copernicus-dem/",
+        "attribution": "DLR 2010–2014 and Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the EU and ESA",
+        "verticalDatum": "EGM2008 geoid",
+        "resolutionDegrees": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "sampleHash": "sha256:d714907fa9b8372c3f5de897d9f38b9e174ae1eaed0539b3134c371aa0894ae7"
+      }
+    ],
+    "observations": [
+      "The exact hotel building mask resolves overlapping mapped fallback masses at its entry and tower crowns. Z15 suppresses only 15 known hotel building ways. Z14 removes two owned polygons from grouped features. Nearby building polygons, roads and water are retained.",
+      "The corrected curb floor stands 0.33–0.47 m above the native z14 road along the first seven central-approach controls. The z15 Economy road is roughly level at the outer approach and up to 0.20 m above the curb near the opening.",
+      "The seaward rock face and garden breaks are distinct in the 2012 open photograph. The native z15 surface is 4.5–5.0 m above the independent coarse bare-earth estimate at local x=20 m and z=−31 to −70 m. The open global grids cannot resolve exact terrace, forecourt or bluff levels.",
+      "The model review preserves the represented date, georeferenced envelope, preview activation, terrain, hydrology and any neighboring objects. The geographic approval awaits finer ground controls for the approach and seaward terraces."
+    ]
+  }
 }

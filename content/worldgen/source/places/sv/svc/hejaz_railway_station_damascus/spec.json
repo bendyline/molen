@@ -7,73 +7,93 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 36.29495,
-    "latitude": 33.51123
+    "longitude": 36.2949464,
+    "latitude": 33.5112352
   },
   "sourceFacts": {
-    "completionYearCirca": 1917,
+    "openingYear": 1913,
+    "architect": "Fernando de Aranda",
+    "storeys": 2,
     "entrySteps": 8,
-    "frontPlinthHeightMetersApproximate": 1.2
+    "frontPlinthHeightMetersApproximate": 1.2,
+    "mappedLengthMeters": 51.2,
+    "mappedDepthMeters": 14.2
   },
-  "visualBrief": "Symmetrical pale and dark stone façade with three gables. Clock and column-supported central balcony over a triple entrance. Raised dark basalt plinth and eight front steps.",
+  "visualBrief": "Two-story station front of weathered beige limestone on a dark basalt plinth: a taller middle with a clock gable, three pointed windows and a marble-columned porch with a pierced balcony, long wings with paired arched windows under a blue tile band, and two end pavilions with balcony windows and crested parapets.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The documented public north façade faces Hejaz Square.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces Hejaz Square, just west of north.",
+    "origin": "Middle of the mapped outline, y = 0 at the pavement in front of the steps"
   },
   "referencePages": [
-    "https://naseemalsham.com/uploads/Component/word%20new/Arabic/Landmarks/2012/Sa7et_7ejaz/Sa7et_7ejaz.pdf#page=3",
-    "https://commons.wikimedia.org/wiki/File:Al_hijaz_railway_station.jpg",
-    "https://whc.unesco.org/en/tentativelists/6026/",
-    "https://mapcarta.com/12693238",
-    "https://whc.unesco.org/document/115896"
+    "https://commons.wikimedia.org/wiki/File:Damascus_Hejaz_railway_station_7615.jpg",
+    "https://commons.wikimedia.org/wiki/File:Damascus_Hijaz_Station_southwest_end_2723.jpg",
+    "https://www.openstreetmap.org/way/28843859",
+    "https://en.wikipedia.org/wiki/Hejaz_railway_station_(Damascus)",
+    "https://whc.unesco.org/en/tentativelists/6026/"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Procedural model made from an open photograph of the whole front, an open photograph of the southwest corner and the OpenStreetMap outline.",
   "limitations": [
-    "The façade follows published architectural descriptions and photographs. The extent and height of the rear stay provisional. This model covers the station building without rail infrastructure."
+    "Only the front and one end are in open photographs. The rear wall repeats the window pattern of the front.",
+    "Heights are measured in the photograph from the mapped length, not surveyed.",
+    "The tracks, the train hall and the locomotive shown on the square are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "northern front",
+      "name": "front-from-the-square",
       "position": [
-        55,
-        29,
-        77
+        -14,
+        1.8,
+        42
+      ],
+      "lookAt": [
+        1,
+        7.2,
+        4
+      ],
+      "fov": 62
+    },
+    {
+      "name": "porch-and-clock-gable",
+      "position": [
+        8,
+        4.5,
+        29
       ],
       "lookAt": [
         0,
+        8.6,
+        7
+      ],
+      "fov": 46
+    },
+    {
+      "name": "end-pavilion",
+      "position": [
+        44,
         8,
+        30
+      ],
+      "lookAt": [
+        20,
+        7,
         2
       ],
-      "fov": 39
+      "fov": 38
     },
     {
-      "name": "rear wings",
+      "name": "rear-from-above",
       "position": [
-        -57,
-        31,
-        -57
+        -40,
+        24,
+        -44
       ],
       "lookAt": [
         0,
-        8,
+        6,
         0
       ],
-      "fov": 43
-    },
-    {
-      "name": "triple entrance",
-      "position": [
-        15,
-        9,
-        46
-      ],
-      "lookAt": [
-        0,
-        9,
-        11
-      ],
-      "fov": 44
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -89,13 +109,13 @@
           "wall": {
             "graph": "stone_limestone",
             "slot": "wall",
-            "roughness": 0.85,
+            "roughness": 0.88,
             "metallic": 0
           },
           "pale": {
-            "graph": "stone_limestone",
+            "graph": "stone_marble",
             "slot": "trim",
-            "roughness": 0.78,
+            "roughness": 0.7,
             "metallic": 0
           },
           "basalt": {
@@ -107,41 +127,120 @@
           "roof": {
             "graph": "tile_ceramic",
             "slot": "roof",
-            "roughness": 0.83,
+            "roughness": 0.85,
             "metallic": 0
           },
           "frame": {
-            "graph": "wood_vertical",
+            "graph": "wood_plain",
             "slot": "trim",
             "roughness": 0.75,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "inset station glazing",
             "slot": "window",
-            "roughness": 0.44,
-            "metallic": 0.04
+            "roughness": 0.4,
+            "metallic": 0
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "pale": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "basalt": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "pale": {
+        "graph": "stone_marble",
+        "slot": "trim",
+        "roughness": 0.7,
+        "metallic": 0
+      },
+      "basalt": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "tile_ceramic",
+        "slot": "roof",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.4,
+        "metallic": 0
       }
     }
   },
   "size": [
-    56,
-    18.399999618530273,
-    30.155000686645508
+    52.2599983215332,
+    24.5,
+    21.80500030517578
   ],
   "actualBounds": {
     "min": [
-      -28,
-      0,
-      -14
+      -26.1299991607666,
+      -3,
+      -7.630000114440918
     ],
     "max": [
-      28,
-      18.399999618530273,
-      16.155000686645508
+      26.1299991607666,
+      21.5,
+      14.175000190734863
     ]
   },
   "sharedSurfaces": [
@@ -156,12 +255,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -172,10 +271,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3210,
-    "vertices": 6710,
+    "triangles": 21234,
+    "vertices": 41856,
     "materials": 6,
-    "bytes": 283736,
-    "sha256": "sha256:9205553181cc465355d9df383bbce925f241fde9e1d61ceee13751aa2ea31024"
+    "bytes": 1765324,
+    "sha256": "sha256:efa905981ff89add64dfbc9672b8b8f079c87cebd5ea46b0b768bc0423104bd4"
   }
 }

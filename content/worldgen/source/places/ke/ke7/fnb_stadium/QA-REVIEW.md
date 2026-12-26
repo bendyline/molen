@@ -18,7 +18,7 @@ skyline: 858 triangles, 84760 bytes, 1 draws; district: 3530 triangles, 349220 b
 
 Six GLBs validated with zero errors, zero warnings and zero embedded images. Original detailed master/hash/recipe retained byte-for-byte. Final levels contain858/3530/15228/62020 triangles; initial skyline+district totals433980 bytes. Separate POSITION/NORMAL streams retained. Far colors use actual shared graph means.
 
-Approximate current stadium exterior and ground fit from the inspected picture and standard viewer PMTiles. Existing reversible cutout suppresses coarse terrain only within the stadium/podium footprint; raw surrounding terrain is retained. Model supplies a level pitch/apron and bounded podium/outer skirt. Panel mosaic/window inventory, row/seat impressions, exact grade, structural joints and fixture inventory are interpreted. No spectator-count, bespoke survey, full interiors/collision or physical-device timing claim. Footprint replacement remains off.
+Approximate current stadium exterior and ground fit from the inspected picture and standard viewer PMTiles. Existing reversible cutout suppresses coarse terrain only within the stadium/podium footprint; raw surrounding terrain is retained. Model supplies a level pitch/apron and bounded podium/outer skirt. Panel mosaic/window inventory, row/seat impressions, exact grade, structural joints and fixture inventory are interpreted. No spectator-count, bespoke survey, full interiors/collision or physical-device timing claim. Since 24 December 2026 the model replaces the mapped stadium in the viewer.
 
 ## Pictures and map
 

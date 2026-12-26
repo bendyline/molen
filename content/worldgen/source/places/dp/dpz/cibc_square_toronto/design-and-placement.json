@@ -3,22 +3,104 @@
   "category": "office complex",
   "module": "cibc-square.mjs",
   "placementId": "toronto.cibc.square",
-  "mapIdentity": { "featureIds": ["40542510"], "names": ["CIBC Square", "CIBC SQUARE", "81 Bay Street", "141 Bay Street"] },
-  "axis": "+Z follows Bay Street from 81 Bay to 141 Bay, across the Union Station rail corridor",
-  "anchor": [-79.37725, 43.64412],
-  "heading": -2.871188792578312,
-  "headingBasis": "Mapped OSM way 40542510 fixes the 81 Bay anchor. The operator and architect name 141 Bay north of the rail corridor. The 344.507-degree signed heading is a downtown grid estimate from the retained nearby city geometry. The 141 Bay model station is estimated using the architect plan and geotagged approach views. The retained OSM extract ends to the west of this site.",
-  "brief": "Two blue-grey glass towers with shallow three-dimensional diamond folds, large glazed lobbies and an elevated park joining them across the railway.",
-  "facts": { "heightMeters": 241, "southTowerHeightMeters": 236, "northTowerHeightMeters": 241, "storeys": [49, 50], "foldRepeatStoreys": 10, "skyParkAboveRailMeters": 25, "skyParkAcres": 1 },
-  "limits": ["The heights use the architect's individual dimension table. The source overview rounds the towers to 250 m. Tower and podium plans, north tower geographic offset, landscape arrangement and rail clearances are simplified working estimates.", "The structure represents the completed exterior and retains a clear space under the elevated park. Rails, trains and the existing Union Station belong to other geography."],
+  "mapIdentity": {
+    "osmFeature": "way/680567507",
+    "wikidata": "Q29467888",
+    "names": [
+      "CIBC Square",
+      "81 Bay Street",
+      "141 Bay Street"
+    ]
+  },
+  "axis": "+Z runs down Bay Street toward the lake, -X faces Bay Street",
+  "anchor": [
+    -79.3777212,
+    43.6442634
+  ],
+  "heading": 0.2984513,
+  "headingBasis": "OpenStreetMap building parts fix the plan. The anchor is the middle of the taller volume of 81 Bay (way 680567506) and the heading follows the walls of way 680567507. 141 Bay stands on its own outline, way 1551442415, along that outline's north wall. The outline steps back where the two volumes of the tower meet, and this fixes the tower along the wall.",
+  "brief": "Two deep blue glass towers, each made of two offset volumes with a dark recess between them. Their broad faces fold into ten-storey diamonds with pale ribs and end in clear notched crowns with white corner fins. Glass podiums with tall white-columned canopies on Bay Street and a planted park deck across the railway join them.",
+  "facts": {
+    "heightMeters": 246.3,
+    "southTowerHeightMeters": 241.3,
+    "northTowerHeightMeters": 246.3,
+    "southTowerLowerVolumeMeters": 220.3,
+    "storeys": [
+      49,
+      50
+    ],
+    "foldRepeatStoreys": 10,
+    "skyParkDeckMeters": 19,
+    "podiumRoofMeters": 25,
+    "skyParkAcres": 1
+  },
+  "limits": [
+    "81 Bay has its published height of 241.3 m. The architect gives 141 Bay 5 m more than 81 Bay, so its glass tips stand at 246.3 m here. The plan of the 141 Bay tower is not mapped as a separate part: it repeats the plan of 81 Bay on the mapped outline.",
+    "Park beds, trees, terrace planting, the glazing grid of the podiums and the ends of the sign letters are generic. The rails, trains and Union Station belong to other geography, and the space below the park deck is open."
+  ],
   "cameras": [
-    { "name": "twin-diamond-glass-towers", "position": [375, 189, -233], "lookAt": [9, 109, 71], "fov": 47 },
-    { "name": "union-station-rail-corridor", "position": [-324, 144, 175], "lookAt": [7, 100, 72], "fov": 50 },
-    { "name": "park-between-podiums", "position": [117, 66, 86], "lookAt": [9, 22, 68], "fov": 57 },
-    { "name": "diagonal-glass-fold", "position": [-76, 158, 286], "lookAt": [32, 151, 145], "fov": 57 }
+    {
+      "name": "twin-towers-from-harbour-street",
+      "position": [
+        -215,
+        95,
+        330
+      ],
+      "lookAt": [
+        8,
+        112,
+        -40
+      ],
+      "fov": 48
+    },
+    {
+      "name": "canopies-from-front-and-bay",
+      "position": [
+        -115,
+        14,
+        -265
+      ],
+      "lookAt": [
+        2,
+        92,
+        -95
+      ],
+      "fov": 62
+    },
+    {
+      "name": "park-deck-between-podiums",
+      "position": [
+        135,
+        92,
+        -50
+      ],
+      "lookAt": [
+        5,
+        18,
+        -78
+      ],
+      "fov": 56
+    },
+    {
+      "name": "folded-crown-and-sign",
+      "position": [
+        -135,
+        232,
+        75
+      ],
+      "lookAt": [
+        0,
+        205,
+        12
+      ],
+      "fov": 47
+    }
   ],
   "reviewGround": 275,
-  "terrain": { "source": "Retained CN Tower Terrarium z15/9158/11959 at 81 Bay", "limit": "The south phase has retained raster coverage. No exact site ring or independently surveyed 141 Bay offset was retained. Native confirmation must check both tower footprint centers and elevation of the park over the railroad." },
-  "mapSource": "https://mapcarta.com/W40542510",
-  "state": "draft"
+  "terrain": {
+    "source": "Published planet terrain and the regional Terrarium terrain",
+    "limit": "The podium foundation reaches 3 m below the anchor ground."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/680567507",
+  "state": "preview"
 }

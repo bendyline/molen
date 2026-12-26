@@ -3,13 +3,13 @@
   "title": "Lanzhou Zhongshan Bridge",
   "asset": "molen.worldgen.structure.lanzhou_zhongshan_bridge",
   "anchor": [
-    103.814518,
-    36.064846
+    103.8145691,
+    36.0648099
   ],
-  "heading": 0,
+  "heading": -1.49341,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
+  "status": "preview",
+  "datum": "sea-level",
   "replaceFootprint": false,
   "mapIdentity": {
     "names": [
@@ -18,8 +18,98 @@
       "Yellow River Iron Bridge",
       "兰州中山桥",
       "黄河铁桥"
-    ]
+    ],
+    "osmFeature": "way/223253546",
+    "wikidata": "Q197892"
   },
-  "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E6%A1%A5_%28%E5%85%B0%E5%B7%9E%29",
-  "note": "Exact published WGS84 identifies Lanzhou's historic crossing and distinguishes it from the other Zhongshan bridges and newer Yellow River crossings."
+  "source": "https://www.openstreetmap.org/way/223253546",
+  "note": "Deck axis and middle come from the mapped bridge, OSM way 223253546 (中山桥, tagged length 233 m): the anchor is the middle of the line and +X runs along it to the south bank. The line is 224.5 m long and ends at the mapped squares on both banks; the published 233.5 m deck reaches 4.5 m further onto each. Model y 0 is the river surface, 1512.1 m on both open terrains. The deck lies 8.5 m above it: 7.3 m measured in a photograph of 2008 from the published spans, and the 1.2 m by which the bridge was raised in 2010. Site grades hold the squares at both ends at the deck; the bank under the south end is cut below it.",
+  "elevation": 1512.1,
+  "minLevel": 13,
+  "bounds": [
+    103.8143883,
+    36.063725,
+    103.8147499,
+    36.0658948
+  ],
+  "replaceRoads": {
+    "length": 233.5,
+    "width": 11.2,
+    "outline": [
+      [
+        -116.75,
+        -5.6
+      ],
+      [
+        116.75,
+        -5.6
+      ],
+      [
+        116.75,
+        5.6
+      ],
+      [
+        -116.75,
+        5.6
+      ]
+    ],
+    "deckEndpoints": [
+      [
+        -116.75,
+        0
+      ],
+      [
+        116.75,
+        0
+      ]
+    ],
+    "deckHeights": [
+      8.5,
+      8.5
+    ],
+    "deckProfile": [
+      [
+        -116.75,
+        8.5,
+        0
+      ],
+      [
+        0,
+        8.5,
+        0
+      ],
+      [
+        116.75,
+        8.5,
+        0
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184595342378
+    ],
+    "includeConnectedApproaches": true
+  },
+  "groundCutout": {
+    "outline": [
+      [
+        78,
+        -6.1
+      ],
+      [
+        117.2,
+        -6.1
+      ],
+      [
+        117.2,
+        6.1
+      ],
+      [
+        78,
+        6.1
+      ]
+    ],
+    "minHeight": 7.3,
+    "preservePaving": true,
+    "basis": "Only the ground under the south end of the modelled deck and its abutment, where the coarse bank stands above the road. It is capped below the deck; the river, the north bank and the squares keep their ground."
+  }
 }

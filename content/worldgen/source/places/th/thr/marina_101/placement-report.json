@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.marina_101",
   "inputHash": "sha256:3fde57981382456608fbb9649d921dab03fdde6143bb4cb38ced4b403e143baf",
-  "placementHash": "sha256:2d9aaf8e5dddd90aba93b91cd093b7923cc181a57f98a18a787f46384cad5c15",
+  "sourceHash": "sha256:312adfb6884b6121c34a38b2cbd2c2fe5b70fdcbd4250d8fb3751c1e3a0ef91f",
+  "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+  "placementHash": "sha256:b807cf991037c44d9e7cd25668198fa1de99678e6598bafcee0a39a76d9d1a01",
   "entry": {
     "id": "marina.101",
     "title": "Marina 101",
@@ -19,11 +21,89 @@
       "wikidata": "Q1165269",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/api/0.6/map?bbox=55.1479,25.0884,55.1494,25.0897",
-    "note": "Fresh2026-10-10 exact-Q1165269 shaft195527261 and surrounding podium1074877791 match both independently preserved raw source rings exactly. Developer2014 floor plans actually inspected on pages9–10 explicitly label Dubai/AbuDhabi and SEA/SZR and show paired lift on SEA facade towardDubai end, independently resolving the180degree map ambiguity. Original anchor[55.148624441,25.089056291] and heading0.864924013745 retain native+X northeast/Dubai, -X southwest/AbuDhabi, -Z northwest/sea and +Z southeast/SheikhZayedRoad. Native liftx2.7/z-22.117 follows this signed facade. Primary425m supersedes raw432m height while raw tags remain unchanged. Principal41.284×38.135m shaft is preserved; podium is separately projected from its raw ring. Three flared bands and attached seaward canopy project beyond shaft. Accept1m principal plan/1degree bearing allowance; projection rounding residual under1mm is not survey precision. GroundY0 is unsurveyed approximate podium/street contact. Portal, intermediate podium heights and door details are photographic approximations; no independently mapped doorway bearing is claimed. No footprint replacement; adjacentMarinaPinnacle/Sulafa, public streets, basements, interiors and landscaping excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 exact-Q1165269 shaft195527261 and surrounding podium1074877791 match both independently preserved raw source rings exactly. Developer2014 floor plans actually inspected on pages9–10 explicitly label Dubai/AbuDhabi and SEA/SZR and show paired lift on SEA facade towardDubai end, independently resolving the180degree map ambiguity. Original anchor[55.148624441,25.089056291] and heading0.864924013745 retain native+X northeast/Dubai, -X southwest/AbuDhabi, -Z northwest/sea and +Z southeast/SheikhZayedRoad. Native liftx2.7/z-22.117 follows this signed facade. Primary425m supersedes raw432m height while raw tags remain unchanged. Principal41.284×38.135m shaft is preserved; podium is separately projected from its raw ring. Three flared bands and attached seaward canopy project beyond shaft. Accept1m principal plan/1degree bearing allowance; projection rounding residual under1mm is not survey precision. GroundY0 is unsurveyed approximate podium/street contact. Portal, intermediate podium heights and door details are photographic approximations; no independently mapped doorway bearing is claimed. AdjacentMarinaPinnacle/Sulafa, public streets, basements, interiors and landscaping excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "marina.101",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "marina.101",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 49.6,
+    "baseElevation": 4.96,
+    "groundAtAnchor": 4.96,
+    "siteGrades": [],
+    "planM2": 3593,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.959,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/1074877791",
+          "id": 35185446966623,
+          "areaM2": 3446,
+          "covered": 1
+        },
+        {
+          "osm": "way/195527261",
+          "id": 35184567616093,
+          "areaM2": 1582,
+          "covered": 1
+        },
+        {
+          "osm": "way/1074877792",
+          "id": 35185446966624,
+          "areaM2": 3557,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/1074877790",
+          "id": 35185446966622,
+          "areaM2": 3517,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0.92,
+      "gapMax": 0.92,
+      "zeroMin": -1.07,
+      "zeroP50": 0,
+      "zeroMax": 0.92,
+      "floatingRimShare": 0.19
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5,
+      "groundAtAnchor": 5,
+      "gapP50": 0.12,
+      "gapMax": 1,
+      "zeroMin": -0.75,
+      "zeroP50": 0.12,
+      "zeroMax": 1,
+      "floatingRimShare": 0.43
+    }
+  },
+  "notes": "The mapped podium (way/1074877791, 3446 m²) and the shaft (way/195527261) go, and the model stands on them exactly (overlap 96 %). The two neighbors on either side share its podium walls and stay whole; the model reaches 22 and 35 m² into their outlines. The ground is level at 5.0 m on three sides and rises to 1.1 m above the floor at the south corner. On the north-west, at the sea side entrance, it falls away and the podium edge hangs 0.4 to 0.9 m in the air (19 % of the rim; 1.0 m on the regional terrain), because there is no foundation. A foundation 1.5 m deep, or a level site grade at 5 m, would close it."
 }

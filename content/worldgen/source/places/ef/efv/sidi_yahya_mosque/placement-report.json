@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
+  "inputHash": "sha256:ebaa22c0eb9536abefce27d4e4e925604a44fdc916cc7021596323cf7d8ea58f",
+  "sourceHash": "sha256:6214d50c1ae51bdff4251f541b512759d5790619a3fe34fcd532d06c3408ed2a",
+  "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+  "placementHash": "sha256:c71ba0d957b6308e9ce104e3cb1e8357fd8add47c8959f9e0a1731387c57c53b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sidi-yahya-mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sidi-yahya-mosque",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 19.9,
+    "baseElevation": 278.9,
+    "groundAtAnchor": 278.72,
+    "siteGrades": [],
+    "planM2": 377,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.827,
+      "modelOutsideMapped": 0.17,
+      "centroidOffsetM": 1.6,
+      "buildings": [
+        {
+          "osm": "way/308864956",
+          "id": 35184680953788,
+          "areaM2": 312,
+          "covered": 1
+        },
+        {
+          "osm": "way/308864954",
+          "id": 35184680953786,
+          "areaM2": 69,
+          "covered": 0.42
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.01,
+      "gapP95": 0.14,
+      "gapMax": 0.32,
+      "zeroMin": -0.89,
+      "zeroP50": 0.54,
+      "zeroMax": 1.35,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 278.1,
+      "groundAtAnchor": 277.95,
+      "gapP50": -0.3,
+      "gapMax": -0.09,
+      "zeroMin": -0.81,
+      "zeroP50": 0.26,
+      "zeroMax": 1.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "A cutout along the two mapped buildings of the mosque, each grown by 0.5 m, now takes away way/308864956 (prayer hall, 312 m2) and way/308864954 (north-west wing, 69 m2). The model shows the wing as walls round an open court, so it covers only 42% of that outline, and the plain replacement setting would have decided about this block by a hair. No other building is within 5 m of the cutout. The model's hall lies on the mapped hall with its niche in the east wall; the western court with its thin wall lies on open ground beside it. The base meets the ground within 0.32 m (orange dots at the south-west corner of the court wall); at the south-east corner the ground stands 0.9 m above the floor level, along the north wall it lies up to 1.35 m below it, and the foundation, 1.2 m deep, follows it to within 0.14 m there. On the regional terrain nothing floats."
+}

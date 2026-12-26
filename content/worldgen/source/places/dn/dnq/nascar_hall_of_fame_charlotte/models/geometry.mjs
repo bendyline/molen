@@ -182,6 +182,11 @@ function recessedGroundFloor(out, detail) {
         glassHall ? glazing[i % 4] : soffit,
       );
       const face = wallFace(a, b);
+      if (glassHall && Math.min(a[1],b[1])>60 && Math.max(a[1],b[1])<62 && face.length>10){
+        const m=face.length/2, y=(lowA+lowB)/2;
+        for(const u of [-3,-1.5,0,1.5,3])beam(out,'panel',face.P(m+u,y-.13,.19),face.P(m+u,y+3.37,.19),.11,.11,silver[2]);
+        beam(out,'panel',face.P(m-3.05,y+3.35,.19),face.P(m+3.05,y+3.35,.19),.22,.21,silver[2]);
+      }
       if (!near || !glassHall || face.length < 1.8) continue;
       const count = Math.max(1, Math.round(face.length / 2.65));
       for (let bay = 0; bay < count; bay++) {
@@ -211,7 +216,7 @@ function elevatedRibbon(out, detail) {
   );
   const max = Math.max(...rise);
   const yAt = (i) => rise[i] + 30 - max;
-  const soffitAt = (i) => 20 + 0.51 * Math.sin(((data.outline[i][1] - 65) / 34) * Math.PI);
+  const soffitAt = (i) => (i>=1 && i<=4) ? 19.87 : 19.82 + 0.15 * Math.sin(((data.outline[i][1] - 65) / 34) * Math.PI);
   for (let n = 0; n < ring.length; n++) {
     const a = ring[n],
       b = ring[(n + 1) % ring.length];
@@ -240,6 +245,19 @@ function elevatedRibbon(out, detail) {
         );
       }
     }
+  }
+  // Tie the overhang into the curved hall with a tapered soffit over the forecourt.
+  const inner = [1, 2, 3, 4];
+  const seats = [[-6.914,99.8737],[-.6,92.1],[5.42,84.9],[12.03,61.1]];
+  const deck = (j) => [...data.outline[inner[j]]];
+  for(let j=1;j<inner.length;j++){
+    const a=deck(j-1),b=deck(j),l=seats[j-1],r=seats[j];
+    if(j===1)tri(out,'soffit',[a[0],19.87,a[1]],[r[0],19.87,r[1]],[b[0],19.87,b[1]],silver[1]);
+    else quad4(out,'soffit',[a[0],19.87,a[1]],[l[0],19.87,l[1]],[r[0],19.87,r[1]],[b[0],19.87,b[1]],silver[1]);
+    if(j===1)tri(out,'roof',[a[0],20.08,a[1]],[b[0],20.08,b[1]],[r[0],20.08,r[1]],roof[1]);
+    else quad4(out,'roof',[a[0],20.08,a[1]],[b[0],20.08,b[1]],[r[0],20.08,r[1]],[l[0],20.08,l[1]],roof[1]);
+    if(j===3)quad4(out,'panel',[b[0],19.87,b[1]],[r[0],19.87,r[1]],[r[0],20.08,r[1]],[b[0],20.08,b[1]],silver[0]);
+    if(detail!=='skyline')beam(out,'panel',[b[0],19.92,b[1]],[r[0],19.92,r[1]],.32,.44,silver[2]);
   }
   slab(out, data, 'roof', yAt, roof[1]);
   slab(out, data, 'soffit', soffitAt, soffit, true);

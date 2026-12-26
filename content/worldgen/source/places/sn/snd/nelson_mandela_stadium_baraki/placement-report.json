@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.nelson_mandela_stadium_baraki",
+  "inputHash": "sha256:1a710a6805f0fac19af6a8378996a0fc212097c45db18a4eec648bba24ce83f5",
+  "sourceHash": "sha256:eb0c12d3faf46a1e937536c7ca3e59ab8a02e5c48f2604cdd3d1c03961bc49ac",
+  "runtimeHash": "sha256:5686803b14400993b42b8a2a5de939c027bc8e286f780f00ae970cd062233b82",
+  "placementHash": "sha256:dde58d13d1e13a2c1f095dfcb3f6bf94fab68729440c8ee71af17389eadf681a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "algiers.baraki.stade.nelson.mandela",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "algiers.baraki.stade.nelson.mandela",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 152.5,
+    "baseElevation": 12.8,
+    "groundAtAnchor": 12.8,
+    "siteGrades": [],
+    "planM2": 53030,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.586,
+      "modelOutsideMapped": 0.41,
+      "centroidOffsetM": 2.3,
+      "buildings": [
+        {
+          "osm": "relation/15521765",
+          "id": 52776573655013,
+          "areaM2": 31308,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.09,
+      "gapP95": -2.79,
+      "gapMax": -2.68,
+      "zeroMin": -2.24,
+      "zeroP50": 0.91,
+      "zeroMax": 5.33,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.52,
+      "groundAtAnchor": 12.52,
+      "gapP50": -7.82,
+      "gapMax": -2.35,
+      "zeroMin": -2.87,
+      "zeroP50": 0.19,
+      "zeroMax": 5.66,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Centred on the mapped roof edge, turned by the mapped roof opening. The model covers the whole mapped building; the overlap of 0.586 counts the wide deck, which the map does not draw. No road or other building stands in the model, and the viewer replaces the same mapped building. The storey under the deck reaches at least 2.3 m into both terrains and the open ground stays under the pitch and the deck."
+}

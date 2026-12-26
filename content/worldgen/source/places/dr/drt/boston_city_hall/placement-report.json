@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.boston_city_hall",
+  "inputHash": "sha256:9ba48fa80fa8a6cd9c0f576a44bc01ce090250cba703482f7963c14e38671fb0",
+  "sourceHash": "sha256:b3c1bd2b7c729941d0e8c31c485ba1d00dc6f5cd0dbf5b593c7458e36a1b5dbd",
+  "runtimeHash": "sha256:fdd4022499cd0ce24e16f76e32f80c212374ed8d34f0afab8b0391006b9512a2",
+  "placementHash": "sha256:b72a5166df370537e7b2fc7ec3db8b8f1808e42b9720b06ef2a72b8c075d1654",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "boston.city.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "boston.city.hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -83.7,
+    "baseElevation": 7.93,
+    "groundAtAnchor": 8.81,
+    "siteGrades": [],
+    "planM2": 8736,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.988,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/788015166",
+          "id": 35185160103998,
+          "areaM2": 8647,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19430366",
+          "id": 52776577563614,
+          "areaM2": 6595,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19430364",
+          "id": 52776577563612,
+          "areaM2": 6523,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19430365",
+          "id": 52776577563613,
+          "areaM2": 6520,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293163",
+          "id": 35185792381995,
+          "areaM2": 6477,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19430363",
+          "id": 52776577563611,
+          "areaM2": 6128,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293158",
+          "id": 35185792381990,
+          "areaM2": 4769,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293160",
+          "id": 35185792381992,
+          "areaM2": 518,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293155",
+          "id": 35185792381987,
+          "areaM2": 379,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293159",
+          "id": 35185792381991,
+          "areaM2": 270,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293154",
+          "id": 35185792381986,
+          "areaM2": 234,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420293157",
+          "id": 35185792381989,
+          "areaM2": 198,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184431122392,
+        "osm": "way/59033560",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 41
+      },
+      {
+        "id": 35184590093271,
+        "osm": "way/218004439",
+        "kind": "light_rail",
+        "level": "tunnel",
+        "insideM": 49
+      },
+      {
+        "id": 35184608668099,
+        "osm": "way/236579267",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 249
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.48,
+      "gapP95": 18.69,
+      "gapMax": 19.51,
+      "zeroMin": -1.77,
+      "zeroP50": -0.92,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0.57
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.93,
+      "groundAtAnchor": 9,
+      "gapP50": 8.37,
+      "gapMax": 19.4,
+      "zeroMin": -1.91,
+      "zeroP50": -1.01,
+      "zeroMax": -0.07,
+      "floatingRimShare": 0.57
+    }
+  },
+  "notes": "The plan drawing shows the model on the mapped building: overlap 0.988, centers 0.2 m apart, with the brick parts on the north side and the hoods on the west, south and east sides on their mapped outlines. The red dots follow only the edges of the office floors and hoods that hang 8 to 19.5 m above the plaza, as on the building; piers, terrace and brick parts reach the ground, which lies within 1.8 m of the model's zero. No generic building is left inside and no road crosses the model."
+}

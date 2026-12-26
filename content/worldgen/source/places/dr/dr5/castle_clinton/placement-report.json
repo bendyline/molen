@@ -1,0 +1,96 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.castle_clinton",
+  "inputHash": "sha256:07e3f94f7bb0e24e96ec4dbc781100ed700bf764378c1c3a95a051ab91a1c031",
+  "sourceHash": "sha256:b7304a0540f100e7b77c1eebc832a812407ff68e7152d9ff4946c2aec91bdf06",
+  "runtimeHash": "sha256:f70a0ba3e91e51cfe8322bd0ab8032098326ef2fa936b65fcf7e094319193992",
+  "placementHash": "sha256:5dc46e7e07076b0e375f204e3a03cd0fd540da545edd30a2b160d997a0a4a42f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "castle-clinton",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "castle-clinton",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 115.9,
+    "baseElevation": 2.82,
+    "groundAtAnchor": 2.82,
+    "siteGrades": [],
+    "planM2": 1858,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/3695755",
+          "id": 52776561829003,
+          "areaM2": 1658,
+          "covered": 1
+        },
+        {
+          "osm": "way/213812271",
+          "id": 35184585901103,
+          "areaM2": 55,
+          "covered": 1
+        },
+        {
+          "osm": "way/213812273",
+          "id": 35184585901105,
+          "areaM2": 54,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184785291799,
+        "osm": "way/413202967",
+        "kind": "motorway",
+        "level": "tunnel",
+        "insideM": 16
+      },
+      {
+        "id": 35184987037332,
+        "osm": "way/614948500",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 23
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.91,
+      "gapP95": -1.63,
+      "gapMax": -1.61,
+      "zeroMin": -0.34,
+      "zeroP50": 0.09,
+      "zeroMax": 0.39,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.68,
+      "groundAtAnchor": 2.68,
+      "gapP50": -1.97,
+      "gapMax": -1.67,
+      "zeroMin": -0.28,
+      "zeroP50": 0.03,
+      "zeroMax": 0.33,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The round wall lies on relation 3695755 and the two kiosks in the court on ways 213812271 and 213812273 (overlap 0.95, centers 0.1 m apart); all three now go, and the ferry building by the water stays. The gate faces north-east to the park path; the road and passage that cross the plan are tunnels. The ground is within 0.4 m of the model's zero on both terrains and does not cover the paving of the court. The wall ends 1.6 m or more in the ground all round."
+}

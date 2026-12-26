@@ -9,22 +9,22 @@
     "longitude": 51.71771854162216,
     "latitude": 32.62701361272506
   },
-  "visualBrief": "A gently curved Seljuk-era masonry crossing with a humped pedestrian deck, thirteen main arch bays, smaller flood vents over eight piers and a broad single-story brick north gateway.",
+  "visualBrief": "A gently bent brick bridge with a humped deck, wide pointed arches on spreading rubble piers, eight small flood vents over the piers and a square brick gatehouse with open arches at the north end.",
   "size": [
     106.5525016784668,
-    14.339999675750732,
-    11.260972499847412
+    14.499999523162842,
+    11.670858383178711
   ],
   "actualBounds": {
     "min": [
       -52.102500915527344,
       -8.649999618530273,
-      -6.424966812133789
+      -6.9508585929870605
     ],
     "max": [
       54.45000076293945,
-      5.690000057220459,
-      4.836005687713623
+      5.849999904632568,
+      4.71999979019165
     ]
   },
   "nativeAxes": {
@@ -33,10 +33,10 @@
     "origin": "Center of the chord between the two mapped historical crossing endpoints at its approximate native review datum"
   },
   "sourceFacts": [
-    "Encyclopaedia Iranica distinguishes the eastern Shahrestan or Jay crossing from the two Safavid landmarks farther west.",
-    "Iran News Daily records 13 lower and eight smaller arches and both a vertical hump and horizontal bend.",
-    "The actual retained named crossing covers 104.205 m and its adjacent pedestrian polygon widens at the north gatehouse.",
-    "Long flat parapet walls and warm unglazed masonry characterize the exterior in daylight."
+    "Published accounts count 13 lower and eight smaller arches and describe the hump and the bend.",
+    "Photographs show eleven arches between the south bank and the gatehouse, eight vents between the third and the eleventh, and one more arch under the gatehouse.",
+    "The gatehouse has a tall passage, two niches above each other on both sides and an open bay with a timber railing toward the river on both flanks.",
+    "The mapped crossing is 104.2 m long; the outline widens to about 10 m at the gatehouse and the terrace behind it."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -65,8 +65,12 @@
     "https://www.iranicaonline.org/articles/isfahan-x5-bridges/",
     "https://irannewsdaily.com/2018/07/the-shahrestan-bridge-the-oldest-bridge-on-irans-zayandeh-river/",
     "https://commons.wikimedia.org/wiki/File:Shahrestan_Bridge_(Isfahan)_001.jpg",
-    "https://digital.kenyon.edu/baly/170/",
-    "https://www.tripadvisor.cn/Attraction_Review-g295423-d7935945-Reviews-Shahrestan_Bridge-Isfahan_Isfahan_Province.html",
+    "https://commons.wikimedia.org/wiki/File:Shahrestan_Bridge_(Isfahan)_002.jpg",
+    "https://commons.wikimedia.org/wiki/File:Iran_1999_Shahrestan_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:8%D9%BE%D9%84_%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:8%D9%BE%D9%84_%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:20211106-124109_Instagram.jpg",
+    "https://commons.wikimedia.org/wiki/File:8%D9%BE%D9%84_%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_01.jpg",
     "https://www.openstreetmap.org/way/757382632",
     "https://www.openstreetmap.org/way/938685509"
   ],
@@ -85,37 +89,53 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Bay spacing, gate and lower flood vents are approximate exterior visualization.",
-    "The normal retained map represents the lagoon, river and bank grades at z15. Archived photographs show other water stages."
+    "Positions and widths of the openings come from one photograph fitted to the map and are good to about 1 m.",
+    "The thirteenth lower arch of the published count could not be found in the pictures and is left out.",
+    "The north front of the gatehouse was not seen and repeats the south front.",
+    "The river bed on the map lies lower than the lake in the photographs, so more of the piers shows than at high water."
   ],
   "qaCameras": [
     {
       "name": "river-and-arched-body",
       "position": [
-        -22,
-        20,
-        118
+        -62,
+        4,
+        36
       ],
       "lookAt": [
-        0,
-        0,
-        -2
+        -4,
+        -0.5,
+        0
       ],
-      "fov": 45
+      "fov": 55
     },
     {
       "name": "north-gateway",
       "position": [
-        69,
-        9,
-        -23
+        22,
+        12,
+        24
       ],
       "lookAt": [
-        42,
-        1.9,
-        -0.8
+        41,
+        1.5,
+        0
       ],
       "fov": 45
+    },
+    {
+      "name": "deck-toward-gatehouse",
+      "position": [
+        20,
+        4.4,
+        -2.1
+      ],
+      "lookAt": [
+        40,
+        2.6,
+        -0.8
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -204,10 +224,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5126,
-    "vertices": 10268,
+    "triangles": 5572,
+    "vertices": 11460,
     "materials": 4,
-    "bytes": 434068,
-    "sha256": "sha256:8f40859a182da788e7dbe111474316d13dce292b144727907ba7d2d64e574126"
+    "bytes": 482332,
+    "sha256": "sha256:50b94feb26e8cb44c84ef76105455f72fe2380378368d2cc35b84631e4399392"
   }
 }

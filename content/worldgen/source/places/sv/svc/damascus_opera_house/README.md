@@ -1,5 +1,7 @@
 # Damascus Opera House
 
-Renton Howard Wood Levin designed this performing arts centre in Umayyad Square, Damascus. The exterior model depicts pale angular stone auditorium blocks, tall arched openings inset across the ceremonial face, recessed stepped balconies and wide flat upper cornices.
+The Dar al-Assad for Culture and Arts on Umayyad Square, opened in 2004: pale limestone volumes that step up to a windowless stage tower, with an arcaded loggia at the corner toward the square and a foyer turned by 45 degrees.
 
-Exterior volumes and openings are image-derived. The mapped node gives venue identity without a surveyed shell outline or foyer level.
+OpenStreetMap draws the opera and the Higher Institute of Dramatic Arts as one outline, so the model holds both, the institute in simple volumes. Two photographs from the mountainside give the volumes and heights. The south and east sides are estimates.
+
+Sources: `reference-rights/open-review.md`.

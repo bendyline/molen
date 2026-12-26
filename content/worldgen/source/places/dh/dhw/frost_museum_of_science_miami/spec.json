@@ -9,11 +9,12 @@
     "longitude": -80.18774,
     "latitude": 25.7853
   },
-  "visualBrief": "A white planetarium sphere and raised droplet-shaped aquarium sit in an outdoor courtyard between the faceted north and west wings.",
+  "visualBrief": "A cream planetarium sphere with fine meridian seams stands before a bay of white gallery bands that bend round it between two wings of pale relief tiles with small dark windows. Behind a glazed strip roof lies the white drip-shaped aquarium building with an open top level and five white membrane ridges over its tank.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces south toward the park. Local -Z faces the bridged north wing, with the aquarium to the east of the planetarium.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local -X, the side with the sphere toward Biscayne Boulevard",
+    "origin": "Map position 80.18774 W, 25.7853 N at the parking level, 2.9 m above the sea",
+    "note": "x points east and z south: the outlines are the OpenStreetMap rings, so the heading is 0."
   },
   "sourceFacts": {
     "architect": "Grimshaw",
@@ -24,162 +25,312 @@
     "aquariumTankPublishedWidthFeet": 100,
     "aquariumCapacityGallons": 500000,
     "aquariumOculusDiameterFeet": 31,
-    "upperFloorRelativeFootingHeightMeters": 3.7084
+    "upperFloorRelativeFootingHeightMeters": 3.7084,
+    "parkingLevelAboveSeaMeters": 2.9,
+    "firstFloorAboveSeaMeters": 6.6
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original model on the mapped outlines of the building parts, with heights from an open photograph of 2022 and the published floor levels and roofs from a public aerial picture.",
   "referencePages": [
-    "https://grimshaw.global/projects/culture-and-exhibition/phillip-and-patricia-frost-museum-of-science/",
+    "https://www.openstreetmap.org/way/319426548",
     "https://www.frostscience.org/about-the-building/engineering/",
-    "https://www.frostscience.org/wp-content/uploads/2024/10/Museum-Map-Web-QR.pdf#page=1",
-    "https://www.frostscience.org/frost-sciencehome-explore-the-museum/",
-    "https://www.miami.gov/files/assets/public/document-resources/pdf-docs/capital-improvements/pedestrian-baywalk-and-bikeway-under-i-395-presentation-6.16.22.pdf#page=6",
-    "https://mapcarta.com/W319426548",
-    "https://whc.unesco.org/en/list/76/maps/"
+    "https://www.frostscience.org/about-the-building/architecture/",
+    "https://commons.wikimedia.org/wiki/File:Frost_Science_museum_viewed_from_the_MacArthur_Causeway.jpg",
+    "https://en.wikipedia.org/wiki/Frost_Science_Museum"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -80.18774,
       25.7853
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W319426548",
+    "source": "https://www.openstreetmap.org/way/319426548",
     "sourceDocument": "site-reference.json",
-    "note": "The downtown museum uses OSM W319426548. The current museum’s independent engineering record and city site plan locate it west and south of PAMM, with west and north wings bordering the open plaza. The placement uses a nominal south heading. Native geometry should resolve the individual wings and approach levels."
+    "note": "The model keeps the mapped outlines, so position and heading come from OpenStreetMap; the published levels give the height above the sea."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dh/dhw/frost_museum_of_science_miami/models/frost-science.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 4,
     "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 3,
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
         "surfaces": {
+          "tile": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.72
+          },
           "white": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.79,
-            "metallic": 0
+            "roughness": 0.8
+          },
+          "shell": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.68
+          },
+          "accent": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "base": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
+            "roughness": 0.92
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.82,
-            "metallic": 0.02
+            "roughness": 0.86
+          },
+          "canopy": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.6
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.51,
-            "metallic": 0.16
+            "roughness": 0.5,
+            "metallic": 0.25
+          },
+          "plant": {
+            "localRef": "palette:#ffffff",
+            "name": "Roof planting",
+            "slot": "roof",
+            "roughness": 1
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "Glazing",
             "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.12
-          },
-          "water": {
-            "localRef": "palette:#d7f7ff",
-            "slot": "window",
-            "roughness": 0.29,
-            "metallic": 0
+            "roughness": 0.24
           }
         }
+      },
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "tile": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.72
+          },
+          "white": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.8
+          },
+          "shell": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.68
+          },
+          "accent": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "canopy": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.6
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.25
+          },
+          "plant": {
+            "localRef": "palette:#ffffff",
+            "name": "Roof planting",
+            "slot": "roof",
+            "roughness": 1
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Glazing",
+            "slot": "window",
+            "roughness": 0.24
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "tile": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.72
+      },
+      "white": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.8
+      },
+      "shell": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.68
+      },
+      "accent": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.05
+      },
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.86
+      },
+      "canopy": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.6
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.25
+      },
+      "plant": {
+        "localRef": "palette:#ffffff",
+        "name": "Roof planting",
+        "slot": "roof",
+        "roughness": 1
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Glazing",
+        "slot": "window",
+        "roughness": 0.24
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the museum’s four buildings, their immediate plaza and circulation. Surrounding museums, artworks and highway context are separate.",
-    "The 67-foot sphere and relative first-floor height follow published controls. The individual roof, exterior aquarium shape, shade sail, glazing and paths are visual approximations."
+    "Exterior only. The aquarium vessel is not seen from outside: it hangs inside the white building, and only the open tank below the canopy is shown.",
+    "The aquarium building has no open photograph from outside. Its outline is mapped, its height and the outward lean of its point are estimates.",
+    "The tiles are simple four-sided reliefs. The windows of the north wall follow a photograph and those of the west wall an aerial picture; the south and east walls are representative.",
+    "The words on the banner, the furniture of the terraces and the park plants are left out."
   ],
   "qaCameras": [
     {
-      "name": "museum-park",
+      "name": "sphere-and-galleries-from-the-causeway",
       "position": [
-        49,
-        38,
-        88
+        -178,
+        9,
+        -78
       ],
       "lookAt": [
-        0,
+        -47,
         12,
-        0
+        -13
       ],
-      "fov": 52
+      "fov": 32
     },
     {
-      "name": "planetarium-and-courtyard",
+      "name": "whole-museum-from-the-air",
       "position": [
-        -27,
-        5.4,
-        52
-      ],
-      "lookAt": [
-        -4,
-        13,
-        0
-      ],
-      "fov": 64
-    },
-    {
-      "name": "aquarium-and-open-circulation",
-      "position": [
+        -122,
         78,
-        15,
-        41
+        82
       ],
       "lookAt": [
-        17,
-        16,
-        -1
+        -24,
+        8,
+        -4
       ],
-      "fov": 55
+      "fov": 46
     },
     {
-      "name": "four-building-plan",
+      "name": "aquarium-roof-and-canopy",
       "position": [
-        35,
-        93,
-        49
+        40,
+        64,
+        74
       ],
       "lookAt": [
-        0,
-        11,
-        -2
+        -10,
+        16,
+        2
       ],
-      "fov": 52
+      "fov": 46
+    },
+    {
+      "name": "tiled-west-wing",
+      "position": [
+        -124,
+        10,
+        58
+      ],
+      "lookAt": [
+        -60,
+        13,
+        12
+      ],
+      "fov": 42
+    },
+    {
+      "name": "north-wall-with-the-name",
+      "position": [
+        -28,
+        7,
+        -120
+      ],
+      "lookAt": [
+        -12,
+        14,
+        -42
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    110.57000350952148,
-    29.780000686645508,
-    72.33846282958984
+    133.78490447998047,
+    35.60000038146973,
+    117.52000045776367
   ],
   "actualBounds": {
     "min": [
-      -51.7400016784668,
-      0,
-      -36.810001373291016
+      -71.63490295410156,
+      -4,
+      -65.01000213623047
     ],
     "max": [
-      58.83000183105469,
-      29.780000686645508,
-      35.52846145629883
+      62.150001525878906,
+      31.600000381469727,
+      52.5099983215332
     ]
   },
   "sharedSurfaces": [
@@ -205,10 +356,13 @@
     }
   ],
   "mesh": {
-    "triangles": 6178,
-    "vertices": 14764,
+    "triangles": 29359,
+    "vertices": 68081,
     "materials": 6,
-    "bytes": 609280,
-    "sha256": "sha256:9306db8945269d52802747ddb5b8f1d45dbdcff1e7467682b648e2fd1913d564"
+    "bytes": 2806836,
+    "sha256": "sha256:d3602d748aac87fcb63e0ade45e9e417ba3b6aee8b180f2ec83792418b46b650"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

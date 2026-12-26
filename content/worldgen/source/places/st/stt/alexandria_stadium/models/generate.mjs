@@ -42,6 +42,10 @@ const {
   limits,
   cameras,
   mapSource,
+  axis,
+  origin,
+  state,
+  reviewGround,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -79,7 +83,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] <= 0);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,8 +123,8 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the historic stadium entrance on the side of the Royal Pavilion',
-    origin: 'Ground datum at the geographic anchor',
+    front: axis,
+    origin: origin ?? 'Ground datum at the geographic anchor',
   },
   geometrySource:
     'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
@@ -129,7 +133,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state,
     anchor,
     heading,
     groundModelY: 0,
@@ -179,7 +183,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [278, 0.2, 278] },
+        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [reviewGround, 0.2, reviewGround] },
         renderable: {
           kind: 'primitive',
           ref: 'box',

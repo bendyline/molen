@@ -1,0 +1,345 @@
+{
+  "format": "molen/cape-charles-lighthouse-ground-evidence@1",
+  "reviewedOn": "2026-12-23",
+  "lidar": {
+    "provider": "NOAA National Geodetic Survey",
+    "source": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9931/20210707_419000e_4109000n.copc.laz",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/71095",
+    "rights": "United States public domain NOAA survey",
+    "date": "2021-07-07",
+    "etag": "\"065db3c80c6a142c9628d5f883ef3626-13\"",
+    "groundPointCount": 22524,
+    "groundPointsSHA256": "9cf2d7b1196e1e6fcfaf39526f45b60683b974e08bd1b68c9a01c27eab32353f",
+    "windowProjectedUTM18": [
+      419458.80729004124, 4108862.249005908, 419488.504122068, 4108905.9734785934
+    ],
+    "verticalDatum": "NAVD88 orthometric metres",
+    "bearing": 0.2451679031640271,
+    "center": [-75.90647208, 37.12292134],
+    "surveyOrigin": 1.9555422892786734,
+    "independentLegBands": [
+      {
+        "heightRange": [6, 16],
+        "candidates": 3346,
+        "degreesFromUtmEast": 13,
+        "intercept": 8.399999999999999,
+        "slope": -0.13099999999999992
+      },
+      {
+        "heightRange": [16, 26],
+        "candidates": 2295,
+        "degreesFromUtmEast": 13.5,
+        "intercept": 8.399999999999999,
+        "slope": -0.13099999999999992
+      },
+      {
+        "heightRange": [26, 36],
+        "candidates": 1397,
+        "degreesFromUtmEast": 13,
+        "intercept": 8.399999999999999,
+        "slope": -0.13099999999999992
+      }
+    ],
+    "fitOriginMetersNAVD88": 1.66,
+    "fitRadiusMeters": 8.35
+  },
+  "terrain": {
+    "site": "cape-charles-lighthouse-noaa-2021",
+    "bounds": [-11, -10, 11, 11],
+    "spacingMeters": 1,
+    "method": "Robust local weighted planes of class-2 points, limited to a small range about the weighted neighborhood mean.",
+    "modeledFootings": [
+      {
+        "index": 1,
+        "terrainRange": [2.0523, 2.2243]
+      },
+      {
+        "index": 2,
+        "terrainRange": [1.8833, 1.9989]
+      },
+      {
+        "index": 3,
+        "terrainRange": [1.8986, 1.9351]
+      },
+      {
+        "index": 4,
+        "terrainRange": [1.7822, 1.9013]
+      },
+      {
+        "index": 5,
+        "terrainRange": [1.7846, 1.8827]
+      },
+      {
+        "index": 6,
+        "terrainRange": [2.0404, 2.246]
+      },
+      {
+        "index": 7,
+        "terrainRange": [1.8379, 1.8853]
+      },
+      {
+        "index": 8,
+        "terrainRange": [1.7944, 1.9201]
+      },
+      {
+        "index": 0,
+        "terrainRange": [1.8062, 1.851]
+      }
+    ],
+    "thresholdAndApproach": [
+      {
+        "label": "sill rim",
+        "wgs84": [-75.90646832927283, 37.12290938715533],
+        "height": 1.8522,
+        "count": 52
+      },
+      {
+        "label": "landing",
+        "wgs84": [-75.90646627835025, 37.12290285125959],
+        "height": 1.8369,
+        "count": 103
+      },
+      {
+        "label": "toe",
+        "wgs84": [-75.9064605357671, 37.12288455074853],
+        "height": 1.8009,
+        "count": 124
+      },
+      {
+        "label": "near the toe",
+        "wgs84": [-75.90645944194173, 37.1228810649364],
+        "height": 1.8339,
+        "count": 111
+      },
+      {
+        "label": "clearing access",
+        "wgs84": [-75.90645616046562, 37.12287060749903],
+        "height": 1.8611,
+        "count": 74
+      }
+    ],
+    "independentCheck": {
+      "metadata": "https://www.fisheries.noaa.gov/inport/item/51444",
+      "elevationSource": "USGS 2015 Eastern Shore bare-earth elevation, public domain",
+      "gridSourceSHA256": "4257cdc2b4c1b70f3fc2d55b49cf043bf1a261329033431be8126f24fd78f857",
+      "datumWgs84": [-75.9064845, 37.122796602659],
+      "datum2015Meters": 1.8715890676562845,
+      "datum2021Meters": 1.9555422892786734,
+      "probeCount": 105,
+      "feetConversion": "US survey feet multiplied by 1200/3937 according to the raster’s own unit metadata."
+    }
+  },
+  "vector": {
+    "identity": "https://www.openstreetmap.org/node/6538028485",
+    "source": "https://build.protomaps.com/20261217.pmtiles",
+    "rights": "OpenStreetMap contributors, ODbL 1.0",
+    "roadClearances": {
+      "license": "OpenStreetMap contributors, ODbL 1.0",
+      "previous": [
+        {
+          "cap": 1,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 17.682,
+          "clearanceFromModelRimMeters": 16.942
+        },
+        {
+          "cap": 2,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 10.885,
+          "clearanceFromModelRimMeters": 10.145
+        },
+        {
+          "cap": 3,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 5.109,
+          "clearanceFromModelRimMeters": 4.369
+        },
+        {
+          "cap": 4,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 1.206,
+          "clearanceFromModelRimMeters": 0.466
+        },
+        {
+          "cap": 5,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 1.489,
+          "clearanceFromModelRimMeters": 0.749
+        },
+        {
+          "cap": 6,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 2.672,
+          "clearanceFromModelRimMeters": 1.932
+        },
+        {
+          "cap": 7,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 7.189,
+          "clearanceFromModelRimMeters": 6.449
+        },
+        {
+          "cap": 8,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 14.132,
+          "clearanceFromModelRimMeters": 13.392
+        }
+      ],
+      "corrected": [
+        {
+          "cap": 1,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 17.101,
+          "clearanceFromModelRimMeters": 16.361
+        },
+        {
+          "cap": 2,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 11.32,
+          "clearanceFromModelRimMeters": 10.58
+        },
+        {
+          "cap": 3,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 5.543,
+          "clearanceFromModelRimMeters": 4.803
+        },
+        {
+          "cap": 4,
+          "way": 696226138,
+          "wayVersion": 2,
+          "centerlineMeters": 1.94,
+          "clearanceFromModelRimMeters": 1.2
+        },
+        {
+          "cap": 5,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 2.239,
+          "clearanceFromModelRimMeters": 1.499
+        },
+        {
+          "cap": 6,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 3.369,
+          "clearanceFromModelRimMeters": 2.629
+        },
+        {
+          "cap": 7,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 7.531,
+          "clearanceFromModelRimMeters": 6.791
+        },
+        {
+          "cap": 8,
+          "way": 1070989090,
+          "wayVersion": 1,
+          "centerlineMeters": 13.901,
+          "clearanceFromModelRimMeters": 13.161
+        }
+      ]
+    },
+    "archivedNearbyPolygonsIntersectingTower": 0
+  },
+  "imagery": {
+    "orthophoto": {
+      "program": "USDA Farm Service Agency National Agriculture Imagery Program",
+      "license": "US public domain",
+      "licenseURL": "https://www.fsa.usda.gov/Internet/FSA_Notice/ap_26.pdf",
+      "metadata": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+      "source": "https://naipeuwest.blob.core.windows.net/naip/v002/va/2023/va_060cm_2023/37075/m_3707557_ne_18_060_20231009_20240103.tif",
+      "datetime": "2023-10-09T16:00:00Z",
+      "item": "va_m_3707557_ne_18_060_20231009_20240103",
+      "headers": {
+        "ETag": "0x8DD332DA9CDC4E3",
+        "Last-Modified": "Sun, 12 Jan 2025 17:22:17 GMT",
+        "Content-Length": "312599136"
+      },
+      "pixelMeters": 0.6,
+      "crs": "EPSG:26918",
+      "modelPoints": [
+        {
+          "label": "C",
+          "projectedUTM18": [419473.6557060965, 4108891.1670854334]
+        },
+        {
+          "label": "A",
+          "projectedUTM18": [419473.54150604625, 4108879.20805408]
+        },
+        {
+          "label": "1",
+          "projectedUTM18": [419482.7634891615, 4108891.0801175414]
+        },
+        {
+          "label": "2",
+          "projectedUTM18": [419480.0346495019, 4108884.692887562]
+        },
+        {
+          "label": "3",
+          "projectedUTM18": [419473.56910438044, 4108882.098154865]
+        },
+        {
+          "label": "4",
+          "projectedUTM18": [419467.15428931976, 4108884.815885621]
+        },
+        {
+          "label": "5",
+          "projectedUTM18": [419464.54792295967, 4108891.2540631643]
+        },
+        {
+          "label": "6",
+          "projectedUTM18": [419467.27677248826, 4108897.6412834595]
+        },
+        {
+          "label": "7",
+          "projectedUTM18": [419473.74230788345, 4108900.23600633]
+        },
+        {
+          "label": "8",
+          "projectedUTM18": [419480.15711307636, 4108897.5182852596]
+        }
+      ],
+      "crops": [
+        {
+          "name": "context",
+          "rasterWindow": [4882, 618, 300, 300],
+          "bounds": [419383.2, 4108801.2, 419563.2, 4108981.2],
+          "rawRGBSHA256": "9cac99b9fe7a87b76dc249daaedbbe069b493abc6539eea62fb38c1a4cdd52f9",
+          "metersPerDisplayPixel": 0.16666666666666666
+        },
+        {
+          "name": "footings",
+          "rasterWindow": [4995, 731, 74, 74],
+          "bounds": [419451, 4108869, 419495.4, 4108913.4],
+          "rawRGBSHA256": "89e446b5ef2fff7ad2bdb258bb8193d6cf4ac340e6a3abfb4ea39d1f780c3ab0",
+          "metersPerDisplayPixel": 0.044848484848484846
+        }
+      ]
+    },
+    "photo": {
+      "author": "Skip Willits",
+      "date": "1998-01-01",
+      "rights": "Public-domain dedication by the photographer",
+      "source": "https://commons.wikimedia.org/w/index.php?title=File:CAPE_CHARLES_LIGHTHOUSE_100_500.jpg&oldid=842075355",
+      "sha256": "72271702396169d853747486612aeb542ee284d2b5b465d6a3478182e53167cf"
+    }
+  },
+  "limits": [
+    "The northeast and west leg groups sit on the surveyed shoulder and clear the mapped track centerlines. Track widths and the exact historical stair bearing remain approximate.",
+    "The visible caps fit the runtime surface. The native terrain smooths the local relief nearest two of the cap edges. The date of the ground sample is July 2021.",
+    "The placement review covers the tower. The native scene supplies the canopy, station buildings and shoreline."
+  ]
+}

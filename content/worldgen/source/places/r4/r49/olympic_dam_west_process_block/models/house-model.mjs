@@ -114,16 +114,34 @@ function rail(o, a, b, y, lod) {
     L = Math.hypot(B[0] - A[0], B[2] - A[2]),
     n = [-(B[2] - A[2]) / L, (B[0] - A[0]) / L];
   for (const side of [-1, 1]) {
-    const at = (t, h) => [
-      A[0] + (B[0] - A[0]) * t + n[0] * side * 0.8,
-      h,
-      A[2] + (B[2] - A[2]) * t + n[1] * side * 0.8,
-    ];
-    for (const h of [y + 0.55, y + 1.05])
-      beam(o, 'steel', at(0, h), at(1, h), 0.055, 0.055, colors.steel);
-    const bays = Math.ceil(L / (lod === 2 ? 5 : 3));
-    for (let j = 0; j <= bays; j++)
-      beam(o, 'steel', at(j / bays, y), at(j / bays, y + 1.05), 0.055, 0.055, colors.steel);
+    const opening = a[1] === 0.358 && side > 0;
+    const center = (0.511 - a[0]) / (b[0] - a[0]);
+    const spans = opening
+      ? [
+          [0, center - 0.86 / L],
+          [center + 0.86 / L, 1],
+        ]
+      : [[0, 1]];
+    for (const [start, end] of spans) {
+      const at = (t, h) => [
+        A[0] + (B[0] - A[0]) * t + n[0] * side * 0.8,
+        h,
+        A[2] + (B[2] - A[2]) * t + n[1] * side * 0.8,
+      ];
+      for (const h of [y + 0.55, y + 1.05])
+        beam(o, 'steel', at(start, h), at(end, h), 0.055, 0.055, colors.steel);
+      const bays = Math.ceil(((end - start) * L) / (lod === 2 ? 5 : 3));
+      for (let j = 0; j <= bays; j++)
+        beam(
+          o,
+          'steel',
+          at(start + ((end - start) * j) / bays, y),
+          at(start + ((end - start) * j) / bays, y + 1.05),
+          0.055,
+          0.055,
+          colors.steel,
+        );
+    }
   }
 }
 function pipe(o, a, b, r, lod) {
@@ -167,11 +185,40 @@ function pipe(o, a, b, r, lod) {
 }
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
-  const R = P.nativeRing,
-    inner = R.map((p) => p.map((v) => v * P.perimeterInnerScale));
-  for (let i = 0; i < R.length; i++) {
-    const j = (i + 1) % R.length;
-    prism(o, 'foundation', [R[i], R[j], inner[j], inner[i]], P.foundationBottom, P.floor);
+  const R = P.nativeRing;
+  // The two service roads share the outer plan edges. Keep the concrete inside the yard.
+  const corners = [
+    [0.044, 0.044],
+    [1, 0.044],
+    [1, 1],
+    [0.044, 1],
+  ];
+  const edgePoint = (k, inner, y) => {
+    const i = Math.floor(k / 4) % 4,
+      t = (k % 4) / 4;
+    const [u, v] = corners[i].map((a, j) => a * (1 - t) + corners[(i + 1) % 4][j] * t);
+    const inset = inner ? (1 - P.perimeterInnerScale) / 2 : 0;
+    return xyz([u * (1 - 2 * inset) + inset, v * (1 - 2 * inset) + inset], y);
+  };
+  const stride = lod === 0 ? 2 : 1;
+  for (let k = 0; k < 16; k += stride) {
+    const base = P.foundationBottom,
+      h = P.curbTop[k],
+      end = P.curbTop[(k + stride) % 16];
+    const at = (j, y) => edgePoint(k, j, y),
+      to = (j, y) => edgePoint(k + stride, j, y);
+    const a = at(false, h),
+      b = to(false, end),
+      c = to(true, end),
+      d = at(true, h);
+    const A = at(false, base),
+      B = to(false, base),
+      C = to(true, base),
+      D = at(true, base);
+    face(o, 'foundation', [a, b, c, d], [0, 1, 0]);
+    face(o, 'foundation', [A, B, C, D], [0, -1, 0]);
+    face(o, 'foundation', [A, B, b, a], [b[2] - a[2], 0, a[0] - b[0]]);
+    face(o, 'foundation', [D, C, c, d], [d[2] - c[2], 0, c[0] - d[0]]);
   }
   for (const h of P.housings) {
     const r = housingPlan(h);
@@ -184,7 +231,7 @@ export function buildHouse(o, _frame, lod = 3) {
     braces = 0;
   for (const u of P.columnU)
     for (const v of P.columnV) {
-      const a = xyz([u, v], P.floor),
+      const a = xyz([u, v], P.foundationBottom),
         b = xyz([u, v], P.frameTop);
       beam(o, 'steel', a, b, lod === 0 ? 0.55 : 0.4, lod === 0 ? 0.55 : 0.4, colors.steel);
       columns++;
@@ -346,13 +393,13 @@ export function buildHouse(o, _frame, lod = 3) {
     }
   // Partial upper cladding and closed service panels are estimated details within frozen frame sections.
   for (const i of [0, 1, 3]) {
-    const a = planAt(P.columnU[i] + 0.01, P.columnV[0]),
-      b = planAt(P.columnU[i + 1] - 0.01, P.columnV[0]);
+    const a = planAt(P.columnU[i] + 0.001, P.columnV[0]),
+      b = planAt(P.columnU[i + 1] - 0.001, P.columnV[0]);
     face(o, i === 1 ? 'grey' : 'dark', [
-      [a[0], P.frameMid + 0.4, a[1]],
-      [b[0], P.frameMid + 0.4, b[1]],
-      [b[0], P.frameTop - 0.3, b[1]],
-      [a[0], P.frameTop - 0.3, a[1]],
+      [a[0], P.frameMid + 0.14, a[1]],
+      [b[0], P.frameMid + 0.14, b[1]],
+      [b[0], P.frameTop - 0.14, b[1]],
+      [a[0], P.frameTop - 0.14, a[1]],
     ]);
   }
   if (lod > 1)
@@ -408,6 +455,73 @@ export function buildHouse(o, _frame, lod = 3) {
       beam(o, 'duct', xyz(a.slice(0, 2), a[2]), xyz(b.slice(0, 2), b[2]), 1.8, 1.8, colors.duct);
       ductSegments++;
     }
+  // Both service walks pass beside the vessels. Intermediate uprights carry each run.
+  const supports = [
+    ...[0.06, 0.28, 0.72, 0.94].map((u) => [u, 0.358, P.frameMid]),
+    ...[0.09, 0.32, 0.6, 0.87].map((v) => [0.489, v, 12.25]),
+  ];
+  for (const [u, v, y] of supports) {
+    const [x, z] = planAt(u, v);
+    if (lod === 0)
+      prism(
+        o,
+        'steel',
+        [
+          [x - 0.23, z - 0.14],
+          [x + 0.23, z - 0.14],
+          [x, z + 0.24],
+        ],
+        P.foundationBottom,
+        y,
+      );
+    else beam(o, 'steel', [x, P.foundationBottom, z], [x, y, z], 0.32, 0.32, colors.steel);
+  }
+  if (lod > 1) {
+    // End rails leave the ladder opening clear on the upper deck.
+    for (const [i, w] of P.walkways.entries()) {
+      for (const uv of i === 0 ? [w.start, w.end] : [w.start]) {
+        const [x, z] = planAt(...uv);
+        for (const height of [0.55, 1.05]) {
+          const y = w.y + height;
+          beam(
+            o,
+            'steel',
+            [x - (i ? 0 : 0.8), y, z - (i ? 0.8 : 0)],
+            [x + (i ? 0 : 0.8), y, z + (i ? 0.8 : 0)],
+            0.055,
+            0.055,
+            colors.steel,
+          );
+        }
+      }
+    }
+    const [x, z] = planAt(...P.walkways[1].end),
+      top = P.walkways[1].y;
+    for (const side of [-1, 1]) {
+      beam(
+        o,
+        'steel',
+        [x + 0.2, P.foundationBottom, z + side * 0.36],
+        [x + 0.2, top + 1.02, z + side * 0.36],
+        0.065,
+        0.065,
+        colors.steel,
+      );
+      beam(
+        o,
+        'steel',
+        [x - 0.08, top, z + side * 0.36],
+        [x + 0.2, top, z + side * 0.36],
+        0.09,
+        0.09,
+        colors.steel,
+      );
+    }
+    for (let j = 0; j < 40; j++) {
+      const y = top - 0.3 * j;
+      beam(o, 'steel', [x + 0.2, y, z - 0.36], [x + 0.2, y, z + 0.36], 0.055, 0.055, colors.steel);
+    }
+  }
   for (const w of P.walkways) {
     beam(o, 'steel', xyz(w.start, w.y), xyz(w.end, w.y), 1.8, 0.25, colors.steel);
     if (lod > 1) rail(o, w.start, w.end, w.y, lod);
@@ -418,20 +532,54 @@ export function buildHouse(o, _frame, lod = 3) {
     beam(
       o,
       'steel',
-      xyz([0.5, 0.68], P.frameMid),
-      xyz([0.5, 0.47], P.frameMid),
+      xyz([0.511, 0.68], P.frameMid - 0.012),
+      xyz([0.511, 0.3642], P.frameMid - 0.012),
       1.8,
       0.25,
       colors.steel,
     );
-    rail(o, [0.5, 0.68], [0.5, 0.47], P.frameMid, lod);
-    const a = planAt(0.5, 0.9),
-      b = planAt(0.5, 0.68),
+    rail(o, [0.511, 0.68], [0.511, 0.3642], P.frameMid, lod);
+    const a = planAt(0.511, 0.9),
+      b = planAt(0.511, 0.68),
       dx = b[0] - a[0],
       dz = b[1] - a[1],
       L = Math.hypot(dx, dz),
       n = [-dz / L, dx / L],
-      count = lod === 2 ? 18 : 24;
+      count = 46;
+    // At either side a continuous stringer carries the treads down to the concrete foot.
+    prism(
+      o,
+      'foundation',
+      [
+        [-1, -1.2],
+        [1, -1.2],
+        [1, 1.2],
+        [-1, 1.2],
+      ].map(([x, z]) => [a[0] + x, a[1] + z]),
+      P.foundationBottom,
+      P.floor,
+    );
+    for (const side of [-1, 1]) {
+      const point = (t, y) => [
+        a[0] + dx * t + n[0] * side * 0.72,
+        y,
+        a[1] + dz * t + n[1] * side * 0.72,
+      ];
+      beam(
+        o,
+        'steel',
+        point(0, P.floor - 0.12),
+        point(1, P.frameMid - 0.12),
+        0.13,
+        0.23,
+        colors.steel,
+      );
+      for (let k = 0; k <= 10; k++) {
+        const t = k / 10,
+          y = P.floor + (P.frameMid - P.floor) * t;
+        beam(o, 'steel', point(t, y - 0.07), point(t, y + 1), 0.12, 0.12, colors.steel);
+      }
+    }
     for (let j = 1; j <= count; j++) {
       const t = j / count,
         x = a[0] + dx * t,
@@ -442,7 +590,7 @@ export function buildHouse(o, _frame, lod = 3) {
         'steel',
         [x - n[0] * 0.8, y, z - n[1] * 0.8],
         [x + n[0] * 0.8, y, z + n[1] * 0.8],
-        0.32,
+        0.64,
         0.14,
         colors.steel,
       );
@@ -452,8 +600,8 @@ export function buildHouse(o, _frame, lod = 3) {
       beam(
         o,
         'steel',
-        [a[0] + n[0] * s * 0.8, P.floor + 1, a[1] + n[1] * s * 0.8],
-        [b[0] + n[0] * s * 0.8, P.frameMid + 1, b[1] + n[1] * s * 0.8],
+        [a[0] + n[0] * s * 0.72, P.floor + 1, a[1] + n[1] * s * 0.72],
+        [b[0] + n[0] * s * 0.72, P.frameMid + 1, b[1] + n[1] * s * 0.72],
         0.06,
         0.06,
         colors.steel,

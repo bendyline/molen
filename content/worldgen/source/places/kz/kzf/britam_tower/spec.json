@@ -9,12 +9,12 @@
     "longitude": 36.81322,
     "latitude": -1.30002
   },
-  "visualBrief": "Tapering green-blue glass prism with sloping upper planes and helical mast above a glazed atrium.",
+  "visualBrief": "Square base that turns by an eighth into a smaller square roof, so that eight tall triangles of smoked glass make the shaft, with blue-green glass along the folds. A folded roof carries the Britam name signs and a dark blue mast with a cage of helical wind turbine blades.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the southeast face in the geotagged Radisson Blu view. Exact face and foundation controls remain open."
+    "origin": "Middle of the mapped base at the height of the open terrain there",
+    "note": "Local +Z is the south side and +X the east side, where a high corner of the roof stands in the open photograph."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 200.1,
@@ -23,14 +23,13 @@
     "storeys": 31,
     "completed": 2017
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model from the mapped building parts, published heights and one open photograph taken from the southeast in 2025.",
   "referencePages": [
     "https://www.skyscrapercenter.com/building/building/16432",
     "https://www.gapp.net/project/britam-tower/",
-    "https://content.knightfrank.com/property/kecom210/floorplans/en/kecom210-en-floorplan-b44a4193-42ad-4a52-acab-2fb7d26d4955-2.pdf#page=1",
-    "https://commons.wikimedia.org/wiki/File:Britam_Tower_and_surrounding_buildings,_Nairobi,_KE.jpg",
-    "https://mapcarta.com/W1413935255",
-    "https://whc.unesco.org/en/statesparties/ke/"
+    "https://www.flickr.com/photos/8272478@N04/54903687642",
+    "https://www.flickr.com/photos/8272478@N04/54904822310",
+    "https://www.openstreetmap.org/way/1413935255"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -42,7 +41,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1413935255",
     "sourceDocument": "site-reference.json",
-    "note": "The tower and its glazed atrium fit the retained W1413935255 outline. The signed south edge faces the adjacent mapped parkade. Exact tower and part masks preserve the separate parkade, roads and service drives."
+    "note": "The square base fits the mapped outline of way 1413935255 and the corners of the roof lie on the mapped upper building parts. The parkade on the south side, the roads and the service drives stay mapped."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,8 +68,8 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.27,
-            "roughness": 0.68
+            "metallic": 0.2,
+            "roughness": 0.74
           },
           "base": {
             "graph": "concrete_plain",
@@ -80,83 +79,131 @@
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "Britam green-blue solar glass",
+            "name": "Britam solar glass",
             "slot": "window",
             "metallic": 0.22,
-            "roughness": 0.24
+            "roughness": 0.28
           }
         }
+      }
+    },
+    "surfaces": {
+      "mast": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.35,
+        "roughness": 0.62
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.28,
+        "roughness": 0.58
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "metallic": 0.2,
+        "roughness": 0.74
+      },
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Britam solar glass",
+        "slot": "window",
+        "metallic": 0.22,
+        "roughness": 0.28
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The photograph shows the southeast. The other sides repeat it by quarter turns.",
+    "The lowest floors, the lobby, the entrances and the plaza are not visible in an open photograph and are generic.",
+    "The height of the two lower roof corners, about 128.6 m, is read from the photograph."
   ],
   "qaCameras": [
     {
-      "name": "tapered-glass-prism",
+      "name": "photo-view-southeast",
       "position": [
-        142,
-        104,
-        225
+        300,
+        8,
+        190
       ],
       "lookAt": [
         0,
-        99,
+        98,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "foot-and-folds",
+      "position": [
+        62,
+        4,
+        48
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "signs-and-mast",
+      "position": [
+        74,
+        150,
+        50
+      ],
+      "lookAt": [
+        0,
+        160,
         0
       ],
       "fov": 52
     },
     {
-      "name": "atrium-and-fold",
+      "name": "crown-from-northwest",
       "position": [
-        29,
-        5,
-        53
+        -62,
+        176,
+        -44
       ],
       "lookAt": [
         0,
-        31,
+        136,
         0
       ],
-      "fov": 61
-    },
-    {
-      "name": "helical-mast",
-      "position": [
-        -71,
-        148,
-        -104
-      ],
-      "lookAt": [
-        0,
-        150,
-        0
-      ],
-      "fov": 53
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    39.099998474121094,
-    203.7000060081482,
-    39.46999931335449
+    41.53989028930664,
+    204.50000619888306,
+    41.53988265991211
   ],
   "actualBounds": {
     "min": [
-      -19.549999237060547,
-      -3.5999999046325684,
-      -19.549999237060547
+      -20.76994514465332,
+      -4.400000095367432,
+      -20.769941329956055
     ],
     "max": [
-      19.549999237060547,
+      20.76994514465332,
       200.10000610351562,
-      19.920000076293945
+      20.769941329956055
     ]
   },
   "sharedSurfaces": [
@@ -177,11 +224,11 @@
     }
   ],
   "mesh": {
-    "triangles": 4606,
-    "vertices": 11098,
+    "triangles": 6001,
+    "vertices": 13073,
     "materials": 4,
-    "bytes": 457616,
-    "sha256": "sha256:95514f14a495a272069d53997e0f59e90a95ad5e71c033f5b765a24c57e95e31"
+    "bytes": 545440,
+    "sha256": "sha256:cfa130569939af18aaad2940810a318fe82904468e0fdcb733a1faf4e76b8a67"
   },
   "terrainBasis": "Standard World Explorer terrain with effective native zoom-13 samples and 1716.15 m sea-level model datum."
 }

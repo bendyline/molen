@@ -18,6 +18,6 @@ Mezzanine25..32m section, V curves/foot positions/thickness, main lattice top154
 
 Lower detail levels reduce truss bays, supports curves, mullions and antenna fixtures while preserving triangular body, open base, narrow complete mast and principal decks. No square lattice or opaque cone substitute. Interior maintenance stairs approximate the externally visible switchback pattern.
 
-Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 1.35 m and the access core to 0.8 m below the approach datum. These visualization depths follow the range of the independent bare-earth samples. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.
+Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 5 m and the access core to 0.8 m below the approach datum, below the lowest terrain sample under each of them. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brasilia_tv_tower`. Add `--check` to verify exact regeneration. 16566 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brasilia_tv_tower`. Add `--check` to verify exact regeneration. 16552 triangles; 4 materials; no embedded photographs.

@@ -9,7 +9,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import {beam} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {center,entry,drum,wings,roofMinRadius} from './site-outline.mjs';
+import {center,entry,drum,wings} from './site-outline.mjs';
 
 export const surfaces={
   plaster:{slot:'wall',graph:'concrete_plain',roughness:.90},
@@ -19,23 +19,24 @@ export const surfaces={
   steel:{slot:'trim',graph:'metal_painted',metallic:.14,roughness:.78},
   glass:{slot:'window',localRef:'palette:#ffffff',metallic:.20,roughness:.44},
 };
-const pale=rgb('d2cfc0');
-const light=rgb('bdbbb0');
-const plaster=rgb('b7b7af');
-const shade=rgb('a1a39a');
+const pale=rgb('e2e1da');
+const light=rgb('d3d2ca');
+const plaster=rgb('cbcac2');
+const shade=rgb('a9aaa3');
 const stone=rgb('8f9088');
 const darkStone=rgb('7b7f77');
-const roofTone=[rgb('b5b8b2'),rgb('b8bdb6'),rgb('aeb2ab'),rgb('b1b6b2')];
-const glassTone=[rgb('5a7476'),rgb('597071'),rgb('5c7373'),rgb('627779')];
+const brown=rgb('5e473d');
+const dark=rgb('3b3f40');
+const roofTone=[rgb('e8e6de'),rgb('d9d8d0')];
+const roofShade=rgb('8f928e');
+const wingRoof=rgb('8a8c89');
+const glassTone=[rgb('46555a'),rgb('5b6b6f')];
 const rearGlass=rgb('606c6c');
-const steel=rgb('92988f');
 const gray=rgb('91968d');
+/** The skyline level has no textures to darken it, so its paint is toned down to match the nearer levels. */
+const paint=(tier,color)=>tier===0?color.map(v=>v*.8):color;
 const P=([x,z],y)=>[x,y,z];
-const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 const planar=([x,,z])=>[x,z];
-const low=2.26;
-const upper=12.0;
-const variableRoofRadius=Math.min(29.32,roofMinRadius-.3);
 const depthRef=piece=>piece.base.reduce((sum,p)=>sum+p[1]+.72,0)/piece.base.length;
 
 function cap(out,piece,y,slot,color,reverse=false){
@@ -44,11 +45,13 @@ function cap(out,piece,y,slot,color,reverse=false){
     tri(out,slot,a,reverse?b:c,reverse?c:b,color);
   }
 }
+/** One metre more than the mapped ground needs, down to the lowest foundation of the plan. */
+const footing=y=>Math.min(y,Math.max(-5.822,y-1));
 function groundWalls(out,piece,wallY,tier){
   const points=tier<=1?piece.outer.map(([x,z])=>piece.base.find(p=>Math.hypot(x-p[0],z-p[2])<.002)??[x,-3.2,z]):piece.base;
   for(const [i,a] of points.entries()){
     const b=points[(i+1)%points.length];
-    const yA=Math.min(wallY-.05,a[1]),yB=Math.min(wallY-.05,b[1]);
+    const yA=Math.min(wallY-.05,footing(a[1])),yB=Math.min(wallY-.05,footing(b[1]));
     quad4(out,'granite',P(planar(a),yA),P(planar(a),wallY),P(planar(b),wallY),P(planar(b),yB),stone);
   }
 }
@@ -61,67 +64,63 @@ function vertical(out,loop,lo,hi,slot,color){
 function rectangle(out,slot,F,u0,u1,y0,y1,depth,tone){
   quad4(out,slot,F.P(u0,y0,depth),F.P(u1,y0,depth),F.P(u1,y1,depth),F.P(u0,y1,depth),tone);
 }
+/** The round hall. Heights are the photograph's proportions over the mapped radius. */
+const floor=-.9,balconyFoot=3,balconyTop=5.35,glassTop=12.45,rim=15.45,bays=20;
+const ringAt=(r,a,y)=>[center[0]+r*Math.cos(a),y,center[1]+r*Math.sin(a)];
+const turned=(out,slot,rows,n,color,options={capTop:false})=>
+  lathe(out,slot,center,rows.map(([y,r])=>[y,r,r]),n,color,options);
 function arena(out,tier){
-  const body=drum[0];
-  const ring=body.outer;
-  const inset=(p,t)=>blend(center,p,t);
-  const glass=ring.map(p=>inset(p,.968));
-  const heads=ring.map(p=>inset(p,.9973));
-  const feet=ring.map(p=>inset(p,.9745));
-  groundWalls(out,body,low,tier);
-  for(const [i,a] of glass.entries()){
-    const b=glass[(i+1)%glass.length],F=wallFace(b,a);
-    rectangle(out,'glass',F,0,F.length,1.94,11.64,0,glassTone[i%4]);
-    if(tier>=1){
-      const width=F.length;
-      for(const [j,y] of [3.83,6.48,9.17,11.24].entries()){
-        if(tier===1){
-          rectangle(out,'steel',F,0,width,y-.086,y+.086,.167,steel);
-          continue;
-        }
-        fbox(out,'steel',F,0,width,y-.103,y+.103,.075,.218,j%2?gray:steel);
-      }
-      if(tier>=2&&width>.48)
-        for(const f of tier===3?[.27,.5,.72]:[.5]){
-          const x=f*width;
-          rectangle(out,'steel',F,x-.026,x+.026,2.2,11.43,.036,gray);
-        }
-    }
-    if(tier===0&&i%2===1)continue;
-    const foot=P(feet[i],low-.1),head=P(heads[i],12.13);
-    beam(out,'plaster',foot,head,tier===0?.55:tier===1?.70:.81,tier>=2?.94:.76,light);
-    if(tier>=3){
-      const kick=blend(feet[i],heads[i],.33);
-      beam(out,'trim',P(kick,2.10),P(blend(feet[i],heads[i],.48),3.18),.40,.31,shade);
-    }
-  }
-  for(const y of [5.35,8.50,11.78]){
-    vertical(out,ring.map(p=>inset(p,.985)),y-.121,y+.088,'plaster',pale);
-  }
-  vertical(out,ring,upper-.62,upper+.22,'plaster',pale);
-  for(const [i,a] of ring.entries()){
-    const j=(i+1)%ring.length;
-    const soffitY=11.59;
-    quad4(out,'plaster',P(glass[i],soffitY),P(a,soffitY),P(ring[j],soffitY),P(glass[j],soffitY),shade);
-  }
-  cap(out,body,upper+.22,'plaster',pale);
-  publicEntry(out,tier);
-}
-function publicEntry(out,tier){
-  const F=facade([entry.x,34.38],[1,.08]);
-  const grade=entry.grade,lo=entry.platform;
-  fbox(out,'granite',F,-3.45,3.49,grade-.45,lo,-1.32,.76,stone);
-  fbox(out,'granite',F,-3.45,3.49,grade-.43,grade+.098,.76,1.20,darkStone);
+  const n=[16,40,60,80][tier],lowest=Math.min(...drum[0].base.map(p=>p[1]))-.7;
+  turned(out,'granite',[[lowest,33.3],[floor+.15,33.3],[floor+.15,31.2]],n,stone);
+  turned(out,'granite',[[floor+.1,31.3],[balconyFoot+.05,31.3]],n,brown);
+  turned(out,'plaster',[[balconyFoot,31.2],[balconyFoot,33],[balconyTop,33.15],[balconyTop,31.8]],n,paint(tier,pale));
+  turned(out,'glass',[[balconyTop-.05,31.9],[glassTop+.05,31.9]],n,glassTone[0]);
+  turned(out,'plaster',[[glassTop,31.8],[glassTop,33.35],[rim,33.6],[rim,32.6]],n,paint(tier,pale));
   if(tier===0)return;
-  fbox(out,'trim',F,-3.42,3.42,lo+3.03,lo+3.38,-1.15,.29,light);
-  fbox(out,'trim',F,-3.42,-3.18,lo,lo+3.30,-.34,.18,pale);
-  fbox(out,'trim',F,3.18,3.42,lo,lo+3.30,-.34,.18,pale);
-  for(const x of [-2.43,-.81,.81,2.43]){
-    rectangle(out,'glass',F,x-.76,x+.76,lo,lo+3.08,.084,glassTone[0]);
-    if(tier>=2){
-      fbox(out,'steel',F,x-.73,x-.66,lo,lo+3.14,.094,.12,gray);
-      rectangle(out,'steel',F,x+.36,x+.55,lo+1.14,lo+1.22,.14,steel);
-    }
+  turned(out,'trim',[[rim-.05,32.95],[rim+.22,32.95],[rim+.22,31.9]],n,shade);
+  // Twenty bays: pillars below the balcony, leaning columns before the glass.
+  for(let i=0;i<bays;i++){
+    const a=(i+.5)/bays*2*Math.PI;
+    beam(out,'plaster',ringAt(32.35,a,floor),ringAt(32.35,a,balconyFoot+.05),.8,.8,light);
+    beam(out,'plaster',ringAt(32.3,a,balconyTop-.05),ringAt(32.85,a,glassTop+.05),.72,1,pale);
+  }
+  const fins=tier===1?[9.3]:[8.6,9.35,10.1];
+  for(const y of fins)
+    turned(out,'plaster',[[y,32.5],[y,32.95],[y+.17,32.95],[y+.17,32.5]],n,pale);
+  if(tier<2)return;
+  for(let i=0;i<bays*4;i++){
+    if(i%4===2)continue;
+    const a=i/bays/4*2*Math.PI;
+    beam(out,'steel',ringAt(31.95,a,balconyTop),ringAt(31.95,a,glassTop),.12,.12,gray);
+  }
+  for(const y of [7.55,11.1])turned(out,'steel',[[y,31.95],[y,32.03],[y+.12,32.03],[y+.12,31.95]],n,gray);
+  if(tier<3)return;
+  for(let i=0;i<bays;i++){
+    const a=i/bays*2*Math.PI;
+    for(const o of [-.09,.09])
+      beam(out,'steel',ringAt(31.4,a+o,floor+.1),ringAt(31.4,a+o,balconyFoot),.14,.14,gray);
+  }
+}
+/** The entrance block below the balcony, faced with a bright mosaic. */
+const mosaic=['c9762f','d9a53b','3f7f78','a8473a','5d8f4a','cf8f52','426a93','b9b04a','8c5a7a','d0c3a0'].map(v=>rgb(v));
+function publicEntry(out,tier){
+  const F=facade([entry.x+1.2,34.35],[1,0]),half=8.6,top=4.5;
+  const lo=Math.min(entry.grade-.6,-2.6);
+  fbox(out,'plaster',F,-half,half,lo,top,-4.6,0,light);
+  // Steps from the door to the forecourt.
+  const n=tier===0?1:4;
+  for(let i=0;i<n;i++)
+    fbox(out,'granite',F,-half+.6,half-.6,lo,floor-i*.28,i*.42,(i+1)*.42,i%2?stone:darkStone);
+  if(tier===0)return;
+  const [cols,rows]=[[0,0],[6,2],[11,4],[22,7]][tier];
+  const w=(2*half-.3)/cols,h=(top-.3-floor)/rows;
+  for(let i=0;i<cols;i++)
+    for(let j=0;j<rows;j++)
+      rectangle(out,'trim',F,-half+.15+i*w,-half+.15+(i+1)*w,floor+.08+j*h,floor+.08+(j+1)*h,.04,
+        mosaic[(i*7+j*3+((i*j)%4))%mosaic.length]);
+  for(const x of [-3.4,3.4]){
+    fbox(out,'steel',F,x-1.3,x+1.3,floor,floor+2.75,0,.12,rgb('dcdcd6'));
+    for(const s of [-.6,.6])rectangle(out,'glass',F,x+s-.5,x+s+.5,floor+.1,floor+2.55,.16,glassTone[1]);
   }
 }
 function services(out,tier){
@@ -134,9 +133,9 @@ function services(out,tier){
     const hi=datum+wing.top;
     if(hi-lo<.12)continue;
     if(!elevated&&start<1)groundWalls(out,wing,lo,tier);
-    vertical(out,wing.outer,lo,hi,'plaster',wing.top<4?shade:plaster);
-    for(const hole of wing.inner)vertical(out,hole,lo,hi,'plaster',shade);
-    cap(out,wing,hi,'sheet',roofTone[1]);
+    vertical(out,wing.outer,lo,hi,'plaster',paint(tier,wing.top<4?shade:plaster));
+    for(const hole of wing.inner)vertical(out,hole,lo,hi,'plaster',paint(tier,shade));
+    cap(out,wing,hi,'sheet',paint(tier,wingRoof));
     if(elevated)cap(out,wing,lo,'plaster',light,true);
     if(tier===0||wing.top<5)continue;
     for(const [i,a] of wing.outer.entries()){
@@ -158,60 +157,64 @@ function services(out,tier){
     }
   }
 }
-const domeProfile=[
-  [11.95,variableRoofRadius],[12.64,variableRoofRadius-.62],[13.50,26.88],[14.30,24.50],[15.43,21.43],
-  [17.00,18.32],[18.60,15.58],[20.70,12.87],[23.18,10.23],[25.57,8.43],[27.55,6.65],[28.00,5.21],
+/** The roof: a concave tent of white scales, a striped neck and a flared crown. */
+const roofLine=[
+  [32.2,15.6],[31,16.1],[28,17.35],[24.7,18.7],[21.5,19.8],[18.3,20.9],[15.8,21.9],[13.3,23.1],
+  [11,24.25],[9,25.3],[7.6,26.1],[6.45,26.9],
 ];
-function coordinates(y,r,index,n,offset=0){
-  const a=(index+offset)/n*Math.PI*2;
-  return [center[0]+r*Math.cos(a),y,center[1]+r*Math.sin(a)];
+function roofY(r){
+  const i=Math.max(1,roofLine.findIndex(([q])=>q<=r+1e-9));
+  const [a,A]=roofLine[i-1],[b,B]=roofLine[i];
+  return A+(B-A)*(a-r)/(a-b);
 }
+const rowRadius=(j,rows)=>32.2*(6.45/32.2)**(j/rows);
 function crown(out,tier){
-  const n=[14,22,34,42][tier];
-  let profile=domeProfile;
-  if(tier<=1)profile=domeProfile.filter((_,i)=>[0,2,4,6,8,10,11].includes(i));
-  if(tier===0)profile=profile.filter((_,i)=>[0,2,3,5,6].includes(i));
-  if(tier<=1){
-    lathe(out,'sheet',center,profile.map(([y,r])=>[y,r,r]),n,roofTone[1],{capTop:false});
-  }else{
-    for(let j=1;j<profile.length;j++){
+  const n=[16,40,40,64][tier],rows=[4,9,20,32][tier];
+  if(tier<2){
+    for(let j=0;j<rows;j++){
+      const [r,R]=[rowRadius(j,rows),rowRadius(j+1,rows)];
+      if(tier===0){turned(out,'sheet',[[roofY(r),r],[roofY(R),R]],n,paint(tier,roofTone[j%2]));continue;}
       for(let i=0;i<n;i++){
-        const low=profile[j-1],high=profile[j];
-        const a=coordinates(...low,i,n),b=coordinates(...low,i+1,n);
-        const c=coordinates(...high,i+1,n),d=coordinates(...high,i,n);
-        const tint=roofTone[(i*3+j)%roofTone.length];
-        quad4(out,'sheet',a,d,c,b,tint);
-        if(tier===3&&i%2===0){
-          const aOuter=a.map((v,k)=>k===1?v+.031:v),dOuter=d.map((v,k)=>k===1?v+.031:v);
-          beam(out,'steel',aOuter,dOuter,.066,.062,steel);
-        }
+        const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI;
+        quad4(out,'sheet',ringAt(r,a,roofY(r)),ringAt(R,a,roofY(R)),ringAt(R,b,roofY(R)),ringAt(r,b,roofY(r)),
+          roofTone[(i+j)%2]);
       }
     }
+  }else{
+    // A grey bed; on it the diamond scales, each lifted at its lower tip.
+    turned(out,'sheet',Array.from({length:rows/2+1},(_,j)=>{
+      const r=rowRadius(2*j,rows);return[roofY(r)-.06,r];}),n,roofShade);
+    for(let j=0;j<rows-1;j++)
+      for(let i=0;i<n;i++){
+        const a=(i+(j%2)/2)/n*2*Math.PI,w=.5/n*2*Math.PI*.94;
+        const lift=.0125*rowRadius(j,rows)*(tier===2?1.5:1)+.03;
+        const at=(row,angle,up)=>{const r=rowRadius(row,rows);return ringAt(r,angle,roofY(r)+up);};
+        const foot=at(j+.06,a,lift),left=at(j+1,a+w,.03),right=at(j+1,a-w,.03),head=at(Math.min(j+1.94,rows),a,.03);
+        tri(out,'sheet',foot,right,head,roofTone[0]);
+        tri(out,'sheet',foot,head,left,roofTone[1]);
+        const bed=at(j+.06,a,-.05);
+        tri(out,'sheet',foot,bed,right,roofShade);
+        tri(out,'sheet',foot,left,bed,roofShade);
+      }
   }
-  const layers=[[27.60,5.30],[28.07,5.30],[28.19,5.07]];
-  lathe(out,'plaster',center,layers.map(([y,r])=>[y,r,r]),[9,12,18,22][tier],pale,{capTop:false});
-  lathe(out,'glass',center,[[28.10,4.70,4.70],[30.03,4.62,4.62]],[10,14,20,24][tier],glassTone[1],{capTop:false});
-  lathe(out,'sheet',center,[[29.93,4.89,4.89],[30.37,4.91,4.91],[31,4.05,4.05]],[10,14,20,24][tier],roofTone[0]);
-  if(tier>=2)
-    for(let i=0;i<(tier===3?24:20);i++){
-      const n=tier===3?24:20;
-      beam(out,'steel',coordinates(28.14,4.73,i,n),coordinates(30.01,4.65,i,n),.125,.13,gray);
-    }
+  const m=[9,20,32,48][tier];
+  // Neck: dark, with white rings round it.
+  turned(out,'steel',[[26.8,6.5],[27.6,5.75],[28.6,5],[30.1,4.35]],m,dark);
+  const rings=[0,3,6,7][tier];
+  for(let i=0;i<rings;i++){
+    const t=(i+.15)/rings,y=26.85+t*3.15,r=6.55-2.2*(1-(1-t)**1.6),h=3.15/rings*.55;
+    turned(out,'sheet',[[y,r-.35],[y,r+.05],[y+h,r-.02],[y+h,r-.4]],m,roofTone[0]);
+  }
+  turned(out,'sheet',[[29.95,4.3],[30.35,4.38],[31.05,4.72],[31.6,5.25],[31.95,5.8],[32.05,5.72],[31.7,4.9]]
+    .filter((_,i)=>tier>1||i%2===0||i===5),m,paint(tier,roofTone[0]),{capTop:true});
 }
 function build(out,tier){
   arena(out,tier);
+  publicEntry(out,tier);
   services(out,tier);
   crown(out,tier);
 }
-export function buildSkyline(out){
-  const sides=18;
-  const lo=Math.min(...drum[0].base.map(p=>p[1]));
-  lathe(out,'granite',center,[[lo,33.3,33.2],[low,33.3,33.2]],sides,stone,{capTop:false});
-  lathe(out,'glass',center,[[low,32.7,32.7],[11.66,33.12,33.12]],sides,glassTone[1],{capTop:false});
-  lathe(out,'plaster',center,[[11.66,33.28,33.28],[12.21,33.31,33.31]],sides,pale);
-  services(out,0);
-  crown(out,0);
-}
+export function buildSkyline(out){build(out,0);}
 export function buildDistrict(out){build(out,1);}
 export function buildStreet(out){build(out,2);}
 export function buildMaster(out){build(out,3);}

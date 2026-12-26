@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.napier_museum_thiruvananthapuram",
+  "inputHash": "sha256:5153716542da1ee0cdc2d2fa06711827ae6bb55383d2a6814de625eeed925ca5",
+  "sourceHash": "sha256:dce7517a7d23062bcdc9bf6548b4bfa2f714233183a24806109a602a4e1fbf04",
+  "runtimeHash": "sha256:33bc393514bc5f16557a01326f3a96feda1e349ca9bf89bba79366e5a8c4bde3",
+  "placementHash": "sha256:13305c8f7a787982cefe3ba6e98de3870cfaa77edcb75291d7c5085f493f5bca",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "napier.museum.thiruvananthapuram",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "napier.museum.thiruvananthapuram",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -142.5,
+    "baseElevation": 53.17,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 52.47,
+    "siteGrades": [],
+    "planM2": 1659,
+    "footprint": {
+      "mappedIdentity": "way/28188229",
+      "overlapIoU": 0.853,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/28188229",
+          "id": 35184400277061,
+          "areaM2": 1444,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184842291598,
+        "osm": "way/470202766",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.67,
+      "gapP95": -1.56,
+      "gapMax": -1.43,
+      "zeroMin": -1.41,
+      "zeroP50": 0.75,
+      "zeroMax": 1.97,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 53.08,
+      "groundAtAnchor": 52.38,
+      "gapP50": -2.66,
+      "gapMax": -0.25,
+      "zeroMin": -2.9,
+      "zeroP50": 0.74,
+      "zeroMax": 3.15,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The overlay puts hall, galleries and pavilions on the mapped outline with an overlap of 0.85 and a center offset of half a meter. The mapped building is cut out and nothing generic is left inside. A footway passes under the edge of the northeast porch."
+}

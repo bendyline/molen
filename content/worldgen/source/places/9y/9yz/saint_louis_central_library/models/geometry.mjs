@@ -12,17 +12,20 @@ export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.86, metallic: 0 },
   panels: { slot: 'trim', graph: 'stone_limestone', roughness: 0.87, metallic: 0 },
   roof: { slot: 'roof', graph: 'membrane', roughness: 0.81, metallic: 0 },
+  tiles: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.86, metallic: 0 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.69, metallic: 0.28 },
   copper: { slot: 'trim', graph: 'metal_copper', roughness: 0.64, metallic: 0.26 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.23, metallic: 0.12 },
 };
 const color = {
-  granite: rgb('c0b9a6'),
-  court: rgb('a6a08f'),
-  base: rgb('ada695'),
-  light: rgb('d1c7af'),
+  granite: rgb('c7c5b9'),
+  court: rgb('adaca4'),
+  base: rgb('b7b2a4'),
+  light: rgb('d6d3c6'),
   dark: rgb('878374'),
-  roof: rgb('777871'),
+  roof: rgb('777b73'),
+  tiles: rgb('646e65'),
+  centreRoof: rgb('c6c6be'),
   bronze: rgb('5b5344'),
   patina: rgb('6c8580'),
   glazing: rgb('425d63'),
@@ -96,6 +99,27 @@ function wallPanel(out, slot, edge, a, b, lo, hi, offset, tint) {
     edge.direction,
     tint,
   );
+}
+
+function upperWing(out, edge, detail, bays, y) {
+  wallPanel(out, 'panels', edge, 0, edge.length, y - 0.24, y, 0.19, color.light);
+  wallPanel(out, 'panels', edge, 0, edge.length, y - 2.18, y - 1.98, 0.145, color.light);
+  for (let i = 0; i < bays; i++) {
+    const position = (i + 0.5) * edge.length / bays;
+    wallPanel(out, 'glass', edge, position - 0.7, position + 0.7, y - 1.82, y - 0.54, 0.057, color.doors);
+    if (detail < 2) continue;
+    wallPanel(out, 'metal', edge, position - 0.037, position + 0.037, y - 1.82, y - 0.54, 0.086, color.bronze);
+    wallPanel(out, 'metal', edge, position - 0.7, position + 0.7, y - 1.2, y - 1.14, 0.086, color.bronze);
+    if (i === bays - 1) continue;
+    const d = (i + 1) * edge.length / bays;
+    const middle = edge.point(d, y - 1.19, 0.094);
+    const ring = Array.from({ length: 8 }, (_, index) => {
+      const angle = index * Math.PI / 4;
+      return edge.point(d + 0.35 * Math.cos(angle), y - 1.19 + 0.36 * Math.sin(angle), 0.094);
+    });
+    for (let index = 0; index < ring.length; index++)
+      face(out, 'panels', [middle, ring[index], ring[(index + 1) % ring.length]], edge.direction, color.light);
+  }
 }
 
 function archedWindow(out, edge, middle, width, base, shoulder, segments, detailed, door = false) {
@@ -189,7 +213,10 @@ function exterior(out, detail) {
       const middle = point(length / 2, 0);
       const frontWall = index === 0 && direction[2] > 0.96;
       const entrance = frontWall && Math.abs(middle[2] - front.z) < 0.05;
+      const entranceReturn =
+        index === 0 && middle[2] > 29.75 && length < 4.5 && Math.abs(direction[0]) > 0.96;
       const rearEntry = index === 0 && direction[2] < -0.96 && middle[2] < -31 && length > 40;
+      const top = entrance || entranceReturn ? bodyRoof + 0.51 : bodyRoof;
       wallPanel(
         out,
         'granite',
@@ -197,11 +224,27 @@ function exterior(out, detail) {
         0,
         length,
         foot,
-        bodyRoof,
+        top,
         0,
         index === 0 ? color.granite : color.court,
       );
-      if (!detail) continue;
+      if (index === 0 && length >= 11 && !rearEntry) {
+        const upperBays = entrance ? 0 : Math.max(2, Math.round(length / 4.71));
+        upperWing(out, edge, detail, upperBays, top - 0.11);
+      }
+      if (!detail) {
+        if (entrance || (frontWall && length >= 11)) {
+          const bays = entrance ? 3 : Math.round(length / 4.62);
+          for (let i = 0; i < bays; i++) {
+            const center = ((i + 0.5) * length) / bays;
+            archedWindow(
+              out, edge, center, entrance ? 3.72 : 2.45,
+              entrance ? stairs.doorY : 4.27, entrance ? 9.0 : 8.27, 4, false, entrance,
+            );
+          }
+        }
+        continue;
+      }
       wallPanel(
         out,
         'panels',
@@ -255,18 +298,17 @@ function exterior(out, detail) {
             0.095,
             color.light,
           );
-          if (!frontWall)
-            wallPanel(
-              out,
-              'glass',
-              edge,
-              center - 0.67,
-              center + 0.67,
-              1.86,
-              2.99,
-              0.106,
-              color.glazing,
-            );
+          wallPanel(
+            out,
+            'glass',
+            edge,
+            center - 0.65,
+            center + 0.65,
+            1.89,
+            2.42,
+            0.106,
+            color.doors,
+          );
         }
         if (i === n - 1) continue;
         const pier = ((i + 1) * length) / n;
@@ -280,13 +322,14 @@ function exterior(out, detail) {
 
 function rearGlazing(out, edge, detail) {
   const { ramp } = site;
+  const lowerGlazing = ramp.originalDoorY ?? ramp.doorY;
   const p = edge.point;
   for (let i = 0; i < 7; i++) {
     const d = edge.length * 0.5 + (i - 3) * 2.1;
-    wallPanel(out, 'glass', edge, d - 0.96, d + 0.96, ramp.doorY, 9.98, 0.065, color.glazing);
-    wallPanel(out, 'metal', edge, d + 0.96, d + 1.04, ramp.doorY, 9.98, 0.11, color.bronze);
+    wallPanel(out, 'glass', edge, d - 0.96, d + 0.96, lowerGlazing, 9.98, 0.065, color.glazing);
+    wallPanel(out, 'metal', edge, d + 0.96, d + 1.04, lowerGlazing, 9.98, 0.11, color.bronze);
     if (detail > 1) {
-      for (const y of [ramp.doorY + 2.46, 5.45, 7.82]) {
+      for (const y of [lowerGlazing + 2.46, 5.45, 7.82]) {
         wallPanel(out, 'metal', edge, d - 0.98, d + 1.04, y, y + 0.075, 0.11, color.bronze);
       }
     }
@@ -296,6 +339,7 @@ function rearGlazing(out, edge, detail) {
 function vestibule(out, detail) {
   const { vestibule: ring, ramp } = site;
   const lower = ramp.doorY;
+  const footingExtension = ramp.footingExtensionM ?? 0;
   const roofBase = 3.65;
   const roofCap = 4.38;
   const middle = ring.reduce(
@@ -317,7 +361,7 @@ function vestibule(out, detail) {
       [edge.direction[0], 1, edge.direction[2]],
       color.patina,
     );
-    wallPanel(out, 'granite', edge, 0, edge.length, lower - 0.66, lower, 0.02, color.base);
+    wallPanel(out, 'granite', edge, 0, edge.length, lower - 0.66 - footingExtension, lower, 0.02, color.base);
     wallPanel(out, 'glass', edge, 0, edge.length, lower, roofBase, 0.02, color.glazing);
     const divisions =
       detail > 1 ? Math.round(edge.length / 1.8) : detail === 1 ? Math.round(edge.length / 4) : 0;
@@ -339,7 +383,7 @@ function vestibule(out, detail) {
       );
   }
   deck(out, 'copper', [cap], roofCap, color.patina);
-  box(out, 'granite', [-7.2, lower - 0.46, -31.71], [7.25, lower, -31.18], color.base);
+  box(out, 'granite', [-7.2, lower - 0.46 - footingExtension, -31.71], [7.25, lower, -31.18], color.base);
 }
 
 function roofVolume(out, rings, top) {
@@ -347,7 +391,32 @@ function roofVolume(out, rings, top) {
     for (const edge of edges(ring)) {
       wallPanel(out, 'granite', edge, 0, edge.length, site.bodyRoof, top, 0, color.court);
     }
-  deck(out, 'roof', rings, top, color.roof);
+  deck(out, 'roof', rings, top, color.centreRoof);
+}
+
+function hippedRoof(out, [west, east, north, south], eave, rise) {
+  const a = [west, eave, north];
+  const b = [east, eave, north];
+  const c = [east, eave, south];
+  const d = [west, eave, south];
+  const midX = (east + west) / 2;
+  const midZ = (north + south) / 2;
+  const difference = ((east - west) - (south - north)) / 2;
+  const u = [midX - Math.max(0, difference), eave + rise, midZ - Math.max(0, -difference)];
+  const v = [midX + Math.max(0, difference), eave + rise, midZ + Math.max(0, -difference)];
+  const planes = difference > 0 ? [[a, u, v, b], [b, v, c], [c, v, u, d], [d, u, a]] :
+    [[a, u, b], [b, u, v, c], [c, v, d], [d, v, u, a]];
+  for (const plane of planes) face(out, 'tiles', plane, [0, 1, 0], color.tiles);
+}
+
+function perimeterRoofs(out) {
+  const y = site.bodyRoof + 0.012;
+  hippedRoof(out, [-38.74, 37.02, 14.56, 27.72], y, 1.78);
+  hippedRoof(out, [-37.07, -25.12, -27.3, 14.45], y, 1.64);
+  hippedRoof(out, [23.81, 35.93, -27.3, 14.45], y, 1.64);
+  hippedRoof(out, [-36.9, 35.74, -27.28, -17.06], y, 1.58);
+  hippedRoof(out, [-10.47, 9.16, 25.86, 32.023], y + 0.53, 0.99);
+  hippedRoof(out, [-19.14, 18.14, -31.12, -15.84], site.peak - 0.8, 0.27);
 }
 
 function tread(out, a, b, c, d, bottom) {
@@ -434,7 +503,8 @@ function rampDeck(out, from, to, width) {
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i];
     const b = ring[(i + 1) % ring.length];
-    const low = (p) => [p[0], p[1] - 0.61, p[2]];
+    const depth = 0.61 + (site.ramp.footingExtensionM ?? 0);
+    const low = (p) => [p[0], p[1] - depth, p[2]];
     face(out, 'granite', [a, b, low(b), low(a)], [b[2] - a[2], 0, a[0] - b[0]], color.base);
   }
   return { left: [ring[0], ring[1]], right: [ring[3], ring[2]] };
@@ -445,7 +515,8 @@ function locustRamp(out, detail) {
   const { left, right } = rampDeck(out, ramp.from, ramp.to, ramp.width);
   rampDeck(out, ramp.to, ramp.vestibuleDoor, 1.85);
   const [x, y, z] = ramp.vestibuleDoor;
-  box(out, 'granite', [x - 0.2, y - 0.58, z - 1.14], [x + 1.6, y, z + 1.14], color.base);
+  const padBase = y - 0.58 - (ramp.footingExtensionM ?? 0);
+  box(out, 'granite', [x - 0.2, padBase, z - 1.14], [x + 1.6, y, z + 1.14], color.base);
   if (detail < 2) return;
   for (const [a, b] of [left, right]) {
     const high = (p) => [p[0], p[1] + 0.87, p[2]];
@@ -460,7 +531,8 @@ function locustRamp(out, detail) {
 function build(out, detail) {
   exterior(out, detail);
   for (const ring of site.interiorRoof) roofVolume(out, ring, site.peak);
-  for (const ring of site.stacks) roofVolume(out, ring, site.peak - 0.54);
+  for (const ring of site.stacks) roofVolume(out, ring, site.peak - 0.811);
+  perimeterRoofs(out);
   vestibule(out, detail);
   oliveStairs(out, detail);
   locustRamp(out, detail);

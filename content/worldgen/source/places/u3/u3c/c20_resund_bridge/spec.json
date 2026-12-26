@@ -12,7 +12,7 @@
     "longitude": 12.84944,
     "latitude": 55.57056
   },
-  "visualBrief": "The long Öresund road and rail viaduct rises to paired H-shaped concrete pylons with a fan of slender stays on the navigation span.",
+  "visualBrief": "Four motorway lanes on a dark steel truss that holds the railway climb from both shores on 51 slim piers to the high bridge, where parallel stays hang from two pairs of free concrete pylons, 203.5 m tall and joined only below the deck.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/u3/u3c/c20_resund_bridge/models/landmark.mjs",
     "export": "buildMaster"
@@ -539,11 +539,6 @@
         "roughness": 0.75,
         "metallic": 0.34
       },
-      "stone": {
-        "slot": "wall",
-        "graph": "stone_limestone",
-        "roughness": 0.91
-      },
       "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
@@ -554,24 +549,13 @@
         "graph": "concrete_plain",
         "roughness": 0.95
       },
-      "roof": {
-        "slot": "roof",
-        "graph": "tile_ceramic",
-        "roughness": 0.87
-      },
       "stripe": {
         "slot": "trim",
         "localRef": "palette:#ffffff",
         "roughness": 0.83
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.35,
-        "metallic": 0.11
       }
     },
-    "errorMeters": 10,
+    "errorMeters": 8,
     "module": "content/worldgen/source/places/u3/u3c/c20_resund_bridge/models/landmark.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -584,11 +568,6 @@
             "roughness": 0.75,
             "metallic": 0.34
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.91
-          },
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
@@ -599,24 +578,13 @@
             "graph": "concrete_plain",
             "roughness": 0.95
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.87
-          },
           "stripe": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
             "roughness": 0.83
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.35,
-            "metallic": 0.11
           }
         },
-        "errorMeters": 2.9
+        "errorMeters": 2
       },
       "street": {
         "export": "buildStreet",
@@ -627,11 +595,6 @@
             "roughness": 0.75,
             "metallic": 0.34
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.91
-          },
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
@@ -642,24 +605,13 @@
             "graph": "concrete_plain",
             "roughness": 0.95
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.87
-          },
           "stripe": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
             "roughness": 0.83
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.35,
-            "metallic": 0.11
           }
         },
-        "errorMeters": 0.76
+        "errorMeters": 0.6
       },
       "closeup": {
         "export": "buildCloseup",
@@ -670,11 +622,6 @@
             "roughness": 0.75,
             "metallic": 0.34
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.91
-          },
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
@@ -685,24 +632,13 @@
             "graph": "concrete_plain",
             "roughness": 0.95
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.87
-          },
           "stripe": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
             "roughness": 0.83
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.35,
-            "metallic": 0.11
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.2
       }
     }
   },
@@ -711,9 +647,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        -1338.8390235274414,
-        64,
-        -479.7828910112061
+        -1411.646,
+        67.2,
+        -513.881
       ]
     }
   },
@@ -733,63 +669,107 @@
       "fov": 48
     },
     {
-      "name": "span-detail",
+      "name": "high-bridge-from-the-water",
       "position": [
-        -1819.670158679736,
-        132.44,
-        -2870.2259842436047
+        -1263.478,
+        34,
+        145.308
       ],
       "lookAt": [
-        -1338.8390235274414,
-        65.28,
-        -479.7828910112061
+        -1394.881,
+        92,
+        -507.328
       ],
-      "fov": 52
+      "fov": 58
     },
     {
-      "name": "deck-level",
+      "name": "pylons-from-the-deck",
       "position": [
-        575.7199687124946,
-        73,
-        -569.2660085203856
+        -1005.164,
+        72.5,
+        -350.686
       ],
       "lookAt": [
-        -1338.8390235274414,
-        65.45,
-        -479.7828910112061
+        -1183.461,
+        98,
+        -424.68
       ],
-      "fov": 61
+      "fov": 64
+    },
+    {
+      "name": "truss-piers-and-outriggers",
+      "position": [
+        -1052.942,
+        40,
+        -475.659
+      ],
+      "lookAt": [
+        -1189.981,
+        62,
+        -427.229
+      ],
+      "fov": 62
+    },
+    {
+      "name": "landing-at-lernacken",
+      "position": [
+        2599.86,
+        11,
+        484.023
+      ],
+      "lookAt": [
+        2683.245,
+        15,
+        558.204
+      ],
+      "fov": 58
+    },
+    {
+      "name": "viaduct-on-peberholm",
+      "position": [
+        -4436.308,
+        26,
+        -2079.29
+      ],
+      "lookAt": [
+        -4636.46,
+        17,
+        -2099.693
+      ],
+      "fov": 60
     }
   ],
   "limitations": [
-    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+    "The bridge is modelled at landmark scale. Both ends follow the ground surveys; the heights between them are worked out from the published clearance and gradient, not measured.",
+    "The deck ends where the map ends it at Lernacken. In the Swedish survey the slope of the bank stands about 40 m farther inland.",
+    "The supports of the low motorway viaduct on Peberholm are assumed. Overhead line, walkways, gantries, lamps and the protective reefs are left out."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -5070.93896484375,
+      -5066.7265625,
       -3,
-      -2401.771484375
+      -2404.44775390625
     ],
     "max": [
-      2711.96826171875,
-      204.11285400390625,
-      580.2542114257812
+      2712.39208984375,
+      203.5,
+      574.281005859375
     ]
   },
   "size": [
-    7782.9072265625,
-    207.11285400390625,
-    2982.0256958007812
+    7779.11865234375,
+    206.5,
+    2978.728759765625
   ],
   "mesh": {
-    "triangles": 8588,
-    "vertices": 17376,
+    "triangles": 40062,
+    "vertices": 79912,
     "materials": 4,
-    "bytes": 731396,
-    "sha256": "sha256:994b54db1dbd416eb55f8665b592bdefd86920acb1d3ef8d072487a10b5d0ad5"
+    "bytes": 3360372,
+    "sha256": "sha256:61c8e1afc2586b64ce570d79aab3424182d8033171a0a172ce12bd3b231820ff"
   },
   "sharedSurfaces": [
     {

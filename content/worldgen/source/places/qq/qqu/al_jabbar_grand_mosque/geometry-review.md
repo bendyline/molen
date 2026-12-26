@@ -1,16 +1,7 @@
-# Al-Jabbar Grand Mosque geometry review
+# Al Jabbar Grand Mosque geometry review
 
-Reviewed December 1, 2026. The high and reverse views show the four corner minarets and faceted 58 m roof over the square prayer hall. The low view shows the white platform, short stair and recessed glazing. All levels preserve the roof silhouette and four tower positions. The offline water plane is illustrative and leaves true reservoir elevation pending.
+2026-12-24: rebuilt from open photographs. The first draft was a faceted octagonal roof with four round towers at the corners of the hall. The dome now has the real pattern of white shells with recessed glass, pointed arches with rims and soffits, a glass ground floor behind piers, and the gilded finial. The minarets are tapering blades with their waisted pale faces and mosaic, at their mapped places in the lake. The arcaded forecourt, gates, canopy, terrace steps and bridges are new.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 952 |
-| District | 2,904 |
-| Street | 5,328 |
-| Closeup | 6,608 |
+The positions of the shell joints were solved from one photograph together with the mapped minarets, and checked against two more photographs from other sides.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The mosque surface way anchors the prayer hall. The southeast approach reflects the province’s gate A traffic route near Gelora Bandung Lautan Api. The exact causeway, floor bearing, and reservoir level remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:fe7bbb9a3de6cafaffab767dbe9080509d2addc41ccdbf96562ffbf6ff8019e7`.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

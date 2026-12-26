@@ -9,22 +9,22 @@
     "longitude": 76.3639139,
     "latitude": 9.952743686325661
   },
-  "visualBrief": "A hillside principal museum block with a west-facing pale classical portico, red formal stair landing, sloping clay roofs and a sequence of joined laterite and plaster wings.",
+  "visualBrief": "The two-storey white west front with its stepped parapet and gilded arms, the square porch with two round columns above the red stair, the brick stair tower beside the link, and the long range of white wings under brown tiled hip roofs with small gables.",
   "size": [
-    131.52999877929688,
-    15.933900117874146,
-    52.34400177001953
+    132.26758575439453,
+    19.315900087356567,
+    52.789682388305664
   ],
   "actualBounds": {
     "min": [
-      -42.099998474121094,
+      -42.58415222167969,
       -3.5659000873565674,
-      -22.1200008392334
+      -22.484682083129883
     ],
     "max": [
-      89.43000030517578,
-      12.368000030517578,
-      30.224000930786133
+      89.68343353271484,
+      15.75,
+      30.30500030517578
     ]
   },
   "nativeAxes": {
@@ -33,13 +33,18 @@
     "origin": "Principal museum group near the west portico at the display datum"
   },
   "sourceFacts": [
-    "Kerala Tourism records traditional Kerala and Dutch influence, separate royal rooms and museum galleries.",
-    "The named compound has 49 structures. The University of Calicut documents a distinct northern and central museum group.",
-    "A geotagged front photograph looks along the mapped west staircase to the museum, uniquely associating the west-entry projection with the continuous principal building polygon.",
-    "White columns, cream masonry, timber openings and multiple sloping clay roofs follow reference photographs."
+    "Built in 1865 as the seat of the Cochin royal family; the grounds hold 49 buildings and became a museum opened to the public in 1986.",
+    "A photograph of the stair shows the west front: a porch of two round columns between square piers, a panelled terrace wall, five upper windows under a sun shade, a stepped parapet with gilded arms and a tiled roof with a finial behind it.",
+    "Two photographs of the north court show the side of that front, the brick tower with its gallery and round windows, and the link with a covered way between two bays of timber casements.",
+    "The mapped main building joins these parts to the north block and to the southern wings."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
@@ -67,14 +72,12 @@
     }
   ],
   "referencePages": [
-    "https://www.keralatourism.org/kerala-article/2024/hillpalace-thrippunithura/1382",
-    "https://sde.uoc.ac.in/sites/default/files/sde_videos/Historical%20Tourism.pdf#page=161",
-    "https://commons.wikimedia.org/wiki/File:Hill_Palace_museum_-_front.jpg",
-    "https://www.inheritage.foundation/heritage/hill-palace",
-    "https://shop.museumsofindia.org/node/316",
+    "https://commons.wikimedia.org/wiki/File:Approach_to_Hill_Palace_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hill_Palace_(66550).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hill_Palace_Kerala.jpg",
+    "https://en.wikipedia.org/wiki/Hill_Palace,_Kochi",
     "https://www.openstreetmap.org/way/232010668",
-    "https://www.openstreetmap.org/way/50905195",
-    "https://mapcarta.com/27598278"
+    "https://www.openstreetmap.org/way/50905195"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -91,33 +94,48 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior placement follows the retained visitor approach and connected museum outline.",
-    "Wing roof pitches, height and opening counts are approximate. The ceremonial staircase below the immediate portico landing remains part of the mapped surroundings."
+    "Widths and heights of the west front, tower and link are scaled from three photographs and the mapped outline, to about half a metre to one metre.",
+    "The southern wings are drawn from the mapped outline with typical windows and roofs; no open photograph of them was found.",
+    "The great stair below the first six steps, the gardens and the other buildings of the grounds stay with the map."
   ],
   "qaCameras": [
     {
       "name": "west-portico",
       "position": [
-        -42,
-        27,
-        120
+        6,
+        5.5,
+        62
       ],
       "lookAt": [
-        4,
-        4,
+        -2,
+        6.5,
+        20
+      ],
+      "fov": 42
+    },
+    {
+      "name": "north-court",
+      "position": [
+        -14,
+        2.8,
+        27
+      ],
+      "lookAt": [
+        -11.2,
+        6.6,
         8
       ],
-      "fov": 46
+      "fov": 56
     },
     {
       "name": "eastern-wings",
       "position": [
-        91,
-        65,
-        -108
+        75,
+        42,
+        -75
       ],
       "lookAt": [
-        19,
+        25,
         3,
         0
       ],
@@ -155,6 +173,11 @@
         "graph": "wood_plain",
         "roughness": 0.76
       },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.88
+      },
       "inset": {
         "slot": "window",
         "localRef": "palette:#56605a",
@@ -189,6 +212,11 @@
             "slot": "trim",
             "graph": "wood_plain",
             "roughness": 0.76
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
           },
           "inset": {
             "slot": "window",
@@ -226,6 +254,11 @@
             "graph": "wood_plain",
             "roughness": 0.76
           },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
           "inset": {
             "slot": "window",
             "localRef": "palette:#56605a",
@@ -240,10 +273,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3283,
-    "vertices": 6591,
-    "materials": 6,
-    "bytes": 280400,
-    "sha256": "sha256:a6e098b81e42887ccc3ad479214e1d64c75f1d3966b22d5d63865558b9cbaa60"
+    "triangles": 6454,
+    "vertices": 12926,
+    "materials": 7,
+    "bytes": 546952,
+    "sha256": "sha256:fa65b8ba7d8e77e586693981bd7b50c4d0d18b4ab6fa9273a86e35ebe8ae754d"
   }
 }

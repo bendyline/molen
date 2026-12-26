@@ -14,4 +14,4 @@ The named footprint fixes the manor’s principal mass. The attached lake terrac
 
 The independent original elevations are unchanged. Terrace contact and water-level registration are approximate. The lake, park and separate stable complex are outside the asset.
 
-Build: `node content/worldgen/source/places/gc/gc9/westport_house/models/generate-westport-house.mjs`. Add `--check` to verify exact regeneration. 11033 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gc9/westport_house/models/generate-westport-house.mjs`. Add `--check` to verify exact regeneration. 11050 triangles; 6 materials; no embedded photographs.

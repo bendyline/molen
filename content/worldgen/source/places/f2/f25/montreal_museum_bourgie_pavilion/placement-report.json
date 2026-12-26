@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.montreal_museum_bourgie_pavilion",
+  "inputHash": "sha256:a694b8a310984f723f15b4edab8a944c7ef5355af6b2bb8d2ee7094b9c888a32",
+  "sourceHash": "sha256:d4f54be8f0c15386c5fdb09636035cf84633a795f0cafae1a2ec1e40914a8189",
+  "runtimeHash": "sha256:0a196242c835429fe799990932196e065f3499accbd7c9b4d30576a479b40599",
+  "placementHash": "sha256:b9f5122b076e6d56ac1ce2229a521d2515eca0f4b2ae6d21620071acb9037526",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "montreal-museum-bourgie-pavilion",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "montreal-museum-bourgie-pavilion",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 56.2,
+    "baseElevation": 55.41,
+    "groundAtAnchor": 55.41,
+    "siteGrades": [],
+    "planM2": 1580,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/104104907",
+          "id": 35184476193739,
+          "areaM2": 1502,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184771836698,
+        "osm": "way/399747866",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.79,
+      "gapP95": -0.4,
+      "gapMax": 0.22,
+      "zeroMin": -3.33,
+      "zeroP50": -1.37,
+      "zeroMax": 0.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 55.96,
+      "groundAtAnchor": 55.96,
+      "gapP50": -0.83,
+      "gapMax": 0.23,
+      "zeroMin": -3.29,
+      "zeroP50": -1.38,
+      "zeroMax": 0.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped church with its rear gallery, way/104104907 (1,502 m2), now goes; the model covers all of it. Overlap 0.95, centers 0.8 m apart; what reaches beyond the outline is the row of portals and steps on Sherbrooke Street, where the front looks south-east. The apartment house to the north-east and the small house behind stay. The street side meets the ground within 0.6 m of the zero level; two cells at the entrance end 0.22 m above it (orange dots). The hill rises behind: at the rear corner the ground stands up to 3.3 m above the zero level, against the back wall of the gallery, not at a front. The regional terrain gives the same picture (0.23 m)."
+}

@@ -9,22 +9,22 @@
     "longitude": -118.36077617430948,
     "latitude": 34.06384436976652
   },
-  "visualBrief": "Raised warm-gray precast theater bowl on four isolated piers, the open north Dolby Terrace under a blue-gray glazed canopy, two freestanding stair towers and three steel-and-glass Saban links.",
+  "visualBrief": "A concrete sphere held over the piazza by four piers, half covered by a clear dome of shingled glass that hangs far down on the street side and opens in the north over the terrace, with a square concrete block on the south, open steel stair towers and three bridges to the Saban Building.",
   "size": [
-    45.78200149536133,
-    40.25000077486038,
-    60.5575008392334
+    48.86000061035156,
+    40.900001525878906,
+    58.21999931335449
   ],
   "actualBounds": {
     "min": [
-      -22.891000747680664,
-      -0.550000011920929,
-      -22.899999618530273
+      -24.43000030517578,
+      -1.5,
+      -20.920000076293945
     ],
     "max": [
-      22.891000747680664,
-      39.70000076293945,
-      37.657501220703125
+      24.43000030517578,
+      39.400001525878906,
+      37.29999923706055
     ]
   },
   "nativeAxes": {
@@ -40,9 +40,8 @@
     "seismicBearings": 8,
     "bearingElevationFeet": 15,
     "glassBridgeCount": 3,
-    "bridgeClearHeightFeet": 8.5,
     "canopyMapFitDiameterMeters": 42.94,
-    "podiumDeckMeters": 24.82
+    "mapHeightMeters": 39.6
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -90,8 +89,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Includes the Sphere, two external stair towers and three glazed links to the north wall of the separate Saban Building. Documentary section proportions approximate bridge deck heights.",
-    "The open roof terrace is modeled as an exterior. The Geffen Theater interior and Saban interior are outside this asset."
+    "Covers the Sphere, both outer stairs and the three bridges to the north wall of the separate Saban Building.",
+    "The west side follows an open photograph. The east side mirrors its stair, and the north side with the terrace opening is estimated.",
+    "Interiors are left out."
   ],
   "qaCameras": [
     {
@@ -111,30 +111,30 @@
     {
       "name": "piazza-and-piers",
       "position": [
-        -26,
+        -34,
         3.3,
-        -27
+        -37
       ],
       "lookAt": [
         0,
-        7,
-        4
+        10,
+        2
       ],
-      "fov": 53
+      "fov": 56
     },
     {
-      "name": "three-saban-bridges",
+      "name": "fairfax-avenue",
       "position": [
-        -51,
-        20,
-        40
+        -76.9,
+        3,
+        21.5
       ],
       "lookAt": [
-        -2,
-        12,
-        24
+        -8,
+        17,
+        5
       ],
-      "fov": 50
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -161,16 +161,16 @@
       },
       "domeGlass": {
         "slot": "window",
-        "localRef": "palette:#a0afb8",
-        "name": "Translucent blue-gray terrace canopy",
-        "roughness": 0.36,
+        "localRef": "palette:#b4c4c6",
+        "name": "Clear shingled dome glass",
+        "roughness": 0.3,
         "metallic": 0.1,
         "alphaMode": "BLEND",
         "baseColorFactor": [
           1,
           1,
           1,
-          0.47
+          0.42
         ],
         "doubleSided": true
       },
@@ -217,16 +217,16 @@
           },
           "domeGlass": {
             "slot": "window",
-            "localRef": "palette:#a0afb8",
-            "name": "Translucent blue-gray terrace canopy",
-            "roughness": 0.36,
+            "localRef": "palette:#b4c4c6",
+            "name": "Clear shingled dome glass",
+            "roughness": 0.3,
             "metallic": 0.1,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.47
+              0.42
             ],
             "doubleSided": true
           },
@@ -274,16 +274,16 @@
           },
           "domeGlass": {
             "slot": "window",
-            "localRef": "palette:#a0afb8",
-            "name": "Translucent blue-gray terrace canopy",
-            "roughness": 0.36,
+            "localRef": "palette:#b4c4c6",
+            "name": "Clear shingled dome glass",
+            "roughness": 0.3,
             "metallic": 0.1,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.47
+              0.42
             ],
             "doubleSided": true
           },
@@ -316,10 +316,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 26806,
-    "vertices": 54654,
+    "triangles": 34550,
+    "vertices": 86046,
     "materials": 5,
-    "bytes": 2292404,
-    "sha256": "sha256:1c809e17706b58ed86f232419d03d88d9396cfd810a3a59283560bf48bdb599b"
+    "bytes": 3515424,
+    "sha256": "sha256:72fa7d834600498b18f3e8a648a2e1470a5bc5fcfaafe49f5d520b603f2257c9"
   }
 }

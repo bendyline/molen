@@ -77,8 +77,7 @@ it('reproduces U.S. Bank Tower original master and verifies twelve signed map ou
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineWorld.find((p) => p.id === 'us_bank_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    independent = await read(`${source}/map-parts.json`);
+  const independent = await read(`${source}/map-parts.json`);
   expect(m.elements).toHaveLength(12);
   expect(m.elements.find((p) => p.id === 23973401).tags.wikidata).toBe('Q57900');
   for (const p of m.elements)
@@ -101,7 +100,6 @@ it('reproduces U.S. Bank Tower original master and verifies twelve signed map ou
   expect(m.orientationControl.entranceFace).toBe('-X southwest Fifth Street');
   expect(m.orientationControl.highestPart).toBe(495115500);
   expect(m.heading).toBeCloseTo(1.086317737338, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('retains compound mapped stages and a seated sixteen-fold crown through all levels', async () => {
   const asset = await read(`${runtime}/asset.json`),

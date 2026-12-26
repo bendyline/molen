@@ -39,7 +39,8 @@ for (let i = 0; i < master.mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], master.mesh.positions[i]);
   max[axis] = Math.max(max[axis], master.mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+// The masonry goes 7 m below the yard, into the uneven ground.
+assert.equal(min[1], -7);
 if (spec.sourceFacts.architecturalHeightMeters !== undefined) {
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 }

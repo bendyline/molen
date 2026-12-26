@@ -10,7 +10,7 @@ The yellow castle above the Alpsee that Crown Prince Maximilian of Bavaria had D
 
 ## References
 
-- https://commons.wikimedia.org/wiki/File:Burg_Schwangau.JPG: Paperkat, CC BY-SA 4.0, 2012-08-13. South front between its towers: window rows, balcony, frieze and tiled merlons.
+- https://commons.wikimedia.org/wiki/File:Burg_Schwangau.JPG: Paperkat, CC BY-SA 4.0, 2012-08-13. Court front between its towers: window rows, balcony, frieze and tiled merlons.
 - https://commons.wikimedia.org/wiki/File:Hohenschwangau,_ext,_03.JPG: sailko, CC BY-SA 3.0, 2011-07-12. Gate side: turrets with slate cones, pierced parapet, arms and knights, balcony, buttress arch.
 - https://commons.wikimedia.org/wiki/File:Castelul_Hohenschwangau24.jpg: Cezar Suceveanu, CC BY-SA 4.0, 2016-06-27. Gate side from below: string courses on the round tower feet.
 - https://commons.wikimedia.org/wiki/File:HohenSchwanGauInnenhof.jpg: Lokilech, CC BY-SA 3.0. Court front of the Fürstenbau: bays, painted loggia, porch.
@@ -28,4 +28,4 @@ The yellow castle above the Alpsee that Crown Prince Maximilian of Bavaria had D
 - Window rows are regular where the photographs do not show a wall; the northeast front of the Kavaliersbau is partly guessed.
 - The timber sheds and galleries on the north slope follow the orthophoto; their heights are estimated.
 - Statues, frescoes, coats of arms and the swan are hinted at; garden, fountains, stairs and the paths between the courts are left out.
-- The gateway under the gate wing is a dark recess, not a passage.
+- The passage through the gate wing and the opening in the forecourt wall follow the mapped road; their width, height and arch shape are estimated.

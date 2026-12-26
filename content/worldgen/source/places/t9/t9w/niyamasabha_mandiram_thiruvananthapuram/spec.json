@@ -6,40 +6,49 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 76.94918,
-    "latitude": 8.50675
+    "longitude": 76.9491797,
+    "latitude": 8.5067449
   },
-  "visualBrief": "Four long banks of pale columns wrap the square red-and-white assembly building. A broad west stair leads to the entry below a copper medallion and the raised central roof.",
+  "visualBrief": "A square, flat-roofed parliament of four storeys. Slender white columns with stepped brackets stand close together on all four sides before a gallery with cream pilasters and dark red walls with four rows of windows, below a white eave and a tall parapet of orange tiles that hides the flat roof. A deck with a tiled edge runs around it over a recessed ground floor. A broad stair in red and black stripes climbs to the doors under a tiled canopy. Above it hang gold letters and a round gold emblem with two elephants. In the middle of the roof rise three tiers of pink sheet-metal roofs over dark drums, with an open gable at each end of the ridge.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the documented west ceremonial frontage.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Middle of the mapped outline, on the ground at the side roads, 5.1 m below the deck",
+    "note": "+Z is the garden front in the east, +X runs north along it."
   },
   "sourceFacts": {
     "inaugurationYear": 1998,
-    "reportedMainStairWidthMeters": 61
+    "mappedLengthMeters": 106.2,
+    "mappedDepthMeters": 94.6,
+    "hallLengthAtEaveMeters": 94.7,
+    "hallDepthAtEaveMeters": 83.6,
+    "frontColumnBays": 36,
+    "measuredDeckHeightMeters": 5.1,
+    "measuredFlatRoofHeightMeters": 22.55,
+    "estimatedEaveHeightAboveGardenMeters": 21.9,
+    "estimatedParapetHeightAboveGardenMeters": 25.8,
+    "estimatedRidgeHeightAboveGardenMeters": 47.05,
+    "stateShown": "Photographs of 2006 to January 2025"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.keralatourism.org/destination/kerala-legislature-complex/231/",
-    "https://www.keralauniversity.ac.in/pdfs/news/klamps_course1668418237.pdf#page=2",
-    "https://niyamasabha.nic.in/images/Invitation.pdf#page=2",
-    "https://en.wikipedia.org/wiki/Niyamasabha_Mandiram",
-    "https://whc.unesco.org/en/statesparties/in/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26state%3Din",
-    "https://mapcarta.com/W28189770"
+    "https://commons.wikimedia.org/wiki/File:Kerala_Legislative_Assembly,_Thiruvananthapuram.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kerala_Legislature_International_Book_Festival_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kerala_Niyamasabha.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tvmcityview.jpg",
+    "https://www.openstreetmap.org/way/28189770"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      76.94918,
-      8.50675
+      76.9491797,
+      8.5067449
     ],
-    "heading": -1.5707963267948966,
+    "heading": 1.6651,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/28189770",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W28189770 identifies the present assembly building. The west entrance and distinctive frontage sequence identify the draft heading. The exact podium footprint, steps and forecourt contacts await native review."
+    "note": "Center, size and direction from OpenStreetMap way 28189770, whose outline is the edge of the deck; the mapped statues, gate and lawns in the east, which open photographs show before the stair, fix the front."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,36 +60,53 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
-            "slot": "wall",
+          "column": {
             "graph": "concrete_plain",
-            "roughness": 0.82
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.85
-          },
-          "brick": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.87
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "roof": {
-            "slot": "roof",
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "stair": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "tile": {
             "graph": "tile_ceramic",
-            "roughness": 0.88
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
           },
-          "glass": {
-            "slot": "trim",
+          "metal": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.55,
+            "metallic": 0.05
+          },
+          "flat": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "fine": {
             "graph": "metal_painted",
-            "roughness": 0.48
-          },
-          "copper": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.6,
-            "metallic": 0.21
+            "roughness": 0.4,
+            "metallic": 0
+          },
+          "gold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.42,
+            "metallic": 0.35
           }
         }
       }
@@ -89,82 +115,124 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The assembly pavilion and roof heights are exterior estimates. The administrative wing, statues and landscaping are outside the authored geometry.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "No open photograph shows the west side; it repeats the photographed columns, windows and deck without a stair.",
+    "Deck and flat roof stand at laser heights of ICESat-2. The parts between and above come from four solved photographs: the eave may be off by about 0.3 m, the ridge by about 1.5 m, the depth of the deck by about 2 m.",
+    "The ground is one level. The photographs suggest that the forecourt before the stair lies some decimeters below the side roads.",
+    "The lowest of the three roofs is hidden behind the parapet in most views; its eave is an estimate. Of the rooms on the flat roof four are modeled as plain blocks.",
+    "The administrative wing in the west, the statues, the fountain, the flower pots, the flag and the garden are not part of the model.",
+    "The emblem is simplified to two elephants in flat relief."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "garden-front-like-the-photograph",
       "position": [
-        139,
-        71,
-        163
+        3.2,
+        1.4,
+        113
+      ],
+      "lookAt": [
+        1.1,
+        13.6,
+        45
+      ],
+      "fov": 37
+    },
+    {
+      "name": "southeast-corner-like-the-photograph",
+      "position": [
+        -107,
+        1.6,
+        114.3
+      ],
+      "lookAt": [
+        -12.4,
+        17.8,
+        21
+      ],
+      "fov": 36
+    },
+    {
+      "name": "north-side-and-tiered-roof-from-above",
+      "position": [
+        168,
+        38,
+        99
       ],
       "lookAt": [
         0,
-        16,
+        17.8,
         0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "stair-canopy-and-emblem",
+      "position": [
+        -19.5,
+        7.2,
+        84
+      ],
+      "lookAt": [
+        0,
+        10.4,
+        46
       ],
       "fov": 42
     },
     {
-      "name": "Opposite view",
+      "name": "rear-corner-by-assumption",
       "position": [
-        -138,
-        83,
-        -156
+        -86.7,
+        33,
+        -109.7
       ],
       "lookAt": [
         0,
-        16,
+        13.4,
         0
       ],
       "fov": 42
-    },
-    {
-      "name": "Entrance and footing",
-      "position": [
-        15,
-        16,
-        100
-      ],
-      "lookAt": [
-        0,
-        6,
-        0
-      ],
-      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    106.5,
-    44.14999817311764,
-    124.93999862670898
+    94.5999984741211,
+    52.77999925613403,
+    115.44999694824219
   ],
   "actualBounds": {
     "min": [
-      -53.25,
-      -0.23000000417232513,
-      -53.20000076293945
+      -47.29999923706055,
+      -5.730000019073486,
+      -53.099998474121094
     ],
     "max": [
-      53.25,
-      43.91999816894531,
-      71.73999786376953
+      47.29999923706055,
+      47.04999923706055,
+      62.349998474121094
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -173,26 +241,24 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5352,
-    "vertices": 10480,
-    "materials": 6,
-    "bytes": 445300,
-    "sha256": "sha256:04919ddd5cc545ebb26e96366cd5b35cfc6b472ea7306fe1dccb2fc1aeac1d6e"
+    "triangles": 14345,
+    "vertices": 28555,
+    "materials": 7,
+    "bytes": 1204420,
+    "sha256": "sha256:f90732e3f85ef9191d5370d287526889060bb81aada703b5458640eaad1fe04e"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

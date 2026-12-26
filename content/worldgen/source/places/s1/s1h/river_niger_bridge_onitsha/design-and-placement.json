@@ -4,29 +4,104 @@
   "wikidataId": "Q7337655",
   "module": "river-niger-bridge.mjs",
   "placementId": "onitsha.river.niger.bridge",
-  "mapIdentity": { "wikidata": "Q7337655", "names": ["River Niger Bridge", "Onitsha Bridge", "Niger Bridge"] },
+  "mapIdentity": {
+    "wikidata": "Q7337655",
+    "names": [
+      "River Niger Bridge",
+      "Onitsha Bridge",
+      "Niger Bridge"
+    ]
+  },
   "axis": "+X runs from Asaba toward the Onitsha Headbridge",
-  "anchor": [6.758819, 6.134434],
-  "heading": -0.3451978909744973,
-  "headingBasis": "The published midpoint and the Nigerian Federal Ministry of Works A232 Headbridge coordinate [6.765512, 6.132041] establish an approximate 109.78 degree signed bearing for +X toward Onitsha. Exact bridge vectors and both road joins are pending native verification.",
-  "brief": "A long two-lane through-truss bridge with repeating triangular steel sides, open overhead braces and slender concrete piers across the Niger.",
-  "facts": { "heightMeters": 31.4, "publishedTotalLengthMeters": 1404, "historicMainSpanModuleFeet": 420, "publishedSteelSpans": 12, "publishedCentralCarriagewayFeet": 36, "openingYear": 1965 },
+  "anchor": [
+    6.75954115,
+    6.13422295
+  ],
+  "heading": -0.348202,
+  "headingBasis": "OpenStreetMap way 26270156 fixes the bridge: its two ends give the axis and the length of 1,413 m, and the model replaces this road between them. Local +X points to Onitsha. Height is above sea level: model zero is the drawn level of the Niger at 17.6 m, and the road meets the ground of both banks at 33.0 m. The open height data holds the bridge itself as a ridge under the land spans, so the ground there is lowered to 28 m, close to the bank beside it.",
+  "brief": "The old Niger bridge: twelve grey steel lattice trusses, one after the other, on twin tapered concrete legs that stand in the river. Every panel is a crossing pair of diagonals with a post through the crossing. The road runs inside the truss under open cross beams; narrow walkways with rails hang outside.",
+  "facts": {
+    "heightMeters": 37.7,
+    "publishedTotalLengthMeters": 1404,
+    "spans": "2 x 95 m, 8 x 128 m, 2 x 95 m",
+    "trussHeightMeters": 11.3,
+    "publishedCarriagewayFeet": 36,
+    "openingYear": 1965
+  },
   "limits": [
-    "The 1,404 m total and historic 420 ft module establish the broad outline. Secondary span lengths, tie members and current repair extents are approximations.",
-    "The deck and lattice stand on original concrete piers relative to a neutral local datum. Seasonal water level, actual piers and abutment elevation remain unverified.",
-    "The crossing and two abutment blocks are represented. Approach highways, lighting fixtures beyond the span, traffic and water remain in the host scene."
+    "The length, the number of spans and their two lengths are published or counted in photographs. Truss height, member sizes and the crest of the road are fitted to photographs.",
+    "The river piers are simplified: two tapered legs with one stained base each. Their depth below the water is an estimate.",
+    "Abutments and wing walls are plain estimates; no open photograph shows them.",
+    "Portal signs, lamp posts and traffic are not drawn."
   ],
   "cameras": [
-    { "name": "niger-through-truss-elevation", "position": [95, 124, 1160], "lookAt": [0, 20, 0], "fov": 53 },
-    { "name": "asaba-oblique", "position": [-740, 272, 678], "lookAt": [-45, 20, 0], "fov": 56 },
-    { "name": "underdeck-piers-and-open-lattice", "position": [198, 12, 148], "lookAt": [260, 19, 0], "fov": 61 },
-    { "name": "through-traffic-corridor", "position": [-709, 23.5, 3.2], "lookAt": [-446, 25, 0], "fov": 68 }
+    {
+      "name": "downstream-side-from-the-water",
+      "position": [
+        -250,
+        14,
+        330
+      ],
+      "lookAt": [
+        70,
+        24,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "river-pier-and-lattice",
+      "position": [
+        -196,
+        7,
+        62
+      ],
+      "lookAt": [
+        -120,
+        24,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "asaba-portal-from-the-road",
+      "position": [
+        -752,
+        19.5,
+        2.4
+      ],
+      "lookAt": [
+        -640,
+        21.5,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "inside-the-truss",
+      "position": [
+        -330,
+        25.5,
+        1.8
+      ],
+      "lookAt": [
+        -250,
+        29,
+        0
+      ],
+      "fov": 62
+    }
   ],
   "reviewGround": 1740,
   "terrain": {
-    "source": "Standard Terrarium z15/16999/15824",
-    "limit": "No exact terrain or bridge-vector cache was retained locally. Both abutment contacts, native road elevations and the seasonal water-relative fit remain draft."
+    "source": "Open terrain tiles of the planet release, read at the ends and along both banks",
+    "limit": "The height data of the banks includes the bridge deck. The placement lowers the ground under the land spans."
   },
-  "mapSource": "https://hdmi.fmw.gov.ng/user/hdmi/corridors?page=3",
-  "state": "draft"
+  "mapSource": "https://www.openstreetmap.org/way/26270156",
+  "state": "preview",
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  }
 }

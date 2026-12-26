@@ -6,61 +6,56 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 72.815488,
-    "latitude": 18.988344
+    "longitude": 72.815385,
+    "latitude": 18.9885968
   },
-  "visualBrief": "A pale drum wrapped in projecting rose-patterned jaali fins rises from the stepped podium and its long sloping garden roof.",
+  "visualBrief": "A round white tower in a lattice of crossing concrete blades stands at the head of a sloping lawn and a broad red stair, with a white exhibition block behind it.",
   "size": [
-    35.13000011444092,
-    82.25000143051147,
-    92.79999732971191
+    69.70000076293945,
+    73.9000015258789,
+    187.0110321044922
   ],
   "actualBounds": {
     "min": [
-      -15.050000190734863,
-      -4.849999904632568,
-      -25.600000381469727
+      -33.5,
+      -4,
+      -48.5
     ],
     "max": [
-      20.079999923706055,
-      77.4000015258789,
-      67.19999694824219
+      36.20000076293945,
+      69.9000015258789,
+      138.5110321044922
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X south-southeast along the frontage",
-    "front": "+Z west-southwest toward Dr. Annie Besant Road",
-    "origin": "Ground beneath the cylindrical tower"
+    "longitudinal": "+X west-south-west",
+    "front": "+Z north-north-west, down the lawn and the stair",
+    "origin": "Middle of the round tower at the level of the foot of the stair"
   },
   "sourceFacts": {
     "completedYear": 1985,
     "publishedCenterAreaSquareMeters": 29910,
     "publishedApproximateTowerHeightFeet": 260,
     "publishedGardenRiseFeet": 42,
-    "modelHeightMetersApprox": 77.4,
-    "modelDrumDiameterMetersApprox": 29.5,
-    "façade": "projecting rose-inspired jaali",
-    "podium": "sloping auditorium roof garden"
+    "modelHeightMetersApprox": 69.9,
+    "modelTowerDiameterMeters": 26.3,
+    "windowRows": 12,
+    "windowsPerRow": 20
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_marble",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -85,65 +80,80 @@
   "geographicProposal": {
     "status": "preview",
     "anchor": [
-      72.815488,
-      18.988344
+      72.815385,
+      18.9885968
     ],
-    "heading": -1.2883981375110825,
+    "heading": -2.83616,
     "datum": "sea-level",
-    "elevation": 11.9,
+    "elevation": 9.3,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/42441497",
-    "note": "The named podium edges control the west-southwest approach bearing. The floor-11 geotag and the named podium outline constrain the working tower center. The roof garden runs from the drum down to its landing at sampled native grade, inside the mapped lawn west of the podium. The native placement review verifies the approach and independent apartments."
+    "source": "https://www.openstreetmap.org/way/42441357",
+    "note": "The mapped circle gives the middle and width of the tower. The mapped block, lawn and stair share one axis, which gives the heading."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The published project area applies to the cultural center. The tower diameter, individual jaali dimensions and auditorium wing detail are approximate, based on the mapped podium and reference images.",
-    "The tower and sloped auditorium garden are in scope. The separately located planetarium, mature trees, interior and artwork are outside this exterior model.",
-    "The 11.9 m working datum and approach heights use the retained native terrain."
+    "The photographs and the mapped width of the tower make it about 68 m high above the foot of the stair; the architect speaks of nearly 260 ft (79 m).",
+    "No open photograph shows the east side or the back of the tall hall; both are drawn plain. The screens with their small round pattern are plain shaded panels.",
+    "The service road that the map draws between lawn and tower passes under the terrace; the size of that opening is an estimate.",
+    "The planetarium north-west of the lawn, the palms and the interior are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "road-approach",
+      "name": "lawn-and-stair",
       "position": [
-        31,
-        5,
-        105
+        8,
+        10,
+        166
       ],
       "lookAt": [
-        0,
-        25,
-        15
+        -2,
+        30,
+        20
       ],
-      "fov": 47
+      "fov": 46
     },
     {
-      "name": "jaali-coffers",
+      "name": "lattice-close",
       "position": [
-        -32,
+        26,
         44,
-        -58
+        46
       ],
       "lookAt": [
         0,
-        34,
+        46,
         0
       ],
-      "fov": 42
+      "fov": 44
     },
     {
-      "name": "auditorium-garden",
+      "name": "south-block",
       "position": [
-        -61,
-        83,
-        78
+        52,
+        26,
+        -122
+      ],
+      "lookAt": [
+        2,
+        28,
+        -20
+      ],
+      "fov": 44
+    },
+    {
+      "name": "garden-from-above",
+      "position": [
+        74,
+        92,
+        112
       ],
       "lookAt": [
         0,
-        15,
-        21
+        14,
+        30
       ],
-      "fov": 49
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -152,49 +162,50 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "footing": {
+      "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.94,
+        "roughness": 0.92,
         "metallic": 0
-      },
-      "podium": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.84,
-        "metallic": 0
-      },
-      "marble": {
-        "slot": "wall",
-        "graph": "stone_marble",
-        "roughness": 0.57,
-        "metallic": 0.04
-      },
-      "fins": {
-        "slot": "trim",
-        "graph": "stone_marble",
-        "roughness": 0.61,
-        "metallic": 0.03
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#91aaa9",
-        "name": "shadowed memorial windows",
-        "roughness": 0.29,
-        "metallic": 0.12
       },
       "garden": {
         "slot": "roof",
-        "localRef": "palette:#627b3e",
-        "name": "garden roof",
+        "localRef": "palette:#ffffff",
+        "name": "lawn and planting",
         "roughness": 0.97,
+        "metallic": 0
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9,
         "metallic": 0
       },
       "stair": {
         "slot": "trim",
-        "graph": "concrete_panel",
-        "roughness": 0.89,
+        "graph": "concrete_plain",
+        "roughness": 0.9,
         "metallic": 0
+      },
+      "panel": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "windows",
+        "roughness": 0.4,
+        "metallic": 0.05
+      },
+      "metal": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "sculpture",
+        "roughness": 0.7,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -202,49 +213,50 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "footing": {
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.94,
+            "roughness": 0.92,
             "metallic": 0
-          },
-          "podium": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.84,
-            "metallic": 0
-          },
-          "marble": {
-            "slot": "wall",
-            "graph": "stone_marble",
-            "roughness": 0.57,
-            "metallic": 0.04
-          },
-          "fins": {
-            "slot": "trim",
-            "graph": "stone_marble",
-            "roughness": 0.61,
-            "metallic": 0.03
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#91aaa9",
-            "name": "shadowed memorial windows",
-            "roughness": 0.29,
-            "metallic": 0.12
           },
           "garden": {
             "slot": "roof",
-            "localRef": "palette:#627b3e",
-            "name": "garden roof",
+            "localRef": "palette:#ffffff",
+            "name": "lawn and planting",
             "roughness": 0.97,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9,
             "metallic": 0
           },
           "stair": {
             "slot": "trim",
-            "graph": "concrete_panel",
-            "roughness": 0.89,
+            "graph": "concrete_plain",
+            "roughness": 0.9,
             "metallic": 0
+          },
+          "panel": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "windows",
+            "roughness": 0.4,
+            "metallic": 0.05
+          },
+          "metal": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "sculpture",
+            "roughness": 0.7,
+            "metallic": 0.1
           }
         }
       }
@@ -254,10 +266,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6746,
-    "vertices": 13028,
+    "triangles": 10026,
+    "vertices": 25136,
     "materials": 7,
-    "bytes": 554060,
-    "sha256": "sha256:53dfb77a406a8e371c78fb24f9dd1dff30b9b859f68b90921655ac4c69e7b11f"
+    "bytes": 1029136,
+    "sha256": "sha256:da7819e6429d0e494d50d2ba8f721162ac44ba0217e5825961de5e81404a1ad4"
   }
 }

@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
+  "inputHash": "sha256:fd9214197bd5cddf6e9f2a247715a8254cab5f05e358eed11698ea0cb6a93693",
+  "sourceHash": "sha256:7de6dc96f4e6264c32298dcecc3ab0ec3c583f84ac0f4100cc9a63171b947d3b",
+  "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+  "placementHash": "sha256:e833baaca37d4060144e97ceb106d87cc2deca368fdb4fe15238e74b35aa169a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kuwait-national-assembly-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kuwait-national-assembly-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 54.5,
+    "baseElevation": 4.26,
+    "groundAtAnchor": 5.2,
+    "siteGrades": [
+      "Kuwait National Assembly Building and streets round it",
+      "Kuwait National Assembly Building, floor under the seaward canopy"
+    ],
+    "planM2": 15855,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/154717742",
+          "id": 35184526806574,
+          "areaM2": 37745,
+          "covered": 0.41
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.74,
+      "gapP95": 0.06,
+      "gapMax": 0.06,
+      "zeroMin": -0.94,
+      "zeroP50": -0.94,
+      "zeroMax": -0.94,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.26,
+      "groundAtAnchor": 5.2,
+      "gapP50": -2.74,
+      "gapMax": 0.06,
+      "zeroMin": -0.94,
+      "zeroP50": -0.94,
+      "zeroMax": -0.94,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The core with its six patios and the canopy toward the Gulf lie on the northeast part of way 154717742 and turn with the mapped streets; no road crosses them. Two site grades replace the false hill of up to 17 m by level ground at 5.2 m out to the edge of the canopy, close to the Gulf Road as a photograph of 2022 shows it. The record lowers the model by 0.94 m, so that the floor of the building and of the open hall, which has no foundation of its own, lies 0.06 m above that ground; the base of the core reaches 2.7 m into it. As drawn, the largest gap is 0.07 m. The mapped block of the later southwest extension stays as a generic block outside the cutout. A third grade of the same day levels the museum and the block northeast of the street and meets the ground of this site at its edge; the fit was measured again after it and did not change. The height is now fixed at 4.26 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.94 to -0.94 m, largest gap 0.06 m)."
+}

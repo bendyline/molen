@@ -14,4 +14,4 @@ Annex details, the northwest door, approach steps, trim and roof-shutter dimensi
 
 Original Mount Hamilton elevations are preserved. The thresholds and rock contact are estimated from the source heightfield.
 
-Build: `node content/worldgen/source/places/9q/9q9/crossley_telescope/models/generate-crossley-telescope.mjs`. Add `--check` to verify exact regeneration. 4624 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q9/crossley_telescope/models/generate-crossley-telescope.mjs`. Add `--check` to verify exact regeneration. 4629 triangles; 5 materials; no embedded photographs.

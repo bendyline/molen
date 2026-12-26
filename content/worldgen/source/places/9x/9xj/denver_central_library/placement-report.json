@@ -1,0 +1,136 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.denver_central_library",
+  "inputHash": "sha256:be65af44ec9d7859cb7e85836cfa25ccf82e20558576e149b7256a41b9c5a09d",
+  "sourceHash": "sha256:4d940f0687bb47978af98d5d78b716d21941261a297880db3f235942c7976c20",
+  "runtimeHash": "sha256:27ea51014457cd1c3179bf6caaeaee4be10609d0386516b2ca96e49cb68d3e65",
+  "placementHash": "sha256:945ec230aa1c32c77e551c49d598f919b3c3a39d4219d5fcc02e785b91de864e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "denver.central.library",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "denver.central.library",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1599.28,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 1599.28,
+    "siteGrades": [],
+    "planM2": 7076,
+    "footprint": {
+      "mappedIdentity": "way/315707015",
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/315707015",
+          "id": 35184687795847,
+          "areaM2": 6933,
+          "covered": 1
+        },
+        {
+          "osm": "way/591709414",
+          "id": 35184963798246,
+          "areaM2": 1996,
+          "covered": 1
+        },
+        {
+          "osm": "way/591848869",
+          "id": 35184963937701,
+          "areaM2": 1744,
+          "covered": 1
+        },
+        {
+          "osm": "way/591826339",
+          "id": 35184963915171,
+          "areaM2": 1583,
+          "covered": 1
+        },
+        {
+          "osm": "way/591847280",
+          "id": 35184963936112,
+          "areaM2": 1506,
+          "covered": 1
+        },
+        {
+          "osm": "way/591825155",
+          "id": 35184963913987,
+          "areaM2": 1245,
+          "covered": 1
+        },
+        {
+          "osm": "way/591854705",
+          "id": 35184963943537,
+          "areaM2": 842,
+          "covered": 1
+        },
+        {
+          "osm": "way/591836848",
+          "id": 35184963925680,
+          "areaM2": 767,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8337637",
+          "id": 52776566470885,
+          "areaM2": 720,
+          "covered": 1
+        },
+        {
+          "osm": "way/591851595",
+          "id": 35184963940427,
+          "areaM2": 535,
+          "covered": 1
+        },
+        {
+          "osm": "way/591709121",
+          "id": 35184963797953,
+          "areaM2": 403,
+          "covered": 1
+        },
+        {
+          "osm": "way/591850552",
+          "id": 35184963939384,
+          "areaM2": 399,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.3,
+      "gapP95": -2.13,
+      "gapMax": 10.65,
+      "zeroMin": -0.22,
+      "zeroP50": 0.1,
+      "zeroMax": 0.37,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1599.37,
+      "groundAtAnchor": 1599.37,
+      "gapP50": -2.3,
+      "gapMax": 10.68,
+      "zeroMin": -0.09,
+      "zeroP50": 0.1,
+      "zeroMax": 0.78,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The model plan lies on way 315707015 with an overlap of 0.98 and 0.2 m between the centers; every mapped part is replaced and no generic building is left inside. Terrain runs from 0.22 m above to 0.37 m below level 0, foundations go 2 m deeper. The only raised rim is the bridge tower, which really stands on legs over the passage."
+}

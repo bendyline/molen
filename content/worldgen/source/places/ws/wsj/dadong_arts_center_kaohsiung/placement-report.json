@@ -1,0 +1,102 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dadong_arts_center_kaohsiung",
+  "inputHash": "sha256:39ed6d12aafabb17501da30146228393d93727ce2b31d6f21fa40969ee01c4aa",
+  "sourceHash": "sha256:dae575f72b3dee0195b02d6901dbf3764561166850ebb48709164880b72e572a",
+  "runtimeHash": "sha256:eb0a3875a55bf637c58e7832f46132f00e4c10483aaa93a0408a54e6026999f7",
+  "placementHash": "sha256:76f78bc5fe87335ee3b245d2fa871df403a1d8342a51a77b9eaf6f3d739e5f9b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "dadong.arts.center.kaohsiung",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dadong.arts.center.kaohsiung",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 169.4,
+    "baseElevation": 13.2,
+    "groundAtAnchor": 15.59,
+    "siteGrades": [],
+    "planM2": 14250,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.933,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/850867264",
+          "id": 35185222956096,
+          "areaM2": 5563,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/204522557",
+          "id": 35184576611389,
+          "areaM2": 3351,
+          "covered": 1
+        },
+        {
+          "osm": "way/204522558",
+          "id": 35184576611390,
+          "areaM2": 3095,
+          "covered": 1
+        },
+        {
+          "osm": "way/204522559",
+          "id": 35184576611391,
+          "areaM2": 2066,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184709101206,
+        "osm": "way/337012374",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 109
+      },
+      {
+        "id": 35184709101206,
+        "osm": "way/337012374",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 30
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.7,
+      "gapP95": -1.63,
+      "gapMax": -0.44,
+      "zeroMin": -7.77,
+      "zeroP50": -4,
+      "zeroMax": 2.69,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.2,
+      "groundAtAnchor": 15.94,
+      "gapP50": -9.09,
+      "gapMax": -0.86,
+      "zeroMin": -7.99,
+      "zeroP50": -4.2,
+      "zeroMax": 1.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Needs a site grade at 13.2 m. The plan matches the mapped pavilions and roof with an overlap of 0.933, and no generic building is left inside; footway 337012374 runs under the roof as it does in reality. Laser points give 13.1 to 13.3 m in the court, 12.7 m at the street and 12.1 m in the south, but the open terrain follows roofs and trees from 8 to 21 m, so part of the level court lies below it."
+}

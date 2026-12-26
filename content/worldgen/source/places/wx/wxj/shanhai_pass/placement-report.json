@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.shanhai_pass",
-  "inputHash": "sha256:b25bc98785bab2fee4b31dfd177f50241603a802dedf2ba55ab1b7f469c5272e",
-  "placementHash": "sha256:55351e761c44926f2e556587e51c254881dfc15220a7ae300e0dec1fe444c7a4",
+  "inputHash": "sha256:3797fa853f21b95dd8a767f566f32654df246e98ed45621c0b18e7cbb6f4dd50",
+  "sourceHash": "sha256:c871108e5be14e468103d45a29c3e13025444131cfe882f3f98c6f9220b596f2",
+  "runtimeHash": "sha256:5e7d79452ae443352ee236eb091c2ef65b1f3bc518bfd03859374977339f0b0f",
+  "placementHash": "sha256:b0ff6bd9852963c6745084503ca0b9f94d5e913cdfcafbe5c3ea43aa7d131de0",
   "entry": {
     "id": "shanhai.pass",
     "title": "Shanhai Pass",
@@ -19,6 +21,65 @@
       "wikidata": "Q1048381",
       "maxDistance": 80
     },
+    "buildingCutout": {
+      "outline": [
+        [
+          -38.6,
+          -4.6
+        ],
+        [
+          -22.8,
+          -4.6
+        ],
+        [
+          -22.8,
+          -15.4
+        ],
+        [
+          22.8,
+          -15.4
+        ],
+        [
+          22.8,
+          -0.6
+        ],
+        [
+          38.6,
+          -0.6
+        ],
+        [
+          38.6,
+          14.8
+        ],
+        [
+          22.8,
+          14.8
+        ],
+        [
+          22.8,
+          15.9
+        ],
+        [
+          -22.8,
+          15.9
+        ],
+        [
+          -22.8,
+          14.8
+        ],
+        [
+          -38.6,
+          14.8
+        ]
+      ],
+      "basis": "The Zhendong Gate block and the two short stretches of city wall beside it, over the full width of the mapped wall, as far as the model shows them. The mapped city wall (relation 11256288) is a closed ring of 4.9 km round the old town; the rest of it is not modeled and stays."
+    },
+    "bounds": [
+      119.753351,
+      40.009073,
+      119.754232,
+      40.009665
+    ],
     "replaceFootprint": false,
     "terrainReference": {
       "anchor": [
@@ -33,5 +94,94 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=119.7526,40.0086,119.7549,40.0101",
     "note": "Fresh named way414001373 v6 agrees with every retained outline vertex within0.000664 m. It has no exact Wikidata tag: Q1048381 identifies the broader pass; this model covers Zhendong Gate only. Anchor[119.753742,40.009332], heading2.5025517303973333: native +X northwest306.614348 degrees along the long gate face, +Z northeast36.614348 degrees toward the outward east side. West town-facing gallery and plaque are -Z. Primary operator photos sign the asymmetrical faces. Retained16641-value2 m terrain grid uses decoded working datum26 m;3.659135 m raster pixel interval is not verified native resolution or survey accuracy. Architecture rises0.12 m above maximum occupied retained grade, buried foundation ends at-3.793 m. Host ground remains inside the real5.8 m wide/7.5 m high portal. No ground opening or whole-city plinth. Ground underneath buildings may be contaminated; datum/vintage unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shanhai.pass",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shanhai.pass",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 143.4,
+    "baseElevation": 25.94,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 25.94,
+    "siteGrades": [],
+    "planM2": 1746,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.635,
+      "modelOutsideMapped": 0.36,
+      "centroidOffsetM": 2,
+      "buildings": [
+        {
+          "osm": "relation/11256288",
+          "id": 52776569389536,
+          "areaM2": 3193,
+          "covered": 0.46
+        },
+        {
+          "osm": "way/414001373",
+          "id": 35184786090205,
+          "areaM2": 1125,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184786103647,
+        "osm": "way/414014815",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 103
+      },
+      {
+        "id": 35185783672570,
+        "osm": "way/1411583738",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 27
+      },
+      {
+        "id": 35185783672571,
+        "osm": "way/1411583739",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 27
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.27,
+      "gapP95": -1.51,
+      "gapMax": -1.15,
+      "zeroMin": -0.07,
+      "zeroP50": 0.52,
+      "zeroMax": 2.64,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 26,
+      "groundAtAnchor": 26,
+      "gapP50": -3.35,
+      "gapMax": -2,
+      "zeroMin": 0,
+      "zeroP50": 0.44,
+      "zeroMax": 1.8,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "A building cutout takes the place of the simple setting. The gate itself (way 414001373, 1,125 m2) is what the model shows, but the mapped city wall (relation 11256288) runs through the gate as one building, a ring of 4.9 km round the old town, and the setting would have taken away all of it. The cutout covers the gate block and the wall as far as the model's own wall ends reach, 38.6 m to each side of the middle, over the full mapped width; from there the mapped wall goes on. The modeled wall is 8 to 9 m thick against about 14 m on the map, so a step remains at both joints. The gate lies on its mapped outline with a centre offset of 2 m, which comes from the wall ends. The gate meets the ground everywhere: the ground is level with it on the outer side and in the northwest, 0.4 to 2.6 m under it on the town side, where the foundation, which reaches 3.8 m down, shows as masonry. The passage has no floor of its own; the terrain runs through it and lies 0.7 to 1 m lower at the town end."
 }

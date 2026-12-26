@@ -13,7 +13,7 @@ const C={
  stone:rgb('bdad93'),stoneLight:rgb('c5b69e'),stoneDark:rgb('a5967f'),course:rgb('a99b85'),
  podium:rgb('938d81'),sideGlass:rgb('47616b'),lightGlass:rgb('63858e'),veil:rgb('4b5558'),
  frame:rgb('394446'),black:rgb('252d2c'),pave:rgb('a7a39b'),tread:rgb('b8b3aa'),
- wood:rgb('a48d73'),lightWood:rgb('b29a7c'),lowGreen:rgb('788268'),bronze:rgb('766855'),
+ wood:rgb('a48d73'),lightWood:rgb('b29a7c'),lowGreen:rgb('788268'),bronze:rgb('766855'),rail:rgb('c9c4b6'),
 };
 const {shell,entry,roof}=fit;
 const pos=([x,z],y)=>[x,y,z];
@@ -122,7 +122,7 @@ function upper(out,level){
 }
 
 function glazedFoyer(out,level){
- const {gapStart:x0,gapEnd:x1,recess,ceiling,sill,toe,frontProfile}=entry;
+ const {gapStart:x0,gapEnd:x1,recess,ceiling,sill}=entry;
  const f=facade([0,recess],[1,0]);
  fbox(out,'concrete',f,x0,x1,-5.3,sill,-.32,-.002,C.podium);
  const n=level>0?9:5;
@@ -139,14 +139,47 @@ function glazedFoyer(out,level){
   const x=mix(x0+.31,x1-.28,i/6);
   fbox(out,'paving',entryLine,x-.04,x+.04,ceiling-.27,ceiling-.22,-4.81,.10,C.tread);
  }
- for(let j=1;j<frontProfile.length;j++){
-  const [a,ay]=frontProfile[j-1],[b,by]=frontProfile[j];
-  const p=[a,ay,toe],q=[b,by,toe],r=[b,sill,recess],s=[a,sill,recess];
-  tri(out,'paving',p,q,r,C.tread);
-  tri(out,'paving',p,r,s,C.tread);
-  quad4(out,'paving',[a,ay-.31,toe],[b,by-.31,toe],q,p,C.pave);
-  if(j===1)quad4(out,'concrete',[a,-5.4,recess],[a,-5.4,toe],p,s,C.podium);
-  if(j===frontProfile.length-1)quad4(out,'concrete',[b,-5.4,toe],[b,-5.4,recess],r,q,C.podium);
+ forecourt(out,level);
+}
+
+/** The public walkway along the entrance: paving at the sill, walls down to Roe Street, steel rail. */
+function forecourt(out,level){
+ const {gapStart:x0,gapEnd:x1,recess,sill:y,west}=entry;
+ const {toe,end:x2,bottom,bridgeStart,bridgeEnd,railStart}=entry.forecourt;
+ const deck=(a,b,c,d)=>quad4(out,'paving',[a,y,d],[b,y,d],[b,y,c],[a,y,c],C.tread);
+ deck(x0,x1,recess,toe);
+ deck(x1,x2,west,toe);
+ const inner=shell.base.p[0][0];
+ const walls=[[[x0,west],[x0,toe]],[[x0,toe],[x2,toe]],[[x2,toe],[x2,west]],[[x2,west],[inner,west]]];
+ for(const [i,[a,b]] of walls.entries()){
+  quad4(out,'concrete',pos(a,bottom),pos(b,bottom),pos(b,y),pos(a,y),C.podium);
+  const f=wallFace(a,b);
+  plate(out,'paving',f,0,f.length,y-.31,y,.012,C.pave);
+  if(i)faceCoursing(out,f,bottom,y-.31,i,level);
+ }
+ if(level>1){
+  // Darker paving band along the walkway, as photographed.
+  const c=(bridgeStart+bridgeEnd)/2;
+  quad4(out,'paving',[x0,y+.006,c+.9],[x2,y+.006,c+.9],[x2,y+.006,c-.9],[x0,y+.006,c-.9],C.pave);
+ }
+ if(!level)return;
+ const rails=[[[railStart,toe-.1],[x2-.1,toe-.1]],[[x2-.1,toe-.1],[x2-.1,bridgeEnd]],
+  [[x2-.1,bridgeStart],[x2-.1,west+.1]],[[x2-.1,west+.1],[inner,west+.1]]];
+ for(const [a,b] of rails){
+  const f=wallFace(a,b),l=f.length,n=Math.max(1,Math.round(l/2));
+  fbox(out,'metal',f,0,l,y+1.0,y+1.07,-.035,.035,C.rail,{bottom:true});
+  fbox(out,'metal',f,0,l,y+.12,y+.16,-.02,.02,C.rail,{bottom:true});
+  for(let i=0;i<=n;i++){
+   const u=mix(.03,l-.03,i/n);
+   fbox(out,'metal',f,u-.03,u+.03,y,y+1.0,-.03,.03,C.rail);
+  }
+  if(level<2)continue;
+  const m=Math.round(l/(level>2?.14:.28));
+  for(let i=1;i<m;i++){
+   const u=l*i/m,w=.011;
+   plate(out,'metal',f,u-w,u+w,y+.16,y+1.0,.004,C.rail);
+   quad4(out,'metal',f.P(u+w,y+.16,-.004),f.P(u-w,y+.16,-.004),f.P(u-w,y+1.0,-.004),f.P(u+w,y+1.0,-.004),C.rail);
+  }
  }
 }
 

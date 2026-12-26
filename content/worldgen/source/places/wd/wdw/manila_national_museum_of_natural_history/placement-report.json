@@ -1,0 +1,112 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.manila_national_museum_of_natural_history",
+  "inputHash": "sha256:45417c5579d0b9c0a350c83ba65bab84705ec84cb1cbb73255f39ba5d5601e0f",
+  "sourceHash": "sha256:b830732159a88400dd3b5a0934875acf8f9e9b0ca59b0a72e4d7b8d6410741ee",
+  "runtimeHash": "sha256:e2ff359c902bc0025edc4918795308753dd8ba952065ef3bf1b0de489b91227e",
+  "placementHash": "sha256:e799e9cfd4c6450c8526757610c43ede061dc1cf4f49fd20d97c0c35f580ab06",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "manila.national.museum.natural.history",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "manila.national.museum.natural.history",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -143.1,
+    "baseElevation": 11.2,
+    "groundAtAnchor": 11.1,
+    "siteGrades": [
+      "Manila National Museum of Natural History Agrifina stair apron",
+      "Manila National Museum of Natural History enclosed courtyard"
+    ],
+    "planM2": 5640,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.873,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 3.6,
+      "buildings": [
+        {
+          "osm": "relation/4654295",
+          "id": 52776562787543,
+          "areaM2": 4935,
+          "covered": 1
+        },
+        {
+          "osm": "way/795990980",
+          "id": 35185168079812,
+          "areaM2": 1279,
+          "covered": 1
+        },
+        {
+          "osm": "way/1452030625",
+          "id": 35185824119457,
+          "areaM2": 381,
+          "covered": 0.1
+        },
+        {
+          "osm": "way/795990979",
+          "id": 35185168079811,
+          "areaM2": 437,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185440178301,
+        "osm": "way/1068089469",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35184691013580,
+        "osm": "way/318924748",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35184400877262,
+        "osm": "way/28788430",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.29,
+      "gapP95": 0.22,
+      "gapMax": 0.24,
+      "zeroMin": -4.52,
+      "zeroP50": 0.01,
+      "zeroMax": 3.72,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.2,
+      "groundAtAnchor": 11.1,
+      "gapP50": -6.28,
+      "gapMax": 0.24,
+      "zeroMin": -3.98,
+      "zeroP50": 0.02,
+      "zeroMax": 3.96,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Needs a site grade at the level of the front paving, 11.2 m. The model covers relation 4654295 and the canopy way 795990980 completely, no generic building stays inside, and nothing floats. The two mapped step ways run up the real stairs, and service way 28788430 ends in the Kalaw entrance block. The open terrain is wrong beside the graded forecourt: it rises 3 m at the Kalaw side, up to 4.5 m at the rear, and falls up to 3.7 m along the southeast wall, while photographs show level ground at the front and at the Kalaw entrance, whose arch of 3.45 m is now mostly buried."
+}

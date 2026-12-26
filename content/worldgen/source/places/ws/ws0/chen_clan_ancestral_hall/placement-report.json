@@ -1,0 +1,93 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chen_clan_ancestral_hall",
+  "inputHash": "sha256:c5bcffb1b67e4450458596001f783cdf323715255840908b0d4042e0ca29fc0d",
+  "sourceHash": "sha256:342d29744c0daff19c07fb529ce214c3cc49e8551dcd6666f4f0164b7d70e6b0",
+  "runtimeHash": "sha256:d9f1b85d1d7dac38a73d1836fa46f775d3eb7c2ae0505cfafefb5131b5f98f52",
+  "placementHash": "sha256:03286a7fc646311325f55d24b811b47857cb787735b064b1aba06a60b7c47188",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "chen-clan-ancestral-hall",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chen-clan-ancestral-hall",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -9.1,
+    "baseElevation": 4.71,
+    "groundAtAnchor": 3.54,
+    "siteGrades": [],
+    "planM2": 5114,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.886,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/682114503",
+          "id": 35185054203335,
+          "areaM2": 1059,
+          "covered": 1
+        },
+        {
+          "osm": "way/682114504",
+          "id": 35185054203336,
+          "areaM2": 1048,
+          "covered": 1
+        },
+        {
+          "osm": "way/682114505",
+          "id": 35185054203337,
+          "areaM2": 969,
+          "covered": 1
+        },
+        {
+          "osm": "way/682114506",
+          "id": 35185054203338,
+          "areaM2": 765,
+          "covered": 1
+        },
+        {
+          "osm": "way/682114507",
+          "id": 35185054203339,
+          "areaM2": 691,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 1.01,
+      "gapP95": 3.48,
+      "gapMax": 4.69,
+      "zeroMin": -3.5,
+      "zeroP50": 1.19,
+      "zeroMax": 4.91,
+      "floatingRimShare": 0.59
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.92,
+      "groundAtAnchor": 4.09,
+      "gapP50": 1.8,
+      "gapMax": 5.7,
+      "zeroMin": -2.49,
+      "zeroP50": 2,
+      "zeroMax": 5.92,
+      "floatingRimShare": 0.66
+    }
+  },
+  "notes": "The setting takes away the five mapped ranges of the compound (ways 682114503 to 682114507, together about 4,500 m2). Each has its hall or side wing in the model at the same place, the overlap is 0.886 with a centre offset of 0.3 m, and the open courts between them stay open. The low links across the courts are not mapped. No building beside the compound is touched. Pending because the drawn ground falls from southwest to northeast across a compound that is level in reality: it covers the foot of the western wing by up to 3.3 m and lies up to 4.8 m under the base at the northern range, so more than half of the walls hang in the air, by 4.7 m at most and by 5.7 m on the regional terrain. The base of 4.7 m comes from the approach in front of the main door and is a fair level for the whole compound."
+}

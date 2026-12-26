@@ -94,6 +94,50 @@
     "The boarding canopy and platforms are simplified; the pier-end deck, piles and railings stand in for the platform the wheel occupies beyond the mapped Pier 57 shed. Deck top is 0.25 m above the anchor ground, which is the pier deck level in the explorer elevation.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/a11_seattle_great_wheel/models/generate-seattle-great-wheel.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15,
+            "metallic": 0.3
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.3
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.55
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },

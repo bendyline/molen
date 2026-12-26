@@ -9,22 +9,22 @@
     "longitude": 28.85401,
     "latitude": 40.9886
   },
-  "visualBrief": "A tapered-footprint spherical steel shell with six projecting rib ends, pale concrete banding and blue-gray curved glazing over the east and west stairs.",
+  "visualBrief": "A low gray spherical shell cut by two flat sides, tapering to a nose in the north. Six rib ends come down over curved arrival fronts with bands of blue-green glass, pale panels and a dark fascia. Heavy twin piers with corbelled heads frame a raised porch with four flights of stairs on each side.",
   "size": [
-    179.42400360107422,
-    31.550000429153442,
-    119.812744140625
+    180.3499984741211,
+    43.298659324645996,
+    137.5584259033203
   ],
   "actualBounds": {
     "min": [
-      -89.60800170898438,
-      -3.950000047683716,
-      -60.983333587646484
+      -90.3499984741211,
+      -4.199999809265137,
+      -69.12777709960938
     ],
     "max": [
-      89.81600189208984,
-      27.600000381469727,
-      58.829410552978516
+      90,
+      39.09865951538086,
+      68.43064880371094
     ]
   },
   "nativeAxes": {
@@ -38,7 +38,9 @@
       112
     ],
     "structuralTwinColumnPairs": 6,
-    "approximateHeightFromExteriorMeters": 27.6
+    "sideColumnMeters": 18.26,
+    "middleColumnMeters": 23.5,
+    "approximateHeightFromExteriorMeters": 39.1
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -84,16 +86,32 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The signed entrances, roof silhouette and visible supports are medium-fi reconstructions. Roof height and minor details remain exterior estimates.",
-    "The model covers the arena and immediate stairs. Separately mapped neighboring facilities retain their own geometry."
+    "Heights are read from one open photograph of the west front with a camera solved from the mapped rib ends. They are good to about one meter at the front and about two to three meters at the top of the shell.",
+    "Only the west side is shown by an open photograph. The east front repeats it between its own mapped ribs; the nose, the south end and the east wings are plain.",
+    "The lettering on the fascia, the mesh screens on the corner wings and the planting between the stairs are left out.",
+    "The model covers the arena and its stairs. Separately mapped neighboring facilities keep their own geometry."
   ],
   "qaCameras": [
     {
+      "name": "west-entrance",
+      "position": [
+        -61,
+        2.2,
+        -130
+      ],
+      "lookAt": [
+        -22,
+        14,
+        -52
+      ],
+      "fov": 56
+    },
+    {
       "name": "atakoy-oblique",
       "position": [
-        100,
-        62,
-        153
+        110,
+        70,
+        160
       ],
       "lookAt": [
         0,
@@ -103,25 +121,25 @@
       "fov": 47
     },
     {
-      "name": "east-forecourt",
+      "name": "west-pier-and-stairs",
       "position": [
-        11,
+        -72,
         9,
-        120
+        -104
       ],
       "lookAt": [
-        0,
+        -34,
         12,
-        39
+        -52
       ],
-      "fov": 55
+      "fov": 54
     },
     {
       "name": "roof-and-tail",
       "position": [
-        116,
-        123,
-        -134
+        120,
+        105,
+        -140
       ],
       "lookAt": [
         0,
@@ -157,8 +175,8 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Blue-gray arena glazing",
-        "roughness": 0.45,
+        "name": "Blue-green arena glazing",
+        "roughness": 0.35,
         "metallic": 0.13
       }
     },
@@ -186,8 +204,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-gray arena glazing",
-            "roughness": 0.45,
+            "name": "Blue-green arena glazing",
+            "roughness": 0.35,
             "metallic": 0.13
           }
         },
@@ -216,8 +234,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-gray arena glazing",
-            "roughness": 0.45,
+            "name": "Blue-green arena glazing",
+            "roughness": 0.35,
             "metallic": 0.13
           }
         },
@@ -229,10 +247,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 11198,
-    "vertices": 22686,
+    "triangles": 11514,
+    "vertices": 23120,
     "materials": 4,
-    "bytes": 953884,
-    "sha256": "sha256:72cfd7b24129d8368f130e2d9c2c7ba7dc508aead58d4927f6a6850a5c3f71c7"
+    "bytes": 973284,
+    "sha256": "sha256:3af78019a5cfe91c3ed5b15034e04d6a31a52a6edceb5445346765927b484543"
   }
 }

@@ -2,61 +2,120 @@
   "id": "skolkovo_hypercube",
   "title": "Skolkovo Hypercube",
   "category": "office",
-  "visualBrief": "A seven-storey concrete and smoke-blue glass cube inside a replaceable stainless-steel media veil. The south solar bank, visible circulation and multicolored dichroic entry glazing give each layer a distinct role.",
+  "visualBrief": "A seven-storey cube in a veil of steel mesh. Behind the mesh run open walkways on every floor and walls of white panels and tall windows; dark solar panels cover the top of the south side, and dichroic glass in yellow, red, cyan and blue wraps the corners of the ground floor.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X along the entrance face",
-    "front": "+Z toward the modeled entrance and visible staircase",
-    "origin": "Ground at center of the broad cubic frame"
+    "longitudinal": "+X east",
+    "front": "+Z south toward the pond, the side with the solar panels",
+    "origin": "Ground at the center of the mapped outline"
   },
   "facts": {
     "floors": 7,
     "supplierBuildingAreaSquareMeters": 6630,
-    "meshAreaSquareMetersApprox": 3200,
-    "mediaAreaSquareMeters": 415,
     "completionYear": 2012,
-    "mappedOuterEnvelopeMeters": [30.797, 31.299],
+    "mappedOuterEnvelopeMeters": [
+      30.797,
+      31.299
+    ],
     "buildingHeightMeters": 31.57,
-    "stairHeadHeightMeters": 32.76
+    "stairHeadHeightMeters": 32.76,
+    "measuredWalkwayDepthMeters": 1.65,
+    "measuredStoreyHeightMeters": 4.2,
+    "modelTopWithMastsMeters": 34.1
   },
   "geographic": {
     "status": "preview",
-    "anchor": [37.355913519859314, 55.69657279094803],
+    "anchor": [
+      37.355913519859314,
+      55.69657279094803
+    ],
     "heading": 0.005464426535387949,
-    "elevation": 178.85,
+    "elevation": 179.1,
     "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
-    "note": "The retained OpenStreetMap exterior ring (Protomaps z15 building footprint) fixes the placement. The south facade faces the pond and its solar bank. The documented paved surrounds register to the retained west entrance."
+    "source": "https://www.openstreetmap.org/way/226770789",
+    "note": "The mapped outline fixes the place and the axes. The side with the solar panels faces south to the pond; the main entrances are on the west and the east."
   },
   "limitations": [
-    "The replaceable stainless veil uses transparent fields and fine modelled outer bars. Screen content, interior galleries and live angle-dependent dichroic behavior are simplified.",
-    "Building and roof-stairhead heights follow the published technical board. Relative threshold levels follow the observed shallow paved approach and use a local viewer datum."
+    "Storey heights and the depth of the walkways come from one photograph of the south side solved on the mapped width, and were stretched by 3.6 percent to the published height of 31.57 m.",
+    "The north wall of the upper storeys follows the pattern of the south wall.",
+    "The dichroic glass changes its color with light and viewing angle; the model keeps fixed colors for each pane. The tracks on the mesh of the east side are drawn in kind, not line by line.",
+    "Number and place of radio masts and roof units are approximate. The roof itself is not shown by any open photograph."
   ],
-  "documents": ["geometry-review.md", "preview.png", "native-placement-review.json"],
+  "documents": [
+    "geometry-review.md",
+    "preview.png",
+    "native-placement-review.json"
+  ],
   "preview": {
-    "position": [43, 34, 58],
-    "lookAt": [0, 15, 1],
-    "fov": 37
+    "position": [
+      40,
+      16,
+      62
+    ],
+    "lookAt": [
+      0,
+      14,
+      0
+    ],
+    "fov": 36
   },
   "cameras": [
     {
-      "name": "south-pond-and-solar-bank",
-      "position": [29, 6, 67],
-      "lookAt": [0, 15, 0],
+      "name": "south-from-the-lawn",
+      "position": [
+        9.7,
+        1.9,
+        62
+      ],
+      "lookAt": [
+        -1,
+        13,
+        15
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-entrance",
+      "position": [
+        -52,
+        2,
+        -14
+      ],
+      "lookAt": [
+        0,
+        13.5,
+        1
+      ],
       "fov": 44
     },
     {
-      "name": "west-dichroic-entry",
-      "position": [-31, 2.15, 6],
-      "lookAt": [1, 6, 6],
-      "fov": 52
+      "name": "east-side-tracks",
+      "position": [
+        47,
+        2.2,
+        27
+      ],
+      "lookAt": [
+        8,
+        13,
+        0
+      ],
+      "fov": 46
     },
     {
-      "name": "roof-and-mesh",
-      "position": [-43, 62, -53],
-      "lookAt": [0, 16, 0],
-      "fov": 48
+      "name": "roof-from-the-northwest",
+      "position": [
+        -46,
+        60,
+        -44
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 44
     }
   ]
 }

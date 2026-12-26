@@ -12,68 +12,88 @@
   },
   "sourceFacts": {
     "opened": 1935,
-    "architect": "Hendrik Petrus Berlage"
+    "mappedLengthMeters": 141,
+    "mappedWidthMeters": 114,
+    "surveyedTopMeters": 16.7,
+    "surveyedGalleryRidgeMeters": 13.6,
+    "architect": "H. P. Berlage"
   },
-  "visualBrief": "Cubist volumes of honey-yellow brick with bronze window rhythms. Low glazed roof galleries, taller central blocks and copper-colored edges. Long covered public approach between paired pools.",
+  "visualBrief": "Yellow slim-brick blocks with black plinths and green copper edges step up to a mass lettered MUSEUM. Long glazed ridge roofs on slate skirts cover the galleries round a glass-roofed court. A low glazed gallery crosses between the two ponds to the street.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The trial front points southwest toward Stadhouderslaan and the long covered entry walk between two shallow pools.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z, the pond front toward Stadhouderslaan, west-southwest",
+    "origin": "Centre of the gallery ranges at garden level"
   },
   "referencePages": [
-    "https://www.kunstmuseum.nl/en/museum/our-story/museum-building",
-    "https://www.kunstmuseum.nl/en/collection/gemeentemuseum-den-haag",
-    "https://commons.wikimedia.org/wiki/File:Gemeentemuseum.Den_Haag.jpg",
-    "https://whc.unesco.org/en/statesparties/nl",
-    "https://commons.wikimedia.org/wiki/Category:Building_of_the_Kunstmuseum_Den_Haag",
-    "https://whc.unesco.org/en/statesparties/nl"
+    "https://commons.wikimedia.org/wiki/File:Gemeente_museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-07-18_Kunstmuseum_Den_Haag_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-07-18_Kunstmuseum_Den_Haag_07.jpg",
+    "https://www.openstreetmap.org/way/615840702",
+    "https://www.ahn.nl/",
+    "https://nl.wikipedia.org/wiki/Kunstmuseum_Den_Haag"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "limitations": [
-    "The exterior lattice and module proportions follow the museum documentation. Exact lot boundaries, paired pool depth and real terrain are provisional."
+    "Garden and rear fronts take their openings from the pond front, because no open photograph of them was found.",
+    "Bricks are drawn as a surface; the patterned brick panels under the studio windows are plain blocks.",
+    "The museum wing of 1963, now the photography museum, and the glazed link to it stay with the map, and so do both ponds."
   ],
   "qaCameras": [
     {
-      "name": "arrival, pools and gallery masses",
+      "name": "entrance-group-across-the-pond",
       "position": [
-        116,
-        68,
-        134
+        104,
+        9,
+        86
       ],
       "lookAt": [
-        0,
-        14,
-        0
+        52,
+        6,
+        30
       ],
-      "fov": 41
+      "fov": 42
     },
     {
-      "name": "gallery roof caps",
+      "name": "pond-front-and-gallery-roofs",
       "position": [
-        -95,
-        63,
-        -105
+        22,
+        3,
+        98
+      ],
+      "lookAt": [
+        -8,
+        6,
+        30
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roofs-from-the-street-side",
+      "position": [
+        118,
+        64,
+        124
+      ],
+      "lookAt": [
+        8,
+        4,
+        6
+      ],
+      "fov": 40
+    },
+    {
+      "name": "garden-and-rear-wing",
+      "position": [
+        -104,
+        46,
+        -112
       ],
       "lookAt": [
         0,
-        14,
-        0
+        5,
+        -8
       ],
       "fov": 44
-    },
-    {
-      "name": "passage and bronze entrance",
-      "position": [
-        16,
-        12,
-        87
-      ],
-      "lookAt": [
-        0,
-        7,
-        23
-      ],
-      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -89,67 +109,124 @@
           "brick": {
             "graph": "brick_longformat",
             "slot": "wall",
-            "roughness": 0.89,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "concrete_plain",
-            "slot": "roof",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "stone": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
             "roughness": 0.88,
             "metallic": 0
           },
-          "trim": {
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "copper": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.69,
-            "metallic": 0.12
+            "roughness": 0.74,
+            "metallic": 0.06
+          },
+          "slate": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "window": {
             "localRef": "palette:#ffffff",
-            "name": "bronze-framed exterior glazing",
+            "name": "steel-framed windows",
             "slot": "window",
-            "roughness": 0.4,
-            "metallic": 0.08
-          },
-          "pool": {
-            "localRef": "palette:#94aeae",
-            "name": "shallow reflecting basin surface",
-            "slot": "foundation",
-            "roughness": 0.23,
-            "metallic": 0.24
-          },
-          "sky": {
-            "localRef": "palette:#d7dce0",
-            "name": "glazed gallery roof caps",
-            "slot": "roof",
             "roughness": 0.32,
-            "metallic": 0.13
+            "metallic": 0.05
+          },
+          "skylight": {
+            "localRef": "palette:#ffffff",
+            "name": "glazed gallery roofs",
+            "slot": "roof",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
+      }
+    },
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "plinth": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.72,
+        "metallic": 0
+      },
+      "copper": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.74,
+        "metallic": 0.06
+      },
+      "slate": {
+        "graph": "slate",
+        "slot": "roof",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "deck": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.62,
+        "metallic": 0.1
+      },
+      "window": {
+        "localRef": "palette:#ffffff",
+        "name": "steel-framed windows",
+        "slot": "window",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "skylight": {
+        "localRef": "palette:#ffffff",
+        "name": "glazed gallery roofs",
+        "slot": "roof",
+        "roughness": 0.3,
+        "metallic": 0.05
       }
     }
   },
   "size": [
-    119.55999755859375,
-    19.579999923706055,
-    112
+    114.23112487792969,
+    18.8439998626709,
+    142.82000350952148
   ],
   "actualBounds": {
     "min": [
-      -58.459999084472656,
-      0,
-      -44
+      -39.71112823486328,
+      -2,
+      -63.02000045776367
     ],
     "max": [
-      61.099998474121094,
-      19.579999923706055,
-      68
+      74.5199966430664,
+      16.8439998626709,
+      79.80000305175781
     ]
   },
   "sharedSurfaces": [
@@ -164,21 +241,37 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2824,
-    "vertices": 5648,
+    "triangles": 10622,
+    "vertices": 21346,
     "materials": 7,
-    "bytes": 241176,
-    "sha256": "sha256:b9999a807004a5002e1876ace904d87cfca55f3f09997ed85d7a2566d965cda9"
+    "bytes": 899980,
+    "sha256": "sha256:eaaa229a31853d0afd299b18215fc93d008b00bf1e1cafc6f0fb17aa92c92864"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      4.28065,
+      52.089887
+    ],
+    "heading": -1.2462,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/615840702",
+    "note": "The walls of way 615840702 give the heading. +Z points along the entrance gallery, which the way carries between the ponds to Stadhouderslaan."
   }
 }

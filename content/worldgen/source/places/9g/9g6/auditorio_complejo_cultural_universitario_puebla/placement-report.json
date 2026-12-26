@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.auditorio_complejo_cultural_universitario_puebla",
+  "inputHash": "sha256:7c2c336d2ebd4e5d872e6558ace98f169932a27a9919e8b7dcded35cf1760593",
+  "sourceHash": "sha256:ab7b18fb3aced7311f02cc2f9c5a914dc1bcdf6c6dafd1d3c338fe4dcb675bda",
+  "runtimeHash": "sha256:17d3e05c826a89443d3f0ca658655eebf0b19eb519d1d01c5ba56515deaba869",
+  "placementHash": "sha256:b73365686d9183f75be9dac49f6b6653913d9c0ab949a4ef2c48df8a2c16b666",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "auditorio.complejo.cultural.universitario.puebla",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "auditorio.complejo.cultural.universitario.puebla",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 135.2,
+    "baseElevation": 2105.33,
+    "groundAtAnchor": 2105.34,
+    "siteGrades": [],
+    "planM2": 7857,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.997,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/422894053",
+          "id": 35184794982885,
+          "areaM2": 7836,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.63,
+      "gapP95": -0.59,
+      "gapMax": -0.58,
+      "zeroMin": -0.54,
+      "zeroP50": -0.13,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2105.33,
+      "groundAtAnchor": 2105.48,
+      "gapP50": -0.72,
+      "gapMax": -0.45,
+      "zeroMin": -0.95,
+      "zeroP50": -0.16,
+      "zeroMax": 0.46,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model lies on the outline of way 422894053, which it replaces, with an overlap of 0.997 and no offset. No street or path runs through it and no generic building is left inside. The foundation goes at least 0.45 m into the ground on both terrains, and the stair faces the plaza on the north-east."
+}

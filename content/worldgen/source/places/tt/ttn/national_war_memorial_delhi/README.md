@@ -1,7 +1,7 @@
 # National War Memorial, New Delhi
 
-A sandstone obelisk marks the center of a sunken court. Six galleries and eight pairs of curved granite walls surround it. A green ring with evenly spaced trees follows the outer promenade.
+A red obelisk with the national emblem stands in the middle of a sunken round court. A wide stair leads down to the court from the west, and an open gallery under a planted roof rings the rest of it. Outside, two rings of low walls carry rows of red granite name tablets on their outer faces. Lawns, a promenade and a ring of trees follow.
 
-The memorial grounds sit east of India Gate. The public architect and operator records guide the plan and establish the 15.5 m obelisk height. The approved preview uses a bounded opening and localized terrain grades to reveal the sunken court and join the western walkway to the existing plaza. The exact absolute height and small level changes remain estimates.
+The memorial grounds sit east of India Gate. Walls, paths, stair and lawns follow OpenStreetMap; the obelisk is 15.5 m high by published figures. The depth of the court and the heights of the gallery and the walls are estimates.
 
-Rebuild with `node content/worldgen/source/places/tt/ttn/national_war_memorial_delhi/models/generate.mjs`, or add `--check` for a byte comparison. Use `--ids=national_war_memorial_delhi` with the structure import and detail-level tools. [Research sources](reference-rights/sources.json) · [Native review](native-placement-review.json) · [Map controls](map-frame.json)
+Rebuild with `node content/worldgen/source/places/tt/ttn/national_war_memorial_delhi/models/generate.mjs`, or add `--check` for a byte comparison. Use `--ids=national_war_memorial_delhi` with the structure import and detail-level tools. [Exterior review](reference-rights/open-review.md) · [Research sources](reference-rights/sources.json) · [Earlier native review](native-placement-review.json) · [Map controls](map-frame.json)

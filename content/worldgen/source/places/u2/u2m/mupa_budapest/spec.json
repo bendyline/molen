@@ -9,35 +9,34 @@
     "longitude": 19.07164,
     "latitude": 47.46954
   },
-  "visualBrief": "The glazed city-facing principal elevation and tall limestone columns unify the three cultural wings. Distinguish the lower river museum block, recessed central circulation and large rounded concert-hall roof above.",
+  "visualBrief": "A big, plain block of pale travertine. One level stone frame, 20.6 m high, runs round the two city fronts: finned blue glass over the lobby, a tall columned entrance, a bronze louvre field and, at the Danube corner, the Ludwig Museum's open portico on nine round columns. Behind it rise the concert hall with its low dark vault, the theatre with its tapering window and the dark fly tower. The bridge side is a stone wall of small scattered windows under a long blue glass band and a hung glass box.",
   "size": [
-    168.3270034790039,
-    29.780000686645508,
-    83.96200180053711
+    169.6797637939453,
+    39.75,
+    89.67367172241211
   ],
   "actualBounds": {
     "min": [
-      -84.31500244140625,
+      -85.00638580322266,
       -3.75,
-      -42.46900177001953
+      -47.66049575805664
     ],
     "max": [
-      84.01200103759766,
-      26.030000686645508,
-      41.49300003051758
+      84.67337799072266,
+      36,
+      42.01317596435547
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local −Z faces the Pest city side. Local X points east along the principal glazed elevation.",
-    "origin": "Center reference on the retained Palace of Arts building."
+    "front": "Local −Z faces the forecourt and the city. Local X points east.",
+    "origin": "Middle of the mapped outline, at forecourt level."
   },
   "sourceFacts": [
-    "The current architect page dates the complex to 2002–2005 and describes 72,000 square metres of floor area. The principal façade faces the city.",
-    "The Ludwig Museum describes concrete, glass and local Süttő limestone. Its galleries occupy the west wing.",
-    "The structural engineer identifies museum, concert hall and theatre structure volumes, and shows the glazed front and raised curved roof.",
-    "The operator documents both stairs and a ramp at the main entrance.",
-    "Retained building parts are tagged 17, 23 and 26 meters, with 26 m used as an approximate maximum volume height."
+    "The architects' page dates the complex to 2002–2005 and gives 72,000 square metres of floor area.",
+    "The Ludwig Museum's page names concrete, glass and local Süttő limestone, and places its galleries in the west wing.",
+    "OpenStreetMap maps way 35779030 with ten building parts: museum, concert hall, theatre, fly tower and offices.",
+    "Cameras solved on that plan for two open photographs give the frame a top 20.6 m above the forecourt, 28.6 m to the museum and office parapets, 30.2 m to the concert hall walls and about 36 m to the fly tower."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -57,18 +56,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/35779030",
+    "https://www.flickr.com/photos/129231073@N06/26728950289/",
+    "https://www.flickr.com/photos/129231073@N06/24611698878/",
+    "https://commons.wikimedia.org/wiki/File:A_M%C3%BCpa_l%C3%A9gi_felv%C3%A9telen.jpg",
+    "https://api.panoramax.xyz",
     "https://www.zda.hu/en/projektek/m%C3%BCpa",
-    "https://www.ludwigmuseum.hu/en/building",
-    "https://www.ludwigmuseum.hu/en/location-getting-here",
-    "https://www.dketto.com/0_menu/2_fotok/MuPa.pdf#page=1",
-    "https://mupa.hu/en/contact",
-    "https://www.openstreetmap.org/way/35779030"
+    "https://www.ludwigmuseum.hu/en/building"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -78,57 +78,101 @@
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W35779030",
+    "source": "https://www.openstreetmap.org/way/35779030",
     "orientationPolicy": "approximate-visualization",
-    "note": "The two retained map tile fragments join on the same OSM building. Fit the limestone podium and recessed glazed entry independently of the National Theatre and transport corridors."
+    "note": "Outline, building parts, position and alignment are those of OpenStreetMap way 35779030. The National Theatre, the ziggurat, the riverside path and Komor Marcell utca are separate and stay mapped."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Published references guide the major massing and materials. Window joints, roof curvature and the exterior stair configuration are representative."
+    "Heights come from photographs and are good to about 0.5 m on the city fronts and 1 m on the bridge side.",
+    "The scatter of small windows, travertine strips and slanted joints follows a rule, not the real pattern.",
+    "The east end towards the car park is known from an aerial photograph and a night view only and is simplified. The undercroft on the bridge side is closed."
   ],
   "qaCameras": [
     {
-      "name": "principal elevation",
+      "name": "city-front",
       "position": [
+        24,
+        9,
+        -128
+      ],
+      "lookAt": [
+        2,
+        14,
+        -10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "ludwig-portico",
+      "position": [
+        -112,
+        11,
+        -62
+      ],
+      "lookAt": [
+        -42,
+        13,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "bridge-side",
+      "position": [
+        128,
+        22,
+        92
+      ],
+      "lookAt": [
+        18,
         15,
+        28
+      ],
+      "fov": 50
+    },
+    {
+      "name": "danube-end",
+      "position": [
+        -168,
         34,
-        -138
+        52
       ],
       "lookAt": [
-        0,
-        12,
-        -7
+        -30,
+        14,
+        4
       ],
-      "fov": 50
+      "fov": 42
     },
     {
-      "name": "Danube facade",
+      "name": "roofs",
       "position": [
-        -130,
-        37,
-        -65
+        -104,
+        112,
+        140
       ],
       "lookAt": [
-        -9,
-        12,
-        3
+        2,
+        16,
+        -2
       ],
-      "fov": 50
+      "fov": 42
     },
     {
-      "name": "roof profile",
+      "name": "entrance",
       "position": [
-        118,
-        75,
-        75
+        8,
+        4,
+        -76
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        4,
+        10,
+        -34
       ],
-      "fov": 50
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -140,29 +184,29 @@
       "limestone": {
         "graph": "stone_limestone",
         "slot": "wall",
-        "roughness": 0.76
+        "roughness": 0.8
       },
       "podium": {
-        "graph": "concrete_plain",
+        "graph": "stone_granite",
         "slot": "foundation",
-        "roughness": 0.86
+        "roughness": 0.88
       },
       "roof": {
         "graph": "membrane",
         "slot": "roof",
-        "roughness": 0.83
+        "roughness": 0.85
       },
       "frame": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.51,
-        "metallic": 0.22
+        "roughness": 0.55,
+        "metallic": 0.15
       },
       "glass": {
         "localRef": "palette:#ffffff",
         "slot": "window",
-        "roughness": 0.21,
-        "metallic": 0.2
+        "roughness": 0.22,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -172,29 +216,29 @@
           "limestone": {
             "graph": "stone_limestone",
             "slot": "wall",
-            "roughness": 0.76
+            "roughness": 0.8
           },
           "podium": {
-            "graph": "concrete_plain",
+            "graph": "stone_granite",
             "slot": "foundation",
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.51,
-            "metallic": 0.22
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.21,
-            "metallic": 0.2
+            "roughness": 0.22,
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -205,29 +249,29 @@
           "limestone": {
             "graph": "stone_limestone",
             "slot": "wall",
-            "roughness": 0.76
+            "roughness": 0.8
           },
           "podium": {
-            "graph": "concrete_plain",
+            "graph": "stone_granite",
             "slot": "foundation",
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.51,
-            "metallic": 0.22
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.21,
-            "metallic": 0.2
+            "roughness": 0.22,
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -238,10 +282,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2394,
-    "vertices": 4866,
+    "triangles": 12076,
+    "vertices": 24192,
     "materials": 5,
-    "bytes": 207160,
-    "sha256": "sha256:556a400ca55e0f6f09717663451ae119490ab8b9d4ac3b96e73256e9705c2aba"
+    "bytes": 1019080,
+    "sha256": "sha256:7c787b26d7e36028c2137d4f7e641501f11b129f173553a29a3814b5ca96e0ea"
   }
 }

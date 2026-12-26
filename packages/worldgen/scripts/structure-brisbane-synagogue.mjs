@@ -27,7 +27,8 @@ const C = {
   wall: rgb('d2d5c8'),
   trim: rgb('c5cbbb'),
   roof: rgb('7b857c'),
-  spire: rgb('5e6c65'),
+  aisleRoof: rgb('a36356'),
+  spire: rgb('9d5d59'),
   glass: rgb('425851'),
   door: rgb('777d6d'),
 };
@@ -39,7 +40,7 @@ const surfaces = {
   glass: { slot: 'window', localRef: ref, roughness: 0.65, metallic: 0 },
   door: { slot: 'door', graph: 'wood_plain', roughness: 0.95, metallic: 0 },
 };
-function tri(o, s, p, n) {
+function tri(o, s, p, n, tint = C[s]) {
   p = p.map((p) => p.map(Math.fround));
   // Earcut can emit a collinear bridge between coarse rose-window rings.
   // Its area is exactly zero after Float32 conversion; it contributes no surface.
@@ -51,7 +52,7 @@ function tri(o, s, p, n) {
     p,
     normalFor(...p),
     p.map((p) => [p[0] + p[2], p[1]]),
-    C[s],
+    tint,
   );
 }
 function Q(o, s, p, n) {
@@ -102,7 +103,7 @@ function reveal(o, s, r, f, a, b) {
     Q(o, s, [f.P(...p, a), f.P(...q, a), f.P(...q, b), f.P(...p, b)]);
   }
 }
-function cap(o, s, r, y, up = true) {
+function cap(o, s, r, y, up = true, tint = C[s]) {
   const ix = earcut(r.flat());
   for (let i = 0; i < ix.length; i += 3)
     tri(
@@ -112,6 +113,7 @@ function cap(o, s, r, y, up = true) {
         .slice(i, i + 3)
         .map((k) => [r[k][0], typeof y === 'function' ? y(r[k][0], r[k][1]) : y, r[k][1]]),
       [0, up ? 1 : -1, 0],
+      tint,
     );
 }
 function box(o, s, x0, x1, y0, y1, z0, z1) {
@@ -266,7 +268,7 @@ function body(o, d) {
     east = clip(plan.outline, coreR, false);
   for (const rr of [clip(nave, cx, true), clip(nave, cx, false)])
     cap(o, 'roof', rr, (x) => 12.5 - (Math.abs(x - cx) * 3.1) / 4.25);
-  for (const rr of [west, east]) cap(o, 'roof', rr, roofSide);
+  for (const rr of [west, east]) cap(o, 'roof', rr, roofSide, true, C.aisleRoof);
   if (d) {
     beam(o, 'roof', [cx, 12.54, backZ(cx) - 0.1], [cx, 12.54, front + 0.1], 0.1, 0.12, C.roof);
     for (const x of [coreL, coreR])
@@ -661,8 +663,8 @@ export const brisbaneSynagogueModel = {
   limitations: [
     plan.geometryBasis,
     'Complete current whole synagogue envelope/native rear jog, high nave and lower aisles. Front arcades/spires, round rose/portal/side lights and geometric moulding/friezes are original authored geometry, not copied stained-glass pixels. No whole grounds/site pad, neighbors, fence/people/birds/wires, signs or interior.',
-    'Only unconflicted exact803x1000published1949SLQoriginal, native SHA1076740f84a9c004b2c37d9826ff56866b1463d5b and explicit public-domain archive grant matched. Full37source families inventoried; conflicting1906hero/relief-map path excluded, all other exterior/first-synagogue/interior/portrait/attribution imagery unused. No supplementary photography/copied pixels/generated bitmap.',
-    'Current six-point plan and actual Margaret Street edge retained. Main nave/aisle split,12.5m ridge/15.3m tower tips, rose/tracery/arch dimensions, hidden wall/roof/door census, tower profiles and current finish after1949 are bounded estimates from one cropped monochrome facade. Neutral pale render/dark metal/wood/glass palette is not a historic or current color survey.',
+    'Only unconflicted exact803x1000published1949SLQoriginal, native SHA1076740f84a9c004b2c37d9826ff56866b1463d5b and explicit public-domain archive grant matched. Full37source families inventoried; conflicting1906hero/relief-map path excluded, other archive imagery unused. Separate openly licensed 2011 and 2019 daylight exterior photographs support the present-day rust-red aisle roofs and muted red tower caps. Geometry stays based on the original historical reference and mapped plan. No photograph pixels are used in the model.',
+    'Current six-point plan and actual Margaret Street edge retained. Main nave/aisle split,12.5m ridge/15.3m tower tips, rose/tracery/arch dimensions, hidden wall/roof/door census, tower profiles and the hidden nave finish remain bounded estimates. The muted aisle-roof and tower-cap tints interpret photographed daylight colours without claiming a historic paint specification.',
     'Independent96m129x129at0.75m terrain, fixed approach[-1.7453225309977514,17.71767062448226], provider30.7177m/full relative[-13.5052,14.715]. Raw tile/grid/PNG unchanged without clipping/fitting/flattening. Coarse composite urban elevations may include neighboring roofs and vegetation; precise synagogue foot/threshold/steps/host contact unverified. Geographic preview; replaceFootprint=false.',
   ],
 };

@@ -1,9 +1,11 @@
 # Tomb of Mian Ghulam Nabi Kalhoro geometry review
 
-The octagonal tomb chamber supports a sixteen-sided drum and a rounded, slightly pointed plaster dome. Blue glazed colored bands frame the façade recesses above a square limestone platform.
+Reviewed December 25, 2026. The tomb was rebuilt from the mapped outline and three open photographs of its east front: tiled faces with cream frames, the deep portal, corner niches, battlement band, kiosks, pinnacles, drum and dome with its lotus crown.
 
-All four views preserve the stepped plinth and drum proportions. At close range the tile borders distinguish the eastern entry from the blue blind recesses.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 992 |
+| District | 3,564 |
+| Closeup | 12,260 |
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:5007ef7b396fa34b9905e884be336cf5040cee40dffe933d87a7673bb99b5d44`.
-
-The proposed placement remains a draft. Confirm the mapped chamber and plinth against way 96682995, then check terrain beneath the eastern stair and the relationship to the distinct compound walls and adjacent sites.
+The generated master and all levels came out the same twice. No open holes, no solids turned inside out and no overlapping flat faces were found.

@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.soviet_war_memorial_treptow",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:465d70bc539fe224c615dc4a57fd1fa5b719650e3f76389f383633bf5f069a13",
+  "sourceHash": "sha256:e41a851de7c406d1a2c4c05cd5efbc89502d684e7696ad35a4510eec9ee8d328",
+  "runtimeHash": "sha256:0855ebc01fe40b3893599772a5bdf3278c6732478d9f675f7532996e5d32b337",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a0fd6640ae593adcce7756fd715c96b7c19dcb2be36bbce9dfbb497e59a897e6",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/soldier-and-mausoleum.png",
+      "shots/field-from-the-flags.png",
+      "shots/flag-and-kneeling-soldier.png",
+      "shots/mound-from-behind.png"
+    ],
+    "notes": "The mound, stair with stepped cheeks, round white mausoleum and the bronze soldier with the child on the left arm and the lowered sword stand clear and closed from every side; no holes, no flicker lines, no floating parts."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2fb63ba8df4fb4a061e4a786fcbaf68242c92d14efc06e4f620c55c5736da8b2",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/soldier-and-mausoleum.png",
+      "shots/shared/field-from-the-flags.png",
+      "shots/shared/flag-and-kneeling-soldier.png",
+      "shots/shared/mound-from-behind.png"
+    ],
+    "notes": "With the shared surfaces the bronze keeps a brown tone with a lighter face, the drum shows its courses and starred wreaths, the sarcophagi are white blocks on grey stepped plinths and the flags are red-brown granite with three folds near the staff."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:72f7058710ec73f35a6d9fcb526598c6473f946132d7d42ad7060a2e755e326c",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/soldier-and-mausoleum.png",
+      "medium-fi/field-from-the-flags.png",
+      "medium-fi/flag-and-kneeling-soldier.png",
+      "medium-fi/mound-from-behind.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The levels change without a jump: the skyline keeps mound, drum, statue, lawns and blocks; district adds hedges, borders and slabs; street and close views add folds, reliefs, steps and wreaths. Noon and late frames stay readable."
+  },
+  "captureReportHash": "sha256:a0fd6640ae593adcce7756fd715c96b7c19dcb2be36bbce9dfbb497e59a897e6",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole inner memorial: terrace with the two flags and kneeling soldiers, field with five lawns, sixteen sarcophagi, mound, mausoleum and bronze soldier. The entrance arches, the avenue and the grieving mother are outside the model.",
+    "notes": "Compared with the open photographs: field with five hedged lawns and a wreath slab in each, long steps on both sides, white blocks between grass strips, flags facing each other with a staff head and bands, soldier 12 m on the drum, about 30 m with the mound. The flags are a little redder than in the overcast photograph, and the figures and carved scenes are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Commons and Flickr (CC BY, CC BY-SA, CC0), OpenStreetMap plan and published dimensions; listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4d1f7f368e2eaae352272be9c60c7a0f54d08c19c150a61952b90953ce104078",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:24230ebba5edf7aac77473ee08e3789171bebc7c277134bfbe575fff7866606d",
+        "bytes": 61408,
+        "gzipBytes": 11931,
+        "triangles": 724,
+        "cpuBytes": 55464,
+        "gpuBytes": 55464,
+        "errorMeters": 1.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:dbeaab328dd98a6f00ac9ea8e08700c4b2dfe338913520ebed0d24fd51e9654e",
+        "bytes": 302176,
+        "gzipBytes": 68839,
+        "triangles": 3766,
+        "cpuBytes": 296196,
+        "gpuBytes": 296196,
+        "errorMeters": 0.7,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7cf5523c3a672db21912faccb73183529ac151cdfcd50d75ec06d80a2fbec7a7",
+        "bytes": 587396,
+        "gzipBytes": 131933,
+        "triangles": 7654,
+        "cpuBytes": 581388,
+        "gpuBytes": 581388,
+        "errorMeters": 0.25,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:a5ca3330101fd198ed51633ce8bd4561015d3dddeddfbe77bc2016f0b54a2305",
+        "bytes": 1017844,
+        "gzipBytes": 238877,
+        "triangles": 13332,
+        "cpuBytes": 1011816,
+        "gpuBytes": 1011816,
+        "errorMeters": 0.05,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/flag-and-kneeling-soldier.png, shots/shared/soldier-and-mausoleum.png, shots/shared/field-from-the-flags.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The pictures in the paving, inscriptions and the emblems on the flags are left out.",
+    "Mound and terrace heights come from step counts and the published total, not from a survey."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:465d70bc539fe224c615dc4a57fd1fa5b719650e3f76389f383633bf5f069a13",
+    "sourceHash": "sha256:e41a851de7c406d1a2c4c05cd5efbc89502d684e7696ad35a4510eec9ee8d328",
+    "runtimeHash": "sha256:0855ebc01fe40b3893599772a5bdf3278c6732478d9f675f7532996e5d32b337",
+    "placementHash": "sha256:87e221cae9e7e44c94aad359f0424a2e9a422c205a4111ad60eaca8180f83f53",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "soviet.war.memorial.treptow",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:67099f2eefc81fd5c3b1d54111cda28932b96c3a8d9656d422f6b92a78164198",
+    "notes": "The plan drawing shows the mausoleum on its mapped circle, the field and terrace on the mapped paths with the flags at the north-west end, +Z towards the flags. The low rim is 1.2 m in the ground everywhere on the authored grade, nothing floats, and no generic mapped building is left inside. The mapped paths inside the outline are the memorial's own."
+  }
+}

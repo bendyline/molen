@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bosscha_zeiss_dome",
+  "inputHash": "sha256:8fd916bb376017c0eefee37f50e3a3bc629837fc2bc796bfebdf9d323155a250",
+  "sourceHash": "sha256:c3c449139ab742b2d6891c8f0121f02a87605cc80934dd8c5fe1ed3dcd3205a0",
+  "runtimeHash": "sha256:ff4add5aca7673ae0be1d33e2abbaf11ddd12a0420dd1a586be6900d24c4b3b9",
+  "placementHash": "sha256:3bd92ecf0240d0ed96f5efdec1ed99f17c42875d66dfbd23187ea21ace080250",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bosscha-zeiss-dome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bosscha-zeiss-dome",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1310.47,
+    "groundAtAnchor": 1310.47,
+    "siteGrades": [],
+    "planM2": 175,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.685,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/183137134",
+          "id": 35184555225966,
+          "areaM2": 255,
+          "covered": 0.69
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.61,
+      "gapP95": -0.37,
+      "gapMax": -0.34,
+      "zeroMin": -1.35,
+      "zeroP50": 0.14,
+      "zeroMax": 1.41,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The ring under the dome lies on the 19-sided outline of way 183137134, Observatorium Bosscha, with a centre offset of 0.1 m; the overlap reads 0.685 only because the low ring outside the drum counts as ground work. The steps on the south-east side meet the end of service road 1072962442 and no road enters the building. The site is a hill: the ground falls from 1.35 m above to 1.41 m below the floor datum along the rim. About a third of the rim had stood up to 1.21 m in the air; with the deeper foundation the smallest depth in the ground is 0.34 m."
+}

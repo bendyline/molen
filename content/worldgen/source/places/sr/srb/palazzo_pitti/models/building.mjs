@@ -663,8 +663,13 @@ function roofs(out, detail) {
   if (detail > 1) face(out, 'tile', [[c.x0 - 1, e - 0.3, c.z1 - 1.1], [c.x1 + 1, e - 0.3, c.z1 - 1.1], [c.x1 + 1, e, c.z1 - 1.1], [c.x0 - 1, e, c.z1 - 1.1]], [0, 0, -1], RIDGE);
   const y = S[1] - 0.6;
   // Low ranges: single slopes and hips round the light wells.
-  const low = [[-100.8, 24.4, -50.2, 49.2], [50, 24.4, 101, 49.2], [54, 6.4, 101, 27], [-56, -8.8, -40.4, 17.6], [38.8, -8, 51.6, 16.8]];
+  const low = [[-100.8, 24.4, -50.2, 49.2], [53.2, 24.4, 101, 49.2], [54, 6.4, 101, 27], [-56, -8.8, -40.4, 17.6], [38.8, -8, 51.6, 16.8]];
   for (const [i, r] of low.entries()) hipRoof(out, 'tile', ...r, y + (i > 1 ? 0.02 * i : 0), y + 2.2 + i * 0.05, TILE, { over: 0.3, thick: detail ? 0.3 : 0 });
+  // Between those roofs: beside the two light wells and along the slanting garden wall.
+  block(out, 'tile', -56.2, 17.2, -50.05, 24.8, y - 0.2, y + 0.45, TILE, { bottom: true });
+  block(out, 'tile', 51.45, 4.8, 54.6, 17.1, y - 0.2, y + 0.45, TILE, { bottom: true });
+  block(out, 'tile', 52.85, 16.9, 54.6, 25, y - 0.15, y + 0.4, TILE, { bottom: true });
+  cap(out, 'tile', [[54, 4.8], [54, 7.4], [100.9, 7.4], [100.9, 6.45]], y + 0.1, TILE);
   if (detail) {
     cap(out, 'tile', rect(-50.3, 28.5, -40, 49), y + 0.5, TILE);
     cap(out, 'tile', rect(39, 32, 54, 49), y + 0.5, TILE);

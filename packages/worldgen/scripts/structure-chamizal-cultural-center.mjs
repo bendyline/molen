@@ -35,6 +35,8 @@ const area = (r) =>
     r.reduce((s, p, i) => s + p[0] * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * p[1], 0),
   clockwise = (r) => (area(r) < 0 ? r : [...r].reverse()),
   outline = clockwise(plan.outline),
+  // The stone walls run down the falling ground on the north and west sides.
+  foundation = plan.foundationBottom,
   theatre = clockwise([
     [9, -13],
     [13, -18],
@@ -176,8 +178,8 @@ function base(o, d) {
       o,
       'stone',
       [
-        [0, -0.35],
-        [f.len, -0.35],
+        [0, foundation],
+        [f.len, foundation],
         [f.len, 4.45],
         [0, 4.45],
       ],
@@ -199,7 +201,7 @@ function base(o, d) {
   }
   cap(o, outline, 4.45, 'roof', false);
   cap(o, outline, 4.69);
-  cap(o, outline, -0.35, 'stone', false);
+  cap(o, outline, foundation, 'stone', false);
 }
 function mainTheatre(o, d) {
   const center = [20, -1],
@@ -270,7 +272,7 @@ function mainTheatre(o, d) {
     [8.7, -11.7],
     [31.4, 9.6],
   ])
-    box(o, 'stone', [x - 0.38, -0.35, z - 1.7], [x + 0.38, 7.95, z + 1.7], C.stone);
+    box(o, 'stone', [x - 0.38, foundation, z - 1.7], [x + 0.38, 7.95, z + 1.7], C.stone);
 }
 function vents(o, d) {
   if (d === 0) return;
@@ -360,6 +362,6 @@ export const chamizalModel = {
     'Whole named connected cultural center exterior only: museum/gallery/lobby/theatre and attached wings with original open northwest Ccourt/recesses. The central raised theatre section, roof partition/6–9mheight/clerestory/fin positions, entry/portico distribution and concealed rear elevations are bounded interpretations from one cleared NPSexterior, not surveyed roof or engineering replica. Main footprint remains original; innercourt is not extruded or paved.',
     'Exact already-published3072x2048QuallaNPSstaff2003exterior/nativeSHA1was inspected first; byte-identical primaryNPGalleryoriginal/explicit staff/public-domain release is the accepted control. Shared procedural stone/painted-metal/roof and muted glazing only, no copied pixels/generated bitmap. Unknown-author/attribution-licensed photographs, modern mural/sculptureartwork, performance/poster/interior/people imagery excluded. Current cosmetic condition and later concealed changes unverified.',
     'No55acrememorial grounds, esplanade/landscape/courtyardpavement/roads, detached administration/pavilions/outdoorstage, murals/sculpture/lettering, interiors/furniture/performers/people/vehicles. Own covered portals and short endfins are part of building; no invented park slab or artwork.',
-    'Original160mTerrariumgrid/rawtiles/heightPNGretained unchanged at fixed innercourt[-14,0]. Exact plaza threshold/stonegrade and hostterraincontact remain unverified. Mapped roof-edge/wall correspondence and proposed source sections remain approximate; replaceFootprint=false.',
+    'Original160mTerrariumgrid/rawtiles/heightPNGretained unchanged at fixed innercourt[-14,0]. Exact plaza threshold/stonegrade and hostterraincontact remain unverified. Mapped roof-edge/wall correspondence and proposed source sections remain approximate; the placement replaces the mapped building.',
   ],
 };

@@ -57,7 +57,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] < -3.2 && Math.abs(max[1] - 12.4) < 0.005);
+assert(min[1] < -3.2 && Math.abs(max[1] - 14) < 0.005);
 const olderMaster = await readFile(resolve(dir, modelPath)).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -78,7 +78,8 @@ async function emit(path, value) {
 const cameras = [
   { name: 'rings', position: [125, 166, 146], lookAt: [0, 0, 0], fov: 57 },
   { name: 'west-approach', position: [-19, 10, 95], lookAt: [0, 0, 0], fov: 62 },
-  { name: 'central-court', position: [16, -0.8, 19], lookAt: [0, 3.6, 0], fov: 54 },
+  { name: 'court-from-the-stair', position: [6, 1.7, 39], lookAt: [0, 1, 0], fov: 68 },
+  { name: 'name-walls', position: [17, 1.7, -75], lookAt: [-3, 3, 0], fov: 58 },
   { name: 'opposite-terraces', position: [-75, 49, -71], lookAt: [0, -0.4, 1], fov: 72 },
 ];
 await emit('spec.json', {
@@ -91,7 +92,7 @@ await emit('spec.json', {
   wikidataId: 'Q17747063',
   referenceCoordinate: { longitude: frame.anchor[0], latitude: frame.anchor[1] },
   visualBrief:
-    'Sandstone obelisk and circular floor, a sunken colonnaded gallery, paired granite walls across eight sectors and a planted outer ring.',
+    'A red obelisk with the national emblem in the middle of a sunken round court of grey stone, reached by a wide western stair. A pale open gallery under a planted roof rings the court; outside it two rings of low walls carry rows of red granite name tablets on their outer faces, with lawns, a promenade and an outer ring of trees.',
   size: max.map((n, i) => n - min[i]),
   actualBounds: { min, max },
   nativeAxes: {
@@ -122,7 +123,8 @@ await emit('spec.json', {
   fidelityStatus: frame.nativePlacement?.status === 'preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: [
     'The scope covers the central memorial ensemble. Adjacent India Gate, the nearby canopy, statuary gardens and utility buildings are separate.',
-    'The court widths, slopes and levels are reconstructed from the architect’s diagrams and pictures. Bronze plates are indicative volumes and plaques carry no inscriptions.',
+    'Rings, wall arcs, stair and lawns follow the map; the depth of the court, the gallery height and the wall height are estimates from the 21 mapped steps and two photographs.',
+    'The name tablets carry no inscriptions, the murals are plain bronze plates and the four flagpoles stand within about ten metres of their real places.',
   ],
   qaCameras: cameras,
   runtimeLodOverlay: {

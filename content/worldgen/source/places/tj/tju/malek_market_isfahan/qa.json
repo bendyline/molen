@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:0d92830c689290c67d28984d768589ecb80d0e3136fe05cbf42071d93c0c6d9e",
   "geographicReview": {
+    "inputHash": "sha256:252acc2c5cf08ed5ab771dae4c919c352dfefc6da46272c6f24564de6977ceb8",
+    "sourceHash": "sha256:6facebfdacea9d4911c4fea80ab9df51173a139777f79c3f98b9b75a63cedda5",
+    "runtimeHash": "sha256:9579fa8375a1205f973f741f2541b3de0e08be9ef5c1fc3145254618036ad9bb",
+    "placementHash": "sha256:a4ff44615fd9ff2211d80716955977b044a36422023501d8bc05d85281f52d97",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:7722f93d0c00770ec6bbcafb27faee77207b7e66e49c8c2614f8b5e786a62c03",
-    "mapGeometryHash": "sha256:2ee14ccceeca62dbc2411750b909759b18424ce8960bb52a7767a921ad554ab2",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:a5bd04ae78084c5493ea9ef5627e96b96501d242e820778df1f0904964aa0562",
-      "descriptorHash": "sha256:ef8b1dd4d2e033d0cc10d66b695ffe7008b41d44c6d7c07f9f3d4d04c6fe095b",
-      "heightfieldHash": "sha256:00f1bb3b243e79e33bd1c3382bc83baf4102640c2be94802cf94f3fe91cf9ee8",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 1579.076,
-      "absoluteHeightRangeMeters": [
-        1569.7842,
-        1579.9875
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00009188842773255601,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original grade partly covers the lowest north-side thresholds and narrow court paving edges. The footing skirt closes the low southeast side; whole body, court and both gallery levels remain visible. Exact basement exposure is approximate."
-    },
-    "groundContactVerified": false,
+    "placementId": "malek-market-isfahan",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Original mapped features way/244295013, all 5 outer controls retained. Fixed anchor [51.677368200000004,32.6612042], heading -1.3650211038086177; original 129x129 field/16641 values/1 raw tiles/datum 1579.076m acquired before floor 0.2, foundation -2.25, roof 6.2, parapet 6.45 and inner architectural sections. Original unmasked field personally inspected. Original grade partly covers the lowest north-side thresholds and narrow court paving edges. The footing skirt closes the low southeast side; whole body, court and both gallery levels remain visible. Exact basement exposure is approximate. Exact surveyed vertical tie unavailable; no field/frame/floor/section refit, flattening or masking."
+    "report": "placement-report.json",
+    "reportHash": "sha256:9104a395c0ff5cb776321d10496c0b36415fd88e7fd3cee4049d1ee974b266ae",
+    "notes": "The model fills the five mapped corners of way 244295013; the plan shows a narrow gap to the building on its west and the lane on its south free. The raw terrain put it at 1577.5 m, some 5 m over the square next door. The site grade brings the ground to 1572.5 m in both elevation sets, level around the whole rim. The old elevation of -0.95 m only balanced the slope; the record now holds the plain height 1572.5 m instead. The floor is 0.2 m above the street and level with Malek Timcheh; the foundation reaches 2.25 m down."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -212,5 +196,80 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:252acc2c5cf08ed5ab771dae4c919c352dfefc6da46272c6f24564de6977ceb8",
+    "sourceHash": "sha256:6facebfdacea9d4911c4fea80ab9df51173a139777f79c3f98b9b75a63cedda5",
+    "runtimeHash": "sha256:9579fa8375a1205f973f741f2541b3de0e08be9ef5c1fc3145254618036ad9bb",
+    "modelCheck": "96ed0fa1ab2e24ab",
+    "firstModelCheck": "97be4ef3a46dbf9d",
+    "scope": "Removed the two unsupported schematic exterior entry panels and their trim where the surrounding ground differs appreciably across detail tiers. The continuous walls, other panels, court arcades and roof retain the reviewed shape.",
+    "checkedNativeTiers": [
+      {
+        "level": 14,
+        "nativeCaptureReportHash": "sha256:83ff0edcc3d124ea44b915dbad34a41d5f89c78e1125d5c1df4bd8d304e98bce",
+        "frames": [
+          {
+            "name": "malek-market-free-panel.png",
+            "hash": "sha256:002e5858c52ff3bf152f5af610e71631b8848307d929d5121b67bed5520e0215",
+            "previousHash": "sha256:68dec3ffbeac1c3d63d671eb072696238d764537b58cf9ad98c0c09660b0483b",
+            "seatOnlyHash": "sha256:68dec3ffbeac1c3d63d671eb072696238d764537b58cf9ad98c0c09660b0483b"
+          },
+          {
+            "name": "malek-market-lower-flank.png",
+            "hash": "sha256:f94591aaed32d7109673af0a6de0bdd04aa4bd13cf6ef5614c5024eadb4328c8",
+            "previousHash": "sha256:56e6d62f0fb75c5eb756d6cb301eda9c903acc2a9902e98524539dd664e4fefe",
+            "seatOnlyHash": "sha256:56e6d62f0fb75c5eb756d6cb301eda9c903acc2a9902e98524539dd664e4fefe"
+          },
+          {
+            "name": "malek-market-neighbor-joint.png",
+            "hash": "sha256:8dfc05b090f25cf838de5dc5d882ba832c1c2ded41987f6510f4c5b9cd22dee2",
+            "previousHash": "sha256:b3c877f582fefe0150f40c4bd63a6e8d0ce2fea2a33c8ba8e801d753042cff0d",
+            "seatOnlyHash": "sha256:b3c877f582fefe0150f40c4bd63a6e8d0ce2fea2a33c8ba8e801d753042cff0d"
+          },
+          {
+            "name": "malek-market-court-and-roof.png",
+            "hash": "sha256:d4d198f51793d85ed316838c011cd5eba3c4e0cb0e12b5ff4ea79c65010780f9",
+            "previousHash": "sha256:17cb082be03b265147ee37971b5800cab364787be011a1c17c748b14bc2cbefb",
+            "seatOnlyHash": "sha256:17cb082be03b265147ee37971b5800cab364787be011a1c17c748b14bc2cbefb"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "nativeCaptureReportHash": "sha256:754e088c69248729c4567c01b1d3f3589f7f9be3817b55c40ce99ca5cfcf47a5",
+        "frames": [
+          {
+            "name": "malek-market-free-panel.png",
+            "hash": "sha256:9352e1d8632bccb39a1a37ab741a056ab6c01dd998eb6bdbcbe6a91e5ba21971",
+            "previousHash": "sha256:2b9e428201c9de4cfae65a7a9d0afe31ff9b1e936adbce25cf6f13b25438ec03",
+            "seatOnlyHash": "sha256:2b9e428201c9de4cfae65a7a9d0afe31ff9b1e936adbce25cf6f13b25438ec03"
+          },
+          {
+            "name": "malek-market-lower-flank.png",
+            "hash": "sha256:d8262c01901b04a1be6d10446fb8a62d0b8b9f3281e9c51d17f7c2b4ea3b8b47",
+            "previousHash": "sha256:06bf8da9c685614ae73d4725933fa0982277ad8b781ad520ccf64905e261efaf",
+            "seatOnlyHash": "sha256:06bf8da9c685614ae73d4725933fa0982277ad8b781ad520ccf64905e261efaf"
+          },
+          {
+            "name": "malek-market-neighbor-joint.png",
+            "hash": "sha256:deccd232407343da80a0a8d1254d6efc411379122c12984e17a1b2bc02ac8f3f",
+            "previousHash": "sha256:deccd232407343da80a0a8d1254d6efc411379122c12984e17a1b2bc02ac8f3f",
+            "seatOnlyHash": "sha256:deccd232407343da80a0a8d1254d6efc411379122c12984e17a1b2bc02ac8f3f"
+          },
+          {
+            "name": "malek-market-court-and-roof.png",
+            "hash": "sha256:72ba7c415efc40d9bd39ddec2b7ea00d82f9dc288003480a828726e45757c9b7",
+            "previousHash": "sha256:d741d619069be62b22348904b41d564e240f3a13bda3b8f7deda8f97098010e9",
+            "seatOnlyHash": "sha256:d741d619069be62b22348904b41d564e240f3a13bda3b8f7deda8f97098010e9"
+          }
+        ]
+      }
+    ],
+    "targetedGateHash": "sha256:67803d80630425183bd362bbb41215e31218d3c37562164c5850641fc0cdc284",
+    "derivativesHash": "sha256:cb050719c72bfde63742b376688c6ed7a853b7c671197d76c8ef6c89141326dc"
+  }
 }

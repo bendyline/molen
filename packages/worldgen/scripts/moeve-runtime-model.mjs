@@ -373,6 +373,24 @@ function wordmark(out, side) {
       black,
     );
 }
+// The plaza falls about a metre toward the northwest: the lobby floor, the cores and the door
+// drums stand on a granite foundation that reaches below the lowest ground at their edge.
+const foundation = -1.5;
+function base(out) {
+  const color = [0.53, 0.53, 0.51];
+  mappedSolid(out, 'stone', rect(-16, -18.7, 16, 18.7), foundation, 0, color);
+  for (const s of [-1, 1])
+    mappedSolid(out, 'stone', corePlan(s, out.detail.coreSteps), foundation, 0, color);
+  if (out.detail.skyline) return;
+  for (const z of [-19.1, 19.1])
+    for (const x of [-8, 8])
+      loft(
+        out,
+        'stone',
+        [foundation, 0].map((y) => radialRing(y, 1.82, 1.82, out.detail.doorSides, [x, z])),
+        color,
+      );
+}
 function lobby(out) {
   const plan = rect(-16, -18.7, 16, 18.7);
   mappedSolid(out, 'stone', plan, 0, 0.15, [0.53, 0.53, 0.51]);
@@ -496,6 +514,7 @@ function lobby(out) {
 }
 function buildDetailed(out) {
   cores(out);
+  base(out);
   lobby(out);
   officeBlock(out, 39, 11);
   mechanical(out, 90.7, 102);
@@ -604,6 +623,7 @@ function build(out, name) {
     };
   if (detail.skyline) {
     cores(t);
+    base(t);
     mappedSolid(t, 'glass', rect(-16, -18.7, 16, 18.7), 0, 13.85, [0.24, 0.32, 0.34]);
     mappedSolid(t, 'metal', rect(-16, -15.2, 16, 15.2), 13.85, 25.6, black);
     mechanical(t, 25.6, 39);

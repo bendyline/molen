@@ -9,10 +9,10 @@
     "longitude": 88.3968959748745,
     "latitude": 22.540446879981545
   },
-  "visualBrief": "A smooth buff theatre dome with tilted terracotta bands, a low angular pavilion and an open orange canopy rising above the north garden.",
+  "visualBrief": "A smooth buff dome with two tilted dark bands, a cream pavilion whose roof swings up beside the dome, and a tall red parabolic arch on slanting struts in the north garden.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the open orange canopy and north garden. +Y is up.",
+    "front": "Local +Z faces the red arch and the north garden, +X the park on the west. +Y is up.",
     "origin": "Model datum beneath the mapped dome centre"
   },
   "sourceFacts": {
@@ -21,8 +21,12 @@
     "interiorProjectionDomeTiltDegrees": 23,
     "projectionSystemRenewed": 2019
   },
-  "geometrySource": "Original, meter-scale exterior based on the mapped roof and footprint outlines and the contractor’s daylight photograph.",
+  "geometrySource": "Original, meter-scale exterior from the mapped dome and pavilion outline and from cameras solved on openly licensed photographs.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Space_Odyssey_With_Dynamotion_-_Science_City_-_Calcutta_1997_032.JPG",
+    "https://commons.wikimedia.org/wiki/File:Space_Odyssey_with_Dynamotion_Hall_-_Science_City_-_Kolkata_2015-03-19_3806.JPG",
+    "https://commons.wikimedia.org/wiki/File:Science_city_kolkata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inside_of_Science_City,_Kolkata.jpg",
     "https://sciencecitykolkata.org.in/about-us/timeline/",
     "https://ncsm.gov.in/media/press-release/fulldome-3d-digital-theatre-inaugurated-at-science-city-kolkata",
     "https://commons.wikimedia.org/wiki/File:Science_City_Kolkata_19970610-036.jpg",
@@ -45,7 +49,7 @@
     "elevation": 6.85,
     "source": "https://www.openstreetmap.org/way/581572126",
     "sourceDocument": "site-reference.json",
-    "note": "The Space Theatre POI and dome ring locate the centre. The northern pavilion is cropped where the mapped shared pavilion footprint (OpenStreetMap way 221183316) widens into the Dynamotion Hall. The linked Dynamotion Hall remains to the south."
+    "note": "The mapped dome circle (OpenStreetMap way 581572126) gives the centre. The pavilion follows the mapped shared outline (way 221183316) down to the line where it widens into the Dynamotion Hall, which remains to the south."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -88,85 +92,101 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The 23 m dimension describes the internal projection surface. The outer dome follows the approximately 31 m mapped ring. The exterior band widths and canopy height are estimated from photographs.",
-    "The authored model covers the Space Theatre and north pavilion. The shared footprint south of the roof break remains native."
+    "The 23 m of the published text is the inner projection surface; the outer dome follows the mapped circle of about 31 m.",
+    "The east side repeats the west side, which the photographs show. Doors behind the porch are generic.",
+    "Colors follow a photograph of 2015. Openly licensed photographs of 2017 and 2022 show only the arch.",
+    "The model covers the Space Theatre with its pavilion and porch. The Dynamotion Hall to the south stays a generic building."
   ],
   "qaCameras": [
     {
-      "name": "approach-overview",
+      "name": "west-front-from-the-park",
       "position": [
-        45,
-        28,
-        64
+        92,
+        8,
+        42
       ],
       "lookAt": [
-        0,
+        2,
         9,
-        4
+        -3
       ],
-      "fov": 49
+      "fov": 42
     },
     {
-      "name": "dome-and-ring",
+      "name": "from-the-north-west",
       "position": [
-        17,
-        88,
-        34
+        70,
+        5,
+        76
+      ],
+      "lookAt": [
+        -4,
+        11,
+        12
+      ],
+      "fov": 44
+    },
+    {
+      "name": "dome-arch-and-roofs",
+      "position": [
+        34,
+        62,
+        62
       ],
       "lookAt": [
         0,
-        9,
+        4,
         2
       ],
-      "fov": 54
+      "fov": 48
     },
     {
-      "name": "entrance-level",
+      "name": "wing-and-round-window",
       "position": [
-        20,
-        5,
-        43
-      ],
-      "lookAt": [
-        1,
+        44,
         7,
-        10
-      ],
-      "fov": 64
-    },
-    {
-      "name": "rear-drum",
-      "position": [
-        -48,
-        21,
-        -50
+        27
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        18,
+        4.5,
+        4
       ],
-      "fov": 53
+      "fov": 48
+    },
+    {
+      "name": "porch-and-long-wall",
+      "position": [
+        52,
+        9,
+        -62
+      ],
+      "lookAt": [
+        14,
+        4,
+        -28
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    42.410430908203125,
-    25.42935299873352,
-    96.11575317382812
+    52.951385498046875,
+    29.693171739578247,
+    92.64058303833008
   ],
   "actualBounds": {
     "min": [
-      -19.350431442260742,
+      -24.475692749023438,
       -1.4500000476837158,
-      -48.09000015258789
+      -48.09026336669922
     ],
     "max": [
-      23.059999465942383,
-      23.979352951049805,
-      48.025753021240234
+      28.475692749023438,
+      28.24317169189453,
+      44.55031967163086
     ]
   },
   "sharedSurfaces": [
@@ -187,10 +207,14 @@
     }
   ],
   "mesh": {
-    "triangles": 2962,
-    "vertices": 8192,
+    "triangles": 4680,
+    "vertices": 12636,
     "materials": 4,
-    "bytes": 333260,
-    "sha256": "sha256:fe0ee99a184af97854478154a81f302c7e5b7277ebda324dba9169e289941982"
+    "bytes": 513864,
+    "sha256": "sha256:891462521598fdeefeb90ddd46d90cd1048177f14eccff1b92e89d76727b339b"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.2
   }
 }

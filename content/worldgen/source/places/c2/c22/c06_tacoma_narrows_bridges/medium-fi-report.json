@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-    "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3"
+    "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1"
   },
-  "sourceHash": "sha256:ac826c72fcc3c59fda393dd7bb567be5c23643501534e2959cd651a6b960ee6c",
-  "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:b0d32429d2b976c2e4a1bd0dbbd017ef72dc9d8355063c12131e31b22dbecca9",
+  "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
-      "bytes": 74736,
-      "gzipBytes": 19989,
-      "triangles": 868,
-      "cpuBytes": 70908,
-      "gpuBytes": 70908,
+      "hash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
+      "bytes": 72600,
+      "gzipBytes": 23899,
+      "triangles": 900,
+      "cpuBytes": 68760,
+      "gpuBytes": 68760,
       "errorMeters": 10,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9ea7153161c8d5a96bd70bd6943211d770bfefbfa9892b275d7d1649c670b642",
-      "bytes": 264520,
-      "gzipBytes": 61578,
-      "triangles": 3168,
-      "cpuBytes": 260676,
-      "gpuBytes": 260676,
+      "hash": "sha256:0288d061d7bc65aadb7dd411a1b52dbe059fe7b18680497067450669ffbb9233",
+      "bytes": 300252,
+      "gzipBytes": 80728,
+      "triangles": 3940,
+      "cpuBytes": 296376,
+      "gpuBytes": 296376,
       "errorMeters": 2.9,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:687f290709dfbeed7faf34991a521487280d5aea2ef3157e1b81bcee629e91c4",
-      "bytes": 798240,
-      "gzipBytes": 189388,
-      "triangles": 9816,
-      "cpuBytes": 793296,
-      "gpuBytes": 793296,
+      "hash": "sha256:d91ade44fc03d2c45e5140de44cc426c236a15772ebda56b39d262ff2a7330e2",
+      "bytes": 1227548,
+      "gzipBytes": 330136,
+      "triangles": 15744,
+      "cpuBytes": 1222560,
+      "gpuBytes": 1222560,
       "errorMeters": 0.76,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
-      "bytes": 1225788,
-      "gzipBytes": 271748,
-      "triangles": 15144,
-      "cpuBytes": 1220832,
-      "gpuBytes": 1220832,
+      "hash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
+      "bytes": 2252636,
+      "gzipBytes": 599594,
+      "triangles": 28886,
+      "cpuBytes": 2247636,
+      "gpuBytes": 2247636,
       "errorMeters": 0.25,
       "drawCalls": 4
     }
@@ -95,17 +102,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b2c12bb9ae6a21e00bf01468a76933ff5e7325d9c206b0ba78e267324a4bb81a",
+      "hash": "sha256:499cac5802cc2675f561f354146fee549a914484b3662a2fe8d9fbb905903ae2",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -141,17 +148,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0c683dd954dcb548c88df8f3772ab45849dc10fb03a9ab85349bd69c435e1084",
+      "hash": "sha256:69474e29eaf1317d8812a00409c2b907b2119c6a0a1e124ad7ea18bbef7d0ee0",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -187,17 +194,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9da3b667cc46fdffe994632a09cbcc3d4588e777bf4dc76c8a7dcfe59c751be8",
+      "hash": "sha256:4fa952f1218b304e9323e10b360c67998c0950d81a52c4e025419f3adcc71b3f",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -233,17 +240,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9f43a998343973cd4cfe6862d891db478aa411f14bc17f6ba8d57b9192d1dfdc",
+      "hash": "sha256:f5abfb60290039c67016eecc9f841849a964bebb82bd5f61af0399f213a2b8a7",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -279,17 +286,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bddf8229ff56eca8bbf94cb2f5ece6d745e286184d8b3598d86d82d03892081b",
+      "hash": "sha256:9616af04299a5c2f05a2278bb8f525c4c64f28039539106de2fc658a094431d4",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:9ea7153161c8d5a96bd70bd6943211d770bfefbfa9892b275d7d1649c670b642",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:0288d061d7bc65aadb7dd411a1b52dbe059fe7b18680497067450669ffbb9233",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 9410,
+        "triangles": 10182,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -325,17 +332,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f91324b0457566669a4b98e1cf71ef33698e9830340915c2eb17e2c2a758249a",
+      "hash": "sha256:13f97cdc40781817b6defeb1e37894346d51d19433d70a277826a10cd5226960",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:9ea7153161c8d5a96bd70bd6943211d770bfefbfa9892b275d7d1649c670b642",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:0288d061d7bc65aadb7dd411a1b52dbe059fe7b18680497067450669ffbb9233",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 9410,
+        "triangles": 10182,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -371,17 +378,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:70cb308b9db27ae76b2df1e2068fd07971ea3ea72d0b2c326ad9dc86ba87dfb5",
+      "hash": "sha256:7cb7bd91323ad05a81a829119f3db18c049f9b0c65beb4a2e2db486fd6ab19e3",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:9ea7153161c8d5a96bd70bd6943211d770bfefbfa9892b275d7d1649c670b642",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:0288d061d7bc65aadb7dd411a1b52dbe059fe7b18680497067450669ffbb9233",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 9410,
+        "triangles": 10182,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -417,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7bef21146662830cfbe4d57303531b4b66c01f2c1f00a5382cfd43657ecbc899",
+      "hash": "sha256:d37990d1a4c1a49e5dd6aadabea230944f9f4d42dd8a083e4b4f71566999b141",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:9ea7153161c8d5a96bd70bd6943211d770bfefbfa9892b275d7d1649c670b642",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:0288d061d7bc65aadb7dd411a1b52dbe059fe7b18680497067450669ffbb9233",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 9410,
+        "triangles": 10182,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -463,17 +470,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:225b11a954af9ba2861d01657ccf5c7701e21eff0ed8d88f6c169b0fe219b26b",
+      "hash": "sha256:d5f154851ba0de31f34532c26c97c48e3bc64108ab83bb7460522ab3bb1fed7d",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 7110,
+        "triangles": 7142,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -509,17 +516,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:42ce7115ff53e23d47e8b502ebe9ffa4ba2a11cac0e7baf24f1d7cb489c35745",
+      "hash": "sha256:1974c65f17d933cbe856225836671f94fc9aa0dc3ad7d84150f5dd508c4c9c2b",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 7110,
+        "triangles": 7142,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -555,17 +562,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4ee871bd18137da3100f0e7eac6bd085593004c3bfcf29676a5e3fe6ca1ba88b",
+      "hash": "sha256:f63006826c3e152f1ebc55055ba698050ce63661a480e071ff14fd2db3494fe9",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 7110,
+        "triangles": 7142,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -601,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:744346a7af2ab20cc8d147550d5df11d719037b4472e7686a942253f5569446e",
+      "hash": "sha256:fc66ffd72677123aed6e92ef4707c37f0d4b2c0d2ce6482eef964b23d15f60e3",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 7110,
+        "triangles": 7142,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -647,17 +654,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d1e1275812f5221159e3bab9a54a564cfd3a82d6cb8ddf1a37abc4162d7de168",
+      "hash": "sha256:78dadf6fc388805b821f3f4dd7f3f6b5d4783223ff6eb786f7df6a404aa2dae7",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 870,
+        "triangles": 902,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -693,28 +700,28 @@
     },
     {
       "path": "medium-fi/overview.png",
-      "hash": "sha256:0603e69dc43b42c7bbf5bd516a61451a15f2e1fe261655251e1d751d25028793",
+      "hash": "sha256:42da8a281529dbca40104b910b278f981438cce4331fdc33e5c4dd40dabb1442",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -1077.0025762653913,
-          462.41999999999996,
-          1110.6291588155518
+          -1504.62,
+          420,
+          579.7
         ],
         "lookAt": [
-          -30.765770000000032,
-          42.629999999999995,
-          -44.57121999999998
+          -36.91,
+          45,
+          -8.36
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -730,7 +737,53 @@
           59,
           -44.57121999999998
         ],
-        "cameraFar": 3359.707502304165,
+        "cameraFar": 3369.229463902925,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/side-view.png",
+      "hash": "sha256:bdb1f1196f9f402e6a85036155e262cc68c75fb72345ad652300e3867f973cc9",
+      "state": {
+        "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 35128,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -897.81,
+          10,
+          -65.42
+        ],
+        "lookAt": [
+          -49.84,
+          55,
+          -23.63
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -30.765770000000032,
+          59,
+          -44.57121999999998
+        ],
+        "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -739,28 +792,28 @@
     },
     {
       "path": "medium-fi/span-detail.png",
-      "hash": "sha256:aaab86c1cd3f076c8db7ac78112a3c98fcf4d1ebc51ed007980d1914c115cb82",
+      "hash": "sha256:1226976b4e8b146b2b6679fceae3f85bb68587331aaece1c5022de0c1a73115f",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 21386,
+        "drawCalls": 5,
+        "triangles": 28888,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -178.87446212397822,
-          97.67,
-          425.66232280149427
+          -133.57,
+          8,
+          388.06
         ],
         "lookAt": [
-          -30.765770000000032,
-          47.04,
-          -44.57121999999998
+          275.69,
+          70,
+          329.69
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -785,28 +838,28 @@
     },
     {
       "path": "medium-fi/deck-level.png",
-      "hash": "sha256:818a21889e5bf2d4c9ced4e6a56b29e0e64fded650abf7e45da899a834881a54",
+      "hash": "sha256:3a3229b772d0be04a700311802dd361de77103488db81cfc3a82ab447882ac4f",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -378.5394248221814,
-          68,
-          -215.54590973383836
+          -423.98,
+          58.5,
+          -466.82
         ],
         "lookAt": [
-          -30.765770000000032,
-          60.45,
-          -44.57121999999998
+          -293.53,
+          88,
+          -311.28
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -831,17 +884,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fdd4d806f7dbce3ef05346f32b6788ee8af7aef5ea038373b2d4261c0826a25a",
+      "hash": "sha256:430d8fd51017275e3a30797add586da040374d79d277ee8847efa755d1c75628",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:974289003f01556b35fed7a2e8210f8811431826a1422e339719e2016423f36a",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:ef1b44f6cad5e04ba440924f9fec4818cc5b75fbb767be4cb1900316b9d5b8ff",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 7110,
+        "triangles": 7142,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -877,17 +930,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f91324b0457566669a4b98e1cf71ef33698e9830340915c2eb17e2c2a758249a",
+      "hash": "sha256:13f97cdc40781817b6defeb1e37894346d51d19433d70a277826a10cd5226960",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:9ea7153161c8d5a96bd70bd6943211d770bfefbfa9892b275d7d1649c670b642",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:0288d061d7bc65aadb7dd411a1b52dbe059fe7b18680497067450669ffbb9233",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 9410,
+        "triangles": 10182,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -923,17 +976,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:46eaa0f40e4f5c05568d75268faed07066f5b274ce5728459cd4cc5ee9bf563b",
+      "hash": "sha256:ad57930779fe8c7a80c22d8e7a786a8a77f033b435339cf5312cbe385fefec7e",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:687f290709dfbeed7faf34991a521487280d5aea2ef3157e1b81bcee629e91c4",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:d91ade44fc03d2c45e5140de44cc426c236a15772ebda56b39d262ff2a7330e2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 16058,
+        "triangles": 21986,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -969,17 +1022,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7231c14a04dcaafde13c02a66b4161bc26d23ae78de076d9da6009c0b5e358fd",
+      "hash": "sha256:4666c6219d5705015fe362b1eb2af38d831a46ac872311336a8f7da8f607884a",
       "state": {
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
-        "runtimeHash": "sha256:c895893e9392f4b6d8965ee1920f599967ead0b1b8b5542f812258424aaf2cd3",
-        "lodHash": "sha256:fdd0012a9e0f75c6e9b7cb9d1f96c8af6d97c9e94114bb38d33b9f47408259d7",
+        "runtimeHash": "sha256:6ed8ef7ef704a86857f5b86fcfd93ed56ed439f1e69a85cdcb88b9acbf5e47c1",
+        "lodHash": "sha256:31bc2a719b77394889980b069ad425ef2934dd1e108000a0b4f316d7f2e9f2d3",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 21386,
+        "triangles": 35128,
         "groundY": 0,
         "terrainFixture": null,
         "position": [

@@ -266,48 +266,19 @@
   },
   "captureReportHash": "sha256:eab312ad06e48dd61a2000115a0cdf72ec512e427430849a76c84b2539b1b756",
   "geographicReview": {
-    "status": "passed",
     "inputHash": "sha256:55850eae21e87d13f77a45eb9dc06364e6f9d6ce6d34ff267b1881badd087b53",
+    "sourceHash": "sha256:38441ca17ba1b6f2aa11353fe15caa5c91f7dba2f2e88a8da0494c6cae5ab9e8",
+    "runtimeHash": "sha256:b48cf1aa2cd87f786fd2d0897fb3a9c6b6b62993dee89b570b52dc79ed8c1ea5",
+    "placementHash": "sha256:ce883d3b383d1bc1e46c5f846746ea6916031b0d988f9aa7f96c202bb795c9ca",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
     "placementId": "coihueco-heat-telescope-1",
-    "placementHash": "sha256:9dd0fb2b44718d1f73a8aa5e9b7dfe4c71981f7ff55e45a3d73ad555c90fed63",
-    "placementStatus": "preview",
-    "mapGeometryHash": "sha256:e651e10407be1e893387f81b3d307978731573016b54328274e8e6902a5407e3",
-    "placementFrame": {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:dd363e13370a700cc6b49eb16c5d70848ee13d48d1c6d31da6d8dfae194d7e6f"
-    },
-    "boundedTransformMaxErrorMeters": 0.000002181544791923784,
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:3e39d5e3f1bd34bd8833a75f891daabd88c44352fcf73037d7412cea44bc4a9d",
-      "descriptorHash": "sha256:7b235d1930e9378c21526a4ba1422c7829fd8eb64bd0da5b9c56b207805e2423",
-      "heightfieldHash": "sha256:0afb95138bc2a48bd095ff796d7121a1b66b665f9d742200899e96d1f7daa3e1",
-      "datumElevationMeters": 1682.9165,
-      "deliveredTilePixelSpacingMeters": 3.907908718358151,
-      "rawTiles": 2,
-      "rawTilesVerified": 2,
-      "rawTileSourceHashes": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10048/19801.png",
-          "sha256": "sha256:48098752f840acb3e2fcf087509e6e29734d00b57728d194fa1007582106f7f3"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10049/19801.png",
-          "sha256": "sha256:d2d5e9b0ad6bf60727c7a9c288476f7266424ab19c0108222df7446d6559adbe"
-        }
-      ],
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "The native-terrain side and rear views show a shallow visible concrete base and stair noses at the approximate local grade. The level casing stays on its steel plate above variable concrete exposure. The two archived public-domain SRTM inputs match the recorded terrain-grid hashes."
-    },
-    "groundLifecycle": {
-      "applicable": false,
-      "unchanged": true
-    },
-    "rendererUnloadPassed": true,
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The bounded undated preview uses named OpenStreetMap way 213400124, its original orientation and the existing terrain contact at the footprint center. The original casing geometry follows the mapped four-corner outline, while the modeled outer brackets and stairs are small representative projections. The mounted shape matches its expected transformed bounds and leaves the source terrain in place through mount and unload."
+    "report": "placement-report.json",
+    "reportHash": "sha256:55eae1a7bc65618ae6a7160dd138c9859f954846a2d2944ca6b8aae63913286b",
+    "notes": "The mapped enclosure way 213400124 (45 m²) goes and the model stands on it, overlap 0.931, centres together; a small step on the rear wall is all that reaches past the outline. The front looks northeast, the first of the three HEAT telescopes in their fan. The container and the middle telescope to the north are other landmarks and stay clear. The ground is within 0.3 m of the floor on every side and the base ends at least 0.36 m under it (0.26 m on the regional terrain)."
   },
   "fidelityReview": {
     "target": "medium-fi",

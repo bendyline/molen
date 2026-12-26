@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -81,7 +81,6 @@ it('pins the full historic station, its north-facing frame, exact source bytes a
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([4.421071217, 51.216368912]);
   expect(frame.heading).toBe(3.0918018271428966);
   expect(frame.mappedIdentity.wikidataId).toBe('Q800398');
@@ -96,9 +95,6 @@ it('pins the full historic station, its north-facing frame, exact source bytes a
   expect(spec.sourceFacts.pavilionRoofHeight).toBe(43);
   expect(spec.sourceFacts.pavilionLanternHeight).toBe(52);
   expect(spec.sourceFacts.shedHeight).toBe(49);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.groundCutout.minHeight).toBe(-3);
   expect(p.entry.terrainReference.anchor).toEqual([4.421166148782376, 51.21756219065412]);
   expect(

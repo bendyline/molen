@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.casablanca_finance_city_tower",
+  "inputHash": "sha256:c8feabd381cc03e7fbf8407f70b596be70133916dd0c9f67f932fcb39d1f20ae",
+  "sourceHash": "sha256:4a48a2c6b46c101c7d81c73fb628da60dff9b0630d9ffe6851879bef40b3a738",
+  "runtimeHash": "sha256:fc0607710e20455506d404831dfb9eea952754c894ea7b1a496543699e9b074d",
+  "placementHash": "sha256:bc1fab6080b5c5aae244abc9b93a1d99d4b5a8671f95fe9926f9f4a555a9b102",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "casablanca.finance.city.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "casablanca.finance.city.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -22.6,
+    "baseElevation": 48.5,
+    "groundAtAnchor": 49.91,
+    "siteGrades": [],
+    "planM2": 1451,
+    "footprint": {
+      "mappedIdentity": "way/871612907",
+      "overlapIoU": 0.736,
+      "modelOutsideMapped": 0.26,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/871612907",
+          "id": 35185243701739,
+          "areaM2": 1068,
+          "covered": 1
+        },
+        {
+          "osm": "way/586649061",
+          "id": 35184958737893,
+          "areaM2": 2932,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184634060919,
+        "osm": "way/261972087",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.91,
+      "gapP95": 74.01,
+      "gapMax": 74.75,
+      "zeroMin": -3.46,
+      "zeroP50": -0.91,
+      "zeroMax": 2.25,
+      "floatingRimShare": 0.19
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 48.5,
+      "groundAtAnchor": 51.35,
+      "gapP50": -7.29,
+      "gapMax": 73.57,
+      "zeroMin": -3.5,
+      "zeroP50": -2.29,
+      "zeroMax": 1.05,
+      "floatingRimShare": 0.19
+    }
+  },
+  "notes": "The shaft stands on the mapped outline of way 871612907. The overlap of 0.736 is lower because the upper part projects about 3 m to 4.5 m beyond the shaft; the marked rim points are that free overhang 74 m above the street. The viewer rule removes that one building only and the neighbors stay. A service lane ends below the southern overhang and stays free. Model zero is 48.5 m; the street in the east lies at 47 m to 48 m; the terrain under the tower lies between 46.3 m and 52 m."
+}

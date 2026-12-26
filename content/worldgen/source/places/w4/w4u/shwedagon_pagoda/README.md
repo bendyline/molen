@@ -18,12 +18,14 @@ Myanmar's most sacred stupa on Singuttara Hill, 112 m from its platform to the t
 - https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_11.jpg: kallerna, CC BY-SA 4.0, 2019-12-17. Niche shrines with gabled fronts and gilded spires in front of the stupa.
 - https://commons.wikimedia.org/wiki/File:Yangon,_Shwedagon_Pagode_02.jpg: Stefan Fussan, CC BY-SA 3.0, 2001-12-06. A stairway from outside: stepped tiered roofs with gilded gables and tiered spires along it.
 - https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_4.JPG: C1815, CC0, 2015-03-14. A hall front: gilded columns, bargeboards with flame ornaments, five-tiered spire.
+- https://commons.wikimedia.org/wiki/File:001_Shwedagon,_Yangon_(8730611990).jpg and https://commons.wikimedia.org/wiki/File:001_Southern_Entrance_and_Pagoda_(8976537188).jpg: Photo Dharma, CC BY 2.0, 2010-12-11. The stupa's profile from the south with its even rings, narrow pendants and three bands; the south gate between its two chinthe.
+- https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09826.jpg: No(0)GoodNamesLeft, CC BY-SA 4.0, 2020-01-23. The south gate from close by: open front between red columns, gilded gables, green roofs, cream chinthe with gilded manes, red mouths and black beards.
 - https://commons.wikimedia.org/wiki/File:Head_of_Shwedagon_Pagoda.JPG: Maung Maung San, CC BY-SA 3.0, 2011-12-24. The hti: open bell-hung tiers under a crown and a needle with vane and orb.
 
 ## Limitations
 
 - Heights between the mapped terraces and the tip are read from one distant photograph and agree with the mapped radii within about 0.5 m.
 - The buildings of the platform stand on their mapped outlines, simplified to rectangles; their heights, roofs, colours and spires are typical of the platform, not surveyed one by one.
-- The sixty-four small stupas are set out symmetrically; the shrines of the row at the foot are spaced by eye. Figures, bells, sphinxes, lamps, trees and the planetary posts are omitted.
+- The sixty-four small stupas are set out symmetrically; the shrines of the row at the foot are spaced by eye. Figures, bells, sphinxes, lamps, trees and the planetary posts are omitted; the chinthe at the gates are reduced to plain blocks.
 - The stairways follow their mapped outlines on the hill as the elevation data has it; their bays, side roofs and spires are typical, and the lift towers and their bridges are left to the map.
 - Colours are estimated from photographs: gilding over plaster and copper plates, green and olive metal roofs, a few red-brown ones, white shrines, pale marble.

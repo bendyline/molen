@@ -1,16 +1,17 @@
 # Monumento aos Direitos Humanos exterior review
 
-The thin painted red walls and open base follow the measured right-triangle geometry. The named landmark sits on the drawn Esplanade at its northwest corner. Raising the base to the retained upper deck exposes the documented shaded opening and leaves the larger plaza surface visible.
+2026-12-24. The monument was made again from open photographs over the published triangle with two 21.44 m sides and 36 m height.
 
-The exact architectural base and yaw are approximate. The local frame follows the retained Esplanade alignment and public references because the vector map records the memorial as a named point. The surrounding platform is the ordinary map rendering of the entire cultural site. The historic galleries, auditorium, library and separate cultural facilities remain outside this exterior.
+- The opening now runs across the whole front between the thin red wall ends. The earlier model kept two broad red legs that no photograph shows.
+- The lower edge of the front hangs slightly in the middle and carries a projecting lip.
+- The inside is grey concrete, with the white stair parapet, a low bench and the glazed lift door.
+- A thin paved base goes 3 m down, because the open ground falls 1.6 m under the monument.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 28 |
-| district | 54 |
-| street | 66 |
-| closeup | 78 |
+| skyline | 27 |
+| district | 89 |
+| street | 151 |
+| closeup | 211 |
 
-Source sha256:b54b12db7797b18ea4ca8808ab34f6bfe7041ac6a49471250490e0f9cf060605. Runtime sha256:eeb52265b7426d6ce82b8915fa02122f04a1ea40246c91f3953d5fdc1aabf1bc.
-
-[Native geographic placement review](native-placement-review.json)
+The placement was changed as well. The monument stood on top of a 12 m high block that the viewer made from the mapped outline of the whole plaza. The record now leaves that block out, puts the base on the ground and turns the open front to the east-northeast. [Reference notes and estimates](reference-rights/open-review.md).

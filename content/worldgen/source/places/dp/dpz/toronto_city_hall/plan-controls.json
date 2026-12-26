@@ -21,7 +21,8 @@
     "westFloors": 20,
     "eastFloors": 27,
     "chamberRim": 18.5,
-    "chamberCrown": 23.9
+    "chamberCrown": 23.9,
+    "podiumFoundationY": -2
   },
   "requiredSourceDocuments": [
     "plan-controls.json",
@@ -33,7 +34,193 @@
   ],
   "limitations": [
     "The model represents the April 2018 City Hall exterior with the two curved tower slabs, podium, council chamber and ceremonial ramp. The wider square and adjacent structures are outside scope.",
-    "The footprint and 79.4 and 99.5 metre roof heights follow the named map record. Council chamber construction and roof profile, the podium’s paving and garden details, and the exact ceremonial ramp section remain approximate.",
+    "The tower plans and 79.4 and 99.5 metre roof heights follow the named map record. Council chamber construction, roof profile, podium garden details and the precise ramp parapet section remain approximate.",
     "The original regional elevation model provides the surrounding ground. It does not resolve the podium floor, plaza paving or individual thresholds."
-  ]
+  ],
+  "ceremonialRamp": {
+    "data": {
+      "centreline": {
+        "id": 43605455,
+        "version": 12,
+        "timestamp": "2023-07-05T13:19:13Z",
+        "url": "https://www.openstreetmap.org/way/43605455/history/12"
+      },
+      "landingBoundary": {
+        "id": 367350785,
+        "version": 2,
+        "timestamp": "2023-09-25T16:41:28Z",
+        "url": "https://www.openstreetmap.org/way/367350785/history/2"
+      },
+      "plazaConnection": {
+        "id": 198502991,
+        "version": 2,
+        "timestamp": "2026-12-11T00:34:47Z",
+        "url": "https://www.openstreetmap.org/way/198502991/history/2"
+      },
+      "attribution": "© OpenStreetMap contributors",
+      "licence": "ODbL-1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright"
+    },
+    "heightReference": {
+      "href": "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/TRCA-GTA_2023-1m",
+      "date": "2023-05-11T12:00:00Z",
+      "verticalDatum": "CGVD2013",
+      "resolutionMeters": 1,
+      "dtm": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/TRCA-GTA_2023-1m-dtm.tif",
+      "dsm": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/TRCA-GTA_2023-1m-dsm.tif",
+      "cropHashes": [
+        "sha256:0929679d276e0d1907456f066c2a3e8eadc67003f90953a35941417f8b54038c",
+        "sha256:a155107e15cdf69e8b96b555688c0a7b4637685fa6bc0dc94623cbeb69ebef87"
+      ],
+      "terrainDatumMeters": 90.47209167480469,
+      "licence": "Open Government Licence – Canada 2.0",
+      "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada/"
+    },
+    "rule": "Follow the mapped ramp from the podium through its curved middle to the plaza path. Use the relative 1 m LiDAR surface trend for deck heights and align the first ramp station with the neighboring flat podium where the LiDAR sample includes the parapet. Interpolate between centerline samples. Preserve both landing edge nodes. Use the measured width between landing edges as the nominal main deck width. Connect the north end to the intersection with the existing podium roof outline. Blend the south end to three observations of the displayed Earth plaza surface with a 3 cm tolerance at the median.",
+    "runtimeLandingFit": {
+      "level": 15,
+      "observedPlazaMeters": [
+        89.21106129700493,
+        89.33451485984777,
+        89.2617868325102
+      ],
+      "datumMeters": 90.60693667959205,
+      "modelDeckY": -1.3151
+    },
+    "podiumUnderpinningRule": "Extend podium wall and column feet to sit within the original Earth terrain, rounding the worst observed raised foot upward to the next tenth of a metre.",
+    "requiredFootingDepthMeters": 1.9924288300820052,
+    "width": 6.9,
+    "roofAttachment": [
+      [
+        31.6545,
+        51.2349
+      ],
+      [
+        38.5545,
+        50.0516
+      ]
+    ],
+    "stations": [
+      {
+        "node": 550876724,
+        "xz": [
+          35.1045,
+          56.9063
+        ],
+        "deckY": 8
+      },
+      {
+        "node": 2086306663,
+        "xz": [
+          39.6874,
+          56.8618
+        ],
+        "deckY": 7.6138
+      },
+      {
+        "node": 1551002991,
+        "xz": [
+          44.1575,
+          57.307
+        ],
+        "deckY": 7.0207
+      },
+      {
+        "node": 2086306662,
+        "xz": [
+          48.8692,
+          58.0417
+        ],
+        "deckY": 6.4913
+      },
+      {
+        "node": 1889248900,
+        "xz": [
+          53.7985,
+          59.7449
+        ],
+        "deckY": 5.9311
+      },
+      {
+        "node": 550876725,
+        "xz": [
+          58.8968,
+          62.283
+        ],
+        "deckY": 5.2757
+      },
+      {
+        "node": 2086306661,
+        "xz": [
+          61.8447,
+          64.1197
+        ],
+        "deckY": 4.8919
+      },
+      {
+        "node": 1889248897,
+        "xz": [
+          64.3012,
+          66.1123
+        ],
+        "deckY": 4.5708
+      },
+      {
+        "node": 2086306659,
+        "xz": [
+          66.5967,
+          68.3721
+        ],
+        "deckY": 4.2327
+      },
+      {
+        "node": 550876726,
+        "xz": [
+          68.9646,
+          71.4111
+        ],
+        "deckY": 3.7733
+      },
+      {
+        "node": 2086306655,
+        "xz": [
+          72.0414,
+          76.3981
+        ],
+        "deckY": 3.1256
+      },
+      {
+        "node": 550876727,
+        "xz": [
+          73.9341,
+          81.029
+        ],
+        "deckY": 2.5723
+      },
+      {
+        "node": 550876728,
+        "xz": [
+          82.8582,
+          112.3427
+        ],
+        "deckY": -1.3151
+      }
+    ],
+    "landingEdges": [
+      {
+        "node": 3712844707,
+        "xz": [
+          78.8714,
+          113.7008
+        ]
+      },
+      {
+        "node": 3712844706,
+        "xz": [
+          85.4598,
+          111.7638
+        ]
+      }
+    ]
+  }
 }

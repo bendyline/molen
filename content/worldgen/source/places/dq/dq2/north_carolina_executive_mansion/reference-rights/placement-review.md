@@ -1,0 +1,5 @@
+# North Carolina Executive Mansion placement review
+
+The September 2022 and July 2025 public aerial images agree with the named mansion footprint. The existing mask only removes the generic mansion. The unrestricted 2015 Wake County bare-earth survey corroborates the center stair and veranda contact. [OpenStreetMap way 47776615, version 10](https://www.openstreetmap.org/way/47776615/history/10) · [USDA NAIP](https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/) · [NOAA Digital Coast survey](https://www.fisheries.noaa.gov/inport/item/49413/full-list).
+
+The front photographs show the brick approach meeting the marble stair and the underside of the shallow porch. A small paving patch reaches the stair toe, and eight bundle-local triangles close the porch undersides. Timber ornament, roof joins and the surrounding grounds remain approximate. [Willthacheerleader18’s wide CC0 photograph](https://commons.wikimedia.org/wiki/File:Halloween_2025,_NC_Executive_Mansion.jpg) · [Closer CC0 photograph](https://commons.wikimedia.org/wiki/File:Halloween_2025_at_North_Carolina_Executive_Mansion.jpg).

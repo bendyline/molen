@@ -14,4 +14,4 @@ The original source elevation grid is unchanged. Nearby DEM elevations include b
 
 The model represents the museum’s permanent exterior around February 2008. Separate chapels, temporary scaffolding and interior exhibits are outside scope.
 
-Build: `node content/worldgen/source/places/ud/udt/arctic_and_antarctic_museum/models/generate-arctic-museum.mjs`. Add `--check` to verify exact regeneration. 7920 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ud/udt/arctic_and_antarctic_museum/models/generate-arctic-museum.mjs`. Add `--check` to verify exact regeneration. 8240 triangles; 5 materials; no embedded photographs.

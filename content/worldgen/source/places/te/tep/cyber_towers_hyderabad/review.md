@@ -1,18 +1,16 @@
-# Cyber Towers geometry review
+# Cyber Towers exterior review
 
-The original 1998 HITEC City building uses two long circular exterior wings for the four office quadrants. Horizontal dark windows run behind pale diamond framing and warm terracotta walls. A low ribbed roof, open peripheral crown and recessed blue-green portal match the exterior references.
+The preview, four turntable angles and four detail views show a round office block cut by two deep portals. Angles 1 and 3 show the plain pier dividing the diamond fields as in Malyadri’s daylight view. The northeast close view places the vertical name beside the blue-green curved grid, following Takuya Oikawa. Both aprons have shallow sloped ends. The southwest entry has a shorter landing. The roof view shows a shallow ribbed centre and a clear open rim.
 
-The native footprint shifts the model center about 35 m from the provisional landmark point and fixes the northeast public entrance. The native cutout removes the Cyber Towers shell and keeps neighboring offices and the adjacent metro and bridge geometry. Exact World Explorer views verify the two landings against local grade. Exterior height and absolute ground elevation are estimates.
+OSM way 68883448 and the two Protomaps levels agree on the paired notches. The 16 native daytime views show one office shell, a pale northeast court, two unobstructed recessed doors and the separate elevated corridor. The ochre wall, pale crown and ivory lattice remain distinct over the dark ribbon windows. The front court and rear landing each clear the terrain at all five sampled offsets. Four live World Explorer walks in High at z15 and Economy at z14 reach both closed doors at 583.73 m. The initial vertical edges stopped the walker. The revised sloped ends remove those obstructions. See placement-report.json for contact, service-loop changes, source terms and the coarse terrain limits.
 
 | Runtime level | Triangles | SHA-256 |
 |---|---:|---|
-| skyline | 928 | sha256:3b86560c39db6c8ea9e087197562c908c86bde63463fd30ad6cfd041fc3e9bfb |
-| district | 3,362 | sha256:e4e67e9d4f741c20f699cfc10dbcda2cdd8ba3a16bda16db96f2bd80be1a91c9 |
-| street | 13,002 | sha256:2216cf7c80136294c59fa14f214630752317db0dc41c2777d6f985c4cef951da |
-| closeup | 15,738 | sha256:de0ea7f9b8225be93b051a43005e9c9d4963e14ed27bfd05356f62852a288a00 |
+| skyline | 936 | sha256:ac9db5a1a44c2a643ba217002596d858470fc2f73a51f0b73772ffd86e2e196c |
+| district | 3546 | sha256:2b52078f997e5f29ff3beb821dc7cc448ec7af91a08db31f868bb3a10a1806ae |
+| street | 13186 | sha256:6feb01c5bca513402f0cbebe03045e6c54d51e307b8d595597eadd5330934feb |
+| closeup | 15986 | sha256:8dd9d548a68e1afb48d163c5783a6ec018cccf466bb7ed3389bb31ff5bfcb85f |
 
-Deterministic geometry generation, runtime import verification, a valid portable scene and 30 simulated ticks passed.
+[Review evidence](qa.json) · [Terrain and walking checks](placement-report.json) · [Open references](reference-rights/sources.json) · [Preview](preview.png)
 
-[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)
-
-Commercial imagery references were removed on 2026-12-15.
+The [earlier placement record](native-placement-review.json) documents the original trial before the entrance repairs.

@@ -6,40 +6,42 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -38.52437,
-    "latitude": -3.72475
+    "longitude": -38.5243575,
+    "latitude": -3.7247587
   },
-  "visualBrief": "A pale Gothic-Romanesque cathedral with paired 75 m square towers and slender spires, three pointed portals, a rose window, dark steep roofs and a strong central tower over the crossing.",
+  "visualBrief": "A weathered pale stucco cathedral with dark stained buttresses and cornices. Twin square towers with louvered round-arched openings carry ringed stone spires with corner pinnacles. Between them stand a rose window under a wide gable and a gabled porch with stepped round arches. A long nave with a pierced parapet, flat pale roofs and raking flying buttresses meets a gabled transept with its own rose windows; an eight-sided lantern with a low roof and a cross stands over the crossing, and the choir ends in a round apse.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named cathedral building way provides the rounded footprint anchor. Geotagged approaches confirm a western entrance. Local positive Z points west provisionally. Exact portal bearing, stair grade and footprint need native verification."
+    "origin": "Area centre of the mapped outline at the level of the yard; the door sill lies at y=4.",
+    "note": "+Z is the entrance front, facing west-northwest to Praça Pedro II; +X is the south side."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 75,
+    "publishedTowerHeightMeters": 75,
     "publishedBuildingLengthMeters": 90,
-    "completed": 1978
+    "completed": 1978,
+    "osmFeature": "way/1170435911",
+    "mappedLengthMeters": 85.9,
+    "mappedWidthMeters": 53.3
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original deterministic meter-scale exterior geometry from the OpenStreetMap plan and openly licensed photographs.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/1170435911",
+    "https://commons.wikimedia.org/wiki/Category:Catedral_Metropolitana_de_Fortaleza",
     "https://www.arquidiocesedefortaleza.org.br/noticia-aniversario-da-catedral-de-fortaleza/",
-    "https://cdn.atricon.org.br/uploads/2023/08/Revista-TCE-CE-4.pdf#page=39",
-    "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=b7a3faea-068d-4771-bab2-ffd87d87a6a3#page=32",
-    "https://mapcarta.com/pt/W1170435911",
-    "https://commons.wikimedia.org/wiki/File:Catedral_Fortaleza_CE_05.jpg"
+    "https://cdn.atricon.org.br/uploads/2023/08/Revista-TCE-CE-4.pdf#page=39"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -38.52437,
-      -3.72475
+      -38.5243575,
+      -3.7247587
     ],
-    "heading": -1.55,
+    "heading": -1.8399,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/pt/W1170435911",
+    "source": "https://www.openstreetmap.org/way/1170435911",
     "sourceDocument": "site-reference.json",
-    "note": "The named cathedral building way provides the rounded footprint anchor. Geotagged approaches confirm a western entrance. Local positive Z points west provisionally. Exact portal bearing, stair grade and footprint need native verification. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "See the placement record."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -120,99 +122,114 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Heights are measured in open photographs against the mapped plan; the spire tips stand at 70.4 m and the rods end at the published 75 m.",
+    "The north side repeats the south side, including the porches and the low sacristy.",
+    "The basement, statues, bells and interior are left out."
   ],
   "qaCameras": [
     {
       "name": "front-overview",
       "position": [
-        108,
         62,
-        131
+        46,
+        118
       ],
       "lookAt": [
         0,
-        28,
+        27,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-side",
+      "position": [
+        112,
+        62,
+        22
+      ],
+      "lookAt": [
+        0,
+        22,
         0
       ],
       "fov": 45
     },
     {
-      "name": "reverse-overview",
+      "name": "apse-overview",
       "position": [
-        -102,
-        70,
-        -126
+        -78,
+        58,
+        -96
       ],
       "lookAt": [
         0,
-        28,
-        0
+        24,
+        -4
       ],
       "fov": 45
     },
     {
       "name": "close-detail",
       "position": [
-        20,
-        11,
-        86
+        15,
+        8,
+        84
       ],
       "lookAt": [
         0,
-        16,
-        40
+        19,
+        41
       ],
-      "fov": 45
+      "fov": 50
     }
   ],
   "size": [
-    46,
-    75,
-    90.20000076293945
+    53.20000076293945,
+    82,
+    97.75
   ],
   "actualBounds": {
     "min": [
-      -23,
-      0,
-      -44.20000076293945
+      -26.600000381469727,
+      -7,
+      -44.75
     ],
     "max": [
-      23,
+      26.600000381469727,
       75,
-      46
+      53
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1490,
-    "vertices": 2732,
+    "triangles": 8250,
+    "vertices": 15164,
     "materials": 5,
-    "bytes": 119448,
-    "sha256": "sha256:b12013403f1b867651a4bbd580bb0f60933816a0df3a2dbfa3c597b358031fba"
+    "bytes": 648112,
+    "sha256": "sha256:463d0df972f4b01d08de2f806f56704782ceabf07e0d00c41ea9f9ff167d7761"
   }
 }

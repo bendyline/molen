@@ -1,10 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
   "inputHash": "sha256:3c8c670b238a47607f9851980f56ff3d223efda54eaefb3f273a24957fb476eb",
   "sourceHash": "sha256:62d3d4f631fbff6643369e0699118debed36452ed54c9e279bac7a18e30490ed",
   "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-  "placementHash": "sha256:74282b4454831d71b1dd5d69c92c6e17cb7b3f6572a1bc4d31e912dc01b405cc",
+  "placementHash": "sha256:4d38af7494aa591133537676de5b471194e2401cc684007d86138ff099ae553b",
   "entry": {
     "id": "moscow.yaroslavsky.railway.station",
     "title": "Moscow Yaroslavsky railway station",
@@ -14,8 +14,8 @@
       55.7767766699601
     ],
     "heading": 0.26536400430958873,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 149.03,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q55658542",
@@ -823,14 +823,6 @@
       "minimumCoverage": 0.98,
       "basis": "Complete individual Yaroslavsky passenger-terminal exterior: the whole named historic front headhouse and connected modern rear concourse, the entire mapped comb-shaped rear boarding canopy and each physically connected mapped passenger platform. Preserve the independent Leningradsky terminal and its many detailed mapped facade parts to the west, Kazansky terminal across the square, postal/rail service properties, streets and rail network. The candidate reference coordinate is in the northern yard; the named passenger-terminal footprint supplies the model anchor. No trains, people, branding, lettering, ticket interfaces or navigable railway interiors. No imagined future shared canopy between the independent terminals. Standard 20261031 PMTiles physically associates the named Yaroslavsky Rail Terminal building/POI 52776559531195 with its complete two tile fragments and rear canopy 52776559531169. The ordinary front photo resolves asymmetric left spire, large eastern flared/tented roof, right turret, broad arched entry, grey-brown walls, pale trim and turquoise ceramic frieze. A 2026 yard picture establishes the open platform/track character but does not verify hidden terminal facades. Native main envelope height14m and rear canopy5m are retained as map facts; feature-specific roof/tower heights, wall bays, hidden facade details, floor/platform grades and current renovation state are explicit medium-fi estimates. Source hall and platform floors are +1.25m from one unchanged standard outside forecourt sample [10,69], 149.02778940000002m absolute datum. The native main envelope14m and boarding canopy5m are retained; western shaft19m/drum23.2m/spire42m/finial44.55m, broad eastern flared roof30.2m/crest32.7m and right turret26m are explicit picture-based estimates. Eight whole mapped platform islands are retained; a fixed transverse concrete boarding apron connects their noses to the rear canopy, without masking the rail corridor. Exact threshold, track-buffer and platform grades remain unverified."
     },
-    "terrainReference": {
-      "anchor": [
-        37.657909331942435,
-        55.776311153477984
-      ],
-      "modelHeight": 1.08,
-      "basis": "The standard outside forecourt sample [10,69] sets 149.0277894 m model Y=0. A bounded visualization grade aligns the retained headhouse and adjacent boarding site to the published footprints and photographs. The active reference [19.5,59] samples the 150.1077894 m visualization grade 1.08 m above model Y=0."
-    },
     "bounds": [
       37.653265056913945,
       55.775760892820514,
@@ -840,7 +832,191 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261031.pmtiles",
-    "note": "The model follows the standard PMTiles site in the signed facade-to-yard frame. The headhouse meets the square at a low stone sill and a short sloped walkway. The boarding apron follows the platform noses and clears the mapped rail terminals. Two narrow terraces tie the eight islands and rail corridors to the retained standard terrain. Elevations and the threshold are visualization estimates using the standard tiles and ordinary station photographs."
+    "note": "The model follows the standard PMTiles site in the signed facade-to-yard frame. The headhouse meets the square at a low stone sill and a short sloped walkway. The boarding apron follows the platform noses and clears the mapped rail terminals. Two narrow terraces tie the eight islands and rail corridors to the retained standard terrain. Elevations and the threshold are visualization estimates using the standard tiles and ordinary station photographs. Height fixed at 149.03 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Yaroslavsky passenger terminal and forecourt\" changes the ground here. Reference point 37.6579093, 55.7763112, model height 1.08 m. The standard outside forecourt sample [10,69] sets 149.0277894 m model Y=0. A bounded visualization grade aligns the retained headhouse and adjacent boarding site to the published footprints and photographs. The active reference [19.5,59] samples the 150.1077894 m visualization grade 1.08 m above model Y=0."
   },
-  "review": "Verified retained map alignment, bounded site grading, the main entrance and eight connected passenger platform islands."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "moscow.yaroslavsky.railway.station",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "moscow.yaroslavsky.railway.station",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 15.2,
+    "baseElevation": 149.03,
+    "groundAtAnchor": 150.11,
+    "siteGrades": [
+      "Yaroslavsky outer passenger platform",
+      "Yaroslavsky boarding tracks and main platform group",
+      "Yaroslavsky passenger terminal and forecourt"
+    ],
+    "planM2": 39051,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.222,
+      "modelOutsideMapped": 0.78,
+      "centroidOffsetM": 168.9,
+      "buildings": [
+        {
+          "osm": "relation/1397947",
+          "id": 52776559531195,
+          "areaM2": 7383,
+          "covered": 1
+        },
+        {
+          "osm": "relation/1397921",
+          "id": 52776559531169,
+          "areaM2": 1235,
+          "covered": 1
+        },
+        {
+          "osm": "relation/1397843",
+          "id": 52776559531091,
+          "areaM2": 190,
+          "covered": 0.34
+        },
+        {
+          "osm": "way/1057742831",
+          "id": 35185429831663,
+          "areaM2": 33,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/1057742831",
+        "areaM2": 33,
+        "coveredByModel": 1
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/1057742831",
+        "areaM2": 33,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "relation/1397921",
+        "areaM2": 1235,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "relation/1397947",
+        "areaM2": 7383,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184402884238,
+        "osm": "way/30795406",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 1424
+      },
+      {
+        "id": 35184402884241,
+        "osm": "way/30795409",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 142
+      },
+      {
+        "id": 35184469842395,
+        "osm": "way/97753563",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 64
+      },
+      {
+        "id": 35184411634055,
+        "osm": "way/39545223",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 383
+      },
+      {
+        "id": 35184411634060,
+        "osm": "way/39545228",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 37
+      },
+      {
+        "id": 35184411639404,
+        "osm": "way/39550572",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 364
+      },
+      {
+        "id": 35184411639413,
+        "osm": "way/39550581",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184459438254,
+        "osm": "way/87349422",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184470473708,
+        "osm": "way/98384876",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 18
+      },
+      {
+        "id": 35184411639404,
+        "osm": "way/39550572",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 49
+      },
+      {
+        "id": 35184411639409,
+        "osm": "way/39550577",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.14,
+      "gapP95": -9.14,
+      "gapMax": 12.66,
+      "zeroMin": -3.09,
+      "zeroP50": -0.14,
+      "zeroMax": -0.14,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 149.03,
+      "groundAtAnchor": 150.11,
+      "gapP50": -9.14,
+      "gapMax": 12.66,
+      "zeroMin": -3.51,
+      "zeroP50": -0.14,
+      "zeroMax": -0.14,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The stone entrance ramp meets the rendered sidewalk within 3 mm at the sampled points. The adjusted apron joins all eight platform islands and clears 12 mapped buffers. Three bounded grades fit the station and boarding area to the retained terrain. The local field remains within 4 mm of the original beyond the grading shoulders at the sampled points. The base height is now fixed at 149.03 m (the viewer had placed it at 147.92 m), because the viewer reads a terrain reference before the site grade; measured again on the graded ground: zero -3.09 to -0.14 m, largest gap 12.66 m. Plain mapped buildings that stay inside the model as before: way/1057742831."
 }

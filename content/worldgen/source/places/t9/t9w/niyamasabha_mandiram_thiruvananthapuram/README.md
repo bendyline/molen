@@ -1,9 +1,7 @@
 # Niyamasabha Mandiram
 
-Four long banks of pale columns wrap the square red-and-white assembly building. A broad west stair leads to the entry below a copper medallion and the raised central roof.
+The Kerala Legislative Assembly in Thiruvananthapuram: rows of slender white columns before a gallery with dark red walls, a tall parapet and a deck edge of orange tiles, a striped stair up to the doors, the round gold emblem, and three tiers of pink sheet-metal roofs in the middle.
 
-The assembly pavilion and roof heights are exterior estimates. The administrative wing, statues and landscaping are outside the authored geometry.
+Plan and position follow OpenStreetMap, the heights of deck and flat roof follow the laser altimeter ICESat-2, and the elevations follow open photographs of 2006 to 2025. Sources and estimates: [open review](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/t9/t9w/niyamasabha_mandiram_thiruvananthapuram/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/t9/t9w/niyamasabha_mandiram_thiruvananthapuram/models/generate.mjs`.

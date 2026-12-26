@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.atomium",
-  "inputHash": "sha256:4b543bf915cf11b1aba5943f3b9ddfa2d7c827f66ef100a50e6366de6de68aa0",
+  "inputHash": "sha256:b376ce69a528d013bc52b5601b4b4adcf3abb20681e905b6af25a89aac24dd88",
+  "sourceHash": "sha256:2d1fc8a346c603525dedeb428d1aa36b1f05389f17b88984a5e4263f00b5e4e6",
+  "runtimeHash": "sha256:01106995b7975f5b7846a50fa6745de409d5d6ee192d0713cc57461794046b08",
   "placementHash": "sha256:1f4e057315391287b2193151c4bbe83bec7fca3dac5f7d8e88619f7a162cdcc2",
   "entry": {
     "id": "atomium",
@@ -269,5 +271,197 @@
     "source": "https://www.openstreetmap.org/relation/19189218",
     "note": "The cube's vertical diagonal stands at the anchor, taken from the mapped central spheres; heading 0, since the mapped spheres lie within a degree of west, 60 and 120 degrees from it. The ground falls about 2 m from the pavilion to the western support, whose footing goes down with it; the pavilion's own floor is levelled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "atomium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "atomium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 57.9,
+    "groundAtAnchor": 57.9,
+    "siteGrades": [
+      "Atomium pavilion"
+    ],
+    "planM2": 3694,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.743,
+      "modelOutsideMapped": 0.18,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/19189218",
+          "id": 52776577322466,
+          "areaM2": 3195,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/1390675492",
+          "id": 35185762764324,
+          "areaM2": 497,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675662",
+          "id": 35185762764494,
+          "areaM2": 394,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675683",
+          "id": 35185762764515,
+          "areaM2": 278,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675704",
+          "id": 35185762764536,
+          "areaM2": 278,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675725",
+          "id": 35185762764557,
+          "areaM2": 278,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675746",
+          "id": 35185762764578,
+          "areaM2": 277,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/1390675830",
+          "id": 35185762764662,
+          "areaM2": 278,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/1390675672",
+          "id": 35185762764504,
+          "areaM2": 246,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675682",
+          "id": 35185762764514,
+          "areaM2": 246,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675693",
+          "id": 35185762764525,
+          "areaM2": 246,
+          "covered": 1
+        },
+        {
+          "osm": "way/1390675703",
+          "id": 35185762764535,
+          "areaM2": 246,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184377318675,
+        "osm": "way/5229843",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184404852350,
+        "osm": "way/32763518",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 85
+      },
+      {
+        "id": 35184404853716,
+        "osm": "way/32764884",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185518524416,
+        "osm": "way/1146435584",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 118
+      },
+      {
+        "id": 35184404407788,
+        "osm": "way/32318956",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 79
+      },
+      {
+        "id": 35184411507679,
+        "osm": "way/39418847",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184870622600,
+        "osm": "way/498533768",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 68
+      },
+      {
+        "id": 35184870622604,
+        "osm": "way/498533772",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35185521984166,
+        "osm": "way/1149895334",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 26.74,
+      "gapP95": 59.28,
+      "gapMax": 60.75,
+      "zeroMin": -0.77,
+      "zeroP50": 0,
+      "zeroMax": 1.87,
+      "floatingRimShare": 0.62
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 57.9,
+      "groundAtAnchor": 57.9,
+      "gapP50": 26.9,
+      "gapMax": 60.96,
+      "zeroMin": -0.82,
+      "zeroP50": 0,
+      "zeroMax": 2,
+      "floatingRimShare": 0.62
+    }
+  },
+  "notes": "The pavilion, the three support feet and the lodge stand on their mapped places on level ground. The overlap of 0.76 is low because the map draws the outer spheres about 4 % too far out for the published cube. The share that floats is spheres and tubes high above the ground; mapped paths and roads pass under them and beside the ticket hall, none through a building."
 }

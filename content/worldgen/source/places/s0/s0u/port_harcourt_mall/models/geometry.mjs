@@ -1,132 +1,108 @@
-/** Broad Azikiwe Road commercial frontage and the recessed atrium. */
-import {
-  beam,
-  chamferedRectangle,
-  loft,
-  normalFor,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * Port Harcourt Mall, Azikiwe Road. Metres; y 0 is the entrance level; +x runs along the front to the
+ * south-east, +z points south-west to the parking and the road. The plan is the mapped outline. No
+ * open photograph is known: three retail levels follow a published study, everything else is plain.
+ */
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9 },
-  wall: { slot: 'wall', graph: 'metal_painted', roughness: 0.77 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.86 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.71 },
-  glass: {
-    slot: 'window',
-    localRef: 'palette:#526b6b',
-    name: 'Glazed shopping atrium',
-    roughness: 0.36,
-  },
+  wall: { slot: 'wall', graph: 'stucco', roughness: 0.84 },
+  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.7, metallic: 0.05 },
+  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.62, metallic: 0.05 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', name: 'Entrance and band glazing', roughness: 0.32 },
 };
-const base = rgb('a8a89c'),
-  pale = rgb('dddcd3'),
-  silver = rgb('ccd0c8');
-const sheen = rgb('b5bcb7'),
-  gray = rgb('8b938a'),
-  roof = rgb('8c8f87');
-const metal = rgb('737e76'),
-  glass = rgb('56716e'),
-  dark = rgb('4d5e59');
+const pale = rgb('dcd9cf');
+const shade = rgb('c9c5ba');
+const grey = rgb('9a9d9b');
+const light = rgb('e4e2da');
+const base = rgb('a9a599');
+const glass = rgb('4c6468');
 
-function B(out, slot, x0, x1, z0, z1, y0, y1, c) {
-  box(out, slot, [x0, y0, z0], [x1, y1, z1], c);
-}
-function face(out, slot, p, c) {
-  quad(out, slot, p, normalFor(...p), c);
-}
-function walledBlock(out, x, z, width, depth, top, c) {
-  loft(
-    out,
-    'wall',
-    [
-      chamferedRectangle(x, 0.48, z, width, depth, 1.15),
-      chamferedRectangle(x, top + 0.04, z, width, depth, 1.15),
-    ],
-    c,
-  );
-  loft(
-    out,
-    'roof',
-    [
-      chamferedRectangle(x, top, z, width + 0.45, depth + 0.45, 1.35),
-      chamferedRectangle(x, top + 0.43, z, width + 0.45, depth + 0.45, 1.35),
-    ],
-    roof,
-  );
-}
+// mapped outline, seen from above counter-clockwise from the north corner of the rear side
+const outline = [
+  [-38, -46.7], [-38.1, -42.9], [-41.9, -42.9], [-42.4, 37.2], [-27.9, 37.2], [-27.9, 42.4], [-18.6, 42.4], [-18.5, 44.5],
+  [28.7, 44.5], [28.8, 37], [51.8, 37], [52.2, -21.7], [37, -21.8], [37.1, -41.3], [13, -41.4], [13.1, -46.6],
+];
+const TOP = 14.4;
 
-function baseShell(out, detail) {
-  B(out, 'base', -56.9, 57.3, -38.0, 33.6, -0.54, 0.57, base);
-  walledBlock(out, 0, -14.2, 111.3, 48.2, 12.05, pale);
-  walledBlock(out, -32.8, 17.97, 45.9, 30.8, 13.33, pale);
-  walledBlock(out, 36.8, 16.8, 38.7, 32.9, 12.18, silver);
-  walledBlock(out, 19.0, -15.35, 34.8, 19.3, 13.64, sheen);
-  B(out, 'trim', -53.8, -13.1, 33.3, 33.79, 11.66, 13.36, pale);
-  B(out, 'trim', 18.1, 54.8, 33.19, 33.67, 10.88, 12.26, silver);
-  B(out, 'base', -55.5, -10.34, 32.93, 33.79, 0.29, 1.19, gray);
-  B(out, 'base', 17.63, 55.87, 32.66, 33.82, 0.33, 1.37, gray);
-  if (detail > 0) {
-    for (const x of [-51, -45, -39, -33, -27, -21, -15, 22, 28, 34, 40, 46, 52]) {
-      const y = x < 0 ? 11.69 : 10.84;
-      B(out, 'trim', x - 0.042, x + 0.042, 33.36, 33.78, 1.3, y, gray);
+/** A flat piece, front on the side of `look`. */
+function face(out, slot, points, look, color) {
+  for (let i = 1; i + 1 < points.length; i++) {
+    let p = [points[0], points[i], points[i + 1]];
+    const u = p[1].map((v, k) => v - p[0][k]),
+      w = p[2].map((v, k) => v - p[0][k]);
+    if (Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) < 1e-3) continue;
+    let n = normalFor(...p);
+    if (n[0] * look[0] + n[1] * look[1] + n[2] * look[2] < 0) {
+      p = [p[0], p[2], p[1]];
+      n = normalFor(...p);
     }
-    for (const x of [-51, -31, 9.5, 28, 47]) {
-      B(out, 'glass', x - 2.45, x + 2.45, -38.42, -38.21, 1.1, 4.63, dark);
-      if (detail > 1) B(out, 'trim', x - 2.7, x + 2.7, -38.72, -38.31, 4.32, 4.97, gray);
-    }
+    const uv = Math.abs(n[1]) > 0.6 ? (q) => [q[2] / 4, q[0] / 4] : Math.abs(n[0]) > Math.abs(n[2]) ? (q) => [q[2] / 4, q[1] / 4] : (q) => [q[0] / 4, q[1] / 4];
+    out.addTriangle(slot, 'palette:#ffffff', p, n, p.map(uv), color);
   }
 }
-function publicEntry(out, detail) {
-  B(out, 'glass', -10.46, 17.85, 16.92, 31.33, 0.55, 12.51, glass);
-  B(out, 'wall', -10.64, -9.06, 17.11, 32.3, 0.57, 14.68, pale);
-  B(out, 'wall', 16.57, 18.11, 17.17, 32.3, 0.57, 14.68, pale);
-  B(out, 'wall', -10.7, 18.15, 31.58, 32.47, 11.8, 14.69, silver);
-  B(out, 'base', -11.0, 18.3, 31.4, 37.72, 0.29, 1.19, base);
-  const canopy = [
-    [-11.4, 6.46, 32.04],
-    [-11.4, 5.96, 36.06],
-    [19.2, 5.96, 36.06],
-    [19.2, 6.46, 32.04],
-  ];
-  face(out, 'trim', canopy, sheen);
-  face(
-    out,
-    'trim',
-    [...canopy].reverse().map(([x, y, z]) => [x, y - 0.27, z]),
-    metal,
-  );
-  B(out, 'trim', -11.47, 19.27, 35.93, 36.18, 5.95, 6.28, silver);
-  for (const x of [-8.95, 3.45, 16.73]) {
-    B(out, 'wall', x - 0.19, x + 0.19, 35.07, 35.46, 1.1, 6.06, pale);
-  }
-  B(out, 'trim', -10.68, 17.9, 31.34, 31.59, 8.23, 8.57, metal);
-  B(out, 'trim', -10.68, 17.9, 31.33, 31.57, 3.85, 4.09, metal);
-  const seams = [4, 6, 9, 11][detail];
-  for (let i = 1; i < seams; i++) {
-    const x = -10.3 + (27.95 * i) / seams;
-    B(out, 'trim', x - 0.072, x + 0.072, 31.314, 31.54, 1.16, 11.71, metal);
-  }
-  const heights = [
-    chamferedRectangle(3.83, 14.58, 24.45, 29.11, 15.47, 0.72),
-    chamferedRectangle(3.83, 16.1, 24.45, 24.91, 10.33, 0.64),
-  ];
-  loft(out, 'roof', heights, roof);
-  if (detail > 0) {
-    for (const [a, b] of [
-      [-6.4, -1.46],
-      [0.88, 5.86],
-      [8.17, 13.17],
-    ])
-      B(out, 'glass', a, b, 31.48, 31.57, 1.17, 3.61, dark);
-    beam(out, 'trim', [-10.92, 1.03, 36.83], [18.21, 1.03, 36.83], 0.084, 0.093, gray);
-  }
+/** Wall over the plan line a-b, front to the left of the way from a to b seen from above (the outside of `outline`). */
+function wall(out, slot, a, b, y0, y1, color, o = 0) {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1],
+    l = Math.hypot(dx, dz),
+    nx = -dz / l,
+    nz = dx / l;
+  const [t0, t1] = Array.isArray(y1) ? y1 : [y1, y1],
+    [b0, b1] = Array.isArray(y0) ? y0 : [y0, y0];
+  face(out, slot, [[a[0] + nx * o, b0, a[1] + nz * o], [b[0] + nx * o, b1, b[1] + nz * o], [b[0] + nx * o, t1, b[1] + nz * o], [a[0] + nx * o, t0, a[1] + nz * o]], [nx, 0, nz], color);
+}
+function level(out, slot, plan, height, color, up = 1) {
+  const index = earcut(plan.flat(), [], 2);
+  for (let i = 0; i < index.length; i += 3)
+    face(out, slot, index.slice(i, i + 3).map((k) => [plan[k][0], typeof height === 'function' ? height(...plan[k]) : height, plan[k][1]]), [0, up, 0], color);
 }
 
 function build(out, detail) {
-  baseShell(out, detail);
-  publicEntry(out, detail);
+  outline.forEach((a, i) => {
+    const b = outline[(i + 1) % outline.length],
+      length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    wall(out, 'base', a, b, -3, 0.5, base);
+    const front = i === 7;
+    wall(out, 'wall', a, b, 0.5, TOP, pale);
+    if (detail > 0) {
+      const u = [((b[0] - a[0]) / length) * 0.12, ((b[1] - a[1]) / length) * 0.12];
+      wall(out, 'trim', [a[0] - u[0], a[1] - u[1]], [b[0] + u[0], b[1] + u[1]], TOP - 0.9, TOP + 0.05, light, 0.12);
+    }
+    if (detail > 1 && !front && length > 12) {
+      // plain joints between the wall panels
+      const n = Math.round(length / 7.5);
+      for (let k = 1; k < n; k++) {
+        const at = (k * 1) / n,
+          p = [a[0] + (b[0] - a[0]) * at, a[1] + (b[1] - a[1]) * at],
+          u = [((b[0] - a[0]) / length) * 0.09, ((b[1] - a[1]) / length) * 0.09];
+        wall(out, 'trim', [p[0] - u[0], p[1] - u[1]], [p[0] + u[0], p[1] + u[1]], 0.5, TOP - 0.9, shade, 0.05);
+      }
+    }
+    // upright inner side of the parapet
+    if (detail > 0) face(out, 'wall', [[a[0], TOP - 1.1, a[1]], [b[0], TOP - 1.1, b[1]], [b[0], TOP, b[1]], [a[0], TOP, a[1]]], [b[1] - a[1], 0, a[0] - b[0]], shade);
+  });
+  level(out, 'roof', outline, detail > 0 ? TOP - 1.1 : TOP, grey);
+  // the one customer entrance, in the middle of the south-west front
+  const x0 = -4,
+    x1 = 14,
+    z = 44.5;
+  for (const [y0, y1] of [[0.6, 4.6], [5.4, 9], [9.8, 12.8]]) {
+    wall(out, 'glass', [x0, z], [x1, z], y0, y1, glass, 0.08);
+    if (detail > 1) for (let x = x0; x <= x1 + 0.01; x += 3) wall(out, 'trim', [x - 0.08, z], [x + 0.08, z], y0, y1, light, 0.14);
+  }
+  // the entrance roof on four posts
+  for (const [y, up] of [[5, 1], [4.7, -1]]) face(out, 'trim', [[x0 - 1, y, z], [x1 + 1, y, z], [x1 + 1, y, z + 4], [x0 - 1, y, z + 4]], [0, up, 0], light);
+  wall(out, 'trim', [x0 - 1, z + 4], [x1 + 1, z + 4], 4.7, 5, light);
+  wall(out, 'trim', [x0 - 1, z], [x0 - 1, z + 4], 4.7, 5, light);
+  wall(out, 'trim', [x1 + 1, z + 4], [x1 + 1, z], 4.7, 5, light);
+  if (detail > 0)
+    for (const x of [x0 - 0.6, x0 + 5.5, x1 - 5.5, x1 + 0.6])
+      for (const [a, b] of [[[-0.2, 3.8], [0.2, 3.8]], [[0.2, 3.8], [0.2, 3.4]], [[0.2, 3.4], [-0.2, 3.4]], [[-0.2, 3.4], [-0.2, 3.8]]])
+        wall(out, 'trim', [x + a[0], z + a[1]], [x + b[0], z + b[1]], -1, 4.7, light);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

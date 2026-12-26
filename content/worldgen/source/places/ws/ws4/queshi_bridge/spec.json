@@ -9,22 +9,22 @@
     "longitude": 116.66004492151917,
     "latitude": 23.34379632632323
   },
-  "visualBrief": "Pale diamond pylons with a mid-height tie beam, yellow fan stays and a dark blue-grey box girder with rust-red rails over the central 518 m crossing.",
+  "visualBrief": "White concrete pylons with straight legs that meet in a solid head, a tie with the painted name, a deep beam below the deck and splayed lower legs on red pile caps. Two planes of gold stays carry a dark green steel deck with red railings over the 518 m main span.",
   "size": [
-    917.4294128417969,
-    148.69999998807907,
-    43.880001068115234
+    918.8794250488281,
+    148.62999999523163,
+    45
   ],
   "actualBounds": {
     "min": [
-      -455.1499938964844,
-      -0.699999988079071,
-      -21.940000534057617
+      -456.6000061035156,
+      -0.6299999952316284,
+      -22.5
     ],
     "max": [
       462.2794189453125,
       148,
-      21.940000534057617
+      22.5
     ]
   },
   "nativeAxes": {
@@ -66,13 +66,17 @@
     "https://en.crbbg.com/info/1732/12423.htm",
     "https://ptmc.tongji.edu.cn/yyljs/article/pdf/200102005#page=1",
     "https://trid.trb.org/View/722270",
-    "https://www.newton.com.tw/wiki/汕頭礐石大橋",
-    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City_(82712).jpg",
     "https://whc.unesco.org/en/statesparties/cn/",
     "https://www.cbridge.com.cn/newsinfo/6071093.html",
-    "https://touch.travel.qunar.com/comment/10084115524",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:The_Queshi_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City_(82712).jpg",
+    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City_(84343).jpg",
+    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City.jpg",
     "https://commons.wikimedia.org/wiki/File:Queshi_Bridge_-_panoramio.jpg",
-    "https://build.protomaps.com/20261208.pmtiles"
+    "https://commons.wikimedia.org/wiki/File:%E6%B1%95%E5%A4%B4%E7%A4%90%E7%9F%B3%E5%A4%A7%E6%A1%A5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shantou,_Guangdong_0438.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -89,51 +93,66 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The authored bridge covers the 906 m main river unit and the first 9.25 m of the south join. The outer viaducts and interchanges remain map geometry.",
-    "The public dimensions set the main-span length and tower height. Exact vertical road profile, small fixtures and inscription are exterior medium-fi approximations."
+    "The model covers the 906 m main unit and the first 9.25 m of the south join. The outer viaducts and interchanges remain map geometry.",
+    "Spans, pylon height, deck width and clearance are published. The widths of the pylon legs, the pier columns, the number of stays (20 in each fan) and the road profile are read from photographs and are approximate.",
+    "The painted name on the pylon tie is drawn as six plain red blocks. Antennas, inspection walkways, banners and traffic are left out."
   ],
   "qaCameras": [
     {
       "name": "main-river-crossing",
       "position": [
         -75,
-        177,
-        545
+        90,
+        620
       ],
       "lookAt": [
         0,
-        47,
+        62,
         0
       ],
       "fov": 54
     },
     {
-      "name": "diamond-and-fans",
+      "name": "pylon-and-fans",
       "position": [
-        75,
-        51,
-        -232
+        330,
+        95,
+        -150
       ],
       "lookAt": [
-        200,
-        78,
+        240,
+        72,
         0
       ],
-      "fov": 54
+      "fov": 62
     },
     {
       "name": "road-deck-and-portal",
       "position": [
         -415,
-        43,
+        45,
         -6
       ],
       "lookAt": [
         -192,
-        58,
+        62,
         0
       ],
       "fov": 58
+    },
+    {
+      "name": "side-spans-from-the-shore",
+      "position": [
+        560,
+        14,
+        190
+      ],
+      "lookAt": [
+        250,
+        62,
+        0
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -213,10 +232,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6760,
-    "vertices": 14080,
+    "triangles": 10612,
+    "vertices": 21832,
     "materials": 3,
-    "bytes": 590332,
-    "sha256": "sha256:8487f12f9b7c029787b4c7a95829f0b169e39dfc82dc077a0e3fc2c38c92fbd9"
+    "bytes": 915600,
+    "sha256": "sha256:2e79b6765aab5e688b3b9ee60fc8e7def8da0b4a50064ade7f61ea3adb37c682"
   }
 }

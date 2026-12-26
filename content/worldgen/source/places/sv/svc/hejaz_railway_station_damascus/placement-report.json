@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hejaz_railway_station_damascus",
+  "inputHash": "sha256:a4ad5c744b26e5531a5b787a4c08bfd020676e235edaf143e06211a84d4b19e0",
+  "sourceHash": "sha256:efa905981ff89add64dfbc9672b8b8f079c87cebd5ea46b0b768bc0423104bd4",
+  "runtimeHash": "sha256:74a714ad00080e733cc96f3cf75c61dba0d2faefe49dcdf50f1c2af3c943cf35",
+  "placementHash": "sha256:94bc6728003fceb604dae112f70d2f0332217d7543378ad0ce8d69b65570a851",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "damascus.hejaz.railway.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "damascus.hejaz.railway.station",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 177.3,
+    "baseElevation": 693.5,
+    "groundAtAnchor": 693.5,
+    "siteGrades": [
+      "Hejaz Square and railway station, Damascus"
+    ],
+    "planM2": 801,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.842,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/28843859",
+          "id": 35184400932691,
+          "areaM2": 675,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3,
+      "gapP95": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 693.5,
+      "groundAtAnchor": 693.5,
+      "gapP50": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading follow the OpenStreetMap outline: centre offset 0.7 m, overlap 0.842 because the porch and its steps reach past the outline, no generic building left inside and no road through the model. The site grade \"Hejaz Square and railway station, Damascus\" now holds the pavement at 693.5 m; before, the terrain tiles fell from 704 to 694 m along the front. The level comes from ICESat-2 laser heights on the east side of the square, 692.5 m opposite the front, and a plane through 46 of them; the 698 m of GEDTM30 stands about 5 m too high here. The rim meets the ground within 0.03 m on both terrains. In the daylight explorer the porch steps, the end walls and the rear stand on level pavement and the crossing in front runs flat to the steps. The level behind the station is less certain, about 1 m."
+}

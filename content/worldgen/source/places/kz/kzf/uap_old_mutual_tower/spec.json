@@ -6,22 +6,22 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 36.81938,
-    "latitude": -1.29925
+    "longitude": 36.8192771,
+    "latitude": -1.2991966
   },
-  "visualBrief": "Rectangular pale concrete office frame, narrow vertical glazing bays, recessed glazed crown and a single spire.",
+  "visualBrief": "A stepped tower of pale granite on a red granite base: a cross-shaped plan whose west and east arms carry a loggia over two long window slits, a projecting strip of blue glass in the north arm and another in the south bay, single and paired square windows, notched corners, a glazed pavilion under a metal pyramid with a tapering spire, and a red car park with an open frame on its roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces southwest toward the geotagged Radisson Blu viewpoint."
+    "origin": "Under the spire, at the ground of the western entrance",
+    "note": "+X points 24.2 degrees north of east and +Z looks south-southeast. The glass strip of the north arm faces -Z."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 163,
     "aboveGroundFloors": 33,
     "completed": 2016
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model built from openly licensed photographs and the mapped outline.",
   "referencePages": [
     "https://www.skyscrapercenter.com/building/old-mutual-tower/16434",
     "https://commons.wikimedia.org/wiki/File:Old_Mutual_Tower,_Nairobi,_KE.jpg",
@@ -30,16 +30,16 @@
     "https://whc.unesco.org/en/statesparties/ke/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      36.81938,
-      -1.29925
+      36.8192771,
+      -1.2991966
     ],
-    "heading": -0.774,
+    "heading": 0.4224,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1577488302",
+    "source": "https://www.openstreetmap.org/relation/19280754",
     "sourceDocument": "site-reference.json",
-    "note": "The named mapped office building is distinct from the surrounding UAP complex. A photograph made southwest of the tower shows the modeled broad profile and supports approximate signed orientation. Exact brick podium footprint and street grade are open."
+    "note": "The spire stands on the mapped center of the tower. The sides follow four photographs whose viewpoints are known; the mapped building parts are turned by a quarter against them."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,28 +53,28 @@
         "surfaces": {
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "Old Mutual inset blue glazing",
+            "name": "Old Mutual blue glazing",
             "slot": "window",
-            "metallic": 0.22,
-            "roughness": 0.27
+            "metallic": 0.1,
+            "roughness": 0.3
           },
           "concrete": {
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.85
+            "roughness": 0.82
           },
           "podium": {
-            "graph": "brick",
+            "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.94
+            "roughness": 0.7
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.26,
-            "roughness": 0.6
+            "metallic": 0.12,
+            "roughness": 0.55
           },
           "base": {
             "graph": "concrete_plain",
@@ -89,79 +89,89 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The east side repeats the west side; it is seen only in part and from afar.",
+    "The red walls below 30 m, the car park behind the street front and the entrance are simplified.",
+    "Heights of the storeys, setbacks and crown are measured in photographs against the published 163 m, not surveyed."
   ],
   "qaCameras": [
     {
-      "name": "pale-piers-and-spire",
+      "name": "glass-strip-from-the-northwest",
       "position": [
-        122,
-        84,
-        181
+        -182,
+        95,
+        -357
       ],
       "lookAt": [
         0,
-        81,
+        76,
         0
       ],
-      "fov": 51
+      "fov": 28
     },
     {
-      "name": "brick-podium",
+      "name": "west-front",
       "position": [
-        24,
+        -365,
+        78,
+        -95
+      ],
+      "lookAt": [
+        0,
+        76,
+        4
+      ],
+      "fov": 28
+    },
+    {
+      "name": "crown-from-the-southwest",
+      "position": [
+        -220,
+        60,
+        98
+      ],
+      "lookAt": [
+        0,
+        112,
+        0
+      ],
+      "fov": 32
+    },
+    {
+      "name": "car-park-and-south-bay",
+      "position": [
+        -92,
         6,
-        63
+        84
       ],
       "lookAt": [
-        0,
-        24,
-        0
+        4,
+        44,
+        6
       ],
-      "fov": 61
-    },
-    {
-      "name": "inset-crown",
-      "position": [
-        -72,
-        140,
-        -84
-      ],
-      "lookAt": [
-        0,
-        125,
-        0
-      ],
-      "fov": 50
+      "fov": 64
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    54.39999961853027,
-    163,
-    49.130001068115234
+    79.71737670898438,
+    178,
+    84.18630981445312
   ],
   "actualBounds": {
     "min": [
-      -27,
-      0,
-      -22.200000762939453
+      -29.200000762939453,
+      -15,
+      -30.141845703125
     ],
     "max": [
-      27.399999618530273,
+      50.51737594604492,
       163,
-      26.93000030517578
+      54.044464111328125
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
@@ -179,10 +189,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4492,
-    "vertices": 8976,
-    "materials": 5,
-    "bytes": 380252,
-    "sha256": "sha256:54c0df01b3fc54af3682a1fc61c0fe294df5ed6c1ab208cdd0b1396c1c2a68e9"
+    "triangles": 4163,
+    "vertices": 8711,
+    "materials": 4,
+    "bytes": 366332,
+    "sha256": "sha256:dfb9e2393feef773df77951c06273172064cce0f311f462d3f6716203469ac61"
   }
 }

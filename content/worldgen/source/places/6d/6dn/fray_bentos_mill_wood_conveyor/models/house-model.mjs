@@ -1,4 +1,4 @@
-/** Long elevated Fray Bentos conveyor; photo-based silhouette and explicit dimensional estimates. */
+/** Long elevated Fray Bentos conveyor; silhouette and fall from open photographs, other sizes estimated. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
@@ -33,7 +33,17 @@ export function buildHouse(o, _f, lod = 3) {
   for (const s of P.supports) {
     const y = deck(s.x) - 1.7;
     for (const p of s.feet) {
-      box(o, 'foundation', s.x, p.ground - 0.45, p.z, 1.8, 0.85, 1.8);
+      // One pad level under all feet: the open terrain fields differ by up to 0.8 m at one foot.
+      box(
+        o,
+        'foundation',
+        s.x,
+        P.foundationBottom,
+        p.z,
+        1.8,
+        p.ground + 0.4 - P.foundationBottom,
+        1.8,
+      );
       bar(
         o,
         'steel',
@@ -41,8 +51,11 @@ export function buildHouse(o, _f, lod = 3) {
         [s.x, y, Math.sign(p.z) * 1.5],
         lod === 0 ? 0.85 : 0.65,
       );
+      // The brace starts on the leg's own line, which leans inward.
+      const lean = 1.6 / (y - p.ground - 0.4),
+        z = p.z + (Math.sign(p.z) * 1.5 - p.z) * lean;
       if (lod >= 2)
-        bar(o, 'steel', [s.x, p.ground + 2, p.z], [s.x, y * 0.55 + p.ground * 0.45, 0], 0.16);
+        bar(o, 'steel', [s.x, p.ground + 2, z], [s.x, y * 0.55 + p.ground * 0.45, 0], 0.16);
     }
     bar(o, 'steel', [s.x, y, -1.8], [s.x, y, 1.8], 0.45);
     if (lod >= 1)
@@ -85,6 +98,18 @@ export function buildHouse(o, _f, lod = 3) {
   box(o, 'clad', a, deck(a) - 0.1, 0, 5, 4.1, 5);
   box(o, 'belt', a - 2.51, deck(a) + 0.45, 0, 0.025, 1.5, 3.4);
   box(o, 'clad', b, deck(b) + 0.25, 0, 3, 2.8, 4.4);
+  // A plain plinth carries the low end; its shape is an estimate.
+  const q = P.lowEndPlinth;
+  box(
+    o,
+    'foundation',
+    q.x,
+    P.foundationBottom,
+    0,
+    q.length,
+    deck(q.x) - 1.65 - P.foundationBottom,
+    q.width,
+  );
   if (lod >= 2) {
     for (let i = 0; i < 60; i++) {
       const x = a + 1 + (i * (P.span - 2)) / 60;
@@ -95,10 +120,10 @@ export function buildHouse(o, _f, lod = 3) {
         top = deck(s.x),
         z = 3.25;
       for (const x of [s.x - 0.3, s.x + 0.3])
-        bar(o, 'steel', [x, ground + 0.4, z], [x, top, z], 0.08);
+        bar(o, 'steel', [x, P.foundationBottom, z], [x, top, z], 0.08);
       const rungs = Math.ceil((top - ground) / 0.38);
       for (let i = 0; i < rungs; i++) {
-        const y = ground + 0.4 + i * 0.38;
+        const y = ground + 0.2 + i * 0.38;
         bar(o, 'steel', [s.x - 0.3, y, z], [s.x + 0.3, y, z], 0.045);
       }
     }
@@ -120,7 +145,7 @@ export function buildHouse(o, _f, lod = 3) {
     wholeEnclosedConveyor: true,
     continuousWalkway: true,
     aFrames: P.supports.length,
-    originalGroundFootingValuesRetained: true,
+    footingsReachAllTerrains: true,
     spanMeters: P.span,
     estimatedDimensions: true,
     notMappedCenterline: true,
@@ -149,7 +174,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Complete photo-based elevated wood conveyor with a closed trough, exposed lower lattice, continuous maintenance walkway, A-frame supports and concrete pads. Dimensions, orientation and within-mill placement are explicit reconstruction estimates.',
+    'Complete photo-based elevated wood conveyor with a closed trough, exposed lower lattice, continuous maintenance walkway, A-frame supports and concrete pads. Its fall follows an open photograph; position and heading follow a written rule, and the other dimensions are estimates.',
   camera,
   lookAt: look,
   portableGroundY: P.foundationBottom - 0.16,
@@ -188,5 +213,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original geometry under repository license. Already-cleared public-domain U.S. Embassy Commons originals; original numeric OSM factory identity and open Mapzen terrain attributed. No new imagery or photographic textures. All missing architectural measurements are original estimates.',
+    'Original geometry under repository license. Public domain U.S. Embassy photographs and a CC BY-SA 3.0 photograph by Roblespepe on Wikimedia Commons as references; OpenStreetMap factory outline (ODbL) and open Mapzen terrain attributed. No photographic textures. All missing measurements are original estimates.',
 };

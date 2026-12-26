@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.national_observatory_of_athens",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-25",
   "reviewedBy": "Codex",
   "inputHash": "sha256:13f4b986ce39ccc446e3983610a52821a2ecca13fb79dda532a796feb6ffcca5",
@@ -72,42 +72,19 @@
   },
   "captureReportHash": "sha256:c058fc59e5589a1638a0c7543bc39a09a10a58398a0bca559fb0853c4f0c0d05",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:0d4d46c4399e157692cdfbdb74bd80f8cde2d9c2e4c7ade1aa375f623afd144e",
-    "mapGeometryHash": "sha256:f188eb84ec99eeb82e0c37a4601c4120d97798b242311a20bbe98ff242e51d88",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:641da3c8ac78500c10aa9254c00335b76104d9a920fe5d21b718577da56244a7",
-      "descriptorHash": "sha256:9d5984f04349eebca2f4bb226758517b1b7950caddcea8b31cb326834d5e0d21",
-      "heightfieldHash": "sha256:6bd59b48cbc1c69078e9e503ef49d6ca98a064db6cb94cae2e93fe7d410f5388",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:641da3c8ac78500c10aa9254c00335b76104d9a920fe5d21b718577da56244a7",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-18542-12642.png",
-          "hash": "sha256:b84300fbb01a9ae2ef094b13b4ce7e69ef516db3a1587b7959da6ea66faa5624"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-18543-12642.png",
-          "hash": "sha256:d0ee4e52b942d50b8b0a61a1d5a50c64a79b120bbf478689a91d9a08ee4769e0"
-        }
-      ],
-      "extentMeters": 400,
-      "datum": 92.0898,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/national-observatory-of-athens-source-terrain.png",
-        "hash": "sha256:18c6e6ac21059330394d8c16c0da7e6d4bab638c30c9efc98cf69f49c6838f78",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Final original independent sourcefield exposes whole cruciform observatory/wings/basement/drum/dome and base broadly meets sampled surface. Coarse unsurveyed hill DEM cannot certify exact historic foundations/entry thresholds.16641samples/heightPNG/two originalrawtiles/fixed southapproach92.0898m datum unchanged; no fitting/flattening/reacquisition/modelraising. Preview/replaceFootprint=false."
-      }
-    },
+    "inputHash": "sha256:00d27ea166c39d9822c0aedfc0805bf9b1009a325052c2cd25ca25b394804b40",
+    "sourceHash": "sha256:de534a26886b533a8819692019faa22d4f6a2dd6a3cf1b4580b9fb546c9c87f5",
+    "runtimeHash": "sha256:5ab7654a360c82d132293d582964128676766ef6cbaf990d1dc03b894ada82bd",
+    "placementHash": "sha256:2ed4344028e8bc9f9dc06795900649515b307a71fa271a30c5774ab03da0c290",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "national-observatory-of-athens",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual native whole Sinas/Hansen cruciform building759263422 is18x27m with212subdivisioncontrols and20architectural corners; whole corner/extent retained eachLOD with all212nativecontrols within1cm of original wallboundary. Nearby separate9.2mcircular208073867 with generic institution Q1816405/name tags is not substituted; administration989754423 and campusgrounds excluded. Exact actualcross bboxanchor23.71828975,37.97339135/heading0/+Xeast/+Zsouth. Original400m129x12916641sample field/two rawtiles/fixed southapproach[0,17]92.0898m providerrelative datum frozen before all floors/sections/geometry unchanged. Personally inspected final original sourcefield: whole wings/basement/drum/dome exposed, base broadly meets source surface; exact historic foundations/entry thresholds remain unresolved by coarse unsurveyed hill DEM. No terrainfit/flatten/reacquisition/modelraising. Individual regional placement/compiler checked, preview/replaceFootprint=false/noactivationclaim."
+    "report": "placement-report.json",
+    "reportHash": "sha256:650ef286a6d0b8383a06969d3b9821f4e2a0affae77a855161968d381554d510",
+    "notes": "The mapped observatory goes with its many mapped roof strips and the drum (way/759263422 and relation/10508411, 271 m²); the model stands exactly on the cross-shaped outline, dome over the middle, with the small west entrance step beyond it (overlap 93 %). No other building is near. The ground is not right: the floor height is taken 17 m south of the anchor, on top of the hill, and the walls have no foundation. The hill falls to the north, so the whole base hangs in the air: 0.5 m on the south, about 2.3 m on the east and west, 3.8 m at the north end; the regional terrain gives the same. It needs a foundation about 4.5 m deep, or a level site grade near 93.3 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

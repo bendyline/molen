@@ -25,6 +25,20 @@ export const shells = [
     [36.366, 13.064],
   ],
 ];
+// The two bars at the north end of the east podium: OSM ways 1225413376 and 1225413377.
+// Corners run north-west, south-west, south-east, north-east; the west ends face the garden.
+export const gardenTower = [
+  [57.113, -40.707],
+  [51.205, -26.379],
+  [75.389, -16.366],
+  [81.291, -30.685],
+];
+export const gardenBar = [
+  [46.583, -13.85],
+  [39.524, 3.832],
+  [63.248, 13.353],
+  [70.307, -4.33],
+];
 // Generic basin (2026-12-15): an ellipse on the principal axis of the mapped Place de l’Indépendance
 // island (OSM way 204364214), its semi-axes the island half-extents less 16 m, the smallest uniform
 // margin that keeps it inside the island. Four outlets sit evenly along the long axis.

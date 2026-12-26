@@ -1,22 +1,16 @@
 # Bangalore International Exhibition Centre geometry review
 
-Reviewed December 11, 2026 against the operator’s plan and oblique photograph, Tata Steel’s Hall 4 frontage photograph, retained Protomaps z15 geometry and World Explorer’s native Mapzen terrain.
+Reviewed December 24, 2026 against the open photographs and map data in the [open review](reference-rights/open-review.md).
 
-The draft pin sat nearly 500 m south of the hall group. The new east-and-south site frame registers the five halls, conference centre and freestanding tensile canopy to seven occupied polygons. The placement mask cleared those seven IDs across two tiles and preserved 111 and 438 independent building records in the respective tiles. Native water and transportation data remained identical. The Food Court and Technology Centre stay independent, along with later facilities, metro and roads.
+Halls 1 and 2 were redrawn. Each now stands in two parts, the rear one higher, as the aerial photograph shows and the site plan board names them. The front of Hall 2 follows its own photograph: number between two round windows, ochre block with eight windows, glass doors, dark canopy on two white masts, cargo gates at both corners. Curved loading bays stand along the sides that face the food court, and two ochre blocks along the west side of Hall 1. Hall 3 took over the grey metal over cream walls; Halls 4 and 5 kept their shape.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 950 |
-| District | 3,380 |
-| Street | 4,526 |
-| Closeup | 5,120 |
+| Skyline | 980 |
+| District | 3,970 |
+| Street | 6,444 |
+| Closeup | 7,302 |
 
-The pale silver and cream roofs of Halls 1, 4 and 5 contrast with the muted weathered taupe of Halls 2 and 3 and the paired green conference vaults. The muted colors follow the IMTMA and Roof India daylight oblique photographs. The Hall 4 fascia now closes onto the shallow soffit and the entrance canopy uses the shared pale canvas surface. Wall, roof and metal finishes retain their shared bindings. The glazing uses an opaque blue-grey finish.
+Every hall, the conference centre and the canopy keep their mapped outline and heading. The food court, the technology centre and the smaller buildings around them stay separate. Doorway levels follow the retained terrain, which rises by about ten metres from the front of Hall 1 to its rear.
 
-Two campus views verify the separate axes, roof proportions and original canopy. Views from the Hall 1, Hall 2, Hall 3 and Hall 4 approaches check the sill and frontage joins. Native terrain leaves the conference centre and entrance canopy lower than the exhibition halls. Thresholds come from the retained terrain and give a local approximation to exterior grade. The native map represents the campus landscape and independent buildings at its provider detail.
-
-The operator’s published 235 × 75 m Hall 4 dimension covers exhibition space. The mapped outer roof is approximately 240 × 90 m and includes perimeter structure.
-
-Master `sha256:64e4d6f150a36d6efe486291540ff60f79d6b6dff2775aa45a4b047638a4155f`. The placement and per-view hashes are in [native-placement-review.json](native-placement-review.json).
-
-Commercial imagery references were removed on 2026-12-15.
+[native-placement-review.json](native-placement-review.json) records the earlier review of December 11, 2026.

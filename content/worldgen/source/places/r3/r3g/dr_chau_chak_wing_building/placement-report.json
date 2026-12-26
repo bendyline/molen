@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dr_chau_chak_wing_building",
+  "inputHash": "sha256:ae747f607c92aa007fca5f9208fbe5ddf17ad9ea28ac40fd114aa926cca684cb",
+  "sourceHash": "sha256:092796f2dbbfbd8efed6f8120a065387e00fc8b360c5c8c3ad639cb0dba533fb",
+  "runtimeHash": "sha256:ab4d2229cf413b8224ef1675728b3331b01d139df9fc1c616076e5361a40de7d",
+  "placementHash": "sha256:a4cf4345eb42dc72b1a5f0631365bbde2cae20a4bfb8d1b4f701b4d883112d7f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "dr.chau.chak.wing.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dr.chau.chak.wing.building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 12.6,
+    "groundAtAnchor": 12.65,
+    "siteGrades": [
+      "Dr Chau Chak Wing Building, ground between Mary Ann Street and Ultimo Road"
+    ],
+    "planM2": 2426,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.874,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/337700228",
+          "id": 35184709789060,
+          "areaM2": 2120,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184767788744,
+        "osm": "way/395699912",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.05,
+      "gapP95": -0.03,
+      "gapMax": 3.96,
+      "zeroMin": -0.27,
+      "zeroP50": -0.05,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.6,
+      "groundAtAnchor": 12.65,
+      "gapP50": -0.05,
+      "gapMax": 3.96,
+      "zeroMin": -0.27,
+      "zeroP50": -0.05,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The walls stand on the mapped outline of way 337700228, which the record replaces; lobes, folds and window boxes reach up to about 2 m past it, so the overlap is 0.87, with the centre 0.4 m off. No generic building is left inside. The rim is under ground everywhere, by at least 2.4 m on both terrains. The open terrain is 3.2 to 7.8 m above the published ground-floor level, so most of the ground floor is buried, while the Goods Line deck at the third level meets the raised path as mapped. The pedestrian way 395699912 ends 3 m inside the entrance."
+}

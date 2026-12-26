@@ -14,4 +14,4 @@ The original Terrarium field is unchanged. Exterior foundation exposure, two-run
 
 The modern color references are the exact CC0 Daderot originals. The HABS east-front image supports form and trim. Interior contents and the lot boundary are outside scope.
 
-Build: `node content/worldgen/source/places/9q/9q8/haas_lilienthal_house/models/generate-haas-lilienthal.mjs`. Add `--check` to verify exact regeneration. 3362 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q8/haas_lilienthal_house/models/generate-haas-lilienthal.mjs`. Add `--check` to verify exact regeneration. 3912 triangles; 6 materials; no embedded photographs.

@@ -11,15 +11,15 @@
   },
   "visualBrief": "Sweeping blue-glass tower face · Layered silver-blue shoulders and shallow crown · Expansive pale resort podium",
   "size": [
-    327.54254150390625,
+    327.59059143066406,
     228.65000009536743,
-    430.3361511230469
+    430.32630920410156
   ],
   "actualBounds": {
     "min": [
-      -129.20611572265625,
+      -129.25416564941406,
       -3.4000000953674316,
-      -198.39881896972656
+      -198.38897705078125
     ],
     "max": [
       198.33642578125,
@@ -58,6 +58,8 @@
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://commons.wikimedia.org/wiki/File:Fontainebleau_Las_Vegas_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:South_end_of_Fontainebleau_Las_Vegas_(2024).png",
     "https://www.openstreetmap.org/way/134068317",
     "https://www.openstreetmap.org/way/134068318",
     "https://www.openstreetmap.org/way/543641007",
@@ -85,6 +87,57 @@
     "module": "content/worldgen/source/places/9q/9qq/fontainebleau_las_vegas/models/skyline.mjs",
     "export": "buildSkyline",
     "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.5,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    },
     "caps": {
       "district": {
         "triangles": 4000,
@@ -103,26 +156,26 @@
     {
       "name": "boulevard",
       "position": [
-        83.6965362548828,
-        3,
-        290.8949896240234
+        77.3,
+        2.6,
+        306.1
       ],
       "lookAt": [
-        34.565155029296875,
-        22,
-        16.769256591796875
+        18,
+        92,
+        23
       ],
-      "fov": 52
+      "fov": 57
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 9762,
-    "vertices": 19696,
+    "triangles": 7358,
+    "vertices": 14888,
     "materials": 5,
-    "bytes": 829436,
-    "sha256": "sha256:7e933914a47a1ce91222ed2f4c25541b3bc7b94eeb95c60f1b1fab698f85fc64"
+    "bytes": 627500,
+    "sha256": "sha256:922ee3a46e6e1fe24e74ddb454cc369f84e69dc5251fa5afe40e15f17872ae31"
   }
 }

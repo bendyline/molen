@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.prempeh_ii_jubilee_museum",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:bf97aa2142274303e7b88e8931c8e734bf9573aa343b8238c0a27d06f398a484",
+  "sourceHash": "sha256:2fee87662df6e3b7423c112b0ff813427454ae39df971e2c12da1eac0ef2b2c1",
+  "runtimeHash": "sha256:0a594be8de64a53b87b4beb985e0ee1e5a9f1e4b0407bba3d859be691b7358ca",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3b390b65f0de021473bb27529fad149c2e3b8b60f62ffc00d565f1e557a6f483",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/compound-from-the-southeast.png",
+      "shots/court-from-above.png",
+      "shots/south-door-and-relief-base.png",
+      "shots/open-hall-in-the-court.png"
+    ],
+    "notes": "The model now shows what the published description says: four buildings in a closed rectangular court. White upper walls stand on a red clay base with raised lozenges, steep gable roofs of red metal meet at the corners, three halls open to the court between thick pillars, and one door leads in from outside."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e6799205e6b963a2eadfdd204ac5fa5f7f816a3c8baf14afb7ba3f262d099a11",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/compound-from-the-southeast.png",
+      "shots/shared/court-from-above.png",
+      "shots/shared/south-door-and-relief-base.png",
+      "shots/shared/open-hall-in-the-court.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "White wall, red base, ribbed roof and pale court stay clearly apart in the shared materials, in sun and in shade. The relief on the base casts a readable edge. The plinth stands a little above the flat test ground."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8a3f2580d7cf580ad3e7f6470a6fb9309534c935617b881f2d77238713957429",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/compound-from-the-southeast.png",
+      "medium-fi/court-from-above.png",
+      "medium-fi/south-door-and-relief-base.png",
+      "medium-fi/open-hall-in-the-court.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The building is small, so it fills only a few pixels in the block and skyline views; there the four red roofs around the court stay readable at noon and late in both modes. The close views keep relief, pillars and the ribbed roof."
+  },
+  "captureReportHash": "sha256:3b390b65f0de021473bb27529fad149c2e3b8b60f62ffc00d565f1e557a6f483",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Prempeh II Jubilee Museum: four small buildings around a closed court, in the manner of an old Asante house",
+    "notes": "Plan and size follow four mapped buildings. The finish follows open photographs of two other Asante buildings, the shrines of Besease and Asenemaso, because no open photograph of the museum itself was found. Wall height, ridge height, colours, the entrance side and which of the buildings stand open to the court are assumptions, so a visitor may find details that differ."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap node 2621634133 and ways 779359513 to 779359516, a newspaper description of the layout (facts only), two Commons photographs of Asante shrines (CC BY-SA 4.0)."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:37e8a51c23b4677ab83fc5976b0b9b863640b78f54da56d3455b039f0a6c0583",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:9c78c332d5b746feaaa26522919407c43d6bd2cd837dfc6d3b748194d38b22fc",
+        "bytes": 79720,
+        "gzipBytes": 11701,
+        "triangles": 1000,
+        "cpuBytes": 78288,
+        "gpuBytes": 78288,
+        "errorMeters": 3,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:296588ad1d37545904a92145ef03468b633f6d44e8fd6d934e857fadccb37adb",
+        "bytes": 197920,
+        "gzipBytes": 30179,
+        "triangles": 2440,
+        "cpuBytes": 190608,
+        "gpuBytes": 190608,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:af4459a323aca6063047e09045f43528a035d9c80da341cfa2608ffccb93c4a9",
+        "bytes": 597756,
+        "gzipBytes": 104133,
+        "triangles": 7072,
+        "cpuBytes": 594336,
+        "gpuBytes": 594336,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:af4459a323aca6063047e09045f43528a035d9c80da341cfa2608ffccb93c4a9",
+        "bytes": 597756,
+        "gzipBytes": 104133,
+        "triangles": 7072,
+        "cpuBytes": 594336,
+        "gpuBytes": 594336,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/compound-from-the-southeast.png, shots/shared/court-from-above.png",
+    "currentFramesInspected": 39
+  },
+  "limitations": [
+    "No openly licensed photograph of the museum itself; finish, heights and entrance side follow related buildings.",
+    "The map does not name the four buildings that fix the plan."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:bf97aa2142274303e7b88e8931c8e734bf9573aa343b8238c0a27d06f398a484",
+    "sourceHash": "sha256:2fee87662df6e3b7423c112b0ff813427454ae39df971e2c12da1eac0ef2b2c1",
+    "runtimeHash": "sha256:0a594be8de64a53b87b4beb985e0ee1e5a9f1e4b0407bba3d859be691b7358ca",
+    "placementHash": "sha256:67d3b9dffc27de19172b38ab9d1a64a918e2f361f0e3c2fd14fc0135a51011e3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "prempeh.ii.jubilee.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:e5937cb4c7bc6509e55d6522cb8a394988cfc2ca79d47c00748c58766d2c10fd",
+    "notes": "The mapped museum node stands 4 m beside four small mapped buildings around a closed court, and the published description gives the museum just this layout. The map does not name the four buildings, so this match is a reasoned choice. The model lies on all four outlines (centre offset 0.1 m; the overlap of 0.61 comes from the wide eaves) and replaces them, and no road runs through it. The foundation reaches the ground all round on both terrains. The ground falls about 2 m across the compound, so up to 1.4 m of the foundation shows on the low side and the red base stands up to 0.7 m in the ground on the high side."
+  }
+}

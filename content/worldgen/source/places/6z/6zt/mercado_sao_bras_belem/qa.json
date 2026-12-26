@@ -1,0 +1,156 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.mercado_sao_bras_belem",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b643a474c94aebb056a1f60a1d3005b41f5f72d03c9b1642139e6731445f8012",
+  "sourceHash": "sha256:ac4c7a4fd8ea44721744ae4b17461f647d762c63ff90f30a5c30110f802985d0",
+  "runtimeHash": "sha256:039c27bdd4ed9560d8835aef942de95cc080acad78bf9bfd21d1b2f0257e0215",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8f2e913ff536f1e1919e096c8bbe460b6d157333d361f786788cc6ec2f383ce4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/historic-front.png",
+      "shots/north-gallery-and-roofs.png",
+      "shots/rear-and-vaults.png"
+    ],
+    "notes": "The old model had two rows of green windows and two plain barrel vaults, which the real market does not have. The rebuilt one shows one tall storey with six brown segmental doors on each side of the arch, a balustrade, the set-back nave with its grouped clerestory windows, a pale hipped roof with a glazed ridge, and coved diamond-slate roofs over the end pavilions. No torn or missing faces in the turntable views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:085c045b08ee5cbe3a87469d7bf4ca8672a62943c1e44d8f85369e18b0c5502c",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/historic-front.png",
+      "shots/shared/north-gallery-and-roofs.png",
+      "shots/shared/rear-and-vaults.png"
+    ],
+    "notes": "With shared materials the walls stay cream, the bands and caps a little darker, the doors brown, the metal roof pale grey and the glazed ridge blue-green. The dark and pale slate diamonds are the strongest accent, as in the photographs. The marble ox pedestals read whiter than the wall; the oxen themselves are small and only their horns stand out."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a94bd021f71a1f334fda347a99b1eaaa3fe18518f40a7902189f57cc5c07d0e4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/historic-front.png",
+      "medium-fi/north-gallery-and-roofs.png",
+      "medium-fi/rear-and-vaults.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Doors, clock block, nave and patterned coves hold at street and block distance at noon and late, in both modes. At skyline distance the slates become one grey and the galleries flat posts, while the stepped outline with the ridge glass stays. The four transition frames keep the same outline and colors."
+  },
+  "captureReportHash": "sha256:8f2e913ff536f1e1919e096c8bbe460b6d157333d361f786788cc6ec2f383ce4",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole market exterior: door range, nave, clock portal, two pavilions with end galleries",
+    "notes": "Door count, window groups, portal, clock, lantern and thirteen gallery columns agree with the square front photograph of 2012 and the high views of 2024. Heights come from a solved camera, to about half a metre. The rear, the ornament and the size of the diamonds are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven CC BY-SA photographs of 2012 and 2024 for shape and color, OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d18fe542bf813c2e1f7f6f7ee1fbc86d407e5bad496f996ae21244ac4982ae4c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:b69ab8b60d1b5135742cab290e4f4feb51ccbf7cf52b23b0ff65d297ff658b59",
+        "bytes": 78356,
+        "gzipBytes": 19378,
+        "triangles": 967,
+        "cpuBytes": 71144,
+        "gpuBytes": 71144,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:60f163d60e1f99865e974400147be54720be2c25ea78517c8d692e70661d4b5c",
+        "bytes": 260792,
+        "gzipBytes": 63208,
+        "triangles": 3659,
+        "cpuBytes": 253508,
+        "gpuBytes": 253508,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:a337943e828d281bbce1e25694f243c9dfd16f0cb75d533d8dc9d84b8db67c73",
+        "bytes": 1061032,
+        "gzipBytes": 225882,
+        "triangles": 14663,
+        "cpuBytes": 1053716,
+        "gpuBytes": 1053716,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:803005004cd42ea3e8d14f41abcc072563793e412cf45a5d565390fca8fe3d49",
+        "bytes": 1692660,
+        "gzipBytes": 323346,
+        "triangles": 18911,
+        "cpuBytes": 1689216,
+        "gpuBytes": 1689216,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/historic-front.png, shots/shared/north-gallery-and-roofs.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "No open photograph shows the rear; it repeats the front rhythm.",
+    "Heights are read to about half a metre."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b643a474c94aebb056a1f60a1d3005b41f5f72d03c9b1642139e6731445f8012",
+    "sourceHash": "sha256:ac4c7a4fd8ea44721744ae4b17461f647d762c63ff90f30a5c30110f802985d0",
+    "runtimeHash": "sha256:039c27bdd4ed9560d8835aef942de95cc080acad78bf9bfd21d1b2f0257e0215",
+    "placementHash": "sha256:9cad4c4f4119474e62ebeb873c85f7b5f71ff551971a74c1c0b2039d9ede5c89",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "mercado.sao.bras.belem",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:18e54347e7ca36c3d032adca6804359c9fb0ff5bd97c0964be4113adef4ad5d8",
+    "notes": "The plan covers way 265878422 with an overlap of 0.952 and a centre offset of 0.1 m, the clock portal faces the western forecourt, and no road or generic building lies inside. The site grade now holds the ground level at 15.3 m under the whole outline, on the lane before the portal and on the rear lane, so the mound that buried the rear doors is gone. The floor meets the ground on every side on both terrain sources, and the foundation reaches at least 3.0 m below it. The height follows the open bare-earth model plus the offset of the streets around; it is not a surveyed height."
+  }
+}

@@ -10,7 +10,7 @@
     "longitude": 51.39905,
     "latitude": 35.74263
   },
-  "visualBrief": "Three chamfered concrete wings form a Y, with tightly spaced projecting balcony frames, a low central crown and a landscaped circular podium.",
+  "visualBrief": "Three chamfered concrete wings form a Y, with a close grid of dark windows between pale floor bands, paired window strips beside the groove at each wing tip, a low set-back roof storey, and a round covered walk that encloses two raised courtyards and the drop-off drive.",
   "sourceFacts": {
     "heightMeters": 162,
     "publishedCVUAboveGroundFloors": 54,
@@ -20,20 +20,20 @@
   },
   "actualBounds": {
     "min": [
-      -53.3760986328125,
+      -53.46500015258789,
       -13.800000190734863,
-      -61.67296600341797
+      -61.67300033569336
     ],
     "max": [
-      51.582096099853516,
+      51.4510383605957,
       162,
-      43.46296691894531
+      43.4630012512207
     ]
   },
   "size": [
-    104.95819473266602,
+    104.9160385131836,
     175.80000019073486,
-    105.13593292236328
+    105.13600158691406
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -60,10 +60,11 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:IMGAS.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_Rainy_Day_-_panoramio.jpg",
     "https://www.skyscrapercenter.com/building/tehran-international-tower/3180",
     "https://www.borjetehran.com/en/pages-91.html",
     "https://i-rep.emu.edu.tr/server/api/core/bitstreams/8cf30e58-01af-4273-b57d-cf485a0e095a/content#page=102",
-    "https://commons.wikimedia.org/wiki/File:IMGAS.jpg",
     "https://www.hkarchstudio.com/article/famous-towers-of-tehran/4099",
     "https://www.openstreetmap.org/way/608428442",
     "https://www.openstreetmap.org/way/703457094",
@@ -258,23 +259,24 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The main wing tips follow the mapped cross-section and the published 162 m height. Individual balcony finishes, rooftop equipment and garden detailing are exterior estimates.",
-    "The nearby courts, gazebo and highways use their independent map geometry."
+    "The main wing tips follow the mapped cross-section and the published 162 m height. Window count, rooftop equipment and garden detailing are exterior estimates.",
+    "The round walk stops where the mapped drive enters on the northeast. The western courtyard is not visible in an open photograph and repeats the southeastern one.",
+    "The nearby courts, garden, gazebo and highways use their independent map geometry."
   ],
   "qaCameras": [
     {
       "name": "east-wing",
       "position": [
-        137,
-        108,
-        202
+        -60,
+        225,
+        330
       ],
       "lookAt": [
         0,
-        77,
+        72,
         0
       ],
-      "fov": 46
+      "fov": 38
     },
     {
       "name": "stepped-crown-and-plan",
@@ -305,28 +307,42 @@
       "fov": 46
     },
     {
-      "name": "podium-and-balconies",
+      "name": "podium-and-courtyard",
       "position": [
-        33,
-        8,
-        107
+        -95,
+        48,
+        75
       ],
       "lookAt": [
-        0,
-        32,
-        13
+        -14,
+        12,
+        4
       ],
-      "fov": 61
+      "fov": 54
+    },
+    {
+      "name": "drop-off-side",
+      "position": [
+        84,
+        14,
+        66
+      ],
+      "lookAt": [
+        12,
+        20,
+        -6
+      ],
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 7033,
-    "vertices": 13975,
+    "triangles": 6872,
+    "vertices": 13586,
     "materials": 6,
-    "bytes": 591028,
-    "sha256": "sha256:f3738b6e5c8581fea0ecca6ff426626ad4ca774e9bb421d8431044f22904502c"
+    "bytes": 575088,
+    "sha256": "sha256:f4742292773d7f317ebe60c64f49c8b5c011cb2a9f056cf0deca165cee64aaea"
   }
 }

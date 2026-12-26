@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the full U-shaped historic station,seaward frame and source bytes witho
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([29.018828584, 40.996279957]);
   expect(frame.heading).toBe(-0.9339156946518966);
   expect(frame.mappedIdentity.wikidataId).toBe('Q800973');
@@ -92,9 +91,6 @@ it('pins the full U-shaped historic station,seaward frame and source bytes witho
   expect(spec.sourceFacts.retainedBuildingLevels).toBe(8);
   expect(spec.sourceFacts.authoredMaximumMeters).toBe(45);
   expect(spec.sourceFacts.photoProportionedMeters.mainRoofRidge).toBe(33);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.groundCutout.minHeight).toBe(-3);
   expect(p.entry.terrainReference.anchor).toEqual([29.018412342608492, 40.99604757148581]);
   expect(

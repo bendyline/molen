@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.eureka_tower",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:6a9450d66722d4c5a314f40cb77fb7661ebedba3c05c991e2f7e69b55d56ca32",
+  "sourceHash": "sha256:3b0e3f507f73c603d1ba7e53279449b7a6f17ead7b575ae3ae800270c31f6794",
+  "runtimeHash": "sha256:c2c35dc576d0bce89ce337dfd4fc7eaf7e882b3c582b180652d741e75c090eda",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e8fca12d6b2cc679bd612ca7a926cecb6ab76f80e41e1eb8bafc0e2b20091fa2",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/river-bank-view.png",
+      "shots/gold-crown-and-fin.png",
+      "shots/southern-side.png",
+      "shots/podium-and-west-shoulder.png"
+    ],
+    "notes": "The view of the crown repeats the 2024 photograph: a gold box over a dark open floor, a red stripe across the edge, and a leaning blue fin with a white edge. One white band marks each floor and every third one runs through. The turntable shows the same set on the south side, two shoulders of different height with dark stacks of balconies, and no holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a5b1e93e5c8325afec68dfd38598fd2d5a8cb92e5526fa8d9c95d5852f13555e",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/river-bank-view.png",
+      "shots/shared/gold-crown-and-fin.png",
+      "shots/shared/southern-side.png",
+      "shots/shared/podium-and-west-shoulder.png"
+    ],
+    "notes": "With the shared materials the blue wall stays deep blue, the long side is pale and the gold is matte with a visible panel grid. The podium has dark window bands between pale lines."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a87e8385afe8f2f6174123b45a96ac62e7b8c56b88d9e8c0a94a17eb11282b43",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/river-bank-view.png",
+      "medium-fi/gold-crown-and-fin.png",
+      "medium-fi/southern-side.png",
+      "medium-fi/podium-and-west-shoulder.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the shoulders, balconies and floor bands are clear at noon and late, in both modes. The skyline level keeps the two blades, the shoulders and the gold top and drops most of the floor bands. No jump in outline shows between the levels."
+  },
+  "captureReportHash": "sha256:e8fca12d6b2cc679bd612ca7a926cecb6ab76f80e41e1eb8bafc0e2b20091fa2",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The tower with its two blades, two shoulders and gold crown, and the podium on the mapped outline",
+    "notes": "The plan is the mapped one, the height and floor count are published, and the facades follow photographs from 2011 to 2024. The southern crown is known only from a distant photograph, so its details are the turned copy of the north side."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five openly licensed photographs on Wikimedia Commons, published height and floors, and OpenStreetMap outlines. The first draft's pages without an open licence were not used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4f819972d858c8c476de2771d77794dfdce60b6f9238ad13034aa0a50f193bb9",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f268529488cbae097afc06ce3ff8caaed10e90672078f89eed847c6f78ea4c20",
+        "bytes": 74968,
+        "gzipBytes": 18877,
+        "triangles": 905,
+        "cpuBytes": 70124,
+        "gpuBytes": 70124,
+        "errorMeters": 2.8,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8935aaf4b33e7d3cf823b40f67463723b2bf733469a892b8651f513aa9717279",
+        "bytes": 195580,
+        "gzipBytes": 47797,
+        "triangles": 2451,
+        "cpuBytes": 190712,
+        "gpuBytes": 190712,
+        "errorMeters": 0.9,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:9156d0adc954981ecf3e8cd0056e6b042b681b8e94c07e93127f8d03fdc794f0",
+        "bytes": 460480,
+        "gzipBytes": 96892,
+        "triangles": 5847,
+        "cpuBytes": 455600,
+        "gpuBytes": 455600,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:9156d0adc954981ecf3e8cd0056e6b042b681b8e94c07e93127f8d03fdc794f0",
+        "bytes": 460480,
+        "gzipBytes": 96892,
+        "triangles": 5847,
+        "cpuBytes": 455600,
+        "gpuBytes": 455600,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/gold-crown-and-fin.png, shots/shared/angle-2.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The podium has plain window bands on its mapped outline.",
+    "Small steps in the outline of the gold crown are left out.",
+    "The gold glass does not mirror the sky as the real one does."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:6a9450d66722d4c5a314f40cb77fb7661ebedba3c05c991e2f7e69b55d56ca32",
+    "sourceHash": "sha256:3b0e3f507f73c603d1ba7e53279449b7a6f17ead7b575ae3ae800270c31f6794",
+    "runtimeHash": "sha256:c2c35dc576d0bce89ce337dfd4fc7eaf7e882b3c582b180652d741e75c090eda",
+    "placementHash": "sha256:3e8d750c49c56ebb802731bd111547bdcfc627c9ddd34c03d589a8fe32ee6b23",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "melbourne.eureka.tower",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:246a7eb553798e40971ccbdee077a8f047c2cc3c655e3bb5bab43bba51f8f80b",
+    "notes": "The plan lies on the mapped podium and tower with an overlap of 0.976 and a centre offset of 0.2 m; no street crosses the model and no plain block is left inside it. The open terrain showed the roofs of the block, 11 to 31 m under the podium. A site grade now follows the lidar ground of Geoscience Australia, raised by 8 m so that the river bank and City Road join the terrain around them. The street round the podium is level at 10.1 m on both terrains, the model's street level lies exactly on it, and the walls go 8 m deeper along the whole rim. The true street lies at about 2 m; the difference is that of the whole district in the open terrain. The height is now fixed at 10.1 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -8 m)."
+  }
+}

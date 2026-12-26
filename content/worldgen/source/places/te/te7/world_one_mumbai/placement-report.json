@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.world_one_mumbai",
+  "inputHash": "sha256:5333658be3ed433065e9767f48e4d02bacc763a7c56145765da933960493a90e",
+  "sourceHash": "sha256:d5a389873ed456264022d09ce1b9b5da9202ca2bf6247d73c25e6de9362bb12b",
+  "runtimeHash": "sha256:fb8ce563ca662621c8e31a5d3309d3581b12516fca71f98c0f321457576e4310",
+  "placementHash": "sha256:51e0a61f6d531fb804b308910f56b1e92b9dfd5852a6330db3b7bbe1d262037b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "world.one.mumbai",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "world.one.mumbai",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 102.5,
+    "baseElevation": 10.2,
+    "groundAtAnchor": 8.04,
+    "siteGrades": [],
+    "planM2": 2767,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.909,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/507222815",
+          "id": 35184879311647,
+          "areaM2": 2639,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1453544319",
+          "id": 35185825633151,
+          "areaM2": 1902,
+          "covered": 1
+        },
+        {
+          "osm": "way/1431143550",
+          "id": 35185803232382,
+          "areaM2": 738,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/1431905888",
+          "id": 35185803994720,
+          "areaM2": 11687,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185718214025,
+        "osm": "way/1346125193",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.2,
+      "gapP95": 0.18,
+      "gapMax": 0.3,
+      "zeroMin": -1.28,
+      "zeroP50": 0.76,
+      "zeroMax": 4.54,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.2,
+      "groundAtAnchor": 8.23,
+      "gapP50": -3.27,
+      "gapMax": 0.09,
+      "zeroMin": -1.52,
+      "zeroP50": 0.81,
+      "zeroMax": 4.29,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped tower outline with 0.6 m between centres and nothing mapped left inside. Three mapped parts are cut away; the 11,687 m² shared podium keeps its generic block beside the tower on purpose. The deeper foundation reaches the falling ground, and only the forecourt's outer edge shows a step of up to 0.3 m. The service way crossing 20 m of the plan is the drive under the entry canopy."
+}

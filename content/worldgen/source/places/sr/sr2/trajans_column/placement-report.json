@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.trajans_column",
-  "inputHash": "sha256:4df0858c32a4aee148569787668e6340570a1083c7b296bfd771127ff4a5da9b",
+  "inputHash": "sha256:37db0093c59ba9cb2ae889c8df20731c19e052af7544ac5249828c85d2ea912f",
+  "sourceHash": "sha256:5a06d600f079671fcc5518c7402be33510e37cb6c3d8821241f4954245df09e6",
+  "runtimeHash": "sha256:534bb3dbe550228047d625a4cf491a562f45c71aa97f1b5acfac8a58c3562476",
   "placementHash": "sha256:e377eed6274d001df282631abe022c0ca6800bcc1278751742f24ba316eb8480",
   "entry": {
     "id": "trajans.column",
@@ -234,5 +236,129 @@
     "source": "https://www.openstreetmap.org/relation/3376015",
     "note": "The origin is on the axis of the column; +Z faces the side with the door, southeast. Y = 0 is the Roman pavement at 26.9 m; the streets round the excavation are graded level at 31.5 m in terrain/site-grades.json and cut open inside the walls. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "trajans.column",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "trajans.column",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 40.2,
+    "baseElevation": 26.9,
+    "groundAtAnchor": 31.5,
+    "siteGrades": [
+      "Trajan's Column, Rome: streets round the excavation"
+    ],
+    "planM2": 430,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.115,
+      "modelOutsideMapped": 0.89,
+      "centroidOffsetM": 18.2,
+      "buildings": [
+        {
+          "osm": "way/251621058",
+          "id": 35184623709890,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3376015",
+          "id": 52776561509263,
+          "areaM2": 31,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3376020",
+          "id": 52776561509268,
+          "areaM2": 31,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3376021",
+          "id": 52776561509269,
+          "areaM2": 31,
+          "covered": 1
+        },
+        {
+          "osm": "way/251621056",
+          "id": 35184623709888,
+          "areaM2": 28,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3376030",
+          "id": 52776561509278,
+          "areaM2": 21,
+          "covered": 1
+        },
+        {
+          "osm": "way/251621054",
+          "id": 35184623709886,
+          "areaM2": 19,
+          "covered": 1
+        },
+        {
+          "osm": "way/251621055",
+          "id": 35184623709887,
+          "areaM2": 14,
+          "covered": 1
+        },
+        {
+          "osm": "way/251621053",
+          "id": 35184623709885,
+          "areaM2": 9,
+          "covered": 1
+        },
+        {
+          "osm": "way/251621052",
+          "id": 35184623709884,
+          "areaM2": 3,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395783517,
+        "osm": "way/23694685",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.2,
+      "gapP95": -5.2,
+      "gapMax": -5.2,
+      "zeroMin": -4.6,
+      "zeroP50": -4.6,
+      "zeroMax": -4.6,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 26.9,
+      "groundAtAnchor": 31.5,
+      "gapP50": -5.2,
+      "gapMax": -5.2,
+      "zeroMin": -4.6,
+      "zeroP50": -4.6,
+      "zeroMax": -4.6,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Column and pedestal lie on their mapped outlines, relation 3376015 and way 251621058. The overlap measure of 0.12 is low only because the open court is not a mapped building. The court is a hole cut in the terrain along the model's coping: on all 560 points of its edge the drawn streets lie 0.38 m or more below the top of the coping and at least 4.5 m above the foot of the walls, on the planet and the regional terrain, so no gap opens. The court floor lies about 4.6 m under the streets. The footway 23694685 runs 5 m over the edge of the court."
 }

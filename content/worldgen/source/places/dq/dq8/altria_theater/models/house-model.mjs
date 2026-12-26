@@ -216,30 +216,26 @@ function archProfile(half, rise, segments) {
     return [t * half, rise * Math.pow(1 - Math.abs(t), 0.62)];
   });
 }
+function entranceJamb(o, normalX, low, high) {
+  const jamb = {
+    addQuad(slot, material, points, normal, uv, color) {
+      const inside = normal[0] === normalX;
+      o.addQuad(inside ? 'trim' : slot, material, points, normal, uv, inside ? cream : color);
+    },
+  };
+  box(jamb, 'brick', low, high, colors.brick);
+}
 function entranceBay(o, lod) {
   const { halfWidth: w, shoulder: s, apex, recess, top } = entrance;
   const front = courtFront,
     back = front + recess;
   const wall = 8.42;
-  block(o, 'brick', -wall, baseTop, front, -w, s, back);
-  block(o, 'brick', w, baseTop, front, wall, s, back);
+  entranceJamb(o, 1, [-wall, baseTop, front], [-w, s, back]);
+  entranceJamb(o, -1, [w, baseTop, front], [wall, s, back]);
   block(o, 'brick', -wall, baseTop, back, wall, top, frontDepth + 0.06);
   block(o, 'brick', -wall, s, front, -w, top, back);
   block(o, 'brick', w, s, front, wall, top, back);
   for (const sign of [-1, 1]) {
-    const x = sign * w;
-    face(
-      o,
-      'trim',
-      [
-        [x, baseTop, front],
-        [x, baseTop, back],
-        [x, s, back],
-        [x, s, front],
-      ],
-      [-sign, 0, 0],
-      cream,
-    );
     panel(o, 'trim', sign * (w + 0.18), baseTop, front, 0.37, s - baseTop, 0.13);
     panel(o, 'tile', sign * (w + 0.48), baseTop, front - 0.06, 0.15, s - baseTop, 0.045, amber);
   }

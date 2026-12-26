@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cromer_pier",
+  "inputHash": "sha256:eb00bb82c5212476beedbcb9df91d9c2f0f1d7d5dc1bc9163b6d6893dc60ead4",
+  "sourceHash": "sha256:d3ced2703dc3ed13df2e671cd1950bc26b78927bcb35f35e8ceff12808ca39cf",
+  "runtimeHash": "sha256:2904eceb33a4c50e95c7dd8b91fecfb8b7a92335b1f2f2a9a2441ef8c8240d73",
+  "placementHash": "sha256:ccc9fba53419d6a53f75277cebdc46cabeed5ddaa45c2b537c3edeb5062a2525",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "cromer-pier-norfolk-england",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cromer-pier-norfolk-england",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 72.8,
+    "baseElevation": -1.6,
+    "groundAtAnchor": -1.6,
+    "siteGrades": [],
+    "planM2": 4288,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.41,
+      "modelOutsideMapped": 0.59,
+      "centroidOffsetM": 7.1,
+      "buildings": [
+        {
+          "osm": "way/345723596",
+          "id": 35184717812428,
+          "areaM2": 881,
+          "covered": 1
+        },
+        {
+          "osm": "way/345720938",
+          "id": 35184717809770,
+          "areaM2": 474,
+          "covered": 1
+        },
+        {
+          "osm": "way/1105720160",
+          "id": 35185477808992,
+          "areaM2": 372,
+          "covered": 1
+        },
+        {
+          "osm": "way/1105721360",
+          "id": 35185477810192,
+          "areaM2": 18,
+          "covered": 1
+        },
+        {
+          "osm": "way/1105721359",
+          "id": 35185477810191,
+          "areaM2": 16,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184514744281,
+        "osm": "way/142655449",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 33
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.96,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 1.35,
+      "gapP95": 9.1,
+      "gapMax": 9.1,
+      "zeroMin": -7.77,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.54
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 1.87,
+      "gapMax": 9.1,
+      "zeroMin": -5.02,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.57
+    }
+  },
+  "notes": "The five mapped buildings on the pier now go: the twin entrance (way 1105720160), the two shelters (ways 1105721359 and 1105721360), the theatre (way 345723596, 881 m2) and the lifeboat station (way 345720938, 474 m2). The model has each of them in its place; the deck itself is no building in the map, therefore the overlap of 0.41. The red dots along the pier are the underside of the deck, open to the water as it should be, and the piles stand on the sea bed. The landward end does not meet the town: the deck surface is at 7.9 m, but the published ground along that end is at 3 to 6 m and reaches 8 m only some 12 m farther inland, so the entrance stands up to 5.7 m free where the promenade should lead onto it (regional terrain up to 7.3 m). The promenade before the entrance needs a level of about 7.9 m."
+}

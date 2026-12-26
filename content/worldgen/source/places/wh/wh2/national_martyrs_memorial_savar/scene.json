@@ -62,13 +62,13 @@
       }
     },
     {
-      "id": "pool",
+      "id": "court",
       "components": {
         "transform": {
           "pos": [
             0,
-            0.016,
-            54
+            -0.05,
+            76
           ],
           "rot": [
             0,
@@ -77,139 +77,46 @@
             1
           ],
           "scale": [
-            26,
+            66,
+            0.14,
+            110
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b0604c",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "components": {
+        "transform": {
+          "pos": [
+            -2,
+            0.05,
+            80
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            13.4,
             0.032,
-            55
+            60.8
           ]
         },
         "renderable": {
           "kind": "primitive",
           "ref": "box",
           "materialRef": "palette:#536f70",
-          "shadows": {
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "pool-west-walk",
-      "components": {
-        "transform": {
-          "pos": [
-            -14.9,
-            0.07,
-            54
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            3.8,
-            0.14,
-            55.6
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#aa6b54",
-          "shadows": {
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "pool-east-walk",
-      "components": {
-        "transform": {
-          "pos": [
-            14.9,
-            0.07,
-            54
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            3.8,
-            0.14,
-            55.6
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#aa6b54",
-          "shadows": {
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "near-landing",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            0.07,
-            23.55
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            33.6,
-            0.14,
-            5.9
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#aa6b54",
-          "shadows": {
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "approach-landing",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            0.07,
-            86.3
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            33.6,
-            0.14,
-            9.6
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#aa6b54",
           "shadows": {
             "receive": true
           }
@@ -246,16 +153,16 @@
   "camera": {
     "mode": "fixed",
     "position": [
-      86,
-      65,
-      155
+      -66,
+      34,
+      150
     ],
     "lookAt": [
       0,
-      13,
-      25
+      16,
+      14
     ],
-    "fov": 40
+    "fov": 30
   },
   "physics": {
     "engine": "none"

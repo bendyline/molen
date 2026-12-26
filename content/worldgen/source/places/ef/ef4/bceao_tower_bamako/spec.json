@@ -9,37 +9,40 @@
     "longitude": -7.99842,
     "latitude": 12.63277
   },
-  "visualBrief": "Ochre fins frame continuous recessed glazing. Two raised roof points, descending podium wings and a broad arched entrance establish the Bamako tower’s silhouette.",
+  "visualBrief": "An 80 m tower of ochre concrete in the Sudanese manner. It narrows upward between heavy corner piers; deep vertical ribs part dark strips of windows, a plain panel closes each middle bay, and a crown of corner blocks, horns and a horned cube stands on top. A wide brown podium with pale pilasters surrounds its foot.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional Boulevard du 22 Octobre approach toward the south.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z looks south-south-east to the forecourt and the Boulevard du 22 Octobre on the river. The tower stands in the +Z half of the podium.",
+    "origin": "Mapped middle of the podium at street level"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 80,
-    "reportedStoreys": 20
+    "reportedStoreys": 20,
+    "mappedPodiumMeters": [
+      84,
+      96
+    ]
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/91360356",
+    "https://commons.wikimedia.org/wiki/File:Bamako_037.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bamako_bridge_crop_enh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pont_des_Martyrs_Bamako_(cropped).jpg",
     "https://www.skyscrapercenter.com/bamako/bceao-tower/9722/",
-    "https://downloads.bceao.int/sites/default/files/2026-10/Rapport%20annuel%20de%20la%20BCEAO_1993.pdf#page=98",
-    "https://downloads.bceao.int/sites/default/files/inline-files/Cahier%20des%20charges_120.pdf#page=4",
-    "https://en.wikipedia.org/wiki/BCEAO_Tower_(Bamako)",
-    "https://whc.unesco.org/en/statesparties/ml/",
-    "https://whc.unesco.org/en/tentativelists/6273/",
-    "https://mapcarta.com/W91360356"
+    "https://en.wikipedia.org/wiki/BCEAO_Tower_(Bamako)"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -7.99842,
       12.63277
     ],
-    "heading": 3.141592653589793,
+    "heading": 0.568,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/91360356",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W91360356 names the tower. The bank’s location diagram places the agency north of Boulevard du 22 Octobre. The precise entrance normal, podium footprint and grade remain native review items."
+    "note": "OpenStreetMap way 91360356 (version 7) maps the podium, whose sides fix the heading (0.568 rad): local +Z looks south-south-east to the mapped forecourt and the river road. The tower itself is not mapped. An open photograph from the roof of the Hôtel de l’Amitié (way 90247758), set against the mapped podium, puts its middle about 32 m from the anchor toward the river, on the middle line of the wing there. Heights are above sea level: 324.5 m is the level of the streets on the west, north and east sides in the open terrain, which has a false hill 12 m high under the tower itself."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,100 +57,115 @@
           "clay": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.86
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.9
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.51
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.87
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "Top height follows the published architectural measurement. Rib dimensions, podium layout and colors use exterior estimates.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The open photographs show the tower from far away. Counts of ribs and bays are read from about 70 pixels of width; floor lines, the porch and the podium windows are generic.",
+    "The tower is not mapped: its size (33 by 30 m at the podium roof, 27 by 25 m under the crown) and place come from one solved photograph and are good to about 3 m.",
+    "The podium stands 12 m high by the same photograph; its lower part is hidden by trees there.",
+    "The open terrain has a false hill under the tower. Until the site is graded to 324.5 m the podium sinks into it."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "from-the-north-east-roof",
       "position": [
-        126,
-        51,
-        161
+        168,
+        72,
+        -20
       ],
       "lookAt": [
-        0,
-        36,
-        0
+        2,
+        34,
+        26
       ],
       "fov": 42
     },
     {
-      "name": "Opposite view",
+      "name": "river-side-and-porch",
       "position": [
-        -127,
-        55,
-        -153
+        -62,
+        18,
+        148
       ],
       "lookAt": [
         0,
-        36,
-        0
+        34,
+        30
       ],
-      "fov": 42
+      "fov": 52
     },
     {
-      "name": "Entrance and footing",
+      "name": "crown-and-horns",
       "position": [
-        16,
-        11,
-        70
+        44,
+        86,
+        84
       ],
       "lookAt": [
         0,
-        7,
-        6
+        68,
+        32
       ],
-      "fov": 45
+      "fov": 44
+    },
+    {
+      "name": "ribs-from-the-forecourt",
+      "position": [
+        24,
+        2.5,
+        92
+      ],
+      "lookAt": [
+        4,
+        38,
+        34
+      ],
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    83.5999984741211,
-    80.25999999046326,
-    52.62437629699707
+    85.19873046875,
+    83,
+    104.20000076293945
   ],
   "actualBounds": {
     "min": [
-      -41.79999923706055,
-      -0.25999999046325684,
-      -24.850000381469727
+      -47.098731994628906,
+      -3,
+      -48.70000076293945
     ],
     "max": [
-      41.79999923706055,
+      38.099998474121094,
       80,
-      27.774375915527344
+      55.5
     ]
   },
   "sharedSurfaces": [
@@ -157,12 +175,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -170,18 +183,17 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 9158,
-    "vertices": 18230,
-    "materials": 5,
-    "bytes": 769516,
-    "sha256": "sha256:f228b551b1aca79ff1a9fc8601ffc37769d2a056dd35cf84d1974bf2f0f1eacf"
+    "triangles": 1933,
+    "vertices": 3985,
+    "materials": 4,
+    "bytes": 169396,
+    "sha256": "sha256:099cd543369ba7bfdf3cc7b6ccc99968771fee70bb65fe470fef76c7958c1b47"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
   }
 }

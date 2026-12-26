@@ -97,8 +97,6 @@ it('reconstitutes the complete source with signed Fifth Avenue frame and unmodif
     'last step meets native ground within5cm',
   ).toBeCloseTo(2, 1);
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(16);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
 }, 30000);

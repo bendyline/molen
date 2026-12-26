@@ -12,4 +12,4 @@ The model represents the principal Mermaid Inn street wings and their inner cour
 
 The street photographs determine the half-timbering, roof and chimney character. Exact property divisions at the rear, court and steps are approximate.
 
-Build: `node content/worldgen/source/places/u1/u10/mermaid_inn_rye/models/generate-mermaid-inn-rye.mjs`. Add `--check` to verify exact regeneration. 3576 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u10/mermaid_inn_rye/models/generate-mermaid-inn-rye.mjs`. Add `--check` to verify exact regeneration. 3588 triangles; 6 materials; no embedded photographs.

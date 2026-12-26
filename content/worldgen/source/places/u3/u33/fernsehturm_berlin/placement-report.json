@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fernsehturm_berlin",
   "inputHash": "sha256:a18353fbb50cdf7c769dde688463f16303e2b10ba1362e5c223c7d2d6445aed0",
+  "sourceHash": "sha256:88a29e2d2680eebb0ee848781c5d7085f20e373ebfe945d4a0eb44a3774d741b",
+  "runtimeHash": "sha256:cc8463ee3132e2481cd5974ef748160b92b4aa68f4f2cc4b05918f01446442b8",
   "placementHash": "sha256:c778fec055d07d3b41a790179b61c318b23de84e85e6b0be9776822f24532ec8",
   "entry": {
     "id": "fernsehturm.berlin",
@@ -116,5 +118,148 @@
     "source": "https://www.openstreetmap.org/way/556435241",
     "note": "The tower's axis stands at the anchor; the heading follows the straight edges of the deck, +X to the station. The elevation data rises 8 m across the deck, so the site is graded level in terrain/site-grades.json. The deck and pavilion are OpenStreetMap relation 4065109. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fernsehturm.berlin",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fernsehturm.berlin",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 37.5,
+    "baseElevation": 40.3,
+    "groundAtAnchor": 40.3,
+    "siteGrades": [
+      "Fernsehturm Berlin and its raised deck"
+    ],
+    "planM2": 9186,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.912,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "relation/4065109",
+          "id": 52776562198357,
+          "areaM2": 7985,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/217537047",
+          "id": 35184589625879,
+          "areaM2": 4539,
+          "covered": 1
+        },
+        {
+          "osm": "way/231808734",
+          "id": 35184603897566,
+          "areaM2": 980,
+          "covered": 1
+        },
+        {
+          "osm": "way/326772329",
+          "id": 35184698861161,
+          "areaM2": 718,
+          "covered": 1
+        },
+        {
+          "osm": "way/556435241",
+          "id": 35184928524073,
+          "areaM2": 718,
+          "covered": 1
+        },
+        {
+          "osm": "way/217537046",
+          "id": 35184589625878,
+          "areaM2": 595,
+          "covered": 1
+        },
+        {
+          "osm": "way/217537049",
+          "id": 35184589625881,
+          "areaM2": 542,
+          "covered": 1
+        },
+        {
+          "osm": "way/217537048",
+          "id": 35184589625880,
+          "areaM2": 540,
+          "covered": 1
+        },
+        {
+          "osm": "way/217537051",
+          "id": 35184589625883,
+          "areaM2": 259,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/26037212",
+          "id": 35184398126044,
+          "areaM2": 254,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/26037210",
+          "id": 35184398126042,
+          "areaM2": 262,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/26037206",
+          "id": 35184398126038,
+          "areaM2": 253,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184677076010,
+        "osm": "way/304987178",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184420075490,
+        "osm": "way/47986658",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 30
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": 3.71,
+      "gapMax": 6.13,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.23
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 40.3,
+      "groundAtAnchor": 40.3,
+      "gapP50": -1.2,
+      "gapMax": 6.13,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.23
+    }
+  },
+  "notes": "The plan covers the mapped shaft, deck and pavilion (overlap 0.91, centres 0.8 m apart) and no mapped building is left inside. The site is graded level at the height of the model's zero. The part of the rim that is off the ground belongs to the white points, which rise into the air in reality too. The mapped footway tunnel under the deck is kept."
 }

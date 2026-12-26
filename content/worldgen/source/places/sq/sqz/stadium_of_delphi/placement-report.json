@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.stadium_of_delphi",
+  "inputHash": "sha256:b1f426ef3e549d5069c24db1b6d9b9865140e97a2d63baade8b1999704dafcb6",
+  "sourceHash": "sha256:960494276d70532052cc43bcbb577bce5f3fb989abedadd58cb78ebde495b63e",
+  "runtimeHash": "sha256:f41c9fc577829c0ef07270dd6b68ed32aacfb898b5dbb50e0ba493d9743c2d26",
+  "placementHash": "sha256:4f9e62a7f674020c7776bc8d86e0b56392cc802942ea3ef1270653e20867cae1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "stadium-of-delphi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "stadium-of-delphi",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 31.8,
+    "baseElevation": 665.27,
+    "groundAtAnchor": 665.12,
+    "siteGrades": [],
+    "planM2": 2705,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.55,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 12.3,
+      "buildings": [
+        {
+          "osm": "way/145690087",
+          "id": 35184517778919,
+          "areaM2": 4536,
+          "covered": 0.57
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.66,
+      "gapP95": -2.06,
+      "gapMax": -1.95,
+      "zeroMin": -10.38,
+      "zeroP50": -2.64,
+      "zeroMax": 7.11,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 668.26,
+      "groundAtAnchor": 668.15,
+      "gapP50": -3.31,
+      "gapMax": -1.86,
+      "zeroMin": -12.02,
+      "zeroP50": -2.83,
+      "zeroMax": 7.32,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The seats, the west curve and the track lie on the mapped stadium outline (OSM way 145690087) and point the same way; the overlap figure of 0.55 is low only because the track counts as low ground work. No mapped road or building lies inside. The opening in the terrain used to stay open: at the east end the edge of the track hung up to 1.9 m over the slope, the ground stood up to 4.7 m over the model at the northeast corner, and sky showed there, at the southwest and northwest corners of the seats and through the joints of the rows. The model now has an end wall in the east, closed sides at those corners and earth under the rows and the south bank. After the rebuild the lowest edge is 1.9 m or more in the ground on both terrains. On the published terrain no point of the opening stands over the model; on the finer terrain 36 of 957 points do, by at most 0.54 m, near the northeast corner. One tiny speck of sky is left at the first joint of the west curve."
+}

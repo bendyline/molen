@@ -9,7 +9,7 @@
     "longitude": -2.2447085380554204,
     "latitude": 53.47813848708749
   },
-  "visualBrief": "A circular Portland-stone civic library with a lead-covered dome, giant six-column portico and stacked arcaded windows.",
+  "visualBrief": "A great round library of Portland stone on St Peter's Square. Two rusticated storeys with round-headed and square windows carry a screen of free-standing Tuscan columns in front of the set-back upper floors, broken by four solid bays with arched niches. Over the cornice stand a weathered parapet, a second wall set back on it, and a ring of leaded roof that reads as a dome from the street and hides a sunken roof with a glazed eye. A Corinthian portico with square corner piers, four round columns and arched ends stands in front.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -17,18 +17,20 @@
     "note": "Local +Z faces St Peter’s Square beneath the six-column portico."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 29,
-    "listedWallHeightMeters": 27.432,
+    "wallHeightMeters": 27.432,
+    "roofCrestMeters": 32.1,
     "porticoColumns": 6,
-    "architect": "E Vincent Harris"
+    "architect": "E Vincent Harris",
+    "built": "1930 to 1934"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry on the mapped OpenStreetMap parts, with heights solved from an open photograph against that plan.",
   "referencePages": [
-    "https://historicengland.org.uk/listing/the-list/list-entry/1270759",
-    "https://historicengland.org.uk/listing/heritage-gateway/results/record/0d636742-8028-4a8c-8b7c-e1f9aaf2d338/3344c3c6-52e1-4489-ada1-440726c08fb3",
-    "https://www.manchester.gov.uk/libraries/central-library/central-library-building/before-central-library-campfield/designing-and-building-the-central-library",
-    "https://mapcarta.com/W570282715",
-    "https://whc.unesco.org/en/list/1594/maps/",
+    "https://commons.wikimedia.org/wiki/File:2016_Manchester_(29573729432).jpg",
+    "https://commons.wikimedia.org/wiki/File:%22I_Am%22_outside_Manchester_Central_Library_-_geograph.org.uk_-_7167611.jpg",
+    "https://commons.wikimedia.org/wiki/File:%22The_Ref%22_-_geograph.org.uk_-_5582145.jpg",
+    "https://commons.wikimedia.org/wiki/File:17_Pleasing_geometries_(33978151123).jpg",
+    "https://commons.wikimedia.org/wiki/File:20_Library_Walk_(33944841654).jpg",
+    "https://en.wikipedia.org/wiki/Manchester_Central_Library",
     "https://www.openstreetmap.org/way/570282715"
   ],
   "geographicProposal": {
@@ -85,7 +87,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative medium-fi exterior. Glazing and entrances use selected architectural detail."
+    "Heights are read from photographs solved against the mapped plan, good to about half a metre; none is surveyed.",
+    "The side away from St Peter's Square repeats the columns, niches and windows of the front.",
+    "Carving in the capitals, the arch spandrels and the Greek key band is simplified."
   ],
   "qaCameras": [
     {
@@ -119,36 +123,36 @@
     {
       "name": "public-approach",
       "position": [
-        -22,
-        6,
-        65
+        -30,
+        3,
+        82
       ],
       "lookAt": [
-        0,
-        5,
-        26
+        2,
+        12,
+        24
       ],
-      "fov": 51
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    64.26000213623047,
-    31.799999952316284,
-    76.68999862670898
+    66.4800033569336,
+    37.39999842643738,
+    75.9000015258789
   ],
   "actualBounds": {
     "min": [
-      -32.130001068115234,
+      -33.2400016784668,
       -2.799999952316284,
-      -31.84000015258789
+      -32.900001525878906
     ],
     "max": [
-      32.130001068115234,
-      29,
-      44.849998474121094
+      33.2400016784668,
+      34.599998474121094,
+      43
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +178,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13723,
-    "vertices": 27167,
+    "triangles": 15935,
+    "vertices": 31709,
     "materials": 5,
-    "bytes": 1145976,
-    "sha256": "sha256:7ecdbf614f895b44da1ac2e6d974377a394a3b33696ce6404e9caa3731664d6b"
+    "bytes": 1336032,
+    "sha256": "sha256:7bc1f5d2e48cf5c5078ef1d03c299b37b226e45aee69451f094f57e0ec280b80"
   }
 }

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.saint_paul_cathedral_abidjan",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:462a0d08ed6797516d70c955d5682b8aadc681f91e1065dab9ca60218802f723",
+  "sourceHash": "sha256:80459cc761a25fd609ba20cdc9b91f70720151eab1a9c100443ff9f323ea1adb",
+  "runtimeHash": "sha256:597f9b9b60695bdba11c4e142f95f73eb130ae47b53d5f453ef5da83e79a5b3f",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6deb36d8016c86f6b5bc7b5a29044ab607177e665cd83116da4db90378651e38",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/plateau-forecourt.png",
+      "shots/cross-and-stays.png",
+      "shots/glazed-entry.png",
+      "shots/fan-roof-plan.png"
+    ],
+    "notes": "The cathedral reads as on the photographs: a blue-gray roof hangs between two walls that rise in a curve to the high rear edge and sweep down again like tusks, and seven stays run to a leaning pylon with two arms on three splayed legs. The west side shows the archway, the wooden door, the slit windows that form crosses and the low glazed bay. From the front, the pillared entrance and the blank walls close the plan. No holes or stray faces were seen from any side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4d60c5988bbfab6499e622d19bec888adef09cedd917802ea094734b451af4f1",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/plateau-forecourt.png",
+      "shots/shared/cross-and-stays.png",
+      "shots/shared/glazed-entry.png",
+      "shots/shared/fan-roof-plan.png"
+    ],
+    "notes": "With the shared materials the walls show fine stone courses, the pylon pale concrete and the roof a painted metal with three light cross strips. Colors stay calm and near the photographs, the glass is dark, and nothing overlaps or flickers in the stills."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f7fd385bc990380bbf4232356a4987fc5bedb722ac108419e2afec121e42c9be",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/plateau-forecourt.png",
+      "medium-fi/cross-and-stays.png",
+      "medium-fi/glazed-entry.png",
+      "medium-fi/fan-roof-plan.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Every level keeps the same outline of roof, wing and pylon. District keeps the openings, pillars and cross strips; skyline keeps the hung roof, the glazed front as one dark band, the legs, arms and all stays, and loses the strips. The model stands clear and readable at noon and late in both modes."
+  },
+  "captureReportHash": "sha256:6deb36d8016c86f6b5bc7b5a29044ab607177e665cd83116da4db90378651e38",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "St. Paul's Cathedral, Abidjan: hung roof, two curved side walls with their openings, altar window, low entrance wing, three-legged pylon with two arms, seven stays, steps beside the walls",
+    "notes": "Nave and pylon stand on their mapped outlines, and the pylon has the published 70 m. Walls, openings, legs, arms and head were measured on open photographs against that height, to a meter or two. The east wall mirrors the west wall, since no open photograph of it was found."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Six openly licensed Commons photographs opened for this review, facts from the French Wikipedia article, and two OpenStreetMap outlines."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:08f7b4abd74301caa452fd5374fa5ff8fa28516217e3f8bbffa4698652a4f8ee",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:8c6eb2b891d7a64b1427d8638d1a8ef5d57dac6c1bd9de44c1f139449a6fc9d2",
+        "bytes": 51612,
+        "gzipBytes": 12637,
+        "triangles": 656,
+        "cpuBytes": 50196,
+        "gpuBytes": 50196,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:55ebc9a90dceba3822f33ada1497b600a4bf489c5ff5962d3e3350db4653fe60",
+        "bytes": 161536,
+        "gzipBytes": 54633,
+        "triangles": 2218,
+        "cpuBytes": 155404,
+        "gpuBytes": 155404,
+        "errorMeters": 3,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ef2a4af211d1747baeb47f1d19a725eb7c5a0eb172032795d90207178f5dc1ac",
+        "bytes": 307196,
+        "gzipBytes": 95823,
+        "triangles": 3610,
+        "cpuBytes": 304176,
+        "gpuBytes": 304176,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ef2a4af211d1747baeb47f1d19a725eb7c5a0eb172032795d90207178f5dc1ac",
+        "bytes": 307196,
+        "gzipBytes": 95823,
+        "triangles": 3610,
+        "cpuBytes": 304176,
+        "gpuBytes": 304176,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/cross-and-stays.png, shots/shared/plateau-forecourt.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The openings of the east wall mirror those of the west wall.",
+    "Heights below the published 70 m are read from photographs, to a meter or two.",
+    "Garden, sculptures and the steps to the lagoon are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:462a0d08ed6797516d70c955d5682b8aadc681f91e1065dab9ca60218802f723",
+    "sourceHash": "sha256:80459cc761a25fd609ba20cdc9b91f70720151eab1a9c100443ff9f323ea1adb",
+    "runtimeHash": "sha256:597f9b9b60695bdba11c4e142f95f73eb130ae47b53d5f453ef5da83e79a5b3f",
+    "placementHash": "sha256:b1743edf36681f5c784d2970a226147435db7e2788edcf3fb741e69e2ebfb271",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "saint.paul.cathedral.abidjan",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c351d2c81568da1521aefc07a61aa290789f202c4fe2929e069c16559ce5502e",
+    "notes": "The plan drawing shows nave and pylon on their two mapped outlines (way 331571796 and way 874400250): overlap 0.926, centers 0.9 m apart, the front facing south-southwest. The red dots lie only under the seven stays, which cross the open gap between roof and pylon; walls, wing, steps and all three legs reach the ground. No generic building is left inside and no road crosses the model."
+  }
+}

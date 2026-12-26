@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.french_lick_springs_hotel",
+  "inputHash": "sha256:5d955b43f903e43e760267bf09171ca7e8d2e98fcbda330e3948fa853061b732",
+  "sourceHash": "sha256:d9405e3bc829ab5551d37575658aa96670fd86f850af3cd524cd56444dc0f0ce",
+  "runtimeHash": "sha256:30ffb244168930d4fa90b368df6447a4be5571771ff67cda6fdef223f0dd1334",
+  "placementHash": "sha256:f6ab16ed07a176513bb6f905af275ec326d8f963498e8f501de42943cda195ed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "french-lick-springs-hotel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "french-lick-springs-hotel",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 2.7,
+    "baseElevation": 149.8,
+    "groundAtAnchor": 152.59,
+    "siteGrades": [],
+    "planM2": 8457,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.895,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/154516762",
+          "id": 35184526605594,
+          "areaM2": 7570,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185175283889,
+        "osm": "way/803195057",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 20
+      },
+      {
+        "id": 35184389570294,
+        "osm": "way/17481462",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.94,
+      "gapP95": 1.54,
+      "gapMax": 1.93,
+      "zeroMin": -4.81,
+      "zeroP50": -0.48,
+      "zeroMax": 4.3,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 149.57,
+      "groundAtAnchor": 151.49,
+      "gapP50": -6.24,
+      "gapMax": 1.2,
+      "zeroMin": -4.26,
+      "zeroP50": -0.94,
+      "zeroMax": 4.13,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "The linked wings follow way 154516762 (7,570 m2, overlap 0.90, centers 0.8 m apart). That one mapped building now goes; the octagonal pool house in the garden, the event building at the north end and the villas on the slope stay. A mapped footpath crosses the plan for 20 m where it enters the hotel. The walls go 5.5 m below the model's zero and end in the ground everywhere, by 1.2 m or more on both terrains: the hill rises up to 4.8 m against the west side, and the north wing shows up to 4.3 m of its stone base, as a hillside house does. The red dots on the east are the floor slab of the veranda and its stairs, which the model draws with nothing below: they hang 0.4 to 1.9 m over the lawn (up to 1.2 m on the regional terrain)."
+}

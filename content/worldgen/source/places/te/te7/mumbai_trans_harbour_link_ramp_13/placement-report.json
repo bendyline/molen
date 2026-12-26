@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_13",
   "inputHash": "sha256:00e2039e9edf80b4d53015e9d343750e35ced3146ace123e79ae866583b27eef",
-  "placementHash": "sha256:386a3b8f59860fd7eabb7099c32d2587628152d66b4a1f53154b2b8839f0e78b",
+  "sourceHash": "sha256:b66b0b9fe29d051d86c9a921571720cf6088e82f1b332a34176af8386e21301a",
+  "runtimeHash": "sha256:eb1a89e873d9174e08c3eecfa5beee2a83b35dbaf7cfe2f1c419aa2d4c9eca22",
+  "placementHash": "sha256:3e82f2d0b34b79ddaa1d963f6420944136920cb54cc673ba1c68d4f1406f5374",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.13",
     "title": "Atal Setu · Atal Setu Ramp",
@@ -256,7 +258,162 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185328783811
+        35185328783811,
+        35185221057523
+      ],
+      "deckHeights": [
+        13.8924,
+        12.6711
+      ],
+      "deckEndpoints": [
+        [
+          -77.50989,
+          -87.25314
+        ],
+        [
+          76.94053,
+          -87.25314
+        ]
+      ],
+      "deckProfile": [
+        [
+          -77.50989,
+          13.8924,
+          -87.25314
+        ],
+        [
+          -76.05141,
+          13.92304,
+          -71.13739
+        ],
+        [
+          -72.40574,
+          13.95021,
+          -55.00291
+        ],
+        [
+          -72.33871,
+          13.95065,
+          -54.70624
+        ],
+        [
+          -66.35928,
+          13.96972,
+          -38.8067
+        ],
+        [
+          -57.22102,
+          13.97598,
+          -26.53164
+        ],
+        [
+          -57.13281,
+          13.97598,
+          -26.43779
+        ],
+        [
+          -48.88002,
+          13.97175,
+          -17.65651
+        ],
+        [
+          -39.11105,
+          13.95765,
+          -9.88992
+        ],
+        [
+          -31.8382,
+          13.94255,
+          -6.11952
+        ],
+        [
+          -28.46215,
+          13.93388,
+          -4.3693
+        ],
+        [
+          -16.92917,
+          13.89967,
+          -1.37702
+        ],
+        [
+          -5.93607,
+          13.85805,
+          -0.08682
+        ],
+        [
+          0,
+          13.83175,
+          0
+        ],
+        [
+          5.07356,
+          13.80706,
+          0.0742
+        ],
+        [
+          15.82155,
+          13.74762,
+          -1.18045
+        ],
+        [
+          31.66261,
+          13.63722,
+          -6.85802
+        ],
+        [
+          45.96408,
+          13.50626,
+          -15.7046
+        ],
+        [
+          57.50347,
+          13.36533,
+          -26.65052
+        ],
+        [
+          58.27629,
+          13.35536,
+          -27.38359
+        ],
+        [
+          67.79864,
+          13.18918,
+          -41.36233
+        ],
+        [
+          71.29765,
+          13.10249,
+          -48.93477
+        ],
+        [
+          73.28444,
+          13.03424,
+          -55.02073
+        ],
+        [
+          73.95812,
+          13.0108,
+          -57.08433
+        ],
+        [
+          76.05394,
+          12.91869,
+          -65.24206
+        ],
+        [
+          77.31111,
+          12.82061,
+          -73.9768
+        ],
+        [
+          77.43911,
+          12.72237,
+          -82.72807
+        ]
+      ],
+      "approachFeatureIds": [
+        35185658356947
       ]
     },
     "minLevel": 13,
@@ -264,5 +421,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.13",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.13",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.8,
+    "baseElevation": 0,
+    "groundAtAnchor": 9.28,
+    "siteGrades": [],
+    "planM2": 2487,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.85,
+      "gapP95": 4.49,
+      "gapMax": 4.75,
+      "zeroMin": -11.06,
+      "zeroP50": -9.06,
+      "zeroMax": -6.94,
+      "floatingRimShare": 0.92
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 9.47,
+      "gapP50": 2.86,
+      "gapMax": 4.62,
+      "zeroMin": -11,
+      "zeroP50": -9.19,
+      "zeroMax": -7,
+      "floatingRimShare": 0.93
+    }
+  },
+  "notes": "The half circle of the Chirle interchange south of the main deck. Its deck follows the mapped loop way/956694979, which is taken away by exact id, within 0.6 m of the lane middle except over the first 30 m at the west end, where the mapped point lies 4.3 m to the side at the deck edge. It meets ramp 10 at its east end with a step of 0.03 m. The west end stands at 13.89 m, 4.9 m above the ground, where two arms of the ground link way/1286268115 meet the bridge. The record gave no height there, so the link would have stayed at the foot of the deck end; it now names that link and the deck profile, and all four pieces of the link that touch the joint receive 13.9 m. The dots are open spans, 4.8 m at most. The seven piers go at least 1.57 m into the planet terrain and 1.84 m into the regional terrain."
 }

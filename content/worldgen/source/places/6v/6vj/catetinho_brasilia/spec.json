@@ -9,37 +9,37 @@
     "longitude": -47.98845,
     "latitude": -15.94764
   },
-  "visualBrief": "A low early Brasília presidential residence in white-painted wood, raised on slender pilotis with an outside straight stair and long horizontal veranda.",
+  "visualBrief": "Long narrow timber house raised on slim posts, with white horizontal boards and a thin metal roof. A veranda with a thick white floor edge, dark red posts and a sagging dark red handrail runs along the whole front, and an open stair climbs beside it. Half of the ground floor is open, the other half is a plain white block.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional front clearing. The main straight stair reaches a shallow upper balcony.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces northeast, to the forecourt. +X runs northwest along the house.",
+    "origin": "Ground level in the middle of the house"
   },
   "sourceFacts": {
     "architect": "Oscar Niemeyer",
     "constructionYear": 1956,
-    "federalListingYear": 1959,
-    "form": "Two levels with timber construction and a single-slope shallow roof"
+    "form": "Timber house on posts, built in ten days",
+    "osmWay": 405900717,
+    "osmStepsWay": 454573248
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original recipe after the mapped outline and open photographs.",
   "referencePages": [
-    "https://portal.iphan.gov.br/uploads/publicacao/roteiro_dos_acampamentos_pioneiros_no_distrito_federal.pdf#page=13",
-    "https://atom.arquivopublico.df.gov.br/index.php/informationobject/browse?genres=3860&page=8&places=3729&sf_culture=pt",
-    "https://letsbrasilia.com.br/museu-do-catetinho/",
-    "https://mapcarta.com/pt/N2673931012",
-    "https://whc.unesco.org/en/list/445/maps/"
+    "https://www.openstreetmap.org/way/405900717",
+    "https://commons.wikimedia.org/wiki/File:Vista_do_Catetinho.jpg",
+    "https://commons.wikimedia.org/wiki/File:Catetinho_completa_60_Anos_02.jpg",
+    "https://pt.wikipedia.org/wiki/Catetinho"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -47.98845,
-      -15.94764
+      -47.9884393,
+      -15.9476357
     ],
-    "heading": 0,
+    "heading": 2.3127,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/2673931012",
+    "source": "https://www.openstreetmap.org/way/405900717",
     "sourceDocument": "site-reference.json",
-    "note": "The exact named Catetinho museum node identifies the main heritage complex beside BR-040. Archives distinguish the first preserved Catetinho from support buildings and the later Catetinho II. The building center, façade bearing and local terrain need a measured site model."
+    "note": "OpenStreetMap way 405900717 (building by Oscar Niemeyer in the Catetinho grounds) gives the outline, and so the position and the turn: +Z, the veranda with the stair, faces northeast to the forecourt."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,15 +56,20 @@
             "graph": "wood_weatherboard",
             "roughness": 0.92
           },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
           "painted": {
             "slot": "trim",
-            "graph": "wood_weatherboard",
-            "roughness": 0.9
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.88
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
           },
           "paving": {
             "slot": "foundation",
@@ -72,9 +77,10 @@
             "roughness": 0.96
           },
           "glass": {
-            "slot": "wall",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.41
+            "slot": "window",
+            "localRef": "palette:#3c4543",
+            "name": "Dark panes",
+            "roughness": 0.45
           }
         }
       }
@@ -83,100 +89,104 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "This is the original surviving Catetinho I building. The kitchen support and surrounding grounds remain separate.",
-    "The archive confirms the timber form and straight stair. Room widths, total extent, terrain and bearing are visually estimated. Dimensions from the later Catetinho II are excluded."
+    "Bay width and heights are scaled from two open photographs against the mapped length. The northwest half of the veranda and of the rear repeats what the photographs show of the southeast half. The kitchen house behind it and the grounds are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "raised-wooden-residence",
+      "name": "along-the-veranda",
       "position": [
-        14,
-        6.6,
-        29
+        7.5,
+        1.9,
+        6.6
       ],
       "lookAt": [
-        0,
-        3,
-        2
+        -6,
+        2.7,
+        4
       ],
-      "fov": 55
+      "fov": 62
     },
     {
-      "name": "stair-and-veranda",
+      "name": "rear-from-the-garden",
       "position": [
-        -5.4,
-        2.6,
-        16
+        -27,
+        1.6,
+        -26
       ],
       "lookAt": [
-        0,
+        -6,
+        2.9,
+        -1
+      ],
+      "fov": 44
+    },
+    {
+      "name": "forecourt",
+      "position": [
+        9,
+        3.2,
+        25
+      ],
+      "lookAt": [
+        -1,
+        2.4,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "open-end-and-stair",
+      "position": [
+        -25,
         4.2,
-        4.5
-      ],
-      "fov": 67
-    },
-    {
-      "name": "roof-and-pilotis",
-      "position": [
-        18,
-        17,
         14
       ],
       "lookAt": [
-        0,
-        3,
-        0
+        -6,
+        2.4,
+        1
       ],
-      "fov": 56
-    },
-    {
-      "name": "rear-building-line",
-      "position": [
-        -20,
-        13,
-        -18
-      ],
-      "lookAt": [
-        0,
-        3,
-        0
-      ],
-      "fov": 55
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    23.100000381469727,
-    6.789999961853027,
-    13.305000305175781
+    34.29999923706055,
+    7.1199997663497925,
+    9.96999979019165
   ],
   "actualBounds": {
     "min": [
-      -11.550000190734863,
-      0,
-      -4.880000114440918
+      -17.149999618530273,
+      -1.6299999952316284,
+      -3.75
     ],
     "max": [
-      11.550000190734863,
-      6.789999961853027,
-      8.425000190734863
+      17.149999618530273,
+      5.489999771118164,
+      6.21999979019165
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -187,10 +197,15 @@
     }
   ],
   "mesh": {
-    "triangles": 1650,
-    "vertices": 3300,
-    "materials": 5,
-    "bytes": 141852,
-    "sha256": "sha256:ecd1078d6b35836f4181b7c747648a8f004a304b49d166ac6241013be39ada87"
+    "triangles": 4626,
+    "vertices": 9252,
+    "materials": 6,
+    "bytes": 392288,
+    "sha256": "sha256:12137b6e36c45a0b473cf3676a0f0c2b4f245994cc6aaf57adce3a2ab2b36659"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
   }
 }

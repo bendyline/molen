@@ -1,0 +1,91 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.katara_amphitheatre_doha",
+  "inputHash": "sha256:0260aefe4cd0b1a87a7dc51be1305ced0ecf27c09938809b8716a13797f13db3",
+  "sourceHash": "sha256:59ad267b7372cf72726fa2dd2161496b737b57f745481663d5de5ebe73982728",
+  "runtimeHash": "sha256:c335131a43c0f73bcc625f91eab5ac82af6309034e9c731eb7ff5aed5fde4d1b",
+  "placementHash": "sha256:c21282fa893fd5db74dbec687a9631e8d44e3acd8ab50862c09099560e4b92d4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "katara.amphitheatre.doha",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "katara.amphitheatre.doha",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 89.5,
+    "baseElevation": 0.45,
+    "groundAtAnchor": -0.05,
+    "siteGrades": [],
+    "planM2": 7203,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.69,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 9.3,
+      "buildings": [
+        {
+          "osm": "relation/10668598",
+          "id": 52776568801846,
+          "areaM2": 9613,
+          "covered": 0.71
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184526284684,
+        "osm": "way/154195852",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184526284664,
+        "osm": "way/154195832",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184526284670,
+        "osm": "way/154195838",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 235
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.85,
+      "gapP95": -0.7,
+      "gapMax": -0.66,
+      "zeroMin": 0.37,
+      "zeroP50": 0.45,
+      "zeroMax": 0.64,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0.45,
+      "groundAtAnchor": 0,
+      "gapP50": -0.85,
+      "gapMax": -0.85,
+      "zeroMin": 0.41,
+      "zeroP50": 0.45,
+      "zeroMax": 0.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The ring follows the mapped circle and its gap faces the mapped pool in the east-southeast. The overlap reads only 0.69 because the low stage and the open floors inside the ring count as ground work, not because the outline is off. On the south side the ring runs 2 to 3 m beyond the mapped edge, which has a notch there. The cutout removes the mapped building and no plain block is left. The whole rim reaches at least 0.66 m into the ground. A mapped footway crosses the house on a lower level tag and two short path ends reach the stage; they stay as mapped."
+}

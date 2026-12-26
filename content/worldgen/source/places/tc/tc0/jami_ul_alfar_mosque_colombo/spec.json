@@ -6,49 +6,48 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.8518,
-    "latitude": 6.9385
+    "longitude": 79.8516638,
+    "latitude": 6.9383718
   },
-  "visualBrief": "Striped red-and-white brick exterior with projecting balconies, checkerboard entrance panels, contrasting arched glazing, the original entrance clock and red-white pomegranate turrets.",
+  "visualBrief": "The red-and-white striped mosque of Pettah. On 2nd Cross Street stands the two-storey front of 1909: paired columns in stepped bands, checkered walls, bracketed red cornices, slim bud-headed minarets at both ends and a square clock tower whose octagon carries a ribbed pomegranate dome. A low arcade of shops turns the corner to the north, and a taller gate tower with a second clock and dome rises at the south end. Behind lie the new prayer halls, and on Main Street a deep court between two checkered wings leads to a multifoil portal under a third clock tower with two lanterns.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The authored local +Z is the historic entrance frontage toward Second Cross Street. The draft tests a due-west street-facing direction.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z",
+    "origin": "Middle of the front of 1909 on 2nd Cross Street, at street level",
+    "note": "+Z faces 2nd Cross Street in the west-southwest, +X runs south along it. The new entrance court opens on Main Street in the south-southeast."
   },
   "sourceFacts": {
-    "historicalCoreCompleted": 1909,
-    "historicalCoreStories": 2,
-    "architect": "Habibu Labbe Saibu Labbe"
+    "built": "1908 to 1909",
+    "builder": "Habibu Lebbe Saibu Lebbe",
+    "extendedSince": 1975,
+    "oldFrontStories": 2,
+    "estimatedOldClockTowerTopMeters": 22.4,
+    "estimatedGateTowerTopMeters": 29.7,
+    "estimatedMainStreetTowerTopMeters": 31
   },
-  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://touristboard.wp.gov.lk/single_package.php?exp_id=68",
-    "https://exploresrilanka.lk/story-red-mosque/",
-    "https://documents.gov.lk/view/extra-gazettes/2024/9/2401-28_E.pdf#page=157",
-    "https://www.islamicarchitecturalheritage.com/listings/jami-ul-alfar-mosque",
-    "https://thenationaltrust.lk/wp-content/uploads/2018/06/National-Trust-20.pdf#page=3",
-    "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque",
-    "https://whc.unesco.org/en/statesparties/lk"
+    "https://commons.wikimedia.org/wiki/File:Beautiful_Landmark_Muslim_Mosque_in_Colombo,_Sri_Lanka.JPG",
+    "https://commons.wikimedia.org/wiki/File:20160122_Sri_Lanka_3611_Colombo_sRGB_(25770936075).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jamiul_Alfar_Jummah_Masjid_(44329557862).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jami_ul-Alfar_Mosque.jpg",
+    "https://commons.wikimedia.org/wiki/File:Redmosque.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jami-Ul-Alfar_Mosque_Pettah.jpg",
+    "https://commons.wikimedia.org/wiki/File:Muslim_face_of_Colombo_(5308988559).jpg",
+    "https://www.openstreetmap.org/relation/20279441",
+    "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.8518,
-      6.9385
+      79.8516638,
+      6.9383718
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.3282,
     "groundModelY": 0,
-    "terrainReference": {
-      "anchor": [
-        79.8518,
-        6.9385
-      ],
-      "modelHeight": 0,
-      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
-    },
-    "source": "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque",
+    "source": "https://www.openstreetmap.org/relation/20279441",
     "sourceDocument": "site-reference.json",
-    "note": "The published mosque point is within the Second Cross Street complex. The modern enlargement and the original entrance need measured street-facing orientation and building ring checks for exact Earth placement."
+    "note": "Plan and direction from OpenStreetMap relation 20279441. The open photographs of 2007 to 2018 are taken from the Bankshall Street corner and fix the order of arcade, old front and gate along 2nd Cross Street."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,29 +59,23 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "redBrick": {
-            "graph": "brick",
+          "wall": {
+            "graph": "stucco",
             "slot": "wall",
-            "roughness": 0.86,
+            "roughness": 0.84,
             "metallic": 0
           },
-          "lightBrick": {
+          "band": {
             "graph": "stucco",
             "slot": "trim",
-            "roughness": 0.79,
-            "metallic": 0
-          },
-          "stone": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.9,
+            "roughness": 0.8,
             "metallic": 0
           },
           "roof": {
-            "graph": "metal_painted",
+            "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.58,
-            "metallic": 0.25
+            "roughness": 0.92,
+            "metallic": 0
           },
           "joinery": {
             "graph": "wood_plain",
@@ -94,7 +87,43 @@
             "localRef": "palette:#ffffff",
             "slot": "window",
             "roughness": 0.24,
-            "metallic": 0.12
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "wall": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "band": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "joinery": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.1
           }
         }
       }
@@ -103,94 +132,97 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Exterior interpretation of the historic street front and expanded prayer block. Building dimensions, roof turret positions and street alignments are proportional from photographs. The stage retains a provisional point while the current building outline, entry heading and elevations are pending."
+    "Heights and the division of the fronts are read off street photographs, scaled by the mapped length of the front on 2nd Cross Street; they may be off by about a tenth.",
+    "The stepped, slanting bands of brick are drawn as level bands, and the checkers are larger than the real ones.",
+    "The roofs, the walls toward the neighbors and the upper prayer halls behind the fronts are simplified. The small light well is closed.",
+    "Shop signs, inscriptions and the lace-like stone carving are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "corner-of-second-cross-street",
       "position": [
-        43,
+        -27,
+        3.2,
+        19
+      ],
+      "lookAt": [
+        -1,
+        10.5,
+        -4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "old-front-and-gate-tower",
+      "position": [
+        14,
+        9,
+        34
+      ],
+      "lookAt": [
+        1.5,
+        12,
+        -3
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entrance-court-on-main-street",
+      "position": [
+        62,
+        13,
+        -52
+      ],
+      "lookAt": [
         25,
-        58
+        14.5,
+        -43.5
       ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 48
+      "fov": 52
     },
     {
-      "name": "street-front",
+      "name": "roofs-and-domes-from-the-northwest",
       "position": [
-        4,
-        5,
-        43
+        -52,
+        52,
+        30
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        1,
+        8,
+        -23
       ],
-      "fov": 48
-    },
-    {
-      "name": "rear-quarter",
-      "position": [
-        -54,
-        33,
-        -50
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "roof-and-plan",
-      "position": [
-        17,
-        60,
-        22
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 48
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    31.540000915527344,
-    24.439599990844727,
-    35.79999923706055
+    56.64537239074707,
+    32.799999952316284,
+    54.18774950504303
   ],
   "actualBounds": {
     "min": [
-      -15.770000457763672,
-      0,
-      -18.399999618530273
+      -23.107275009155273,
+      -1.7999999523162842,
+      -53.08774948120117
     ],
     "max": [
-      15.770000457763672,
-      24.439599990844727,
-      17.399999618530273
+      33.5380973815918,
+      31,
+      1.100000023841858
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -203,18 +235,13 @@
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 15440,
-    "vertices": 30864,
-    "materials": 6,
-    "bytes": 1300080,
-    "sha256": "sha256:a96f81a400e86a861c7fbaa0aa7bfd37f4842258002f466a3836fa20b17d2e25"
+    "triangles": 29059,
+    "vertices": 56973,
+    "materials": 5,
+    "bytes": 2402964,
+    "sha256": "sha256:04f65cb9c2cc508cfd40b5f1854494103bcc1cbd44778293e1333fdf8fec8c6b"
   }
 }

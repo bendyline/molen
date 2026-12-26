@@ -7,48 +7,62 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 30.0159,
-    "latitude": 31.2886
+    "longitude": 30.01605137,
+    "latitude": 31.28843765
   },
-  "visualBrief": "An intricate red-and-cream palace ensemble with terracotta roofs, a dominant square campanile, two levels of loggias and stone lions flanking the stair.",
+  "visualBrief": "A square palace of cream stone and red brick. Three sides open in arcaded loggias; a tall watch tower with battlements and an open lantern stage stands at one front corner, a lower belvedere with an open tiled lookout at the other. Two square pavilions with tiled friezes and pointed windows hold the back corners, and between them runs a flat brick range with stone quoins and a crenellated upper block.",
   "sourceFacts": {
-    "heightMeters": 49.3,
-    "tallCampanile": true,
+    "heightMeters": 41.3,
+    "mappedBlockMeters": [
+      47,
+      50
+    ],
+    "entranceBays": 9,
     "constructionStartYear": 1925
   },
   "actualBounds": {
     "min": [
-      -40.5,
-      0,
-      -32.79999923706055
+      -25.75,
+      -6.599999904632568,
+      -26.850000381469727
     ],
     "max": [
-      39.400001525878906,
-      49.29999923706055,
-      39.4053840637207
+      30.899999618530273,
+      41.29999923706055,
+      32.400001525878906
     ]
   },
   "size": [
-    79.9000015258789,
-    49.29999923706055,
-    72.20538330078125
+    56.64999961853027,
+    47.899999141693115,
+    59.25000190734863
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the entrance with lion stair and two-tier arcades",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z is the entrance side toward the drive in the north-west; the watch tower stands on its left (-X), the belvedere on its right (+X)",
+    "origin": "Ground level under the middle of the palace block"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -62,35 +76,34 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_marble",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://sis.gov.eg/en/egypt/tourism/landmarks/el-haramlik-palace/",
-    "https://www.bibalex.org/Attachments/Publications/Files/201603081031151154_MontazhBook.pdf#page=85",
-    "https://www.uil.unesco.org/en/learning-cities/alexandria",
-    "https://www.wikidata.org/wiki/Q12232986",
-    "https://aroundus.com/p/11273829-montaza-palace",
-    "https://www.islamicarchitecturalheritage.com/listings/montaza-palace",
-    "https://whc.unesco.org/en/statesparties/eg/"
+    "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Montazah_-_Alexandrie_-_panoramio_-_youssef_alam_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Montazah_-_Alexandrie_-_panoramio_-_youssef_alam_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Montazah_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Montazah_-_Alexandrie_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Egypt-14A-148_-_Al-Montazah_Palace_(2216757121).jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_Montaza_Palace_2005-08-20.jpg",
+    "https://commons.wikimedia.org/wiki/File:AlexQasrMuntazaDetail1.jpg",
+    "https://commons.wikimedia.org/wiki/File:AlexQasrMuntazaDetail2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Al-Montazah.jpg",
+    "https://www.openstreetmap.org/way/794755626",
+    "https://github.com/microsoft/GlobalMLBuildingFootprints"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      30.0159,
-      31.2886
+      30.01605137,
+      31.28843765
     ],
-    "heading": null,
+    "heading": -2.54818,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q12232986",
-    "note": "The palace reference [30.01590,31.28860] and IRCICA’s architectural point about 15 m away distinguish the main Haramlek from the Salamlek estate building. Q12232986 identifies the Haramlek but marks the site farther south. The State Information Service and the Bibliotheca archive establish the sea-facing entrance but no validated raw footprint or entrance bearing was retained."
+    "source": "https://www.openstreetmap.org/way/794755627",
+    "note": "The palace has no building outline in OpenStreetMap. Its middle comes from the 47 by 50 m block of the open Microsoft building footprints (ODbL) that lies inside the mapped ring road (OpenStreetMap way 794755626). The straight drive (way 794755627) with its gate reaches this block from the north-west on its middle axis, as in the photograph along the drive, so the entrance side faces 326 degrees. A photograph from the water in the north-east shows the watch tower corner as this direction demands."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -100,45 +113,51 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_limestone",
+        "graph": "stone_ashlar",
         "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86,
         "metallic": 0
       },
       "brick": {
         "slot": "wall",
-        "graph": "brick_stack",
-        "roughness": 0.87,
+        "graph": "brick",
+        "roughness": 0.88,
         "metallic": 0
       },
-      "roof": {
+      "tile": {
+        "slot": "wall",
+        "graph": "tile_glazed",
+        "roughness": 0.5,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.4,
+        "metallic": 0.12
+      },
+      "clay": {
         "slot": "roof",
         "graph": "tile_ceramic",
         "roughness": 0.84,
         "metallic": 0
       },
-      "marble": {
-        "slot": "foundation",
-        "graph": "stone_marble",
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
         "roughness": 0.86,
         "metallic": 0
       },
-      "paving": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.93,
-        "metallic": 0
-      },
-      "trim": {
+      "iron": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.73,
-        "metallic": 0.12
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.37,
-        "metallic": 0.1
+        "roughness": 0.6,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -148,45 +167,51 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
             "metallic": 0
           },
           "brick": {
             "slot": "wall",
-            "graph": "brick_stack",
-            "roughness": 0.87,
+            "graph": "brick",
+            "roughness": 0.88,
             "metallic": 0
           },
-          "roof": {
+          "tile": {
+            "slot": "wall",
+            "graph": "tile_glazed",
+            "roughness": 0.5,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.12
+          },
+          "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "roughness": 0.84,
             "metallic": 0
           },
-          "marble": {
-            "slot": "foundation",
-            "graph": "stone_marble",
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
             "roughness": 0.86,
             "metallic": 0
           },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.93,
-            "metallic": 0
-          },
-          "trim": {
+          "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.12
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.37,
-            "metallic": 0.1
+            "roughness": 0.6,
+            "metallic": 0.15
           }
         }
       },
@@ -196,45 +221,51 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
             "metallic": 0
           },
           "brick": {
             "slot": "wall",
-            "graph": "brick_stack",
-            "roughness": 0.87,
+            "graph": "brick",
+            "roughness": 0.88,
             "metallic": 0
           },
-          "roof": {
+          "tile": {
+            "slot": "wall",
+            "graph": "tile_glazed",
+            "roughness": 0.5,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.12
+          },
+          "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "roughness": 0.84,
             "metallic": 0
           },
-          "marble": {
-            "slot": "foundation",
-            "graph": "stone_marble",
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
             "roughness": 0.86,
             "metallic": 0
           },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.93,
-            "metallic": 0
-          },
-          "trim": {
+          "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.12
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.37,
-            "metallic": 0.1
+            "roughness": 0.6,
+            "metallic": 0.15
           }
         }
       },
@@ -244,45 +275,51 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
             "metallic": 0
           },
           "brick": {
             "slot": "wall",
-            "graph": "brick_stack",
-            "roughness": 0.87,
+            "graph": "brick",
+            "roughness": 0.88,
             "metallic": 0
           },
-          "roof": {
+          "tile": {
+            "slot": "wall",
+            "graph": "tile_glazed",
+            "roughness": 0.5,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.12
+          },
+          "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "roughness": 0.84,
             "metallic": 0
           },
-          "marble": {
-            "slot": "foundation",
-            "graph": "stone_marble",
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
             "roughness": 0.86,
             "metallic": 0
           },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.93,
-            "metallic": 0
-          },
-          "trim": {
+          "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.12
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.37,
-            "metallic": 0.1
+            "roughness": 0.6,
+            "metallic": 0.15
           }
         }
       }
@@ -291,74 +328,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The tower height, roofs, facade bay count and relative wing locations are working estimates based on the archival photographs and building plans. The marble lions are small original silhouettes. The separate Salamlek palace and coastal gardens are outside the museum envelope."
+    "Heights are read from photographs with the 47 m wide block as scale; the watch tower is 41 m to its mast tip by this reading, good to about 2 m.",
+    "The side below the watch tower appears only at an angle in the photographs; its bays repeat the opposite loggia side.",
+    "The courtyard, the inner roofs and the sculpture at the stairs are simplified or left out."
   ],
   "qaCameras": [
     {
-      "name": "sea-facing-arcades-and-campanile",
+      "name": "entrance-side-with-tower-and-belvedere",
       "position": [
-        -101,
-        63,
-        121
+        15,
+        9,
+        98
       ],
       "lookAt": [
         0,
-        23,
-        4
-      ],
-      "fov": 48
-    },
-    {
-      "name": "coastal-roofs-and-garden-arcades",
-      "position": [
-        82,
-        101,
-        -107
-      ],
-      "lookAt": [
-        -1,
-        19,
+        17,
         0
       ],
-      "fov": 49
+      "fov": 52
     },
     {
-      "name": "marble-lions-and-entry-stair",
+      "name": "loggia-side-and-brick-back-range",
       "position": [
-        12,
-        5.15,
-        59
+        66,
+        9,
+        -58
       ],
       "lookAt": [
-        0,
-        9.15,
-        30
+        4,
+        9,
+        -4
       ],
-      "fov": 68
+      "fov": 46
     },
     {
-      "name": "brickwork-and-open-upper-loggia",
+      "name": "watch-tower-corner",
       "position": [
-        -63,
-        52,
-        63
+        -58,
+        10,
+        66
       ],
       "lookAt": [
-        -24,
-        29,
-        12
+        -10,
+        16,
+        8
       ],
       "fov": 50
+    },
+    {
+      "name": "brick-back-with-tiled-pavilion",
+      "position": [
+        -36,
+        4,
+        -74
+      ],
+      "lookAt": [
+        -4,
+        9,
+        -14
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 26438,
-    "vertices": 51298,
+    "triangles": 26820,
+    "vertices": 52908,
     "materials": 7,
-    "bytes": 2168172,
-    "sha256": "sha256:487a9c8c086c1a171150770b9dbe943cd769e3982141d2c3ad373d1199631dd8"
+    "bytes": 2230784,
+    "sha256": "sha256:e9301d9be3f6c97a3e3a7f35855e08ce16e1d9f57f61f54feecc6ac32b81ba4c"
   }
 }

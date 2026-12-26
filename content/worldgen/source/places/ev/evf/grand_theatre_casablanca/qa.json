@@ -1,0 +1,162 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.grand_theatre_casablanca",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d62162bed45e6f69bd027b5b6fbdf5c5439b13302526ce8b0f4cf0ba2a470e5c",
+  "sourceHash": "sha256:773818cae39db066ebdf0fd2233bf38977aa3bd2d93f1ebfe2ab8102c7ba6f73",
+  "runtimeHash": "sha256:f0b2e4fc4a97cc7c811dc4b3639e6be32006c75998bded976f48844b08a39d6d",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9493878c288177762dcd84543ff5b08b4a33e552cf4d697ca5a192e5ab149ce7",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-from-the-square.png",
+      "shots/rear-street.png",
+      "shots/passage-from-the-square.png",
+      "shots/pavilions-from-the-park-side.png"
+    ],
+    "notes": "The front agrees with the three photographs of April 2018: the southern block with its step, shadow gap and scattered small windows, the narrow leaning screen with one window and three wedges of slits, the lower strip with a dark joint, the lower front with a white beam and lattice, and the northern block with its wide leaning screen. From the rear street the office grid of nine bays and five storeys, the high parapet and the end of the leaning screen agree with the photographs of 11 and 13 April 2018. The turntable shows no holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f0b0c5325814c372c23879f60947486f0afd1879b319b2ddca6bde2b5021fb15",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-from-the-square.png",
+      "shots/shared/rear-street.png",
+      "shots/shared/passage-from-the-square.png",
+      "shots/shared/pavilions-from-the-park-side.png"
+    ],
+    "notes": "With the shared materials the white walls, the dark glazing, the red piers and the paler screens stay clearly apart; the slits of the screens stay legible from the square."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:71e7a46feef93501bf0196060d2b0ad16f8f0423e00104595733b6ecde4bd642",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-from-the-square.png",
+      "medium-fi/rear-street.png",
+      "medium-fi/passage-from-the-square.png",
+      "medium-fi/pavilions-from-the-park-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline frames read at noon and late in both modes. The four transition frames keep the blocks, the lower front and the red passage; the district level draws the screens without slits and the skyline level leaves the screens out. At noon the sunlit walls are nearly as pale as the test ground."
+  },
+  "captureReportHash": "sha256:9493878c288177762dcd84543ff5b08b4a33e552cf4d697ca5a192e5ab149ce7",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The two blocks on the square with their leaning screens, the lower front between them, the passage with its red piers, the office wing on the rear street, the curved white volumes and the stage tower",
+    "notes": "Heights, steps, openings and screens on the square and on the rear street were measured with reconstructed cameras of the photographs. The plan follows the map outline with its four courts. The passage follows the architect's description, and the west and south sides are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed street photographs of April 2018 (KartaView, CC BY-SA 4.0), the OpenStreetMap outline and published descriptions, used for facts only."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2d39b90378f3a1b332096be1066c7015dc33868a2af6a1f9912538fea1816504",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:357f54984853dbd8868a5e5db6ec077829700a28fe094e4c4172456af7b3ab07",
+        "bytes": 52228,
+        "gzipBytes": 15724,
+        "triangles": 572,
+        "cpuBytes": 46236,
+        "gpuBytes": 46236,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:0831e017d8140e471e56b59d3894b3939aad59ad76a36773f0cd71d021eec03d",
+        "bytes": 94256,
+        "gzipBytes": 29390,
+        "triangles": 1040,
+        "cpuBytes": 87096,
+        "gpuBytes": 87096,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7415dd158cca1be028f28ab7f4e36af5e54aaa6e4c04e180b6d24054ceff12a5",
+        "bytes": 278672,
+        "gzipBytes": 92885,
+        "triangles": 3906,
+        "cpuBytes": 271728,
+        "gpuBytes": 271728,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:7415dd158cca1be028f28ab7f4e36af5e54aaa6e4c04e180b6d24054ceff12a5",
+        "bytes": 278672,
+        "gzipBytes": 92885,
+        "triangles": 3906,
+        "cpuBytes": 271728,
+        "gpuBytes": 271728,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-from-the-square.png, medium-fi/street-noon-high.png, medium-fi/rear-street.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The ground follows laser heights of the streets around the theater; the paving right at its doors is not measured, and the model shows one floor level.",
+    "The photographs date from April 2018, when the building was nearly finished; later changes are not known from open photographs.",
+    "Palms hide a large part of the lower front between the blocks; its right end, the lower halves of its openings and its depth are estimates.",
+    "No open photograph shows the west and south sides or the passage from inside; the red piers follow the architect's text.",
+    "The three wide shapes of the outline toward the square are drawn as low terraces because their use is not known."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d62162bed45e6f69bd027b5b6fbdf5c5439b13302526ce8b0f4cf0ba2a470e5c",
+    "sourceHash": "sha256:773818cae39db066ebdf0fd2233bf38977aa3bd2d93f1ebfe2ab8102c7ba6f73",
+    "runtimeHash": "sha256:f0b2e4fc4a97cc7c811dc4b3639e6be32006c75998bded976f48844b08a39d6d",
+    "placementHash": "sha256:ef3728d77a85413c7b547f18250531dfdd7d90493a400d379420c95d817315ee",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "grand.theatre.casablanca",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:de9653f010f28a6bb94eb2b6aff18740d339cdb6ca5ef45dad5bdb7b4473282e",
+    "notes": "The model covers the mapped outline with an overlap of 0.87; the center lies 5.7 m off because the three low terraces toward the square are not counted. Exactly the one mapped building goes, and no street crosses the model. The ground now follows laser heights of NASA's satellite ICESat-2 from 2019 and 2021, which read the open streets here at 15 to 19.5 m, 17.2 m right behind the theater and 17.7 m just south of it; before, the terrain held the roofs of the quarter as ground, buried the rear wing by up to 9.6 m and left a false pit of 11 m on the square. Model zero moves from 20 m to 17.5 m and lies within 0.4 m below and 0.5 m above the drawn ground, the same on both terrains. The few dots at the northeast corner, where a wall end stands 0.35 m above the falling ground, are the largest gap; 2 percent of the rim shows more than 0.1 m. The level of the paving right at the doors is not measured."
+  }
+}

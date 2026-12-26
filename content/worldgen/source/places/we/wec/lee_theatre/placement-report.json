@@ -1,0 +1,166 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lee_theatre",
+  "inputHash": "sha256:5379312cad4d75ca803d160c7c978a2a05d543965bf6f1dde13dbfedcbce32ca",
+  "sourceHash": "sha256:8d1f3c2b69011bbed801cd9ddb2a8c93d5372f0aa261cd1e9fea06ce497f5e0f",
+  "runtimeHash": "sha256:65084c67da1efdbd16753e39a6b3887fcd647983197e084a5b35bdd8131f83e6",
+  "placementHash": "sha256:26f251db000cfa6c04cd606dc5c077df12af8bbafeb98b0e5c35f02890c9f400",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lee-theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lee-theatre",
+    "status": "historical",
+    "datum": "sea-level",
+    "heading": 49.7,
+    "baseElevation": 5.76,
+    "groundAtAnchor": 5.14,
+    "siteGrades": [
+      "Hong Kong Stadium, Causeway Bay and the foot of Happy Valley"
+    ],
+    "planM2": 1564,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.75,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 5.2,
+      "buildings": [
+        {
+          "osm": "way/1424342877",
+          "id": 35185796431709,
+          "areaM2": 1877,
+          "covered": 0.79
+        },
+        {
+          "osm": "way/294351164",
+          "id": 35184666439996,
+          "areaM2": 1600,
+          "covered": 0.77
+        },
+        {
+          "osm": "way/199045542",
+          "id": 35184571134374,
+          "areaM2": 1164,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424342879",
+          "id": 35185796431711,
+          "areaM2": 221,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1424342878",
+          "id": 35185796431710,
+          "areaM2": 50,
+          "covered": 0.43
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/199045542",
+        "areaM2": 1164,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/294351164",
+        "areaM2": 1600,
+        "coveredByModel": 0.77
+      },
+      {
+        "osm": "way/1424342877",
+        "areaM2": 1877,
+        "coveredByModel": 0.79
+      },
+      {
+        "osm": "way/1424342879",
+        "areaM2": 221,
+        "coveredByModel": 0.97
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/1424342877",
+        "areaM2": 1877,
+        "outsideModelM2": 402
+      },
+      {
+        "osm": "way/294351164",
+        "areaM2": 1600,
+        "outsideModelM2": 367
+      },
+      {
+        "osm": "way/1424342878",
+        "areaM2": 50,
+        "outsideModelM2": 28
+      },
+      {
+        "osm": "way/1424342879",
+        "areaM2": 221,
+        "outsideModelM2": 7
+      },
+      {
+        "osm": "way/199045542",
+        "areaM2": 1164,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184422302288,
+        "osm": "way/50213456",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 23
+      },
+      {
+        "id": 35184459089736,
+        "osm": "way/87000904",
+        "kind": "steps",
+        "level": "bridge",
+        "insideM": 9
+      },
+      {
+        "id": 35185282116188,
+        "osm": "way/910027356",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.7,
+      "gapP95": -0.5,
+      "gapMax": -0.48,
+      "zeroMin": -0.24,
+      "zeroP50": 0.22,
+      "zeroMax": 0.76,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.76,
+      "groundAtAnchor": 5.14,
+      "gapP50": -0.7,
+      "gapMax": -0.48,
+      "zeroMin": -0.24,
+      "zeroP50": 0.22,
+      "zeroMax": 0.76,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The theatre stood from 1975 to 1991 in this record and is not part of today's map; the record takes no building away, and four modern mapped buildings stand on its plot, so the two must never be drawn together. The explorer has no setting for a past year yet, so for the pictures only the record was shown as a present building with the modern ones left out. Before, both terrains drew the roofs of Causeway Bay as ground: the model stood at 16.8 m on the planet terrain and 15.1 m on the regional one, with 49 and 29 percent of its rim in the air, by up to 4.6 m. Now the site grade for Causeway Bay follows the 5 m ground model kept with this landmark round the block, and the record has the fixed height 5.76 m, the pavement at the corner entrance in that model. On both terrains every wall ends at least 0.48 m below the ground. In the pictures the long street front and the side front stand with their dark plinth on the pavement, and the streets run level beside them."
+}

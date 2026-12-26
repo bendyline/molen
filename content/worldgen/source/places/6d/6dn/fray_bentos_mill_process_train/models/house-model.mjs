@@ -249,9 +249,12 @@ export function buildHouse(o, _f, lod = 3) {
   vessel(o, { ...w, r: w.r, height: w.height }, lod, n);
   cylinder(o, 'yellow', w.x, w.z, w.r + 0.025, f + 2, f + w.height, n);
   if (lod >= 1) {
-    strut(o, [w.x, f + w.height, w.z], [w.x, f + w.height + 7, w.z], 0.65, 'yellow');
-    strut(o, [w.x - 4, f + w.height + 6, w.z], [w.x + 7, f + w.height + 6, w.z], 0.7, 'yellow');
-    strut(o, [w.x + 6, f + w.height + 6, w.z], [w.x + 6, f + w.height + 3, w.z], 0.06);
+    // The maintenance crane stands on the tall column structure, not on the yellow vessel.
+    const c = P.columns[1],
+      top = f + c.height;
+    strut(o, [c.x, top, c.z], [c.x, top + 8.5, c.z], 0.65, 'yellow');
+    strut(o, [c.x - 3, top + 8, c.z], [c.x + 7, top + 8, c.z], 0.7, 'yellow');
+    strut(o, [c.x + 6, top + 8, c.z], [c.x + 6, top + 5, c.z], 0.06);
   }
   cylinder(o, 'duct', -4, -13, 1.65, f, f + 40, n);
   if (lod >= 1)
@@ -309,7 +312,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Photo-based reconstruction of the characteristic Fray Bentos process vessels, blue external stair tower, yellow vessel/crane and trussed pipe racks. Whole connected equipment train; dimensions and arrangement explicitly estimated within the known factory.',
+    'Photo-based reconstruction of the characteristic Fray Bentos process vessels, blue external stair tower, yellow vessel/crane and trussed pipe racks. Position and heading follow a written rule on the mill grid; dimensions and arrangement are estimates from open photographs.',
   camera,
   lookAt: look,
   portableGroundY: P.foundationBottom - 0.16,
@@ -356,5 +359,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original procedural geometry under repository license. Previously cleared U.S. Embassy government photographs (public domain), attributed original OSM numeric factory boundary (ODbL), and open Mapzen terrain. No photographic textures; all missing dimensions and equipment positions are original reconstruction estimates.',
+    'Original procedural geometry under repository license. U.S. Embassy photographs (public domain) and a CC BY-SA 3.0 photograph by Roblespepe on Wikimedia Commons as references, OpenStreetMap factory outline (ODbL) and open Mapzen terrain. No photographic textures; all missing dimensions and equipment positions are original reconstruction estimates.',
 };

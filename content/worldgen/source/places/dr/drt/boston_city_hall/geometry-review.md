@@ -1,16 +1,5 @@
 # Boston City Hall geometry review
 
-The graded podium meets the adjoining plaza. The west brick ramp meets the rendered paving and maintains clearance from neighboring buildings and mapped routes.
+The model was rebuilt on 2026-12-24 on the mapped building parts. The piers, the brick terrace and the stairs start at the plaza's grade; the office floors and the hoods overhang it on every side, as on the building.
 
-The brick approach and doorway fit are representative exterior details using retained terrain and the native paving surface.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 920 |
-| district | 3860 |
-| street | 8780 |
-| closeup | 8780 |
-
-Source sha256:d7d18090308f299ecf052dc410f02c8cbf1792975b38bd2e35939796077b6cc0. Runtime sha256:345b11e7cae90358ca14e5e2ec56fee88ad4ab6fad72de89feb455600d3ce0c8.
-
-[Native geographic placement review](native-placement-review.json)
+Triangle counts and hashes are in [import-report.json](import-report.json) and the runtime sidecar; the current review is in [qa.json](qa.json) and [placement-report.json](placement-report.json). The note in [native-placement-review.json](native-placement-review.json) describes the earlier model.

@@ -47,6 +47,9 @@ export const surfaces = {
   },
 };
 
+/** Meters the borders go into the ground, deep enough for terrain that lies lower than the sampled one. */
+const footing = 1.35;
+
 function point(xz, lift) {
   return at(xz, terrain(xz) + lift);
 }
@@ -64,7 +67,7 @@ function outwardCorner(outline, i) {
 
 function tuckedBorder(out, outline, tier) {
   const cornerNormals = outline.map((_, i) => outwardCorner(outline, i));
-  const delta = tier === 0 ? 3.2 : tier === 1 ? 2.1 : 0.78;
+  const delta = tier === 0 ? 4.3 : tier === 1 ? 2.1 : 0.78;
   const y = tier === 0 ? 0.15 : 0.1;
   for (const [[i, a], [j, b]] of pairs(closed(outline.map((p, i) => [i, p])))) {
     const normal = edge(a, b, areaSign(outline)).normal;
@@ -84,7 +87,7 @@ function tuckedBorder(out, outline, tier) {
       face(
         out,
         'stone',
-        [point(p, -0.13), point(q, -0.13), point(q, y), point(p, y)],
+        [point(p, -footing), point(q, -footing), point(q, y), point(p, y)],
         normal,
         colors.stone,
       );
@@ -101,6 +104,16 @@ function tuckedBorder(out, outline, tier) {
         up,
         colors.mulch,
       );
+      // The inner edge of the planted strip goes into the ground as well.
+      const m = sample(u, 1.0),
+        n = sample(v, 1.0);
+      face(
+        out,
+        'mulch',
+        [point(n, -footing), point(m, -footing), point(m, 0.047), point(n, 0.047)],
+        normal.map((value) => -value),
+        colors.mulch,
+      );
     }
   }
 }
@@ -109,7 +122,7 @@ function pottedCitrus(out, [x, z], tier, index) {
   const g = terrain([x, z]),
     n = tier === 0 ? 4 : tier === 1 ? 5 : tier === 2 ? 8 : 12;
   if (tier > 0) {
-    box(out, 'stone', [x - 0.42, g - 0.14, z - 0.42], [x + 0.42, g + 0.08, z + 0.42], colors.stone);
+    box(out, 'stone', [x - 0.42, g - footing, z - 0.42], [x + 0.42, g + 0.08, z + 0.42], colors.stone);
     const base = radialRing(g + 0.075, 0.3, 0.3, n, [x, z]);
     const lip = radialRing(g + 0.53, 0.4, 0.4, n, [x, z]);
     loft(out, 'clay', [base, lip], colors.clay);
@@ -132,7 +145,7 @@ function pottedCitrus(out, [x, z], tier, index) {
     loft(
       out,
       'clay',
-      [radialRing(g - 0.05, 0.35, 0.35, n, [x, z]), radialRing(g + 0.41, 0.4, 0.4, n, [x, z])],
+      [radialRing(g - footing, 0.35, 0.35, n, [x, z]), radialRing(g + 0.41, 0.4, 0.4, n, [x, z])],
       colors.clay,
     );
   }

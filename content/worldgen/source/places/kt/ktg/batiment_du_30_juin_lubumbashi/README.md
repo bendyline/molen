@@ -1,7 +1,9 @@
 # Bâtiment du 30 Juin
 
-The former municipal theater has a broad sweeping pale shell, glazed arrival, geometric concrete screen and a projecting shallow entrance canopy.
+The former municipal theatre of Lubumbashi (1956), later the seat of the provincial assembly: a white ribbed drum under a flat disc roof, with two low wings that open toward the square. Checkered concrete screens cover the wings, and a glazed entrance with canopy and balcony stands between them.
 
-The photograph-based est. width is 67 m, overall length 74 m and roof height roughly 17 m. The 1956 completion and composition are documented.
+The plan is the outline of OpenStreetMap way 281021741. The front follows one openly licensed photograph of 2005. The stage house and the rear are plain volumes on the mapped outline. Sources and estimates: [open-review.md](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The placement rests on the same OpenStreetMap way; see [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/kt/ktg/batiment_du_30_juin_lubumbashi/models/generate.mjs`

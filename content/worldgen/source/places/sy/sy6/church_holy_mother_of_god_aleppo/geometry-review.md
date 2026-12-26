@@ -1,9 +1,7 @@
 # Church of the Holy Mother of God geometry review
 
-The Armenian church uses a faceted drum and conical roof above the stone gabled nave. The separate narrow bell tower and broad stair distinguish the front silhouette.
+2026-12-25. The former model had one side tower, grey roofs, a high base with a wide stair and a plain drum. The photographs show none of these, so the church was built again.
 
-The browser views retain the combination of conical roof and tower. Portal and stair details can be read at street distance, with individual drum openings visible nearer.
+The model now has the cross-shaped body with its kneeler gables, the two front towers with open eight-sided belfries, the square crossing block with red corner roofs, the eight-sided base and the sixteen-sided drum with arcades and slender windows, the tall stone cone with a three-way cross, the side front with wheel window and stepped window frames, the string course that arches over the windows, and the porch with its stepped band and paired columns.
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:027ee47f7a3155d2a80695ca95e1359fb6a983ea1c92bb1423df9628f2c7cf1f`.
-
-The proposed placement remains a draft. Verify the relative position of the side tower, main stair and adjacent building boundaries against mapped church and street outlines. Check grade of the upper entry and public access.
+A joint camera fit to four photographs gives the shape with an error of a few pixels.

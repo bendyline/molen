@@ -1,7 +1,7 @@
 # Estufa do Jardim Botânico de Curitiba
 
-The white-painted iron and glazed conservatory has three upright domes, a high central crown and a symmetrical series of lower arched windows facing the French garden.
+White steel and glass greenhouse of the Curitiba botanical garden: a long hall with rounded ends and a curved shoulder, and three equal eight-sided towers with domes on its middle line.
 
-The city reports 458 square metres, an 18 m principal dome and about 3,800 glass pieces. The 31 by 16 m shell and smaller dome dimensions are exterior estimates.
+OpenStreetMap sets plan, position and heading. The front, the shoulder and the towers follow open photographs, scaled to the 18 m that the city publishes. The rear repeats the front, and the plants inside are generic.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [the open review](reference-rights/open-review.md) and [site-reference.json](site-reference.json).

@@ -4,21 +4,21 @@
   "module": "eureka-stockade.mjs",
   "placementId": "melbourne.eureka.tower",
   "mapIdentity": {"wikidata": "Q270407", "featureIds": ["13307317"], "names": ["Eureka Tower", "Melbourne Skydeck"]},
-  "axis": "+Z faces the north forecourt and Yarra River",
+  "axis": "+Z faces north to the Yarra River",
   "anchor": [144.96444, -37.82167],
   "heading": 3.141592653589793,
-  "headingBasis": "The architect explicitly calls out the north-facing forecourt and the east and west shoulder articulation. North is the initial signed axis. The tower center is published separately from the mapped 20 m podium outline to the east; match the tall building part before setting an exact bearing or cutout.",
-  "brief": "Fender Katsalidis's slender blue 297.3 m Southbank tower with surveyor-like pale bands, staggered shoulders and the gold-and-red Eureka Stockade crown.",
+  "headingBasis": "OpenStreetMap maps the tower, its two shoulders and the crown as building parts (ways 272730141, 796349959, 796349960 and 272731350) and the podium as way 13307317. The model uses those outlines, so position and rotation are the mapped ones.",
+  "brief": "Two thin blue glass blades stand side by side with a lower shoulder on each flank. White bands mark the floors like the lines of a surveyor's staff, and every third band runs the full width. The top ten floors are gold, a red stripe crosses their lower edge and a slanted blue fin cuts through them.",
   "facts": {"heightMeters": 297.3, "floorsAboveGround": 91, "openingYear": 2006, "goldCrownFloors": 10, "skydeckFloor": 88},
-  "limits": ["The architectural height and floor count come from CTBUH. Floor registration, podium perimeter, the crown rakes and distinct east-west shoulder setbacks are exterior approximations. Some references place a small mechanical extension above the architectural top."],
+  "limits": ["Exterior preview. Height and floor count are published; the south side is the turned copy of the photographed north side, checked against a distant view from the south.", "The podium is simplified to its mapped outline with plain window bands."],
   "cameras": [
-    {"name": "north-river-tower", "position": [-211, 139, 325], "lookAt": [0, 147, 0], "fov": 49},
-    {"name": "gold-crown-and-west-shoulder", "position": [100, 330, -153], "lookAt": [0, 258, 0], "fov": 52},
-    {"name": "approach-and-ribbon-facade", "position": [36, 8, 73], "lookAt": [0, 29, 0], "fov": 66},
-    {"name": "southbank-rear-profile", "position": [272, 207, -283], "lookAt": [0, 136, 0], "fov": 49}
+    {"name": "river-bank-view", "position": [95, 9, 320], "lookAt": [0, 138, 0], "fov": 56},
+    {"name": "gold-crown-and-fin", "position": [-20, 250, 150], "lookAt": [-6, 258, 0], "fov": 50},
+    {"name": "southern-side", "position": [-150, 120, -330], "lookAt": [0, 140, 0], "fov": 52},
+    {"name": "podium-and-west-shoulder", "position": [165, 30, 95], "lookAt": [0, 60, 0], "fov": 62}
   ],
   "reviewGround": 0,
-  "terrain": {"source": "Standard Terrarium z15/29578/20107", "limit": "No exact retained high rise part or elevation tile. Podium interface, exact facade rotation and ground difference across the block remain draft."},
-  "mapSource": "https://mapcarta.com/W13307317",
-  "state": "draft"
+  "terrain": {"source": "Open Terrarium tiles and the planet terrain", "limit": "The open terrain shows the roofs here, 11 to 31 m above the sea, while the river bank beside it is a few metres high. The site needs a level grade."},
+  "mapSource": "https://www.openstreetmap.org/way/272730141",
+  "state": "preview"
 }

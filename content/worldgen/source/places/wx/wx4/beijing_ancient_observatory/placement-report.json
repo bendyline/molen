@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.beijing_ancient_observatory",
+  "inputHash": "sha256:dbc6309901211e9af9d8eac2dc2b6176b3c8149f27b2535c7ac185230c234a85",
+  "sourceHash": "sha256:6fa305994b43e4e5448168a99508198a3f7a27922ff110744a9898910d9188b9",
+  "runtimeHash": "sha256:54be1b4ea66ea1e0ce82e8cac1249a2a1399a7d4f4ab0abb7b250f135f3fd547",
+  "placementHash": "sha256:03d27abad23515f190a248867b58989c54b720160e6e7a0bc2422110a8f50879",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "beijing-ancient-observatory",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "beijing-ancient-observatory",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 1.4,
+    "baseElevation": 49.95,
+    "groundAtAnchor": 51.96,
+    "siteGrades": [],
+    "planM2": 1591,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.609,
+      "modelOutsideMapped": 0.39,
+      "centroidOffsetM": 15,
+      "buildings": [
+        {
+          "osm": "way/412429961",
+          "id": 35184784518793,
+          "areaM2": 968,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396565011,
+        "osm": "way/24476179",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 16
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.19,
+      "gapP95": 3.57,
+      "gapMax": 4.1,
+      "zeroMin": -2.01,
+      "zeroP50": 0.19,
+      "zeroMax": 4.1,
+      "floatingRimShare": 0.46
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 49.6,
+      "groundAtAnchor": 51.09,
+      "gapP50": 0.73,
+      "gapMax": 4.87,
+      "zeroMin": -2.83,
+      "zeroP50": 0.73,
+      "zeroMax": 4.87,
+      "floatingRimShare": 0.54
+    }
+  },
+  "notes": "The setting takes away way 412429961 (968 m2), the mapped platform, which the model covers completely with the same stepped outline. The three low halls in the west, 564 m2, are not mapped, and the museum block north of them stays. The platform stands well: ground from 0.2 m under to 2 m over its foot, 0.9 m over it at the south wall. Pending because of the halls: the ground falls away to the northwest, 0.5 m under the base beside the gate and 4.1 m under the far corner, so all three hang in the air (up to 4.9 m on the regional terrain). A level court at the base height of 49.95 m would cure it; the street south of the site lies at 49.4 to 49.8 m. A mapped lane also crosses the court for 16 m."
+}

@@ -9,22 +9,22 @@
     "longitude": 75.77437,
     "latitude": 11.25302
   },
-  "visualBrief": "Warm white limewashed cathedral with twin towers and crosses, central arched windows and a projecting portico. Red tiled nave roof and low rear wings.",
+  "visualBrief": "White cathedral with two square front towers that carry round arcaded lanterns, a gabled centre with a pillared portico over a wide stair, small tiled hoods over nearly every window, red tiled nave and transept roofs and a ribbed white dome over the crossing.",
   "size": [
-    32.369998931884766,
-    31.263173580169678,
-    40.40860557556152
+    33.499999046325684,
+    37.499998450279236,
+    43.14999961853027
   ],
   "actualBounds": {
     "min": [
-      -14.479999542236328,
-      -1.3631739616394043,
-      -18.95860481262207
+      -15.001999855041504,
+      -1.399999976158142,
+      -19.649999618530273
     ],
     "max": [
-      17.889999389648438,
-      29.899999618530273,
-      21.450000762939453
+      18.49799919128418,
+      36.099998474121094,
+      23.5
     ]
   },
   "nativeAxes": {
@@ -33,7 +33,7 @@
     "origin": "Existing forecourt grade at the signed model origin."
   },
   "sourceFacts": [
-    "The Sahapedia city inventory describes a Gothic-influenced 30 metre cathedral, tall arches and brickwork. Kerala Tourism distinguishes its 1513 church history from the twentieth-century diocese."
+    "The mapped building is about 21 m wide at the front, 32 m across the transept and 39 m long."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -48,11 +48,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
@@ -61,14 +56,17 @@
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "foundation",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.keralatourism.org/malabar/mother-god-cathedral/84",
-    "https://www.sahapedia.org/sites/default/files/2025-05/MyCityMyHeritage_MyKozhikode_City%20Booklet_0.pdf#page=23",
-    "https://mapcarta.com/W1335581703",
-    "https://whc.unesco.org/en/statesparties/IN",
-    "https://www.calicutdiocese.org/mother-of-god-cathedral/"
+    "https://commons.wikimedia.org/wiki/File:Mother_of_God_(Mater_Dei)_Cathedral,_Calicut.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mother_of_God_(Matri_Dei)_Cathedral,_Calicut.jpg",
+    "https://www.openstreetmap.org/way/1335581703"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -79,58 +77,59 @@
     "heading": -1.4312596140253684,
     "elevationMeters": 16.679573,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1335581703",
+    "source": "https://www.openstreetmap.org/way/1335581703",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:0978de3b198792b61c3b85d77e2f86cc4750b456ab1486fdab48abfabfaa43ae",
-    "note": "The twin-tower portico follows the axis of the exact mapped cathedral and addresses the west-southwest forecourt. The sandstone plinth and steps meet the local grade, with the rear road and separate diocesan buildings retained."
+    "mapGeometryHash": "sha256:a7f863bd95e4598a526e152fed81237ecf76870c8de3f27f06f19bf858f78b23",
+    "note": "Way 1335581703 gives the outline. The twin-tower front is its narrow west side, the transept its wide east part; the photographs show the front with the transept behind it and fit this outline within a few pixels."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The large masses use the exact retained building outline and the documented exterior. Roof details and rear wings use representative medium-fi proportions. Interior fabric, lettering, statues and separate public grounds stay outside the model."
+    "Heights were solved from two photographs with the mapped outline as the scale. The south side repeats the north side; the east end, the gable ends and the rear of the towers are typical, not observed.",
+    "Lettering, lamps, interior and the diocesan grounds are outside the model; the statues are plain figures."
   ],
   "qaCameras": [
     {
       "name": "approach-and-roof",
       "position": [
-        29.4,
-        24.816999999999997,
-        46.2
+        44,
+        30,
+        58
       ],
       "lookAt": [
-        0,
-        12.857,
+        1.5,
+        13.5,
         0
       ],
-      "fov": 53
+      "fov": 45
     },
     {
       "name": "entrance-and-facade",
       "position": [
-        -11.700000000000001,
-        12.557999999999998,
-        28.5
+        -18,
+        8,
+        66
       ],
       "lookAt": [
-        0,
-        11.96,
-        6.6
+        1.5,
+        15.5,
+        10
       ],
-      "fov": 51
+      "fov": 45
     },
     {
       "name": "side-and-rear",
       "position": [
-        -36.9,
-        37.674,
-        -54
+        -54,
+        40,
+        -60
       ],
       "lookAt": [
-        0,
-        13.455,
-        0
+        1,
+        14,
+        -3
       ],
-      "fov": 49
+      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -159,16 +158,16 @@
         "graph": "tile_ceramic",
         "roughness": 0.84
       },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.7
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.8
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#524d43",
-        "name": "Dark cathedral glazing and doors",
-        "roughness": 0.69
+        "localRef": "palette:#2c3042",
+        "name": "Dark blue shutters and glazing",
+        "roughness": 0.6
       }
     },
     "authoredLevels": {
@@ -195,16 +194,16 @@
             "graph": "tile_ceramic",
             "roughness": 0.84
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.7
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#524d43",
-            "name": "Dark cathedral glazing and doors",
-            "roughness": 0.69
+            "localRef": "palette:#2c3042",
+            "name": "Dark blue shutters and glazing",
+            "roughness": 0.6
           }
         },
         "errorMeters": 2.2
@@ -232,16 +231,16 @@
             "graph": "tile_ceramic",
             "roughness": 0.84
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.7
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#524d43",
-            "name": "Dark cathedral glazing and doors",
-            "roughness": 0.69
+            "localRef": "palette:#2c3042",
+            "name": "Dark blue shutters and glazing",
+            "roughness": 0.6
           }
         },
         "errorMeters": 1.2
@@ -252,10 +251,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3482,
-    "vertices": 7770,
+    "triangles": 23472,
+    "vertices": 47092,
     "materials": 6,
-    "bytes": 325232,
-    "sha256": "sha256:2033d67683ee345b46f1d9ae81b3d5c4c063eaad7a0d55ed1ccf429d9a4b96b5"
+    "bytes": 1980704,
+    "sha256": "sha256:ee34ec8afa0cd4d521d8027164798cc68a30a1648ee506a796690a7bb101fcc9"
   }
 }

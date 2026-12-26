@@ -113,17 +113,121 @@
     "Platform heights and plan offsets are read from street photographs (the Fifth Avenue elevation and the views from Fourth and Madison and Fifth and Spring) and the mapped roof parts; they are estimates, not survey levels.",
     "Every skin plane spans straight between two platform edges, so the folds are simplified: the V-shaped plane under the books platform at Fourth and Madison, the sloped columns at the Fifth and Spring corner and the headquarters bevel toward Madison Street are approximations.",
     "Glass is clear, mesh-laminated (light) or seen from below per plane; the scattered opaque diamonds and the interior (red floor, yellow escalators, books spiral) are not modelled.",
-    "The explorer terrain has a 5-9 m pit over this block that reaches about 25 m east of Fifth Avenue, so the level 3 Fifth Avenue entrance (modelled at real grade, 9.3 m above Fourth Avenue) can stand above the drawn street there.",
+    "The original elevation archive places a depression under the block and Fifth Avenue. The geographic placement uses a local one-metre USGS grade and keeps the native road network. The door and sill profiles are exterior visualization estimates.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/a04_seattle_central_library/models/library-form.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.4
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.12,
+            "metallic": 0.35
+          },
+          "panel": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.3
+          },
+          "penthouse": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55,
+            "metallic": 0.3
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.4
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.12,
+            "metallic": 0.35
+          },
+          "panel": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.3
+          },
+          "penthouse": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55,
+            "metallic": 0.3
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 20847,
-    "vertices": 62541,
+    "triangles": 20939,
+    "vertices": 62817,
     "materials": 7,
-    "bytes": 2505712,
-    "sha256": "sha256:a2d402b44dce0ccdef0d9a4ccdb5b6b8c7fc02caeefabb4a68dc9adf8e7c77b9"
+    "bytes": 2516752,
+    "sha256": "sha256:1f42b0364f5355b801fd09426ba01145a8228de6646752ae45e47aa2c8cd94b6"
   }
 }

@@ -6,44 +6,43 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.10083,
-    "latitude": 21.64871
+    "longitude": 39.1008176,
+    "latitude": 21.6487269
   },
-  "visualBrief": "White mosque and arcaded terraces standing above the Red Sea on piles, with an emerald-turquoise main dome, smaller cupolas and a white minaret.",
+  "visualBrief": "An octagonal white hall with tan fluted panels, a crenellated parapet and a turquoise dome over a ring of windows, a white minaret with a flared balcony and an open lantern, and a terrace of horseshoe arches with one low dome a bay. All of it stands on round piles in the Red Sea.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Nominal sea level below the platform",
-    "note": "Local +Z points east toward the approximate North Corniche approach. Native bank shape, walkway endpoint and tide remain open."
+    "origin": "Sea level under the middle of the dome",
+    "note": "Local +Z looks east-southeast along the footbridge to the Corniche. Local +X runs north-northeast along the sea front of the arcade."
   },
   "sourceFacts": {
     "reportedSiteSquareMeters": 2400,
     "publishedOuterDomeCount": 52,
-    "opened": 1985
+    "opened": 1985,
+    "representedYear": 2019
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Meter-scale model from openly licensed photographs of 2011 to 2025, six of them solved together for the plan, and the mapped outline of the hall.",
   "referencePages": [
+    "https://www.openstreetmap.org/node/539501874",
+    "https://www.openstreetmap.org/way/1258945369",
+    "https://commons.wikimedia.org/wiki/File:Al-Rahmah_Mosque_7.jpg",
+    "https://commons.wikimedia.org/wiki/File:Masjid_Al_Rahmah_1.jpg",
+    "https://www.flickr.com/photos/8791753@N05/16923169193/",
     "https://spa.gov.sa/en/N2276744",
-    "https://saudipedia.com/en/al-rahma-mosque",
-    "https://www.atlasobscura.com/places/the-floating-mosque-2",
-    "https://wordpress.org/photos/photo/5936ab367a/",
-    "https://thestock.sa/en/content/video/3345",
-    "https://mapcarta.com/N539501874",
-    "https://whc.unesco.org/en/list/1361/maps/"
+    "https://saudipedia.com/en/al-rahma-mosque"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      39.10083,
-      21.64871
+      39.1008176,
+      21.6487269
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.178,
     "groundModelY": 0,
-    "datum": "sea-level",
-    "elevation": 0,
     "source": "https://www.openstreetmap.org/node/539501874",
     "sourceDocument": "site-reference.json",
-    "note": "The named place-of-worship point agrees with the published offshore mosque coordinate. Photos place the open arches and short footbridge between the hall and the eastern Corniche. Draft model origin uses sea level and explicitly represents pile bases at the visual waterline. Native bathymetry, actual tide, walkway landing and pile depths are unverified."
+    "note": "Position, direction and height: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,35 +54,35 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
+          "white": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "panel": {
+            "graph": "stucco",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dome": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.08,
+            "roughness": 0.55
+          },
+          "concrete": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.9
-          },
-          "plaster": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.81
-          },
-          "roof": {
-            "graph": "metal_painted",
-            "slot": "roof",
-            "metallic": 0.29,
-            "roughness": 0.56
-          },
-          "trim": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.34,
-            "roughness": 0.59
+            "roughness": 0.92
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "shaded mosque windows and arches",
+            "name": "dark mosque windows",
             "slot": "window",
-            "metallic": 0.1,
+            "metallic": 0.05,
             "roughness": 0.35
           }
         }
@@ -93,76 +92,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview of the state of 2011 to 2019 with its turquoise dome and tan panels. Photographs of May 2025 show the dome and the panels painted white.",
+    "The plan is solved from photographs and scaled by the mapped hall. Lengths may be off by a twentieth.",
+    "41 of the published 52 small domes are placed. No open photograph shows where the others stand.",
+    "The inscription is a plain gray band, and the two signs carry bars in place of the lettering."
   ],
   "qaCameras": [
     {
-      "name": "above-the-red-sea",
+      "name": "hall-dome-and-minaret-from-the-shore",
       "position": [
-        66,
-        22,
-        -78
+        17,
+        4.2,
+        84
       ],
       "lookAt": [
-        0,
-        12,
+        4,
+        15,
         0
       ],
-      "fov": 48
+      "fov": 50
     },
     {
-      "name": "approach-and-white-arcades",
+      "name": "arcade-over-the-sea",
       "position": [
-        21,
-        8,
-        48
+        92,
+        7,
+        -62
       ],
       "lookAt": [
-        0,
-        8,
-        16
+        34,
+        7,
+        -22
       ],
-      "fov": 58
+      "fov": 44
     },
     {
-      "name": "turquoise-dome-and-pile-platform",
+      "name": "terrace-and-hall-from-above",
       "position": [
-        -71,
-        66,
-        68
+        -62,
+        62,
+        74
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        10,
+        4,
+        -6
       ],
-      "fov": 52
+      "fov": 50
+    },
+    {
+      "name": "under-the-arcade",
+      "position": [
+        46.2,
+        3.95,
+        -11
+      ],
+      "lookAt": [
+        45.5,
+        5.2,
+        -36
+      ],
+      "fov": 70
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    49.18000030517578,
-    34.52000045776367,
-    68.03000068664551
+    71.39999961853027,
+    51.27297592163086,
+    108.20999526977539
   ],
   "actualBounds": {
     "min": [
-      -24.59000015258789,
-      0,
-      -24.899999618530273
+      -20.899999618530273,
+      -4.5,
+      -43.369998931884766
     ],
     "max": [
-      24.59000015258789,
-      34.52000045776367,
-      43.130001068115234
+      50.5,
+      46.77297592163086,
+      64.83999633789062
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -172,7 +187,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -183,10 +198,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9012,
-    "vertices": 17468,
+    "triangles": 23698,
+    "vertices": 47588,
     "materials": 5,
-    "bytes": 740268,
-    "sha256": "sha256:4b9695037a983275e2fac48d333e6e7a3f6ca0df68554227500305eaf41747d2"
+    "bytes": 2000788,
+    "sha256": "sha256:a85d8b3a7af7311a7812497d044103075a4b42bb6ba17e3e6525293b3774d6d4"
   }
 }

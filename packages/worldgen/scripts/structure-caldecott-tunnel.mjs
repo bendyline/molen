@@ -12,6 +12,7 @@ const dir = new URL(
   ),
   plan = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
   datums = JSON.parse(fs.readFileSync(new URL('portal-datum-controls.json', dir))),
+  levels = datums.surveyedLevels,
   ref = 'palette:#ffffff',
   C = {
     wall: rgb('b1b4a9'),
@@ -19,7 +20,6 @@ const dir = new URL(
     metal: rgb('919c95'),
     glass: rgb('617471'),
     dark: rgb('424e47'),
-    road: rgb('747e75'),
     light: rgb('d8c38c'),
   },
   surfaces = {
@@ -28,7 +28,6 @@ const dir = new URL(
     metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.88, metallic: 0.18 },
     glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.42, metallic: 0.04 },
     dark: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 1, metallic: 0 },
-    road: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 1, metallic: 0 },
     light: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
   };
 function tri(o, s, ps, n) {
@@ -283,7 +282,7 @@ function serviceStair(o, f, x, d) {
   }
 }
 function mouth(o, p, d) {
-  const y = p.end === 'east' ? datums.geometryEastFloorMeters : 0,
+  const y = levels.portalFloors[p.end][p.bore - 1],
     f = frame(p.point, p.outward, y),
     eastDeco = p.end === 'east' && p.bore < 4,
     top = eastDeco ? (p.bore === 3 ? 15.8 : 12.5) : p.bore === 4 ? 11.8 : 8.0,
@@ -292,26 +291,50 @@ function mouth(o, p, d) {
       !d || p.bore === 3
         ? rect(0, 0, p.width, p.height)
         : arc(p.width, p.height, d === 1 ? 6 : d === 2 ? 12 : 20),
-    outer = rect(0, -0.25, w, top + 0.25),
+    foot = -3.25,
     depth = 28;
-  extrusion(o, 'wall', outer, [opening], f, 0, -1.4);
-  // The short mouth recess is real empty space. Only its distant back is closed.
-  for (let j = 0; j < opening.length; j++) {
+  // One frame with two legs: the opening has no bar across the road. The legs reach below the
+  // surveyed roadway, for a road that is drawn lower than that.
+  extrusion(
+    o,
+    'wall',
+    [
+      [-w / 2, foot],
+      [-p.width / 2, foot],
+      opening[0],
+      ...opening.slice(1).reverse(),
+      [p.width / 2, foot],
+      [w / 2, foot],
+      [w / 2, top],
+      [-w / 2, top],
+    ],
+    [],
+    f,
+    0,
+    -1.4,
+  );
+  // The short mouth lining is open at both ends and has no floor: the mapped road runs through it.
+  for (let j = 1; j < opening.length; j++) {
     const a = opening[j],
       b = opening[(j + 1) % opening.length],
       n = f.V(a[1] - b[1], b[0] - a[0]);
+    Q(o, 'dark', [f.P(...a, -1.4), f.P(...b, -1.4), f.P(...b, -depth), f.P(...a, -depth)], n);
+  }
+  // Its side walls reach as deep as the legs.
+  for (const sg of [-1, 1])
     Q(
       o,
-      j === 0 ? 'road' : 'dark',
-      [f.P(...a, -1.4), f.P(...b, -1.4), f.P(...b, -depth), f.P(...a, -depth)],
-      n,
+      'dark',
+      [
+        f.P((sg * p.width) / 2, foot, -1.4),
+        f.P((sg * p.width) / 2, 0, -1.4),
+        f.P((sg * p.width) / 2, 0, -depth),
+        f.P((sg * p.width) / 2, foot, -depth),
+      ],
+      f.V(-sg, 0),
     );
-  }
-  panel(o, 'dark', opening, [], f, -depth);
-  block(o, 'road', f, 0, -0.12, p.width, 0.13, 1.0, -depth);
   if (d) {
     for (const sg of [-1, 1]) {
-      block(o, 'trim', f, sg * (p.width / 2 - 0.16), 0, 0.32, 0.22, 0.8, -depth);
       block(o, 'trim', f, sg * (w / 2 - 0.22), 0, 0.44, top, 0.25, -0.02);
     }
     for (const [yy, hh, zz] of [
@@ -398,8 +421,8 @@ function mouth(o, p, d) {
 function vent(o, building, d) {
   const r = cw(building.outline),
     old = building.id === 471964237,
-    lo = 6.8,
-    hi = old ? 23.0 : 21.0;
+    lo = old ? 6.8 : levels.thirdVent.bottom,
+    hi = old ? 23.0 : levels.thirdVent.top;
   prism(o, 'wall', r, lo, hi);
   // Own corner piers continue below the hillside-facing vent mass. Their hidden
   // lower termination is approximate and never used to flatten the host ground.
@@ -497,7 +520,7 @@ function inside(point, ring) {
 }
 function bridge(o, b, d) {
   const r = d ? b.outline : simplify(b.outline, 1.0),
-    y = 6.8;
+    { deck: y, pierBottom } = levels.bridges[b.id];
   prism(o, 'wall', r, y - 0.55, y);
   if (d)
     for (let i = 0; i < r.length; i++) {
@@ -536,7 +559,7 @@ function bridge(o, b, d) {
           [p[0] + 0.5, p[1] + 0.5],
           [p[0] - 0.5, p[1] + 0.5],
         ];
-      prism(o, 'wall', q, 0, y - 0.5);
+      prism(o, 'wall', q, pierBottom, y - 0.5);
     }
 }
 function build(o, _f, d = 3) {
@@ -547,7 +570,7 @@ function build(o, _f, d = 3) {
 export const caldecottSkyline = outward((o, f) => build(o, f, 0));
 export const caldecottDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
 export const caldecottStreet = outward((o, f) => build(o, f, 2));
-const eastY = datums.geometryEastFloorMeters;
+const eastY = levels.portalFloors.east[1];
 export const caldecottTunnelModel = {
   id: 'caldecott_tunnel',
   key: 'caldecott_tunnel',
@@ -608,6 +631,6 @@ export const caldecottTunnelModel = {
     'Complete current four-bore exterior and eight original native endpoints, two whole western vent footprints and both native access bridges. Original four complete subterranean alignments/bores3and4envelopes are plan controls; only28mvisible mouth recesses are built, not deep hidden interior or1kmburiedlining. No genericoneportal substitute or invented mountain/sitefloor.',
     'Four exact already-published local Qualla originals only: Pegship2007PD-selfwestern three-bore architecture and PedroXing2012CC0fourth permanent sideform/thirdplainvent,eastdecoratedportal,bore1lining. NativeSHA1/owncreatorgrants bound. Fourth completedface/unseen ornament and unphotographed east subsidiary faces remain restrained bounded estimates; no claim of exact current cosmetic finish. Caption2685bore3 retained without blindly assigning all east portal identities. CC-BYceremony/uncertainJPEGhero/other unrelated media unused; no copiedpixels/generatedbitmap.',
     'Actual native plan widths/positions/onekmendpointseparation retained. All heights/clear sections/facade ornaments/pier depths/bridge support census/rail/stair spacing/hidden roofs remain photographic medium-fi estimates; source primarytext confirms4bores/2laneseach and1937/1964/2013eras. Original representative chevronfanrelief/pilasters/medallions, not exact sculptural reproductions. Skylinecoarsens arches to rectangles/relief/rails/buriedstair details within2.2merror; districtcoarsens ribs/medallions/railspacing within0.9merror.',
-    'Independent1400m141x141at10mTerrariumfield/rawtiles/grid/PNG frozen before geometry without flattening/fitting. Fixed west/east originalbore2frontapproaches give westdatum228.4939m/eastrelative46.4725m; commonfloorat eachend is provider-relative approximation, not surveyed roadway/tunnelgrade. Exact thresholds/cuttings/underbridge supports and host tunnelterraincarving/contact unverified; geographicpreview/replaceFootprintfalse. Flat review ground cannot certify east contact. No hillside mesh/trees/ordinaryroads/neighborhoodbuildings/vehicles/people/temporaryconstruction/lettering.',
+    'Independent1400m141x141at10mTerrariumfield/rawtiles/grid/PNG frozen before geometry without flattening/fitting. Since 25 December 2026 each mouth, the third vent house and both bridge decks stand at levels read from the USGS survey (portal-datum-controls.json); the older vent house keeps its estimated height. Exact thresholds and underbridge supports remain unverified; a geographic preview that replaces the mapped vent houses. Flat review ground cannot certify east contact. No hillside mesh/trees/ordinaryroads/neighborhoodbuildings/vehicles/people/temporaryconstruction/lettering.',
   ],
 };

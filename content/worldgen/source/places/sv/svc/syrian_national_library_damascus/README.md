@@ -1,5 +1,7 @@
 # Syrian National Library
 
-A. Miezik, Wojciech Miecznikowski and Marek Dunikowski designed this library in Al-Malki, Damascus. The exterior model depicts cantilevered light-stone reading-room volumes, dense horizontal glazing bands and a stepped theatre annex, broad entrance stairs and pedestrian opening on the sloped plot.
+The national library on Umayyad Square in Damascus, opened in 1984: a long travertine block whose upper floors overhang the lower ones, cut by dark ribbons, with a row of bronze fins over a wide flight of steps.
 
-The mapped way describes the library parcel. The exterior is proportioned from archival photographs and the architecture description. The pedestrian passage and sloped arrival need local survey checks.
+The bands follow an open photograph of the front, their heights and the roof an aerial view from the mountainside, the plan OpenStreetMap. The back is plain, because no open photograph shows it.
+
+Sources: `reference-rights/open-review.md`.

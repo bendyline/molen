@@ -1,0 +1,105 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tabiat_bridge",
+  "inputHash": "sha256:6efd68024c4a133c9a80a6461057983fd4c25a263993057ec9e491b7be13c791",
+  "sourceHash": "sha256:845e25702405e9fb98498b2198bef2a049c94884c4c2fc0fbb30566f005c3283",
+  "runtimeHash": "sha256:bbb033223ae28bc7ae90633049a936f1bbadb5817f8aa8b5360d323b2b181993",
+  "placementHash": "sha256:a03f05208c226f254bde8cd7ff74cfb135a3e8fd2d1d7e753cc99a68c3543f2c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tehran.tabiat.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tehran.tabiat.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 1387,
+    "groundAtAnchor": 1390.84,
+    "siteGrades": [
+      "Tabiat Bridge east upper park connection landing",
+      "Tabiat Bridge east lower terrace landing",
+      "Tabiat Bridge west north ramp landing",
+      "Tabiat Bridge west main landing",
+      "Tabiat Bridge west south ramp landing"
+    ],
+    "planM2": 4628,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.637,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 14.7,
+      "buildings": [
+        {
+          "osm": "relation/6695059",
+          "id": 52776564828307,
+          "areaM2": 4730,
+          "covered": 0.77
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185074992228,
+        "osm": "way/702903396",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184802636255,
+        "osm": "way/430547423",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35184802636254,
+        "osm": "way/430547422",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 33
+      },
+      {
+        "id": 35184802636263,
+        "osm": "way/430547431",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 3,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 11.02,
+      "gapP95": 25.97,
+      "gapMax": 27.13,
+      "zeroMin": -38.09,
+      "zeroP50": -12.87,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0.7
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1387,
+      "groundAtAnchor": 1390.83,
+      "gapP50": 12.17,
+      "gapMax": 29.75,
+      "zeroMin": -39.97,
+      "zeroP50": -11.53,
+      "zeroMax": 2.37,
+      "floatingRimShare": 0.71
+    }
+  },
+  "notes": "The curve lies on the mapped bridge and on its deck line, across both carriageways of the Modarres Expressway, which run on below it. The five landings meet levelled ground in the two parks and the three columns stand in the real ground; the rest of the rim hangs free because it is an open bridge up to 27 m above the valley. The overlap with the mapped outline is only 0.64 because that outline includes the fan-shaped terrace in the southwest, of which the model draws the ramp. The mapped generic block is removed."
+}

@@ -1,8 +1,8 @@
 # Structure source and authoring
 
 Each authored structure has a source bundle, an editable geometry recipe, shared material
-references and an imported runtime sidecar. GLBs are generated outputs. The recipe code,
-specifications, material graphs, sidecars and review records belong in Git.
+references and an imported runtime sidecar. GLBs and sidecars are generated outputs. The recipe
+code, specifications, material graphs and review records belong in Git.
 
 ## Find a model
 

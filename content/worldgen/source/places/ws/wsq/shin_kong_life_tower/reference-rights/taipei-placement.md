@@ -1,0 +1,21 @@
+# Shin Kong Life Tower placement
+
+Reviewed 2026-12-24 UTC. The terrain and fitted threshold heights are approximate. All distances are metres.
+
+- [Taiwan Ministry of the Interior, 20 m terrain model](https://data.gov.tw/dataset/178729) under the [Open Government Data License, version 1.0](https://data.gov.tw/license). The 2026 mainland grid uses TWVD2001. We sampled DEMg_tawiwan_20m_20260228_g14_update.tif at pixel centres with bilinear interpolation. This open relief model cannot resolve curbs or entrances.
+
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the Open Database License 1.0. The [Protomaps 2026-12-17 vector archive](https://build.protomaps.com/20261217.pmtiles) supplies the generalized streets and buildings. [Protomaps attribution](https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md) includes ESA WorldCover under CC BY 4.0 and public-domain Natural Earth.
+
+- [Mapzen Terrarium](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27444/14027.png) and adjacent open pyramid tiles. [Source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) includes USGS and NOAA public-domain data and Natural Resources Canada under the Open Government Licence. The archived composite includes elevated urban returns.
+
+The two grade controls are the medians of 25 samples each, at 10 m intervals on a north-aligned 40 m square centred on each building. Round 3.907 and 4.147 to the nearest 0.05. Interpolate between them across the intervening streets. At the northeast edge taper to 6.0 near the existing 5.8 station pad. This held changes below 0.5 mm at the 20 sampled landing points in the two quality modes. The 30 by 12 grid extends from 60 m west to 520 m east and 60 m north to 160 m south of Futai and blends back over 278 m.
+
+The wider blend moves nearby ground and roofs substantially. At 2,077 grid comparisons the mean absolute terrain difference from the open survey fell from 15.94 to 0.32 in Economy and 15.52 to 0.33 in High. These samples use the nearest 10 m grid point in each local survey. In the wider approach network, 5,892 and 4,244 short transportation segments improved by over two percentage points from above 10% grade. Another 578 and 568 worsened by that much and ended above 10%. These are terrain slopes along map lines, including crossings, without a survey of road decks. The surrounding streets still have steep transitions.
+
+- [OSM building relation 8945537 v3](https://www.openstreetmap.org/relation/8945537/history/3) includes [outline way 204711206 v19](https://www.openstreetmap.org/way/204711206/history/19). Its 63 distinct corners agree with the local footprint within 0.1 mm after reprojection. The report lists the relation members and versions scanned for duplicate map shapes. The replacement is bounded to their polygon union at levels 13 to 15 with 6 mm clearance along both map axes. The mask expands by 63.93 square metres. No independent building gains any overlap.
+
+- [CC0, 玄史生, 2014-08-06](https://commons.wikimedia.org/wiki/File:Shin_Kong_Life_Tower_View_from_Presidential_Building_Plaza_20140806.jpg). The south view shows muted pink stone with teal strips, setbacks and dark copper pyramid. Foreground buildings obscure the retail base.
+
+- OSM entrance nodes [Central office lobby 3519646293 v7](https://www.openstreetmap.org/node/3519646293/history/7), [Northeast store door 5644385148 v3](https://www.openstreetmap.org/node/5644385148/history/3), [Northwest store door 5644385151 v4](https://www.openstreetmap.org/node/5644385151/history/4), [West department store access 4462652055 v5](https://www.openstreetmap.org/node/4462652055/history/5). Each is on the retained mapped outline. The separate metro exit is outside the building.
+
+The present map supplies the points and outlines. Their exact appearance in 2014 is uncertain. Use paired closed glazed leaves about one metre wide in the adjacent mapped segments with a nominal 2.72 m head, slim frames and dark transom. Follow the curves of the OSM lobby with narrow panes. Use the existing shopfront palette. The west camera sees the dedicated door after the remaining map sliver is removed. The lower synthetic fixture still intersects the base where it retains the historic urban elevation artifact. Judge actual ground contact in Earth.

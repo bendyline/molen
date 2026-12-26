@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shenzhen_mocape",
+  "inputHash": "sha256:915b68a7c7709ccbfeb9ea4dbfe2cad2d6a439d05f8558af73facf10cde60037",
+  "sourceHash": "sha256:ef4268743809fec6452d8649d78e5c8a4b650c60a651ed3a6268cb497db8e293",
+  "runtimeHash": "sha256:acb7dc84eda13c18502254b62ce59923c2d0d92a5245151b31daa18f8eb03504",
+  "placementHash": "sha256:b68ead027c65799190019bc119108c9924610aad03a102a9226be92ac62bc97b",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shenzhen.mocape",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shenzhen.mocape",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 5,
+    "groundAtAnchor": 6.28,
+    "siteGrades": [],
+    "planM2": 19599,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.972,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/456331569",
+          "id": 35184828420401,
+          "areaM2": 19851,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.83,
+      "gapP95": 22.95,
+      "gapMax": 29.1,
+      "zeroMin": -4.85,
+      "zeroP50": 1.24,
+      "zeroMax": 5,
+      "floatingRimShare": 0.67
+    }
+  },
+  "notes": "Roof and canopy cover the mapped outline of way 456331569 with an overlap of 0.972, and the canopy opens to the west where the map has the main entrance. Two thirds of the rim count as floating because the stone overhangs the glass by 7 to 18 m; the glass and the walls below reach 8 m under the datum, and the lowest sampled ground is 5 m under it. No road crosses the model."
+}

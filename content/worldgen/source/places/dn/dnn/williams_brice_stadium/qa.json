@@ -34,7 +34,7 @@
   "captureReportHash": "sha256:c4fa6433b267f4ef333367a9854812a4ae4b7dedfa9452345d484094431885a7",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:6970fa50b80e031f7217ee4b1a2b0dc6bdf191e0ddf9ea46d345dd5ccb90815f",
+    "placementHash": "sha256:2fcbc712597cf56a0a120e64c4a990920be3c002f634cf225593e521985d5d67",
     "mapGeometryHash": "sha256:5e8ef9f46b63f1c982d31407d37682f8e91084c4f65226917d90c3d0406b84b4",
     "terrain": {
       "path": "terrain-grid.json",
@@ -45,9 +45,30 @@
       "groundCutoutApplied": false,
       "grade": "Bare-earth 2019 USGS 1-metre survey is unchanged. The playing field is nearly level and the principal pier footings intersect the field and road-grade terrain."
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The mapped playing surface centers and orients the stadium. The distinct east and west deck footprints constrain their envelope. Inspected dated placement and the separate render on unmodified terrain."
+    "notes": "The October 2006 stadium seats on the native terrain at z14 and z15. The matching OpenStreetMap building outlines clear the two duplicated mapped stands and preserve nearby buildings. The narrow field opening removes terrain over the painted pitch. Archive-based south and west pavement replaces generic campus cover immediately beside the modeled stands, and the authored field patch clears stray procedural planting.",
+    "reviewedOn": "2026-12-23",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:6970fa50b80e031f7217ee4b1a2b0dc6bdf191e0ddf9ea46d345dd5ccb90815f",
+      "mapGeometryHash": "sha256:5e8ef9f46b63f1c982d31407d37682f8e91084c4f65226917d90c3d0406b84b4",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:14c9d3540c85244463840c85b11c117e2aacb185a8735bac99470a6b8188ffae",
+        "descriptorHash": "sha256:2e2d0974f86af6c8b50f6a35e529244ceffd8ccad8ad9e61f013954b3e3333ce",
+        "heightfieldHash": "sha256:f9e79820f5835dc1d012c719cecbb1b90b15383f7a917c50f65edeef2d4ce970",
+        "originalSourceFieldInspected": true,
+        "groundCutoutApplied": false,
+        "grade": "Bare-earth 2019 USGS 1-metre survey is unchanged. The playing field is nearly level and the principal pier footings intersect the field and road-grade terrain."
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The mapped playing surface centers and orients the stadium. The distinct east and west deck footprints constrain their envelope. Inspected dated placement and the separate render on unmodified terrain."
+    },
+    "referenceRights": "reference-rights/current-placement-sources.json",
+    "report": "current-placement-review.md",
+    "reportHash": "sha256:03b617d85b67fe121d3dfe87c09900d260be88b90c083e90e65361af7e6b5fa2"
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -143,5 +164,198 @@
   "limitations": [
     "The depiction is dated October 2006. Later renovations, including the 2012 north video board and subsequent concourse upgrades, are outside this configuration.",
     "Mapped plan controls fix the field, main deck spans and site orientation. Deck sectional heights, individual benches, signwork, services and small fixture details use bounded estimates."
-  ]
+  ],
+  "supplementalSkylineReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "modelCheckStamp": "820bbe7d348591ee",
+    "previousKnownFault": "4711c017ced8d067 holes:skyline",
+    "notes": "The skyline trim now closes the visible span at the rear of the lower bowl. The 994-triangle skyline preserves the open sectional silhouette, opposing cantilevered decks, access ramps, black scoreboard and garnet pitch markings. Seven skyline views confirmed the corrected fascia. The original master and nearer three details retain their validated bytes.",
+    "originalSourceHash": "sha256:909bdb28de8e6e291b2e566100075c3b3a0460a2222fdf6f0a5a8d15105063fe",
+    "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+    "skylineHash": "sha256:1067aaad7100b14a0e8f6093db5b0be92d0cb9da1a7ce7453bbc57caa51ea1ee",
+    "reports": [
+      {
+        "folder": "review/prototype-bundle",
+        "file": "capture-report.json",
+        "hash": "sha256:f237b1b97015f0617311dc596e9057ba293a50efc6003d938ed8b51a88ec3050",
+        "frames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:fb7a459ef01babec0d0879725681a64e066dad7915d78b89b00db97ee3989d68"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:00630575ac8cf40e45d2daadff05ee3fba1fa3d85349f81f7877e1641453de0e"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:4b46b344d2497e0b156fb49cb411257a803fe628eae66e2ed63eb694dd1b766a"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:aa8633a3257f31ced6b80d7eb0c742ff3a69db6cf9de04b561f55099d28aab85"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:67d440a7d0fad5b24fd60f72fc3ecca3b3ca1b51ac402a4f393e0b0ee420c46d"
+          },
+          {
+            "path": "shots/west-deck-and-south-entrance.png",
+            "hash": "sha256:e2b00b84c36c5787322085d468b0745451a2cd8368ce681ed7250ea885c12bbc"
+          },
+          {
+            "path": "shots/north-scoreboard-and-lower-bowl.png",
+            "hash": "sha256:0b42cd7834e8779100a2656d2e0d0291c94ba9f9075e2dbee216b03436937da6"
+          },
+          {
+            "path": "shots/east-cantilevers-and-light-bars.png",
+            "hash": "sha256:5d187f3a2dcf691e68e6f5d2a3560e9f52892ca3a34599c6fb4b33ad8ff5dce6"
+          }
+        ]
+      },
+      {
+        "folder": "review/prototype-bundle",
+        "file": "medium-fi-report.json",
+        "hash": "sha256:3c97ed02df402d7d260cf206c4726f243b1b39c56fc9a134e25ab7837792621c",
+        "frames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:53f7d668beb98f94e4d3e4574cb7d32595c965c3438a7ee8d024debc245f1396"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:3d22816e588acf1b9cc0c22af18dc7654b143c7e36fa558e7a0afb6c47b52e34"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:35a6c1ba3839de9360772b716f88d76f82cd7f2a681edff2979a23bf02ef8e50"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:975a36711644ce4891dfeac0709d10ff34bfc092f2eb4f395414fce31f8e5cf5"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:25f7dde33095685a1ae0f1c0e0596b4547d945ffc10b0588fc06492fb7816273"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:6fed873eba033c8d7041522f410aac23c7c8a2a0d968c90a2f657a0d21bf315c"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:4ac55744865165ec5b60e691bb603f8b194e65db08ecd549aa1772cdb71be2e2"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:5b8041c3a2780aa1f3e411d5c4153a195d9e1ff257e7e478fe4c61572f044a0a"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:4ac8e253cd7949b35743f1f6a65af172bfd110bd7195da747b20a23f8312e0f7"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:1777e149dc6fad41599452c3ad8e7aa0bb8a6d025379d11ec332d6e746d4979a"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:218c93f607fca5f6d4c9a5a008f63c1912a589905adbdb923541388bbf0c6496"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:23b10a46ff50438f644b5752c290fc361adb13d6971bd1163a6ae95fd974acab"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:1acb004430e910b1c32e857713615a62628f8d8f0dc2ae949917ddcd1bbdf237"
+          },
+          {
+            "path": "medium-fi/west-deck-and-south-entrance.png",
+            "hash": "sha256:4e500d28f6e1a0f7342dff18546ad732b5878648b0dcd5ead04d0d14275d7866"
+          },
+          {
+            "path": "medium-fi/north-scoreboard-and-lower-bowl.png",
+            "hash": "sha256:c47ee33a0a4233cc73a0d9796c42aca51dbf997370d8aa89fa5f04067b62c805"
+          },
+          {
+            "path": "medium-fi/east-cantilevers-and-light-bars.png",
+            "hash": "sha256:97754178a87605d34b831fe382f5d15063a0c5dec40745951bd1a616e297a25e"
+          },
+          {
+            "path": "medium-fi/williams-brice-stadium-skyline.png",
+            "hash": "sha256:8c4bb95d45937c37cfc08f34190e80e036a444a3fd5623f51d80ac5dacb0a725"
+          },
+          {
+            "path": "medium-fi/williams-brice-stadium-district.png",
+            "hash": "sha256:a4c56f96634733373cfc69f4e9c8324ee1199430dba6d18a663ace3e6b77fec4"
+          },
+          {
+            "path": "medium-fi/williams-brice-stadium-street.png",
+            "hash": "sha256:65e29866a452a6ce3984e1c2f1afb5c19a0c430c9a580e27ad5f3ae0e8bee8a8"
+          },
+          {
+            "path": "medium-fi/williams-brice-stadium-closeup.png",
+            "hash": "sha256:e699ae0374ec6d93bd9673fea98f39bfe5f107e64c8410be0123f7a7663fe2b3"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:2bb6a59a8c019394ecce83f3bc25ee329c01611e2637b5ea69a4de1b92f1c766"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:6fed873eba033c8d7041522f410aac23c7c8a2a0d968c90a2f657a0d21bf315c"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:70be29b44c5c4950f62a5c5dbe923e3262c46d8b8622b69b3a59602de12adc45"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:509eab44ded11708cb32c7c6173d1c771af357377d8a7a396d4a738790243abd"
+          }
+        ]
+      },
+      {
+        "folder": "review/shared/williams_brice_stadium",
+        "file": "shared-capture-report.json",
+        "hash": "sha256:a511872defb76a3c01dc2532b2c741abc9e79cdd35121d1c4ade0f59f009b4d2",
+        "frames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:21c72ff70b4a4e4b108c667c6922e903289fa742d7049db7e1171b89448b0cfa"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:bcd9c10f699ac96e533083b225858adfb01581e4573887a5e4d6014120b3f721"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:91b44d3b49485d6144ed3dfc108b9183cef1226e3c22f4fe97ed3ba3168d13ae"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:49e6a0da13f66a6d3c6054bd50fedece76619a16fce7168d79ac95128e98fd6c"
+          },
+          {
+            "path": "shots/shared/west-deck-and-south-entrance.png",
+            "hash": "sha256:a5c65fcc86ecf558bc771844962b81ccfec904136f4ac267da86e29e39dc9ea1"
+          },
+          {
+            "path": "shots/shared/north-scoreboard-and-lower-bowl.png",
+            "hash": "sha256:14619d95ba3522aa07f8016e6e5aa2044f7c9df942ce4b0370f591230bf6491e"
+          },
+          {
+            "path": "shots/shared/east-cantilevers-and-light-bars.png",
+            "hash": "sha256:c64a07aee826b9f027ea40d88aae27998250a3c0f4fb943952e211ef3f39292e"
+          },
+          {
+            "path": "shots/shared/placement.png",
+            "hash": "sha256:9d17764192c6c4c1705efbd0a4e0481a8c68a96f14b7bb0d20e5f982be2d4640"
+          }
+        ]
+      }
+    ]
+  }
 }

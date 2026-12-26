@@ -14,4 +14,4 @@ The roof pitch and three spans, exact gates, entry facade openings and material 
 
 The original terrain samples stay unchanged. The finished floor, individual thresholds and apron heights are approximate.
 
-Build: `node content/worldgen/source/places/k3/k3z/outeniqua_transport_museum/models/generate-outeniqua-transport-museum.mjs`. Add `--check` to verify exact regeneration. 1542 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/k3/k3z/outeniqua_transport_museum/models/generate-outeniqua-transport-museum.mjs`. Add `--check` to verify exact regeneration. 1602 triangles; 7 materials; no embedded photographs.

@@ -6,15 +6,15 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -13.71544,
-    "latitude": 9.51018
+    "longitude": -13.7154508,
+    "latitude": 9.5101816
   },
-  "visualBrief": "A warm butter-yellow church with brick-red pilasters and curved arch surrounds, red tile pitched roofs, short crossing drum and tall slender side belfry under its pointed cap. Follow the historic floor-plan description and oblique exterior photographs.",
+  "visualBrief": "A long apricot church with white trim: a broad gabled front with a large lattice rose, a round-arched portal between paired white columns under a low gable, tall pilaster fields with twin white strips and a white band with crosses, and a frieze of upright bars under the eaves. Low aisles, a transept with a small domed crossing, a round apse, and a square belfry with a pointed cap beside the right end of the front.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z represents the gabled public frontage. The mapped church footprint supplies the anchor. The exact street-facing bearing and belfry corner still require native inspection."
+    "origin": "Ground level at the centre of the mapped outline",
+    "note": "+Z is the gabled front, toward the Boulevard Général Lansana Conté; the apse is at -Z. Read from OpenStreetMap way 549242648. The nave axis lies 2.65 m to -X of the centre."
   },
   "sourceFacts": {
     "cornerstoneYear": 1928,
@@ -22,7 +22,10 @@
       1932,
       1937
     ],
-    "groundPlan": "Cruciform with detached-looking belfry mass at side"
+    "groundPlan": "Cruciform with aisles, round apse and a belfry block beside the front",
+    "gableApexMeters": 19.5,
+    "eavesMeters": 14.3,
+    "heightBasis": "front rectified from one open photograph, with the gable width of 13.6 m taken from the mapped outline as the scale"
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
@@ -33,16 +36,16 @@
     "https://francischigot.fr/catalogue/cathedrale-de-conakry/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -13.71544,
-      9.51018
+      -13.7154508,
+      9.5101816
     ],
-    "heading": -0.82,
+    "heading": 1.40674,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/fr/W549242648",
+    "source": "https://www.openstreetmap.org/way/549242648",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z represents the gabled public frontage. The mapped church footprint supplies the anchor. The exact street-facing bearing and belfry corner still require native inspection. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The mapped outline fixes centre and heading. The apse closes the west end; the front looks east to the boulevard."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,36 +53,36 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
+      "plaster": {
         "graph": "plaster_lime",
         "slot": "wall",
         "roughness": 0.91,
         "metallic": 0
       },
-      "brick": {
-        "graph": "brick_longformat",
+      "trim": {
+        "graph": "plaster_lime",
         "slot": "trim",
-        "roughness": 0.87,
+        "roughness": 0.88,
         "metallic": 0
       },
-      "tile": {
-        "graph": "tile_ceramic",
+      "roof": {
+        "graph": "metal_corrugated",
         "slot": "roof",
-        "roughness": 0.87,
-        "metallic": 0
+        "roughness": 0.82,
+        "metallic": 0.1
       },
       "stone": {
-        "graph": "stone_limestone",
+        "graph": "concrete_plain",
         "slot": "foundation",
-        "roughness": 0.89,
+        "roughness": 0.9,
         "metallic": 0
       },
-      "glass": {
+      "window": {
         "localRef": "palette:#ffffff",
         "slot": "window",
-        "roughness": 0.5,
-        "metallic": 0.08,
-        "name": "Dark arched cathedral glazing"
+        "roughness": 0.6,
+        "metallic": 0.05,
+        "name": "Dark openings and doors"
       }
     },
     "authoredLevels": {
@@ -87,36 +90,36 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "wall": {
+          "plaster": {
             "graph": "plaster_lime",
             "slot": "wall",
             "roughness": 0.91,
             "metallic": 0
           },
-          "brick": {
-            "graph": "brick_longformat",
+          "trim": {
+            "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "tile": {
-            "graph": "tile_ceramic",
+          "roof": {
+            "graph": "metal_corrugated",
             "slot": "roof",
-            "roughness": 0.87,
-            "metallic": 0
+            "roughness": 0.82,
+            "metallic": 0.1
           },
           "stone": {
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.89,
+            "roughness": 0.9,
             "metallic": 0
           },
-          "glass": {
+          "window": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.5,
-            "metallic": 0.08,
-            "name": "Dark arched cathedral glazing"
+            "roughness": 0.6,
+            "metallic": 0.05,
+            "name": "Dark openings and doors"
           }
         }
       }
@@ -125,68 +128,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Only the front is shown by open photographs. Aisles, transept, apse and roofs follow the mapped outline with the trim of the front.",
+    "The belfry stands on the block that the map shows beside the front; its height, openings and cap are estimates.",
+    "The small dome over the crossing follows a written description only."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front",
       "position": [
-        64,
-        37,
-        72
+        6,
+        3,
+        60
       ],
       "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -61,
-        38,
-        -69
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        16,
-        12,
-        38
-      ],
-      "lookAt": [
-        0,
-        11,
+        -1.5,
+        9.5,
         20
+      ],
+      "fov": 42
+    },
+    {
+      "name": "belfry-side",
+      "position": [
+        42,
+        16,
+        44
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 42
+    },
+    {
+      "name": "apse-aerial",
+      "position": [
+        -40,
+        32,
+        -50
+      ],
+      "lookAt": [
+        -1,
+        8,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "portal",
+      "position": [
+        -8,
+        3,
+        42
+      ],
+      "lookAt": [
+        -2.65,
+        6,
+        27
       ],
       "fov": 45
     }
   ],
   "size": [
-    40.599998474121094,
-    35.08000183105469,
-    58.19999885559082
+    31,
+    32.65999984741211,
+    57
   ],
   "actualBounds": {
     "min": [
-      -20.299999237060547,
-      0,
-      -29.799999237060547
+      -15.5,
+      -2.5,
+      -27.5
     ],
     "max": [
-      20.299999237060547,
-      35.08000183105469,
-      28.399999618530273
+      15.5,
+      30.15999984741211,
+      29.5
     ]
   },
   "sharedSurfaces": [
@@ -196,26 +214,29 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1224,
-    "vertices": 2176,
+    "triangles": 7589,
+    "vertices": 14669,
     "materials": 5,
-    "bytes": 96288,
-    "sha256": "sha256:03f067d6ae5e7535d070cfc558c5775f2f997a9244f78d1fb41543a52a3bc1eb"
+    "bytes": 622372,
+    "sha256": "sha256:4dbd36b28b21dc3ccb1196304dd7db7f9d2436acc0e66e7e7b4276019ee81f62"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

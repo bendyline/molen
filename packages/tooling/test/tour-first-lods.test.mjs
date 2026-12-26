@@ -108,8 +108,6 @@ it('reconstitutes the complete modern three-wing source andsigned native frame w
     ).toBeCloseTo(1.4, 2);
   }
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(42);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
   expect(

@@ -9,32 +9,36 @@
     "longitude": 120.68356990814209,
     "latitude": 24.137851663465256
   },
-  "visualBrief": "The former Miyahara Eye Hospital at the Zhongshan Road corner, with retained red-brick arches beneath a modern diamond-latticed glass mansard.",
+  "visualBrief": "Red-brick walls with arches on a street corner, a chamfered entrance with four columns under a pale lintel, and above them a folded volume of dark blue glass with crossing white bars.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate grade at the retained shop node",
-    "note": "Local +Z faces Zhongshan Road; local −X faces Luchuan East Street."
+    "origin": "Named shop node at the height of the pavement at the corner",
+    "note": "Local -X faces Luchuan East Street, local +Z the crossing with Zhongshan Road."
   },
   "sourceFacts": {
-    "opened": 1927,
-    "adaptiveReuseOpened": 2012,
-    "visualHeightMetres": 15.3,
-    "heightBasis": "Four levels are documented. Heights are approximated from the surviving brick and glazed exterior.",
-    "mappedEnvelopeMetres": [
-      12.54,
-      31.05
-    ],
-    "construction": "Preserved red-brick walls and arches, thirteen upper windows and a steel-and-glass lattice over the mansard."
+    "built": 1927,
+    "glassVolumeSeenSince": "2012-01-17",
+    "longWallMeters": 30.93,
+    "parapetMeters": 7.48,
+    "roofEdgeMeters": 15.2,
+    "heightBasis": "Cameras solved together on three open photographs; satellite laser heights put the roof 15.4 m above the street.",
+    "construction": "Old brick walls with arches, new glass volume with crossing bars."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Mapped long wall and rear; corner, low walls, glass and heights from cameras solved together on three open photographs.",
   "referencePages": [
-    "https://travel.taichung.gov.tw/en/attractions/intro/1239",
-    "https://www.dawncake.com.tw/zh-TW/pages/store-information",
-    "https://www.tsce.org.tw/upload/files/201601211056559599.pdf#page=3",
-    "https://www.miyahara.com.tw/",
+    "https://commons.wikimedia.org/wiki/File:2012-01-17_the_%22Miyahara_Eye_Hospital%22_food_shop_and_restaurant_in_Taichung.jpg",
+    "https://commons.wikimedia.org/wiki/File:Miyahara_Eye_Hospital_20180301.jpg",
+    "https://commons.wikimedia.org/wiki/File:Miyahara,_Taichung,_Aug_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:An_old_Bus_of_Taichung_Bus_Company_passing_the_%E5%AE%AE%E5%8E%9F%E7%9C%BC%E7%A7%91.jpg",
+    "https://commons.wikimedia.org/wiki/File:June_2023_Miyahara_Eye_Hospital.jpg",
+    "https://commons.wikimedia.org/wiki/File:June_2023_gate_of_Dawncake_at_Miyahara_Eye_Hospital.jpg",
+    "https://commons.wikimedia.org/wiki/File:2010-03-06_former_building_of_the_Miyahara_Eye_Hospital.jpg",
+    "https://commons.wikimedia.org/wiki/File:2010-03-06_ruins_of_the_former_Miyahara_Eye_Hospital.jpg",
+    "https://commons.wikimedia.org/wiki/File:2010-06-17_entrance_sign_at_the_former_building_of_the_Taichung_City_Health_Bureau.jpg",
     "https://www.openstreetmap.org/way/654378518",
-    "https://www.openstreetmap.org/node/3124088457"
+    "https://doi.org/10.5067/ATLAS/ATL03.007",
+    "https://travel.taichung.gov.tw/en/attractions/intro/1239"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -46,7 +50,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/654378518",
     "sourceDocument": "site-reference.json",
-    "note": "The primary entrance is on the short Zhongshan Road frontage. The longer brick arcade continues along Luchuan East Street and the riverbank. The entrance sills follow the settled native grade along both exterior faces."
+    "note": "The long brick wall follows the mapped outline on Luchuan East Street. The chamfered entrance corner and the low walls on Zhongshan Road stand beyond the mapped outline, which leaves them out. Laser heights give the street at 75.2 to 75.3 m; the terrain of the map is about 13 m higher here."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,34 +64,41 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.88
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "brick": {
             "slot": "wall",
             "graph": "brick_flemish",
-            "roughness": 0.85
+            "roughness": 0.88
           },
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.8
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.64
+            "metallic": 0.08,
+            "roughness": 0.7
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.77
+            "metallic": 0.08,
+            "roughness": 0.78
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.28
+            "metallic": 0.12,
+            "roughness": 0.24
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
           }
         }
       }
@@ -96,70 +107,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative exterior of the 2012 adaptation. The modern lattice and historic masonry use simplified material and ornament. The Luchuan riverbank and surrounding frontages remain in the base map."
+    "No open photograph shows the rear or the roof from above; they are plain and follow the mapped outline.",
+    "The end of the low wall on Zhongshan Road is hidden by trees in the photographs.",
+    "The planet terrain stands about 13 m too high here. The model needs a site grade at the measured street height."
   ],
   "qaCameras": [
     {
-      "name": "zhongshan-corner",
+      "name": "corner-from-the-crossing",
       "position": [
-        -31,
-        16,
-        29
+        -22,
+        1.7,
+        24
       ],
       "lookAt": [
-        -1,
-        6,
-        -8
+        -2.5,
+        6.4,
+        -2
       ],
-      "fov": 44
+      "fov": 50
     },
     {
-      "name": "east-and-roof",
+      "name": "entrance-columns",
+      "position": [
+        -9,
+        1.7,
+        14
+      ],
+      "lookAt": [
+        -3.4,
+        3,
+        4.6
+      ],
+      "fov": 56
+    },
+    {
+      "name": "long-brick-wall",
+      "position": [
+        -26,
+        5,
+        -24
+      ],
+      "lookAt": [
+        -5,
+        6,
+        -10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "zhongshan-road-side",
+      "position": [
+        16,
+        2,
+        24
+      ],
+      "lookAt": [
+        4,
+        7,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-and-roof",
       "position": [
         32,
-        18,
-        -35
+        24,
+        -40
       ],
       "lookAt": [
-        -1,
+        1,
         6,
-        -11
+        -12
       ],
-      "fov": 43
-    },
-    {
-      "name": "masonry-entrance",
-      "position": [
-        -3,
-        2.3,
-        16
-      ],
-      "lookAt": [
-        -1,
-        4,
-        2
-      ],
-      "fov": 55
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    13.052629470825195,
-    18.100000143051147,
-    31.551735639572144
+    18.38361120223999,
+    19.859999418258667,
+    36.18477487564087
   ],
   "actualBounds": {
     "min": [
-      -8.080587387084961,
+      -7.940000057220459,
       -2.799999952316284,
-      -28.95253562927246
+      -28.67136573791504
     ],
     "max": [
-      4.972042083740234,
-      15.300000190734863,
-      2.5992000102996826
+      10.443611145019531,
+      17.059999465942383,
+      7.51340913772583
     ]
   },
   "sharedSurfaces": [
@@ -169,7 +210,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -184,16 +225,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4420,
-    "vertices": 8866,
-    "materials": 6,
-    "bytes": 375964,
-    "sha256": "sha256:038e5e8851d3fb59b57d84117734fb6530b7742dba7a3417687f3e172829b8f5"
+    "triangles": 3971,
+    "vertices": 7965,
+    "materials": 7,
+    "bytes": 338504,
+    "sha256": "sha256:7c41ba29c23add8df616b6a6cdc23dc187675276e3ac4298646e589509107ee1"
   }
 }

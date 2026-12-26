@@ -14,3 +14,5 @@ The mapped stadium is a rounded elongated plan. The model retains a smooth ellip
 Source sha256:e1b48066d24893c693dbba90ad138fcd4541a31dee52f5190f680b0df5fcf6f9. Runtime sha256:bac93e86ec60a93ad4209de52e9b1f98ca97a2888ccaa3aef84caa8bfec63c07.
 
 [Native geographic placement review](native-placement-review.json)
+
+**2026-12-24.** The hall was rebuilt at true size on the mapped outline, with straight sides instead of an ellipse and without a placement scale. The text above describes the earlier model. The present sources, heights and estimates are in the [open review](reference-rights/open-review.md).

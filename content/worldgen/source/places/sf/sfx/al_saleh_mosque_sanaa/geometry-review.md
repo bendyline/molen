@@ -1,11 +1,7 @@
-# Al-Saleh Mosque exterior review
+# Al-Saleh Mosque geometry review
 
-Four 100 m minarets and two 80 m minarets are retained with the pale central prayer hall domes and sandstone and basalt bands. The formal lower school complex and remote campus structures sit outside the model scope.
+2026-12-24: rebuilt. The first draft had white domes, plain white minarets on the corners of one box and a plan that covered little more than half of the mapped outline. Photographs show tan domes with a net of darker lines, red-brown fluted minarets on square stone bases with flared tops, open wings with five round arches, a raised middle roof and a lower court.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The plan follows the mapped outline. Heights and the places of the domes come from a level view of the prayer side from the hills in 2013, with the published 100 m of the minarets as scale; the 80 m minarets and the great dome of 27.4 m agree with that scale.
 
-Source hash sha256:f525f40febc3749f0aadcfe8095a252c39b859e281eb6d608e6d26afb7be9a2a
-
-Staged runtime hash sha256:74f128854dfab168a9df1dfaa84bc46ab7bbe3bdb28a1c21eec14da674115d2a
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

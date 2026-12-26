@@ -1,16 +1,9 @@
 # King Abdullah Sports City main stadium geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The views check the golden faceted openwork, continuous pale roof rim and stadium bowl wrapped around the marked football pitch.
+2026-12-24. The first draft stood 108 m from the mapped stadium and turned 23 degrees from the mapped pitch, was 26 m narrower than the outline, had one tier of blue seats and no roof structure. The recipe was written again on the mapped outline and opening.
 
-The FIFA bid records the 105 × 68 m playing field and published orientation. Arup documents the layered openwork material and 60,000 seats. Outer ellipses and steel roof rise are approximated from architect and contractor photos.
+Compared part by part with the open photograph of the bowl, from the same standpoint: the edges of the three tiers, the upper tier that grows from the ends to the sides, the ribbon boards, the 24 bays with their fanned brackets on concrete supports, the lamps, the arched membrane, the smooth rim of the roof, the screen, and the seat colours from red to tan.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 284 | 1000 | 1 |
-| district | 2782 | 4000 | 6 |
-| street | 8632 | 16000 | 6 |
-| closeup | 8632 | 64000 | 6 |
+The outside keeps the idea of the first draft, a golden shell of open and closed triangles over a dark concourse. It agrees with the architect's text but is not compared with a photograph.
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:f6a5dda6413441faf9019c13a437b504fac45be95e01fc62e66f80ad466b52dd. Canonical runtime sha256:bd7873e991b694d700ce4cc132b1df55f1f6e23c4a4994352d8d43b597b2c177.
-
-The main stadium's published center is 105 m southeast of OSM way/504162355's sports-campus label. The sports campus polygon and separate training hall remain independent. The FIFA bid book publishes −40° stadium orientation, equivalent to bearings 320° and 140° at opposite ends. The draft selects 140° for local +Z. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://en.wikipedia.org/wiki/King_Abdullah_Sports_City_Stadium)
+The street level paints the openings of the shell on closed facets and thins the lacing of the brackets. The district and skyline levels keep the shell with fewer and larger facets, the roof, the tiers and the pitch.

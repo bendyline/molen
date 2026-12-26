@@ -1,18 +1,20 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.c10_manhattan_bridge",
-  "inputHash": "sha256:c8a317fecf651a0d2e98c6d6fc0500a3a5bd36fb5d6dc08ba83db60ae2fb44ec",
-  "sourceHash": "sha256:65bbe79c01ce86049ef58f233ba1452badce4901741ab4157d264bfa57d501fe",
-  "runtimeHash": "sha256:9253caf98e30e38c42a24b0a8bd1309e2660f576880c2bae476631631cfdca28",
+  "inputHash": "sha256:dc18129d7b3f114d367e2fd1b754c9c458663c765ffb6d815be25d62075167fd",
+  "sourceHash": "sha256:66379581100db23b5556d60435e1dfe12ace23f851ed91c3bb69acfce902dfda",
+  "runtimeHash": "sha256:a1d09b735f5d9184c7316fff3b014c6128923ee45de4db0ad0cbb0eb88711a6f",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:28837d9892699303c514b4281d3f412d0f2618aa334f4b0d9a427a00bbcacb23",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:673e5ef61109f63e8014c261fc3da54472d584137b4c155139e20c4190a9b9f8",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:94615a3f9b66576159108f2e4b5e00e684db66d4a4b37f6cc910388f7eb755c0",
   "materialGraphs": {
+    "matgraph:molen.worldgen.material.stone_limestone": {
+      "path": "materials/stone_limestone.matgraph.json",
+      "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
+    },
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
@@ -25,608 +27,602 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:683f32bd1a4ef3a1ee8c58074863ace0b39829fdcedcb735ca44038df4b167e8",
+      "hash": "sha256:81f92bd91683bb7d4bbac9029440f494fe0fb5cd413c31d4c0fdf2f85235ffd4",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -869.2844620645046,
           0,
-          -882.6288195759989
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
+        "meshes": 5,
+        "triangles": 62742,
         "bounds": {
           "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
           ],
           "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
         },
         "loads": [
           "molen.worldgen.structure.c10_manhattan_bridge"
         ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 5,
-        "renderedTriangles": 8894
+        "draws": 6,
+        "renderedTriangles": 62744
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:860b0341540e4b74c2ee56cb8fc6417c7e526f1ace944510db4935226cccb64f",
+      "hash": "sha256:d315c738d3b9370b076305c5d0d7191e1561dc128cc094747245ddb6278d557b",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -869.2844620645046,
           0,
-          -882.6288195759989
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
+        "meshes": 5,
+        "triangles": 62742,
         "bounds": {
           "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
           ],
           "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
         },
         "loads": [
           "molen.worldgen.structure.c10_manhattan_bridge"
         ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 5,
-        "renderedTriangles": 8894
+        "draws": 6,
+        "renderedTriangles": 62744
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:dcb25832a8491067d5c8135d9b590626333397921d4827bf0add4221cb8addfe",
+      "hash": "sha256:415770446c0d0b8e91b747e6d20297cc24226a3f1842b215dc61e3d70456985d",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -869.2844620645046,
           0,
-          -882.6288195759989
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
+        "meshes": 5,
+        "triangles": 62742,
         "bounds": {
           "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
           ],
           "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
         },
         "loads": [
           "molen.worldgen.structure.c10_manhattan_bridge"
         ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 5,
-        "renderedTriangles": 8894
+        "draws": 6,
+        "renderedTriangles": 62744
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:736e616845b110e7fef2afe35579d76b9c50479fbef788c52273bb6f0490f84d",
+      "hash": "sha256:de35243a70de59596e62968cef304cd6d0fc702eb8d92d6213af7a3a8e9a312e",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -869.2844620645046,
           0,
-          -882.6288195759989
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
+        "meshes": 5,
+        "triangles": 62742,
         "bounds": {
           "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
           ],
           "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
         },
         "loads": [
           "molen.worldgen.structure.c10_manhattan_bridge"
         ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 5,
-        "renderedTriangles": 8894
-      }
-    },
-    {
-      "path": "shots/shared/overview.png",
-      "hash": "sha256:47585ae86344311a64c239915a065e187e0bb89230d523cb8dacbcd38e373311",
-      "camera": {
-        "name": "overview",
-        "position": [
-          -1459.9979715726226,
-          459.21,
-          834.3627085580399
-        ],
-        "lookAt": [
-          -5.734389747277203,
-          29.58,
-          -18.978850887248896
-        ],
-        "fov": 48
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
-        "position": [
-          -869.2844620645046,
-          0,
-          -882.6288195759989
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
-        "bounds": {
-          "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
-          ],
-          "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
-        },
-        "loads": [
-          "molen.worldgen.structure.c10_manhattan_bridge"
-        ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 5,
-        "renderedTriangles": 8894
-      }
-    },
-    {
-      "path": "shots/shared/span-detail.png",
-      "hash": "sha256:b63132d072d49e752eb279606a15dad79c5b4b176e0aeff0bcf1394df2641c1c",
-      "camera": {
-        "name": "span-detail",
-        "position": [
-          -310.99307037308694,
-          70.22,
-          418.3942871226316
-        ],
-        "lookAt": [
-          -5.734389747277203,
-          32.64,
-          -18.978850887248896
-        ],
-        "fov": 52
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
-        "position": [
-          -869.2844620645046,
-          0,
-          -882.6288195759989
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
-        "bounds": {
-          "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
-          ],
-          "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
-        },
-        "loads": [
-          "molen.worldgen.structure.c10_manhattan_bridge"
-        ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 5,
-        "renderedTriangles": 8894
-      }
-    },
-    {
-      "path": "shots/shared/deck-level.png",
-      "hash": "sha256:f4415162b553a839df7eb337f2c9f0479d85bf2b960c1e4c89081b0f4cac8fd4",
-      "camera": {
-        "name": "deck-level",
-        "position": [
-          -309.296130228704,
-          53,
-          -308.15543838647386
-        ],
-        "lookAt": [
-          -5.734389747277203,
-          45.45,
-          -18.978850887248896
-        ],
-        "fov": 61
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
-        "position": [
-          -869.2844620645046,
-          0,
-          -882.6288195759989
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
-        "bounds": {
-          "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
-          ],
-          "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
-        },
-        "loads": [
-          "molen.worldgen.structure.c10_manhattan_bridge"
-        ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 5,
-        "renderedTriangles": 8894
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:ae655c2e0cd3edc4ac9272ea582dc83c31edb2aaaa2db40ab66cfe089e119b5f",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c10-manhattan-bridge",
-        "position": [
-          -869.2844620645046,
-          0,
-          -882.6288195759989
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 8892,
-        "bounds": {
-          "min": [
-            -380.0036393105984,
-            -3,
-            -872.283020129893
-          ],
-          "max": [
-            368.6169051229954,
-            102.1500015258789,
-            834.3050183146261
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -380.0036315917969,
-            -3,
-            -872.2830200195312
-          ],
-          "max": [
-            368.6168518066406,
-            102.1500015258789,
-            834.3049926757812
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8bb823e1-ac9f-4b35-bda6-8a9adc968b4b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ae1706a-2eb0-4172-81f7-6856e50aa60b"
-        },
-        "loads": [
-          "molen.worldgen.structure.c10_manhattan_bridge"
-        ],
-        "selectionBounds": [
-          -74.0008012560701,
-          40.69941281917273,
-          -73.98033368419581,
-          40.71492831758885
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "c10-manhattan-bridge"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 6,
-        "renderedTriangles": 8894
+        "renderedTriangles": 62744
+      }
+    },
+    {
+      "path": "shots/shared/overview.png",
+      "hash": "sha256:64351eedcdb946c8db4e89a1afb7f1b2adc64d2bf91edd8876d71ac7ec4ceedb",
+      "camera": {
+        "name": "overview",
+        "position": [
+          -935.42,
+          250,
+          -264.73
+        ],
+        "lookAt": [
+          3.32,
+          45,
+          3.85
+        ],
+        "fov": 62
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 62742,
+        "bounds": {
+          "min": [
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
+          ],
+          "max": [
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
+        },
+        "loads": [
+          "molen.worldgen.structure.c10_manhattan_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 62744
+      }
+    },
+    {
+      "path": "shots/shared/side-view.png",
+      "hash": "sha256:bf35dcb6e87998d717b180f1b53f9b0f9fb4d4a674324a94a7f3413b397ff3a4",
+      "camera": {
+        "name": "side-view",
+        "position": [
+          -825.61,
+          30,
+          354.39
+        ],
+        "lookAt": [
+          3.32,
+          50,
+          3.85
+        ],
+        "fov": 72
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 62742,
+        "bounds": {
+          "min": [
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
+          ],
+          "max": [
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
+        },
+        "loads": [
+          "molen.worldgen.structure.c10_manhattan_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 62744
+      }
+    },
+    {
+      "path": "shots/shared/span-detail.png",
+      "hash": "sha256:b6116086e42046645ba52f4708d5cdf412e0b45d08bb35910503b0a1752d671f",
+      "camera": {
+        "name": "span-detail",
+        "position": [
+          41.76,
+          9,
+          364.35
+        ],
+        "lookAt": [
+          87.84,
+          60,
+          203.72
+        ],
+        "fov": 62
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 62742,
+        "bounds": {
+          "min": [
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
+          ],
+          "max": [
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
+        },
+        "loads": [
+          "molen.worldgen.structure.c10_manhattan_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 62744
+      }
+    },
+    {
+      "path": "shots/shared/deck-level.png",
+      "hash": "sha256:b4eb2887a5e14c6d1c50b9f4064875318bcc70fdd981054af9783c679751e79e",
+      "camera": {
+        "name": "deck-level",
+        "position": [
+          -135.96,
+          46,
+          -298.8
+        ],
+        "lookAt": [
+          -84.85,
+          62,
+          -202.07
+        ],
+        "fov": 58
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 62742,
+        "bounds": {
+          "min": [
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
+          ],
+          "max": [
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
+        },
+        "loads": [
+          "molen.worldgen.structure.c10_manhattan_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 62744
+      }
+    },
+    {
+      "path": "shots/shared/anchorage.png",
+      "hash": "sha256:df4a49788f62b12afb471a54771a381032ae03f4edaf861908844fe6b52facfc",
+      "camera": {
+        "name": "anchorage",
+        "position": [
+          83.06,
+          12,
+          377.28
+        ],
+        "lookAt": [
+          174.93,
+          24,
+          440.49
+        ],
+        "fov": 60
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 62742,
+        "bounds": {
+          "min": [
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
+          ],
+          "max": [
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
+        },
+        "loads": [
+          "molen.worldgen.structure.c10_manhattan_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 62744
+      }
+    },
+    {
+      "path": "shots/shared/plaza.png",
+      "hash": "sha256:20a60de96c8c791aa074a14daf82595a4342577f68fecce52c12f699470de4e8",
+      "camera": {
+        "name": "plaza",
+        "position": [
+          -409.5,
+          16,
+          -1008.29
+        ],
+        "lookAt": [
+          -388.58,
+          23,
+          -921.59
+        ],
+        "fov": 54
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c10_manhattan_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 62742,
+        "bounds": {
+          "min": [
+            -428.1518249511719,
+            -4,
+            -966.8919677734375
+          ],
+          "max": [
+            373.2323303222656,
+            107.19999694824219,
+            851.5961303710938
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ec071f8c-620a-4813-9fd4-038e8179edac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be39be0e-660e-4e51-b2e9-1f23b24701d5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "371ad445-7877-48d9-9ffb-5abf7aff91a6"
+        },
+        "loads": [
+          "molen.worldgen.structure.c10_manhattan_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 62744
       }
     }
   ],

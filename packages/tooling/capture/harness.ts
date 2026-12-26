@@ -60,10 +60,44 @@ function base64ToBytes(b64: string): Uint8Array {
   return out;
 }
 
+/**
+ * The canvas hands every viewer the same GL context, but three assumes a fresh one and never
+ * switches off what it believes is off. After a frame that ended in clear glass, blending stayed
+ * on, and the next frame drew its solid walls see-through.
+ */
+function resetGlState(canvas: HTMLCanvasElement): void {
+  const gl = canvas.getContext('webgl2');
+  if (gl === null) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  for (const capability of [
+    gl.BLEND,
+    gl.CULL_FACE,
+    gl.DEPTH_TEST,
+    gl.POLYGON_OFFSET_FILL,
+    gl.SCISSOR_TEST,
+    gl.STENCIL_TEST,
+    gl.SAMPLE_ALPHA_TO_COVERAGE,
+  ])
+    gl.disable(capability);
+  gl.blendEquation(gl.FUNC_ADD);
+  gl.blendFunc(gl.ONE, gl.ZERO);
+  gl.colorMask(true, true, true, true);
+  gl.depthMask(true);
+  gl.depthFunc(gl.LESS);
+  gl.stencilMask(0xffffffff);
+  gl.stencilFunc(gl.ALWAYS, 0, 0xffffffff);
+  gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+  gl.cullFace(gl.BACK);
+  gl.frontFace(gl.CCW);
+  gl.polygonOffset(0, 0);
+  gl.useProgram(null);
+}
+
 window.__molenCapture = async (req: CaptureRequest): Promise<CaptureStats> => {
   if (prevViewer !== undefined) {
     prevViewer.dispose();
     prevViewer = undefined;
+    resetGlState(document.getElementById('view') as HTMLCanvasElement);
   }
   const canvas = document.getElementById('view') as HTMLCanvasElement;
   canvas.style.width = `${req.size[0]}px`;

@@ -16,4 +16,4 @@ Glazed tile, green beams, railings and rising ridge tips are modeled. Fine anima
 
 Independent original elevations are preserved. Photographs and the elevation grid establish approximate registration rather than exact surveyed thresholds.
 
-Build: `node content/worldgen/source/places/w2/w28/thean_hou_temple/models/generate-thean-hou-temple.mjs`. Add `--check` to verify exact regeneration. 18846 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w2/w28/thean_hou_temple/models/generate-thean-hou-temple.mjs`. Add `--check` to verify exact regeneration. 18843 triangles; 6 materials; no embedded photographs.

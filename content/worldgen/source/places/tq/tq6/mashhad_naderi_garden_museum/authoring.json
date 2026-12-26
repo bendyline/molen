@@ -3,12 +3,12 @@
   "title": "Naderi Garden Museum and Mausoleum",
   "category": "memorial_and_museum",
   "wikidataId": "Q5957084",
-  "visualBrief": "Angular low gray granite halls and a tapered high pedestal carry a dark bronze equestrian group within an open garden court.",
+  "visualBrief": "The tomb of Nader Shah as a tent in stone. A museum block of relief granite with a deep stone window grid carries on as an open hall: a folded concrete canopy of inverted triangles on pillars that turn from square to diamond, red stone walls behind them and a folded lantern roof over the grave. A short link leads to a sloped granite tower with the bronze group of Nader Shah on his rearing horse and three fighters. A garden terrace of rough granite blocks with wide stairs lies in front.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X northwest across the approach",
-    "front": "+Z southwest toward the public viewing side",
-    "origin": "Grade below the mapped mausoleum building center"
+    "longitudinal": "+X faces northeast along the canopy to the statue tower",
+    "front": "+Z faces southeast to the front stairs and the garden entrance",
+    "origin": "Center of the mapped halls at garden level"
   },
   "facts": {
     "address": "Shirazi Street, Mashhad",
@@ -16,84 +16,116 @@
     "completionYear": 1963,
     "sculptor": "Abolhassan Sadighi",
     "publishedEquestrianGroupHeightMeters": 6.5,
-    "knownMaterial": "local solid granite"
+    "knownMaterial": "local solid granite",
+    "towerHeightAboveGardenMeters": 14.2,
+    "hallHeightAboveTerraceMeters": 5.2
   },
   "geographic": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      59.6104,
-      36.29494
+      59.6104087,
+      36.2949244
     ],
-    "heading": -0.87,
+    "heading": 0.7436,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W217783287",
-    "note": "The mapped mausoleum way 217783287 anchors the larger garden display. Geotagged images show western and southern approaches. +Z uses a provisional southwest viewing direction. Retained z15 Terrarium pixels cover the tomb site; exact axes and wall points await confirmation."
+    "source": "https://www.openstreetmap.org/way/217783287",
+    "note": "OpenStreetMap way 217783287 maps the museum block, the tomb hall and the back hall; its sides fix the heading and its south corner is the corner of the museum block in the fitted photographs. The map leaves out the statue tower, which the photographs put 8.9 m beyond the hall on the same line."
   },
   "limitations": [
-    "The sculpture is a small newly modeled equestrian silhouette inspired by the historical memorial group. Individual facial features, gestures, and equipment are simplified.",
-    "Architecture represents immediate terraces, granite galleries and the pedestal. Paths, levels and outer garden buildings remain approximate.",
-    "Native contact and orientation of the precinct await review."
+    "The second hall behind the tomb is known only by its mapped outline; its walls repeat the relief stone of the museum block.",
+    "The relief of the granite is a regular random pattern of framed panels, not a copy of the single stones.",
+    "The figures of the bronze group are simplified; faces, harness and dress are not modeled.",
+    "The terrace west of the museum block and the side stairs are partly hidden by trees in the photographs and are approximate."
   ],
   "documents": [
     "geometry-review.md",
     "preview.png",
-    "terrain-samples.json"
+    "terrain-samples.json",
+    "reference-rights/open-review.md"
   ],
   "preview": {
     "position": [
-      40,
-      30,
-      50
+      -14,
+      1.7,
+      42
     ],
     "lookAt": [
-      0,
-      8,
-      4
+      6,
+      6.5,
+      2
     ],
-    "fov": 50
+    "fov": 52
   },
   "cameras": [
     {
-      "name": "granite-and-equestrian-profile",
+      "name": "stairs-hall-and-tower",
       "position": [
-        -10.1,
-        13.9,
-        23.7
+        -14,
+        1.7,
+        42
       ],
       "lookAt": [
-        -9.4,
-        13.9,
-        8.3
+        6,
+        6.5,
+        2
       ],
-      "fov": 42
+      "fov": 52
     },
     {
-      "name": "low-halls-and-pedestal",
+      "name": "museum-block-and-terrace",
       "position": [
-        22,
-        8,
-        29
+        -28,
+        4.4,
+        16
       ],
       "lookAt": [
         4,
-        9,
-        1
+        5,
+        -2
       ],
-      "fov": 66
+      "fov": 56
     },
     {
-      "name": "terraces-and-court",
+      "name": "tower-and-bronze-group",
       "position": [
-        21,
-        58,
-        -39
+        2,
+        2.2,
+        34
       ],
       "lookAt": [
-        0,
-        6,
+        20,
+        12.5,
+        6
+      ],
+      "fov": 36
+    },
+    {
+      "name": "link-from-the-garden",
+      "position": [
+        26,
+        1.7,
+        -24
+      ],
+      "lookAt": [
+        8,
+        7,
+        4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roofs-and-lantern",
+      "position": [
+        -34,
+        30,
+        40
+      ],
+      "lookAt": [
+        2,
+        3,
         0
       ],
-      "fov": 57
+      "fov": 44
     }
   ]
 }

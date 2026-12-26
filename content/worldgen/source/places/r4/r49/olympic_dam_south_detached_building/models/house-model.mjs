@@ -65,31 +65,20 @@ function clip(r, sign) {
   }
   return out;
 }
-function solid(o, k, r, y0, y1) {
-  const sg = Math.sign(
-    r.reduce((s, a, i) => {
-      const b = r[(i + 1) % r.length];
-      return s + a[0] * b[1] - a[1] * b[0];
-    }, 0),
-  );
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    face(
-      o,
-      k,
-      [
-        [a[0], y0, a[1]],
-        [b[0], y0, b[1]],
-        [b[0], y1, b[1]],
-        [a[0], y1, a[1]],
-      ],
-      [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
-    );
-  }
-  cap(o, k, r, () => y0, -1);
-  cap(o, k, r, () => y1, 1);
+function serviceDoor(length) {
+  const narrow = length < 12;
+  const center = length * (narrow ? 0.32 : 0.46);
+  const halfWidth = narrow ? length * 0.25 : 2.4;
+  return {
+    x0: center - halfWidth,
+    x1: center + halfWidth,
+    y0: P.floor - P.serviceThresholdDrop,
+    y1: P.floor + P.serviceDoorHeight,
+    kind: 'door',
+    service: true,
+  };
 }
+
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const R = P.nativeRing,
@@ -99,8 +88,7 @@ export function buildHouse(o, _frame, lod = 3) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  solid(o, 'foundation', R, P.foundationBottom, P.floor);
-  cap(o, 'wall', R, () => P.floor, -1);
+  cap(o, 'foundation', R, () => P.foundationBottom, -1);
   for (const sign of [-1, 1]) {
     const r = clip(R, sign);
     cap(o, 'roof', r, roofY, 1);
@@ -138,29 +126,48 @@ export function buildHouse(o, _frame, lod = 3) {
         );
       }
     };
+    const foundationFace = (x0, x1, topY) =>
+      face(
+        o,
+        'foundation',
+        [at(x0, P.foundationBottom), at(x1, P.foundationBottom), at(x1, topY), at(x0, topY)],
+        n,
+      );
     const openings = [];
     if (i === P.entryEdge) {
+      const service = serviceDoor(L);
       const narrow = L < 12,
-        doorMid = L * (narrow ? 0.32 : 0.46),
-        doorHalf = narrow ? L * 0.25 : 2.4,
         personMid = L * (narrow ? 0.8 : 0.75),
         personHalf = narrow ? L * 0.08 : 0.6;
-      openings.push(
-        {
-          x0: doorMid - doorHalf,
-          x1: doorMid + doorHalf,
-          y0: P.floor,
-          y1: P.floor + P.serviceDoorHeight,
-          kind: 'door',
-        },
-        {
-          x0: personMid - personHalf,
-          x1: personMid + personHalf,
-          y0: P.floor,
-          y1: P.floor + 2.4,
-          kind: 'door',
-        },
-      );
+      openings.push(service, {
+        x0: personMid - personHalf,
+        x1: personMid + personHalf,
+        y0: P.floor,
+        y1: P.floor + 2.4,
+        kind: 'door',
+      });
+      const { x0, x1, y0 } = service;
+      const inset = -0.18;
+      foundationFace(0, x0, P.floor);
+      foundationFace(x0, x1, y0);
+      foundationFace(x1, L, P.floor);
+      const sill = [at(x0, y0), at(x1, y0), at(x1, y0, inset), at(x0, y0, inset)];
+      face(o, 'foundation', sill, [0, 1, 0]);
+      const floorRing = [...R];
+      const notch = [sill[0], sill[3], sill[2], sill[1]].map(([x, , z]) => [x, z]);
+      floorRing.splice(i + 1, 0, ...notch);
+      cap(o, 'foundation', floorRing, () => P.floor, 1);
+      cap(o, 'wall', floorRing, () => P.floor, -1);
+      if (lod < 2) {
+        face(o, 'foundation', [sill[0], sill[3], at(x0, P.floor, inset), at(x0, P.floor)]);
+        face(o, 'foundation', [sill[2], sill[1], at(x1, P.floor), at(x1, P.floor, inset)]);
+        face(
+          o,
+          'foundation',
+          [sill[3], sill[2], at(x1, P.floor, inset), at(x0, P.floor, inset)],
+          n,
+        );
+      }
     } else if (L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
@@ -174,6 +181,7 @@ export function buildHouse(o, _frame, lod = 3) {
         });
       }
     }
+    if (i !== P.entryEdge) foundationFace(0, L, P.floor);
     if (lod < 2) {
       patch(0, L, P.floor, P.plinthTop);
       patch(0, L, P.plinthTop, 100);
@@ -204,7 +212,7 @@ export function buildHouse(o, _frame, lod = 3) {
       if (lod > 1) {
         recesses++;
         const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];
-        for (let j = 0; j < 4; j++)
+        for (let j = w.service ? 1 : 0; j < 4; j++)
           face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]]);
         for (const t of [w.x0, w.x1])
           beam(o, 'trim', at(t, w.y0, 0.02), at(t, w.y1, 0.02), 0.07, 0.07, colors.trim);

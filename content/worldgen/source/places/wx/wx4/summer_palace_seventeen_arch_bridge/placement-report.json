@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_seventeen_arch_bridge",
   "inputHash": "sha256:155c353c89d682cbfce05a361b2e34f3fbaa9a0cae62a1e8232657c18349d3a7",
-  "placementHash": "sha256:7ee2cbe1b5640a1bd1cae0cef83e0d6a55d71370397ffde69662e90065444bcf",
+  "sourceHash": "sha256:0b4d045a01900eeecce41856882e0eb72579f3f5b5fa4fa0d9097fc12685014c",
+  "runtimeHash": "sha256:705830fd9ca085ca3e3cc1a9548e45ab5bbcd4549bb23d7249765171ea5335d6",
+  "placementHash": "sha256:1dd0955b22b88c53666e173ddca56757afb1e6c01a2aa40933e2b77cbd39e924",
   "entry": {
     "id": "summer.palace.seventeen.arch.bridge",
     "title": "Summer Palace · Seventeen-Arch Bridge",
@@ -13,7 +15,7 @@
     ],
     "heading": -0.38656563121371323,
     "datum": "sea-level",
-    "elevation": 49,
+    "elevation": 49.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q4132",
@@ -27,7 +29,7 @@
       39.98985688892492
     ],
     "replaceRoads": {
-      "length": 135.71213,
+      "length": 134.29213,
       "width": 10.9,
       "deckEndpoints": [
         [
@@ -222,30 +224,87 @@
       ],
       "outline": [
         [
-          -67.85607,
+          -67.14607,
           -5.45
         ],
         [
-          67.85606,
+          67.14606,
           -5.45
         ],
         [
-          67.85606,
+          67.14606,
           5.45
         ],
         [
-          -67.85607,
+          -67.14607,
           5.45
         ]
       ],
       "bridgeFeatureIds": [
-        35184559285267
+        35184559285267,
+        35184396576461
       ]
     },
     "minLevel": 12,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "The deck follows the mapped 134 m centerline. Individual arch proportions and stone lion shapes are reconstructed from the lake photograph. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The deck follows the mapped 134 m centerline. Individual arch proportions and stone lion shapes are reconstructed from the lake photograph. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. The height lifts the lowest arch at the island end out of the lake as the map draws it (49.6 to 49.9 m)."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "summer.palace.seventeen.arch.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "summer.palace.seventeen.arch.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -22.1,
+    "baseElevation": 49.4,
+    "groundAtAnchor": 49,
+    "siteGrades": [
+      "Kunming Lake, dykes and shores of the southern part"
+    ],
+    "planM2": 1117,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.97,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.91,
+      "gapP95": -0.91,
+      "gapMax": 3.77,
+      "zeroMin": -0.76,
+      "zeroP50": 0.4,
+      "zeroMax": 0.4,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 49.4,
+      "groundAtAnchor": 49,
+      "gapP50": -0.91,
+      "gapMax": 3.77,
+      "zeroMin": -0.76,
+      "zeroP50": 0.4,
+      "zeroMax": 0.4,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "Position, heading and height of the bridge are unchanged; measured again because the lake beside it changed. Its south side stood in water drawn at 49.85 m, which hid the pier feet; now both sides lie at 49.57 m. The plan picture shows the deck on the mapped path from the island to the east dyke near the octagonal pavilion. Along the rim the piers go 0.9 m into the lake bed on both terrain sets. The marked points up to 3.8 m above it are the crowns of the open arches over the water. Both ends meet the graded banks of the site grade for the southern lake. The octagonal mapped building at the east end is the separate Kuoru Pavilion and is not touched."
 }

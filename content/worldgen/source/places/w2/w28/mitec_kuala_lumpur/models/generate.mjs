@@ -108,6 +108,7 @@ await emit('spec.json', {
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
+  ...(meta.mediumFiContext ? { mediumFiContext: meta.mediumFiContext } : {}),
   fidelityStatus: nativeReviewed ? 'approved-preview' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,

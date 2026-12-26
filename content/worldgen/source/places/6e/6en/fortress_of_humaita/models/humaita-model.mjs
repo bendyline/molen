@@ -1,4 +1,4 @@
-/** Whole1867 fortress and connected Quadrilateral, using original plan-derived controls. */
+/** The fortress of Humaita in 1867, from the plans of 1868 to 1871 laid on the present river. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
@@ -23,10 +23,6 @@ const C = {
   wood: rgb('5c5442'),
   metal: rgb('3b403b'),
 };
-export const partEvidence = [],
-  archEvidence = [],
-  defenceEvidence = [];
-let count = 0;
 function T(o, k, p) {
   p = p.map((v) => v.map(Math.fround));
   const n = normalFor(...p);
@@ -43,7 +39,6 @@ function T(o, k, p) {
     ],
     C[k],
   );
-  count++;
 }
 function face(o, k, p, n) {
   if (n && normalFor(...p).reduce((v, x, i) => v + x * n[i], 0) < 0) p = p.slice().reverse();
@@ -219,191 +214,6 @@ function tube(o, k, a, b, r, n = 6) {
       at(b, (i * 2 * Math.PI) / n),
     ]);
 }
-const profileFull = [
-    [-4.3, 0],
-    [-3.8428, -D.ditchDepth],
-    [-1.0996, -D.ditchDepth],
-    [-0.6424, 0],
-    [0, D.parapetHeightEstimate],
-    [3, D.parapetHeightEstimate],
-    [3.5, D.banquetteHeight],
-    [4.4144, D.banquetteHeight],
-    [4.4144, 0],
-    [7, 0],
-  ],
-  profileMedium = [
-    [-4.3, 0],
-    [-2.5, -D.ditchDepth],
-    [-0.6424, 0],
-    [1.5, D.parapetHeightEstimate],
-    [4.4144, 0],
-    [7, 0],
-  ],
-  profileFar = [
-    [-4.3, 0],
-    [1.5, D.parapetHeightEstimate],
-    [7, 0],
-  ];
-// Ground cutouts use all original plan segments. Retain their horizontal limits at
-// skyline distance and simplify the outer run's transverse profile to its base.
-function profileFarByRoute(id) {
-  return id === 'Quadrilateral' ? [profileFar[0], profileFar.at(-1)] : profileFar;
-}
-function sectionControls(line) {
-  const closed =
-    Math.hypot(
-      line[0].center[0] - line.at(-1).center[0],
-      line[0].center[1] - line.at(-1).center[1],
-    ) < 0.001;
-  return line.map((q, i) => {
-    const before = line[i === 0 ? (closed ? line.length - 2 : 0) : i - 1],
-      after = line[i === line.length - 1 ? (closed ? 1 : i) : i + 1],
-      norm = (a, b) => {
-        const dx = b.center[0] - a.center[0],
-          dz = b.center[1] - a.center[1],
-          l = Math.hypot(dx, dz);
-        return l ? [-dz / l, dx / l] : null;
-      },
-      a = norm(before, q),
-      b = norm(q, after),
-      one = a ?? b,
-      other = b ?? a,
-      m = one.map((v, k) => v + other[k]),
-      len = Math.hypot(...m),
-      n = len > 1e-6 ? m.map((v) => v / len) : one,
-      scale = Math.min(3, 1 / Math.max(0.333, n[0] * one[0] + n[1] * one[1]));
-    return { ...q, n: n.map((v) => v * scale) };
-  });
-}
-const offset = (p, d, y = 0) => [p.center[0] + p.n[0] * d, p.y + y, p.center[1] + p.n[1] * d];
-// The casemate replaces this part of the earthen curtain. Clip only that intrinsic
-// physical opening; keep original lines, independent source field and fixed floors.
-export function inCasemateClearance(p) {
-  const dx = p[0] - P.london.center[0],
-    dz = p[2] - P.london.center[1],
-    c = Math.cos(P.heading),
-    s = Math.sin(P.heading),
-    x = c * dx - s * dz,
-    z = s * dx + c * dz;
-  return Math.abs(x) < 40.45 && z > -24 && z < 20;
-}
-function casemateCurtainOpening(o) {
-  const c = Math.cos(P.heading),
-    s = Math.sin(P.heading),
-    local = (p) => {
-      const dx = p[0] - P.london.center[0],
-        dz = p[2] - P.london.center[1];
-      return [c * dx - s * dz, s * dx + c * dz];
-    },
-    clip = (ps, axis, bound, keepBelow) => {
-      const out = [];
-      for (let i = 0; i < ps.length; i++) {
-        const a = ps[i],
-          b = ps[(i + 1) % ps.length],
-          aa = local(a)[axis] - bound,
-          bb = local(b)[axis] - bound,
-          insideA = keepBelow ? aa <= 0 : aa >= 0,
-          insideB = keepBelow ? bb <= 0 : bb >= 0;
-        if (insideA) out.push(a);
-        if (insideA !== insideB) {
-          const t = aa / (aa - bb);
-          out.push(a.map((v, k) => v + t * (b[k] - v)));
-        }
-      }
-      return out;
-    };
-  return {
-    addTriangle(k, r, ps, _normal, uv, col) {
-      const parts = [];
-      parts.push(clip(ps, 0, -40.45, true));
-      parts.push(clip(ps, 0, 40.45, false));
-      const mid = clip(clip(ps, 0, -40.45, false), 0, 40.45, true);
-      parts.push(clip(mid, 1, -24, true));
-      parts.push(clip(mid, 1, 20, false));
-      let n = 0;
-      for (const poly of parts)
-        for (let i = 1; i < poly.length - 1; i++) {
-          const p = [poly[0], poly[i], poly[i + 1]].map((q) => q.map(Math.fround)),
-            normal = normalFor(...p);
-          if (!normal.every(Number.isFinite)) continue;
-          const a = p[1].map((v, j) => v - p[0][j]),
-            b = p[2].map((v, j) => v - p[0][j]);
-          if (
-            Math.hypot(
-              a[1] * b[2] - a[2] * b[1],
-              a[2] * b[0] - a[0] * b[2],
-              a[0] * b[1] - a[1] * b[0],
-            ) < 1e-5
-          )
-            continue;
-          o.addTriangle(k, r, p, normal, uv, col);
-          n++;
-        }
-      count += n - 1;
-    },
-  };
-}
-function earthworks(out, line, id, lod, river = false) {
-  const o = casemateCurtainOpening(out);
-  const controls = sectionControls(line),
-    prof = river
-      ? [
-          [-7, 0],
-          [-2, 2.3],
-          [4, 2.3],
-          [8, 0],
-        ]
-      : lod === 0
-        ? profileFarByRoute(id)
-        : lod === 1
-          ? profileMedium
-          : profileFull;
-  for (let i = 1; i < controls.length; i++) {
-    const a = controls[i - 1],
-      b = controls[i],
-      at = (p, v) => offset(p, ...v);
-    for (let j = 1; j < prof.length; j++)
-      face(
-        o,
-        'earth',
-        [at(a, prof[j - 1]), at(b, prof[j - 1]), at(b, prof[j]), at(a, prof[j])],
-        [0, 1, 0],
-      );
-    defenceEvidence.push({
-      id,
-      segment: i,
-      start: a.center,
-      end: b.center,
-      startFloor: a.y,
-      endFloor: b.y,
-      profile: prof,
-    });
-  }
-}
-export const actualGroundOutlines = [];
-for (const [line, lo, hi] of [
-  [P.core, -4.3, 7],
-  [P.outer, -4.3, 7],
-  [P.river, -7, 8],
-]) {
-  const c = sectionControls(line);
-  for (let i = 0; i < c.length - 1; i += 5) {
-    const chunk = c.slice(i, Math.min(i + 6, c.length));
-    actualGroundOutlines.push(
-      [
-        ...chunk.map((p) => offset(p, lo)),
-        ...chunk
-          .slice()
-          .reverse()
-          .map((p) => offset(p, hi)),
-      ].map((v) => [v[0], v[2]]),
-    );
-  }
-}
-actualGroundOutlines.push(
-  ...P.physicalGroundOutlines.slice(P.core.length + P.outer.length + P.river.length - 3),
-);
-
 function archWall(
   o,
   k,
@@ -418,7 +228,6 @@ function archWall(
     bottom = 0,
     segments = 8,
     closed = false,
-    id,
   },
 ) {
   const left = center - width / 2,
@@ -511,334 +320,649 @@ function archWall(
       ],
       [0, 0, -1],
     );
-  archEvidence.push({ id, center, width, height, spring, radius, front, back, bottom, closed });
 }
-function casemate(out, lod) {
-  const o = pose(out, P.london.center, P.london.y),
-    pitch = D.londonBayWidthEstimate + D.londonPierWidthEstimate,
-    w = 16 * pitch + D.londonPierWidthEstimate,
-    depth = D.londonTotalDepthEstimate,
-    h = D.londonWallHeightEstimate;
-  if (lod === 0) box(o, 'brick', 0, -1, 0, w, h + 1, depth);
-  else {
-    box(o, 'brick', 0, -1, 0, w, 1, depth);
-    for (let i = 0; i < 16; i++) {
-      const x = -w / 2 + D.londonPierWidthEstimate + D.londonBayWidthEstimate / 2 + i * pitch;
-      archWall(o, 'brick', {
-        center: x,
-        width: pitch,
-        height: h,
-        spring: D.londonArchSpringEstimate,
-        radius: D.londonBayWidthEstimate / 2,
-        front: -depth / 2,
-        back: -depth / 2 + D.londonFrontWallDepth,
-        segments: lod === 1 ? 4 : lod === 2 ? 8 : 12,
-        closed: i % 2 === 1,
-        id: `londres-${i}`,
-      });
+/** How far a level may leave the surveyed line, in plan and in height, and still drop a point. */
+const LOOSE = [
+  [60, 5],
+  [28, 3.6],
+  [6, 1.2],
+  [0, 0],
+];
+/** The points of a trench line a level draws. Its foot goes down by what the dropped ground may
+ * differ, so that no far level floats. */
+function stations(line, lod) {
+  const [far, rise] = LOOSE[lod];
+  if (!far) return line;
+  const pick = (a, b) => {
+    const [ax, az, ay] = line[a],
+      dx = line[b][0] - ax,
+      dz = line[b][1] - az,
+      dy = line[b][2] - ay,
+      l = Math.hypot(dx, dz) || 1;
+    let worst = 1,
+      at = -1;
+    for (let i = a + 1; i < b; i++) {
+      const x = line[i][0] - ax,
+        z = line[i][1] - az,
+        d = Math.max(
+          Math.abs(x * dz - z * dx) / l / far,
+          Math.abs(line[i][2] - ay - (dy * (x * dx + z * dz)) / l / l) / rise,
+        );
+      if (d > worst) {
+        worst = d;
+        at = i;
+      }
     }
-    for (const s of [-1, 1]) box(o, 'brick', s * (w / 2 - 0.55), 0, 0, 1.1, h, depth);
-    box(o, 'brick', 0, 0, depth / 2 - 0.55, w, h, 1.1);
-    box(o, 'brick', 0, h - 0.4, 0, w, 0.4, depth);
-  }
-  box(o, 'earth', 0, h, 1, w + 1, D.londonRoofEarthDepthEstimate, depth - 2);
-  if (lod >= 2) {
-    for (let i = 0; i <= 16; i++)
-      box(o, 'brick', -w / 2 + i * pitch, 0, -depth / 2 - 0.3, 0.65, h, 0.6);
-    box(o, 'plaster', 0, h - 0.42, -depth / 2 - 0.35, w + 0.8, 0.22, 0.7);
-  }
+    return at < 0 ? [a] : [...pick(a, at), ...pick(at, b)];
+  };
+  return [...pick(0, line.length - 1), line.length - 1].map((i) => {
+    const [x, z, y, low = y] = line[i];
+    return [x, z, y, low - rise];
+  });
 }
-function room(out, q, lod, thatched = false) {
-  const o = pose(out, q.center, q.y, q.heading ?? P.heading),
+/** Mitred offsets: positive is the side of the defenders. */
+function miters(line) {
+  const side = (a, b) => {
+    const dx = b[0] - a[0],
+      dz = b[1] - a[1],
+      l = Math.hypot(dx, dz);
+    return [-dz / l, dx / l];
+  };
+  return line.map((p, i) => {
+    const a = side(line[Math.max(0, i - 1)], line[Math.max(1, i)]),
+      b = i < line.length - 1 ? side(p, line[i + 1]) : a,
+      m = [a[0] + b[0], a[1] + b[1]],
+      l = Math.hypot(...m) || 1,
+      n = [m[0] / l, m[1] / l],
+      k = Math.min(1.8, 1 / Math.max(0.3, n[0] * a[0] + n[1] * a[1]));
+    return [n[0] * k, n[1] * k];
+  });
+}
+/** Earth parapet with a firing step inside. It stands on the ground and runs down into it. */
+function parapet(o, line, lod) {
+  const at = stations(line, lod),
+    n = miters(at),
+    h = D.parapetHeight,
+    s = D.banquetteHeight,
+    foot = (p) => p[3] - p[2] - 1.2,
+    top = D.parapetTop,
+    profile =
+      lod === 0
+        ? [[-1.4], [1.5, h], [5]]
+        : lod === 1
+          ? [[-1.4], [0, h], [top, h], [5]]
+          : [[-1.4], [0, h], [top, h], [top + 0.5, s], [top + 0.5 + D.banquetteWidth, s], [5.1]],
+    ring = (i) =>
+      profile.map(([d, y]) => [
+        at[i][0] + n[i][0] * d,
+        at[i][2] + (y ?? foot(at[i])),
+        at[i][1] + n[i][1] * d,
+      ]);
+  for (let i = 1; i < at.length; i++) {
+    const a = ring(i - 1),
+      b = ring(i);
+    for (let j = 1; j < a.length; j++) {
+      const p = [a[j - 1], b[j - 1], b[j], a[j]];
+      // Outer slope, top, inner slopes: all of them look up or away from the middle of the bank.
+      const up = normalFor(p[0], p[1], p[2])[1] < 0;
+      face(o, 'earth', up ? p.reverse() : p);
+    }
+  }
+  if (lod > 0)
+    for (const [i, k] of [
+      [0, 1],
+      [at.length - 1, at.length - 2],
+    ]) {
+      const r = ring(i);
+      face(o, 'earth', r, [at[i][0] - at[k][0], 0, at[i][1] - at[k][1]]);
+    }
+}
+/** Frame of a segment: +x along it from a to b, +z to the right of that, so inland. */
+function along(o, { a, b, floor }) {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1];
+  return {
+    o: pose(o, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], floor, Math.atan2(-dz, dx)),
+    l: Math.hypot(dx, dz),
+  };
+}
+/** One long range: plastered walls, tiled gable roof along it, doors and windows on both sides. */
+function range(out, q, lod) {
+  const { o, l } = along(out, q),
     w = q.width,
-    d = q.length,
-    h = q.height;
-  if (lod) box(o, 'brick', 0, -0.65, 0, w, 0.65, d, lod >= 2);
-  box(o, thatched ? 'wood' : 'plaster', 0, 0, 0, w, h, d, false);
-  gable(o, 0, 0, w + 0.5, d + 0.5, h, Math.min(w * 0.25, 3), thatched ? 'wood' : 'roof');
-  if (lod >= 1) {
+    h = q.height,
+    rise = w * 0.27,
+    eave = lod >= 2 ? 0.7 : 0.3,
+    roof = (w / 2 + eave) * (rise / (w / 2)),
+    low = h + rise - roof;
+  if (lod === 0) {
     for (const s of [-1, 1]) {
-      const n = Math.max(2, Math.floor(d / 10));
-      for (let i = 0; i < n; i++) {
-        const z = -d / 2 + ((i + 0.5) * d) / n;
-        if (lod === 1)
-          face(
-            o,
-            'wood',
-            [
-              [(s * w) / 2, 1.6, z - 0.7],
-              [(s * w) / 2, 1.6, z + 0.7],
-              [(s * w) / 2, 3.1, z + 0.7],
-              [(s * w) / 2, 3.1, z - 0.7],
-            ],
-            [s, 0, 0],
-          );
-        else box(o, 'wood', s * (w / 2 + 0.02), 1.6, z, 0.08, 1.5, 1.4);
-      }
-    }
-    if (lod >= 2) {
-      for (const s of [-1, 1]) box(o, 'plaster', (s * w) / 2, h - 0.15, 0, 0.4, 0.3, d + 0.7);
-      box(o, 'wood', 0, 0, -d / 2 - 0.03, 1.4, 2.7, 0.1);
-    }
-  }
-}
-function church(out, lod) {
-  const q = P.church,
-    o = pose(out, q.center, q.y),
-    w = D.churchWidth,
-    d = D.churchLength,
-    h = D.churchNaveWallHeightEstimate,
-    front = -d / 2,
-    porch = 5.8;
-  box(o, 'brick', 0, -0.75, 0, w, 0.75, d);
-  box(o, 'plaster', 0, 0, porch / 2, w, h, d - porch, false);
-  gable(o, 0, porch / 2, w + 0.7, d - porch + 0.6, h, 3.2);
-  const towerW = D.churchTowerWidth;
-  for (const x of [-w * 0.35, 0, w * 0.35]) {
-    const H = x === 0 ? D.churchCentralTowerHeight : D.churchSideTowerHeightEstimate,
-      base = lod === 0 ? 0 : 5.2;
-    if (lod === 0) box(o, 'plaster', x, 0, front + 2.8, towerW, H - 2.4, 5.6);
-    else {
-      box(o, 'plaster', x, base, front + 2.8, towerW, H - base - 2.4, 5.6);
-      for (const yy of [9, H - 6, H - 2.6])
-        box(o, 'plaster', x, yy, front + 2.8, towerW + 0.5, 0.3, 6);
-      for (const s of [-1, 1]) {
-        box(o, 'wood', x, Math.min(H - 5, H * 0.73), front + 2.8 + s * 2.84, 1.3, 2.1, 0.08);
-        box(
-          o,
-          'wood',
-          x + s * (towerW / 2 + 0.03),
-          Math.min(H - 5, H * 0.73),
-          front + 2.8,
-          0.07,
-          2.1,
-          1.3,
-        );
-      }
-    }
-    pyramid(o, 'roof', x, front + 2.8, towerW + 0.6, 6.2, H - 2.4, 2.4);
-  }
-  if (lod >= 1) {
-    for (let i = 0; i < D.churchFrontArchCount; i++) {
-      const pitch = w / 7,
-        x = -w / 2 + (i + 0.5) * pitch;
-      archWall(o, 'plaster', {
-        center: x,
-        width: pitch,
-        height: 5.2,
-        spring: 2.15,
-        radius: pitch * 0.37,
-        front,
-        back: front + porch,
-        segments: lod === 1 ? 4 : lod === 2 ? 8 : 12,
-        id: `church-front-${i}`,
-      });
-    }
-    box(o, 'plaster', 0, 5, front + porch / 2, w, 0.3, porch);
-    for (const s of [-1, 1]) {
-      for (let j = 0; j < 4; j++)
-        box(
-          o,
-          'wood',
-          s * (w / 2 + 0.02),
-          2.1,
-          -d / 2 + porch + 5 + (j * (d - porch - 10)) / 3,
-          0.08,
-          2.5,
-          1.65,
-        );
-      if (lod >= 2)
-        for (let i = 0; i < 8; i++)
-          box(
-            o,
-            'plaster',
-            s * (w / 2 + 0.15),
-            0,
-            -d / 2 + porch + (i * (d - porch)) / 7,
-            0.45,
-            h,
-            0.5,
-          );
-    }
-    for (const x of [-w / 3, 0, w / 3]) box(o, 'wood', x, 0, front + porch + 0.03, 1.6, 3, 0.12);
-  }
-  if (lod >= 2) {
-    box(o, 'plaster', 0, h, porch / 2, w * 0.34, 1.7, d - porch);
-    gable(o, 0, porch / 2, w * 0.34 + 0.4, d - porch + 0.4, h + 1.7, 2.2);
-    for (const x of [-w * 0.35, 0, w * 0.35]) {
-      box(
+      face(
         o,
-        'metal',
-        x,
-        D.churchCentralTowerHeight + (x === 0 ? 0.1 : -7.2),
-        front + 2.8,
-        0.12,
-        1.5,
-        0.12,
+        'plaster',
+        [
+          [-l / 2, q.base - q.floor, (s * w) / 2],
+          [l / 2, q.base - q.floor, (s * w) / 2],
+          [l / 2, h, (s * w) / 2],
+          [-l / 2, h, (s * w) / 2],
+        ],
+        [0, 0, s],
       );
-      box(
+      face(
         o,
-        'metal',
-        x,
-        D.churchCentralTowerHeight + (x === 0 ? 1 : -6.3),
-        front + 2.8,
-        0.85,
-        0.12,
-        0.12,
+        'roof',
+        [
+          [-l / 2, h, (s * w) / 2],
+          [l / 2, h, (s * w) / 2],
+          [l / 2, h + rise, 0],
+          [-l / 2, h + rise, 0],
+        ],
+        [0, 1, 0],
       );
     }
+    return;
   }
-}
-function cannon(o, x, y, z, lod) {
-  box(o, 'wood', x, y, z, 1.5, 0.65, 2.5);
-  if (lod >= 2) {
-    tube(o, 'metal', [x, y + 1, z + 0.7], [x, y + 1.5, z - 2], 0.24, lod === 2 ? 6 : 10);
-    for (const s of [-1, 1])
-      tube(
-        o,
-        'wood',
-        [x + s * 0.7, y + 0.5, z],
-        [x + s * 0.9, y + 0.5, z],
-        0.55,
-        lod === 2 ? 6 : 10,
-      );
+  if (lod === 1) box(o, 'plaster', 0, q.base - q.floor, 0, l, h + q.floor - q.base, w, false);
+  else {
+    box(o, 'plaster', 0, 0, 0, l, h, w, false);
+    box(o, 'brick', 0, q.base - q.floor, 0, l + 0.1, 0.25 + q.floor - q.base, w + 0.1, false);
   }
-}
-function platforms(out, lod) {
-  for (const q of [...P.batteries, ...P.outworkSites]) {
-    const o = pose(out, q.center, q.y);
-    box(o, 'earth', 0, 0, 0, q.width, 1.4, q.depth, true, lod !== 0);
-    if (lod >= 1) {
-      box(o, 'brick', 0, 1.4, -q.depth / 2 + 0.55, q.width, 1.1, 1.1);
-      if (lod >= 2)
-        for (let i = 0; i < (q.gunCountEstimate ?? 3); i++)
-          cannon(o, -q.width / 2 + ((i + 0.5) * q.width) / (q.gunCountEstimate ?? 3), 1.4, 0, lod);
-    }
-  }
-}
-function headquarters(out, lod) {
-  const q = P.headquarters,
-    o = pose(out, q.center, q.y);
   for (const s of [-1, 1]) {
-    box(
+    face(
       o,
-      'earth',
-      s * 24,
-      0,
-      0,
-      D.headquartersTraverseWidth,
-      D.headquartersTraverseHeight,
-      D.headquartersTraverseLength,
+      'plaster',
+      [
+        [(s * l) / 2, h, -w / 2],
+        [(s * l) / 2, h, w / 2],
+        [(s * l) / 2, h + rise, 0],
+      ],
+      [s, 0, 0],
     );
-    box(
+    face(
       o,
-      'earth',
-      0,
-      0,
-      s * 24,
-      D.headquartersTraverseLength,
-      D.headquartersTraverseHeight,
-      D.headquartersTraverseWidth,
+      'roof',
+      [
+        [-l / 2 - eave, low, s * (w / 2 + eave)],
+        [l / 2 + eave, low, s * (w / 2 + eave)],
+        [l / 2 + eave, h + rise + 0.05, 0],
+        [-l / 2 - eave, h + rise + 0.05, 0],
+      ],
+      [0, 1, 0],
     );
   }
-  if (lod >= 1) {
-    for (let i = 0; i < 5; i++)
-      room(
-        out,
-        {
-          id: `headquarters-rancho-${i}`,
-          center: [q.center[0] + ((i % 3) - 1) * 14, q.center[1] + (Math.floor(i / 3) - 0.5) * 14],
-          y: q.y,
-          width: 9,
-          length: 12,
-          height: 3.3,
-        },
-        lod,
-        true,
-      );
-    for (const x of [-2.8, 2.8])
-      for (const z of [-2.8, 2.8]) box(o, 'wood', x, 0, z, 0.5, D.watchtowerHeightEstimate, 0.5);
-    box(o, 'wood', 0, 13.8, 0, 7, 0.4, 7);
-    pyramid(o, 'wood', 0, 0, 8, 8, D.watchtowerHeightEstimate, 2.2);
-    if (lod >= 2)
-      for (const s of [-1, 1]) {
-        for (let j = 0; j < 3; j++) {
-          tube(o, 'wood', [-2.8, j * 4, s * 2.8], [2.8, (j + 1) * 4, s * 2.8], 0.15, 4);
-          tube(o, 'wood', [2.8, j * 4, s * 2.8], [-2.8, (j + 1) * 4, s * 2.8], 0.15, 4);
-        }
-      }
+  if (lod < 2) return;
+  const n = Math.max(2, Math.round(l / (lod === 2 ? 13 : 6.5)));
+  for (const s of [-1, 1])
+    for (let i = 0; i < n; i++) {
+      const x = -l / 2 + ((i + 0.5) * l) / n,
+        door = i % 3 === 1;
+      if (lod === 2)
+        face(
+          o,
+          'wood',
+          [
+            [x - 0.6, door ? 0.25 : 1.2, s * (w / 2 + 0.07)],
+            [x + 0.6, door ? 0.25 : 1.2, s * (w / 2 + 0.07)],
+            [x + 0.6, 2.5, s * (w / 2 + 0.07)],
+            [x - 0.6, 2.5, s * (w / 2 + 0.07)],
+          ],
+          [0, 0, s],
+        );
+      else
+        box(o, 'wood', x, door ? 0.25 : 1.2, s * (w / 2 + 0.01), 1.2, door ? 2.25 : 1.3, 0.12);
+    }
+}
+function gun(o, x, y, z, lod) {
+  box(o, 'wood', x, y, z, 1, 0.8, 2.4);
+  tube(o, 'metal', [x, y + 1.15, z + 0.9], [x, y + 1.35, z - 2.1], 0.27, lod === 2 ? 5 : 8);
+  if (lod === 3)
+    for (const s of [-1, 1])
+      tube(o, 'wood', [x + s * 0.55, y + 0.5, z - 0.6], [x + s * 0.75, y + 0.5, z - 0.6], 0.5, 8);
+}
+/** An open battery: earth floor, brick-faced parapet to the water, guns firing over it. */
+function barbette(out, q, lod) {
+  const { o, l } = along(out, q),
+    down = q.base - q.floor,
+    w = l + 6;
+  if (lod > 0) box(o, 'earth', 0, down, 1, w, -down, 14, true, false);
+  box(o, 'earth', 0, lod ? 0 : down, -5.2, w, lod ? 1.5 : 1.5 - down, 3.6, true, false);
+  if (lod === 0) return;
+  box(o, 'brick', 0, down, -7.2, w, 1.35 - down, 0.5, true, false);
+  if (lod < 2) return;
+  for (const s of [-1, 1]) box(o, 'earth', s * (w / 2 - 1.2), 0, 0.2, 2.4, 1.4, 7, true, false);
+  for (let i = 0; i < q.guns; i++) {
+    const x = ((i + 0.5) / q.guns - 0.5) * l;
+    if (lod === 3) box(o, 'wood', x, 0, -0.6, 2.6, 0.18, 4.6, true, false);
+    gun(o, x, 0.18, -1.6, lod);
   }
 }
-function boom(out, lod) {
-  const q = P.london,
-    o = pose(out, P.batteries.at(-1).center, q.y),
-    n = lod === 0 ? 3 : lod === 1 ? 6 : lod === 2 ? 12 : 20,
-    span = D.chainSpanEstimate;
-  for (let j = 0; j < 3; j++)
-    for (let i = 0; i < n; i++) {
-      const at = (t) => [
-        -5 + j * 0.55,
-        -0.8 - 7 * Math.sin(Math.PI * t),
-        -D.londonTotalDepthEstimate / 2 - t * span,
-      ];
-      tube(
-        o,
-        'metal',
-        at(i / n),
-        at((i + 1) / n),
-        lod === 0 ? 0.32 : 0.15,
-        lod === 0 ? 3 : lod === 1 ? 4 : 6,
-      );
-    }
-  if (lod >= 1) {
-    box(o, 'brick', -4, -1, D.londonTotalDepthEstimate / 2 + 80, 8, 2.5, 6);
+/** The Londres battery: a brick casemate with sixteen arched embrasures and earth on the roof. */
+/** Far levels: an arched opening as a flat dark shape a little in front of a plain wall. */
+function shade(o, k, { center, bottom, spring, radius, front }) {
+  const top = bottom + spring;
+  face(
+    o,
+    k,
+    [
+      [center - radius, bottom, front],
+      [center + radius, bottom, front],
+      [center + radius, top, front],
+      [center, top + radius, front],
+      [center - radius, top, front],
+    ],
+    [0, 0, -1],
+  );
+}
+function casemate(out, q, lod) {
+  const { o } = along(out, q),
+    n = D.casemateBays,
+    pitch = D.casematePitch,
+    w = n * pitch + 2.4,
+    d = D.casemateDepth,
+    h = D.casemateHeight,
+    sill = 1.6,
+    down = q.base - q.floor;
+  if (lod === 0) {
+    box(o, 'brick', 0, down, 0, w, h - down, d, true, false);
+    box(o, 'earth', 0, h, 0.6, w - 1.6, 1.1, d - 2.4, true, false);
+    return;
+  }
+  if (lod === 1) {
+    box(o, 'brick', 0, down, 0, w, h + 0.55 - down, d, true, false);
+    box(o, 'earth', 0, h + 0.55, 0.6, w - 1.6, 1.1, d - 2.4, true, false);
+    for (let i = 0; i < n; i++)
+      shade(o, 'metal', {
+        center: (i - (n - 1) / 2) * pitch,
+        bottom: sill,
+        spring: 1.7,
+        radius: D.casemateArch / 2,
+        front: -d / 2 - 0.08,
+      });
+    return;
+  }
+  box(o, 'brick', 0, down, 0, w, sill - down, d, true, false);
+  for (let i = 0; i < n; i++)
+    archWall(o, 'brick', {
+      center: (i - (n - 1) / 2) * pitch,
+      width: pitch,
+      height: h - sill,
+      bottom: sill,
+      spring: 1.7,
+      radius: D.casemateArch / 2,
+      front: -d / 2,
+      back: -d / 2 + 5,
+      segments: lod === 2 ? 8 : 12,
+    });
+  // The chamber behind the arches is dark: one wall set at the back of the embrasures.
+  face(
+    o,
+    'metal',
+    [
+      [-w / 2, sill, -d / 2 + 4.9],
+      [w / 2, sill, -d / 2 + 4.9],
+      [w / 2, h, -d / 2 + 4.9],
+      [-w / 2, h, -d / 2 + 4.9],
+    ],
+    [0, 0, -1],
+  );
+  for (const s of [-1, 1]) box(o, 'brick', s * (w / 2 - 0.6), sill, 0, 1.2, h - sill, d, true, false);
+  box(o, 'brick', 0, sill, d / 2 - 0.6, w - 2.4, h - sill, 1.2, true, false);
+  box(o, 'brick', 0, h, 0, w + 0.5, 0.55, d + 0.5);
+  box(o, 'earth', 0, h + 0.55, 0.6, w - 1.6, 1.1, d - 2.4, true, false);
+  for (const x of [-w / 4, 0, w / 4]) {
+    box(o, 'wood', x, 0.2, d / 2 + 0.02, 2, 2.6, 0.14);
+  }
+  tube(o, 'wood', [0, h + 1.6, 0], [0, h + 13, 0], 0.12, 6);
+  for (let i = 0; i < n; i++)
     tube(
       o,
-      'wood',
-      [-7, 2, D.londonTotalDepthEstimate / 2 + 80],
-      [-1, 2, D.londonTotalDepthEstimate / 2 + 80],
-      0.65,
-      8,
+      'metal',
+      [(i - (n - 1) / 2) * pitch, sill + 1.1, -d / 2 + 4],
+      [(i - (n - 1) / 2) * pitch, sill + 1.2, -d / 2 + 0.6],
+      0.28,
+      lod === 2 ? 5 : 8,
     );
+}
+/** Belfry stage: four corner piers, an arched opening on each side, a cornice over it. */
+function belfry(o, x, z, y, w, h, lod) {
+  const p = w * 0.3,
+    core = w * 0.34;
+  if (lod < 2) {
+    box(o, 'plaster', x, y, z, w, h, w, true, false);
+    if (lod === 1) for (const s of [-1, 1]) {
+      box(o, 'wood', x, y + h * 0.18, z + s * (w / 2 + 0.01), w * 0.34, h * 0.6, 0.1);
+      box(o, 'wood', x + s * (w / 2 + 0.01), y + h * 0.18, z, 0.1, h * 0.6, w * 0.34);
+    }
+  } else {
+    for (const sx of [-1, 1])
+      for (const sz of [-1, 1])
+        box(o, 'plaster', x + (sx * (w - p)) / 2, y, z + (sz * (w - p)) / 2, p, h, p, false);
+    const turn = (k) => ({
+      addTriangle(slot, ref, ps, _n, uv, col) {
+        const c = Math.round(Math.cos((k * Math.PI) / 2)),
+          s = Math.round(Math.sin((k * Math.PI) / 2)),
+          t = ps.map(([a, b, d]) => [x + c * a + s * d, b, z - s * a + c * d]);
+        o.addTriangle(slot, ref, t, normalFor(...t), uv, col);
+      },
+    });
+    for (let k = 0; k < 4; k++)
+      archWall(turn(k), 'plaster', {
+        width: w - 2 * p + 0.02,
+        height: h,
+        bottom: y,
+        spring: h * 0.62,
+        radius: core / 2,
+        front: -w / 2 + 0.12,
+        back: -w / 2 + p * 0.8,
+        segments: lod === 2 ? 6 : 10,
+      });
+  }
+  box(o, 'plaster', x, y + h, z, w + 1, 0.7, w + 1);
+}
+/** Triangle over a bay, its sloping sides edged with a band. */
+function pediment(o, x0, x1, y, rise, front, back) {
+  const m = (x0 + x1) / 2;
+  for (const [z, s] of [
+    [front, -1],
+    [back, 1],
+  ])
+    face(
+      o,
+      'plaster',
+      [
+        [x0, y, z],
+        [x1, y, z],
+        [m, y + rise, z],
+      ],
+      [0, 0, s],
+    );
+  for (const x of [x0, x1])
+    face(
+      o,
+      'plaster',
+      [
+        [x, y, front],
+        [x, y, back],
+        [m, y + rise, back],
+        [m, y + rise, front],
+      ],
+      [0, 1, 0],
+    );
+}
+/** San Carlos: porch with three arches in front and two on each side, two corner towers, a taller
+ * one behind the pediment, a nave between low flat aisles. The front faces -z here. */
+function church(out, lod) {
+  const q = P.church,
+    o = pose(out, q.at, q.floor, q.heading),
+    w = D.churchWidth,
+    front = -4.5,
+    depth = 9,
+    back = front + D.churchLength,
+    body = 10.6,
+    t = 5.2,
+    down = q.base - q.floor,
+    nave = 9.4,
+    zc = (front + depth + back) / 2,
+    len = back - front - depth;
+  box(o, 'brick', 0, down, (front + back) / 2, w + 0.6, -down, back - front + 0.6, true, false);
+  // Porch: a two-storey block, open arches below, plain wall with a cornice above.
+  if (lod < 2) {
+    box(o, 'plaster', 0, 0, front + depth / 2, w, body, depth, true, false);
+    if (lod === 1) {
+      const side = (s) => ({
+        addTriangle(slot, ref, ps, _n, uv, col) {
+          const r = ps.map(([a, b, c]) => [s * (w / 2 + front - c), b, a]);
+          o.addTriangle(slot, ref, r, normalFor(...r), uv, col);
+        },
+      });
+      for (let i = -1; i < 2; i++)
+        shade(o, 'wood', {
+          center: (i * w) / 3,
+          bottom: 0,
+          spring: 4.2,
+          radius: 1.4,
+          front: front - 0.08,
+        });
+      for (const s of [-1, 1])
+        for (const z of [-1.1, 2.6])
+          shade(side(s), 'wood', {
+            center: z,
+            bottom: 0,
+            spring: 4.2,
+            radius: 1.25,
+            front: front - 0.08,
+          });
+    }
+  } else {
+    const seg = lod === 2 ? 8 : 12,
+      pitch = w / 3,
+      wall = 1.5;
+    for (let i = 0; i < 3; i++)
+      archWall(o, 'plaster', {
+        center: (i - 1) * pitch,
+        width: pitch,
+        height: body,
+        spring: 4.2,
+        radius: 1.4,
+        front,
+        back: front + wall,
+        segments: seg,
+      });
+    const flank = (s) => ({
+      addTriangle(slot, ref, ps, _n, uv, col) {
+        const r = ps.map(([a, b, c]) => [s * (w / 2 + front - c), b, a]);
+        o.addTriangle(slot, ref, r, normalFor(...r), uv, col);
+      },
+    });
+    for (const s of [-1, 1])
+      for (const z of [0, 1])
+        archWall(flank(s), 'plaster', {
+          center: front + wall + (z + 0.5) * ((depth - wall) / 2),
+          width: (depth - wall) / 2,
+          height: body,
+          spring: 4.2,
+          radius: 1.25,
+          front,
+          back: front + wall,
+          segments: seg,
+        });
+    box(o, 'plaster', 0, 0, front + depth - 0.4, w - 3, body, 0.8, false);
+    box(o, 'wood', 0, 0, front + depth - 0.82, 2.6, 4.4, 0.12);
+    face(
+      o,
+      'plaster',
+      [
+        [-w / 2, 6.6, front],
+        [w / 2, 6.6, front],
+        [w / 2, 6.6, front + depth],
+        [-w / 2, 6.6, front + depth],
+      ],
+      [0, -1, 0],
+    );
+    for (const s of [-1, 1])
+      for (const z of [0, 1])
+        box(
+          o,
+          'wood',
+          s * (w / 2 + 0.01),
+          7.3,
+          front + 1.5 + (z + 0.5) * 3.75,
+          0.1,
+          1.9,
+          1.3,
+        );
+    if (lod >= 2) {
+      for (const x of [-w / 2 + 0.45, -pitch / 2, pitch / 2, w / 2 - 0.45])
+        box(o, 'plaster', x, 0, front - 0.12, 0.7, body - 1.1, 0.4);
+      box(o, 'plaster', 0, 6.05, front - 0.06, w + 0.24, 0.35, 0.3);
+    }
+  }
+  box(o, 'plaster', 0, body - 1.1, front + depth / 2, w + 0.5, 0.35, depth + 0.5, lod > 0);
+  box(o, 'plaster', 0, body, front + depth / 2, w + 1, 0.55, depth + 1);
+  const y = body + 0.55;
+  pediment(o, -w / 2 + t, w / 2 - t, y, 1.7, front, front + 2.2);
+  for (const s of [-1, 1]) {
+    const x = s * (w / 2 - t / 2),
+      z = front + t / 2;
+    box(o, 'plaster', x, y, z, t, 1.5, t, false);
+    belfry(o, x, z, y + 1.5, t - 0.5, 6, lod);
+    pyramid(o, 'roof', x, z, t + 0.2, t + 0.2, y + 8.2, D.churchSideTower - y - 8.2);
+  }
+  const ct = D.churchCentralTowerWidth,
+    cz = front + depth - ct / 2;
+  box(o, 'plaster', 0, y, cz, ct + 0.4, 7.4, ct + 0.4, false);
+  box(o, 'plaster', 0, y + 7.4, cz, ct + 1, 0.5, ct + 1);
+  belfry(o, 0, cz, y + 7.9, ct, 5.6, lod);
+  pyramid(o, 'roof', 0, cz, ct + 0.7, ct + 0.7, y + 14.2, D.churchCentralTower - y - 14.2);
+  if (lod >= 2)
+    for (const [x, z, h] of [
+      [0, cz, D.churchCentralTower],
+      [-(w - t) / 2, front + t / 2, D.churchSideTower],
+      [(w - t) / 2, front + t / 2, D.churchSideTower],
+    ]) {
+      box(o, 'metal', x, h - 0.2, z, 0.14, 1.8, 0.14);
+      box(o, 'metal', x, h + 0.75, z, 0.95, 0.14, 0.14);
+    }
+  // Nave with a tiled gable roof between aisles with flat roofs.
+  box(o, 'plaster', 0, 0, zc, nave, 8.4, len, false);
+  gable(o, 0, zc, nave + 1, len + 0.4, 8.4, 2.9);
+  for (const s of [-1, 1]) {
+    const aw = (w - nave) / 2;
+    if (lod < 2) box(o, 'plaster', s * (nave / 2 + aw / 2), 0, zc, aw, 5, len, true, false);
+    else {
+      const n = 9,
+        x = s * (w / 2 - 0.35);
+      for (let i = 0; i <= n; i++)
+        box(o, 'plaster', x, 0, zc - len / 2 + 0.5 + (i * (len - 1)) / n, 0.7, 4.3, 0.7, false);
+      box(o, 'plaster', s * (nave / 2 + aw / 2), 4.3, zc, aw + 0.3, 0.7, len + 0.3);
+      for (let i = 0; i < 4; i++) {
+        const z = zc - len / 2 + ((i + 0.5) * len) / 4;
+        box(o, 'wood', s * (nave / 2 + 0.01), 5.9, z, 0.12, 1.7, 1.5);
+        box(o, 'wood', s * (nave / 2 + 0.01), 0.1, z, 0.12, 2.8, 1.5);
+      }
+    }
   }
 }
-export function buildHumaita(o, _frame, lod = 3) {
-  count = 0;
-  partEvidence.length = 0;
-  archEvidence.length = 0;
-  defenceEvidence.length = 0;
-  const part = (id, fn) => {
-    const n = count;
-    fn();
-    partEvidence.push({ id, triangles: count - n });
-  };
-  part('whole-core-enclosure-and-connected-Quadrilateral', () => {
-    earthworks(o, P.core, 'core', lod);
-    earthworks(o, P.outer, 'Quadrilateral', lod);
-    earthworks(o, P.river, 'river-batteries', lod, true);
-  });
-  part('all-mapped-major-core-buildings-and-stores', () => {
-    for (const q of P.rooms) room(o, q, lod);
-  });
-  part('complete-Londres-sixteen-bay-casemate', () => casemate(o, lod));
-  part('whole-three-tower-SanCarlos-church', () => church(o, lod));
-  part('all-eight-river-batteries-and-six-named-outworks', () => platforms(o, lod));
-  part('PasoPucu-headquarters-earthworks-and-watchtower', () => headquarters(o, lod));
-  part('intrinsic-three-strand-river-chain-boom', () => boom(o, lod));
+/** Lookout on four posts with a railed floor and a thatched cap. */
+function lookout(out, q, lod, h) {
+  const o = pose(out, q.at, q.floor, 0),
+    s = 2.1,
+    down = q.base - q.floor;
+  if (lod === 0) return;
+  if (lod === 1) {
+    // Four thin posts would not show: one narrow shaft holds the platform.
+    box(o, 'wood', 0, down, 0, 2.2, h - 3.1 - down, 2.2, false);
+    pyramid(o, 'wood', 0, 0, 6.2, 6.2, h - 3.1, 5);
+    return;
+  }
+  for (const x of [-s, s])
+    for (const z of [-s, s]) box(o, 'wood', x, down, z, 0.32, h - down, 0.32, false);
+  box(o, 'wood', 0, h - 3.1, 0, 5.6, 0.25, 5.6);
+  pyramid(o, 'wood', 0, 0, 6.6, 6.6, h, 2.1);
+  if (lod < 2) return;
+  for (const k of [-1, 1]) {
+    box(o, 'wood', 0, h - 1.9, k * 2.65, 5.4, 0.12, 0.12);
+    box(o, 'wood', k * 2.65, h - 1.9, 0, 0.12, 0.12, 5.4);
+    for (let j = 0; j < 2; j++) {
+      const a = (j * (h - 3.4)) / 2,
+        b = ((j + 1) * (h - 3.4)) / 2;
+      tube(o, 'wood', [-s, a, k * s], [s, b, k * s], 0.1, 4);
+      tube(o, 'wood', [k * s, a, s], [k * s, b, -s], 0.1, 4);
+    }
+  }
+  for (const x of [-0.35, 0.35])
+    tube(o, 'wood', [x, 0, s + 1.6], [x, h - 2.9, s + 0.3], 0.07, 4);
 }
-export const humaitaSkyline = outward((o) => buildHumaita(o, null, 0), { ground: ['earth'], grade: -7, maxTriangles: 1000 }),
-  humaitaDistrict = outward((o) => buildHumaita(o, null, 1), { ground: ['earth'], grade: -7, maxTriangles: 4000 }),
-  humaitaStreet = outward((o) => buildHumaita(o, null, 2), { ground: ['earth'], grade: -7 }),
-  humaitaCloseup = outward((o) => buildHumaita(o, null, 3), { ground: ['earth'], grade: -7 });
+/** Paso Pucu: four thick earth traverses round a yard of thatched huts with a tall lookout. */
+function headquarters(out, lod) {
+  const q = P.headquarters,
+    o = pose(out, q.at, q.floor, 0),
+    [l, w, h] = D.headquartersTraverse,
+    down = q.base - q.floor;
+  for (const s of [-1, 1])
+    for (const turn of [false, true]) {
+      const lx = turn ? w : l,
+        lz = turn ? l : w,
+        x = turn ? s * 26 : 0,
+        z = turn ? 0 : s * 26;
+      if (lod === 0) box(o, 'earth', x, down, z, lx, h - down, lz, true, false);
+      else {
+        const k = 2.6,
+          ring = (g, y) => [
+            [x - lx / 2 + g, y, z - lz / 2 + g],
+            [x + lx / 2 - g, y, z - lz / 2 + g],
+            [x + lx / 2 - g, y, z + lz / 2 - g],
+            [x - lx / 2 + g, y, z + lz / 2 - g],
+          ],
+          a = ring(0, down),
+          b = ring(k, h);
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4,
+            m = [a[i], a[j], b[j], b[i]];
+          face(o, 'earth', m, [a[i][0] + a[j][0] - 2 * x, 0, a[i][2] + a[j][2] - 2 * z]);
+        }
+        face(o, 'earth', b, [0, 1, 0]);
+      }
+    }
+  if (lod === 0) return;
+  for (const [x, z] of [
+    [-12, -10],
+    [2, -11],
+    [-11, 6],
+    [3, 9],
+    [14, 9],
+  ]) {
+    box(o, 'wood', x, down, z, 8, 2.8 - down, 5.4, false);
+    gable(o, x, z, 9, 6.4, 2.8, 2.2, 'wood');
+  }
+  lookout(out, { at: [q.at[0] + 14, q.at[1] - 2], floor: q.floor, base: q.base }, lod, D.headquartersTowerHeight);
+}
+/** The boom: three strands from the brick windlass house to the far bank. */
+function boom(out, lod) {
+  const q = P.chainHouse,
+    o = pose(out, q.at, q.floor, 0),
+    line = P.chain;
+  if (lod > 0) {
+    box(o, 'brick', 0, q.base - q.floor, 0, 8, 3.4 + q.floor - q.base, 9, false);
+    gable(o, 0, 0, 8.8, 9.8, 3.4, 2.1);
+  }
+  if (lod < 2) return;
+  for (const s of [-0.7, 0, 0.7])
+    for (let i = 1; i < line.length; i++)
+      tube(
+        out,
+        'metal',
+        [line[i - 1][0] + s, line[i - 1][2], line[i - 1][1]],
+        [line[i][0] + s, line[i][2], line[i][1]],
+        0.14,
+        4,
+      );
+}
+export function buildHumaita(o, _frame, lod = 3) {
+  for (const l of P.lines) parapet(o, l.points, lod);
+  for (const q of P.ranges) if (lod > 0 || Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) > 78) range(o, q, lod);
+  for (const q of P.batteries) (q.kind === 'casemate' ? casemate : barbette)(o, q, lod);
+  if (lod > 0)
+    for (const q of P.outworks)
+      barbette(o, { ...q, a: [q.at[0] - 12, q.at[1]], b: [q.at[0] + 12, q.at[1]], guns: 3 }, lod);
+  for (const q of P.watchtowers) lookout(o, q, lod, D.watchtowerHeight);
+  church(o, lod);
+  headquarters(o, lod);
+  boom(o, lod);
+}
+const repair = { ground: ['earth'], grade: -14 };
+export const humaitaSkyline = outward((o) => buildHumaita(o, null, 0), {
+    ...repair,
+    maxTriangles: 1000,
+  }),
+  humaitaDistrict = outward((o) => buildHumaita(o, null, 1), { ...repair, maxTriangles: 4000 }),
+  humaitaStreet = outward((o) => buildHumaita(o, null, 2), { ...repair, maxTriangles: 16000 }),
+  humaitaCloseup = outward((o) => buildHumaita(o, null, 3), repair);
 const root = 'content/worldgen/source/places/6e/6en/fortress_of_humaita',
-  l = P.london.center,
-  whole = [-3300, 0, 2500],
-  core = [-700, 8, -400],
-  view = (x, y, z) => {
-    const c = Math.cos(P.heading),
-      s = Math.sin(P.heading);
-    return [l[0] + c * x + s * z, P.london.y + y, l[1] - s * x + c * z];
-  };
+  londres = P.batteries.find((q) => q.id === 'londres'),
+  mid = [(londres.a[0] + londres.b[0]) / 2, (londres.a[1] + londres.b[1]) / 2],
+  core = [-700, 2, 350],
+  coreFrom = [-1900, 900, -1900];
 export const humaitaModel = {
   id: 'fortress_of_humaita',
   key: 'fortress_of_humaita',
@@ -849,7 +973,7 @@ export const humaitaModel = {
   recipe: 'humaita-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: outward(buildHumaita, { ground: ['earth'], grade: -7 }),
+  build: outward(buildHumaita, repair),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'historical-proposal',
@@ -863,14 +987,14 @@ export const humaitaModel = {
     validUntil: '1868-02-18',
     currentWorldEligible: false,
   },
-  camera: [-2200, 1100, 1300],
+  camera: coreFrom,
   lookAt: core,
-  portableGroundY: -20,
   mediumFiContext: {
     scale: 45,
-    groundY: -20,
+    groundY: -3,
     far: 40000,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    water: { path: 'native-water.json' },
   },
   embeddedCanonicalGraphs: [
     'earth_rammed',
@@ -880,38 +1004,22 @@ export const humaitaModel = {
     'wood_weatherboard',
     'metal_painted',
   ],
-  groundCutout: {
-    minHeight: -20,
-    outline: actualGroundOutlines[0],
-    additionalOutlines: actualGroundOutlines.slice(1),
-    basis:
-      'Only actual joined-profile earthwork boundaries and authored building/battery footprints; coarse24m research buffers replaced by physical mesh extents without altering original field/floors/main sections. No broad site pad. Original source heights retained. Historic controls/grade are approximate.',
-  },
   qaCameras: [
+    { name: 'whole-system-from-the-south', position: [-1500, 9000, 19500], lookAt: [-3600, 0, 5200] },
+    { name: 'riverfront-and-camp-from-over-the-river', position: coreFrom, lookAt: core },
     {
-      name: 'whole-fortress-and-outer-quadrilateral',
-      position: [1000, 11500, 15000],
-      lookAt: whole,
+      name: 'londres-casemate-from-the-river',
+      position: [mid[0] + 25, 9, mid[1] - 118],
+      lookAt: [mid[0] + 2, 6, mid[1]],
     },
-    {
-      name: 'complete-riverfront-core-and-internal-buildings',
-      position: [-2200, 1100, 1300],
-      lookAt: core,
-    },
-    {
-      name: 'londres-arched-ports-vault-depth-and-earth-roof',
-      position: view(75, 20, -60),
-      lookAt: view(0, 3, -5),
-    },
-    {
-      name: 'three-tower-san-carlos-open-front-arcade',
-      position: [-75, 35, 70],
-      lookAt: [0, 13, 0],
-    },
+    { name: 'san-carlos-front-and-north-side', position: [-46, 13, -24], lookAt: [6, 11, 0] },
+    { name: 'cadena-battery-and-chain', position: [-585, 26, -150], lookAt: [-690, -1, 20] },
+    { name: 'trench-line-at-the-south-east', position: [640, 9, 960], lookAt: [712, -1, 985] },
+    { name: 'paso-pucu-headquarters', position: [-2300, 34, 8010], lookAt: [-2361, 6, 7938] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `fortress-core-${reviewLod}`,
-    position: [-2200, 1100, 1300],
+    position: coreFrom,
     lookAt: core,
     reviewLod,
   })),
@@ -927,7 +1035,7 @@ export const humaitaModel = {
       closeup: { export: 'humaitaCloseup', errorMeters: 0, surfaces },
     },
   },
-  limitations: [P.geometryBasis, P.sectionBasis, ...P.limits],
+  limitations: [...Object.values(P.registration), P.sectionBasis, ...P.limits],
   sourceLicense:
-    'Original authored geometry under repository license. Three already-cleared published Qualla named nineteenth-century engineer/Agostini prints and independently cleared original fullplan/Thompson1869librarybook. OSMODbL/WikidataCC0 historical site controls, primary factual scalar dimensions. No modern reconstruction images or baked photographs. Whole1867architectural interpretation with explicit estimated hidden details/registration/grade.',
+    'Original authored geometry under repository license. Plans and views used are in the public domain (Jourdan 1871, Brazilian second corps 1868, Thompson 1869, Agostini 1867, photographs of 1868); photographs of the ruin are CC BY-SA; map data from OpenStreetMap (ODbL). No photograph is baked into the model.',
 };

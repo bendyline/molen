@@ -30,13 +30,21 @@ export function warwickGround(x, z) {
     (at(0, 0) * (1 - fx) + at(1, 0) * fx) * (1 - fz) + (at(0, 1) * (1 - fx) + at(1, 1) * fx) * fz
   );
 }
+/** The bridge falls from the barbican (x 79) to the drive on the far side of the moat (x 103). */
+function bridgeFall(x, y, z) {
+  return x > 79 && y > 0 && Math.abs(z - 6.6) < 3 ? (4.4 * (x - 79)) / 24 : 0;
+}
 function reviewed(o, level) {
   const far = level === 'skyline';
   function emit(s, r, p, n, _uv, c) {
     if (far && n[1] < -0.98) return;
+    // Pieces of the bank between points of its outer edge alone: loose level sheets, no surface.
+    if (n[1] > 0.98 && p.every((v) => v[1] === 0)) return;
     const ps = p.map(([x, y, z]) => [
         x,
-        y === 0 && n[1] < 0.98 ? Math.min(-6, warwickGround(x, z) - 1.5) : y + -6,
+        y === 0 && n[1] < 0.98
+          ? Math.min(-6, warwickGround(x, z) - 1.5)
+          : y + -6 - bridgeFall(x, y, z),
         z,
       ]),
       col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;

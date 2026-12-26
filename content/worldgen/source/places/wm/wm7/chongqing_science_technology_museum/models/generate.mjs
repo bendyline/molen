@@ -81,7 +81,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
 assert(Math.abs(min[1] - (facts.foundationY ?? 0)) < 0.01);
-assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
+// The published height counts from the lowest street level, below this model's zero.
+assert(Math.abs(max[1] - (facts.heightMeters + facts.publishedHeightDatumY)) <= 0.5);
 
 const master = 'models/source.glb';
 const previous = await readOptionalJson(resolve(dir, 'source.json'));

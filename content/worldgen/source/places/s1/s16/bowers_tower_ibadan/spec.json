@@ -9,32 +9,32 @@
     "longitude": 3.896598056,
     "latitude": 7.392036111
   },
-  "visualBrief": "Terracotta stepped footing and tapering lookout shaft with balcony rails and compact upper lookout cap.",
+  "visualBrief": "A square tower of brown granite plaster on six brick steps. Each face carries a tall sunk grey-green panel with narrow slits; the north and south sides have a door below it. A concrete gallery on short brackets with an iron rail runs round the foot of a small square room with round-headed doorways, and above it four concrete piers hold a ring and a dome over an open drum. Four low walls with stepped copings spread from the corners across the steps.",
   "size": [
-    6.340000152587891,
-    18.730000913143158,
-    6.319999933242798
+    11.69554615020752,
+    19.8900009393692,
+    11.69554615020752
   ],
   "actualBounds": {
     "min": [
-      -3.1700000762939453,
-      -0.4399999976158142,
-      -2.8299999237060547
+      -5.84777307510376,
+      -1.600000023841858,
+      -5.84777307510376
     ],
     "max": [
-      3.1700000762939453,
+      5.84777307510376,
       18.290000915527344,
-      3.490000009536743
+      5.84777307510376
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal threshold side of the stepped tower base",
-    "origin": "Building center at assumed grade"
+    "front": "+Z the south door side",
+    "origin": "Centre of the shaft at the foot of the steps"
   },
   "sourceFacts": [
-    "Oyo State's tourism book identifies the 1936 monument on Oke Are as 60 ft high and publishes a photograph of the upper deck.",
-    "An independent visitor documents the terracotta-painted concrete and narrow internal approach. Dated exterior photographs show the stepped base, tapered shaft and projecting ring-level lookout."
+    "The tower was built in 1936 on Oke Are and is 60 ft (18.29 m) high.",
+    "A winding stair climbs to the gallery and shows through the doorways."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -60,13 +60,19 @@
     }
   ],
   "referencePages": [
-    "https://tourism.oyostate.gov.ng/wp-content/uploads/2025/07/NEW-DEAL-BOOK-ITSOYOSTATE-2025.pdf#page=25",
-    "https://www.foluoyefeso.com/post/bowers-tower-ibadan",
-    "https://commons.wikimedia.org/wiki/File:The_Iconic_Bowers_Tower_Monument_-_Layipo,_Ibadan,_Nigeria._02.jpg",
-    "https://www.wikidata.org/wiki/Q108910280"
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower_Ibadan_-_0502.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower_Ibadan_-_0505.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower_Ibadan_-_0506.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower,_Ibadan_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower,_Ibadan_14.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bower%27s_Tower_04.jpg",
+    "https://en.wikipedia.org/wiki/Bower%27s_Tower",
+    "https://www.wikidata.org/wiki/Q108910280",
+    "https://www.openstreetmap.org/way/1284712099"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       3.896598056,
       7.392036111
@@ -75,119 +81,149 @@
     "groundModelY": 0,
     "source": "https://www.wikidata.org/wiki/Q108910280",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named Bower Tower item Q108910280 and government hilltop identity resolve the location. Published images are useful for geometry. They leave the exact shaft center, step azimuth and summit slab grade unresolved."
+    "note": "The Wikidata point of the tower gives the centre. In the photographs a yellow pavilion stands about 11 m behind the door side; the only mapped building near the point (way 1284712099) lies 10.7 m south of it, which confirms the point. The low sun in a dated photograph shows that the doors look north and south."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Small plan dimensions and rail geometry are scaled by photography. Hill terrain, antennae and independent hilltop buildings are outside the asset."
+    "Widths and levels are measured in one distant photograph and scaled with the published height; the height is taken to include the six steps.",
+    "The curled ornaments in the gallery rail, the radio masts and the pavilions of the garden are left out."
   ],
   "qaCameras": [
     {
-      "name": "hilltop-taper-and-balcony",
+      "name": "door-side",
       "position": [
-        19,
-        11,
-        27
+        -12,
+        2.2,
+        34
       ],
       "lookAt": [
         0,
-        8,
+        8.8,
         0
       ],
-      "fov": 44
+      "fov": 36
     },
     {
-      "name": "observation-balcony",
+      "name": "gallery-and-lantern",
+      "position": [
+        8,
+        7,
+        20
+      ],
+      "lookAt": [
+        0,
+        14.6,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "steps-and-walls",
       "position": [
         10,
-        18.2,
-        16
+        2.6,
+        13
       ],
       "lookAt": [
         0,
-        14.4,
+        1.8,
         0
       ],
-      "fov": 43
+      "fov": 52
     },
     {
-      "name": "rear-step-and-shaft",
+      "name": "slit-side-from-above",
       "position": [
-        -18,
-        11,
-        -25
+        30,
+        24,
+        -14
       ],
       "lookAt": [
         0,
         8,
         0
       ],
-      "fov": 46
+      "fov": 38
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s1/s16/bowers_tower_ibadan/models/geometry.mjs",
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
+      "steps": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.89
+        "roughness": 0.92,
+        "metallic": 0
       },
-      "shaft": {
+      "wall": {
         "slot": "wall",
         "graph": "stucco",
-        "roughness": 0.87
+        "roughness": 0.93,
+        "metallic": 0
       },
-      "band": {
+      "trim": {
         "slot": "trim",
         "graph": "concrete_plain",
-        "roughness": 0.81
+        "roughness": 0.9,
+        "metallic": 0
       },
       "rail": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.72
+        "roughness": 0.7,
+        "metallic": 0.1
       },
       "shadow": {
         "slot": "window",
-        "localRef": "palette:#484039",
-        "name": "Observation and access recess",
-        "roughness": 0.69
+        "localRef": "palette:#ffffff",
+        "name": "Stairwell in shade",
+        "roughness": 0.9,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
+          "steps": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "shaft": {
+          "wall": {
             "slot": "wall",
             "graph": "stucco",
-            "roughness": 0.87
+            "roughness": 0.93,
+            "metallic": 0
           },
-          "band": {
+          "trim": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.81
+            "roughness": 0.9,
+            "metallic": 0
           },
           "rail": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "shadow": {
             "slot": "window",
-            "localRef": "palette:#484039",
-            "name": "Observation and access recess",
-            "roughness": 0.69
+            "localRef": "palette:#ffffff",
+            "name": "Stairwell in shade",
+            "roughness": 0.9,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -195,31 +231,36 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
+          "steps": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "shaft": {
+          "wall": {
             "slot": "wall",
             "graph": "stucco",
-            "roughness": 0.87
+            "roughness": 0.93,
+            "metallic": 0
           },
-          "band": {
+          "trim": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.81
+            "roughness": 0.9,
+            "metallic": 0
           },
           "rail": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "shadow": {
             "slot": "window",
-            "localRef": "palette:#484039",
-            "name": "Observation and access recess",
-            "roughness": 0.69
+            "localRef": "palette:#ffffff",
+            "name": "Stairwell in shade",
+            "roughness": 0.9,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -230,10 +271,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 932,
-    "vertices": 1800,
+    "triangles": 2668,
+    "vertices": 5182,
     "materials": 5,
-    "bytes": 79224,
-    "sha256": "sha256:5cce2a7444ccb8183515e7d1d2295e53b934eb29644b57b06d9b0f45355ca384"
+    "bytes": 221796,
+    "sha256": "sha256:9640ea0c36e869577276e36dfd5a42eb4b4a45bcd8446409b64715ae0266f45c"
   }
 }

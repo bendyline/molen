@@ -1,0 +1,100 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
+  "inputHash": "sha256:64fa829af40c4dc53f11ce42ffe71f32801e84e9e6df1a3f8635652820de5960",
+  "sourceHash": "sha256:36f7c07f3a97173072bac0f9eb888375a0c267e0e3168145c1ba9e2880273686",
+  "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+  "placementHash": "sha256:5c9a3f926ac8aceea36af6aed9834f057354d5c3c80ceec640ba0b55a0bcb4b0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "great-lavra-bell-tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "great-lavra-bell-tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 200.66,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 200.17,
+    "siteGrades": [],
+    "planM2": 643,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.91,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/81247740",
+          "id": 35184453336572,
+          "areaM2": 705,
+          "covered": 0.91
+        },
+        {
+          "osm": "way/673845913",
+          "id": 35185045934745,
+          "areaM2": 516,
+          "covered": 1
+        },
+        {
+          "osm": "way/673845912",
+          "id": 35185045934744,
+          "areaM2": 324,
+          "covered": 1
+        },
+        {
+          "osm": "way/673845911",
+          "id": 35185045934743,
+          "areaM2": 173,
+          "covered": 1
+        },
+        {
+          "osm": "way/673845910",
+          "id": 35185045934742,
+          "areaM2": 99,
+          "covered": 1
+        },
+        {
+          "osm": "way/673845909",
+          "id": 35185045934741,
+          "areaM2": 42,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.85,
+      "gapP95": -1.27,
+      "gapMax": -1.16,
+      "zeroMin": -0.37,
+      "zeroP50": 0.55,
+      "zeroMax": 2.24,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 199.9,
+      "groundAtAnchor": 199.22,
+      "gapP50": -2.66,
+      "gapMax": -0.79,
+      "zeroMin": -0.75,
+      "zeroP50": 0.74,
+      "zeroMax": 2.61,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan looked at: the eight-sided tower stands centred in the mapped round outline of way 81247740 (offset 0 m, overlap 0.91, no part of the model outside). The cutout takes that way and its five building parts, and the viewer removes exactly these six. The open ground around the foot runs from 0.4 m above the model zero to 2.2 m below it; the foundation reaches 3.4 m down, so it is buried by at least 1.16 m everywhere (0.79 m on the regional terrain). No road runs through the tower."
+}

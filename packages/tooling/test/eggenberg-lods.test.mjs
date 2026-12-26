@@ -111,7 +111,6 @@ it('reconstitutes the individual palace source and signed native frame without c
     expect(bottom).toBeLessThan(field.sampleHeight(x, z));
   }
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(371);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(3);

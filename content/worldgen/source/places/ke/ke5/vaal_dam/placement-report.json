@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.vaal_dam",
   "inputHash": "sha256:1adcb5173de1c421ef89c21c71caf2454bc057f1d70d5286f0149ac73ac53eb8",
-  "placementHash": "sha256:19d775a4e78166d1eabfba59ddd662f751f39777308aeaaa0961b69d5b417c99",
+  "sourceHash": "sha256:eb57082219cfa4426b2b6c310b343af3151b3b47dba55f5e750a20a8b03b5a74",
+  "runtimeHash": "sha256:5df34a1d2740a36e4ad34b0c10c350c9b87f0a0af0253c3b441c74dd7524d0f7",
+  "placementHash": "sha256:344aec5492a968318f053fef93388d01939b72ec65bc6a4bfd7ccd6e003aa7cc",
   "entry": {
     "id": "vaal.dam",
     "title": "Vaal Dam",
@@ -20,6 +22,27 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          111,
+          -15
+        ],
+        [
+          133.3,
+          -15
+        ],
+        [
+          133.3,
+          9.3
+        ],
+        [
+          111,
+          9.3
+        ]
+      ],
+      "basis": "The mapped outlet tower on the wall, OSM way 365833799, with a margin of 0.8 m: the model shows that tower. The four small mapped houses on the crest and at the east end (ways 365833789, 365833792, 365833795 and 365833796) are not in the model and stay."
+    },
     "groundCutout": {
       "outline": [
         [
@@ -170,5 +193,138 @@
     "source": "https://build.protomaps.com/20261031.pmtiles",
     "note": "Vaal Dam’s gravity wall and earthfill shoulders, with a 714 m service deck, 60 crest gates, the outlet tower and hoists, and the stepped downstream chute. Fixed absolute datum 1485.988520375 m. The standard viewer sampler yields 1486.60 m upstream and 1454.10 m downstream. The modeled deck at 1493.3 m and 63 m structural wall depth are exterior approximations. The higher comparison uses the 1487 m storage servitude contour. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "vaal.dam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "vaal.dam",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 15.4,
+    "baseElevation": 1485.99,
+    "groundAtAnchor": 1482.89,
+    "siteGrades": [],
+    "planM2": 14639,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.049,
+      "modelOutsideMapped": 0.95,
+      "centroidOffsetM": 71.2,
+      "buildings": [
+        {
+          "osm": "way/365833799",
+          "id": 35184737922631,
+          "areaM2": 474,
+          "covered": 0.79
+        },
+        {
+          "osm": "way/365833795",
+          "id": 35184737922627,
+          "areaM2": 96,
+          "covered": 1
+        },
+        {
+          "osm": "way/365833789",
+          "id": 35184737922621,
+          "areaM2": 93,
+          "covered": 1
+        },
+        {
+          "osm": "way/365833792",
+          "id": 35184737922624,
+          "areaM2": 87,
+          "covered": 1
+        },
+        {
+          "osm": "way/365833796",
+          "id": 35184737922628,
+          "areaM2": 76,
+          "covered": 0.92
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/365833789",
+        "areaM2": 93,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/365833792",
+        "areaM2": 87,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/365833795",
+        "areaM2": 96,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/365833796",
+        "areaM2": 76,
+        "coveredByModel": 0.92
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/365833799",
+        "areaM2": 474,
+        "outsideModelM2": 102
+      },
+      {
+        "osm": "way/365833796",
+        "areaM2": 76,
+        "outsideModelM2": 6
+      },
+      {
+        "osm": "way/365833789",
+        "areaM2": 93,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/365833792",
+        "areaM2": 87,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/365833795",
+        "areaM2": 96,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.07,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -21.39,
+      "gapP95": -4,
+      "gapMax": -2.77,
+      "zeroMin": -10.68,
+      "zeroP50": -0.75,
+      "zeroMax": 27.16,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1485.99,
+      "groundAtAnchor": 1477.15,
+      "gapP50": -20.83,
+      "gapMax": -1.42,
+      "zeroMin": -9.2,
+      "zeroP50": 0.16,
+      "zeroMax": 27.93,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Only the mapped outlet building on the wall (way 365833799, 474 m2) is taken away, by a mask on its outline, and the model shows the outlet tower there. Four small mapped houses, two or three storeys on 76 to 96 m2, stay on purpose: three on the western embankment and one at the east end stand on ground that the model carries, but the model has no houses there. The low IoU means nothing for a wall 713 m long. The deck line lies on the shore between reservoir and river. The wall reaches everywhere into the ground, at least 2.8 m on the planet terrain and 1.4 m on the regional one, and at both ends the crest at 1493.3 m meets the banks (1489 to 1495 m)."
 }

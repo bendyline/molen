@@ -1,5 +1,4 @@
-/** Open visitor facade and shallow ridge of the archive gallery. */
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** Closed ribbed front, pillared canopy, wooden door and shallow roof of the archive gallery. */
 import {
   face,
   transform,
@@ -9,18 +8,65 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 const tone = {
-  cream: rgb('d0ba8b'),
-  interior: rgb('d8d2ba'),
+  siding: rgb('dcd8c8'),
+  seam: rgb('b9b5a6'),
   roof: rgb('9a9993'),
-  edge: rgb('a4875c'),
-  slab: rgb('aa9c80'),
-  glass: rgb('7a9ca3'),
-  gold: rgb('c39a5b'),
-  frame: rgb('a29478'),
-  shadow: rgb('4e605e'),
-  banner: rgb('315e73'),
+  edge: rgb('cfcabb'),
+  slab: rgb('b3a58c'),
+  glass: rgb('8f9c94'),
+  frame: rgb('c9c4b2'),
+  louver: rgb('8d8f8c'),
+  post: rgb('b58f55'),
+  tiles: rgb('9a5642'),
+  door: rgb('a97938'),
+  panel: rgb('8a5e29'),
+  opening: rgb('39413f'),
+  emblem: rgb('23467c'),
+  badge: rgb('d9b13a'),
+  planter: rgb('b5705f'),
+  leaves: rgb('5f7d45'),
 };
-const mix = (a, b, t) => a + (b - a) * t;
+
+/** A convex solid between two rings of the same length, every face turned away from its middle. */
+export function solid(out, slot, low, high, color) {
+  const all = [...low, ...high];
+  const middle = [0, 1, 2].map((i) => all.reduce((sum, p) => sum + p[i], 0) / all.length);
+  const outside = (points) => {
+    const [a, b, c] = points;
+    const u = b.map((v, i) => v - a[i]),
+      w = c.map((v, i) => v - a[i]);
+    const normal = [
+      u[1] * w[2] - u[2] * w[1],
+      u[2] * w[0] - u[0] * w[2],
+      u[0] * w[1] - u[1] * w[0],
+    ];
+    const away = normal.reduce((sum, n, i) => sum + n * (a[i] - middle[i]), 0);
+    return away < 0 ? points.toReversed() : points;
+  };
+  for (let i = 0; i < low.length; i++) {
+    const j = (i + 1) % low.length;
+    face(out, slot, outside([low[i], low[j], high[j], high[i]]), color);
+  }
+  for (const ring of [low, high])
+    for (let i = 1; i < ring.length - 1; i++)
+      triangle(out, slot, outside([ring[0], ring[i], ring[i + 1]]), color);
+}
+
+/** A flat upright shape given by its outline in x and y, between two depths. */
+export const slab = (out, slot, outline, near, far, color) =>
+  solid(
+    out,
+    slot,
+    outline.map(([x, y]) => [x, y, near]),
+    outline.map(([x, y]) => [x, y, far]),
+    color,
+  );
+
+export const disc = (x, y, radius, sides) =>
+  Array.from({ length: sides }, (_, i) => {
+    const a = (Math.PI * 2 * (i + 0.5)) / sides;
+    return [x + Math.cos(a) * radius, y + Math.sin(a) * radius];
+  });
 
 export function shallowGalleryRoof(out, { width, depth, eave, ridge }, lod) {
   const w = width / 2,
@@ -39,187 +85,163 @@ export function shallowGalleryRoof(out, { width, depth, eave, ridge }, lod) {
     box(out, 'trim', [-0.045, ridge - 0.035, near], [0.045, ridge + 0.075, far], tone.edge);
 }
 
-function solidStair(out, x, floor, length, level, direction, lod) {
-  const count = lod === 2 ? 6 : 12;
-  const step = length / count;
-  for (let i = 0; i < count; i++) {
-    const frac = (i + 1) / count;
-    box(
-      out,
-      'stone',
-      [x - 1.17, floor - 0.08, i * step],
-      [x + 1.17, floor + level * frac, (i + 1) * step + 0.005],
-      tone.slab,
-    );
-  }
-  if (lod > 1)
-    for (const s of [-1, 1]) {
-      const side = x + 1.1 * s;
-      beam(
-        out,
-        'trim',
-        [side, floor + 0.84, 0],
-        [side, floor + level + 0.84, length],
-        0.075,
-        0.09,
-        tone.frame,
-      );
-      for (let i = 0; i <= 4; i++) {
-        const t = i / 4;
+function door(out, lod) {
+  const wide = 3.4;
+  box(out, 'trim', [-wide, 0.02, -0.3], [wide, 2.75, 0.04], tone.door);
+  slab(
+    out,
+    'trim',
+    [
+      [-wide - 0.22, 2.75],
+      [wide + 0.22, 2.75],
+      [wide + 0.22, 2.98],
+      [0, 3.95],
+      [-wide - 0.22, 2.98],
+    ],
+    -0.42,
+    0.04,
+    tone.door,
+  );
+  for (const s of [-1, 1]) {
+    box(out, 'trim', [s * 1.15 - 0.62, 0.05, -0.34], [s * 1.15 + 0.62, 2.3, -0.2], tone.opening);
+    if (lod > 1) {
+      for (const y of [0.25, 1.32])
         box(
           out,
           'trim',
-          [side - 0.034, floor + level * t, length * t - 0.04],
-          [side + 0.034, floor + level * t + 0.84, length * t + 0.04],
-          direction < 0 ? tone.frame : tone.edge,
+          [s * 2.55 - 0.48, y, -0.35],
+          [s * 2.55 + 0.48, y + 0.88, -0.2],
+          tone.panel,
         );
-      }
+      box(out, 'trim', [s * 3.2 - 0.14, 0.02, -0.39], [s * 3.2 + 0.14, 2.75, -0.2], tone.panel);
     }
+  }
+  if (lod > 1) slab(out, 'trim', disc(0, 3.3, 0.3, 12), -0.47, -0.4, tone.badge);
 }
 
-function portal(out, eaves, lod) {
-  const z = 2.54;
-  const width = 3.63,
-    y = 4.02;
-  const door = 2.8;
-  for (const s of [-1, 1]) {
-    const x = s * door;
-    box(out, 'stone', [x - 0.32, 0.04, z - 0.25], [x + 0.32, y, z + 0.26], tone.gold);
-    if (lod > 1)
-      box(out, 'trim', [x - 0.41, y - 0.18, z - 0.33], [x + 0.41, y + 0.08, z + 0.31], tone.edge);
-  }
-  box(out, 'wall', [-width, y - 0.06, z - 0.29], [width, y + 0.19, z + 0.43], tone.cream);
-  triangle(
+function canopy(out, depth, lod) {
+  const wide = 14.9,
+    front = -depth,
+    low = 5.45,
+    high = 7.05;
+  for (const x of [-13.9, -4.9, 4.9, 13.9])
+    box(out, 'trim', [x - 0.34, 0, front - 0.34], [x + 0.34, 5.02, front + 0.34], tone.post);
+  box(out, 'trim', [-14.4, 4.98, front - 0.3], [14.4, low, front + 0.3], tone.post);
+  if (lod > 0)
+    for (const x of [-13.9, -4.9, 4.9, 13.9])
+      box(out, 'trim', [x - 0.17, 4.98, front + 0.3], [x + 0.17, 5.4, 0.02], tone.post);
+  const edge = front - 0.75;
+  solid(
     out,
-    'wall',
+    'roof',
     [
-      [width, y + 0.17, z - 0.29],
-      [-width, y + 0.17, z - 0.29],
-      [0, y + 1.12, z - 0.29],
+      [-wide, low - 0.12, edge],
+      [wide, low - 0.12, edge],
+      [wide, high - 0.12, 0.02],
+      [-wide, high - 0.12, 0.02],
     ],
-    tone.cream,
-  );
-  for (const side of [-1, 1])
-    box(
-      out,
-      'glazing',
-      [side * door * 0.538 - 1.37, 0.23, z - 0.06],
-      [side * door * 0.538 + 1.37, y - 0.14, z + 0.007],
-      tone.glass,
-    );
-  box(out, 'trim', [-0.043, 0.16, z - 0.105], [0.043, y - 0.11, z + 0.021], tone.frame);
-  box(
-    out,
-    'wall',
-    [-width, eaves - 0.73, z + 0.03],
-    [width, eaves - 0.47, z + 0.39],
-    tone.interior,
+    [
+      [-wide, low, edge],
+      [wide, low, edge],
+      [wide, high, 0.02],
+      [-wide, high, 0.02],
+    ],
+    tone.tiles,
   );
 }
 
-function glazedFront(out, half, base, span, lod) {
-  const z = 0.03;
-  const peak = (x) => base + span * (1 - Math.abs(x) / half);
-  if (lod === 0) {
-    triangle(
-      out,
-      'glazing',
-      [
-        [half, base, z],
-        [-half, base, z],
-        [0, peak(0), z],
-      ],
-      tone.shadow,
-    );
-    return;
-  }
-  const lines = lod === 1 ? 10 : lod === 2 ? 18 : 24;
-  for (let i = 0; i < lines; i++) {
-    const a = mix(-half, half, i / lines),
-      b = mix(-half, half, (i + 1) / lines);
-    const p = [a, peak(a), z],
-      q = [b, peak(b), z];
-    if (i === 0) triangle(out, 'glazing', [[b, base, z], [a, base, z], q], tone.glass);
-    else if (i === lines - 1) triangle(out, 'glazing', [[b, base, z], [a, base, z], p], tone.glass);
-    else face(out, 'glazing', [[b, base, z], [a, base, z], p, q], tone.glass);
-    if (i > 0)
+function gable(out, half, eave, ridge, bottom, lod) {
+  const under = (x) => ridge - 0.1 - ((ridge - eave) * Math.abs(x)) / half;
+  slab(
+    out,
+    'siding',
+    [
+      [-half, eave - 0.06],
+      [half, eave - 0.06],
+      [0, ridge],
+    ],
+    0,
+    0.2,
+    tone.siding,
+  );
+  const wide = 7.1;
+  slab(
+    out,
+    'trim',
+    [
+      [-wide, bottom],
+      [wide, bottom],
+      [wide, under(wide) - 0.1],
+      [0, under(0) - 0.1],
+      [-wide, under(wide) - 0.1],
+    ],
+    -0.05,
+    0.02,
+    tone.glass,
+  );
+  if (lod > 1) {
+    const bays = lod > 2 ? 22 : 12;
+    for (let i = 0; i <= bays; i++) {
+      const x = -wide + (2 * wide * i) / bays;
       box(
         out,
         'trim',
-        [a - 0.035, base - 0.04, z - 0.085],
-        [a + 0.035, peak(a) + 0.045, z + 0.028],
+        [x - 0.04, bottom, -0.1],
+        [x + 0.04, under(Math.min(wide, Math.abs(x) + 0.04)) - 0.1, -0.04],
         tone.frame,
       );
+    }
+    box(out, 'trim', [-wide, bottom + 0.62, -0.1], [wide, bottom + 0.69, -0.04], tone.frame);
   }
-  for (const y of [0.42, 0.73]) {
-    const w = half * (1 - y);
-    box(
-      out,
-      'trim',
-      [-w, base + y * span - 0.045, z - 0.08],
-      [w, base + y * span + 0.037, z + 0.03],
-      tone.frame,
-    );
+  if (lod > 0) {
+    slab(out, 'trim', disc(0, bottom + 0.88, 0.76, 16), -0.24, -0.02, tone.emblem);
+    slab(out, 'trim', disc(0, bottom + 0.88, 0.36, 10), -0.28, -0.2, tone.badge);
   }
-  if (lod > 1)
-    box(out, 'trim', [-0.54, base + 0.65, z - 0.15], [0.54, base + 1.73, z - 0.06], tone.banner);
 }
 
 export function buildArchiveFront(out, controls, lod) {
-  const { frontCenter, frontWidth, floor, eave, ridge, entryCanopyDepth, glazedHeaderBottom } =
+  const { frontCenter, frontWidth, floor, eave, ridge, canopyDepth, platformDepth, latticeBottom } =
     controls;
   const r = transform(out, 0, [frontCenter[0], floor, frontCenter[1]]);
   const half = frontWidth / 2;
-  const bridge = entryCanopyDepth;
-  box(r, 'stone', [-half - 0.22, -1.33, -bridge - 0.49], [half + 0.22, 0.09, 6.1], tone.slab);
-  box(r, 'roof', [-half - 0.46, eave - 0.34, -bridge], [half + 0.46, eave - 0.08, 1.45], tone.roof);
-  box(
-    r,
-    'trim',
-    [-half - 0.41, eave - 0.37, -bridge - 0.095],
-    [half + 0.41, eave - 0.14, -bridge + 0.17],
-    tone.edge,
-  );
-  for (const side of [-1, 1]) {
-    const x = side * (half - 0.44);
+  // The paved platform with its wide steps, between two planters.
+  box(r, 'stone', [-half - 0.75, -1.33, -platformDepth], [half + 0.75, 0, 0.3], tone.slab);
+  for (const i of lod > 0 ? [1, 2] : [])
     box(
       r,
-      'wall',
-      [x - 0.41, 0.09, -bridge + 0.31],
-      [x + 0.41, eave - 0.18, -bridge + 1.06],
-      tone.cream,
+      'stone',
+      [-6.6, -1.33, -platformDepth - 0.4 * i],
+      [6.6, -0.18 * i, -platformDepth + 0.1],
+      tone.slab,
     );
-    box(r, 'wall', [x - 0.45, 0.09, -0.15], [x + 0.45, eave - 0.06, 4.7], tone.cream);
-    if (lod > 0) {
-      const z = 0.12;
-      box(r, 'trim', [x - 0.61, 0.45, z - 0.12], [x + 0.61, eave - 0.59, z + 0.01], tone.gold);
-      const a = side * 7.0,
-        b = side * (half - 0.91);
-      face(
-        r,
-        'glazing',
-        [
-          [Math.max(a, b), 0.07, z],
-          [Math.min(a, b), 0.07, z],
-          [Math.min(a, b), eave - 0.43, z],
-          [Math.max(a, b), eave - 0.43, z],
-        ],
-        tone.glass,
-      );
-    }
-    if (lod > 1) {
-      const wing = transform(r, (side * Math.PI) / 2, [side * 7.42, 0, 1.28]);
-      solidStair(wing, 0, 0.14, 7.04, eave * 0.54, side, lod);
+  if (lod > 0)
+    for (const s of [-1, 1]) {
+      const x = [6.9, 9.3].map((v) => v * s).toSorted((a, b) => a - b);
       box(
         r,
         'stone',
-        [Math.min(side * 7, side * (half - 0.66)), eave * 0.51, 1.81],
-        [Math.max(side * 7, side * (half - 0.66)), eave * 0.55, 6.1],
-        tone.interior,
+        [x[0], -1.4, -platformDepth - 8.6],
+        [x[1], 0.45, -platformDepth],
+        tone.planter,
+      );
+      box(
+        r,
+        'trim',
+        [x[0] + 0.3, 0.4, -platformDepth - 8.3],
+        [x[1] - 0.3, 0.8, -platformDepth - 0.3],
+        tone.leaves,
       );
     }
+  box(r, 'siding', [-half, -0.05, 0], [half, eave, 0.24], tone.siding);
+  box(r, 'trim', [-half - 0.46, eave - 0.05, -0.32], [half + 0.46, eave + 0.3, 0.05], tone.edge);
+  if (lod > 0) {
+    for (const x of [9.2, 4.3, -5.4, -10.1])
+      box(r, 'trim', [x - 0.05, 0, -0.05], [x + 0.05, eave, 0.02], tone.seam);
+    for (const x of [8.2, -9.2])
+      box(r, 'trim', [x - 0.62, 2.7, -0.08], [x + 0.62, 4, 0.02], tone.louver);
   }
-  box(r, 'wall', [-half + 0.21, 0.1, 5.96], [half - 0.21, eave - 0.08, 6.26], tone.interior);
-  if (lod > 0) portal(r, eave, lod);
-  glazedFront(r, half, glazedHeaderBottom, ridge - glazedHeaderBottom, lod);
+  if (lod > 0) door(r, lod);
+  else box(r, 'trim', [-3.4, 0.02, -0.1], [3.4, 3.2, 0.02], tone.door);
+  canopy(r, canopyDepth, lod);
+  gable(r, half, eave, ridge, latticeBottom, lod);
 }

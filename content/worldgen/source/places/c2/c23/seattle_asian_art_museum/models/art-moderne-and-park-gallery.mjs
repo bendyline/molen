@@ -9,14 +9,14 @@ import {
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
-import { extrude, ribbon } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { extrude, quad4, ribbon, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 
 export const surfaces = {
   stone: { graph: 'stone_sandstone', slot: 'wall', roughness: 0.87, metallic: 0 },
   trimmedStone: { graph: 'stone_sandstone', slot: 'trim', roughness: 0.79, metallic: 0 },
   plinth: { graph: 'stone_granite', slot: 'foundation', roughness: 0.89, metallic: 0 },
-  steel: { graph: 'metal_painted', slot: 'trim', roughness: 0.54, metallic: 0.25 },
+
   roof: { graph: 'concrete_plain', slot: 'roof', roughness: 0.89, metallic: 0 },
   modern: { graph: 'metal_standing_seam', slot: 'wall', roughness: 0.66, metallic: 0.28 },
   aluminum: { graph: 'metal_stainless', slot: 'trim', roughness: 0.58, metallic: 0.29 },
@@ -148,44 +148,88 @@ function frontWing(out, sign, detail) {
 }
 
 function entrance(out, detail) {
-  const plan=fittedPlans.entry;
-  masonry(out,plan,-3.9,9.65+10*.3048);
-  const features=detail===0?[0]:[-4.69,0,4.69];
-  for(const u of features){
-    const x=center+u,w=detail===0?5.85:1.93;
-    fascia(out,plan,x-w-.27,x+w+.27,mainFloor,9.76,.041,'trimmedStone',trim);
-    fascia(out,plan,x-w,x+w,mainFloor,9.39,.076,'glass',[.14,.22,.23]);
-    if(detail===0)continue;
-    fascia(out,plan,x-w,x+w,5.57,5.72,.111,'aluminum',aluminum);
-    for(let i=0;i<=5;i++){
-      const q=x-w+2*w*i/5,z=frontAt(plan,q)+.12;
-      beam(out,'aluminum',[q,mainFloor+.05,z],[q,9.39,z],.077,.086,aluminum);
-    }
-    for(const off of [-w-.15,w+.15]){
-      const q=x+off,z=frontAt(plan,q)+.104;
-      beam(out,'trimmedStone',[q,mainFloor+.21,z],[q,9.68,z],.14,.16,trim);
-    }
+  const plan = fittedPlans.entry;
+  const recess = 0.46;
+  const head = 9.39;
+  const high = 9.65 + 10 * 0.3048;
+  const portalStone = [0.82, 0.796, 0.77];
+  const ruledStone = [0.88, 0.857, 0.829];
+  const grille = [0.73, 0.76, 0.77];
+  const panes = [0.18, 0.251, 0.285];
+  const openings = [-4.69, 0, 4.69].map((offset) => [center + offset - 1.93, center + offset + 1.93]);
+
+  // Follow the surveyed facade, then step inward at each portal's two stone reveals.
+  const frontXs = [...new Set([...plan.slice(4).map(([x]) => x), ...openings.flat()])].sort((a, b) => b - a);
+  const recessedPlan = [...plan.slice(0, 4)];
+  for (const x of frontXs) {
+    const z = frontAt(plan, x);
+    const right = openings.some(([, end]) => x === end);
+    const left = openings.some(([start]) => x === start);
+    const inside = openings.some(([start, end]) => x > start && x < end);
+    if (right) recessedPlan.push([x, z]);
+    recessedPlan.push([x, z - (inside || right || left ? recess : 0)]);
+    if (left) recessedPlan.push([x, z]);
   }
-  flights(out,detail);
-  if (detail === 2)
+
+  extrude(out, 'plinth', plan, -3.9, mainFloor, plinth, { bottom: true });
+  const entryFacing = {
+    addCap: (...args) => out.addCap(...args),
+    addQuad(slot, ref, points, normal, uvs, color) {
+      const portalFace = points.every((point) => point[2] >= 18.6);
+      const shade = portalFace ? (slot === 'stone' ? portalStone : ruledStone) : color;
+      out.addQuad(slot, ref, points, normal, uvs, shade);
+    },
+  };
+  extrude(entryFacing, 'stone', recessedPlan, mainFloor, head, stone, { top: false });
+  extrude(entryFacing, 'stone', plan, head, high - 0.57, stone);
+  extrude(entryFacing, 'trimmedStone', plan, high - 0.57, high - 0.27, trim);
+  extrude(out, 'roof', plan, high - 0.28, high, roof);
+
+  for (const [start, end] of openings) {
+    const ribs = [start, ...frontXs.filter((x) => x > start && x < end).reverse(), end];
+    for (let i = 1; i < ribs.length; i++) {
+      const left = ribs[i - 1];
+      const right = ribs[i];
+      const a = frontAt(plan, left);
+      const b = frontAt(plan, right);
+      const soffit = [[left, head, a - recess], [right, head, b - recess], [right, head, b], [left, head, a]];
+      quad(out, 'trimmedStone', soffit, normalFor(...soffit.slice(0, 3)), ruledStone);
+    }
+
+    fascia(out, plan, start, end, mainFloor + 0.018, head - 0.015, -recess + 0.024, 'glass', panes);
+    if (detail === 0) continue;
+    const point = (x, y) => [x, y, frontAt(plan, x) - recess + 0.104];
+    const centerX = (start + end) / 2;
+    const width = end - start;
+    for (const offset of [-0.38, -0.25, 0.25, 0.38]) {
+      const x = centerX + offset * width;
+      beam(out, 'aluminum', point(x, mainFloor + 0.08), point(x, head - 0.08), 0.066, 0.065, grille);
+    }
+    const rows = detail === 2 ? [[3.7, 6.27], [6.34, 8.91]] : [[3.87, 8.8]];
+    for (const [low, top] of rows) {
+      const mid = (low + top) / 2;
+      const path = [point(centerX, low), point(centerX - width * 0.205, mid),
+        point(centerX, top), point(centerX + width * 0.205, mid), point(centerX, low)];
+      for (let i = 1; i < path.length; i++) {
+        beam(out, 'aluminum', path[i - 1], path[i], 0.057, 0.064, grille);
+      }
+    }
+    fascia(out, plan, start, end, 5.57, 5.67, -recess + 0.079, 'aluminum', grille);
+  }
+
+  flights(out, detail);
+  if (detail === 2) {
     for (let i = 0; i < 13; i++) {
       const x = center - 7.21 + i * 1.2;
-      const z=frontAt(plan,x);
-      box(out,'trimmedStone',[x,10.14,z-.035],[x+.47,10.44,z+.116],trim);
+      const z = frontAt(plan, x);
+      box(out, 'trimmedStone', [x, 10.14, z - 0.035], [x + 0.47, 10.44, z + 0.116], ruledStone);
     }
+  }
 }
 
 const forecourtSteps = [
  [-13.42,1.80],[-10.25,1.845],[-7.08,2.02],[-6.22,2.044],[-3.05,2.049],
  [.12,1.954],[.98,1.91],[4.15,1.818],[7.32,1.77],
-];
-const plazaRows = [
-  [23.89,[[-6.4,1.965],[-3.4,2.007],[-.4,1.898]]],
-  [25.00,[[-6.4,1.954],[-3.4,2.030],[-.4,1.600]]],
-  [27.45,[[-6.4,2.030],[-3.4,2.086],[-.4,1.654]]],
-  [28.85,[[-6.4,2.064],[-3.4,2.118],[-.4,1.686]]],
-  [30.00,[[-6.1,2.011],[-3.4,2.148],[-.8,1.943]]],
-  [30.84,[[-5.94,2.075],[-3.4,2.170],[-.96,1.976]]],
 ];
 
 function firstTread(x) {
@@ -195,34 +239,86 @@ function firstTread(x) {
   return y+(Y-y)*Math.max(0,Math.min(1,(x-a)/(b-a)));
 }
 
-function flights(out,detail) {
-  const groups=detail===0?[[-13.42,center,7.32]]:[[-13.42,-10.25,-7.08],[-6.22,-3.05,.12],[.98,4.15,7.32]];
-  const steps=detail===0?4:7;
-  for(let i=0;i<steps;i++){
-    const nose=23.89-3.72*i/steps;
-    const inside=i===steps-1?19.54:nose-3.72/steps;
-    for(const [left,mid,right] of groups)for(const [x0,x1] of [[left,mid],[mid,right]]){
-      const ring=[[x0,inside],[x0,nose],[x1,nose],[x1,inside]];
-      const skirt=ring.map(([x,z])=>[x,-3.15,z]);
-      const step=ring.map(([x,z])=>{
-        const y=firstTread(x);
-        return [x,y+(mainFloor-y)*i/(steps-1),z];
-      });
-      loft(out,'plinth',[skirt,step],i%2?concrete:trim);
+function flights(out, detail) {
+  const groups = [[-13.42, -10.25, -7.08], [0.98, 4.15, 7.32]];
+  const steps = detail === 0 ? 2 : 7;
+  for (let i = 0; i < steps; i++) {
+    const nose = 23.89 - 3.72 * i / steps;
+    const inside = i === steps - 1 ? 19.54 : nose - 3.72 / steps;
+    for (const [left, mid, right] of groups) {
+      for (const [x0, x1] of [[left, mid], [mid, right]]) {
+        const ring = [[x0, inside], [x0, nose], [x1, nose], [x1, inside]];
+        const skirt = ring.map(([x, z]) => [x, -3.15, z]);
+        const step = ring.map(([x, z]) => {
+          const y = firstTread(x);
+          return [x, y + (mainFloor - y) * i / (steps - 1), z];
+        });
+        loft(out, 'plinth', [skirt, step], i % 2 ? concrete : trim);
+      }
     }
   }
 }
 
-function approachPaving(out,detail) {
-  const rows=detail===0?plazaRows.filter((_,i)=>i===0||i===3||i===5):plazaRows;
-  for(let i=1;i<rows.length;i++){
-    const [z,a]=rows[i-1],[Z,b]=rows[i];
-    for(const j of [0,1]){
-      const ring=[[a[j][0],a[j][1],z],[b[j][0],b[j][1],Z],
-        [b[j+1][0],b[j+1][1],Z],[a[j+1][0],a[j+1][1],z]];
-      const floor=ring.map(([x,,z])=>[x,-1.2,z]);
-      loft(out,'plinth',[floor,ring],i%2?concrete:[.65,.63,.565]);
+function approachPaving(out, detail) {
+  // OSM records the five west stairs before the shared landing, where both side walks meet.
+  // Relative heights follow the USGS profile, tied to the preserved model's doorway.
+  const toe = { x: -3.33, y: 1.953, z: 30.84 };
+  const stairTop = { x: -3.50, y: 2.680, z: 26.61 };
+  const sideJoin = { x: -3.59, y: 2.825, z: 23.05 };
+  const door = { x: -3.73, y: mainFloor, z: 20.45 };
+  const inside = { x: -3.73, y: mainFloor, z: 19.8 };
+  const half = 2.91;
+  function connect(a, b, lowerTread) {
+    const ring = [
+      [b.x - half, b.y, b.z], [a.x - half, a.y, a.z],
+      [a.x + half, a.y, a.z], [b.x + half, b.y, b.z],
+    ];
+    const base = ring.map(([x, , z]) => [x, -3.15, z]);
+    if (detail && lowerTread !== undefined) {
+      // Keep each mapped tread and ease its front edge for the walking capsule.
+      const [farLeft, nearLeft, nearRight, farRight] = ring;
+      const [footFarLeft, footNearLeft, footNearRight, footFarRight] = base;
+      const fraction = 0.14 / (a.z - b.z);
+      const crest = (near, far) => [near[0] + (far[0] - near[0]) * fraction, b.y, a.z - 0.14];
+      const left = crest(nearLeft, farLeft);
+      const right = crest(nearRight, farRight);
+      const toe = ([x, , z]) => [x, lowerTread + 0.045, z];
+      const lowLeft = toe(nearLeft);
+      const lowRight = toe(nearRight);
+      quad4(out, 'plinth', left, right, farRight, farLeft, concrete);
+      quad4(out, 'plinth', lowLeft, lowRight, right, left, concrete);
+      quad4(out, 'plinth', footNearLeft, footNearRight, lowRight, lowLeft, concrete);
+      quad4(out, 'plinth', farLeft, footFarLeft, footNearLeft, lowLeft, concrete);
+      tri(out, 'plinth', farLeft, lowLeft, left, concrete);
+      quad4(out, 'plinth', lowRight, footNearRight, footFarRight, farRight, concrete);
+      tri(out, 'plinth', lowRight, farRight, right, concrete);
+      quad4(out, 'plinth', footFarLeft, farLeft, farRight, footFarRight, concrete);
+      quad4(out, 'plinth', footNearLeft, footFarLeft, footFarRight, footNearRight, concrete);
+      return;
     }
+    loft(out, 'plinth', [base, ring], concrete);
+  }
+  for (let step = 0; step < 5; step++) {
+    const p = step / 5;
+    const q = (step + 1) / 5;
+    const y = toe.y * (1 - q) + stairTop.y * q;
+    connect(
+      { x: toe.x * (1 - p) + stairTop.x * p, y, z: toe.z * (1 - p) + stairTop.z * p },
+      { x: toe.x * (1 - q) + stairTop.x * q, y, z: toe.z * (1 - q) + stairTop.z * q },
+      toe.y * (1 - p) + stairTop.y * p,
+    );
+  }
+  connect(stairTop, sideJoin);
+  connect(sideJoin, door);
+  connect(door, inside);
+
+  // Vary the two mapped park-side connections independently using the USGS sill-relative profile.
+  const sidePaving = [[[-19.20712,2.7416,22.31007],[-19.20712,2.7416,24.11007],[-6.47725,2.78834,23.95],[-6.5,2.825,23.05],[-6.54846,2.84944,22.15]],[[-0.72846,2.84944,22.15],[-0.68,2.825,23.05],[-0.65725,2.78834,23.95],[12.80908,2.7506,23.77452],[12.80908,2.7506,21.97452]]];
+  // Start the south fan at the outer corner, where it sees the whole cap.
+  sidePaving[1].unshift(sidePaving[1].pop());
+  for (const ramp of sidePaving) {
+    const underside = ramp.map(([x, y, z]) => [x, y - 0.24, z]);
+    loft(out, 'plinth', [underside, ramp], concrete);
   }
 }
 
@@ -234,7 +330,7 @@ function parkGallery(out, detail) {
   extrude(out,'roof',fittedPlans.modernRoof,6.59,6.93,roof);
   const linkZ = -14.13;
   box(out, 'roof', [-0.1, 7.48, linkZ], [8.47, 7.81, -6.23], roof);
-  glassWall(out, -0.04, 8.24, -1.15, 7.46, -27.49, -1, 7, detail, [0.24, 0.36, 0.37]);
+  glassWall(out, -0.04, 8.24, -1.15, 6.58, -27.49, -1, 7, detail, [0.24, 0.36, 0.37]);
   glassWall(out, 9.44, 25.8, -0.91, 1.69, -27.43, -1, 10, detail);
   if (detail > 0) {
     const x = 26.24;
@@ -248,7 +344,7 @@ function parkGallery(out, detail) {
     if (detail === 2)
       for (let i = 0; i < 12; i++) {
         const z = -26.55 + i * 1.22;
-        beam(out, 'steel', [x + 0.03, -1.11, z], [x + 0.03, 6.42, z], 0.07, 0.08, dark);
+        beam(out, 'aluminum', [x + 0.03, -1.11, z], [x + 0.03, 6.42, z], 0.07, 0.08, dark);
       }
   }
 }

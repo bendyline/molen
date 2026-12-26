@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3bcefdf4ccc4d62340e2b8f85c8b932a84a03b93300a7ba2c34dd2fd2f876fee",
+  "sourceHash": "sha256:89b19ad4229f8cfaad60f31da1ebd33a794890999ba0c99e001d9b71b77a4b47",
+  "runtimeHash": "sha256:0b243a6fc88b31b010bc86c06810b876597d9f07fcf955499c25901ae3d5dbce",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3734e4409a62a5ddbb4aeb56c5b7a92152db5bbb73719d3fa53eab1bfed05f73",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/garden-quarter.png",
+      "shots/bridge-and-gate.png",
+      "shots/dome-panels.png",
+      "shots/ring-and-columns.png",
+      "shots/roof-and-plan.png"
+    ],
+    "notes": "The rebuilt model reads as the planetarium in the photographs: a half sphere of triangular mirror panels on a white drum, a wider ring with a white band between two dark ones and small triangular openings, round columns with dark lower halves, and the red foot bridge with white lattice railings. The turntable shows closed solids on all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8951d246298ccdbe8e4188d68b6d3fc84d605094ea850ccf8e6e2075da3b3c8f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/garden-quarter.png",
+      "shots/shared/bridge-and-gate.png",
+      "shots/shared/dome-panels.png",
+      "shots/shared/ring-and-columns.png",
+      "shots/shared/roof-and-plan.png"
+    ],
+    "notes": "The panels keep different blue-gray tones and their dark joints under the shared glass, and one panel catches the sun. Concrete bands, white plaster and gray floor separate clearly at full size, without flicker or gaps."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d3d85bd7a837fd3eb7e3e6b39d0da4628e193295a778200b50c0ddef05fb13b1",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/garden-quarter.png",
+      "medium-fi/bridge-and-gate.png",
+      "medium-fi/dome-panels.png",
+      "medium-fi/ring-and-columns.png",
+      "medium-fi/roof-and-plan.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance dome, bands, columns and foot bridge are legible at noon and late, in both modes. At block and skyline distance the dome on its raised drum keeps its outline and its light blue color through the transition frames."
+  },
+  "captureReportHash": "sha256:3734e4409a62a5ddbb4aeb56c5b7a92152db5bbb73719d3fa53eab1bfed05f73",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Planetário Rubens de Azevedo: geodesic dome, white drum, raised ring on columns, foot bridge with its gate",
+    "notes": "Bands, panels, openings and bridge follow four Commons photographs and one from Flickr; diameters and the heights of drum and ring follow the map. The number of columns and openings is estimated."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three CC BY 2.0 and two CC BY-SA 3.0 photographs, OpenStreetMap for the circles, heights and foot bridge."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:c19c162336a8663e67231652be25f61732c2e3f5966c7f0749821fbbdde7284f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:bc1c15fec8cbe080ddbb2488488c471caed5b7712888a16fdf90d9a99f2b18d2",
+        "bytes": 41384,
+        "gzipBytes": 7035,
+        "triangles": 516,
+        "cpuBytes": 36504,
+        "gpuBytes": 36504,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:01df1acf72d3d9d9cfa36587037a6cf6b9adef4f3e30caed90ae83d493fb7c83",
+        "bytes": 102688,
+        "gzipBytes": 17234,
+        "triangles": 1306,
+        "cpuBytes": 96612,
+        "gpuBytes": 96612,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c0b13276511ea0f3d61f27f2f633d793ad40c9d12fe09f522f0d2b015bf4b90d",
+        "bytes": 219768,
+        "gzipBytes": 42619,
+        "triangles": 3906,
+        "cpuBytes": 213716,
+        "gpuBytes": 213716,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:c0b13276511ea0f3d61f27f2f633d793ad40c9d12fe09f522f0d2b015bf4b90d",
+        "bytes": 219768,
+        "gzipBytes": 42619,
+        "triangles": 3906,
+        "cpuBytes": 213716,
+        "gpuBytes": 213716,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/garden-quarter.png, medium-fi/bridge-and-gate.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "The top of the dome is read from a photograph.",
+    "The arts center around the planetarium is not part of the model.",
+    "Column and opening counts are estimated."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3bcefdf4ccc4d62340e2b8f85c8b932a84a03b93300a7ba2c34dd2fd2f876fee",
+    "sourceHash": "sha256:89b19ad4229f8cfaad60f31da1ebd33a794890999ba0c99e001d9b71b77a4b47",
+    "runtimeHash": "sha256:0b243a6fc88b31b010bc86c06810b876597d9f07fcf955499c25901ae3d5dbce",
+    "placementHash": "sha256:97c5eb0be3a847bf5c4fd3d0f6721b45a699b7101ff5d37e1de2a0a905705df6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "rubens.de.azevedo.planetarium.fortaleza",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:a50d6907e696109df7df89c57c90595e2b83ce581928ac2aa9a32e8122af68f8",
+    "notes": "The anchor is the middle of the mapped drum, way 1170436270, and +Z runs along the mapped foot bridge. The overlap with the mapped ring, drum and bridge is 0.84. The cutout follows the mapped ring and the bridge, so no generic building is left inside and the rest of the arts center stays. A mapped footway passes under the raised ring, as it does in the garden. The floor meets the open terrain at the garden; the outer end of the foot bridge hangs over it by design."
+  }
+}

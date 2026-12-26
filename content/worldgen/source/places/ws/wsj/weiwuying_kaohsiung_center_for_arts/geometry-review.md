@@ -1,16 +1,9 @@
-# Geometry review
+# National Kaohsiung Center for the Arts exterior review
 
-The model follows the architect’s 37.42 m height and the exact W203360692 envelope. An undulating sheet-metal canopy spans six curved cores and the open Banyan Plaza. The updated south canopy stays behind the amphitheatre and the modeled seating edges reach the underlying grade. The north-to-south public passage remains open, with a minimum sampled overhead clearance of 14.20 m. The W203360692 replacement mask matches more than 99.9994% of the mapped building and reaches none of the surrounding park and mapped road features.
+The roof edge follows OpenStreetMap way 203360692. The façade edges, the glass bands at the corners, the ramps of the plaza and the rim of the outdoor theater come from a camera solved on an open photograph; satellite laser heights check the roof waves and give the ground. See [open sources and estimates](reference-rights/open-review.md).
 
-The authored facade, roof seams, interior plaza paving, amphitheatre and entrances use simplified medium-fi geometry. The regional terrain retains a deep depression on the east service side, including a sample around 8.28 m below sea level. The east-side foundations follow that terrain and the plaza surfacing ends before the deepest area. Actual exterior grades remain approximate.
+The roof is one sheet that turns down into the façades. Its underside joins the rounded cores without an edge, as in the photographs. One leg in the north façade and one in the east façade reach the plaza; the west façade spans freely. The plaza is one floor that rises to the north-west over a storey with windows.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 955 |
-| district | 2262 |
-| street | 7366 |
-| closeup | 14172 |
+The older [placement review](native-placement-review.json) was written for the former model, whose footings followed a false hollow of the planet terrain. The model now has a level foot 3 m below the plaza.
 
-Source sha256:70ad67acb9e5d4d082b2a4ed48738cf53c72e24b2800aca218b8fe324b3a0187. Runtime sha256:124a4d27d73e5bc6d9a1771277a4811eb88f06dc91e2b531b53a7289adcdb124.
-
-[Native geographic placement review](native-placement-review.json)
+Skyline and district keep the outline, the arches and the theater; their colors are the mean of the panels, glass and bars they stand for.

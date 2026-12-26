@@ -9,22 +9,22 @@
     "longitude": 113.31710744210828,
     "latitude": 23.11779644404376
   },
-  "visualBrief": "Unequal charcoal and pale granite shells with angular blue-grey glazing, separated by a narrow foot passage.",
+  "visualBrief": "Two pebble-like halls of folded granite with rounded edges and walls that lean outward: a long dark main hall with a glazed prow to the south and a raised crown, and a smaller pale hall with a sloping dark glass wall toward the pool, separated by a narrow foot passage.",
   "size": [
-    185.0999984741211,
-    42.950000047683716,
-    135.55999755859375
+    189.1750030517578,
+    46.33750081062317,
+    133.13021087646484
   ],
   "actualBounds": {
     "min": [
-      -92.19999694824219,
+      -93.5,
       -2.950000047683716,
-      -64.13999938964844
+      -68.015625
     ],
     "max": [
-      92.9000015258789,
-      40,
-      71.41999816894531
+      95.67500305175781,
+      43.38750076293945,
+      65.11458587646484
     ]
   },
   "nativeAxes": {
@@ -33,14 +33,14 @@
     "origin": "Approximate apron datum within the mapped two-hall composition"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 40,
+    "architecturalHeightMeters": 43.1,
     "approximateWidthMeters": 190,
     "mainHallSeats": 1800,
     "multipurposeHallSeats": 400,
     "completed": 2010
   },
-  "geometrySource": "Original deterministic geometry based on the architectural site plan and exterior photographs.",
-  "materialMethod": "Shared granite, concrete and painted metal with metric UVs. Blue-grey PBR glazing.",
+  "geometrySource": "Original deterministic geometry. The corners come from a joint camera fit of openly licensed photographs to the mapped outline and the mapped towers around the site.",
+  "materialMethod": "Shared granite, concrete and painted metal with metric UVs. Dark wall glazing and paler roof glazing in triangular bays.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
@@ -62,10 +62,9 @@
     "https://www.zha.com/projects/architecture/guangzhou-opera-house",
     "https://www.architecturalrecord.com/articles/6796-china-awards-2012-guangzhou-opera-house",
     "https://www.armatura.hr/pdf/ACT_projekti_kamen.pdf#page=9",
-    "https://files01.core.ac.uk/download/pdf/53287902.pdf#page=185",
-    "https://www.architravel.com/project/guangzhou-opera-house/",
     "https://www.openstreetmap.org/relation/10061850",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://commons.wikimedia.org/wiki/Category:Guangzhou_Opera_House"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -75,7 +74,7 @@
     ],
     "heading": 0,
     "datum": "sea-level",
-    "elevation": 2.8,
+    "elevation": 4.4,
     "groundModelY": 0,
     "note": "Two envelopes follow the named OSM complex, split at its passage notch. The Earth placement and its signed review record govern runtime status."
   },
@@ -98,14 +97,14 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23,
-            "metallic": 0.24
+            "roughness": 0.2,
+            "metallic": 0.2
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.65,
-            "metallic": 0.11
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "paving": {
             "slot": "foundation",
@@ -120,37 +119,65 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The 40 m main envelope and separate faceted shells guide the dimensions. Fold edges, smaller hall height and window layout are visual approximations.",
-    "The model covers the exterior shells and fitted footings. The intervening passage and surrounding plaza use native terrain and mapped features."
+    "The south and east sides follow open photographs within about 3 m. The west and north walls of the main hall are known from photographs of the building site only; their finished openings are not shown.",
+    "The raised terrace, the ramps, the lawn mound and the pool around the halls are not part of the model, so the main hall reaches down to the street level instead of the terrace."
   ],
   "qaCameras": [
     {
       "name": "riverfront-overview",
       "position": [
-        -137,
-        87,
-        211
+        172,
+        62,
+        188
       ],
       "lookAt": [
-        -4,
-        11,
-        1
+        2,
+        12,
+        -2
       ],
-      "fov": 42
+      "fov": 38
     },
     {
-      "name": "alley-approach",
+      "name": "pool-side-glass",
       "position": [
-        35,
-        6,
-        75
+        150,
+        5,
+        18
       ],
       "lookAt": [
-        24,
-        10,
-        7
+        40,
+        12,
+        6
       ],
-      "fov": 53
+      "fov": 45
+    },
+    {
+      "name": "prow-and-passage",
+      "position": [
+        62,
+        9,
+        118
+      ],
+      "lookAt": [
+        6,
+        14,
+        10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "prow-from-the-forecourt",
+      "position": [
+        -48,
+        5,
+        112
+      ],
+      "lookAt": [
+        -12,
+        17,
+        40
+      ],
+      "fov": 55
     },
     {
       "name": "roof-and-rear",
@@ -171,10 +198,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15812,
-    "vertices": 47436,
+    "triangles": 13594,
+    "vertices": 40782,
     "materials": 4,
-    "bytes": 1900252,
-    "sha256": "sha256:8f433cedd6fe74fbda2d821ce974fddcc8419ae3549d97109e381ae25144f2f8"
+    "bytes": 1634084,
+    "sha256": "sha256:dfddc2b6591b68039d593b418bdea471abec411dad2a3dd9edcc1b6dda86afd0"
   }
 }

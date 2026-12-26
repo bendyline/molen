@@ -1,362 +1,171 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.beaumaris_castle",
-  "reviewedOn": "2026-12-20",
-  "inputHash": "sha256:60c5529c556529b3cf6a06fad6969623b41dbae1eccaa19bfa25b20e4c7b6a35",
-  "sourceHash": "sha256:bd41fd3f336ca69faf84de4e487ecbd3cfcd0215ee0d92ef4be8e85ef44c207c",
-  "runtimeHash": "sha256:8a4ebf3e5ced6bc072c96b4424153479ad55570f58a8d247d00dc5285cf729a5",
-  "captureReportHash": "sha256:bf7b697dd939ed92fe96826e8b12f7d7cb824ed09179c935c7e844ca8c13cc58",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d237591528921933e3527afe764ef38767382d1e2628ccb93faa7035b9bbe127",
+  "sourceHash": "sha256:16073edc175e2df456fd6793fafb2a20dac57ec13e323e0aa0d7ac280995eac0",
+  "runtimeHash": "sha256:627068f5f6856def54e5939f5eb9ebfe95e8b821e2f5a14d6f94fee35171916b",
   "visualReview": {
     "status": "passed",
+    "captureReportHash": "sha256:8be177761410fc42c046dcbbbf4e9fba4c02a7bb279e10646287364ece67c219",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/concentric-wards-and-six-inner-towers.png",
+      "shots/north-hall-five-openings.png",
+      "shots/south-unfinished-gate.png",
+      "shots/sea-gate-and-dock.png",
+      "shots/lower-outer-defenses-and-moat.png",
+      "shots/north-llanfaes-foundations.png"
     ],
-    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.41% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. Inspected all 11 final portable views. The roofless concentric wards, six squat inner towers, twin-D gatehouses, lower outer circuit and sea gate remain readable against the inspected aerial picture. Grass courts and foundations fit the coarse PMTiles preview ground.",
-    "captureReportHash": "sha256:bf7b697dd939ed92fe96826e8b12f7d7cb824ed09179c935c7e844ca8c13cc58"
+    "notes": "The low concentric castle is complete: the inner ward stands above the outer curtain, the hall of the north gate shows its five arched openings with sky behind them, and the open tower rings and stubs of the unfinished gate read as such. Curtain and turrets go down into the moat, and the timber crossing at the sea gate lies over the water. No torn or missing faces on the turntable."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c699f1065bc0ab6b2b15da41097d8ce0c542b259d3df86c119bb395844b1db66",
+    "captureReportHash": "sha256:1556260c406a53be4465bf48815a4ac5d9ce2a23e6895a7a6f4f945c1d231137",
     "inspectedFrames": [
-      "shots/shared/angle-0.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/concentric-wards-and-six-inner-towers.png",
+      "shots/shared/north-hall-five-openings.png",
+      "shots/shared/south-unfinished-gate.png",
+      "shots/shared/sea-gate-and-dock.png",
+      "shots/shared/lower-outer-defenses-and-moat.png",
+      "shots/shared/north-llanfaes-foundations.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected all 11 final shared-material views. The retained mapped outline and sea-gate/dock side agree with the approximate placement. Three common material graphs are reused; the local grass/water color slot remains explicit. Material-cache reuse and unload checks passed."
+    "notes": "The squared stone keeps one course height on walls, round towers and gate stubs; the lawn and the water are clearly apart from it. The arches show their depth."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:64787799b005ff1072b2b5849d4bd49c12260589e5bb56d4f5fbbad427027076",
+    "captureReportHash": "sha256:f1159349fac1eef90a15a81ce89149f1be6900831b0593ece74d26a2bad95e74",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/concentric-wards-and-six-inner-towers.png",
+      "medium-fi/north-hall-five-openings.png",
+      "medium-fi/south-unfinished-gate.png",
+      "medium-fi/sea-gate-and-dock.png",
+      "medium-fi/lower-outer-defenses-and-moat.png",
+      "medium-fi/north-llanfaes-foundations.png",
+      "medium-fi/whole-beaumaris-skyline.png",
+      "medium-fi/whole-beaumaris-district.png",
+      "medium-fi/whole-beaumaris-street.png",
+      "medium-fi/whole-beaumaris-closeup.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected all 27 final medium-fi views, including noon/late light, high/economy quality, silhouette, six identity views and all four matched LODs. Castle proportions, wards and gatehouse identity remain consistent through the transitions."
+    "notes": "The square of the inner ward inside the lower ring stays clear at street, block and skyline distance, at noon and late, in both modes. The far levels simplify the round towers without closing the court, and the four transitions keep the outline."
   },
+  "captureReportHash": "sha256:8be177761410fc42c046dcbbbf4e9fba4c02a7bb279e10646287364ece67c219",
   "geographicReview": {
+    "inputHash": "sha256:d237591528921933e3527afe764ef38767382d1e2628ccb93faa7035b9bbe127",
+    "sourceHash": "sha256:16073edc175e2df456fd6793fafb2a20dac57ec13e323e0aa0d7ac280995eac0",
+    "runtimeHash": "sha256:627068f5f6856def54e5939f5eb9ebfe95e8b821e2f5a14d6f94fee35171916b",
+    "placementHash": "sha256:e689fb4e41bc1bc0cce5c11c8e4061db5346c2ae7e14cf5143a6a8f9b50f6907",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:cfe6e2ce34b792ed8a96e7128fd6da41727319245c66a516a5c75a8aacba7292",
-    "mapFrameHash": "sha256:bc900e992b2ac9d2264aaad875ad83baf0a93dacf172b97a28e66c59c1705b2e",
-    "notes": "The inspected aerial picture confirms roofless concentric wards, six squat inner towers, twin-D gatehouses, lower outer circuit and partial moat. Standard viewer PMTiles and the retained outline set approximate location, scale and sea-gate/dock orientation. A reconstructed1.6m working rise clears coarse ground around the castle; bounded wall/tower bottoms extend beneath sampled terrain. Moat/dock blue surfaces remain an approximate visual interpretation, with no terrain cutout or water simulation. Anchor -4.089706701,53.26470434; heading 0.26314714676; standard PMTiles datum 7.4077225530211805m. Floors are reconstructed and foundations extend below the coarse sampled ground."
+    "placementId": "beaumaris.castle",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:a3b15a9a79c0e0a88d2e48fdc75c116a56b15f43beef0c5fa34817deedd58f9a",
+    "notes": "The two mapped parts of the castle, the walls and towers (relation/1720376) and the inner ward (relation/1720377), give way to the model on the far level as on the near one. The model covers lawns and moat as well, so its overlap with the wall plan is only 0.31; centers lie 6 m apart because of the dock wall in the south. Zero is fixed at 4.6 m above the sea, so the lawns of both wards lie at 5.2 m as surveyed. Two site grades from the open 1 m lidar take 2 to 3.5 m of false height off the town ground, and one water entry sets the mapped moat to its surveyed 3.97 m. Before, 56 percent of the rim hung in the air, up to 2.6 m; now the walls and towers go into the ground or into the moat everywhere. The 30 percent and 0.65 m that the measurement still names, alike on both terrains, are the thin moat pieces of the model under the drawn water. The dry moat in the east stays dry. The water entry also moves lake Llyn Bodgylched, 2.3 km away and mapped under the same number, by about 0.2 m."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "notes": "Approximate exterior and coarse ground fit from one inspected picture and standard viewer PMTiles. Moat strips and dock are an opaque visual interpretation; exact waterlines, terrain cutouts, water simulation, interiors and survey accuracy are outside this review. Footprint replacement remains off; physical-device timing remains unmeasured."
+    "scope": "Beaumaris Castle exterior: inner ward with its six towers and two gatehouses, outer curtain with its turrets, sea gate, dock wall, moat pieces and the foundations of the Llanfaes Gate",
+    "notes": "The plan follows the mapped walls and dock, and the lawns lie at the surveyed height. The towers standing in the water, the lawns and the hall windows agree with open photographs of 2024. Wall heights and the crossing at the sea gate are estimates."
   },
-  "legacyFidelityScope": {
-    "target": "medium-fi",
+  "imageryReview": {
     "status": "passed",
-    "notes": "Reviewed against docs-src/guide/medium-fi.md. Source6071triangles,four merged groups,three shared graphs,noimages. Recognition budget goes to the squat roofless concentric plan,six inner towers,twin D-gates and dock. Selected broad coping remnants and genuine hall/gate openings;no individual stone joints,arrow-loop arrays,thin rails,microbevels,lost roofs or unbuilt upper floors. Approximate unfinished rear accommodation and Llanfaes foundations stay low. Appearance review does not certify real-site dimensions or placement.",
-    "reviewBinding": "Historical record only; current approval is the newly inspected medium-fi scope."
-  },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "name": "source",
-        "path": "content/worldgen/source/places/gc/gcm/beaumaris_castle/models/source.glb",
-        "hash": "sha256:bd41fd3f336ca69faf84de4e487ecbd3cfcd0215ee0d92ef4be8e85ef44c207c",
-        "bytes": 735204,
-        "triangles": 6103,
-        "materials": 4,
-        "images": 0,
-        "min": [
-          -59.97297286987305,
-          -2.1599326133728027,
-          -77.91803741455078
-        ],
-        "max": [
-          56.527095794677734,
-          19.200000762939453,
-          72.9000015258789
-        ],
-        "errors": 0,
-        "warnings": 0
-      },
-      {
-        "name": "runtime",
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.glb",
-        "hash": "sha256:8a4ebf3e5ced6bc072c96b4424153479ad55570f58a8d247d00dc5285cf729a5",
-        "bytes": 734780,
-        "triangles": 6103,
-        "materials": 4,
-        "images": 0,
-        "min": [
-          -59.97297286987305,
-          -2.1599326133728027,
-          -77.91803741455078
-        ],
-        "max": [
-          56.527095794677734,
-          19.200000762939453,
-          72.9000015258789
-        ],
-        "errors": 0,
-        "warnings": 0
-      },
-      {
-        "name": "skyline",
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.skyline.glb",
-        "hash": "sha256:06e203e25099e4964b4230824ce4a955556000a56cb34a32f4b90218a06b15ec",
-        "bytes": 98964,
-        "triangles": 993,
-        "materials": 1,
-        "images": 0,
-        "min": [
-          -59.97297286987305,
-          -2.1599326133728027,
-          -77.91803741455078
-        ],
-        "max": [
-          56.5,
-          19.200000762939453,
-          72.9000015258789
-        ],
-        "errors": 0,
-        "warnings": 0
-      },
-      {
-        "name": "district",
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.district.glb",
-        "hash": "sha256:37e302d227b074437431dbeffc013f9266b87ebabbc07984b85c5ed886bfadba",
-        "bytes": 239620,
-        "triangles": 2851,
-        "materials": 4,
-        "images": 0,
-        "min": [
-          -59.97297286987305,
-          -2.1599326133728027,
-          -77.91803741455078
-        ],
-        "max": [
-          56.5,
-          19.200000762939453,
-          72.9000015258789
-        ],
-        "errors": 0,
-        "warnings": 0
-      },
-      {
-        "name": "street",
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.street.glb",
-        "hash": "sha256:2a3a1c3cced8ce440464583cfe75156b389d0f6649ddcf69c1760d2f92a591b7",
-        "bytes": 442496,
-        "triangles": 5285,
-        "materials": 4,
-        "images": 0,
-        "min": [
-          -59.97297286987305,
-          -2.1599326133728027,
-          -77.91803741455078
-        ],
-        "max": [
-          56.527095794677734,
-          19.200000762939453,
-          72.9000015258789
-        ],
-        "errors": 0,
-        "warnings": 0
-      },
-      {
-        "name": "closeup",
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.closeup.glb",
-        "hash": "sha256:7ee7d627e76c9298c928b8141717b8f3fc9345ffd1678f6e900c57426fde980d",
-        "bytes": 506300,
-        "triangles": 6103,
-        "materials": 4,
-        "images": 0,
-        "min": [
-          -59.97297286987305,
-          -2.1599326133728027,
-          -77.91803741455078
-        ],
-        "max": [
-          56.527095794677734,
-          19.200000762939453,
-          72.9000015258789
-        ],
-        "errors": 0,
-        "warnings": 0
-      }
-    ],
-    "tests": {
-      "command": "Selected mesh checks, six GLB validation and targeted browser captures",
-      "passed": true
-    },
-    "notes": "Six GLBs validated with zero errors, zero warnings and zero embedded images. Original detailed architectural recipe and hash remain recorded. Separate POSITION/NORMAL streams, four budgeted runtime tiers and a 337744-byte initial skyline+district download are verified."
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Welsh Government 1 m lidar (Open Government Licence v3), OpenStreetMap (ODbL) and five CC BY-SA 4.0 photographs named in reference-rights/open-review.md."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:27a0e189c404de22e8668b8070efe7176b8dc4024f152f38d4a42909ca4fb6dd",
+    "recipeHash": "sha256:ca40f6249601ee96ff05f4e95c16bdda9774c0d25e07f8ca05152abf956cdf54",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:06e203e25099e4964b4230824ce4a955556000a56cb34a32f4b90218a06b15ec",
-        "bytes": 98964,
-        "gzipBytes": 13869,
+        "hash": "sha256:a53b9b3d8771bd3c61d4dea759898fd9583feef36ab901d9666144f5dd296492",
+        "bytes": 99144,
+        "gzipBytes": 14283,
         "triangles": 993,
-        "cpuBytes": 97544,
-        "gpuBytes": 97544,
+        "cpuBytes": 97724,
+        "gpuBytes": 97724,
         "errorMeters": 1,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:37e302d227b074437431dbeffc013f9266b87ebabbc07984b85c5ed886bfadba",
-        "bytes": 239620,
-        "gzipBytes": 51010,
-        "triangles": 2851,
-        "cpuBytes": 234692,
-        "gpuBytes": 234692,
+        "hash": "sha256:f71d92d2588b159686c3ea7a89828a27f16f62498e10f8aa5df0cf396e21b02a",
+        "bytes": 240952,
+        "gzipBytes": 53561,
+        "triangles": 2859,
+        "cpuBytes": 236036,
+        "gpuBytes": 236036,
         "errorMeters": 0.7,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:2a3a1c3cced8ce440464583cfe75156b389d0f6649ddcf69c1760d2f92a591b7",
-        "bytes": 442496,
-        "gzipBytes": 91277,
-        "triangles": 5285,
-        "cpuBytes": 437576,
-        "gpuBytes": 437576,
+        "hash": "sha256:e4e12f20894602650e6f4e304f198f729abf3ee7ac61360ec7803b6053b15b09",
+        "bytes": 443844,
+        "gzipBytes": 94547,
+        "triangles": 5293,
+        "cpuBytes": 438920,
+        "gpuBytes": 438920,
         "errorMeters": 0.3,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:7ee7d627e76c9298c928b8141717b8f3fc9345ffd1678f6e900c57426fde980d",
-        "bytes": 506300,
-        "gzipBytes": 106971,
-        "triangles": 6103,
-        "cpuBytes": 501380,
-        "gpuBytes": 501380,
+        "hash": "sha256:b82196fb65fa0f5c2312791cdf9b01ee7e22fdfde68943f97a27e5e53d93d946",
+        "bytes": 507648,
+        "gzipBytes": 111222,
+        "triangles": 6111,
+        "cpuBytes": 502724,
+        "gpuBytes": 502724,
         "errorMeters": 0.1,
         "drawCalls": 4
       }
-    ],
-    "initialBytes": 338584,
-    "notes": "skyline: 993 triangles, 98964 bytes, 1 draws; district: 2843 triangles, 238780 bytes, 4 draws; street: 5255 triangles, 439652 bytes, 4 draws; closeup: 6071 triangles, 503300 bytes, 4 draws. Initial skyline+district 337744 bytes, below3MB phone/6MB laptop limits. Separate POSITION/NORMAL streams; physical-device timings remain unmeasured."
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/sea-gate-and-dock.png, medium-fi/north-llanfaes-foundations.png",
+    "currentFramesInspected": 49
   },
   "limitations": [
-    "Approximate current exterior from inspected picture and standard viewer PMTiles; no bespoke survey or exact thresholds.",
-    "Original detailed architectural master/recipe preserved; derivative fits working wards and bounded foundations.",
-    "Roofless squat towers, twin-D gatehouses, five north-hall openings, lower outer ring, sea gate and low unfinished foundations retain identity. Fine openings and wall/tower dimensions reconstructed.",
-    "Moat is an approximate opaque surface on partial strips and dock study; no exact present waterline or engine water simulation, no terrain cutout. Eastern former moat stays dry.",
-    "Lost roofs/unbuilt stories, coast/town walls, demolished mill, trees, visitor center, modern fixtures and interiors excluded. Footprint replacement stays off.",
-    "Three common material graphs and local grass/water color slot; zero embedded images. Physical-device timing pending."
-  ],
-  "inputReconciliation": {
-    "reconciledOn": "2026-10-13",
-    "previousInputHash": "sha256:922d3a2fb16531f0418085ae3e900604f1c235bf60e14c74a479f90610a3576c",
-    "basis": "Original inspected frames retained. Current source differs only by the listed formatting/import-order, discarded forEach callback return or README changes. A clean source rebuild reproduced all six reviewed GLBs byte for byte; image, shared graph, placement and four-LOD review bindings remain unchanged.",
-    "buildRelease": "assets-16f966c72052fd6c",
-    "previousCaptureReportHash": "sha256:a4db9f475ab2e64ec4808038cea015a253df34e67f9e1b00989e65c6ae56c82d",
-    "previousSharedCaptureReportHash": "sha256:f912c427e790d635dd58a2d7ba36be683e847498a8027df4be56b99fbadb062f",
-    "changedRecipes": [
-      {
-        "path": "packages/worldgen/scripts/beaumaris-runtime-model.mjs",
-        "beforeHash": "sha256:270a6e00a55622a95ea75084613971a169eea79ef4c632d1d231512539b94539",
-        "afterHash": "sha256:c060902a82344c9d771457cc38b7d2eae76e154bb128015513a61ff42ecd3375",
-        "change": "formatting-or-bound-import-order"
-      }
-    ],
-    "unchangedOutputs": [
-      {
-        "path": "content/worldgen/source/places/gc/gcm/beaumaris_castle/models/source.glb",
-        "hash": "sha256:c7dfda06edfd13c6729ae8f422b60a2f3e877a8c1adb50ee8e5f4f2ad5b4ae50",
-        "bytes": 731364
-      },
-      {
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.glb",
-        "hash": "sha256:ff507cb114793cfbbf4cae5f687f80326e911228554c97fb2ba04715e9fc3214",
-        "bytes": 730940
-      },
-      {
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.skyline.glb",
-        "hash": "sha256:06e203e25099e4964b4230824ce4a955556000a56cb34a32f4b90218a06b15ec",
-        "bytes": 98964
-      },
-      {
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.district.glb",
-        "hash": "sha256:072e072785fbe215a710c3300182bcc70a94d45ed4e28ff1ff936d423c3125f2",
-        "bytes": 238780
-      },
-      {
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.street.glb",
-        "hash": "sha256:179da44707df56cdcd4c9d6eeefaea931da0154c85d3c08cc56433c54a09e3ec",
-        "bytes": 439652
-      },
-      {
-        "path": "content/worldgen/assets/places/gc/gcm/beaumaris_castle/model.closeup.glb",
-        "hash": "sha256:3d63b26274c60747346edec0467ad4d22c1aa29d55fa6d710b826f4ea95cbf57",
-        "bytes": 503300
-      }
-    ],
-    "retainedInspectedImageCount": 49
-  },
-  "inputRevalidation": {
-    "method": "clean-source-rebuild-and-reviewed-render-input-equivalence",
-    "validatedOn": "2026-10-15",
-    "previousInputHash": "sha256:b18c92765bfa1261d085afebb11740a91d95ceed48ed40a8fed3195b9e7e5254",
-    "inputHash": "sha256:6b6a7e3d7c553fb4b6e97869ffe1da9f0c43ff169222f109cf861a1344d33905",
-    "previousQaHash": "sha256:345142161fa510d4e49daa3d3965e0d76bc6559b3a4608bbe05a36f0d9a33e6c",
-    "sourceHash": "sha256:c7dfda06edfd13c6729ae8f422b60a2f3e877a8c1adb50ee8e5f4f2ad5b4ae50",
-    "runtimeHash": "sha256:ff507cb114793cfbbf4cae5f687f80326e911228554c97fb2ba04715e9fc3214",
-    "levels": [
-      {
-        "name": "skyline",
-        "hash": "sha256:06e203e25099e4964b4230824ce4a955556000a56cb34a32f4b90218a06b15ec"
-      },
-      {
-        "name": "district",
-        "hash": "sha256:072e072785fbe215a710c3300182bcc70a94d45ed4e28ff1ff936d423c3125f2"
-      },
-      {
-        "name": "street",
-        "hash": "sha256:179da44707df56cdcd4c9d6eeefaea931da0154c85d3c08cc56433c54a09e3ec"
-      },
-      {
-        "name": "closeup",
-        "hash": "sha256:3d63b26274c60747346edec0467ad4d22c1aa29d55fa6d710b826f4ea95cbf57"
-      }
-    ],
-    "sceneHash": "sha256:74b5950ced516f3b2b7f37f9bb1a0ee96d57cc544353a5ddbd527ad20eedfe20",
-    "qaCamerasHash": "sha256:34063e25c5648762189c94181372ff031bbf894b187cb1d5891bc6434f2f9f92",
-    "placementHash": "sha256:cfe6e2ce34b792ed8a96e7128fd6da41727319245c66a516a5c75a8aacba7292",
-    "maps": [
-      {
-        "path": "map-frame.json",
-        "hash": "sha256:bc900e992b2ac9d2264aaad875ad83baf0a93dacf172b97a28e66c59c1705b2e"
-      }
-    ],
-    "materials": [
-      {
-        "path": "materials/stone_limestone.matgraph.json",
-        "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
-      },
-      {
-        "path": "materials/wood_plain.matgraph.json",
-        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
-      },
-      {
-        "path": "materials/stone_limestone_weathered.matgraph.json",
-        "hash": "sha256:6ab8dd8c12980ee8c94bee2b015cdbbf4933a760794f2daf3f664de224e6132f"
-      }
-    ],
-    "terrain": [
-      {
-        "path": "terrain-review.terrain.json",
-        "hash": "sha256:8243ad78389d5f9cc4535d09bbce7b9deea130bdb45b0824a4c09f8f500547b6"
-      },
-      {
-        "path": "terrain-review.height.png",
-        "hash": "sha256:db8c096be19268aa8b99fe68ef49627b437fe85eef3cf1889d71799936f7c7c1"
-      }
-    ],
-    "framesVerified": 49,
-    "sourceRebuild": "assets-4c110226cdb7e02d",
-    "note": "Existing visual inspection retained after reproducing identical master/runtime/LOD bytes and checking unchanged scene,cameras,map control,placement,shared materials,terrain fixtures and every capture image. This is an integrity revalidation,not a new render or a new visual/fidelity approval."
-  }
+    "Wall and tower heights are estimates from photographs.",
+    "The bed of the moat (3.0 m) is assumed; the survey sees only the water.",
+    "The model carries thin moat pieces of its own, 0.3 m under the mapped water; they show only where no map water is drawn."
+  ]
 }

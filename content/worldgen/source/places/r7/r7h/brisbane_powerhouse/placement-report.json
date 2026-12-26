@@ -1,0 +1,119 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.brisbane_powerhouse",
+  "inputHash": "sha256:bc384d710119ac1e9143a2f97ca2afb6b0f5c0653d92760ed2c303ba14a3de5f",
+  "sourceHash": "sha256:881fd49b86062601981aa215f833b2bfa5d17b6536f95dc858460d88921ec7c2",
+  "runtimeHash": "sha256:5e3055ca3ef1695d32f8071fe73018768f0f59c3ff0b74096369fb4c0a3a6556",
+  "placementHash": "sha256:331184489262bb2af431fc1779ac1430df784f98299f97f474d2e26128ad887f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "brisbane.powerhouse",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "brisbane.powerhouse",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 48.7,
+    "baseElevation": 5,
+    "groundAtAnchor": 5.14,
+    "siteGrades": [
+      "Brisbane Powerhouse, river walk and grounds"
+    ],
+    "planM2": 3165,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.946,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/819655569",
+          "id": 35185191744401,
+          "areaM2": 2994,
+          "covered": 1
+        },
+        {
+          "osm": "way/13860890",
+          "id": 35184385949722,
+          "areaM2": 2135,
+          "covered": 1
+        },
+        {
+          "osm": "way/819655565",
+          "id": 35185191744397,
+          "areaM2": 227,
+          "covered": 1
+        },
+        {
+          "osm": "way/819655566",
+          "id": 35185191744398,
+          "areaM2": 215,
+          "covered": 1
+        },
+        {
+          "osm": "way/819655570",
+          "id": 35185191744402,
+          "areaM2": 185,
+          "covered": 1
+        },
+        {
+          "osm": "way/819655567",
+          "id": 35185191744399,
+          "areaM2": 128,
+          "covered": 1
+        },
+        {
+          "osm": "way/833368395",
+          "id": 35185205457227,
+          "areaM2": 55,
+          "covered": 1
+        },
+        {
+          "osm": "way/833368397",
+          "id": 35185205457229,
+          "areaM2": 20,
+          "covered": 1
+        },
+        {
+          "osm": "way/833368396",
+          "id": 35185205457228,
+          "areaM2": 17,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.47,
+      "gapP95": -2.17,
+      "gapMax": -1.21,
+      "zeroMin": -2.54,
+      "zeroP50": -0.28,
+      "zeroMax": 1.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5,
+      "groundAtAnchor": 5.14,
+      "gapP50": -3.47,
+      "gapMax": -1.21,
+      "zeroMin": -2.54,
+      "zeroP50": -0.28,
+      "zeroMax": 1.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The new site grade takes away the false hill that stood up to 7 m over the base on the land side and out over the river. Now the river walk lies at the model's zero (5 m) along the river front and 2.9 m above the drawn river, the forecourt 0.3 to 0.9 m above zero at the entrance tower, and at the outer side of the white wing, where the model has a blank wall, the grade climbs to 2.5 m; the coarser ground mesh of the viewer draws about 1 m there. The walls reach at least 1.1 m into the ground all round on both terrains; no edge floats and no ground stands over the model. At the east corner the bank falls to the river 1 to 2 m below zero a few meters from the wall, a little earlier than in the lidar data, because the grade has a point every 10 m. The model covers the mapped power house (way 819655569, overlap 0.95) and its long front looks southeast to the river; no street crosses it. Ground and model stand 2 m above the true height, like the water."
+}

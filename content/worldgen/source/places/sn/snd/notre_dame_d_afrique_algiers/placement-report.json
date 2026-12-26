@@ -1,0 +1,137 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.notre_dame_d_afrique_algiers",
+  "inputHash": "sha256:48ffc3d04db570e7748a96c81dd8acefade19b4d747c6d9cba60156ed3a0d522",
+  "sourceHash": "sha256:286809f346437ac53f7931033dc29caa01fd950cee7915f9fad8cc8d08b707f9",
+  "runtimeHash": "sha256:9b1cf8e6918ff1ea497fb4b56e932cfb411ff5ec56dc8bee25bde051051af594",
+  "placementHash": "sha256:23dc06844dc96879ee20103f64d8db2f6bd6b7b1f64cbd48eefbb8935f8d0bfc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "algiers.notre.dame.afrique",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "algiers.notre.dame.afrique",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 127.3,
+    "baseElevation": 129,
+    "groundAtAnchor": 129,
+    "siteGrades": [
+      "Notre-Dame d'Afrique terrace, Algiers"
+    ],
+    "planM2": 1030,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.9,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/26614341",
+          "id": 35184398703173,
+          "areaM2": 988,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1420070476",
+          "id": 35185792159308,
+          "areaM2": 158,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420070458",
+          "id": 35185792159290,
+          "areaM2": 107,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420084071",
+          "id": 35185792172903,
+          "areaM2": 90,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/1420084072",
+          "id": 35185792172904,
+          "areaM2": 77,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420070460",
+          "id": 35185792159292,
+          "areaM2": 69,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1420084075",
+          "id": 35185792172907,
+          "areaM2": 27,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420084077",
+          "id": 35185792172909,
+          "areaM2": 24,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420084078",
+          "id": 35185792172910,
+          "areaM2": 24,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420084076",
+          "id": 35185792172908,
+          "areaM2": 23,
+          "covered": 1
+        },
+        {
+          "osm": "way/1420070452",
+          "id": 35185792159284,
+          "areaM2": 18,
+          "covered": 0.9
+        },
+        {
+          "osm": "way/1420070474",
+          "id": 35185792159306,
+          "areaM2": 16,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -13,
+      "gapP95": -13,
+      "gapMax": -13,
+      "zeroMin": -0.1,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 129,
+      "groundAtAnchor": 129,
+      "gapP50": -13,
+      "gapMax": -13,
+      "zeroMin": -0.1,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading fit: overlap 0.90 with way 26614341, no road and no other building stands in the model. The church now stands on level ground at 129.0 m inside its mapped retaining walls (site grade \"Notre-Dame d'Afrique terrace, Algiers\"): along the whole rim the drawn ground lies within 0.1 m of the paving level of the model on both terrains, and the walls reach 13 m below it. Before, the ground stood 3.4 m above the paving behind the church and 10.8 m below it in front. The terrace falls to the open terrain within about 4 m outside the walls. The level comes from Copernicus GLO-30 on the open forecourt (127 to 129 m) and from the streets at the two gates; no laser track crosses the terrace, so it can be wrong by a metre."
+}

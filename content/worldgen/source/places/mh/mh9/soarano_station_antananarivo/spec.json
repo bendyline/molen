@@ -9,7 +9,7 @@
     "longitude": 47.521157265300005,
     "latitude": -18.903310350500004
   },
-  "visualBrief": "Low rose-buff neoclassical railway frontage with a central clock gable. Regular arched openings and limestone trim under terra-cotta hip roofs.",
+  "visualBrief": "Stone station front of 1910 with a tall round-headed clock gable between coupled gray columns, a small domed lantern on top, three arched bays with iron canopies on each side, a green tile frieze and balustraded parapets.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the avenue, along the southeast normal of the measured station façade.",
@@ -22,14 +22,16 @@
     "mappedPlanDepthMeters": 20.72,
     "architect": "Georges Auguste Fouchard"
   },
-  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "geometrySource": "Original geometry in meters. Plan from OpenStreetMap way 53260159; bays and heights measured on open photographs of 2012 and 2024.",
   "referencePages": [
     "https://www.cafedelagare.mg/la-gare",
     "https://www.openstreetmap.org/way/53260159",
     "https://whc.unesco.org/en/statesparties/mg",
     "https://commons.wikimedia.org/wiki/File:Gare_de_Soarano_Train_Station_in_Antananarivo.jpg",
     "https://www.openstreetmap.org/node/335803824",
-    "https://whc.unesco.org/en/tentativelists/6078"
+    "https://whc.unesco.org/en/tentativelists/6078",
+    "https://commons.wikimedia.org/wiki/File:Soarano_train_station_(6736335119).jpg",
+    "https://commons.wikimedia.org/wiki/File:Soarano_train_station_Antananarivo_Madagascar.JPG"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -69,9 +71,9 @@
         "errorMeters": 2.5,
         "surfaces": {
           "body": {
-            "graph": "plaster_lime",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.9,
+            "roughness": 0.88,
             "metallic": 0
           },
           "stone": {
@@ -80,17 +82,23 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "tiles": {
-            "graph": "clay_fired",
-            "slot": "roof",
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
             "roughness": 0.9,
             "metallic": 0
           },
-          "plinth": {
-            "graph": "stone_sandstone",
-            "slot": "foundation",
-            "roughness": 0.89,
+          "tiles": {
+            "graph": "tile_ceramic",
+            "slot": "trim",
+            "roughness": 0.5,
             "metallic": 0
+          },
+          "roofing": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.62,
+            "metallic": 0.35
           },
           "metal": {
             "graph": "metal_painted",
@@ -101,7 +109,7 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.43,
+            "roughness": 0.3,
             "metallic": 0.14
           }
         }
@@ -111,9 +119,9 @@
         "errorMeters": 1,
         "surfaces": {
           "body": {
-            "graph": "plaster_lime",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.9,
+            "roughness": 0.88,
             "metallic": 0
           },
           "stone": {
@@ -122,17 +130,23 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "tiles": {
-            "graph": "clay_fired",
-            "slot": "roof",
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
             "roughness": 0.9,
             "metallic": 0
           },
-          "plinth": {
-            "graph": "stone_sandstone",
-            "slot": "foundation",
-            "roughness": 0.89,
+          "tiles": {
+            "graph": "tile_ceramic",
+            "slot": "trim",
+            "roughness": 0.5,
             "metallic": 0
+          },
+          "roofing": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.62,
+            "metallic": 0.35
           },
           "metal": {
             "graph": "metal_painted",
@@ -143,94 +157,140 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.43,
+            "roughness": 0.3,
             "metallic": 0.14
           }
         }
+      }
+    },
+    "surfaces": {
+      "body": {
+        "graph": "stone_ashlar",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "tiles": {
+        "graph": "tile_ceramic",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0
+      },
+      "roofing": {
+        "graph": "metal_corrugated",
+        "slot": "roof",
+        "roughness": 0.62,
+        "metallic": 0.35
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.69,
+        "metallic": 0.29
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "trim",
+        "roughness": 0.3,
+        "metallic": 0.14
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Principal station house exterior. Height and roof pitches are photo-based estimates. Track ballast, annexes and the café interior are outside the shell."
+    "Heights are scaled from photographs and can be wrong by about half a meter; no published height was found.",
+    "No open photograph shows the track side or the full gable ends. Those walls, their openings and the rear of the roofs are plain estimates.",
+    "Flags, vents in the plinth, the café, the platforms and the tracks are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "avenue-front",
       "position": [
-        38,
-        23,
-        48
+        0,
+        3,
+        38
       ],
       "lookAt": [
         0,
-        8,
+        9.5,
         0
       ],
-      "fov": 46
+      "fov": 58
     },
     {
-      "name": "street-front",
+      "name": "three-arches-and-canopy",
       "position": [
-        0,
-        9,
-        60
+        24,
+        2.2,
+        27
+      ],
+      "lookAt": [
+        3,
+        8,
+        5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "clock-gable",
+      "position": [
+        -7,
+        8,
+        29
       ],
       "lookAt": [
         0,
-        8,
-        0
+        15,
+        7
       ],
-      "fov": 46
+      "fov": 38
     },
     {
-      "name": "rear-quarter",
+      "name": "roofs-from-the-tracks",
       "position": [
-        -42,
-        23,
-        -49
+        36,
+        30,
+        -42
       ],
       "lookAt": [
         0,
-        8,
-        0
-      ],
-      "fov": 46
-    },
-    {
-      "name": "roof-and-plan",
-      "position": [
         6,
-        92,
-        12
-      ],
-      "lookAt": [
-        0,
-        8,
         0
       ],
-      "fov": 46
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    54.35999870300293,
-    17.209999799728394,
-    21.90999984741211
+    54.400001525878906,
+    28.55000066757202,
+    21.030000686645508
   ],
   "actualBounds": {
     "min": [
-      -27.139999389648438,
-      -1.7200000286102295,
-      -10.65999984741211
+      -27.200000762939453,
+      -2.5999999046325684,
+      -10.600000381469727
     ],
     "max": [
-      27.219999313354492,
-      15.489999771118164,
-      11.25
+      27.200000762939453,
+      25.950000762939453,
+      10.430000305175781
     ]
   },
   "sharedSurfaces": [
@@ -240,7 +300,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -255,16 +320,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1374,
-    "vertices": 3008,
-    "materials": 6,
-    "bytes": 128476,
-    "sha256": "sha256:5b682f9cccf5c30f45f3fc0ddcfca7bb2e2b533c3742130e4a9fb884c9fc4b53"
+    "triangles": 12325,
+    "vertices": 24397,
+    "materials": 7,
+    "bytes": 1030392,
+    "sha256": "sha256:c79377db33f9d23a11fb474b528e02d46c9c4194c3242209644ce5260eacc414"
   }
 }

@@ -1,0 +1,88 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rio_olympic_velodrome",
+  "inputHash": "sha256:03a6e2a853f106499d4436c47e54e938c7f550ce9f97e9315603d2235e41c352",
+  "sourceHash": "sha256:3e29554335730c73a887f2831154a1ec8112568d4ede8716ac11c77a117b04aa",
+  "runtimeHash": "sha256:c3d510a7b77be6b0baffd6991aa67de0f88f823063f896bb3114ac086ac6126e",
+  "placementHash": "sha256:2f0294d56d3a159ced9bd54f6d6d9b1ddcb94d264296313e209db4dacba04dfe",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rio.olympic.velodrome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rio.olympic.velodrome",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -90,
+    "baseElevation": 4.91,
+    "groundAtAnchor": 4.9,
+    "siteGrades": [
+      "Rio Olympic Velodrome east ramp landing",
+      "Rio Olympic Velodrome west museum approach"
+    ],
+    "planM2": 13066,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.906,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 2.4,
+      "buildings": [
+        {
+          "osm": "relation/6447156",
+          "id": 52776564580404,
+          "areaM2": 11831,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184632032825,
+        "osm": "way/259943993",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 103
+      },
+      {
+        "id": 35185620818228,
+        "osm": "way/1248729396",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.35,
+      "gapP95": 3.23,
+      "gapMax": 6.15,
+      "zeroMin": -1.12,
+      "zeroP50": -0.02,
+      "zeroMax": 0.87,
+      "floatingRimShare": 0.17
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.91,
+      "groundAtAnchor": 5.38,
+      "gapP50": -1.55,
+      "gapMax": 6.31,
+      "zeroMin": -1.51,
+      "zeroP50": -0.02,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0.18
+    }
+  },
+  "notes": "The hall covers the whole mapped stadium outline; the overlap of 0.91 and the shifted centre come from the ramps, stairs and helix outside it. Model zero is within 1.12 m of the ground everywhere and 0.02 m at the median. The points marked as floating are only the raised ramps, stair landings and helix on their columns. The mapped footway and steps inside the model are the same ramps and stairs, drawn on the ground below them."
+}

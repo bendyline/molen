@@ -113,6 +113,9 @@ shows its altitude, visibility above the horizon and illuminated fraction. Use t
 to explore different lunar phases. `?date=2024-03-25T05:00:00Z` opens a reproducible instant;
 `?sky=daylight` retains the old fixed daylight rig for terrain image comparisons.
 
+Set `?viewingDate=2006-03-29` to select dated landmark appearances, site grades and water
+features. The time slider and `date` still control the sky and lighting independently.
+
 The Weather dropdown combines independent cloud, precipitation and visibility settings in
 Fair, Sunny, Partly cloudy, Overcast, Rain, Thunderstorms, Snow and Fog profiles. It opens on
 Fair: sunny conditions with scattered fair-weather cumulus; `?weather=sunny` gives a clear sky.

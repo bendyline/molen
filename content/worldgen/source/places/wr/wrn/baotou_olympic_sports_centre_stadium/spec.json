@@ -30,12 +30,12 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +X east and +Z south along the exact mapped north–south pitch.",
-    "origin": "Retained pitch corner-centroid at the PMTiles ground datum."
+    "origin": "Middle of the mapped pitch, at the level of the field"
   },
   "sourceFacts": [
-    "The official venue identifies two asymmetric crescents rising inward from the east and west sides, an open oval, two seating decks and a 52.826 m canopy crest.",
-    "Contractor and city reports document the 400 m athletics track around the field.",
-    "Exact map outline and named pitch fix the separate placement. The radial indoor arena occupies an independent building to the northwest."
+    "The contractor gives an oval field and plan, two asymmetric crescent canopies in the east and the west that rise from low to high and from outside to inside, a highest point of 52.826 m, a steel span of 308 m, stands in two tiers and 40,545 seats.",
+    "City reports speak of a 400 m athletics track and of red and blue seats renewed in 2026.",
+    "The mapped outline and the mapped pitch fix the plan. The round indoor arena in the northwest is a separate building."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -71,13 +71,10 @@
     }
   ],
   "referencePages": [
-    "https://www.nmgesports.com/venue/118/8/1/order.shtml",
     "https://www.nfty.com.cn/index.php?a=index&aid=711&c=View&m=home",
-    "https://www.baotounews.com.cn/445807/445798/2026/04/43194467.html",
-    "https://www.baotounews.com.cn/443566/2026/07/44336850.html",
-    "https://mousoukai-shenzhen.hatenablog.com/entry/2023/06/24/191108",
     "https://www.openstreetmap.org/way/479470073",
-    "https://www.openstreetmap.org/relation/9090858"
+    "https://www.openstreetmap.org/relation/9090858",
+    "https://www.openstreetmap.org/way/617479822"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -89,17 +86,18 @@
     "groundModelY": 0.18,
     "source": "https://www.openstreetmap.org/relation/9090858",
     "orientationPolicy": "approximate-visualization",
-    "note": "Exact retained annulus for the stadium and distinct paired crescents. The separate marked pitch remains native, with an independently fitted athletics track around it."
+    "note": "Mapped outline of the stands with two crescent canopies of its own. World Explorer draws the marked pitch; the level track lies around it."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The seating sections, concourse slots, external supports and particular track curves are medium-fi approximations.",
-    "Retained elevation interpolates the parent grid. Track follows the rendered site at 600 exact surface controls and the native marked pitch is drawn by World Explorer."
+    "No openly licensed photograph was found. The shape of the two canopies, their supports, the outside wall and the concourse are estimates from text and plan.",
+    "Which of the two canopies is the higher one is not known. Seating sections, colors and the two end openings are simplified.",
+    "The track is level; World Explorer draws the marked pitch inside it."
   ],
   "qaCameras": [
     {
-      "name": "west wing and southern opening",
+      "name": "west-wing-and-southern-opening",
       "position": [
         -207,
         101,
@@ -113,7 +111,7 @@
       "fov": 48
     },
     {
-      "name": "east wing and north opening",
+      "name": "east-wing-and-north-opening",
       "position": [
         225,
         121,
@@ -243,10 +241,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 23686,
-    "vertices": 47372,
+    "triangles": 17472,
+    "vertices": 34944,
     "materials": 6,
-    "bytes": 1993492,
-    "sha256": "sha256:8f6061c8bf3bb00d4dcc9ff1ded9a799f8069d15d38fb5c30f2d65791adf4f12"
+    "bytes": 1471512,
+    "sha256": "sha256:513911fa57a37fb42f561363cd9839f80c53f122e446f419e7d817bfbc21daab"
   }
 }

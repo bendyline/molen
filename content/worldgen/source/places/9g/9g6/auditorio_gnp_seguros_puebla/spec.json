@@ -9,27 +9,27 @@
     "longitude": -98.16635817289352,
     "latitude": 19.076073187961
   },
-  "visualBrief": "A broad covered round arena with a dark glazed ring, slim white radial columns and a shallow sweeping silver roof over the public forecourt.",
+  "visualBrief": "A black paneled bowl that leans out under a white overhanging roof, cut open by blue glazed portals between black piers, with a white entrance box, a broad stair and two round concrete towers.",
   "size": [
-    106.68006896972656,
-    45.20000076293945,
-    109.39225769042969
+    107.81999969482422,
+    49.900001525878906,
+    112.51000213623047
   ],
   "actualBounds": {
     "min": [
-      -49.515830993652344,
-      -20,
-      -54.4619140625
+      -56.66299819946289,
+      -13,
+      -50.97700119018555
     ],
     "max": [
-      57.16423797607422,
-      25.200000762939453,
-      54.93034362792969
+      51.15700149536133,
+      36.900001525878906,
+      61.53300094604492
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public east-southeast forecourt. +X runs along the venue’s public façade.",
+    "front": "+Z faces the main entrance and its parking rows on the north-west. +X runs along the entrance front.",
     "origin": "Exterior elevation datum at the arena center."
   },
   "sourceFacts": {
@@ -41,6 +41,16 @@
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
@@ -51,23 +61,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.window_grid",
-      "slot": "window",
       "uv": "repeats"
     }
   ],
@@ -86,62 +81,64 @@
       -98.16635817289352,
       19.076073187961
     ],
-    "heading": 1.2792647417753924,
+    "heading": 3.8676496224194348,
     "groundModelY": 0,
-    "elevationMeters": 2227,
+    "elevationMeters": 2220,
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:4d239bea78ead66fba011d6db67179fcd9f10fb0a4df6b33cc0efdf8823c2022",
+    "mapGeometryHash": "sha256:aca0b90c6c93fa2c2f36fddec26fae161aaf1722a3e7abf6250cc7c2a710d8b5",
     "source": "https://www.openstreetmap.org/way/525307597",
     "orientationPolicy": "approximate-visualization",
-    "note": "The independently mapped entrance and round covered arena open towards the east-southeast public approach. The adjacent venue, baseball stadium, parking and streets remain preserved."
+    "note": "The round arena with its main entrance toward the parking rows on the north-west. The neighboring stadiums, parking and streets stay as mapped."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The concrete shell and outer curve follow the retained footprint. The roof rise, portal sizes and east-southeast entrance placement are representative exterior estimates."
+    "The rear, the roof surface and the towers behind the front are not on an open photograph; they repeat the front.",
+    "The sign of the present sponsor is left out: the open photograph shows the former name.",
+    "The open terrain has a pit of up to 12 m under the west half that the photograph does not show; the site needs a grade."
   ],
   "qaCameras": [
     {
       "name": "public-arrival",
       "position": [
-        -64,
-        22,
-        111
+        16,
+        4,
+        106
       ],
       "lookAt": [
-        0,
-        10,
-        32
+        -3,
+        16,
+        30
       ],
-      "fov": 41
+      "fov": 50
     },
     {
       "name": "roof-and-round-arena",
       "position": [
-        85,
-        88,
-        -78
+        -88,
+        92,
+        84
       ],
       "lookAt": [
-        0,
+        -3,
         12,
         0
       ],
       "fov": 45
     },
     {
-      "name": "glazed-lobby",
+      "name": "entrance",
       "position": [
-        12,
+        -34,
         7,
-        79
+        92
       ],
       "lookAt": [
-        -5,
-        8,
-        47
+        0,
+        11,
+        40
       ],
-      "fov": 44
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -150,41 +147,35 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "footing": {
-        "slot": "foundation",
-        "graph": "concrete_panel",
-        "roughness": 0.89
-      },
-      "deck": {
+      "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.92
+        "roughness": 0.9
+      },
+      "tower": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "render": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.84
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
         "roughness": 0.68
       },
-      "frame": {
+      "panel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.72
-      },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.64
-      },
-      "window": {
-        "slot": "window",
-        "graph": "window_grid",
-        "roughness": 0.58
+        "roughness": 0.5
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#416276",
-        "name": "Blue charcoal arena curtain wall",
-        "roughness": 0.35,
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
         "metallic": 0.12
       }
     },
@@ -192,41 +183,35 @@
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "footing": {
-            "slot": "foundation",
-            "graph": "concrete_panel",
-            "roughness": 0.89
-          },
-          "deck": {
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.92
+            "roughness": 0.9
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.68
           },
-          "frame": {
+          "panel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.64
-          },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.58
+            "roughness": 0.5
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#416276",
-            "name": "Blue charcoal arena curtain wall",
-            "roughness": 0.35,
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
             "metallic": 0.12
           }
         },
@@ -235,41 +220,35 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "footing": {
-            "slot": "foundation",
-            "graph": "concrete_panel",
-            "roughness": 0.89
-          },
-          "deck": {
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.92
+            "roughness": 0.9
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.68
           },
-          "frame": {
+          "panel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.64
-          },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.58
+            "roughness": 0.5
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#416276",
-            "name": "Blue charcoal arena curtain wall",
-            "roughness": 0.35,
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
             "metallic": 0.12
           }
         },
@@ -281,10 +260,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3644,
-    "vertices": 7348,
-    "materials": 7,
-    "bytes": 312476,
-    "sha256": "sha256:9c55084dc048d8250fc04500ca2a9f5342e225f78e23140c35ec5c77f02ca12e"
+    "triangles": 11585,
+    "vertices": 23513,
+    "materials": 6,
+    "bytes": 989224,
+    "sha256": "sha256:faa2452610c9ca5cc31fba17d2052642af3b9a2fb832f6ec096ca9acf8d009c1"
   }
 }

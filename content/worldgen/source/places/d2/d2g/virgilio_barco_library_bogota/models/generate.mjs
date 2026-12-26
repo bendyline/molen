@@ -17,7 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildModel, buildSkyline, surfaces } from './geometry.mjs';
+import { base, buildDistrict, buildModel, buildSkyline, surfaces } from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const profile = JSON.parse(await readFile(resolve(dir, 'authoring.json'), 'utf8'));
@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert(Math.abs(min[1] + 1.18) < 0.001, `${id}: structural base contacts the sunken courts`);
+assert(Math.abs(min[1] - base) < 0.001, `${id}: walls must reach the foot under the lower pond`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -148,7 +148,8 @@ await outputJson('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.14, 0], rot: [0, 0, 0, 1], scale: [380, 0.2, 380] },
+        // Below the lower pond, which would vanish under a floor at the origin.
+        transform: { pos: [0, -1.3, 0], rot: [0, 0, 0, 1], scale: [380, 0.2, 380] },
         renderable: {
           kind: 'primitive',
           ref: 'box',
