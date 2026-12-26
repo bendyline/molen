@@ -128,7 +128,13 @@ function ribbon(o, s, a, b, w, normal = [0, 0, 1], reverseFace = false) {
     b.map((v, k) => v - (u[k] * w) / 2),
   ];
   Q(o, s, points, normal);
-  if (reverseFace) Q(o, s, points, normal.map((v) => -v));
+  if (reverseFace)
+    Q(
+      o,
+      s,
+      points,
+      normal.map((v) => -v),
+    );
 }
 export const capeCharlesFramePoint = (i, j) => {
   const a = (i * Math.PI) / 4,
@@ -271,7 +277,12 @@ function gallery(o, y, r, d) {
       const points = [A, B, [B[0], y + 1.13, B[2]], [A[0], y + 1.13, A[2]]];
       const normal = [Math.cos(a), 0, Math.sin(a)];
       Q(o, 'black', points, normal);
-      Q(o, 'black', points, normal.map((v) => -v));
+      Q(
+        o,
+        'black',
+        points,
+        normal.map((v) => -v),
+      );
       continue;
     }
     axial(o, 'black', A, [A[0], y + 1.16, A[2]], 0.035, d === 1 ? 3 : 4);

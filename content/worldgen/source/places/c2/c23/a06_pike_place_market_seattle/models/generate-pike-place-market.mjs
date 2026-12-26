@@ -8,6 +8,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
@@ -960,7 +961,9 @@ export function buildDistrict(out) {
   buildMarket(out, 'district');
 }
 
-await emitPlaceMaster({
+// The runtime LOD builder imports this module for its levels; only a direct run emits the master.
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  await emitPlaceMaster({
   generator: import.meta.url,
   // Review camera up Pike Street, looking at the sign corner (the model is 240 m long and thin).
   camera: { position: [-78.5, 14, 63.4], lookAt: [-59.6, 8, -4] },

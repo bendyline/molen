@@ -89,6 +89,24 @@ const flat = (out, slot, F, u0, u1, y0, y1, d, color) =>
   quad4(out, slot, F.P(u0, y0, d), F.P(u1, y0, d), F.P(u1, y1, d), F.P(u0, y1, d), color);
 const level = (out, slot, ring, y, color) => fan(out, slot, ring.map(([x, z]) => [x, y, z]), color);
 
+/**
+ * Moulding against a wall. Closeup has the whole box; further off the face on the wall goes, and
+ * anything under a hand deep is only its front.
+ */
+function trim(out, slot, F, u0, u1, y0, y1, d0, d1, color, tier) {
+  if (tier > 2) {
+    fbox(out, slot, F, u0, u1, y0, y1, d0, d1, color, { bottom: true });
+    return;
+  }
+  flat(out, slot, F, u0, u1, y0, y1, d1, color);
+  if (d1 - d0 < 0.17) return;
+  quad4(out, slot, F.P(u0, y0, d0), F.P(u1, y0, d0), F.P(u1, y0, d1), F.P(u0, y0, d1), color);
+  quad4(out, slot, F.P(u0, y1, d1), F.P(u1, y1, d1), F.P(u1, y1, d0), F.P(u0, y1, d0), color);
+  if (tier < 2) return;
+  quad4(out, slot, F.P(u0, y0, d0), F.P(u0, y0, d1), F.P(u0, y1, d1), F.P(u0, y1, d0), color);
+  quad4(out, slot, F.P(u1, y0, d1), F.P(u1, y0, d0), F.P(u1, y1, d0), F.P(u1, y1, d1), color);
+}
+
 /** Head of an opening from left to right: round, flat segmental or straight. */
 function headLine(c, w, spring, crown, n) {
   if (crown - spring < 0.02) return [[c - w, crown], [c + w, crown]];
@@ -160,8 +178,8 @@ function pane(out, F, o, d, tier, n, { bars = 1, rails = 2, color = glass } = {}
   }
 }
 
-/** A moulded arch or frame band round the head of an opening. */
-function hood(out, slot, F, o, width, d0, d1, color, n, down = 0) {
+/** A moulded arch or frame band round the head of an opening; only closeup has its inner edge. */
+function hood(out, slot, F, o, width, d0, d1, color, n, tier, down = 0) {
   const inner = headLine(o.c, o.w, o.spring, o.crown, n);
   const outer = headLine(o.c, o.w + width, o.spring, o.crown + width, n);
   if (inner.length === 2) {
@@ -179,8 +197,9 @@ function hood(out, slot, F, o, width, d0, d1, color, n, down = 0) {
     const [a, b, c, e] = [inner[i], inner[i + 1], outer[i + 1], outer[i]];
     quad4(out, slot, F.P(...a, d1), F.P(...b, d1), F.P(...c, d1), F.P(...e, d1), color);
     quad4(out, slot, F.P(...e, d1), F.P(...c, d1), F.P(...c, d0), F.P(...e, d0), color);
-    quad4(out, slot, F.P(...b, d1), F.P(...a, d1), F.P(...a, d0), F.P(...b, d0), color);
+    if (tier > 2) quad4(out, slot, F.P(...b, d1), F.P(...a, d1), F.P(...a, d0), F.P(...b, d0), color);
   }
+  if (tier < 3) return;
   const foot = (p, q) =>
     quad4(out, slot, F.P(...p, d0), F.P(...q, d0), F.P(...q, d1), F.P(...p, d1), color);
   foot(outer[0], inner[0]);
@@ -189,7 +208,7 @@ function hood(out, slot, F, o, width, d0, d1, color, n, down = 0) {
 
 /** Round window or vent: disc with a raised ring. */
 function eye(out, F, u, y, r, ring, d, tier, slot, color, fill = glass) {
-  const n = tier > 2 ? 14 : tier > 1 ? 10 : 6;
+  const n = tier > 2 ? 14 : 6;
   const at = (k, i, e) => {
     const a = (2 * Math.PI * i) / n;
     return F.P(u + k * Math.cos(a), y + k * Math.sin(a), e);
@@ -199,29 +218,31 @@ function eye(out, F, u, y, r, ring, d, tier, slot, color, fill = glass) {
     quad4(out, slot, at(r, i, d + 0.12), at(ring, i, d + 0.12), at(ring, i + 1, d + 0.12), at(r, i + 1, d + 0.12), color);
     if (tier < 2) continue;
     quad4(out, slot, at(ring, i, d + 0.12), at(ring, i, d), at(ring, i + 1, d), at(ring, i + 1, d + 0.12), color);
-    quad4(out, slot, at(r, i, d + 0.03), at(r, i, d + 0.12), at(r, i + 1, d + 0.12), at(r, i + 1, d + 0.03), color);
+    if (tier > 2) quad4(out, slot, at(r, i, d + 0.03), at(r, i, d + 0.12), at(r, i + 1, d + 0.12), at(r, i + 1, d + 0.03), color);
   }
 }
 
 /** Horizontal cornice with dentils under it. */
 function cornice(out, F, u0, u1, y0, y1, d0, d1, tier, { ends = [0, 0], color = white } = {}) {
   fbox(out, 'render', F, u0 - ends[0], u1 + ends[1], y1 - 0.2, y1, d0, d1, color, { bottom: tier > 0 });
-  if (tier < 1) return;
+  if (tier < 2) {
+    // Walls stop at the foot of the cornice, so its bed stays closed.
+    flat(out, 'render', F, u0, u1, y0, y1 - 0.2, d0, whiteLow);
+    return;
+  }
   fbox(out, 'render', F, u0, u1, y0, y1 - 0.2, d0, d0 + (d1 - d0) * 0.4, whiteLow, { bottom: true });
-  if (tier < 2) return;
-  const step = tier > 2 ? 0.44 : 0.88;
-  const n = Math.max(1, Math.round((u1 - u0) / step));
+  if (tier < 3) return;
+  const n = Math.max(1, Math.round((u1 - u0) / 0.44));
   for (let i = 0; i < n; i++) {
     const u = u0 + ((i + 0.5) * (u1 - u0)) / n;
-    const w = tier > 2 ? 0.1 : 0.16;
-    fbox(out, 'render', F, u - w, u + w, y1 - 0.38, y1 - 0.2, d0 + (d1 - d0) * 0.4, d1 - 0.1, color, { bottom: true });
+    fbox(out, 'render', F, u - 0.1, u + 0.1, y1 - 0.38, y1 - 0.2, d0 + (d1 - d0) * 0.4, d1 - 0.1, color, { bottom: true });
   }
 }
 
 /** Rustication joints: dark lines a finger proud of the render. */
 function joints(out, F, runs, y0, y1, d, tier) {
   if (tier < 2) return;
-  const n = Math.round((y1 - y0) / (tier > 2 ? 0.42 : 0.63));
+  const n = Math.round((y1 - y0) / (tier > 2 ? 0.42 : 0.84));
   for (let i = 1; i < n; i++) {
     const y = y0 + ((y1 - y0) * i) / n;
     for (const [a, b] of runs) flat(out, 'render', F, a, b, y - 0.022, y + 0.022, d + 0.03, joint);
@@ -230,7 +251,7 @@ function joints(out, F, runs, y0, y1, d, tier) {
 
 /** Smooth or fluted column with base and capital. */
 function column(out, x, z, r, y0, y1, tier, { ionic = true, color = white, slot = 'render', F } = {}) {
-  const sides = tier > 2 ? 14 : tier > 1 ? 9 : tier > 0 ? 6 : 4;
+  const sides = tier > 2 ? 14 : tier > 1 ? 6 : 4;
   const cap = ionic ? 0.42 : 0.3;
   if (tier < 2) {
     lathe(out, slot, [x, z], [[y0, r * 1.05, r * 1.05], [y1, r * 0.9, r * 0.9]], sides, color);
@@ -257,12 +278,12 @@ function column(out, x, z, r, y0, y1, tier, { ionic = true, color = white, slot 
   fbox(out, slot, G, u - r * 1.5, u + r * 1.5, y1 - 0.16, y1, -r * 1.15, r * 1.15, color, { bottom: true });
   for (const s of [-1, 1])
     fbox(out, slot, G, u + s * r * 1.22 - 0.13, u + s * r * 1.22 + 0.13, y1 - cap, y1 - 0.16, -r * 1.05, r * 1.05, color, { bottom: true });
-  fbox(out, slot, G, u - r * 0.95, u + r * 0.95, y1 - cap, y1 - 0.16, -r * 0.9, r * 0.9, whiteLow);
+  if (tier > 2) fbox(out, slot, G, u - r * 0.95, u + r * 0.95, y1 - cap, y1 - 0.16, -r * 0.9, r * 0.9, whiteLow);
 }
 
 /** Balustrade between two posts: rail, foot and turned balusters. */
 function balusters(out, F, u0, u1, y0, y1, d, count, tier) {
-  if (tier < 2) {
+  if (tier < 3) {
     flat(out, 'render', F, u0, u1, y0, y1, d + 0.1, mix(white, shade, 0.22));
     return;
   }
@@ -270,9 +291,7 @@ function balusters(out, F, u0, u1, y0, y1, d, count, tier) {
   for (let i = 0; i < count; i++) {
     const u = u0 + ((i + 0.5) * (u1 - u0)) / count;
     const [x, , z] = F.P(u, 0, d);
-    if (tier > 2)
-      lathe(out, 'render', [x, z], [[y0, 0.07, 0.07], [y0 + (y1 - y0) * 0.35, 0.1, 0.1], [y1 - 0.14, 0.05, 0.05]], 6, white);
-    else fbox(out, 'render', F, u - 0.07, u + 0.07, y0, y1 - 0.14, d - 0.07, d + 0.07, white);
+    lathe(out, 'render', [x, z], [[y0, 0.07, 0.07], [y0 + (y1 - y0) * 0.35, 0.1, 0.1], [y1 - 0.14, 0.05, 0.05]], 6, white);
   }
 }
 
@@ -304,7 +323,7 @@ const slope = (out, a, b, c, d, color = slate) => quad4(out, 'slate', a, b, c, d
 /** Bull's-eye dormer standing out of a slope. */
 function oxeye(out, F, u, y, d, r, tier) {
   if (tier < 1) return;
-  const n = tier > 2 ? 12 : tier > 1 ? 8 : 6;
+  const n = tier > 2 ? 12 : 6;
   const at = (k, i, e) => {
     const a = (2 * Math.PI * i) / n;
     return F.P(u + k * Math.cos(a), y + k * Math.sin(a), e);
@@ -317,29 +336,29 @@ function oxeye(out, F, u, y, d, r, tier) {
     if (tier > 2)
       quad4(out, 'metal', at(r * 0.72, i, d + 0.02), at(r * 0.72, i, d + 0.1), at(r * 0.72, i + 1, d + 0.1), at(r * 0.72, i + 1, d + 0.02), lead);
   }
-  fbox(out, 'metal', F, u - r * 1.15, u + r * 1.15, y - r * 1.05, y - r * 0.86, d - 0.9, d + 0.18, lead, { bottom: true });
+  if (tier > 2) fbox(out, 'metal', F, u - r * 1.15, u + r * 1.15, y - r * 1.05, y - r * 0.86, d - 0.9, d + 0.18, lead, { bottom: true });
 }
 
 /** Downpipe with its box. */
 function drain(out, F, u, y0, y1, d, tier) {
-  if (tier < 1) return;
-  if (tier < 2) {
+  if (tier < 2) return;
+  if (tier < 3) {
     flat(out, 'metal', F, u - 0.08, u + 0.08, y0, y1, d + 0.12, pipe);
     return;
   }
   fbox(out, 'metal', F, u - 0.07, u + 0.07, y0, y1 - 0.3, d, d + 0.16, pipe);
-  fbox(out, 'metal', F, u - 0.2, u + 0.2, y1 - 0.34, y1, d, d + 0.34, pipe, { bottom: true });
+  trim(out, 'metal', F, u - 0.2, u + 0.2, y1 - 0.34, y1, d, d + 0.34, pipe, tier);
 }
 
 /** Loggia front between the axis and the fold: arches below, three columns above. */
 function front(out, tier) {
   const F = facade([0, 0], [1, 0]);
-  const n = tier > 2 ? 12 : tier > 1 ? 8 : 4;
+  const n = tier > 2 ? 12 : tier > 1 ? 6 : 3;
   const u1 = FOLD[0];
   const arches = [4.75, 7.69].map((c) => ({ c, w: 0.955, y0: BASE, spring: 3.46, crown: 4.42 }));
   const door = { c: 0, w: 0.98, y0: BASE, spring: 3.4, crown: 4.38 };
-  flat(out, 'granite', F, 0, u1, FOOT, BASE, 0.08, plinth);
-  quad4(out, 'granite', F.P(0, BASE, 0.08), F.P(u1, BASE, 0.08), F.P(u1, BASE, 0), F.P(0, BASE, 0), plinth);
+  flat(out, 'granite', F, 0, u1, FOOT, BASE, tier > 1 ? 0.08 : 0, plinth);
+  if (tier > 1) quad4(out, 'granite', F.P(0, BASE, 0.08), F.P(u1, BASE, 0.08), F.P(u1, BASE, 0), F.P(0, BASE, 0), plinth);
   if (tier < 1) {
     flat(out, 'render', F, 2, u1, BASE, BAND[1], 0, mix(white, shade, 0.2));
     flat(out, 'render', F, 0, 2, BASE, BAND[1], 0, mix(white, shade, 0.3));
@@ -353,7 +372,7 @@ function front(out, tier) {
     for (const o of arches) {
       reveal(out, 'render', F, o, 0, -0.75, whiteLow, n, false);
       if (tier < 2) continue;
-      hood(out, 'render', F, o, 0.3, 0, 0.05, white, n);
+      hood(out, 'render', F, o, 0.3, 0, 0.05, white, n, tier);
       fbox(out, 'render', F, o.c - 0.2, o.c + 0.2, 4.4, 5.58, 0.05, 0.3, white, { bottom: true });
     }
     // Door arch reveal and the porch behind the arches.
@@ -371,12 +390,12 @@ function front(out, tier) {
     for (const c of [4.75, 7.2]) {
       const o = { c, w: 0.55, y0: 1.8, spring: 4.1, crown: 4.35 };
       pane(out, back, o, 0.04, tier, 4);
-      if (tier > 1) hood(out, 'render', back, o, 0.14, 0, 0.12, white, 4, 2.3);
+      if (tier > 1) hood(out, 'render', back, o, 0.14, 0, 0.12, white, 4, tier, 2.3);
     }
   }
 
   // Band, pedestals and balustrades.
-  if (tier > 0) fbox(out, 'render', F, 2.9, u1 + 0.02, BAND[0], BAND[1], 0, 0.22, white, { bottom: true });
+  if (tier > 0) trim(out, 'render', F, 2.9, u1 + 0.02, BAND[0], BAND[1], 0, 0.22, white, tier);
   const columns = [3.37, 6.33, 9.31];
   if (tier < 1) {
     flat(out, 'render', F, 2.9, u1, BAND[1], HEAD, 0, mix(loggia, shade, 0.34));
@@ -410,8 +429,8 @@ function front(out, tier) {
         pane(out, G, o, 0.04, tier, 1);
         eye(out, G, c, 10.78, 0.4, 0.68, 0, tier, 'render', white, G === turn ? loggia : glass);
         if (tier < 2) continue;
-        hood(out, 'render', G, o, 0.16, 0, 0.12, white, 1, 3.7);
-        fbox(out, 'render', G, c - 0.85, c + 0.85, 9.58, 9.72, 0, 0.24, white, { bottom: true });
+        hood(out, 'render', G, o, 0.16, 0, 0.12, white, 1, tier, 3.7);
+        trim(out, 'render', G, c - 0.85, c + 0.85, 9.58, 9.72, 0, 0.24, white, tier);
       }
     joints(out, back, [[2.9, 3.2], [4.86, 5.25], [6.98, 7.18]], DECK, 10.1, 0, tier);
     joints(out, turn, [[0.02, 1.15], [2.75, turn.length - 0.05]], DECK, 10.1, 0, tier);
@@ -424,8 +443,8 @@ function front(out, tier) {
   cornice(out, F, 2.87, e1, 12.6, CORNICE, 0.05, 0.52, tier, { ends: [0, 0.5] });
   const side = facade([e1, 0.05], [0, -1]);
   if (tier > 0) cornice(out, side, 0, 2.6, 12.6, CORNICE, 0, 0.5, tier);
-  fbox(out, 'render', F, 2.87, e1, 12.6, ATTIC - 0.14, -0.4, 0.06, white);
-  fbox(out, 'render', F, 2.87, e1 + 0.06, ATTIC - 0.14, ATTIC, -0.46, 0.14, white, { bottom: tier > 1 });
+  fbox(out, 'render', F, 2.87, e1, 12.6, tier > 0 ? ATTIC - 0.14 : ATTIC, -0.4, 0.06, white);
+  if (tier > 0) fbox(out, 'render', F, 2.87, e1 + 0.06, ATTIC - 0.14, ATTIC, -0.46, 0.14, white, { bottom: tier > 1 });
   fbox(out, 'render', side, 0, 2.6, CORNICE, ATTIC, -0.4, 0, white);
   if (tier > 1)
     for (const c of [3.9, 6.33, 8.5, 10.3]) fbox(out, 'render', F, c - 0.4, c + 0.4, CORNICE, ATTIC + 0.07, -0.42, 0.18, white);
@@ -438,31 +457,34 @@ function front(out, tier) {
   flat(out, 'render', M, 0, 1.95, B0, CORNICE, 0, white);
   quad4(out, 'render', M.P(1.95, B0, 0), M.P(1.95, B0, -0.2), M.P(1.95, 14.3, -0.2), M.P(1.95, 14.3, 0), white);
   fbox(out, 'render', F, 1.95, 2.9, B0, 14.1, -0.7, 0.15, white);
-  fbox(out, 'render', F, 1.9, 3.0, 14.1, 14.26, -0.8, 0.3, white, { bottom: tier > 1 });
+  if (tier > 0) fbox(out, 'render', F, 1.9, 3.0, 14.1, 14.26, -0.8, 0.3, white, { bottom: tier > 1 });
   const gable = { c: 0, w: 1.9, spring: 12.98, crown: 13.72 };
   const gn = tier > 1 ? 12 : 6;
   const arc = headLine(0, 1.9, 12.98, 13.72, gn).slice(gn / 2);
   const crown = headLine(0, 2.2, 12.98, 14.04, gn).slice(gn / 2);
   for (let i = 0; i + 1 < arc.length; i++) {
     const G = M;
-    quad4(out, 'render', G.P(arc[i][0], CORNICE, 0), G.P(arc[i + 1][0], CORNICE, 0), G.P(...arc[i + 1], 0), G.P(...arc[i], 0), white);
+    // The arc springs just below the cornice line, so its last piece closes as a triangle.
+    const foot = [G.P(arc[i][0], CORNICE, 0), G.P(arc[i + 1][0], CORNICE, 0)];
+    if (arc[i + 1][1] > CORNICE) quad4(out, 'render', ...foot, G.P(...arc[i + 1], 0), G.P(...arc[i], 0), white);
+    else tri(out, 'render', ...foot, G.P(...arc[i], 0), white);
     quad4(out, 'render', G.P(...arc[i], 0.42), G.P(...arc[i + 1], 0.42), G.P(...crown[i + 1], 0.42), G.P(...crown[i], 0.42), white);
     quad4(out, 'render', G.P(...crown[i], 0.42), G.P(...crown[i + 1], 0.42), G.P(...crown[i + 1], -0.2), G.P(...crown[i], -0.2), white);
     if (tier > 0) quad4(out, 'render', G.P(...arc[i], 0), G.P(...arc[i + 1], 0), G.P(...arc[i + 1], 0.42), G.P(...arc[i], 0.42), whiteLow);
   }
   quad4(out, 'render', M.P(1.9, gable.spring, 0.42), M.P(1.9, gable.spring, 0), M.P(2.2, gable.spring, 0), M.P(2.2, gable.spring, 0.42), whiteLow);
   fbox(out, 'render', M, 0, 1.62, 13.4, 14.38, -1.05, -0.06, white);
-  fbox(out, 'render', M, 0, 1.72, 14.38, 14.52, -1.1, 0.08, white, { bottom: tier > 1 });
-  if (tier > 0) {
-    eyeHalf(out, M, 10.87, 0.44, 0.74, tier);
-    fbox(out, 'render', M, 1.05, 2.02, 12.72, CORNICE - 0.02, 0, 0.4, white, { bottom: true });
-    fbox(out, 'render', M, 1.4, 1.98, 11.8, 11.96, 0, 0.12, white, { bottom: true });
+  if (tier > 0) fbox(out, 'render', M, 0, 1.72, 14.38, 14.52, -1.1, 0.08, white, { bottom: tier > 1 });
+  if (tier > 0) eyeHalf(out, M, 10.87, 0.44, 0.74, tier);
+  if (tier > 1) {
+    trim(out, 'render', M, 1.05, 2.02, 12.72, CORNICE - 0.02, 0, 0.4, white, tier);
+    trim(out, 'render', M, 1.4, 1.98, 11.8, 11.96, 0, 0.12, white, tier);
   }
   if (tier > 1) {
     joints(out, M, [[0.85, 1.93]], 9.7, 11.75, 0, tier);
     joints(out, facade([0, 0.15], [1, 0]), [[1.98, 2.25], [2.6, 2.86]], 7.4, 12.5, 0, tier);
-    fbox(out, 'render', M, 0, 1.2, 9.52, 9.7, 0, 0.42, white, { bottom: true });
-    fbox(out, 'render', M, 0.82, 1.06, 8.9, 9.52, 0, 0.32, white, { bottom: true });
+    trim(out, 'render', M, 0, 1.2, 9.52, 9.7, 0, 0.42, white, tier);
+    trim(out, 'render', M, 0.82, 1.06, 8.9, 9.52, 0, 0.32, white, tier);
     wreath(out, M, tier);
     scroll(out, M, tier);
   }
@@ -487,8 +509,8 @@ function eyeHalf(out, F, y, r, ring, tier) {
     quad4(out, 'render', at(ring, i, 0.14), at(ring, i, 0), at(ring, i + 1, 0), at(ring, i + 1, 0.14), white);
     quad4(out, 'render', at(r, i, 0.03), at(r, i, 0.14), at(r, i + 1, 0.14), at(r, i + 1, 0.03), white);
   }
-  fbox(out, 'render', F, 0, 0.16, y + ring - 0.06, y + ring + 0.2, 0, 0.2, white, { bottom: true });
-  fbox(out, 'render', F, ring - 0.05, ring + 0.16, y - 0.13, y + 0.13, 0, 0.18, white, { bottom: true });
+  trim(out, 'render', F, 0, 0.16, y + ring - 0.06, y + ring + 0.2, 0, 0.2, white, tier);
+  trim(out, 'render', F, ring - 0.05, ring + 0.16, y - 0.13, y + 0.13, 0, 0.18, white, tier);
 }
 
 /** Wreath below the segmental gable and the scrollwork on top, right half. */
@@ -502,7 +524,7 @@ function wreath(out, F, tier) {
     quad4(out, 'render', at(0.3, i, 0.12), at(0.5, i, 0.04), at(0.5, i + 1, 0.04), at(0.3, i + 1, 0.12), whiteLow);
     tri(out, 'render', at(0.3, i, 0.12), at(0.3, i + 1, 0.12), F.P(0, 12.86, 0.2), white);
   }
-  fbox(out, 'render', F, 0.58, 0.72, 12.3, 12.95, 0, 0.1, whiteLow, { bottom: true });
+  trim(out, 'render', F, 0.58, 0.72, 12.3, 12.95, 0, 0.1, whiteLow, tier);
 }
 function scroll(out, F, tier) {
   const top = [
@@ -518,8 +540,14 @@ function scroll(out, F, tier) {
   for (let i = 0; i + 1 < top.length; i++) {
     const [a, b] = [top[i], top[i + 1]];
     const foot = (p) => [p[0], 14.52];
-    if (tier > 1) quad4(out, 'render', G.P(...foot(a), 0.12), G.P(...foot(b), 0.12), G.P(...b, 0.12), G.P(...a, 0.12), white);
-    if (tier > 1) quad4(out, 'render', G.P(...foot(b), -0.12), G.P(...foot(a), -0.12), G.P(...a, -0.12), G.P(...b, -0.12), white);
+    // The last piece runs out on the foot line, where front and back close as triangles.
+    if (b[1] > foot(b)[1]) {
+      quad4(out, 'render', G.P(...foot(a), 0.12), G.P(...foot(b), 0.12), G.P(...b, 0.12), G.P(...a, 0.12), white);
+      quad4(out, 'render', G.P(...foot(b), -0.12), G.P(...foot(a), -0.12), G.P(...a, -0.12), G.P(...b, -0.12), white);
+    } else {
+      tri(out, 'render', G.P(...foot(a), 0.12), G.P(...b, 0.12), G.P(...a, 0.12), white);
+      tri(out, 'render', G.P(...b, -0.12), G.P(...foot(a), -0.12), G.P(...a, -0.12), white);
+    }
     quad4(out, 'render', G.P(...a, 0.12), G.P(...b, 0.12), G.P(...b, -0.12), G.P(...a, -0.12), white);
   }
 }
@@ -535,8 +563,10 @@ function portico(out, tier) {
   const block = (x0, x1, z0, z1) =>
     fbox(out, 'granite', facade([0, z1], [1, 0]), x0, x1, FOOT, BASE, -(z1 - z0), 0, granite);
   block(1.3, 2.83 + rim, 4.95, Z + rim);
-  block(2.15, 2.83 + rim, 4.05, 4.95);
-  block(2.15, 2.83 + rim, 0.08, 0.95);
+  if (tier > 0) {
+    block(2.15, 2.83 + rim, 4.05, 4.95);
+    block(2.15, 2.83 + rim, 0.08, 0.95);
+  } else block(2.15, 2.83 + rim, 0.08, 4.95);
   if (tier > 0) {
     level(out, 'granite', [[0, Z - 0.1], [2.2, Z - 0.1], [2.2, 0.08], [0, 0.08]], 0.6, granite);
     for (let i = 0; i < 4; i++) {
@@ -583,10 +613,12 @@ function portico(out, tier) {
     const p = dir > 0 ? [inner[1], inner[0], inner[2]] : inner;
     tri(out, 'render', G.P(...p[0], 0), G.P(...p[1], 0), G.P(...p[2], 0), whiteLow);
   };
-  wing(F, 0, 1, 3.2);
   const mid = su(Z / 2);
-  wing(S, mid, 1, Z / 2 - 0.05);
-  wing(S, mid, -1, Z / 2 + 0.32);
+  if (tier > 0) {
+    wing(F, 0, 1, 3.2);
+    wing(S, mid, 1, Z / 2 - 0.05);
+    wing(S, mid, -1, Z / 2 + 0.32);
+  }
   if (tier > 1) {
     crest(out, F, 0, tier, true);
     crest(out, S, mid, tier, false);
@@ -597,13 +629,15 @@ function portico(out, tier) {
   const slab = (h, y0, y1, color, bottom = false) =>
     fbox(out, 'render', facade([0, cz + h], [1, 0]), 0, h, y0, y1, -(cz + h), 0, color, { bottom });
   slab(2.42, 6.05, 6.75, white);
-  slab(2.16, 6.75, 7.72, white);
-  slab(2.36, 7.72, 7.92, white, tier > 1);
-  slab(1.95, 7.92, 8.24, dome);
+  if (tier > 0) {
+    slab(2.16, 6.75, 7.72, white);
+    slab(2.36, 7.72, 7.92, white, tier > 1);
+    slab(1.95, 7.92, 8.24, dome);
+  } else slab(2.16, 6.75, 8.24, white);
   const s = tier > 2 ? 20 : tier > 1 ? 14 : tier > 0 ? 8 : 6;
   const k = tier > 2 ? 6 : tier > 1 ? 4 : 2;
   halfDome(out, cz, 1.66, 8.24, 1.46, s, k);
-  if (tier > 1)
+  if (tier > 2)
     for (const [G, us] of [[facade([0, cz + 1.95], [1, 0]), [0.95]], [facade([1.95, cz], [0, -1]), [-0.95, 0.95]]])
       for (const u of us) eye(out, G, u, 8.09, 0.09, 0.14, 0, tier, 'render', dome, shade);
 }
@@ -660,14 +694,14 @@ function framed(out, F, c, w, y0, y1, d, tier, color = white) {
     for (const [a, b] of [[c - w - 0.2, c - w], [c + w, c + w + 0.2]]) flat(out, 'render', F, a, b, y0 - 0.1, y1 + 0.2, d + 0.06, color);
     return;
   }
-  hood(out, 'render', F, o, 0.2, d, d + 0.16, color, 1, y1 - y0);
-  fbox(out, 'render', F, c - w - 0.28, c + w + 0.28, y0 - 0.16, y0, d, d + 0.26, color, { bottom: true });
-  fbox(out, 'render', F, c - w - 0.16, c + w + 0.16, y0 - 0.42, y0 - 0.16, d, d + 0.14, color, { bottom: true });
+  hood(out, 'render', F, o, 0.2, d, d + 0.16, color, 1, tier, y1 - y0);
+  trim(out, 'render', F, c - w - 0.28, c + w + 0.28, y0 - 0.16, y0, d, d + 0.26, color, tier);
+  trim(out, 'render', F, c - w - 0.16, c + w + 0.16, y0 - 0.42, y0 - 0.16, d, d + 0.14, color, tier);
 }
 
 /** Face with two columns, arched middle window, broken pediment and dormer. */
 function temple(out, F, c, tier) {
-  const n = tier > 2 ? 12 : tier > 1 ? 8 : 4;
+  const n = tier > 2 ? 12 : tier > 1 ? 6 : 3;
   const D = 0.38;
   const h = 2.76;
   // Ground floor.
@@ -675,6 +709,7 @@ function temple(out, F, c, tier) {
   const sides = [-2.2, 2.2].map((k) => ({ c: c + k, w: 0.29, y0: 1.56, spring: 3.5, crown: 3.5 }));
   if (tier < 1) {
     flat(out, 'render', F, c - 3.72, c + 3.72, BASE, BAND[1], 0, mix(white, shade, 0.16));
+    flat(out, 'render', F, c - 3.72, c + 3.72, BAND[1], P_HEAD, 0, white);
     flat(out, 'brick', F, c - h, c + h, BAND[1], P_HEAD, 0.03, mix(brick, white, 0.45));
   } else {
     const list = [sides[0], arch, sides[1]];
@@ -686,11 +721,11 @@ function temple(out, F, c, tier) {
       for (const o of list) {
         reveal(out, 'render', F, o, 0, -0.3, whiteLow, o === arch ? n : 1);
         pane(out, F, o, -0.3, tier, o === arch ? n : 1);
-        fbox(out, 'granite', F, o.c - o.w - 0.24, o.c + o.w + 0.24, 1.36, 1.56, 0, 0.26, plinth, { bottom: true });
+        trim(out, 'granite', F, o.c - o.w - 0.24, o.c + o.w + 0.24, 1.36, 1.56, 0, 0.26, plinth, tier);
       }
-      for (const o of sides) fbox(out, 'render', F, o.c - 0.46, o.c + 0.46, 3.66, 3.78, 0, 0.12, white, { bottom: true });
+      for (const o of sides) trim(out, 'render', F, o.c - 0.46, o.c + 0.46, 3.66, 3.78, 0, 0.12, white, tier);
       joints(out, F, [[c - 3.7, c - 2.55], [c - 1.85, c - 1.02], [c + 1.02, c + 1.85], [c + 2.55, c + 3.7]], BASE, BAND[0], 0, tier);
-      fbox(out, 'render', F, c - 0.2, c + 0.2, 4.28, 5.42, 0, 0.3, white, { bottom: true });
+      trim(out, 'render', F, c - 0.2, c + 0.2, 4.28, 5.42, 0, 0.3, white, tier);
     }
     // Upper storey: brick field between white piers, a hand deep.
     flat(out, 'brick', F, c - h, c + h, 5.42, P_HEAD, -D, brick);
@@ -709,8 +744,8 @@ function temple(out, F, c, tier) {
     const top = { c, w: 0.54, y0: 6.95, spring: 9.2, crown: 9.74 };
     pane(out, F, top, -D + 0.03, tier, n);
     if (tier > 1) {
-      hood(out, 'render', F, top, 0.2, -D, -D + 0.18, white, n, 2.25);
-      fbox(out, 'render', F, c - 0.84, c + 0.84, 6.78, 6.95, -D, -D + 0.3, white, { bottom: true });
+      hood(out, 'render', F, top, 0.2, -D, -D + 0.18, white, n, tier, 2.25);
+      trim(out, 'render', F, c - 0.84, c + 0.84, 6.78, 6.95, -D, -D + 0.3, white, tier);
       fbox(out, 'render', F, c - 0.6, c + 0.6, 5.66, 6.78, -D, -D + 0.12, white);
       fbox(out, 'render', F, c - 0.15, c + 0.15, 9.7, P_HEAD, -D, -D + 0.32, white);
     } else flat(out, 'render', F, c - 0.6, c + 0.6, 5.66, 6.95, -D + 0.05, white);
@@ -718,7 +753,7 @@ function temple(out, F, c, tier) {
   // Entablature with the pediment broken round the bull's-eye.
   flat(out, 'render', F, c - 3.72, c + 3.72, P_HEAD, P_TOP, 0, white);
   if (tier > 0) quad4(out, 'render', F.P(c - h, P_HEAD, -D), F.P(c + h, P_HEAD, -D), F.P(c + h, P_HEAD, 0), F.P(c - h, P_HEAD, 0), whiteLow);
-  if (tier > 1) fbox(out, 'render', F, c - 3.72, c + 3.72, 10.62, 10.7, 0, 0.07, white, { bottom: true });
+  if (tier > 1) trim(out, 'render', F, c - 3.72, c + 3.72, 10.62, 10.7, 0, 0.07, white, tier);
   const apex = [c, 13.02];
   tri(out, 'render', F.P(c - 3.5, P_TOP, 0), F.P(c + 3.5, P_TOP, 0), F.P(...apex, 0), white);
   if (tier < 1) return;
@@ -739,7 +774,7 @@ function dormer(out, F, c, tier, back = 3.6) {
     flat(out, 'render', F, c - w, c + w, y0, 14.9, d, mix(white, shade, 0.12));
     return;
   }
-  const n = tier > 2 ? 10 : tier > 1 ? 6 : 4;
+  const n = tier > 2 ? 10 : tier > 1 ? 4 : 3;
   const line = headLine(c, w, y1, 15.05, n);
   const cap = headLine(c, w + 0.2, y1, 15.33, n);
   fan(out, 'render', [F.P(c - w, y0, d), F.P(c + w, y0, d), ...line.slice().reverse().map((p) => F.P(...p, d))], white);
@@ -755,9 +790,9 @@ function dormer(out, F, c, tier, back = 3.6) {
   const o = { c, w: 0.78, y0: 13.42, spring: 14.26, crown: 14.26 };
   pane(out, F, o, d + 0.03, tier, 1, { bars: 3, rails: 1 });
   if (tier < 2) return;
-  hood(out, 'render', F, o, 0.12, d, d + 0.12, white, 1, 0.84);
+  hood(out, 'render', F, o, 0.12, d, d + 0.12, white, 1, tier, 0.84);
   for (const k of [-1, 1]) {
-    fbox(out, 'render', F, c + k * 1.08 - 0.14, c + k * 1.08 + 0.14, 13.2, y1, d, d + 0.2, white, { bottom: true });
+    trim(out, 'render', F, c + k * 1.08 - 0.14, c + k * 1.08 + 0.14, 13.2, y1, d, d + 0.2, white, tier);
     const [x, , z] = F.P(c + k * (w + 0.32), 0, d - 0.1);
     fbox(out, 'render', facade([x, z], F.along), -0.3, 0.3, 11.6, 12.75, -0.2, 0.2, white);
   }
@@ -787,7 +822,7 @@ function parapet(out, F, u0, u1, y0, y1, tier, blocks = []) {
   if (tier < 1) return;
   for (const [a, b] of blocks) {
     fbox(out, 'render', F, a, b, y0, 12.5, -0.9, 0.04, white);
-    fbox(out, 'render', F, a - 0.08, b + 0.08, 12.5, 12.64, -0.98, 0.12, white, { bottom: tier > 1 });
+    if (tier > 1) fbox(out, 'render', F, a - 0.08, b + 0.08, 12.5, 12.64, -0.98, 0.12, white, { bottom: true });
   }
 }
 
@@ -798,8 +833,8 @@ function pavilion(out, tier) {
   const back = facade(P2, [-R2, -R2]);
   const L = I.length;
   for (const [G, a, b] of [[I, 0, L], [F, 0, PAV], [back, 0, 1.3]]) {
-    flat(out, 'granite', G, a, b, FOOT, BASE, 0.08, plinth);
-    quad4(out, 'granite', G.P(a, BASE, 0.08), G.P(b, BASE, 0.08), G.P(b, BASE, 0), G.P(a, BASE, 0), plinth);
+    flat(out, 'granite', G, a, b, FOOT, BASE, tier > 1 ? 0.08 : 0, plinth);
+    if (tier > 1) quad4(out, 'granite', G.P(a, BASE, 0.08), G.P(b, BASE, 0.08), G.P(b, BASE, 0), G.P(a, BASE, 0), plinth);
   }
   // Inner face towards the forecourt: one brick panel with a window above another.
   const c = L - 1.42;
@@ -814,11 +849,11 @@ function pavilion(out, tier) {
     flat(out, 'brick', I, c - 0.52, c + 0.52, BAND[1], 10.37, 0.04, brick);
     framed(out, I, c, 0.23, 6.95, 9.2, 0.05, tier);
     if (tier > 1) {
-      fbox(out, 'render', I, c - 0.45, c + 0.45, 3.64, 3.76, 0, 0.12, white, { bottom: true });
-      fbox(out, 'granite', I, c - 0.46, c + 0.46, 1.42, 1.62, 0, 0.26, plinth, { bottom: true });
+      trim(out, 'render', I, c - 0.45, c + 0.45, 3.64, 3.76, 0, 0.12, white, tier);
+      trim(out, 'granite', I, c - 0.46, c + 0.46, 1.42, 1.62, 0, 0.26, plinth, tier);
       joints(out, I, [[0.05, c - 0.35], [c + 0.35, L]], BASE, BAND[0], 0, tier);
       joints(out, I, [[0.05, c - 0.55], [c + 0.55, L]], BAND[1], P_HEAD, 0, tier);
-      fbox(out, 'render', I, 0, L, 10.62, 10.7, 0, 0.07, white, { bottom: true });
+      trim(out, 'render', I, 0, L, 10.62, 10.7, 0, 0.07, white, tier);
     }
     cornice(out, I, 0, L, 11.02, P_TOP, 0, 0.42, tier);
   }
@@ -836,10 +871,10 @@ function pavilion(out, tier) {
 /** Street side of a wing: twelve bays, striped below and brick with arched windows above. */
 function street(out, tier) {
   const F = facade(P3, E);
-  const n = tier > 2 ? 10 : tier > 1 ? 6 : 4;
+  const n = tier > 2 ? 10 : tier > 1 ? 4 : 3;
   const bays = Array.from({ length: 12 }, (_, i) => 1.41 + i * 2.55 + 0.42 * Math.floor(i / 4));
-  flat(out, 'granite', F, 0, WING, FOOT, BASE, 0.1, plinth);
-  quad4(out, 'granite', F.P(0, BASE, 0.1), F.P(WING, BASE, 0.1), F.P(WING, BASE, 0), F.P(0, BASE, 0), plinth);
+  flat(out, 'granite', F, 0, WING, FOOT, BASE, tier > 1 ? 0.1 : 0, plinth);
+  if (tier > 1) quad4(out, 'granite', F.P(0, BASE, 0.1), F.P(WING, BASE, 0.1), F.P(WING, BASE, 0), F.P(0, BASE, 0), plinth);
   if (tier < 1) {
     flat(out, 'render', F, 0, WING, BASE, 5.4, 0, mix(mix(white, brick, 0.16), glass, 0.24));
     flat(out, 'brick', F, 0, WING, 5.4, W_CORNICE[0], 0, mix(mix(brick, white, 0.3), glass, 0.2));
@@ -861,20 +896,20 @@ function street(out, tier) {
       for (const o of low) {
         reveal(out, 'render', F, o, 0, -0.26, whiteLow, 2);
         pane(out, F, o, -0.26, tier, 2);
-        fbox(out, 'granite', F, o.c - 0.68, o.c + 0.68, 1.27, 1.43, 0, 0.24, plinth, { bottom: true });
-        fbox(out, 'render', F, o.c - 0.17, o.c + 0.17, 4.34, 5.5, 0, 0.27, white, { bottom: true });
+        trim(out, 'granite', F, o.c - 0.68, o.c + 0.68, 1.27, 1.43, 0, 0.24, plinth, tier);
+        trim(out, 'render', F, o.c - 0.17, o.c + 0.17, 4.34, 5.5, 0, 0.27, white, tier);
       }
       for (const o of high) {
         reveal(out, 'render', F, o, 0, -0.42, white, n);
         pane(out, F, o, -0.42, tier, n, { bars: tier > 2 ? 3 : 1 });
-        hood(out, 'render', F, o, 0.42, 0, 0.1, white, n);
+        hood(out, 'render', F, o, 0.42, 0, 0.1, white, n, tier);
         balusters(out, F, o.c - 0.78, o.c + 0.78, 5.9, 6.68, -0.2, tier > 2 ? 6 : 4, tier);
         fbox(out, 'render', F, o.c - 0.98, o.c + 0.98, 5.66, 5.86, -0.36, 0.18, white, { bottom: true });
       }
       // White impost band between the arches.
       let u = 0;
       for (const c of [...bays, WING + 1.2]) {
-        if (c - 1.2 > u + 0.03) fbox(out, 'render', F, u, Math.min(c - 1.2, WING), 8.55, 8.72, 0, 0.1, white, { bottom: true });
+        if (c - 1.2 > u + 0.03) trim(out, 'render', F, u, Math.min(c - 1.2, WING), 8.55, 8.72, 0, 0.1, white, tier);
         u = c + 1.2;
       }
     }
@@ -883,11 +918,11 @@ function street(out, tier) {
       const b = i < 12 ? bays[i] : WING + 1.2;
       const m = i === 0 ? 0.42 : i === 12 ? WING - 0.42 : (a + b) / 2;
       const w = i === 0 || i === 12 ? 0.32 : b - a > 2.7 ? 0.62 : 0.3;
-      for (let k = 0; k < (tier > 0 ? 5 : 0); k++) flat(out, 'brick', F, m - w, m + w, 1.41 + k * 0.71, 1.64 + k * 0.71, 0.035, brick);
+      for (let k = 0; k < (tier > 1 ? 5 : 0); k++) flat(out, 'brick', F, m - w, m + w, 1.41 + k * 0.71, 1.64 + k * 0.71, 0.035, brick);
       if (i % 2 === 0 && i > 0 && i < 12) drain(out, F, m, BASE, 10.1, 0.05, tier);
     }
   }
-  fbox(out, 'render', F, 0, WING, 4.9, 5.16, 0, 0.18, white, { bottom: tier > 0 });
+  trim(out, 'render', F, 0, WING, 4.9, 5.16, 0, 0.18, white, tier);
   cornice(out, F, 0, WING, ...W_CORNICE, 0, 0.4, tier);
   // Low parapet with posts, the raised middle bay and the brick strip under the eaves.
   fbox(out, 'render', F, 0, WING, W_CORNICE[1], 11.3, -0.3, 0.04, white);
@@ -896,7 +931,7 @@ function street(out, tier) {
     const mid = WING / 2;
     fbox(out, 'render', F, mid - 1.85, mid + 1.85, 11.3, 12.5, -0.3, 0.08, white);
     fbox(out, 'render', F, mid - 1.6, mid + 1.6, 12.5, 12.64, -0.34, 0.14, white, { bottom: tier > 1 });
-    for (const k of [-1, 1]) fbox(out, 'render', F, mid + k * 2.35 - 0.5, mid + k * 2.35 + 0.5, 11.3, 11.6, -0.36, 0.1, white);
+    if (tier > 1) for (const k of [-1, 1]) fbox(out, 'render', F, mid + k * 2.35 - 0.5, mid + k * 2.35 + 0.5, 11.3, 11.6, -0.36, 0.1, white);
     if (tier > 1)
       for (let i = 1; i < 12; i++) {
         if (i === 6) continue;
@@ -930,11 +965,11 @@ function endPavilion(out, tier) {
   const F = facade(W2, E);
   const G = facade(W3, [-R2, -R2]);
   const B = facade(W1, N);
-  const n = tier > 2 ? 10 : tier > 1 ? 6 : 4;
+  const n = tier > 2 ? 10 : tier > 1 ? 4 : 3;
   const mid = DEEP / 2;
   for (const [K, a, b] of [[F, 0, END], [G, 0, DEEP], [B, 0, 1.3]]) {
-    flat(out, 'granite', K, a, b, FOOT, BASE, 0.08, plinth);
-    quad4(out, 'granite', K.P(a, BASE, 0.08), K.P(b, BASE, 0.08), K.P(b, BASE, 0), K.P(a, BASE, 0), plinth);
+    flat(out, 'granite', K, a, b, FOOT, BASE, tier > 1 ? 0.08 : 0, plinth);
+    if (tier > 1) quad4(out, 'granite', K.P(a, BASE, 0.08), K.P(b, BASE, 0.08), K.P(b, BASE, 0), K.P(a, BASE, 0), plinth);
   }
   flat(out, 'render', B, 0, 1.3, BASE, P_TOP, 0, white);
   joints(out, B, [[0, 1.28]], BASE, P_HEAD, 0, tier);
@@ -960,9 +995,9 @@ function endPavilion(out, tier) {
         pane(out, K, o, -0.34, tier, n);
       }
       for (const o of high) {
-        hood(out, 'render', K, o, 0.24, 0, 0.12, white, n, 2.15);
-        fbox(out, 'render', K, o.c - 0.86, o.c + 0.86, 6.42, 6.6, 0, 0.26, white, { bottom: true });
-        fbox(out, 'render', K, o.c - 0.42, o.c + 0.42, 5.95, 6.42, 0, 0.16, white, { bottom: true });
+        hood(out, 'render', K, o, 0.24, 0, 0.12, white, n, tier, 2.15);
+        trim(out, 'render', K, o.c - 0.86, o.c + 0.86, 6.42, 6.6, 0, 0.26, white, tier);
+        trim(out, 'render', K, o.c - 0.42, o.c + 0.42, 5.95, 6.42, 0, 0.16, white, tier);
       }
     }
     for (const [p, r] of [[a, a + q], [b - q, b]]) {
@@ -977,12 +1012,12 @@ function endPavilion(out, tier) {
   for (const [K, a, b] of [[F, 0, END], [G, 0, mid - 3.72], [G, mid + 3.72, DEEP]]) {
     flat(out, 'render', K, a, b, P_HEAD, P_TOP, 0, white);
     if (tier > 0) cornice(out, K, a, b, 11.02, P_TOP, 0, 0.42, tier, { ends: K === F ? [0.42, 0.42] : [0, 0] });
-    if (tier > 0) fbox(out, 'render', K, a, b, 5.06, 5.32, 0, 0.14, white, { bottom: true });
+    if (tier > 0) trim(out, 'render', K, a, b, 5.06, 5.32, 0, 0.14, white, tier);
   }
   parapet(out, F, 0, END, P_TOP, 12.05, tier, [[0, 1], [END - 1, END]]);
   parapet(out, G, 0, mid - 3.72, P_TOP, 12.05, tier, [[0, 1]]);
   parapet(out, G, mid + 3.72, DEEP, P_TOP, 12.05, tier, [[DEEP - 1, DEEP]]);
-  if (tier > 0) for (const u of [mid - 3.72, mid + 3.72]) parapet(out, G, u - 0.5, u + 0.5, P_TOP, 11.6, tier, [[u - 0.5, u + 0.5]]);
+  if (tier > 1) for (const u of [mid - 3.72, mid + 3.72]) parapet(out, G, u - 0.5, u + 0.5, P_TOP, 11.6, tier, [[u - 0.5, u + 0.5]]);
   // The closing wall of the parapet box towards the yard and the hipped roof.
   const C = facade(W4, [-R2, R2]);
   parapet(out, C, 0, 1.6, P_TOP, 12.05, tier);
@@ -1007,15 +1042,15 @@ function endPavilion(out, tier) {
 /** Courtyard side: brick arcades with a veranda in both storeys. */
 function yard(out, tier) {
   const F = facade(W4, [-R2, R2]);
-  const n = tier > 2 ? 10 : tier > 1 ? 6 : 4;
+  const n = tier > 2 ? 10 : tier > 1 ? 4 : 3;
   const [u0, u1] = [1.6, YARD];
   const count = 10;
   const step = (u1 - u0) / count;
   const bays = Array.from({ length: count }, (_, i) => u0 + step * (i + 0.5));
   const deep = 2.5;
   flat(out, 'brick', F, 0, u0, BASE, 11, 0, brick);
-  flat(out, 'granite', F, 0, u1, FOOT, BASE - 0.1, 0.1, granite);
-  quad4(out, 'granite', F.P(0, 1.1, 0.1), F.P(u1, 1.1, 0.1), F.P(u1, 1.1, 0), F.P(0, 1.1, 0), granite);
+  flat(out, 'granite', F, 0, u1, FOOT, BASE - 0.1, tier > 1 ? 0.1 : 0, granite);
+  if (tier > 1) quad4(out, 'granite', F.P(0, 1.1, 0.1), F.P(u1, 1.1, 0.1), F.P(u1, 1.1, 0), F.P(0, 1.1, 0), granite);
   flat(out, 'brick', F, 0, u0, 1.1, BASE, 0, brick);
   if (tier < 1) {
     flat(out, 'brick', F, u0, u1, 1.1, 5.1, 0, mix(brickDeep, shade, 0.3));
@@ -1023,7 +1058,7 @@ function yard(out, tier) {
     flat(out, 'brick', F, u0, u1, 6.5, 11, 0, mix(mix(brick, white, 0.25), shade, 0.3));
     return;
   }
-  const low = bays.map((c) => ({ c, w: 0.98, y0: 1.1, spring: 3.75, crown: 4.12 }));
+  const low = bays.map((c) => ({ c, w: 0.98, y0: 1.1, spring: tier > 1 ? 3.75 : 4.12, crown: 4.12 }));
   const high = bays.map((c) => ({ c, w: 0.92, y0: 6.55, spring: 8.55, crown: 9.47 }));
   wall(out, 'brick', F, u0, u1, 1.1, 5.1, 0, brick, low, tier > 1 ? 4 : 2);
   wall(out, 'brick', F, u0, u1, 5.1, 11, 0, brick, high, n);
@@ -1049,21 +1084,21 @@ function yard(out, tier) {
     }
     reveal(out, 'brick', F, o, 0, -0.5, brick, 4, false);
     reveal(out, 'render', F, h, 0, -0.5, white, n);
-    hood(out, 'render', F, h, 0.3, 0, 0.1, white, n);
-    hood(out, 'render', F, { ...o, w: 1.08, spring: 4.18, crown: 4.55 }, 0.14, 0, 0.12, white, 4);
-    fbox(out, 'render', F, c - 0.15, c + 0.15, 4.1, 5.42, 0, 0.26, white, { bottom: true });
-    fbox(out, 'render', F, c - 0.96, c + 0.96, 5.72, 6.55, 0, 0.12, white, { bottom: true });
+    hood(out, 'render', F, h, 0.3, 0, 0.1, white, n, tier);
+    if (tier > 2) hood(out, 'render', F, { ...o, w: 1.08, spring: 4.18, crown: 4.55 }, 0.14, 0, 0.12, white, 4, tier);
+    trim(out, 'render', F, c - 0.15, c + 0.15, 4.1, 5.42, 0, 0.26, white, tier);
+    trim(out, 'render', F, c - 0.96, c + 0.96, 5.72, 6.55, 0, 0.12, white, tier);
     fbox(out, 'render', F, c - 1, c + 1, 6.42, 6.58, -0.4, 0.22, white, { bottom: true });
     const next = step / 2;
     for (const k of [-1, 1]) {
       const [a, b] = [c + k * 0.98, c + k * next].sort((p, q) => p - q);
       flat(out, 'render', F, a, b, 3.2, 3.75, 0.035, white);
       const [p, q] = [c + k * 1.22, c + k * next].sort((r, s) => r - s);
-      fbox(out, 'render', F, p, q, 8.36, 8.58, 0, 0.1, white, { bottom: true });
+      trim(out, 'render', F, p, q, 8.36, 8.58, 0, 0.1, white, tier);
     }
     if (i % 2 === 1) drain(out, F, c + next, 1.1, 10.8, 0.12, tier);
   }
-  fbox(out, 'render', F, 0, u1, 5.1, 5.42, 0, 0.16, white, { bottom: true });
+  trim(out, 'render', F, 0, u1, 5.1, 5.42, 0, 0.16, white, tier);
   // Dark boarded eaves.
   quad4(out, 'timber', F.P(0, 10.95, 0), F.P(0, 10.92, 0.86), F.P(u1, 10.92, 0.86), F.P(u1, 10.95, 0), pipe);
   flat(out, 'metal', F, 0, u1, 10.92, 11.06, 0.88, pipe);
@@ -1076,12 +1111,13 @@ function rear(out, tier) {
   const w = Q1[0];
   const d = Q1[1] - REAR;
   const y1 = 11;
+  const n = tier > 2 ? 6 : tier > 1 ? 4 : 2;
   for (const [G, len] of [[F, w], [S, d]]) {
-    flat(out, 'granite', G, 0, len, FOOT, 1.1, 0.1, granite);
-    quad4(out, 'granite', G.P(0, 1.1, 0.1), G.P(len, 1.1, 0.1), G.P(len, 1.1, 0), G.P(0, 1.1, 0), granite);
+    flat(out, 'granite', G, 0, len, FOOT, 1.1, tier > 1 ? 0.1 : 0, granite);
+    if (tier > 1) quad4(out, 'granite', G.P(0, 1.1, 0.1), G.P(len, 1.1, 0.1), G.P(len, 1.1, 0), G.P(0, 1.1, 0), granite);
     flat(out, 'brick', G, 0, len, 1.1, y1, 0, tier ? brick : mix(brick, glass, 0.2));
-    fbox(out, 'render', G, 0, len, 5.1, 5.42, 0, 0.14, white, { bottom: tier > 0 });
-    fbox(out, 'render', G, 0, len, y1 - 0.4, y1, 0, 0.3, white, { bottom: tier > 0 });
+    trim(out, 'render', G, 0, len, 5.1, 5.42, 0, 0.14, white, tier);
+    trim(out, 'render', G, 0, len, y1 - 0.4, y1, 0, 0.3, white, tier);
   }
   if (tier > 0)
     for (const c of [2.2, 5.6]) {
@@ -1089,8 +1125,8 @@ function rear(out, tier) {
         { c, w: 0.6, y0: 1.9, spring: 3.9, crown: 4.1 },
         { c, w: 0.7, y0: 6.3, spring: 8.5, crown: 9.2 },
       ]) {
-        pane(out, F, o, 0.04, tier, 6);
-        if (tier > 1) hood(out, 'render', F, o, 0.26, 0, 0.1, white, 6);
+        pane(out, F, o, 0.04, tier, n);
+        if (tier > 1) hood(out, 'render', F, o, 0.26, 0, 0.1, white, n, tier);
       }
     }
   const top = 14.4;

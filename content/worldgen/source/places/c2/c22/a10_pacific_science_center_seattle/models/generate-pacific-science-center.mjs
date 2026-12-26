@@ -9,6 +9,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
@@ -941,7 +942,9 @@ export const buildSkyline = layered((out) => buildCenter(out, 'skyline'));
 export const buildDistrict = layered((out) => buildCenter(out, 'district'));
 export const buildStreet = layered((out) => buildCenter(out, 'street'));
 
-await emitPlaceMaster({
+// The runtime LOD builder imports this module for its levels; only a direct run emits the master.
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  await emitPlaceMaster({
   generator: import.meta.url,
   planId: 'A10',
   title: 'Pacific Science Center, Seattle',

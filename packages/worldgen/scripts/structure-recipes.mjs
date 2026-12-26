@@ -1747,9 +1747,21 @@ export function buildInfrastructure(out, code, spec) {
         box(out, 'foundation', [x - 2, 0, -d * 0.4], [x + 2, railDeck - 1.8, d * 0.4], C.concrete);
       }
       for (const track of [-2.15, 2.15]) {
-        box(out, 'trim', [-w / 2, railDeck + 0.01, track - 1.26], [w / 2, railDeck + 0.16, track + 1.26], C.dark);
+        box(
+          out,
+          'trim',
+          [-w / 2, railDeck + 0.01, track - 1.26],
+          [w / 2, railDeck + 0.16, track + 1.26],
+          C.dark,
+        );
         for (const rail of [track - 0.72, track + 0.72]) {
-          box(out, 'trim', [-w / 2, railDeck + 0.15, rail - 0.075], [w / 2, railDeck + 0.27, rail + 0.075], C.steel);
+          box(
+            out,
+            'trim',
+            [-w / 2, railDeck + 0.15, rail - 0.075],
+            [w / 2, railDeck + 0.27, rail + 0.075],
+            C.steel,
+          );
         }
       }
       break;
