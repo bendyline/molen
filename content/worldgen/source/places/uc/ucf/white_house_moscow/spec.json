@@ -1,0 +1,293 @@
+{
+  "id": "white_house_moscow",
+  "planId": "white_house_moscow",
+  "title": "White House (Moscow)",
+  "assetId": "molen.worldgen.structure.white_house_moscow",
+  "wikidataId": "Q844124",
+  "category": "government",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.573192,
+    "latitude": 55.754885
+  },
+  "visualBrief": "The House of the Government of Russia on the Krasnopresnenskaya embankment, built 1965-1981 to the design of Dmitry Chechulin and Pavel Shteller: a slab of white stone with rounded ends, fourteen bays long, under a crown of close-set fins with a small tower carrying the gilt state arms and the flag, standing over a broad base with two courts whose river front is a colonnade of tall bronze windows between two forward wings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/white_house_moscow/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Russian_government_building,_2009-06-22.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_White_House_2024-08-10_3542.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_Offices_of_the_Government_House_of_Russia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_Details_of_the_facade_of_the_Russian_Government_Building,_view_from_the_T._Shevchenko_Embankment1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Back_facade_of_Russian_White_house_in_Moscow.jpg",
+    "https://commons.wikimedia.org/wiki/File:Free_Russia_Square_in_Moscow_(2026-03-27)_-_1.jpg",
+    "https://api.openstreetmap.org/api/0.6/map",
+    "https://en.wikipedia.org/wiki/White_House_(Moscow)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Slab 106 x 21 m, 67-69 m high, arms tower 79 m, base 171 x 151 m and 22 m high with two courts, as mapped in OpenStreetMap (building 58287040 and its parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1965-1981, architects Dmitry Chechulin and Pavel Shteller",
+      "source": "https://en.wikipedia.org/wiki/White_House_(Moscow)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 141,
+    "anchor": [
+      37.573192,
+      55.754885
+    ],
+    "heading": -0.469494,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      37.5714796,
+      55.7540591,
+      37.5750766,
+      55.7559977
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -90,
+          -93
+        ],
+        [
+          -33,
+          -93
+        ],
+        [
+          -33,
+          -95.2
+        ],
+        [
+          30.5,
+          -95.2
+        ],
+        [
+          30.5,
+          -93
+        ],
+        [
+          85.2,
+          -93
+        ],
+        [
+          85.2,
+          59.7
+        ],
+        [
+          -90,
+          59.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/55.754885/37.573192",
+    "notes": "The slab's centre stands at the anchor; +X runs along it to the east, +Z faces the river. The terrace is graded in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/uc/ucf/white_house_moscow/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.28,
+        "metallic": 0.15
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7,
+        "metallic": 0.1
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.15
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.15
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.15
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "river",
+      "position": [
+        -60,
+        12,
+        190
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "terrace",
+      "position": [
+        -22,
+        3,
+        88
+      ],
+      "lookAt": [
+        24,
+        16,
+        16
+      ],
+      "fov": 58
+    },
+    {
+      "name": "back",
+      "position": [
+        90,
+        34,
+        -190
+      ],
+      "lookAt": [
+        0,
+        26,
+        -20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "crown",
+      "position": [
+        28,
+        66,
+        62
+      ],
+      "lookAt": [
+        0,
+        64,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The relief panels over the wing entrances are drawn as plain blocks, and the state arms as a flat gilt figure.",
+    "The fences, gates and stairs of the river terrace are left out; the 1905 monument by the Gorbaty bridge is not part of the model.",
+    "The terrace before the colonnade is levelled at 141 m; the ground falls 5-10 m to the back and the west, taken up by the granite plinth.",
+    "Rooflights and plant on the base are plain boxes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -88.5999984741211,
+      -13,
+      -96
+    ],
+    "max": [
+      84,
+      98.5,
+      56.900001525878906
+    ]
+  },
+  "size": [
+    172.5999984741211,
+    111.5,
+    152.9000015258789
+  ],
+  "mesh": {
+    "triangles": 13416,
+    "vertices": 26880,
+    "materials": 3,
+    "bytes": 1130872,
+    "sha256": "sha256:2cc2b2f83f97f053bfe702934b988a7e0a465246e75fdba246624fe232b66786"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

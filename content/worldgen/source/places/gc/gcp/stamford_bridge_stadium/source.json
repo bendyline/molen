@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stamford_bridge_stadium",
+  "kind": "static-structure",
+  "title": "Stamford Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stamford_bridge_stadium",
+        "output": "assets/places/gc/gcp/stamford_bridge_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fda207e46316004c5954e3f860c1cc23612300d0fceb57a33e9789f98bf7d0bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stamford_bridge_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

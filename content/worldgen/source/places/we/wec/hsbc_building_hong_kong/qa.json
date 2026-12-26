@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.hsbc_building_hong_kong",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:aae27aab6503f78ed733f287fab41260fc67c77d12055818ac302f8552622b05",
+  "sourceHash": "sha256:897e863ce25f3fee58b20d2745f2c82b980128832b563ed30a87af3edaea1b2d",
+  "runtimeHash": "sha256:ea492411b9bb06a65c82c862133683a85dfb801cf7006fa654a3b1091492af1a",
+  "captureReportHash": "sha256:ca77049f68259dec5dc7435cde567c66cdbbe4eadfa3713e3e93dd8ca2034326",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/harbour.png",
+      "shots/peak.png",
+      "shots/plaza.png",
+      "shots/queens-road.png",
+      "shots/roof.png",
+      "shots/statue-square.png",
+      "shots/trusses.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with WiNG's frontal photograph of the north side (2008), the 2022 view from the Peak and the 2020 photograph of the plaza. The five levels of coat-hanger trusses, the ladder masts, the white risers on the east and glazed stairs on the west of the north front, the three stepped bays, the round-ended roof deck with its name and the cranes on the mast heads agree. Weaker: the double-height floors behind the trusses are drawn almost black where the photographs show dim glazing, and the lighter window blinds stand out more than in the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=hsbc_building_hong_kong --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/harbour.png",
+      "medium-fi/peak.png",
+      "medium-fi/plaza.png",
+      "medium-fi/queens-road.png",
+      "medium-fi/roof.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/statue-square.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/trusses.png"
+    ],
+    "notes": "At street distance the masts, the glass over the open plaza, the sign and the two lions read; at block distance the trusses and floors do. At skyline distance the stepped outline and the deck with its sign stay recognisable at noon and in late light, on both quality settings. The four levels keep the same outline and the same grey, white and dark blue, and the coarse ones lose only mullions, stairs and crane detail.",
+    "captureReportHash": "sha256:02333dc7dd1178e867090c74ce973c4184ab75d936cbdf27857559533860adb9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=hsbc_building_hong_kong"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Height 178.8 m and the storey count are published. The heights of the hung blocks, masts and deck are the mapped ones; the width over the truss tips (65 m) and the truss levels are scaled from the frontal photograph by those heights, and measuring that photograph again gave 66 m. The roof deck runs about 5 m past its mapped outline on the west, as the photographs show. The plant on the deck and the interior of the plaza are simplified."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:02f0a0f0541760413d532d9db5fe0b77db1a516e574b2a02a2fb552779d03496",
+    "notes": [
+      "The model covers the mapped bank and its name side faces Statue Square to the north; the covered walk to the south and the towers on both sides are left alone.",
+      "The place check reports no overlap and even ground: the elevation data there describes roofs, and the site grade sets the ground at 4.5 m."
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ting_kau_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:8238c0ddc55d3806d8d22e21af82dee12451fa8849acd1a549a1510e06b3a236",
+  "sourceHash": "sha256:927490e518ed3b838a55f287170a034a4c8ef130d70f44d365a12c6e2383bcdf",
+  "runtimeHash": "sha256:2c5cbeebfc2ef48818139328dc40a5896eb3a000de205d3bec6b466bc2389b9c",
+  "captureReportHash": "sha256:8fb74ced3a0c7b3570cf8aba27b6a699577085b161d316040963c0b7bf834318",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/from-the-water.png",
+      "shots/mast-head.png",
+      "shots/middle-mast.png",
+      "shots/on-the-deck.png",
+      "shots/ting-kau-end.png",
+      "shots/tsing-yi-mast.png",
+      "shots/under-the-decks.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 10, 12, 14 and 16. Three single masts between two separate decks, yellow stay housings with cut corners at their heads, two planes of stays to each deck, the long cables from the head of the middle mast to the side masts and the braced arms below the decks agree. Mast thickness, housings and the slot between the decks were corrected in review.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=ting_kau_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-water.png",
+      "medium-fi/mast-head.png",
+      "medium-fi/middle-mast.png",
+      "medium-fi/on-the-deck.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/ting-kau-end.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/tsing-yi-mast.png",
+      "medium-fi/under-the-decks.png"
+    ],
+    "notes": "At noon and in late light the pale concrete, the yellow edge girders and the dark carriageways with their lane lines keep the bridge readable. The four levels keep masts, housings and decks in the same place; at skyline distance the stays become fewer single lines.",
+    "captureReportHash": "sha256:053dfead61f6d496dd88937a227330a90ffbe38cfbc3ecbd3d428cd44b50bb1e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=ting_kau_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Spans of 127, 448, 475 and 127 m, the mast heights and 384 stays follow published figures. Mast thickness, housings and arms were measured with cameras fitted to the photographs and are given as estimates; the road heights agree with the same cameras within 2 m."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7e9ee35b9e4444777bc62f1a28f8c6a6fc4ce7cb70cc1bc4a81e76ce83bcd500",
+    "notes": [
+      "Both carriageways lie on the mapped ways of the bridge, which the model replaces in both id forms, and the two approaches meet the mapped roads at the ends.",
+      "The place check gives ground from -3.2 to 53.6 m and bared footing 0 m. It lists one mapped building of 16 square metres beside the road just past one end, which stays; it is not part of the bridge."
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_saadi",
+  "kind": "static-structure",
+  "title": "Tomb of Saadi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_saadi",
+        "output": "assets/places/tj/tjm/tomb_of_saadi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a752acf2371c7101234897a0fb06cc1b6cf8e5f75fd8c659e1fe4e0c3ce53c00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_saadi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

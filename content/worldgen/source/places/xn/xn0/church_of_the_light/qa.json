@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.church_of_the_light",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:5cd962e2151d2b81967ad4a1b2e32a3d0a2fa9f2d7c073a2cbc4e7a5f1528c80",
+  "sourceHash": "sha256:cb685d137e33b016553d7cf2b7fc258db2fbbd84b6fa1a0ac5cd4265f50be242",
+  "runtimeHash": "sha256:fd42f353197a4335fbf986235e5b25f655a0e5348af8d37bf099fab79dd4d2d9",
+  "captureReportHash": "sha256:425c5e7cb3ec9ff5047a0fce3d8cf0a408cc6e03e93b3b34886bad4542ceb285",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-back.png",
+      "shots/air.png",
+      "shots/cross-wall.png",
+      "shots/light-cross.png",
+      "shots/organ.png",
+      "shots/slanting-wall.png",
+      "shots/street-corner.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photograph of the cross wall from the street, with three photographs inside towards the cross and the organ, with a photograph of a model of the chapel and with one inside the hall of 1999. The two slits that meet the edges of the wall, the free wall standing in front of it on the left, the rows of tie holes, the slanting wall with its tall opening, the stepped floor, the benches and the organ agree. The bright lines that sunlight left under the ceiling in the first captures are gone. The outside of the hall and the back of the chapel are weaker, since no open photograph shows them.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=church_of_the_light --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-back.png",
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/cross-wall.png",
+      "medium-fi/light-cross.png",
+      "medium-fi/organ.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/slanting-wall.png",
+      "medium-fi/street-corner.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the concrete boxes with formwork joints read clearly at noon and in late light, and from inside the cross shows as daylight in a dark room. At block distance the cross is still visible as two lines on the front. The four levels keep the same boxes, colours and free wall; it is a small building and nearly disappears among its neighbours at skyline distance.",
+    "captureReportHash": "sha256:462ea9d1ca046ee3346a5f689c4d357b8898b8ec43e8c873f472c69607f0f6c2",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=church_of_the_light"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The chapel's inner size of three cubes of 5.9 m and its 38 cm walls are published. The heights of the altar wall, the slits, the parapet and the free wall are scaled from that width in photographs. The height of the hall of 1999, its two slit windows, the entrance door and the low garden walls are estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7e8747e052fe0832c0ec2c23f4461eb9d50f5473ef02fe3c9f760226cde0b861",
+    "notes": [
+      "The cross wall faces south-south-east as on the map. The chapel is 6.7 m by 18.5 m, a little larger than its mapped outline of 5.8 m by 17.8 m, because the published inner width and wall thickness were used.",
+      "The place check says ok, with no bare footing and no bare ground; the walls go down 2.6 m to meet the lower street in the south.",
+      "The minister's house and the other neighbours stay the map's own; six of them have no known height, the nearest 1 m away."
+    ]
+  }
+}

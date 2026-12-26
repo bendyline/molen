@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.makatote_viaduct",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:35e912ee4c0902877eb3a503873ca2e5176ef9645aa2d7f7532077783db9afc9",
+  "sourceHash": "sha256:5c370a8b2b859aff7a3a6af70cfacd71750673938181c0e368789635acf47e6e",
+  "runtimeHash": "sha256:2c5952366fa1524fd781298a4600cbac6c0d606d6b713f26276c88adf7a77e5b",
+  "captureReportHash": "sha256:d55582affe970bb64240593916db73abc2378f89223899aa63a4d4fbc2613d78",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/deck.png",
+      "shots/east.png",
+      "shots/highway.png",
+      "shots/north-end.png",
+      "shots/truss.png",
+      "shots/under.png",
+      "shots/underpinning.png",
+      "shots/viewpoint.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photo sheets. The five red trusses between braced steel towers, the haunched girders over the tower heads, the concrete piers with their white lower parts, the beam on steel-cased piles under the fourth tower and the masts of the overhead line agree in shape and proportion. After the refit the piers read as plain cast concrete; before, they looked like siding from the highway.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=makatote_viaduct --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/deck.png",
+      "medium-fi/east.png",
+      "medium-fi/highway.png",
+      "medium-fi/north-end.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/truss.png",
+      "medium-fi/under.png",
+      "medium-fi/underpinning.png",
+      "medium-fi/viewpoint.png"
+    ],
+    "notes": "At street and block distance the red towers with their bracing, the trusses and the pale piers read in both lights. At skyline distance the towers are reduced to legs and struts, and the rhythm of trusses and girders stays. No level changes the outline.",
+    "captureReportHash": "sha256:2e234251a3549d2c10e284b0c6d660ce5ffd9be5444d08a3b7d6afd05dff133a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=makatote_viaduct"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The length of 262 m, the height of 79 m, the ten spans and the trusses of 30.5 m are published. The lean of the legs and the storeys are fitted to one photograph by these lengths. Both abutments and the second northern pier show in no open photograph and are plain blocks, which is stated."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:3ec244011d2033ef9d88d50272416d5f9aceadf0802b23fe3b6e657bfdb9c7c1",
+    "notes": [
+      "The World sheet was shot before the refit, which changed only the surface finish. There the railway meets both ends, the highway passes under the southern spans, the river lies under the middle and the deck lies on the mapped line, with no second bridge beside it.",
+      "The map draws the viaduct 9 m longer than published, so about 8 m of the map's own bridge remain beyond the southern end.",
+      "Place check ok and clear, ground 7.3 to 72.4 m, bared footing 0 m; the ground tiles hold the river about 5 m too high."
+    ]
+  }
+}

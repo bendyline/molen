@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.bridge_to_nowhere_new_zealand",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:be0e3b08324515cda0761a5e04967aca9494c09737a549ce6505b8b01111f697",
+  "sourceHash": "sha256:7fa3fc1948eec746ed2f13bf48b05b968d81867e9586616b0ec77ca6772eeeb4",
+  "runtimeHash": "sha256:a0ecf58b8078927079e91e4bda2d55e54ae5916a995329352b2fc8ae561988fc",
+  "captureReportHash": "sha256:290da2fd880ed4306d94a6e2f4cc8d8b406cfbf372e93a8580d140335934368d",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/above.png",
+      "shots/arch.png",
+      "shots/deck.png",
+      "shots/end.png",
+      "shots/frame.png",
+      "shots/side.png",
+      "shots/track.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photo sheets. The single arch, the posts on its haunches with the doubled frames at the springings, the balustrades with pointed-arch openings, the curved wing walls and the board marks on the approach walls agree in shape and proportion. After the refit the concrete reads as plain grey cast concrete; before, its strong lines looked like clapboard.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=bridge_to_nowhere_new_zealand --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/above.png",
+      "medium-fi/arch.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/deck.png",
+      "medium-fi/end.png",
+      "medium-fi/frame.png",
+      "medium-fi/side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/track.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the arch, the posts and the pierced balustrade read in both lights. At skyline distance arch and deck stay, and the four levels keep outline and colour.",
+    "captureReportHash": "sha256:c08f9dde81deae8616b4909f20732a413946b0f03fe2be1c70cbf055473a7d20",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=bridge_to_nowhere_new_zealand"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The length of 39.6 m and the width of 4.7 m are published or mapped, and the bays of 3.05 m are counted in photographs and give the length. The shape of the arch is scaled from the balustrade. The published 36.6 m over the stream becomes 28 m here, because the ground tiles hold the valley floor higher; the lower ends of the frames are hidden by bush in every photograph and are an estimate. Both are stated."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7bf5397b5f82dba1ac6ebe57f14190d6c9733b8d302cc02a70271825aceb3151",
+    "notes": [
+      "The World sheet was shot before the refit, which changed only the surface finish. There the track joins both ends, the stream passes under the arch and no second bridge shows; forest hides the bridge in two of the views.",
+      "Place check ok and clear, no building replaced, ground 8.6 to 36.6 m, bared footing 0 m. The mapped bridge line lies fully inside the replaced outline.",
+      "A bank carries the north-eastern end and the gorge is cut under the arch, because the ground tiles hold the gorge about 20 m too far east."
+    ]
+  }
+}

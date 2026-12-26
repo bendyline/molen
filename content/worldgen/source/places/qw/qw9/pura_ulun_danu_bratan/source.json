@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pura_ulun_danu_bratan",
+  "kind": "static-structure",
+  "title": "Pura Ulun Danu Bratan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pura_ulun_danu_bratan",
+        "output": "assets/places/qw/qw9/pura_ulun_danu_bratan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3016ee795627c440d23f6f9bbc41d89813d7fa391bf1d09899b4776ac44c2da5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pura_ulun_danu_bratan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "figure",
+        "path": "models/figure.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

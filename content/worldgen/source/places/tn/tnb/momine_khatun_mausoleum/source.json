@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.momine_khatun_mausoleum",
+  "kind": "static-structure",
+  "title": "Momine Khatun Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.momine_khatun_mausoleum",
+        "output": "assets/places/tn/tnb/momine_khatun_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aec6d86e797f9b200364fa41cb5a59a79c64186ee72bc8b7fc82fc5b6d627370"
+      }
+    ],
+    "generators": [
+      {
+        "id": "momine_khatun_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

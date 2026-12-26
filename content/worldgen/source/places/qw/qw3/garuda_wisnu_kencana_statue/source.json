@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.garuda_wisnu_kencana_statue",
+  "kind": "static-structure",
+  "title": "Garuda Wisnu Kencana Statue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.garuda_wisnu_kencana_statue",
+        "output": "assets/places/qw/qw3/garuda_wisnu_kencana_statue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77383bf6347466408c051b2448b8384a695c2b5c399212b1e09607ef1f199a20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "garuda_wisnu_kencana_statue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "figure",
+        "path": "models/figure.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

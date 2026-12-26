@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.waikiki_natatorium_war_memorial",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:3a00bf3b3d04864a0b8b883c6aa822c17b945d122af1de96d9f79d0d632dd0d7",
+  "sourceHash": "sha256:1c0131959471ce9eae06a7d462dbc81a0fb9f71309a73c5af023ed9bb8ea497e",
+  "runtimeHash": "sha256:c5424e62944e102866ac8f435ca30af8771d5d5eeadf0494b5437928075ff57c",
+  "captureReportHash": "sha256:4140038614dc34522d1473c4d8ef9db19ecb56020786ea9a63e5365054137bbb",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-north.png",
+      "shots/air-sea.png",
+      "shots/arcade.png",
+      "shots/eagles.png",
+      "shots/gate-far.png",
+      "shots/land-from-north.png",
+      "shots/land-front.png",
+      "shots/ocean-side.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the two photographs of the gate (Herb Neufeld 2011 and the DSC 0011 view of 2015), the 2004 view of the bleachers from the pool, Kyle Nishioka's view of the land front from the north and Prayitno's view from the air. The three grilles, seven arches and three grilles of each bleacher, two flagpoles a side, urns on their piers, medallions, inscription, eagles, garlands, tablet and thirteen rows of seats are all there and in the right order, and the pink bands on cream stucco match daylight colours. Weaker than the photographs: the iron gates are plainer, the urns have no handles and are about 0.15 m short, and the medallions carry a pink ring that the photographs do not show.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=waikiki_natatorium_war_memorial --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-north.png",
+      "medium-fi/air-sea.png",
+      "medium-fi/arcade.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/eagles.png",
+      "medium-fi/gate-far.png",
+      "medium-fi/land-from-north.png",
+      "medium-fi/land-front.png",
+      "medium-fi/ocean-side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The arch with its curved tablet and the two long low bleachers read at once in the street, block and skyline frames under both lights. The four levels keep the same outline and colours; the farthest keeps the arches as flat dark shapes.",
+    "captureReportHash": "sha256:63590e9520ae4d217590347f171ebf8ed4947090c1e586e25bb048766831fa53",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=waikiki_natatorium_war_memorial"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The bleachers, their gap, pool and deck follow OpenStreetMap; the year, architect and use come from Wikipedia. Heights are estimates scaled from the 2011 photograph by the mapped 13.6 m gap. For this review a camera was fitted to 29 points of that photograph, and the arch, cornice, tablet, lamps, piers and side doors of the model fell within about 0.25 m of it. The depth of the arch block is the least certain figure: the photograph suggests a somewhat shallower passage than the 2.8 m drawn."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:07872e16cb3cc55ff1e0aaca42cfa067c7272bd8acd40a63bd0f76ce27dda22e",
+    "notes": [
+      "The model covers both mapped bleachers to within half a metre and the inscription faces inland to Kalakaua Avenue, as in the photographs.",
+      "The place check reports ok: two buildings cleared, no bare ground, no neighbour touched.",
+      "A site grade holds the terrace at 0.99 m because the elevation tiles rise falsely in the sea at the south-west corner of the deck; deck and pool walls go down 3 m, so nothing floats."
+    ]
+  }
+}

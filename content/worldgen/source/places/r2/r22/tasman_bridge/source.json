@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tasman_bridge",
+  "kind": "static-structure",
+  "title": "Tasman Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tasman_bridge",
+        "output": "assets/places/r2/r22/tasman_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4dc380029cffd0f0ffca8786977d755275bc1b6c5022bd755d75bb2486855a80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tasman_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -35,7 +35,7 @@ export function mixTable(mix, kind, setting) {
   const table = {};
   PERIODS.forEach((period, index) => {
     const styles = mix[period]?.[kind];
-    const weight = mix.ages[index] * SETTING_FACTORS[setting][index];
+    const weight = mix.ages[index] * (mix.counted ? 1 : SETTING_FACTORS[setting][index]);
     if (styles === undefined || !(weight > 0)) return;
     const total = Object.values(styles).reduce((sum, share) => sum + share, 0);
     for (const [style, share] of Object.entries(styles))

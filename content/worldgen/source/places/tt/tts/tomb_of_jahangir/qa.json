@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tomb_of_jahangir",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:ddbabfffe3ede7f43b4c3e905f75132d2df5a3a07152551a49d4bfd2be61fa99",
+  "sourceHash": "sha256:0d3a4c50a34a18db71f7ecd223eab1dffb69bdd80c58944212a7fac92db6a071",
+  "runtimeHash": "sha256:a6f812a86b5ed4b0ac87088e09b38b40bce7cd4b5f88443ae18e9a6763e68358",
+  "captureReportHash": "sha256:81e75205c5688961f6535128018b71a1280213450b5e69bde0cd4d655d42f7dd",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/corner.png",
+      "shots/from-the-air.png",
+      "shots/front.png",
+      "shots/kiosk.png",
+      "shots/minaret-and-arcade.png",
+      "shots/porch.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 05, 07, 09, 14 and 16. The low square of red sandstone with its inlaid piers, the cream spandrels with a rosette on each side, the slightly projecting porch with small doors, the open railing and the minarets with ochre zigzag walls, bracketed galleries and marble kiosk agree. The white plastered walk with its ochre tiled dado shows through the arches as in photograph 16; before the review the back of the arcade wall was missing there and sky showed through. Weaker: the inlay is reduced to diamonds, frames and simple vases, and the walk has a flat ceiling where the building has net vaults.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=tomb_of_jahangir --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/corner.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/front.png",
+      "medium-fi/kiosk.png",
+      "medium-fi/minaret-and-arcade.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The arcade, inlay and zigzag bands stay readable at street distance in noon and late light. At block and skyline distance the flat square roof with four tall corner minarets is what identifies it, and the arches turn into dark pointed panels at the lowest level without a jump in shape. The roof now looks like matt stone and the sandstone terracotta.",
+    "captureReportHash": "sha256:1026f530cb81ccf6884fe0100acc8f2c5fddd7743dda2f03f947853384047c8a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=tomb_of_jahangir"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Storey height and minaret height are published, and the platform follows the map. Wall line, bays and gallery heights come from a camera fitted to one aerial photograph and are given as such. The parts left out (cenotaph chamber, net vaults, broken railing) are listed."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:b14e711337857cf07143c3eb9686934c83d8047df22edcdb8767bacd052d9187",
+    "notes": [
+      "The platform covers its mapped outline square to it, inside the ring of garden walks that the World draws round it.",
+      "The place check is ok and clear: one mapped building cleared, ground level under the platform, bared footing 0 m.",
+      "The World pictures seen are from before the refit; only colours, the roof surface and the back of the arcade wall changed since."
+    ]
+  }
+}

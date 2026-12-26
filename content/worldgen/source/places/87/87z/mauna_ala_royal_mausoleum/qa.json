@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.mauna_ala_royal_mausoleum",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:d7f03f3709391edea6b755746677fafbd6acfc2a6f4279b08b82d385ff68119e",
+  "sourceHash": "sha256:4ea2ea2fd53dabc58c5b0927a9687520d7965156116f798ff78e2187528e6345",
+  "runtimeHash": "sha256:920f4812409f74b47ee4498547568b2b9f3f5f872374cfbd6ddd3ffae8e76871",
+  "captureReportHash": "sha256:e111cd2b1b90dcdb38ff2bf1e0065bd2785b24fdaf87d4ec4d4ccaedce748e55",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/front-right.png",
+      "shots/front.png",
+      "shots/north-west-lawn.png",
+      "shots/porch.png",
+      "shots/south-east-arm.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photographs of the front square on, of the front and south-east arm in sunlight, of the north-west arm across the lawn, and of the crown on the granite shaft. The four coped gables with copper crosses, the cross-shaped slit over the gabled porch, the black and gold gates, the stepped buttresses with the plinth stepping round them, the blind niches and the round windows agree in number and place. Weaker than the photographs: the joints of the stone look stronger than on the real, smoother blocks, the gold ornaments are simplified, and the stains on slates and walls are not drawn.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=mauna_ala_royal_mausoleum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/front-right.png",
+      "medium-fi/front.png",
+      "medium-fi/north-west-lawn.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east-arm.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The pale cross with violet-grey roofs and the dark shaft beside it stay readable in the street and block frames under both lights, and all four levels keep the same shape and colours. The flat test ground hides the seven steps, which run down a falling lawn on the real site.",
+    "captureReportHash": "sha256:ab25c19b43541fbd61fe5326f837912f1d69ed6582a45000509f634126095112",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=mauna_ala_royal_mausoleum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan follows the mapped outline of the chapel. The heights, 10.5 m for the nave gables and 4.35 m for the eaves, are estimates from three photographs solved together at the mapped width of the nave; the width and height of the front gable measured on the square-on photograph agree with them. The north-east end is in no photograph used and repeats the front without the porch, and the place of the shaft may be 2 to 3 m off; the texts say both."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:1bb2aedaeacd0d497db0af9d220cf6df7124928f06791f98478245877acaa1a1",
+    "notes": [
+      "The walls follow the mapped cross within about 0.4 m, and the porch faces south-west down the lawn, where the photographs show the steps.",
+      "The place check reports ok: the chapel's mapped parts are cleared, 4 square metres of ground left open, no neighbour touched.",
+      "The tiles hold a slope through the chapel, so the lawn is levelled at 62.8 m round the chapel and the shaft as the photographs show. The level part ends at the front wall of the nave, and the ground beside the steps falls about 1 m to their foot."
+    ]
+  }
+}

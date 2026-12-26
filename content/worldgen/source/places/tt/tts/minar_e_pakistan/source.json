@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minar_e_pakistan",
+  "kind": "static-structure",
+  "title": "Minar-e-Pakistan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minar_e_pakistan",
+        "output": "assets/places/tt/tts/minar_e_pakistan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c89df863ac746502abf2257064d2a403a44d766a915b05e1e9f690a7dd5e94d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "minar_e_pakistan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

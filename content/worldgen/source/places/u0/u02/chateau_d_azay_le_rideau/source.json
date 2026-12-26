@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_d_azay_le_rideau",
+  "kind": "static-structure",
+  "title": "Château d'Azay-le-Rideau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_d_azay_le_rideau",
+        "output": "assets/places/u0/u02/chateau_d_azay_le_rideau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e03297647aab693cab90038fd252d60d284a537e0b9415e6d654d7dcbce536d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_d_azay_le_rideau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

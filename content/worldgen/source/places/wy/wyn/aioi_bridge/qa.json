@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.aioi_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:a820b8f6420bb0987e529e5137c216e0183d9b4f626864f17e70907b0dd72ee6",
+  "sourceHash": "sha256:1d973eb20d35535b768298a1ec145e8769c9be3fc68f1318ea2d28703bc8ef0a",
+  "runtimeHash": "sha256:95241dc81913acfd8c6fb0ebe42144e8e43507ef424fc354725f039a908af042",
+  "captureReportHash": "sha256:5319198ee1aefde693ace4685daae8f9e3eed42a8e0217b931ac2be7bf949d4a",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/balustrade.png",
+      "shots/from-the-east-bank.png",
+      "shots/on-the-bridge.png",
+      "shots/the-t-from-above.png",
+      "shots/upstream.png",
+      "shots/west-spans.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 12, 09 and 07. The T of the two bridges, the pale steel girders that deepen over the piers, the round-ended concrete piers with openings, the granite-coloured balustrade with broad flat balusters and ball-topped end posts, the brown tram track with its T-shaped poles and the twin-lantern lamps agree. Girder depth and balustrade were corrected in review. Weaker: tram wires are left out and the planting boxes are plain blocks.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=aioi_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/balustrade.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-east-bank.png",
+      "medium-fi/on-the-bridge.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/the-t-from-above.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/upstream.png",
+      "medium-fi/west-spans.png"
+    ],
+    "notes": "At street distance the balustrade, white girders and tram track read clearly in noon and late light. At block and skyline distance the T shape with pale footways, dark lanes and the brown strip is what identifies it, and the review added those strips to the lowest level. Shape and colours hold through the four levels; lamps and shrubs appear from the street level up.",
+    "captureReportHash": "sha256:6891a951f202e00411e3712e1d3807b4b5bb3fb4dbf0132d53f11d614712ad14",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=aioi_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Length and width of the main bridge and the years are published, and the footprint of both arms follows the map. Pier places, girder depths and balustrade spacing are scaled from photographs against that length and are given as estimates. Tops of the pier openings lie about 1.6 m above sea level, as photograph 01 shows them near the water."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:bc9a5551bdb2e4080462234d5302727ecf17fd559f90ae64e3c4a118836923fa",
+    "notes": [
+      "Both arms cover the mapped carriageways and footways of the bridge, with deck ends at the height of the banks.",
+      "The place check is ok and clear: no mapped building touched, ground 0.5 to 5.9 m, bared footing 0 m.",
+      "The World may draw the river near 2 m, which would hide the pier openings; the limitation says so and the heights are kept true."
+    ]
+  }
+}

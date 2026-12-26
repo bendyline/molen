@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_of_cambodia",
+  "kind": "static-structure",
+  "title": "Royal Palace of Cambodia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_of_cambodia",
+        "output": "assets/places/w6/w64/royal_palace_of_cambodia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a81da45193b01a092f4bfcfe97f2891c175a68f39dd4b0396c2082c041a1f542"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_of_cambodia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "thai",
+        "path": "models/thai.mjs"
+      },
+      {
+        "id": "khmer",
+        "path": "models/khmer.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

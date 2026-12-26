@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_gallery_london",
+  "kind": "static-structure",
+  "title": "National Gallery, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_gallery_london",
+        "output": "assets/places/gc/gcp/national_gallery_london/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e44ff1f9f996a58d700c190be1c43c050ff16fb347e4d1713a78a2aed2e54781"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_gallery_london",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

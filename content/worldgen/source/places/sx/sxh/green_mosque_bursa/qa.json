@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.green_mosque_bursa",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:a83f6df814c31953e05520737a1313980b26880ad3393f16a644f91c2bfd36b2",
+  "sourceHash": "sha256:08f94712f766a9112f0493569e4f2c53910d6e465d939830cff130c75c7efb95",
+  "runtimeHash": "sha256:8fef5cda7c97c6de9598d392c1cdb10535632ae7128174a8bedeae22a4f0ac11",
+  "captureReportHash": "sha256:08a63270e3d7c44bb3103f083edc0b44ae1179e577489c51c976a1270b7c2d89",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/fountain.png",
+      "shots/from-behind.png",
+      "shots/front-corner.png",
+      "shots/front.png",
+      "shots/portal.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Looked at again after the refit, beside photographs 06, 07, 08, 12 and the extra outside views. The marble front has its deep portal with a stepped hood, inscription band, four grilled windows in carved frames, two small prayer niches, four openings above with pierced rails, as in photo 08; two brick minarets with pale balconies and shafts above, two equal lead domes (the front one with a lantern) and small domes over the wings. The minarets' red is real: photo 08 shows plain orange-red brick below the balconies. It was too strong before; brick, drums and rings are now paler and read as dusty brick and pink plaster in the engine.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=green_mosque_bursa --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/fountain.png",
+      "medium-fi/from-behind.png",
+      "medium-fi/front-corner.png",
+      "medium-fi/front.png",
+      "medium-fi/portal.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The outline and colours hold through all four levels; the front's frames simplify without a jump. The recess over the portal and the tiers of the hood are closed; no see-through spots of note.",
+    "captureReportHash": "sha256:3fab1d719654ab9c135430c4d01ce3e4f48dd1dbbad883336d539d639cb4fadb",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=green_mosque_bursa"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights are fitted from photographs, none were found published. The portal's hood is nine plain tiers in place of its carved stalactites, and the carving round the windows is plain frames. The east side is drawn like the west one, and the back windows are placed partly from interior photographs."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:67198c1cf6e68b130a17da1ee979469bc5c198f5ea6fc4844246dfc784998e94",
+    "notes": [
+      "World sheet looked at from three sides and above: level on its terrace, front to the north, the fountain on its own mapped outline before the door, nothing standing through it and no street under it.",
+      "Preplace: ok, one neighbour of unknown height (162 m2, 11 m away), clears 2, no bare ground. The site grade holds the terrace at 238 m."
+    ]
+  }
+}

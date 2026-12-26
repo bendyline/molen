@@ -1,0 +1,404 @@
+{
+  "id": "fort_provintia",
+  "planId": "fort_provintia",
+  "title": "Fort Provintia",
+  "assetId": "molen.worldgen.structure.fort_provintia",
+  "wikidataId": "Q714431",
+  "category": "fort",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.2025914,
+    "latitude": 22.9975431
+  },
+  "visualBrief": "Two Chinese pavilions of two storeys on a high plastered terrace: red tiled roofs with upturned corners, grey gables under a ridge with tall swallowtail ends, a colonnade round brick walls with a scroll-shaped window, painted upper floors with a balcony of green balusters, and nine grey stone steles in a row below.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ws/wsj/fort_provintia/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/22.99754/120.20259",
+    "https://en.wikipedia.org/wiki/Fort_Provintia",
+    "https://commons.wikimedia.org/wiki/File:Chihkan_Tower_03171.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8D%97%E8%B5%A4%E5%B4%81%E6%A8%932.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chikan_Tower_-_fish.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chihkan_Tower_(former_Fort_Provintia),_Windows_(Taiwan).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8D%97%E5%B8%82%E8%B5%A4%E5%B4%81%E6%A8%93%E5%B1%8B%E9%A0%82.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chihkan_Tower_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chihkan_Tower_under_Japanese_rule.jpg",
+    "https://qualla.com/fort-provintia/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Eaves 18.9 by 16.7 m (Haishen Temple) and 18.5 by 18.5 m (Wenchang Pavilion), turned 2 degrees to each other",
+      "source": "https://www.openstreetmap.org/#map=19/22.99754/120.20259"
+    },
+    {
+      "fact": "Terrace 3.85 m over the garden, lower eaves 7.95 m, balcony 9.7 m, upper eaves 13 m, gable foot 14.65 m, ridge 16.9 m, swallowtails 18.7 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Chihkan_Tower_03171.jpg"
+    },
+    {
+      "fact": "Nine steles 3.3 m high, 3.05 m apart; columns 2.72 m either side of the middle, scroll window 3 m wide",
+      "source": "https://commons.wikimedia.org/wiki/File:Chihkan_Tower_03171.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 13.6,
+    "anchor": [
+      120.2025914,
+      22.9975431
+    ],
+    "heading": -0.160396,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the garden in front of the steles, 13 to 14 m in the elevation data (the site grade); the terrace walls go down 2 m below it.",
+    "bounds": [
+      120.2024547,
+      22.9973833,
+      120.2027728,
+      22.9977374
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.5,
+          -1.4
+        ],
+        [
+          8.8,
+          -1.4
+        ],
+        [
+          8.8,
+          16.6
+        ],
+        [
+          -11.5,
+          16.6
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -11.5,
+            -1.4
+          ],
+          [
+            8.8,
+            -1.4
+          ],
+          [
+            8.8,
+            16.6
+          ],
+          [
+            -11.5,
+            16.6
+          ]
+        ],
+        [
+          [
+            -5,
+            -2.7
+          ],
+          [
+            -4.4,
+            -21.2
+          ],
+          [
+            15.5,
+            -20.6
+          ],
+          [
+            14.9,
+            -0.8
+          ],
+          [
+            8.9,
+            -1
+          ],
+          [
+            8.9,
+            -1.5
+          ],
+          [
+            -5,
+            -1.6
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped eaves of the two pavilions, which the model replaces; the terrace stands clear of the other mapped buildings."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/22.99754/120.20259",
+    "notes": "Origin between the two pavilions, square to the Haishen Temple, +Z to the garden in the south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/ws/wsj/fort_provintia/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "foundation",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.88
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.75
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden",
+      "position": [
+        -2.2,
+        1.6,
+        60
+      ],
+      "lookAt": [
+        -1.4,
+        8.6,
+        7
+      ],
+      "fov": 24
+    },
+    {
+      "name": "stairs",
+      "position": [
+        24,
+        1.7,
+        34
+      ],
+      "lookAt": [
+        2,
+        8,
+        2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "steles",
+      "position": [
+        -13,
+        1.7,
+        25
+      ],
+      "lookAt": [
+        -4,
+        6.5,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "gable",
+      "position": [
+        -6,
+        13,
+        30
+      ],
+      "lookAt": [
+        -1.4,
+        13.5,
+        9
+      ],
+      "fov": 34
+    },
+    {
+      "name": "air",
+      "position": [
+        30,
+        34,
+        42
+      ],
+      "lookAt": [
+        2,
+        6,
+        -2
+      ],
+      "fov": 40
+    },
+    {
+      "name": "back",
+      "position": [
+        -26,
+        20,
+        -42
+      ],
+      "lookAt": [
+        2,
+        7,
+        -6
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The outline of the terrace behind the front wall is estimated from the pavilions on it; the map does not show it.",
+    "The stairs at the south-east corner are placed after the stepped parapet seen in the photographs; their length is estimated.",
+    "The backs and sides of the pavilions, the doors and the front of the Wenchang Pavilion are assumed to follow the front that is photographed.",
+    "The remains of the Dutch bastion, the statues, the garden and the later buildings around are not part of the model.",
+    "The carving and the inscriptions of the steles are only hinted at."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.449999809265137,
+      -2,
+      -20.872568130493164
+    ],
+    "max": [
+      15.132567405700684,
+      18.950000762939453,
+      16.75
+    ]
+  },
+  "size": [
+    30.58256721496582,
+    20.950000762939453,
+    37.622568130493164
+  ],
+  "mesh": {
+    "triangles": 58310,
+    "vertices": 121708,
+    "materials": 5,
+    "bytes": 5084336,
+    "sha256": "sha256:55c663fa1eff0de2e01569b064b41ebf7c78d7ce71f6d7e1e7b6da72eab324fc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

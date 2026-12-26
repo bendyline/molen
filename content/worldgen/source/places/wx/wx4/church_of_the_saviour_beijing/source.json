@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_saviour_beijing",
+  "kind": "static-structure",
+  "title": "Church of the Saviour, Beijing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_saviour_beijing",
+        "output": "assets/places/wx/wx4/church_of_the_saviour_beijing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e50c1de60ce859aed03ba95aa6b62666a5156aef687d5f1a46092da238ac14e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_saviour_beijing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "gothic",
+        "path": "models/gothic.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "hall",
+        "path": "models/hall.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

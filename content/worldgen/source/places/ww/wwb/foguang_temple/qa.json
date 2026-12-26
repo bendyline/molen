@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.foguang_temple",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:bf6b8ec555b49fb8b5f952ee011baa6b7c4c439fb0613ef76656ca07b3c53c2f",
+  "sourceHash": "sha256:3ffe3b879621824f34d19d1213febec6f1d6872c6fe4402cfceda6b24a840ccf",
+  "runtimeHash": "sha256:86c0401c7abf95ca7b7d570195d5ebc488a08a7914f2139376d6bf2b7d836b01",
+  "captureReportHash": "sha256:b0125b4b756f945d7a98c2d3fce63fc89e4468a12e221aedbbee7137adc41ea2",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/corner.png",
+      "shots/from-the-first-court.png",
+      "shots/front.png",
+      "shots/manjusri-hall.png",
+      "shots/pagoda.png",
+      "shots/south-end.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photographs of the south end of the East Hall, of the Manjusri Hall from the front, of the first court, of the Zushi Pagoda and of the inscribed pillars. The East Hall has its red end wall on a pale brick foot, the barred window high at the back, one pale strip over the lintel, large brackets with slanting beaks and dark timber above; heights of foot, window and column heads agree with a solved camera within about 0.35 m. The Manjusri Hall has seven bays, three doors, barred windows, whitewashed end panels, name boards and a ridge that rises to both ends. Weaker points: the eave of the East Hall comes out about 0.5 m higher than in the wide-angle photograph, and only one side of each hall was seen.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=foguang_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/corner.png",
+      "medium-fi/from-the-first-court.png",
+      "medium-fi/front.png",
+      "medium-fi/manjusri-hall.png",
+      "medium-fi/pagoda.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-end.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The preview scene has flat ground, so the lower courts were judged in the plain captures, which show the retaining wall, the arched rooms and the first court down to their feet. The broad low roof and the red walls keep shape and colour from level to level; no light shows round the doors any more.",
+    "captureReportHash": "sha256:ddbd79b91643fbfacaae223b6e9960120b7d26f35e87bc191adb950a1a311000",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=foguang_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The date, the seven bays by four, the 34 by 17.7 m of the East Hall, the brackets half as high as the columns and the bays of the Manjusri Hall are published, and the eaves follow the mapped outlines. Columns, eaves and ridges are scaled from photographs, and the retaining wall is drawn 12 m high as the photograph measures, where a published figure says about 13 m; the facts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:3991a30b4dac847c73225a2d04073eee96ca1911bd2b18a3ed28476cc759344b",
+    "notes": [
+      "Both halls stand on their mapped outlines and face the way the map shows: the East Hall west over the retaining wall, the Manjusri Hall south into the first court. The Zushi Pagoda is not mapped; its place south of the East Hall is published, the exact spot is an estimate.",
+      "The place check found it ok: 274 m of the edge are the retaining wall between the terraces, up to 12.0 m high, as in the photographs; the ground is levelled for the three terraces, two neighbours touch the model by 1 %, and 62 m² are left bare."
+    ]
+  }
+}

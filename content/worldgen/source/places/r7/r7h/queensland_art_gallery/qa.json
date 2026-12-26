@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.queensland_art_gallery",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:92af6ad8843a49a9005024d35428dac6afb7f21fcf07a1d92edd7fa5b6594934",
+  "sourceHash": "sha256:94e32609537591ae85a27a3c17d32e4a4529876b305c9c20f76a92d0de55b691",
+  "runtimeHash": "sha256:df5fbe3080eb75d4a2f9e71058bb45343a2a669a7f7a4bada9e5f70d1b5d90fe",
+  "captureReportHash": "sha256:72915dfc5f954ea3fa0120184117bd28e6a290b73bd32ed7af72ec16e9cb9afb",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/across-the-river.png",
+      "shots/court.png",
+      "shots/from-above.png",
+      "shots/melbourne-street.png",
+      "shots/north-end.png",
+      "shots/river-lawn.png",
+      "shots/stanley-place.png",
+      "shots/steps-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photograph 01 of the river front and 11 from above, and with the photographs of the Melbourne Street steps and the Stanley Place canopy. The three concrete bands with eleven bays, the planted terraces, the four plant blocks, the two fields of skylights, the open courts and the two-way steps agree. The planting, a flat dark strip before, is now uneven clumps of long grass that hang over the bands.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=queensland_art_gallery --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/across-the-river.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court.png",
+      "medium-fi/from-above.png",
+      "medium-fi/melbourne-street.png",
+      "medium-fi/north-end.png",
+      "medium-fi/river-lawn.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stanley-place.png",
+      "medium-fi/steps-close.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the bays, bands and terraces stay distinct and the concrete keeps one warm grey. The four levels keep the same outline, heights and colours; the farthest one joins the bays of each floor into one dark band and shows the river porch as a dark opening.",
+    "captureReportHash": "sha256:6cbb08cb56a76e94b0dfd188cdb63f5180d390f70558061f2c014128069028e3",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=queensland_art_gallery"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Band heights, bay width and roof levels are measured in named photographs against the mapped outline. Weaker, and stated in the limitations: the wing towards Stanley Place is seen only over the canopy, the court with the fountains is placed from an indoor view, and the river porch stands behind trees in every open photograph."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:49ecf07924df6b6327f2e3fad0f3c615fa8cb933f2d354fd3b82283274327dc4",
+    "notes": [
+      "In the World frame from the south-east the gallery stands level on its ground between the street and the river lawn, with paths meeting the steps; no mapped building stands in it.",
+      "The place check gives clear and no bared footing. The 6,649 square metres it lists as bare belong to the neighbouring Queensland Museum, which the shared map outline covers and which has its own model.",
+      "The model follows the gallery's part of the outline and leaves its neighbours alone."
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "owner": "@bendyline/molen-entities",
   "types": {
     "molen.entities.cycle.skis": {
-      "doc": "Bendy Skis. Rideable alpine skis with poles: they slide downhill on lying snow under gravity, carve with the steering, stop on their edges and pole along the flat.",
+      "doc": "Bendy Skis. Rideable alpine skis with poles: they slide downhill on lying snow under gravity, carve with the steering, stop on their edges and pole along the flat. The rider can dig the poles in to speed up or to swing round one, throw the skis across the way to slow down, and back up.",
       "components": {
         "transform": {
           "pos": [
@@ -75,7 +75,11 @@
               "bareDrag": 3.5,
               "pushSpeed": 4.5,
               "flat": true,
-              "sidecut": 14
+              "sidecut": 14,
+              "dig": {
+                "force": 220,
+                "power": 750
+              }
             },
             "cycle": {
               "maxLean": 0.6,
@@ -109,7 +113,11 @@
                   0.17,
                   -0.05
                 ]
-              ]
+              ],
+              "paddle": {
+                "speed": 0.8,
+                "force": 600
+              }
             }
           },
           "visual": {
@@ -129,6 +137,222 @@
                   "path": [
                     "speed"
                   ]
+                },
+                "across": {
+                  "component": "vehicleState",
+                  "path": [
+                    "across"
+                  ]
+                },
+                "leftHandOut": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "left",
+                    "reach",
+                    0
+                  ]
+                },
+                "leftHandUp": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "left",
+                    "reach",
+                    1
+                  ]
+                },
+                "leftHandAhead": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "left",
+                    "reach",
+                    2
+                  ]
+                },
+                "leftTilt": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "left",
+                    "tilt"
+                  ]
+                },
+                "leftCant": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "left",
+                    "cant"
+                  ]
+                },
+                "rightHandOut": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "right",
+                    "reach",
+                    0
+                  ]
+                },
+                "rightHandUp": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "right",
+                    "reach",
+                    1
+                  ]
+                },
+                "rightHandAhead": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "right",
+                    "reach",
+                    2
+                  ]
+                },
+                "rightTilt": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "right",
+                    "tilt"
+                  ]
+                },
+                "rightCant": {
+                  "component": "vehicleState",
+                  "path": [
+                    "poles",
+                    "right",
+                    "cant"
+                  ]
+                }
+              },
+              "derived": {
+                "turned": {
+                  "op": "coalesce",
+                  "args": [
+                    "across",
+                    0
+                  ]
+                },
+                "underWay": {
+                  "op": "subtract",
+                  "args": [
+                    "speed",
+                    0.6
+                  ]
+                },
+                "trailShare": {
+                  "op": "divide",
+                  "args": [
+                    "underWay",
+                    2.4
+                  ]
+                },
+                "trailAt": {
+                  "op": "clamp",
+                  "args": [
+                    "trailShare",
+                    0,
+                    1
+                  ]
+                },
+                "trailTwice": {
+                  "op": "multiply",
+                  "args": [
+                    "trailAt",
+                    2
+                  ]
+                },
+                "trailEase": {
+                  "op": "subtract",
+                  "args": [
+                    3,
+                    "trailTwice"
+                  ]
+                },
+                "trail": {
+                  "op": "multiply",
+                  "args": [
+                    "trailAt",
+                    "trailAt",
+                    "trailEase",
+                    0.95
+                  ]
+                },
+                "leftPoleOut": {
+                  "op": "coalesce",
+                  "args": [
+                    "leftHandOut",
+                    0
+                  ]
+                },
+                "leftPoleUp": {
+                  "op": "coalesce",
+                  "args": [
+                    "leftHandUp",
+                    0
+                  ]
+                },
+                "leftPoleAhead": {
+                  "op": "coalesce",
+                  "args": [
+                    "leftHandAhead",
+                    0
+                  ]
+                },
+                "leftPoleTilt": {
+                  "op": "coalesce",
+                  "args": [
+                    "leftTilt",
+                    "trail"
+                  ]
+                },
+                "leftPoleCant": {
+                  "op": "coalesce",
+                  "args": [
+                    "leftCant",
+                    0
+                  ]
+                },
+                "rightPoleOut": {
+                  "op": "coalesce",
+                  "args": [
+                    "rightHandOut",
+                    0
+                  ]
+                },
+                "rightPoleUp": {
+                  "op": "coalesce",
+                  "args": [
+                    "rightHandUp",
+                    0
+                  ]
+                },
+                "rightPoleAhead": {
+                  "op": "coalesce",
+                  "args": [
+                    "rightHandAhead",
+                    0
+                  ]
+                },
+                "rightPoleTilt": {
+                  "op": "coalesce",
+                  "args": [
+                    "rightTilt",
+                    "trail"
+                  ]
+                },
+                "rightPoleCant": {
+                  "op": "coalesce",
+                  "args": [
+                    "rightCant",
+                    0
+                  ]
                 }
               },
               "bindings": [
@@ -140,48 +364,83 @@
                   "scale": -1
                 },
                 {
+                  "node": "body",
+                  "source": "turned",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": -1.2
+                },
+                {
                   "node": "pole-left",
-                  "source": "speed",
+                  "source": "leftPoleOut",
+                  "property": "position",
+                  "axis": "x",
+                  "scale": 1
+                },
+                {
+                  "node": "pole-left",
+                  "source": "leftPoleUp",
+                  "property": "position",
+                  "axis": "y",
+                  "scale": 1
+                },
+                {
+                  "node": "pole-left",
+                  "source": "leftPoleAhead",
+                  "property": "position",
+                  "axis": "z",
+                  "scale": 1
+                },
+                {
+                  "node": "pole-left",
+                  "source": "leftPoleTilt",
                   "property": "rotation",
                   "axis": "x",
-                  "keys": [
-                    [
-                      0,
-                      0
-                    ],
-                    [
-                      0.6,
-                      0
-                    ],
-                    [
-                      3,
-                      0.95
-                    ]
-                  ],
-                  "ease": "smooth",
-                  "responseSeconds": 0.2
+                  "scale": 1,
+                  "responseSeconds": 0.06
+                },
+                {
+                  "node": "pole-left",
+                  "source": "leftPoleCant",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 1
                 },
                 {
                   "node": "pole-right",
-                  "source": "speed",
+                  "source": "rightPoleOut",
+                  "property": "position",
+                  "axis": "x",
+                  "scale": 1
+                },
+                {
+                  "node": "pole-right",
+                  "source": "rightPoleUp",
+                  "property": "position",
+                  "axis": "y",
+                  "scale": 1
+                },
+                {
+                  "node": "pole-right",
+                  "source": "rightPoleAhead",
+                  "property": "position",
+                  "axis": "z",
+                  "scale": 1
+                },
+                {
+                  "node": "pole-right",
+                  "source": "rightPoleTilt",
                   "property": "rotation",
                   "axis": "x",
-                  "keys": [
-                    [
-                      0,
-                      0
-                    ],
-                    [
-                      0.6,
-                      0
-                    ],
-                    [
-                      3,
-                      0.95
-                    ]
-                  ],
-                  "ease": "smooth",
-                  "responseSeconds": 0.2
+                  "scale": 1,
+                  "responseSeconds": 0.06
+                },
+                {
+                  "node": "pole-right",
+                  "source": "rightPoleCant",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 1
                 }
               ]
             }
@@ -247,6 +506,222 @@
               "path": [
                 "speed"
               ]
+            },
+            "across": {
+              "component": "vehicleState",
+              "path": [
+                "across"
+              ]
+            },
+            "leftHandOut": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "left",
+                "reach",
+                0
+              ]
+            },
+            "leftHandUp": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "left",
+                "reach",
+                1
+              ]
+            },
+            "leftHandAhead": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "left",
+                "reach",
+                2
+              ]
+            },
+            "leftTilt": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "left",
+                "tilt"
+              ]
+            },
+            "leftCant": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "left",
+                "cant"
+              ]
+            },
+            "rightHandOut": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "right",
+                "reach",
+                0
+              ]
+            },
+            "rightHandUp": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "right",
+                "reach",
+                1
+              ]
+            },
+            "rightHandAhead": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "right",
+                "reach",
+                2
+              ]
+            },
+            "rightTilt": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "right",
+                "tilt"
+              ]
+            },
+            "rightCant": {
+              "component": "vehicleState",
+              "path": [
+                "poles",
+                "right",
+                "cant"
+              ]
+            }
+          },
+          "derived": {
+            "turned": {
+              "op": "coalesce",
+              "args": [
+                "across",
+                0
+              ]
+            },
+            "underWay": {
+              "op": "subtract",
+              "args": [
+                "speed",
+                0.6
+              ]
+            },
+            "trailShare": {
+              "op": "divide",
+              "args": [
+                "underWay",
+                2.4
+              ]
+            },
+            "trailAt": {
+              "op": "clamp",
+              "args": [
+                "trailShare",
+                0,
+                1
+              ]
+            },
+            "trailTwice": {
+              "op": "multiply",
+              "args": [
+                "trailAt",
+                2
+              ]
+            },
+            "trailEase": {
+              "op": "subtract",
+              "args": [
+                3,
+                "trailTwice"
+              ]
+            },
+            "trail": {
+              "op": "multiply",
+              "args": [
+                "trailAt",
+                "trailAt",
+                "trailEase",
+                0.95
+              ]
+            },
+            "leftPoleOut": {
+              "op": "coalesce",
+              "args": [
+                "leftHandOut",
+                0
+              ]
+            },
+            "leftPoleUp": {
+              "op": "coalesce",
+              "args": [
+                "leftHandUp",
+                0
+              ]
+            },
+            "leftPoleAhead": {
+              "op": "coalesce",
+              "args": [
+                "leftHandAhead",
+                0
+              ]
+            },
+            "leftPoleTilt": {
+              "op": "coalesce",
+              "args": [
+                "leftTilt",
+                "trail"
+              ]
+            },
+            "leftPoleCant": {
+              "op": "coalesce",
+              "args": [
+                "leftCant",
+                0
+              ]
+            },
+            "rightPoleOut": {
+              "op": "coalesce",
+              "args": [
+                "rightHandOut",
+                0
+              ]
+            },
+            "rightPoleUp": {
+              "op": "coalesce",
+              "args": [
+                "rightHandUp",
+                0
+              ]
+            },
+            "rightPoleAhead": {
+              "op": "coalesce",
+              "args": [
+                "rightHandAhead",
+                0
+              ]
+            },
+            "rightPoleTilt": {
+              "op": "coalesce",
+              "args": [
+                "rightTilt",
+                "trail"
+              ]
+            },
+            "rightPoleCant": {
+              "op": "coalesce",
+              "args": [
+                "rightCant",
+                0
+              ]
             }
           },
           "bindings": [
@@ -258,48 +733,83 @@
               "scale": -1
             },
             {
+              "node": "body",
+              "source": "turned",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1.2
+            },
+            {
               "node": "pole-left",
-              "source": "speed",
+              "source": "leftPoleOut",
+              "property": "position",
+              "axis": "x",
+              "scale": 1
+            },
+            {
+              "node": "pole-left",
+              "source": "leftPoleUp",
+              "property": "position",
+              "axis": "y",
+              "scale": 1
+            },
+            {
+              "node": "pole-left",
+              "source": "leftPoleAhead",
+              "property": "position",
+              "axis": "z",
+              "scale": 1
+            },
+            {
+              "node": "pole-left",
+              "source": "leftPoleTilt",
               "property": "rotation",
               "axis": "x",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0.6,
-                  0
-                ],
-                [
-                  3,
-                  0.95
-                ]
-              ],
-              "ease": "smooth",
-              "responseSeconds": 0.2
+              "scale": 1,
+              "responseSeconds": 0.06
+            },
+            {
+              "node": "pole-left",
+              "source": "leftPoleCant",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 1
             },
             {
               "node": "pole-right",
-              "source": "speed",
+              "source": "rightPoleOut",
+              "property": "position",
+              "axis": "x",
+              "scale": 1
+            },
+            {
+              "node": "pole-right",
+              "source": "rightPoleUp",
+              "property": "position",
+              "axis": "y",
+              "scale": 1
+            },
+            {
+              "node": "pole-right",
+              "source": "rightPoleAhead",
+              "property": "position",
+              "axis": "z",
+              "scale": 1
+            },
+            {
+              "node": "pole-right",
+              "source": "rightPoleTilt",
               "property": "rotation",
               "axis": "x",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0.6,
-                  0
-                ],
-                [
-                  3,
-                  0.95
-                ]
-              ],
-              "ease": "smooth",
-              "responseSeconds": 0.2
+              "scale": 1,
+              "responseSeconds": 0.06
+            },
+            {
+              "node": "pole-right",
+              "source": "rightPoleCant",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 1
             }
           ]
         }

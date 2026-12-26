@@ -62,13 +62,13 @@ const moves = (object: THREE.Object3D): boolean =>
   /^(truck-front|truck-rear|mirror)$/.test(object.name);
 
 describe('casting by part', () => {
-  it('casts a body and each part that moves from one mesh, over what they covered', () => {
+  it('casts a body and each part that moves from one mesh, over what they covered', async () => {
     const model = railCar();
     model.updateMatrixWorld(true);
     const solid = casting(model).filter((mesh) => mesh.material !== glass);
     expect(solid).toHaveLength(9);
     const covered = bounds(solid);
-    expect(inSlices(castByPart(model, { moves, paint: 'livery' }))).toBeUndefined();
+    await inSlices(castByPart(model, { moves, paint: 'livery' }));
     model.updateMatrixWorld(true);
     const casters = casting(model);
     // A mirror of one mesh goes on casting for itself, and so does each window.

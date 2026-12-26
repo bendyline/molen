@@ -1,0 +1,57 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.yonghe_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:b239ccbcb5937297579282e39e8129792d4fbdebb81b5fdac438f70383c537a3",
+  "sourceHash": "sha256:40a85bafa1f8d33b23ce66941df74b6656802c5e3fd6415e8d01b975eabe8f91",
+  "runtimeHash": "sha256:db060f627b77f406dba16ff9af5e9f7d1eb046eb438fb22131af1e925c91a913",
+  "captureReportHash": "sha256:908312d6415d08439e6392fcc3844ab5236cbb41aa85cccce11e7d671d843967",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/gate-hall.png",
+      "shots/stele-pavilion.png",
+      "shots/great-pavilion.png",
+      "shots/bridge.png",
+      "shots/wheel-hall-roofs.png",
+      "shots/air.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_2.png"
+    ],
+    "notes": "Compared with photographs of the gate hall, the stele pavilion, the main hall and the great pavilion with its bridge and side pavilion. The gate hall has three arched doors and two arched windows with gilt frames between two bronze lions; the stele pavilion has two square roofs with a gilt finial; the great pavilion has three storeys, a balcony and covered bridges to both side pavilions; five small pavilions stand on the roof of the Wheel hall. Yellow tiles, red joinery and green and blue beams agree. Weaker: brackets and painted beams are simplified and the name boards carry no lettering.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=yonghe_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street and block distance the row of six halls on one axis, rising to the great pavilion, reads clearly at noon and in late light. The street level shows plain tiled roofs without pale streaks, and at the lowest level all halls are closed up to their roofs. In late light a few thin specks of light show in the shadows of the district level, hardly visible.",
+    "captureReportHash": "sha256:e5acc63148c25e25ddfcf4f66acd10d2cb0d076927ee973fa93f5e862d191987",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=yonghe_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The 25 m of the great pavilion are published and its storeys follow a joint fit of two photographs; the gate hall and main hall are measured the same way on their mapped widths. No open photograph shows the whole of Yongyou Hall or the Hall of the Wheel of the Law, so their heights follow in proportion. The side pavilions keep their mapped plan although photographs suggest up to a metre more; the facts state all of this."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5d4da6c78542ada26da30e312078458ff00208416870f0e77f46ed003e2709bc",
+    "notes": [
+      "Six halls and the two side pavilions stand on their mapped outlines on one axis; the front looks south to the gate hall.",
+      "The place check is ok: level ground, no bared footing and 5 m² of cleared ground left bare.",
+      "Twenty-three neighbours of unknown height stay on the map; one of 342 m² touches the model with 7 percent of its area. No photograph of the finished model on the real ground was available."
+    ]
+  }
+}

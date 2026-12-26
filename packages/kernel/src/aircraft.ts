@@ -25,8 +25,9 @@ export type {
   AircraftAutopilotControls,
   AircraftAutopilotOptions,
   AircraftAutopilotTarget,
+  AircraftGroundAhead,
 } from './aircraft-autopilot';
-export { aircraftAutopilot } from './aircraft-autopilot';
+export { aircraftAutopilot, aircraftGroundAhead } from './aircraft-autopilot';
 export type { AircraftCollisionProbe, AircraftContact } from './aircraft-collision';
 export {
   aircraftCollisionParts,

@@ -1,0 +1,369 @@
+{
+  "id": "field_museum_of_natural_history",
+  "planId": "field_museum_of_natural_history",
+  "title": "Field Museum of Natural History",
+  "assetId": "molen.worldgen.structure.field_museum_of_natural_history",
+  "wikidataId": "Q1122595",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -87.61707,
+    "latitude": 41.86621
+  },
+  "visualBrief": "The Field Museum at the south end of Grant Park in Chicago: a Georgia marble temple 214 m long. A high gabled nave with four Ionic columns between piers at each end crosses long wings behind giant colonnades; lower blocks with caryatid windows stand beside the porticoes, small temple fronts close the corners, and a terrace with broad steps, lawns and planters lies round it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dp3/field_museum_of_natural_history/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Field_Museum_of_Natural_History",
+    "https://commons.wikimedia.org/wiki/File:Field_Museum_N.jpg",
+    "https://commons.wikimedia.org/wiki/File:FieldMuseumOfNaturalHistory-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:FieldMuseumOfNaturalHistory-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Field_Museum_outside_view_on_May_29,_2008.jpg",
+    "https://commons.wikimedia.org/wiki/File:Field_Museum_Exterior,_March_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Field_Museum_(30292342835).jpg",
+    "https://commons.wikimedia.org/wiki/File:Field_Museum_Back_Entrance_Oct_2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:Corner_of_new_Field_Museum_building_(3333082649).jpg",
+    "https://commons.wikimedia.org/wiki/File:Soldier_Field_and_the_Field_Museum,_Chicago,_Illinois_(14208210352).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the lawn outside the terrace: terrace 2.3 m, portico floor 5.2 m, wing eaves 22.6 m and ridges 24.4 m, nave eaves 28.3 m and ridge 32.4 m; steps 12 m deep",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Main body 215 by 101 m, nave 36 by 136 m",
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "fact": "Designed by Peirce Anderson of Graham, Anderson, Probst and White, opened in 1921",
+      "source": "https://en.wikipedia.org/wiki/Field_Museum_of_Natural_History"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 184.6,
+    "anchor": [
+      -87.61707,
+      41.86621
+    ],
+    "heading": 0.02042,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -87.6185278,
+      41.8652955,
+      -87.6154241,
+      41.8671262
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -121,
+          6
+        ],
+        [
+          -121,
+          68
+        ],
+        [
+          -38,
+          68
+        ],
+        [
+          -38,
+          94
+        ],
+        [
+          -32,
+          94
+        ],
+        [
+          -32,
+          101
+        ],
+        [
+          40,
+          101
+        ],
+        [
+          40,
+          94
+        ],
+        [
+          126.5,
+          94
+        ],
+        [
+          126.5,
+          21
+        ],
+        [
+          130.7,
+          21
+        ],
+        [
+          130.7,
+          13.5
+        ],
+        [
+          136.2,
+          13.5
+        ],
+        [
+          136.2,
+          -14.3
+        ],
+        [
+          130.7,
+          -14.3
+        ],
+        [
+          130.7,
+          -22.3
+        ],
+        [
+          126.5,
+          -22.3
+        ],
+        [
+          126.5,
+          -69
+        ],
+        [
+          50,
+          -69
+        ],
+        [
+          50,
+          -81
+        ],
+        [
+          41,
+          -94
+        ],
+        [
+          41,
+          -101
+        ],
+        [
+          -41,
+          -101
+        ],
+        [
+          -41,
+          -69
+        ],
+        [
+          -108.5,
+          -69
+        ],
+        [
+          -108.5,
+          6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The nave runs along Z at x = 2.8; -Z looks up Grant Park, +Z to Soldier Field. Y = 0 is the lawn outside the terrace (the World stands about 1.3 m lower here than the real ground)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dp3/field_museum_of_natural_history/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-south-east",
+      "position": [
+        150,
+        75,
+        190
+      ],
+      "lookAt": [
+        10,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-portico",
+      "position": [
+        14,
+        9,
+        135
+      ],
+      "lookAt": [
+        3,
+        17,
+        60
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-front",
+      "position": [
+        -60,
+        14,
+        -190
+      ],
+      "lookAt": [
+        0,
+        14,
+        -50
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-wing",
+      "position": [
+        95,
+        14,
+        110
+      ],
+      "lookAt": [
+        70,
+        12,
+        45
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Banners, lettering, flags, the totem pole and other sculpture round the museum, and the tent and yard at the north-west corner are left out.",
+    "The two caryatids of each window are plain turned figures; the rosettes and wreaths of the friezes are plain squares and discs.",
+    "The west side repeats the east one; plant and small buildings in the courts are plain blocks."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -119,
+      -1.600000023841858,
+      -99
+    ],
+    "max": [
+      134.5,
+      34.900001525878906,
+      99
+    ]
+  },
+  "size": [
+    253.5,
+    36.500001549720764,
+    198
+  ],
+  "mesh": {
+    "triangles": 37283,
+    "vertices": 73759,
+    "materials": 3,
+    "bytes": 3105028,
+    "sha256": "sha256:803b5d92ed90364c705b337faca97c0037eb90f1e864b877e170b81bc1dcbce4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

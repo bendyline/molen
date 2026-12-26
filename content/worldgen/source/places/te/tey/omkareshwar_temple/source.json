@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.omkareshwar_temple",
+  "kind": "static-structure",
+  "title": "Omkareshwar Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.omkareshwar_temple",
+        "output": "assets/places/te/tey/omkareshwar_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a8ca92dccfdfe67cf95a571988bedffd8b363ad7686b6266062ae73c47a400a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "omkareshwar_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

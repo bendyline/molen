@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.glengallan_homestead",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:c03232e2991c8349920cd0cbf688323088935f4b961e7f736d04299934fcc161",
+  "sourceHash": "sha256:8f7270840e78a682c393d87019de4e9923e4965286df4e625ebf6e5503a82cd4",
+  "runtimeHash": "sha256:85e9145400e9a122eb09e9cb0f05970080d9e2063bc7beccc1cd8f7caeb9f14f",
+  "captureReportHash": "sha256:5b1b32f439dab4d339d73b13d720a6034fe8ad2d73dd6f05e9db4dd4fbc5034f",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/back.png",
+      "shots/balustrade.png",
+      "shots/entrance.png",
+      "shots/from-above.png",
+      "shots/front.png",
+      "shots/garden-south-east.png",
+      "shots/gates-1875.png",
+      "shots/south-end.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photograph of 2015 and the one of about 1875. Nine bays between ten pairs of columns along the front and three at each end, the white fascia between the floors, the balustrade, the seven arched openings on each floor, the two-step roof and the two chimneys on the back wall agree. The louvres under the first floor were wine red and are now the dark grey-brown of the 2015 photograph.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=glengallan_homestead --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/back.png",
+      "medium-fi/balustrade.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/entrance.png",
+      "medium-fi/from-above.png",
+      "medium-fi/front.png",
+      "medium-fi/garden-south-east.png",
+      "medium-fi/gates-1875.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-end.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the pairs of columns stay apart, the verandahs stay open and the stone behind them reads as coursed ashlar in shade. The transition frames and the levels sheet show the same outline and colours in all four levels; the balustrade and louvres simplify first.",
+    "captureReportHash": "sha256:f35c4eb097df3c6fc6203e8c0e44e8c42003a98c7b5ebf69c6b1d3986639ce9f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=glengallan_homestead"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights and bays come from camera positions solved on the two photographs against the mapped outline of 32.6 by 12.5 m. Weaker: no open photograph shows the back, so its doors, stair window and keyed stones follow the heritage register's description and their sizes are estimates, as the limitations say. The north end repeats the photographed south end."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:62b12a15b20a38b9abfcaca177e7f9196eb51a48902e2d7483594c764b9e044a",
+    "notes": [
+      "In the World frames the house stands on its garden with the path passing along the front steps, and the small mapped buildings to the west are kept.",
+      "The place check gives clear, 1 feature cleared, no bare ground. The model covers the mapped outline.",
+      "The site grade levels the ground the terrain tiles raise by about 2.6 m along the house; the plinth is visible all round in the World frames."
+    ]
+  }
+}

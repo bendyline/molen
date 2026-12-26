@@ -1,0 +1,401 @@
+{
+  "id": "kawaiahao_church",
+  "planId": "kawaiahao_church",
+  "title": "Kawaiahaʻo Church",
+  "assetId": "molen.worldgen.structure.kawaiahao_church",
+  "wikidataId": "Q6379539",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.8578158,
+    "latitude": 21.3043453
+  },
+  "visualBrief": "A New England meeting house built of 14,000 blocks of coral in 1842: a grey-brown gabled nave with two rows of ten windows on each side, four round white half-columns at the doors, steps on three sides, and a square crenellated tower with black clocks and louvred bell openings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87z/kawaiahao_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.loc.gov/item/hi0050/",
+    "https://www.openstreetmap.org/way/142219242",
+    "https://en.wikipedia.org/wiki/Kawaiahaʻo_Church",
+    "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church_and_front_gate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Honolulu-Kawaiahao-church-front.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church.jpg",
+    "https://commons.wikimedia.org/wiki/File:Backside_of_Kawaiahao_Church.jpg",
+    "https://qualla.com/kawaiaha-o-church/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outer walls 77 ft 10 in by 142 ft 8 in (23.7 by 43.5 m), written on the main floor plan",
+      "source": "https://www.loc.gov/item/hi0050/"
+    },
+    {
+      "fact": "Read from the survey's elevations and section, scaled by those widths: eaves 8.4 m, ridge 14.2 m, clock centres 14.7 m and corner battlements 22.7 m above the church floor; tower 5.2 m wide and 6.0 m deep; clocks 3.5 m across; ten windows on each side",
+      "source": "https://www.loc.gov/item/hi0050/"
+    },
+    {
+      "fact": "Floor about 1.55 m above the forecourt, from the same elevations; eleven steps, counted on the plan",
+      "source": "https://www.loc.gov/item/hi0050/"
+    },
+    {
+      "fact": "Mapped outline 25.0 m by 44.4 m, which is the edge of the roof; mapped height 18 m",
+      "source": "https://www.openstreetmap.org/way/142219242"
+    },
+    {
+      "fact": "Built from 1836 to 1842 of about 14,000 coral blocks",
+      "source": "https://en.wikipedia.org/wiki/Kawaiahaʻo_Church"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2.98,
+    "anchor": [
+      -157.8578158,
+      21.3043453
+    ],
+    "heading": -2.303147,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the forecourt at the height of the ground tiles, which is flat here; the walls go down 1 m below it.",
+    "bounds": [
+      -157.8580665,
+      21.3041183,
+      -157.8575651,
+      21.3045723
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.3,
+          -23
+        ],
+        [
+          13.3,
+          -23
+        ],
+        [
+          13.3,
+          23
+        ],
+        [
+          -13.3,
+          23
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped church, which the model replaces; it has no close neighbours."
+    },
+    "source": "https://www.openstreetmap.org/way/142219242",
+    "notes": "Origin in the middle of the mapped church, square to its walls, the front to Punchbowl Street. The mapped outline is taken as the edge of the roof, so the walls stand 0.3 to 0.6 m inside it and the columns and steps in front of it. The story's coordinates fall on the Territorial Building across the street, so the anchor comes from the map."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87z/kawaiahao_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "coral": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "shingle_asphalt",
+        "roughness": 0.9
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.65
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "coral": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "coral": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "coral": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-gate",
+      "position": [
+        -14,
+        1.7,
+        80
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        20
+      ],
+      "fov": 38
+    },
+    {
+      "name": "front-corner",
+      "position": [
+        -14,
+        1.7,
+        45
+      ],
+      "lookAt": [
+        0.5,
+        10.5,
+        20
+      ],
+      "fov": 62
+    },
+    {
+      "name": "steps",
+      "position": [
+        -10,
+        1.7,
+        37
+      ],
+      "lookAt": [
+        1,
+        7,
+        20
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tower-clock",
+      "position": [
+        -14,
+        19,
+        43
+      ],
+      "lookAt": [
+        0,
+        18.6,
+        18
+      ],
+      "fov": 36
+    },
+    {
+      "name": "back",
+      "position": [
+        -27,
+        1.7,
+        -42
+      ],
+      "lookAt": [
+        -1,
+        6,
+        -12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "king-street-side",
+      "position": [
+        -40,
+        1.7,
+        6
+      ],
+      "lookAt": [
+        -8,
+        7,
+        -1
+      ],
+      "fov": 68
+    },
+    {
+      "name": "air",
+      "position": [
+        48,
+        40,
+        48
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The heights above the forecourt are read from the 1966 drawings, whose own elevations differ by about 2 percent; three photographs fitted together agree with them within about 0.3 m.",
+    "The covered stair near the back corner of the south-west side is drawn from the 1966 survey; no recent open photograph shows that side.",
+    "The survey draws a smaller plain disc on the back of the tower; its colour is not known and it is shown dark.",
+    "The slated shelter over the basement entry on the King Street side is sized by eye from one photograph.",
+    "The roof covering is not visible from the ground and is drawn as dark shingles.",
+    "The clocks show one fixed time.",
+    "The gate, the walls, the Lunalilo mausoleum and the trees are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.059999465942383,
+      -1,
+      -23.81999969482422
+    ],
+    "max": [
+      15.609999656677246,
+      24.280000686645508,
+      29.959999084472656
+    ]
+  },
+  "size": [
+    31.66999912261963,
+    25.280000686645508,
+    53.779998779296875
+  ],
+  "mesh": {
+    "triangles": 11719,
+    "vertices": 22531,
+    "materials": 6,
+    "bytes": 955352,
+    "sha256": "sha256:01d2d5963b436b5910de8d780866ce1ed6ea3fd69e693de22c824d7436358389"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_asphalt",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

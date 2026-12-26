@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.camp_nou",
+  "kind": "static-structure",
+  "title": "Camp Nou",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.camp_nou",
+        "output": "assets/places/sp/sp3/camp_nou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8339708a2ad66b8af0bad0297dca3de51e300a64e73b707eda21dd97d6c05831"
+      }
+    ],
+    "generators": [
+      {
+        "id": "camp_nou",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

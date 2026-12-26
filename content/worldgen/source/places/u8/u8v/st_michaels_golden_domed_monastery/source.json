@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_michaels_golden_domed_monastery",
+  "kind": "static-structure",
+  "title": "St. Michael's Golden-Domed Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_michaels_golden_domed_monastery",
+        "output": "assets/places/u8/u8v/st_michaels_golden_domed_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed85e5ecdadf016c10806f3cc9b8ce62e3f02e48c2dbccea0c5057518a653c03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_michaels_golden_domed_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

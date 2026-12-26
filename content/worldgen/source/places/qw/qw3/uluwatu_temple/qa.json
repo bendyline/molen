@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.uluwatu_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:cdf45f70c79c066a45b3504837de7ef72ca2bcf091b0a8b420bf7be9cf438595",
+  "sourceHash": "sha256:8a47dd211f3fec282ade2353b9aeca0bb367e717762ab80ad175b4b1251abc4b",
+  "runtimeHash": "sha256:6f63ea1373ba0bf5d56d20f91d579c786ef436fdf1e89b4c4540258b3fcd0e33",
+  "captureReportHash": "sha256:0c40ab32a30b249d982297ee5ebe29edc354bdc5fff2fcc979cbb2d6abfc154e",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/court.png",
+      "shots/gate-close.png",
+      "shots/gate-front.png",
+      "shots/inner-court.png",
+      "shots/north-cliff.png",
+      "shots/south-cliff.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the photographs from the north and south cliffs, the court and the inner court. The upright limestone head with the walled court on its tip, the meru with three black roofs over red and gold, the dark winged gate with its arch and two seated guardians, the long paved court and the orange tiled halls agree. The cliff, a loud patchwork of yellow green and tan before, now reads as level beds of pale rock with green in the clefts.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=uluwatu_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court.png",
+      "medium-fi/gate-close.png",
+      "medium-fi/gate-front.png",
+      "medium-fi/inner-court.png",
+      "medium-fi/north-cliff.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-cliff.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the rock stays a warm gray beige near the World's own cliffs and the greens stay muted. The four levels keep the outline of the rock, the halls and the meru; the two farthest leave out the shrubs and even the rock out to one tone, so the change between levels is one of detail.",
+    "captureReportHash": "sha256:59aaf9027a333ad8cab41801d3e3016c6876c2c4f6f4edb8e8f9d242a56d11c0",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=uluwatu_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The top edge follows the mapped cliff line, and gate and meru are good to about 5 per cent. Weaker, as the limitations say: the slope of the cliff and its beds are estimated from two photographs, and the walls of the halls east of the gate are estimates. The court stands at 62 metres as the elevation tiles have it, where published accounts say about 70."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:3cc4b86af6035cb82cf85b33d18f05054fe1aaf585c1f889cccc59f1e9cb7d8d",
+    "notes": [
+      "The World sheet shows the earlier landing with the old colours: the rock stands in the sea at the end of the headland, its top runs level into the ground behind, and no road crosses it.",
+      "The World draws a low flat shelf at the foot of the north side; it belongs to the map's coast, not to the model.",
+      "The place check gives ok: 9 features cleared, nothing left bare. Four small mapped buildings are left to the map; one of 58 square metres at the landward edge overlaps the rock's top by 15 per cent."
+    ]
+  }
+}

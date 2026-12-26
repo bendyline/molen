@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lisbon_cathedral",
+  "kind": "static-structure",
+  "title": "Lisbon Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lisbon_cathedral",
+        "output": "assets/places/ey/eyc/lisbon_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69f3b7fc4ba0e5f0777b621155a87ffd4ae1916cfd33aea257a178a3bcfc1672"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lisbon_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

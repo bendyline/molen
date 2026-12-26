@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bangladesh_national_museum",
+  "kind": "static-structure",
+  "title": "Bangladesh National Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bangladesh_national_museum",
+        "output": "assets/places/wh/wh0/bangladesh_national_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53eeeef12bda178568c6aa07f5b9dc4fe0bbed0332fda19a2b4c2314131a6014"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bangladesh_national_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

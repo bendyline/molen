@@ -1,0 +1,383 @@
+{
+  "id": "odawara_castle",
+  "planId": "odawara_castle",
+  "title": "Odawara Castle",
+  "assetId": "molen.worldgen.structure.odawara_castle",
+  "wikidataId": "Q1013437",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.153437,
+    "latitude": 35.2510617
+  },
+  "visualBrief": "A white three-tiered keep on two terraces of grey-brown stone, with thin raised bands round its walls, a gabled bay in the middle of the front, small paired gables and waved eaves above, a balcony behind tall white posts, green shachi on the ridge, and a one-storey turret along the south side whose wide porch, under a gable of its own, is reached by long stairs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn6/odawara_castle/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/35.25106/139.15344",
+    "https://commons.wikimedia.org/wiki/File:Odawara_Castle_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castle_tower_of_Odawara_Castle,_Odawara_City_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Odawara_castle_tenshu.jpg",
+    "https://ja.wikipedia.org/wiki/小田原城",
+    "https://qualla.com/odawara-castle/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped plans and heights of the parts: lower terrace 6 m, stone base 11.5 m, eaves 25.9 by 23.5 m, 23 by 21 m and 18.6 by 16.7 m, top 38.5 m; walls 22 by 20.2 m, 18 by 16.1 m and 14.1 by 12.7 m",
+      "source": "https://www.openstreetmap.org/#map=19/35.25106/139.15344"
+    },
+    {
+      "fact": "Three roofs and four floors with an attached turret, rebuilt in concrete in 1960",
+      "source": "https://ja.wikipedia.org/wiki/小田原城"
+    },
+    {
+      "fact": "Eaves at 18.8, 25.8 and 32.1 m, balcony floor 27.8 m, turret 7.5 m wide with eaves at 14.7 m and ridge about 18 m, bay 7.8 m wide with its ridge at 22.3 m, windows and bands, measured by fitting the camera to the mapped plan",
+      "source": "https://commons.wikimedia.org/wiki/File:Odawara_Castle_02.jpg"
+    },
+    {
+      "fact": "Turret 18.4 m long, its porch 4.3 m wide with its head 3.6 m above the turret's floor, the gable over it about 8 m wide with its top at 18 m, and the windows of the south side, measured by fitting the camera to the mapped plan",
+      "source": "https://commons.wikimedia.org/wiki/File:Castle_tower_of_Odawara_Castle,_Odawara_City_(3).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 40,
+    "anchor": [
+      139.153437,
+      35.2510617
+    ],
+    "heading": 1.504854,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the plaza at the foot of the stone walls, 40 m by the ground tiles 50 to 60 m before the keep. The tiles rise to 45 m under the keep and fall to 35 m to the north, west and south; the walls go down 3 m below Y = 0.",
+    "bounds": [
+      139.1532794,
+      35.2508124,
+      139.1536523,
+      35.2512341
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -26.6,
+          -12.6
+        ],
+        [
+          18.4,
+          -12.6
+        ],
+        [
+          18.4,
+          18.4
+        ],
+        [
+          -26.6,
+          18.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped keep, its turret and stone terraces, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/35.25106/139.15344",
+    "notes": "Origin in the middle of the mapped keep, square to its front."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/xn/xn6/odawara_castle/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.75
+      },
+      "rows": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.75
+      },
+      "paint": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza",
+      "position": [
+        -27.6,
+        4.4,
+        70.3
+      ],
+      "lookAt": [
+        -11.2,
+        11.65,
+        34.5
+      ],
+      "fov": 31.9
+    },
+    {
+      "name": "keep",
+      "position": [
+        -20,
+        20,
+        52
+      ],
+      "lookAt": [
+        0,
+        25,
+        5
+      ],
+      "fov": 32
+    },
+    {
+      "name": "stairs",
+      "position": [
+        -46.83,
+        5.89,
+        11.41
+      ],
+      "lookAt": [
+        -18.45,
+        15.24,
+        8.73
+      ],
+      "fov": 48.2
+    },
+    {
+      "name": "northwest",
+      "position": [
+        48,
+        14,
+        -48
+      ],
+      "lookAt": [
+        -2,
+        17,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "air",
+      "position": [
+        -50,
+        62,
+        60
+      ],
+      "lookAt": [
+        -5,
+        14,
+        0
+      ],
+      "fov": 34
+    }
+  ],
+  "limitations": [
+    "The north and west sides are not in the photographs used: they repeat the windows, gables and waves of the front and the south side.",
+    "The stairs follow the mapped steps; their width and the landing are estimated. The inside of the porch is simplified.",
+    "The passage between turret and keep is seen only in part; its depth and its low eaves are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -50.23423767089844,
+      -3,
+      -14.372394561767578
+    ],
+    "max": [
+      19.07248878479004,
+      40.37799835205078,
+      20.25658416748047
+    ]
+  },
+  "size": [
+    69.30672645568848,
+    43.37799835205078,
+    34.62897872924805
+  ],
+  "mesh": {
+    "triangles": 55271,
+    "vertices": 113277,
+    "materials": 6,
+    "bytes": 4744844,
+    "sha256": "sha256:8517b2820afdfe259f2974dc8fda2da8d39096f117fad8a1e17274d98678bb88"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mihrimah_sultan_mosque_uskudar",
+  "kind": "static-structure",
+  "title": "Mihrimah Sultan Mosque, Üsküdar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mihrimah_sultan_mosque_uskudar",
+        "output": "assets/places/sx/sxk/mihrimah_sultan_mosque_uskudar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0913ca1a0bab09d3cae69c3264251dd6b7934225a9c09384f865f6020937dda1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mihrimah_sultan_mosque_uskudar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

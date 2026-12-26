@@ -1,0 +1,457 @@
+{
+  "id": "jakarta_cathedral",
+  "planId": "jakarta_cathedral",
+  "title": "Jakarta Cathedral",
+  "assetId": "molen.worldgen.structure.jakarta_cathedral",
+  "wikidataId": "Q55519",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.8329958,
+    "latitude": -6.169335
+  },
+  "visualBrief": "A gray neo-Gothic church with a pair of west towers that end in tall white openwork iron spires, round battlemented turrets on one tower and obelisks with clocks on the other, a dark rose window over a gabled portal, pale green copper roofs hipped over every bay, and a slim third iron spire over the crossing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/qq/qqg/jakarta_cathedral/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/-6.16925/106.83312",
+    "https://en.wikipedia.org/wiki/Jakarta_Cathedral",
+    "https://commons.wikimedia.org/wiki/File:Gereja_Katedral_Jakarta_Juli_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jakarta_Cathedral_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Katedral_Jakarta.jpg",
+    "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_kathedraal_TMnr_20025493.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Jakarta-Cathedral-04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Jakarta-Cathedral-05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rooms-Katholieke_kathedraal,_zijgevel_-_20651363_-_RCE.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rooms-Katholieke_kathedraal,_koorkapellen_-_20651366_-_RCE.jpg",
+    "https://qualla.com/jakarta-cathedral/"
+  ],
+  "dimensions": [
+    {
+      "fact": "The two west spires are 60 m high; the third, the Angelus Dei over the crossing, is 45 m, read here as the top of its lattice: two photographs put that at 45 to 46 m and the tip of its cross at 50 to 51 m",
+      "source": "https://en.wikipedia.org/wiki/Jakarta_Cathedral"
+    },
+    {
+      "fact": "The west front is 23.6 m wide, the church 66 m long over all, the aisle walls 23 m apart, the transept 39 m by 13.6 m",
+      "source": "https://www.openstreetmap.org/#map=19/-6.16925/106.83312"
+    },
+    {
+      "fact": "Tower parapets 22.3 m, belfries 31.5 to 32.5 m, turret tips 36.8 m, obelisks 35.8 m, spire galleries 45.5 m; rose window centred at 13.7 m and 4.2 m wide; portal gable 10.4 m. From four photographs whose cameras were solved together against the mapped front and the 60 m spires, with residuals of a few pixels",
+      "source": "https://commons.wikimedia.org/wiki/File:Gereja_Katedral_Jakarta_Juli_2022.jpg"
+    },
+    {
+      "fact": "Aisle eaves 17.2 m, transept gables about 27 m, roof ridges 25.3 m, aisle windows 7.7 to 14.4 m: from the views of both long sides, which agree with one another to about 0.3 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Katedral_Jakarta.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 10.6,
+    "anchor": [
+      106.8329958,
+      -6.169335
+    ],
+    "heading": -1.099557,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Level town ground; Y = 0 is the paving before the west doors, walls run 1.2 m below it.",
+    "bounds": [
+      106.8329239,
+      -6.169452,
+      106.8335729,
+      -6.1689406
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.6,
+          2
+        ],
+        [
+          13.6,
+          2
+        ],
+        [
+          15.8,
+          -10
+        ],
+        [
+          15.8,
+          -37
+        ],
+        [
+          21.5,
+          -37
+        ],
+        [
+          21.5,
+          -54.5
+        ],
+        [
+          8.2,
+          -54.5
+        ],
+        [
+          8.2,
+          -67.5
+        ],
+        [
+          -8.2,
+          -67.5
+        ],
+        [
+          -8.2,
+          -54.5
+        ],
+        [
+          -21.5,
+          -54.5
+        ],
+        [
+          -21.5,
+          -37
+        ],
+        [
+          -15.8,
+          -37
+        ],
+        [
+          -15.8,
+          -10
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The church's own outline as mapped, with its two rows of side chapels and buttresses; the school north of it and the sacristies by the choir are neighbours and stay."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/-6.16925/106.83312",
+    "notes": "Origin on the church's axis at the mapped line of the west front; +Z looks out of that front (west-south-west, toward the Istiqlal Mosque)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/qq/qqg/jakarta_cathedral/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "iron": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "wood": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-west",
+      "position": [
+        -34,
+        1.8,
+        54
+      ],
+      "lookAt": [
+        -6,
+        25,
+        -6
+      ],
+      "fov": 56
+    },
+    {
+      "name": "west-front",
+      "position": [
+        0,
+        1.7,
+        32
+      ],
+      "lookAt": [
+        0,
+        20,
+        -4
+      ],
+      "fov": 74
+    },
+    {
+      "name": "portal-close",
+      "position": [
+        2.5,
+        1.7,
+        11
+      ],
+      "lookAt": [
+        -0.4,
+        5.4,
+        -2
+      ],
+      "fov": 66
+    },
+    {
+      "name": "south-side",
+      "position": [
+        54,
+        2,
+        44
+      ],
+      "lookAt": [
+        12,
+        18,
+        -24
+      ],
+      "fov": 50
+    },
+    {
+      "name": "spire-close",
+      "position": [
+        14,
+        48,
+        14
+      ],
+      "lookAt": [
+        7.4,
+        41,
+        -4.6
+      ],
+      "fov": 60
+    },
+    {
+      "name": "rear-air",
+      "position": [
+        56,
+        48,
+        -104
+      ],
+      "lookAt": [
+        0,
+        18,
+        -34
+      ],
+      "fov": 44
+    },
+    {
+      "name": "air",
+      "position": [
+        -70,
+        62,
+        52
+      ],
+      "lookAt": [
+        0,
+        20,
+        -26
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The choir's east end is behind other buildings in every photograph used: its five-sided apse follows the mapped length and the windows seen from inside, its roof is assumed.",
+    "The published 45 m of the crossing spire is taken as the top of its lattice, with the cross above it, as the photographs measure.",
+    "The spires' lattice is drawn with plain crosses in fewer bays than the real castings; tracery, statues and carved capitals are simplified.",
+    "The towers' rear faces and the inner pair of rear turrets are repeated from their fronts. Low sacristies beside the choir are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.8700008392334,
+      -1.2000000476837158,
+      -67.41192626953125
+    ],
+    "max": [
+      20.8700008392334,
+      60,
+      1.0499999523162842
+    ]
+  },
+  "size": [
+    41.7400016784668,
+    61.200000047683716,
+    68.46192622184753
+  ],
+  "mesh": {
+    "triangles": 41357,
+    "vertices": 82721,
+    "materials": 7,
+    "bytes": 3478244,
+    "sha256": "sha256:4c90f6f0889a79357de44b78ce1853116449ca850ed5783b273917ddc6227abd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

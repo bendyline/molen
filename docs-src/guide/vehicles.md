@@ -102,7 +102,7 @@ Outside a scene, resolve a type's components from the pack's type documents with
 Declare commands and input bindings in the scene using the normal input schema. Give `drive`
 a payload schema with `throttle` and `steering` numbers in [-1,1], a boolean `brake` and an
 optional boolean `handbrake`; a host with an analog brake or a driver who wants the bare car
-adds `brakePedal` (0 to 1) and `controlMode` (`assisted` or `direct`).
+adds `brakePedal` (0 to 1) and `controlMode` (`assisted`, `sport` or `direct`).
 Run this setup through `buildWorld`, the Worker, or `molen sim run --setup`.
 
 `mountable.seats` is reusable for passenger seats or non-car mounts. Each seat has a unique
@@ -133,7 +133,8 @@ A car whose spec has `wheels` (every calibrated road vehicle does) stands on fou
 on its own strut. Each wheel carries its own load, meets its own patch of road (the host's
 `surface` is sampled under each, so two wheels on ice and two on asphalt is exactly that, and
 so is its `groundHeight`: see [Uneven road](#uneven-road)) and turns at its own speed:
-`vehicleState.wheelSpin` in rad/s, `wheelLoad` in newtons and `wheelTravel` in meters, front
+`vehicleState.wheelSpin` in rad/s, `wheelLoad` in newtons, `wheelTravel` in meters and
+`wheelSlide`, how fast the tire slides over the ground in m/s (absent while none does), front
 left, front right, rear left, rear right.
 
 - **Wheelspin and lock-up are what the wheels do.** Engine torque reaches the driven wheels
@@ -157,8 +158,37 @@ per-wheel state.
 as described under Controls: the lock is held to what the tires can use, a slide countersteers
 itself, and the car has whichever of the three controllers its spec gives it. `direct` is the
 bare car: `steering` is the wheel angle up to `maxSteer` at any speed, and anti-lock, traction
-and stability control are off. `brakePedal` (0–1, default 1) is how hard the pedal is pressed
-while `brake` is true.
+and stability control are off. `sport` is in between, and is what an Earth view gives a player's
+car: see the next section. `brakePedal` (0–1, default 1) is how hard the pedal is pressed while
+`brake` is true.
+
+### Sport handling
+
+`assisted` keeps every car in line, which is right for an autopilot or a test, and dull to drive.
+`controlMode: 'sport'` is the same car with its controllers set to let the tires slide and to step
+in before the slide is lost. It needs `wheels`; a vehicle without them drives as `assisted`.
+
+- **Launches.** Traction control lets the driven wheels ask for 1.3 times what the tires hold, so
+  a powerful car spins them up and lays two stripes off the line, and reaches 100 km/h as soon as
+  it did without. A family car has not the power, and pulls away as it always did.
+- **Power slides.** Traction control no longer takes the rear tires' power away for cornering, so
+  full throttle in a bend steps a rear-drive car's tail out to 15–30°. The driver's hands unwind
+  the lock as the slide grows, and let go of the keys and the car straightens. Stability control
+  waits until about 22° and does all it can by 43°; past that the car goes round. On ground with
+  less grip those angles are smaller. A front-drive car runs wide on power instead, and slides its
+  tail on the handbrake.
+- **The handbrake** locks the rear tires in about a tenth of a second: a tap steps the tail out
+  and it comes back, a second of it turns the car round.
+- **Brakes.** The anti-lock holds the tires just past their peak instead of just short of it, and
+  the tires bite 4% harder in a straight line. The stock sedan stops from 100 km/h in 35 m instead
+  of 39. Holding the stick or key against the way the car rolls brakes by how far it is held.
+- **Burnouts.** Brake and throttle together at a stand hold the front wheels and spin the rear
+  ones, for a car driven by those alone.
+- **No aids at all.** A car whose spec has no traction or stability control has none here either:
+  a 2005 Ford GT spins on full throttle in a corner.
+
+Steering away from a slide, easing the throttle and tapping the handbrake all do what they would
+in a car. The calibrated figures (`VEHICLE-DYNAMICS.md` in the source tree) are for `assisted`.
 
 ### Tire loads and balance
 
@@ -220,7 +250,10 @@ without the tires' give it left the road for most of a second. A strut that was 
 has spent its travel: it opens again slowly, against several times its usual damping, instead of
 throwing the car off the road it has just been carried up (`wheelSpent`, present only while
 one is opening). The edge that closed it pushes back as well as up, so the blow costs the car
-forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14.
+forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14. The blow
+itself lifts that corner of the body at no more than half a meter a second, however fast the edge
+was met: the springs and tires carry the car up from there. Over a 25 cm edge at 15 to 30 km/h
+that is a lurch of 8 to 15°, with the whole car never more than about 10 cm clear of the ground.
 
 Each wheel follows the road under it on its tire, at about 12 Hz. Below about 35 km/h it climbs
 an edge over the ground it covers instead, about half a meter for most of a curb's height, so a
@@ -251,13 +284,16 @@ becomes a free rigid body, six degrees of freedom on the same four struts and ti
 - it is in the air: off a ledge, a ramp or a crest taken too fast;
 - one whole side of its wheels, or one end, has come off the road and the body has leaned
   past about 5° on the other pair;
+- the road has dropped out from under its struts, or leans away from the body further than they
+  reach: it falls from there as anything falls, and is not drawn down after the road;
 - the ground falls away ahead more steeply than `maxSlope` (the car goes over the edge, where
   it used to stop at it; a slope that steep rising ahead is still a barrier).
 
 Free, each wheel finds its own ground and pushes along the body's own up axis, the tires,
 differentials, brakes and controllers work as they did, and where no wheel reaches, the body
 meets the ground itself: on its sills, the corners of its roof and its bottomed wheels, with
-friction and very little bounce. What follows is not scripted:
+friction and very little bounce. The ground is met square to its own slope: a car running down a
+hill is not struck by it for the height it is losing. What follows is not scripted:
 
 - **A jump.** A car leaves a ramp with the climb the ramp gave it, flies a ballistic arc
   (the player's travel boost carries it four times as far), pitches nose-down off a ledge
@@ -268,6 +304,7 @@ friction and very little bounce. What follows is not scripted:
   fleet does on its own tires; every one slides first. The motorhomes, the box truck and the
   bus come closest (half the track over the height of mass is 0.68 to 0.8, on tires that
   hold 0.5 to 0.8 g), and go over with a little help: a side slope, or stickier tires.
+  Stability control works against it (see below).
 - **A tumble.** Down a bank it rolls and slides without gaining energy, and comes to rest on
   its wheels, its side or its roof.
 
@@ -325,7 +362,10 @@ rear-drive car without aids comes round on power. `tractionControl` (default on)
 engine off to hold the tires at their limit instead, and brakes a spinning inside wheel.
 `stabilityControl` (default on) watches the rear tires: when they slide past their peak it
 brakes the outside front wheel, which turns the car back into line, slows it and cuts the
-engine. `vehicleState.assist` reports how hard either is working, for a dashboard light. Set
+engine. It also stops a car tripping over its own tires: with both wheels of one side in the air it
+lets go of nearly half the grip of the other two, so a car sliding sideways goes on sliding on them
+instead of rolling over. `controlMode: 'direct'` has none of this, and there a slide across a slope
+can still turn a tall car over. `vehicleState.assist` reports how hard either is working, for a dashboard light. Set
 them to `false` for a car built without them. The handbrake suspends stability control so a
 handbrake turn still works.
 
@@ -359,27 +399,36 @@ and snow up to 60% (`weatherGrip(weather)`).
 ### Surfaces
 
 Give the vehicle environment a `surface(x, z, y)` callback and the ground matters. It returns
-a `VehicleSurface`: `grip` relative to dry pavement, `drag` (extra rolling resistance in m/s²)
-and `roughness` (0–1, which works the springs as the car moves and costs speed).
+a `VehicleSurface`: `grip` relative to dry pavement, `drag` (extra rolling resistance in m/s²),
+`roughness` (0–1, which works the springs as the car moves and costs speed), `bumpLength` (meters
+between the bumps it is rough with) and `loose` (0–1, how far the ground gives way under a tire).
 `VEHICLE_SURFACES` holds stock values by the names map data uses, and `vehicleSurface(name)`
 looks one up (undefined, which is pavement, for names it does not know). The last column is how
 fast the stock sedan goes flat out on each:
 
-| Surface | Grip | Drag (m/s²) | Roughness | Sedan, flat out |
-|---|---|---|---|---|
-| `asphalt`, `concrete`, `paved` | 1 | 0 | 0 | 214 km/h (its top speed) |
-| `stone` (cobbles, setts) | 0.9 | 0.05 | 0.35 | 127 km/h |
-| `wood`, `metal` | 0.85, 0.75 | 0.05, 0 | 0.2, 0.1 | |
-| `dirt` | 0.68 | 0.3 | 0.5 | 94 km/h |
-| `gravel` | 0.62 | 0.35 | 0.45 | 98 km/h |
-| `lawn` (mown turf) | 0.6 | 0.45 | 0.45 | 95 km/h |
-| `grass` (rough grass, a meadow) | 0.55 | 0.6 | 0.6 | 68 km/h |
-| `field` (ploughed or in a crop) | 0.5 | 0.9 | 0.8 | 30 km/h |
-| `scrub` (brush, heath) | 0.5 | 0.9 | 0.85 | 27 km/h |
-| `leaves` (forest floor) | 0.5 | 0.7 | 0.75 | 37 km/h |
-| `sand` | 0.5 | 1.6 | 0.4 | 70 km/h |
-| `mud` | 0.42 | 1.4 | 0.55 | 31 km/h |
-| `snow` | 0.35 | 0.6 | 0.3 | 116 km/h |
+| Surface | Grip | Drag (m/s²) | Roughness | Bumps (m) | Loose | Sedan, flat out |
+|---|---|---|---|---|---|---|
+| `asphalt`, `concrete`, `paved` | 1 | 0 | 0 | | 0 | 214 km/h (its top speed) |
+| `stone` (cobbles, setts) | 0.9 | 0.05 | 0.35 | 1.1 | 0 | 126 km/h |
+| `wood`, `metal` | 0.85, 0.75 | 0.05, 0 | 0.2, 0.1 | 1.2, 1 | 0 | |
+| `dirt` | 0.68 | 0.3 | 0.5 | 3.2 | 0.5 | 93 km/h |
+| `gravel` | 0.62 | 0.35 | 0.45 | 1.6 | 0.9 | 97 km/h |
+| `lawn` (mown turf) | 0.6 | 0.45 | 0.45 | 6 | 0.35 | 95 km/h |
+| `grass` (rough grass, a meadow) | 0.55 | 0.6 | 0.6 | 5 | 0.4 | 69 km/h |
+| `field` (ploughed or in a crop) | 0.5 | 0.9 | 0.8 | 1.8 | 0.8 | 30 km/h |
+| `scrub` (brush, heath) | 0.5 | 0.9 | 0.85 | 3 | 0.7 | 27 km/h |
+| `leaves` (forest floor) | 0.5 | 0.7 | 0.75 | 2.6 | 0.8 | 38 km/h |
+| `sand` | 0.5 | 1.6 | 0.4 | 8 | 1 | 59 km/h |
+| `mud` | 0.42 | 1.4 | 0.55 | 4 | 0.9 | 32 km/h |
+| `snow` | 0.35 | 0.6 | 0.3 | 6 | 0.8 | 123 km/h |
+
+On a road a tire grips to its peak and then lets go. On loose ground it ploughs: it has up to 45%
+less stiffness, needs more slip to give its best and keeps nearly all of it while it slides. So a
+car on gravel answers the wheel late, slides early and gently, and is steered as much with the
+throttle as with the wheel. `bumpLength` gives each kind of rough ground its own shake: washboard
+and a field's rows drum at the wheels, a meadow or a dune heaves the body. Every wheel meets the
+ground under it: with two wheels on the verge the car is dragged that way, shaken on that side and
+grips on the other.
 
 Rough ground also drags in proportion to the speed: `roughGroundDrag(roughness, spec)` m/s² for
 each m/s, `ROUGH_GROUND_DRAG` (0.35) times the roughness squared. That is the springs' and
@@ -531,6 +580,24 @@ and returns false when there is none, so the next press falls through to `enter(
 `closedDoor(id, eye)` names that door for a prompt. The door shuts behind the driver, or once
 nobody is within reach; calling `openDoor(eye, id)` after `exit()` swings it open as the driver
 steps out.
+
+A player's car handles as `sport` (see [Sport handling](#sport-handling)); the autopilot drives
+`assisted`. `mountEarthView({ handling: 'assisted' })`, the same option of `EarthVehicles`, or its
+`handling` field at any time, picks another, and an input that names a `controlMode` keeps it.
+The player switches with **G** while driving, from `sport` to `assisted` to `direct` and round
+again, at any speed. The Earth view says which with a `message` event and keeps the choice for every
+car after it; another host passes `NavigationInput.handling` to `switchHandling(presses)`, which
+returns the new mode, or undefined outside a car, and shows `vehicleHandlingLabel(mode)`.
+World Explorer also starts in the one `?handling=assisted` or `direct` names.
+
+Tires leave what they do on the ground: black rubber where they spin, lock or slide on pavement,
+tread tracks and scars on soft ground and snow, smoke off a sliding tire and dust off dry dirt,
+gravel, sand and fields. Rain keeps the smoke and dust down and thins the rubber. The oldest marks
+fade as new ones need the room. `tireEffects: { marks, puffs }` sets how much of each is kept and
+`tireEffects: false` (`?tires=0` in World Explorer) draws none. A host with cars of its own can
+drive `TireEffects` from `@bendyline/molen-client/vehicles` directly: add its `group` to the
+scene and pass `update(subjects, dt, { wet, wind })` each car's velocity and, for each wheel, where
+it meets the ground, its `wheelSlide`, its load and the surface's name.
 
 A stopped [ambient traffic](ambient-life.md#taking-a-stopped-car) car (slower than 0.5 m/s) is a
 car in reach too, in `mountEarthView` and for these methods: `openDoor` or `enter` takes it out
@@ -843,8 +910,9 @@ the skateboard, the rider pushes off), **S** and **Space** brake, **A/D** steer 
 rider, which on a ridden machine is the same request), **V** changes view,
 and **R** steps off once stopped. None has powered reverse. Two more ride on runners over lying
 snow, `skis` and a `snowboard`, beside the `molen.entities.vehicle.snowmobile`: gravity moves
-them down a slope, and [Snow cover](snow.md#the-three-rides) describes them. The Earth view API
-accepts the full type ID:
+them down a slope, and [Snow cover](snow.md#the-three-rides) describes them. On those two **C**
+digs in to speed up, **Q/E** swing round a planted pole for a harder turn than **A/D**, and **Z**
+throws them across the way to slow down. The Earth view API accepts the full type ID:
 
 ```js
 view.setMode('drive', { vehicle: 'molen.entities.cycle.city_bicycle', force: true });
@@ -889,8 +957,9 @@ idles in first meanwhile. Let go, the planted feet stop it. `vehicleState.paddle
 (feet up) to 1 (feet down) and `vehicleState.paddleAngle` is the phase of the walk; brake lamps
 go out while the feet push. The rider pose walks a seated rider's two feet half a step apart
 beside the machine, coming down off a tall saddle as far as the legs need (`riding.afoot`), and a
-standing or sideways rider's rear foot, the front one keeping the deck. The stock bicycles,
-mopeds, scooters and motorcycles have it; boards, skis and the snowboard do not.
+standing or sideways rider's rear foot, the front one keeping the deck; a skier keeps both boots
+in the bindings and pushes off the poles. The stock bicycles, mopeds, scooters, motorcycles, skis
+and snowboard have it; the two skateboards do not.
 
 The driver seat is a pelvis anchor. `cycle.riderLean`, `handlebarPivot`, `grips`, `footrests` and
 optional `pedals` describe metric contact points in model space. The figures capability and
@@ -971,6 +1040,13 @@ them keep the wheels planted. The camera helper accepts a transform, `vehicle.sp
 optional obstruction-distance callback. Its chase view stands the vehicle's length and three
 meters back. Behind anything shorter than a compact car (a cycle, skis) it aims a few meters ahead,
 so it looks down at a car's 14° and shows what the rider is heading for.
+
+Behind a car the chase view answers the driving when given two more options. `road`, the rotation of
+the road under the car, stands the camera on the road, so the nose is seen to dive and the body to
+lean; without it the camera tips with the body and hides both. `chase` is the pose of a
+`ChaseMotion`, stepped with `update(vehicleState, dt)`: it swings part of the way toward where a
+sliding car is going, so the car shows its side, and falls back as the car pulls away and closes up
+as it brakes. Driving steadily, neither moves the camera. `EarthVehicles` does both.
 
 The driven vehicle casts its sun shadow from a map of its own, which travels with it: hosts pass
 `EarthVehicles.shadowSubject` (the mounted vehicle's model and its measured sphere, `undefined`

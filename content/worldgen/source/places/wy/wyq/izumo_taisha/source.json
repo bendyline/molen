@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.izumo_taisha",
+  "kind": "static-structure",
+  "title": "Izumo-taisha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.izumo_taisha",
+        "output": "assets/places/wy/wyq/izumo_taisha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17eb9e936dbe0965578a51cf83e96d91d3a425cb5a9335101d6632c2a780d46b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "izumo_taisha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import {
   driveVehicle,
   installVehicles,
   mountEntity,
+  RUNNER_ACROSS_ANGLE,
   unmountEntity,
   type VehicleEnvironment,
   VehicleState,
@@ -138,6 +139,49 @@ describe('snow rides', () => {
     driveVehicle(slope, 'rider', coast);
     slope.stepN(60 * 5);
     expect(state(slope).speed).toBe(0);
+  });
+
+  it.each([SKIS, SNOWBOARD])('%s backs up, digs in, turns hard and skids to a stop', (id) => {
+    const back = ride(id, hill(0), 0.3);
+    driveVehicle(back, 'rider', { throttle: -1, steering: 0, brake: false });
+    back.stepN(60 * 4);
+    expect(state(back).speed).toBeLessThan(-0.5);
+    expect(travelled(back)).toBeLessThan(-1);
+
+    const w = ride(id, hill(0), 0.3);
+    driveVehicle(w, 'rider', { ...coast, dig: true });
+    w.stepN(60 * 8);
+    // Well past what pushing along with the throttle comes to.
+    expect(state(w).speed).toBeGreaterThan(5);
+    driveVehicle(w, 'rider', { ...coast, pivot: 1 });
+    w.stepN(60);
+    expect(state(w).plant).toBe(1);
+    expect(state(w).yaw).toBeLessThan(-0.4);
+    driveVehicle(w, 'rider', { ...coast, skid: 1 });
+    w.stepN(20);
+    expect(Math.abs(state(w).across ?? 0)).toBe(1);
+    w.stepN(60 * 3);
+    expect(state(w).speed).toBe(0);
+    driveVehicle(w, 'rider', coast);
+    w.stepN(60);
+    for (const key of ['stroke', 'plant', 'across', 'poles'] as const)
+      expect(state(w)[key], key).toBeUndefined();
+  });
+
+  it('moves the pole and board nodes the model really has', () => {
+    for (const id of [SKIS, SNOWBOARD]) {
+      const slug = id.slice(id.lastIndexOf('.') + 1);
+      const { animation } = molenVehicle(types, id).visual;
+      const bindings = animation?.bindings ?? [];
+      const nodes = [...new Set(bindings.map((binding) => binding.node))].sort();
+      expect(nodes, slug).toEqual(
+        id === SKIS ? ['body', 'handlebar', 'pole-left', 'pole-right'] : ['board-marks', 'body'],
+      );
+      // Thrown across the way they turn as far as the kernel and the rider's legs have them.
+      const across = bindings.filter(({ source, axis }) => source === 'turned' && axis === 'y');
+      expect(across.length, slug).toBeGreaterThan(0);
+      for (const { scale } of across) expect(scale, slug).toBe(-RUNNER_ACROSS_ANGLE);
+    }
   });
 
   it('takes the snowmobile through snow that holds a sedan fast', () => {

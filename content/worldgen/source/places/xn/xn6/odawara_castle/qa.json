@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.odawara_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:7023d376c5962a20e9c69dff731b4dc02b2ef70fe134d9f4a07821ead17bbd7e",
+  "sourceHash": "sha256:8517b2820afdfe259f2974dc8fda2da8d39096f117fad8a1e17274d98678bb88",
+  "runtimeHash": "sha256:fdea1e940ec404d07f348480c61ff40c1d0ff03764d14767252bdce2bc17da4b",
+  "captureReportHash": "sha256:6898f1f7a0e1335670a38a7aca16c492e82b69f43b2e541945fee204b4446719",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/keep.png",
+      "shots/northwest.png",
+      "shots/plaza.png",
+      "shots/stairs.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with Castle tower of Odawara Castle (1) and (3), Odawara castle tenshu.jpg, Odawara Castle 02.jpg and a dozen smaller open views of the east and south sides. Three roofs, the paired windows, the bay on brackets with its gable, the waves in the eaves, the white-railed balcony and the turret with its wide porch under a gable agree. Weaker: some stones of the base are redder than the even tan-grey of the photographs, and the stones are drawn more regular than the real ones.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=odawara_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/keep.png",
+      "medium-fi/northwest.png",
+      "medium-fi/plaza.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stairs.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The white storeys, grey roofs and dark base read at street and block distance, at noon and in late light, and the green shachi stay visible. The four levels keep the outline; the stone joints go at the district level and the windows and the balcony at the skyline level, where the walls stay white.",
+    "captureReportHash": "sha256:e78a668f8ccad4d6deeef1e74373629d0b20f05d9dff5f2b0cc7fe08d47761a5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=odawara_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans and heights of the parts come from the map (base 11.5 m, top 38.5 m); eaves, floors, turret, porch and windows were measured by camera fits, mostly within 0.4 m. A web search quotes a published total of 38.7 m, which I could not confirm on a page; the model is 0.2 m below it. The north and west sides are in no open photograph found and repeat the other two, as the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:da187f038cc13d499d3db0b8799936d61253b79438fe3a8137106e2418d34b3c",
+    "notes": [
+      "The model covers the mapped outlines of keep, turret and stone base, which it replaces; the front faces the plaza in the east and the stairs come up from the south, as in the photographs.",
+      "The place check says ok: 11 mapped parts cleared, no bare ground, no bare footing.",
+      "The ground is laid level at 40 m, the height of the plaza before the keep."
+    ]
+  }
+}

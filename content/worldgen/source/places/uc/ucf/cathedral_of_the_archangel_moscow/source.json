@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_the_archangel_moscow",
+  "kind": "static-structure",
+  "title": "Cathedral of the Archangel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_the_archangel_moscow",
+        "output": "assets/places/uc/ucf/cathedral_of_the_archangel_moscow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d208f703bdc0c31f86aa14f5b0e85bb6ccb6b74257d73ffc795dcc8606ccd0d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_the_archangel_moscow",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

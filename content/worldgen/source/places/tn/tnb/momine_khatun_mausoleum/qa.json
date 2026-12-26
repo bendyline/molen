@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.momine_khatun_mausoleum",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:c00ab081887f45a1850eb942f395d359da51c38343e622a89b5aadd60fa593d0",
+  "sourceHash": "sha256:aec6d86e797f9b200364fa41cb5a59a79c64186ee72bc8b7fc82fc5b6d627370",
+  "runtimeHash": "sha256:4c25083f16c3d6fc60b0cf1132fc7a1a015bfba08d1e55971dbdde2e0ba0b7eb",
+  "captureReportHash": "sha256:fba77b7ad371efd5b6830f5f58b3b71020ffb5df1e8ce8c41daa8e2257849923",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/door-side.png",
+      "shots/from-the-air.png",
+      "shots/from-the-north-east.png",
+      "shots/hood-and-band.png",
+      "shots/portal.png",
+      "shots/windows.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 02, 04, 05, 06, 08 and 11. The ten-sided brick tower with tall sunken panels, small stalactite hoods, slender corner shafts, turquoise band of script, cornice of cells and low metal roof on a red stone plinth agrees. The door side has its framed inscription field and pointed arch edged in turquoise. Weaker: every panel has the same large stars, where the real nets are finer and differ from side to side, and the script is only suggested.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=momine_khatun_mausoleum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/door-side.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-north-east.png",
+      "medium-fi/hood-and-band.png",
+      "medium-fi/portal.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/windows.png"
+    ],
+    "notes": "At street distance the ten sides, sunken panels and turquoise band read clearly; the star pattern shows close up mainly by its turquoise strips. At block and skyline distance the plain tall prism with its paler roof is enough to know it. The brick is now a rosy tan near photographs 04 and 06.",
+    "captureReportHash": "sha256:2dff3a90cf155812749d4b734cf8515098e9e402abaf5d809a23e177b10da532",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=momine_khatun_mausoleum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Height, number of sides, plinth and date are published. Width and cornice are scaled from a published section against the 25 m height, and the frame of a panel from a measured drawing with a scale bar. The direction of the door and the sides with windows are stated as taken or worked out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:0ba6bda6ded37e66ea53b9b0dc8e1394b5caa422116c761b00bf0fb497ed2fa4",
+    "notes": [
+      "The tower stands on its mapped outline among the paths of the park; the story's own coordinate lies 760 m further north and the text says so.",
+      "The place check is ok and clear: two mapped buildings cleared, ground 0.1 m under the paving, bared footing 0 m.",
+      "In the World pictures from before the refit the paving lay under the grass. The leveled ground is now 52 m wide and 0.15 m lower; the place check confirms the height, but no new World picture has been seen."
+    ]
+  }
+}

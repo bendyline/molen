@@ -1,0 +1,400 @@
+{
+  "id": "hong_kong_space_museum",
+  "planId": "hong_kong_space_museum",
+  "title": "Hong Kong Space Museum",
+  "assetId": "molen.worldgen.structure.hong_kong_space_museum",
+  "wikidataId": "Q1144740",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.171834,
+    "latitude": 22.294223
+  },
+  "visualBrief": "An egg-shaped dome in pale mosaic with a slanting lattice of joints, beside it a tall tiled pier and a concave beige wall that hangs over the entrance, a low west wing with a gabled glass roof, and a spiral ramp on the garden side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/we/wec/hong_kong_space_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/22.29422/114.17183",
+    "https://en.wikipedia.org/wiki/Hong_Kong_Space_Museum",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(16784120819).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_laser_pen_protest_20190807.jpg",
+    "https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Space_Museum_repairs,_2001_(6256692781).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_July_2021_SS2_03.jpg",
+    "https://qualla.com/hong-kong-space-museum/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Dome 43.6 by 49.3 m in plan, an oval; the plan follows the mapped outline within 0.3 m",
+      "source": "https://www.openstreetmap.org/#map=19/22.29422/114.17183"
+    },
+    {
+      "fact": "Dome 21.7 m high above the pavement: 21.6 m and 21.7 m from two photographs whose cameras were fitted to the mapped plan; the map's tag says 25 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum.jpg"
+    },
+    {
+      "fact": "Entrance wall from 3.7 m to 10.6 m at its free end and 10.1 m at the wing, tiled roof behind it to 12.7 m, pier 14.7 m high, by the same fit",
+      "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum.jpg"
+    },
+    {
+      "fact": "Upper floor of the wing 9.8 m high at the dome, falling to 7.9 m; ridge of the glass roof at 13.5 m, by the same fit",
+      "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_(16784120819).jpg"
+    },
+    {
+      "fact": "Rhombs of the joints about 2.3 m wide at the foot of the dome, scaled by the sculpture in front of it",
+      "source": "https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.5,
+    "anchor": [
+      114.171834,
+      22.294223
+    ],
+    "heading": -3.061308,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement, at 4.5 m over the sea (the site grade); the walls go down 1 to 1.5 m below it.",
+    "bounds": [
+      114.1714101,
+      22.2940182,
+      114.172268,
+      22.2944865
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -43,
+          -23
+        ],
+        [
+          -14,
+          -24
+        ],
+        [
+          2,
+          -18.6
+        ],
+        [
+          43.2,
+          -18.6
+        ],
+        [
+          43,
+          10
+        ],
+        [
+          21,
+          10.4
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          7.2,
+          24.3
+        ],
+        [
+          -6,
+          26.6
+        ],
+        [
+          -14,
+          28.3
+        ],
+        [
+          -28,
+          25
+        ],
+        [
+          -39,
+          14.5
+        ],
+        [
+          -43,
+          5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped dome, entrance wall and west wing, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/22.29422/114.17183",
+    "notes": "Origin in the middle of the mapped museum, square to its west wing, +Z north to Salisbury Road."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/we/wec/hong_kong_space_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "mosaic": {
+        "slot": "roof",
+        "graph": "tile_mosaic",
+        "roughness": 0.6
+      },
+      "tile": {
+        "slot": "wall",
+        "graph": "tile_flat",
+        "roughness": 0.75
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2,
+        "metallic": 0.1
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "mosaic": {
+            "slot": "roof",
+            "graph": "tile_mosaic",
+            "roughness": 0.6
+          },
+          "tile": {
+            "slot": "wall",
+            "graph": "tile_flat",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "mosaic": {
+            "slot": "roof",
+            "graph": "tile_mosaic",
+            "roughness": 0.6
+          },
+          "tile": {
+            "slot": "wall",
+            "graph": "tile_flat",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "mosaic": {
+            "slot": "roof",
+            "graph": "tile_mosaic",
+            "roughness": 0.6
+          },
+          "tile": {
+            "slot": "wall",
+            "graph": "tile_flat",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "salisbury-road",
+      "position": [
+        45,
+        1.8,
+        65
+      ],
+      "lookAt": [
+        5.5,
+        10,
+        20.9
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south",
+      "position": [
+        -4,
+        2,
+        -90
+      ],
+      "lookAt": [
+        -8,
+        9,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "garden",
+      "position": [
+        -95,
+        4,
+        -30
+      ],
+      "lookAt": [
+        -25,
+        10,
+        6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entrance",
+      "position": [
+        22,
+        1.7,
+        32
+      ],
+      "lookAt": [
+        8,
+        6,
+        17
+      ],
+      "fov": 60
+    },
+    {
+      "name": "ramp",
+      "position": [
+        -62,
+        3,
+        38
+      ],
+      "lookAt": [
+        -44,
+        4,
+        15
+      ],
+      "fov": 50
+    },
+    {
+      "name": "air",
+      "position": [
+        60,
+        70,
+        -90
+      ],
+      "lookAt": [
+        -2,
+        5,
+        0
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "The west end of the wing and its flat roof are plain; trees hide them in the open photographs.",
+    "The spiral ramp is placed by two photographs: its size and turns are estimated.",
+    "The glass roof is read from one night photograph; its tiled back slope, and the back of the roof over the entrance, are assumed.",
+    "The covered walk, the pools and the garden south of the museum are the map's."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -53.692386627197266,
+      -1.5,
+      -22.140653610229492
+    ],
+    "max": [
+      42.44999694824219,
+      21.700000762939453,
+      28.299999237060547
+    ]
+  },
+  "size": [
+    96.14238357543945,
+    23.200000762939453,
+    50.44065284729004
+  ],
+  "mesh": {
+    "triangles": 12123,
+    "vertices": 29581,
+    "materials": 5,
+    "bytes": 1213532,
+    "sha256": "sha256:af37140a6b9409bda702d20a05a27047aca7915dfc60a8dab247805df3002021"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

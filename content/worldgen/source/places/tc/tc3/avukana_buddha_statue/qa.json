@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.avukana_buddha_statue",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:1d51bb8261b42b4595e28526c37f004cd0e2d1352172c8d0d91055215fe5c12e",
+  "sourceHash": "sha256:e55ed07c29c21368d8bb51a821ae802225b37d009256401c45a907ee90b0209a",
+  "runtimeHash": "sha256:fcdb13ca42dc32131741013f0d45f1a318d2f5485dd2f265ca82cecd4e544c08",
+  "captureReportHash": "sha256:58466b4efc691994e6dfaacac8704566537fbf175263c1eae73f03b7ace831c2",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/feet-and-hem.png",
+      "shots/from-the-air-north-east.png",
+      "shots/from-the-court-in-front-low.png",
+      "shots/from-the-right-front-as-in-the-photograph.png",
+      "shots/front-as-in-the-photograph.png",
+      "shots/head-and-hands-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "From the court and from the right front the figure matches photographs 05 and 06: right hand raised edge on, left hand gathering the robe at the shoulder, right shoulder bare, close parallel pleats with the turned-up corner at the hem, curls and the stone flame. The light tan of the statue against the browner cliff and the plain brown boulders follows sunlit patches of the photographs. The image house walls with pilasters and ledges leave the open court in front, and no gap shows at the shoulder, the hanging cloth or the cliff.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=avukana_buddha_statue --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/feet-and-hem.png",
+      "medium-fi/from-the-air-north-east.png",
+      "medium-fi/from-the-court-in-front-low.png",
+      "medium-fi/from-the-right-front-as-in-the-photograph.png",
+      "medium-fi/front-as-in-the-photograph.png",
+      "medium-fi/head-and-hands-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The pale upright figure before the dark rock stays readable at street and block distance in both lights. The levels keep the cliff, the figure and the outline of the walls in place, the pleats fade out in the two lower ones.",
+    "captureReportHash": "sha256:031a1b43d649a3729edf0c325e56b8aee476f3da86b2824e40bda6f391658f3d",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=avukana_buddha_statue"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Height of the figure and size of the image house are published, all other sizes come from cameras solved on four photographs. Depths may be off by 15 per cent and the left side and the back of the cliff are assumed, as the limitations state."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:268f354fea4a07a9957c50e083040444ea6f736758a4349fe36e2d1401149521",
+    "notes": [
+      "No outline is mapped, so the position is good to about 10 m; the figure faces east over its court as photographed.",
+      "The check reads ok: nothing mapped is replaced, and the ground under court and walls is levelled at 136 m, which the photographs of the level court support.",
+      "There was no World sheet for this model on 2026-12-25 at 05:25, so it was not seen in the World."
+    ]
+  }
+}

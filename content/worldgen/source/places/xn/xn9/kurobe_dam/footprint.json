@@ -1,0 +1,57 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/xn9.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/xn9.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=137.66223,36.5664482 --map=https://qualla.com/_data/tiles/hd/20261127/g3/xn9.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/xn9.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --features=35184569975677 --anchor=137.66223,36.5664482 --heading=180 --radius=400"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [137.66223, 36.5664482],
+  "heading": 3.141593,
+  "headingBasis": "180 deg counterclockwise from east",
+  "groundAtAnchor": 1413.05,
+  "groundRelative": {
+    "min": 38.36,
+    "max": 61.07
+  },
+  "features": [
+    {
+      "id": "35184569975677",
+      "kind": "building",
+      "height": 8,
+      "pieces": [
+        {
+          "tile": "15/28914/12803",
+          "crossesTileEdge": false,
+          "outline": [
+            [-209.05, 2.34],
+            [-204.01, 7.85],
+            [-220.32, 23.92],
+            [-224.16, 20.32],
+            [-222.72, 18.64],
+            [-229.19, 12.41],
+            [-227.27, 10.49],
+            [-221.52, 16.01],
+            [-218.16, 12.41],
+            [-217.68, 9.05],
+            [-217.68, 4.01],
+            [-216.48, 1.62],
+            [-212.65, -1.5],
+            [-214.32, -3.42],
+            [-210.25, -7.02],
+            [-204.73, -1.26],
+            [-209.05, 2.34]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            42.87, 39.82, 52.07, 55.87, 54.16, 61.07, 58.92, 52.69, 50.09, 49.68, 49.54, 48.55,
+            45.06, 46.26, 41.6, 38.36, 42.87
+          ]
+        }
+      ]
+    }
+  ]
+}

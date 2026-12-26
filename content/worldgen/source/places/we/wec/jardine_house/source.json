@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jardine_house",
+  "kind": "static-structure",
+  "title": "Jardine House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jardine_house",
+        "output": "assets/places/we/wec/jardine_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9df69e4da0f96a7342c007e7c9f97fa44eb7a5e25991f40635fc852fb7385e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jardine_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.rajarani_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:1abae57f7d782fd4ecec0a890de9184662e23a5b82c366c37966cb46fc4f1818",
+  "sourceHash": "sha256:246e2900e924b875cd948c7fda4e979c77117679a2601e25a45bf58f8599adf9",
+  "runtimeHash": "sha256:e47a747ab8464ae49e2ac7aaa1bf8cb05ec98dce522a3721d376ca6a9e258d21",
+  "captureReportHash": "sha256:4bdcf2bbdcc91e204f6c0fad07143c54510c32292e15f9628cf912cc1b362903",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/door-close.png",
+      "shots/from-the-air-south-east.png",
+      "shots/from-the-north-east-as-in-the-photograph.png",
+      "shots/front-from-the-east.png",
+      "shots/north-window.png",
+      "shots/tower-wall-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Seen from the north-east and the front, the ribbed tower with its half-spires, the wide stone disc and pot, and the square hall under its stepped pyramid of slabs stand as in photographs 01 and 02; overlays of the model on both follow the outline. The hall is yellow-brown with single redder blocks and the tower dull red below and greyer above, as in the photographs, without the brick joints of the first version. Lions sit over the door and the north window only. The strips of sky under the lowest roll of the spire and at the side blocks of the stair in the earlier captures are gone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=rajarani_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/door-close.png",
+      "medium-fi/from-the-air-south-east.png",
+      "medium-fi/from-the-north-east-as-in-the-photograph.png",
+      "medium-fi/front-from-the-east.png",
+      "medium-fi/north-window.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-wall-close.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the dark ribbed tower beside the pale stepped roof reads at once, at noon and in late light. The four levels keep height, width and the two colours; the roof is only coarser in the lower two.",
+    "captureReportHash": "sha256:15195cdbb6a407202de47c626db32688726b3b0040763edc3636d6dc3a71a37f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=rajarani_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The published 18 m of the tower and 11 m of the hall fit the cameras solved on two photographs, which give the remaining sizes. The west side and most of the south side are not in the photographs and repeat the north side, and sculpture is reduced to plain figures; the limitations say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:383766eec0cea17c7dec356eefc0aab7b0c9978df3a534ece72012954851f58a",
+    "notes": [
+      "The front faces due east. The map draws only the tower, as a circle; the tower stands on it and the hall follows from the solved photographs, so the position is good to about 2 m.",
+      "The check reads ok: clear of neighbours, one mapped building cleared, 44 m2 of bare ground, ground level within 0.2 m."
+    ]
+  }
+}

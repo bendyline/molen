@@ -1,0 +1,273 @@
+{
+  "id": "potemkin_stairs",
+  "planId": "potemkin_stairs",
+  "title": "Potemkin Stairs",
+  "assetId": "molen.worldgen.structure.potemkin_stairs",
+  "wikidataId": "Q1413595",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.7419757,
+    "latitude": 46.4885591
+  },
+  "visualBrief": "The great stairs of Odesa between Prymorskyi Boulevard and the port, built in 1837-1841 by Boffo with Uptton: 192 steps in ten flights with ten wide landings, 12.5 m wide at the top and 21.7 m at the foot so that they look the same width from above, falling 27 m over 142 m. Granite side walls step down in long and short blocks beside the flights and carry a pair of cast-iron lamps at each landing. At the head stands Ivan Martos's bronze Duke of Richelieu of 1828 on a pink granite pedestal over an eight-sided stepped base.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u8m/potemkin_stairs/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/Potemkin_Stairs",
+    "https://commons.wikimedia.org/wiki/File:Port_of_Odessa,_2019_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Potemkin_Stairs_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Odesa_2021-10-26.jpg",
+    "https://commons.wikimedia.org/wiki/File:Potemkin_Steps-top_view.JPG",
+    "https://commons.wikimedia.org/wiki/File:51-101-1026_Odesa_Potiomkin_strw_DSC_4879.jpg",
+    "https://www.openstreetmap.org/way/715780224"
+  ],
+  "dimensions": [
+    {
+      "fact": "142 m long, 27 m high, 192 steps, ten landings, 12.5 m wide at the top and 21.7 m at the foot",
+      "source": "https://en.wikipedia.org/wiki/Potemkin_Stairs"
+    },
+    {
+      "fact": "Ten flights of 6.8 m with landings of 6.7 m between them (ways 715780224 to 715780242); place of the Richelieu monument (way 837004076)",
+      "source": "https://www.openstreetmap.org/way/715780224"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.7,
+    "anchor": [
+      30.7419757,
+      46.4885591
+    ],
+    "heading": 2.227913,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      30.7411075,
+      46.4880629,
+      30.7428494,
+      46.4890672
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.9,
+          -70
+        ],
+        [
+          -6,
+          -70
+        ],
+        [
+          -6,
+          -82.5
+        ],
+        [
+          2,
+          -82.5
+        ],
+        [
+          2,
+          -70
+        ],
+        [
+          9.9,
+          -70
+        ],
+        [
+          15,
+          73
+        ],
+        [
+          -15,
+          73
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/715780224",
+    "notes": "The middle of the stairs stands at the anchor; +Z runs down to the port. Y = 0 is the pavement at the foot (5.7 m); the head is 27 m above it. Ground is graded at the head (32.4 m) and the foot (5.4 m) in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u8/u8m/potemkin_stairs/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.3
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-port",
+      "position": [
+        6,
+        8,
+        112
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-side",
+      "position": [
+        -70,
+        26,
+        70
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "duke",
+      "position": [
+        6,
+        30.5,
+        -68
+      ],
+      "lookAt": [
+        -2,
+        29.4,
+        -78.6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        40,
+        70,
+        90
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The mapped elevation falls only 21 m where the stairs fall 27 m, so the ground at the head is raised to 32.4 m in terrain/site-grades.json and the side walls show 3 to 5 m of face above the slope.",
+    "The funicular, the kiosks and the railing along the street are left out.",
+    "The Duke of Richelieu (Ivan Martos, 1828, out of copyright) is a simple faceted figure."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.5,
+      -3.6500000953674316,
+      -81.27925109863281
+    ],
+    "max": [
+      14.5,
+      32.349998474121094,
+      72.4000015258789
+    ]
+  },
+  "size": [
+    29,
+    35.999998569488525,
+    153.67925262451172
+  ],
+  "mesh": {
+    "triangles": 9356,
+    "vertices": 18532,
+    "materials": 2,
+    "bytes": 781376,
+    "sha256": "sha256:9512317ec5b507dbf598c774f216f04526520c5aaebb35f55eb1033de636032f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

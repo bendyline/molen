@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.long_bien_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:f1272d816aef626064c6248860deb48e9afbff3c7db48ef77701a24e0f4d223d",
+  "sourceHash": "sha256:e08eaf39fb12ad7886462f28cfd16aa80f8a112f77440c02499215e59e2de3dc",
+  "runtimeHash": "sha256:7d3179e342c90c931ba199f2657c600f364084153ade24a43f346bbd2fd35447",
+  "captureReportHash": "sha256:7145cfb8bf058092a5c4285cd1432a4dfddf1f70606d0ca716578c2c4566543b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/cantilevers-in-a-row.png",
+      "shots/east-spans.png",
+      "shots/from-the-river-bank.png",
+      "shots/hanoi-end.png",
+      "shots/on-the-road.png",
+      "shots/pier-and-truss.png",
+      "shots/tower.png",
+      "shots/whole-bridge.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photographs again after two refits. The rust brown cantilever trusses with their peaks over the piers, the grey low trusses between them with six panels each, the tapered stone piers, the steel trestles, the single track in the middle and the narrow road on each side agree. The road over each abutment now rests on the stone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=long_bien_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/cantilevers-in-a-row.png",
+      "medium-fi/east-spans.png",
+      "medium-fi/from-the-river-bank.png",
+      "medium-fi/hanoi-end.png",
+      "medium-fi/on-the-road.png",
+      "medium-fi/pier-and-truss.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/whole-bridge.png"
+    ],
+    "notes": "The laced diagonals, the coursed stone and the change between brown and grey steel read well at noon and in late light. The trusses stay open in all four levels; trestles become plain blocks at district distance and the lacing drops out.",
+    "captureReportHash": "sha256:4ee700f9d661ea3952544ad28319f5bf3043db8aa110dd4f9729851e2c8d3cc1",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=long_bien_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Total length, greatest span and width follow published figures; towers and piers follow ten mapped piers and the rhythm of the spans. Truss depth, member widths and heights over the river are scaled from the photographs and are given as estimates. Weaker: no open photograph of the eastern half was at hand, so its low trusses follow those at the Hanoi end."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:ddd89fb34cbe0f0c223e7634f193675a406c3fc3a92bdee6625c37be0b690b6b",
+    "notes": [
+      "The bridge lies on the mapped railway and roads from abutment to abutment and replaces the ways of this bridge only.",
+      "The place check lists twelve small mapped buildings by plan; their middles lie 12 to 22 m from the middle line of a deck that is 6.65 m to each side, on both banks, and they are left. The 699 square metres of cleared ground are ten mapped pier outlines that are larger than the drawn piers. Bared footing is 0 m."
+    ]
+  }
+}

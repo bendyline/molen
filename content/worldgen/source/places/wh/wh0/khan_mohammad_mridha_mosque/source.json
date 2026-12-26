@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khan_mohammad_mridha_mosque",
+  "kind": "static-structure",
+  "title": "Khan Mohammad Mridha Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khan_mohammad_mridha_mosque",
+        "output": "assets/places/wh/wh0/khan_mohammad_mridha_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad34e4923cf078bfe4bfb9bd7aef49713f27d7599fac5253db353bcbcb6986de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khan_mohammad_mridha_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

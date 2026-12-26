@@ -1,5 +1,6 @@
 import type { VehicleSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import type { ChaseMotionPose } from './chase-motion';
 import type { PilotMotionPose } from './pilot-motion';
 export interface VehicleCameraOptions {
   view: 'cockpit' | 'chase';
@@ -22,6 +23,17 @@ export interface VehicleCameraOptions {
    * views only; chase views stay steady.
    */
   motion?: PilotMotionPose;
+  /**
+   * Chase views of a car: how the camera answers its slides, its power and its brakes, from a
+   * `ChaseMotion`. Without it the camera keeps its place behind the body.
+   */
+  chase?: ChaseMotionPose;
+  /**
+   * Chase views of a car: the rotation of the road under it (`vehicleRotation` of its heading and
+   * the terrain's pitch and roll). The camera then stands on the road and sees the body dive,
+   * squat and lean on its springs. Without it the camera tips with the body and hides them.
+   */
+  road?: readonly [number, number, number, number];
 }
 export interface VehicleCameraPose {
   position: [number, number, number];
@@ -56,8 +68,12 @@ export function vehicleCameraPose(
   spec: Pick<VehicleSpec, 'driverEye' | 'length'>,
   options: VehicleCameraOptions,
 ): VehicleCameraPose {
-  const rotation = new THREE.Quaternion().fromArray(transform.rot);
-  const yaw = options.lookYaw ?? 0,
+  const chasing = options.view === 'chase';
+  const rotation = new THREE.Quaternion().fromArray(
+    chasing && options.road !== undefined ? options.road : transform.rot,
+  );
+  // Looking is positive to the right, a slide to the left.
+  const yaw = (options.lookYaw ?? 0) - (chasing ? (options.chase?.swing ?? 0) : 0),
     pitch = options.lookPitch ?? 0;
   const direction = new THREE.Vector3(
     -Math.sin(yaw) * Math.cos(pitch),
@@ -70,9 +86,10 @@ export function vehicleCameraPose(
     .applyQuaternion(rotation)
     .add(origin);
   let target = position.clone().add(direction);
-  if (options.view === 'chase') {
+  if (chasing) {
     const pivot = origin.clone().add(new THREE.Vector3(0, 1.1, 0));
-    const back = spec.length + 3,
+    const steady = spec.length + 3,
+      back = steady + (options.chase?.back ?? 0),
       rise = chaseRise(spec.driverEye[1]);
     position = pivot
       .clone()
@@ -84,7 +101,7 @@ export function vehicleCameraPose(
       const offset = position.clone().sub(pivot).normalize();
       position.copy(pivot).addScaledVector(offset, Math.max(0.2, hit - 0.25));
     }
-    target = pivot.addScaledVector(direction, chaseAhead(rise, back));
+    target = pivot.addScaledVector(direction, chaseAhead(rise, steady));
   }
   const forward = target.clone().sub(position).normalize();
   return {

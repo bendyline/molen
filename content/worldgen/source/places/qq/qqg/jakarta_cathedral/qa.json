@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.jakarta_cathedral",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e9f146ef0f47264f3cf04ec9cb67cb2b87833d1b86657b6dde4683abe9647201",
+  "sourceHash": "sha256:4c90f6f0889a79357de44b78ce1853116449ca850ed5783b273917ddc6227abd",
+  "runtimeHash": "sha256:5ece7fa81bdbeba0d9b534a4e544a17c88886cc0cfc2d7bfd89841735177ff30",
+  "captureReportHash": "sha256:42a746b587b3aa7cab16ad9e11bf42e2aba21361517c9cc549116933b93bde6b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/north-west.png",
+      "shots/portal-close.png",
+      "shots/rear-air.png",
+      "shots/south-side.png",
+      "shots/spire-close.png",
+      "shots/west-front.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the photographs of the west front and the two flanks. The two unlike towers, one with battlements and one with plain pinnacles and a clock, the white open spires with their galleries, the rose window over the gabled portal, the figure on the middle post, the row of roof gables and the thin spire over the crossing agree. The gap between transept and choir is closed on both sides, the nave roof ends at a wall between the towers, and the doors are dark brown.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=jakarta_cathedral --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/north-west.png",
+      "medium-fi/portal-close.png",
+      "medium-fi/rear-air.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-side.png",
+      "medium-fi/spire-close.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-front.png"
+    ],
+    "notes": "At noon and in late light the stone stays gray brown, the roof copper green and the base blue gray. The four levels keep towers, spires and gables; the two farthest draw the open spires as solid slim cones of a pale tone, which reads right from a distance.",
+    "captureReportHash": "sha256:d2e658ae8dd39cadaeb97a794b2c8cf36aa3d4bc256915e7b88cc50bb3faad38",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=jakarta_cathedral"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Front and sides are measured on photographs with the mapped plan. Weaker, as the limitations say: the apse is behind other buildings in every photograph used, its roof is assumed, and the lattice of the spires has fewer bays than the real one. A joint of about 5 centimetres remains between the top step and the porch floor; the ground lies right below it."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:2ee0cc5fc8d5697fdc8b20bcf3c00d952cbf719c7d778e67c1542e2bae094d71",
+    "notes": [
+      "The World sheet shows the earlier landing: the cathedral stands level at the street corner with its front to the west-southwest, and no road or mapped building runs through it.",
+      "The plan covers the mapped outline. The place check gives ok: 1 feature cleared, 19 square metres left bare; the schools and two small buildings beside it are left to the map."
+    ]
+  }
+}

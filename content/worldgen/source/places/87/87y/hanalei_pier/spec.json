@@ -1,0 +1,442 @@
+{
+  "id": "hanalei_pier",
+  "planId": "hanalei_pier",
+  "title": "Hanalei Pier",
+  "assetId": "molen.worldgen.structure.hanalei_pier",
+  "wikidataId": "Q5646871",
+  "category": "pier",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -159.4975674,
+    "latitude": 22.2126717
+  },
+  "visualBrief": "A long, low concrete pier on square blocks and piles, only four metres wide between plain kerbs, that ends in a wider platform under an open timber shed with a gable roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87y/hanalei_pier/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/112677414",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0200/hi0207/data/hi0207data.pdf",
+    "https://commons.wikimedia.org/wiki/File:Hanalei_Pier,_Hanalei_Bay_off_Weke_Road,_Hanalei_(Kauai_County,_Hawaii).jpg",
+    "https://commons.wikimedia.org/wiki/File:2021-10-08_12_37_22_View_west_from_the_middle_of_the_Hanalei_Pier_in_Hanalei,_Kauai,_Hawaii.jpg",
+    "https://commons.wikimedia.org/wiki/File:2021-10-08_12_36_53_View_west_from_the_land_end_of_the_Hanalei_Pier_in_Hanalei,_Kauai,_Hawaii.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hanalei_Pier_on_a_Cloudy_Evening.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hanalei_Pier_Kauai.jpg",
+    "https://qualla.com/hanalei-pier/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Approach 12.5 ft (3.8 m) wide on 14-inch square piles about 15 ft (4.6 m) apart; platform 30 by 70 ft (9.1 by 21.3 m) with piles about 10 ft (3 m) apart; shed 72.5 ft (22 m) long, 30 ft wide and 16 ft (4.9 m) high",
+      "source": "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0200/hi0207/data/hi0207data.pdf"
+    },
+    {
+      "fact": "Pier 140.6 m long as mapped, from the path at the head of the beach to its end",
+      "source": "https://www.openstreetmap.org/way/112677414"
+    },
+    {
+      "fact": "Roof of the shed 21.9 m long as mapped (the map draws it 10.6 m wide, more than the photographs and the record of 1991 give)",
+      "source": "https://www.openstreetmap.org/way/465331279"
+    },
+    {
+      "fact": "Deck about 2.1 m above the water, eaves 2.4 m and ridge 5.1 m above the deck, kerbs 0.3 m high, platform 9.6 m and roof 9.8 m across (the record gives 30 ft): from two photographs along the axis, scaled by the recorded width of the approach",
+      "source": "https://commons.wikimedia.org/wiki/File:2021-10-08_12_37_22_View_west_from_the_middle_of_the_Hanalei_Pier_in_Hanalei,_Kauai,_Hawaii.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0,
+    "anchor": [
+      -159.4975674,
+      22.2126717
+    ],
+    "heading": -2.985915,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is sea level. The deck lies 2.15 m above it, level from the head of the beach to the end; piles go 6 m below the sea.",
+    "bounds": [
+      -159.499376,
+      22.211485,
+      -159.495769,
+      22.213857
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          48.9,
+          -6.2
+        ],
+        [
+          72,
+          -6.2
+        ],
+        [
+          72,
+          5.7
+        ],
+        [
+          48.9,
+          5.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped roof of the shed at the end of the pier, which the model replaces. No other building stands on the pier."
+    },
+    "replaceRoads": {
+      "length": 141.3,
+      "width": 10.6,
+      "outline": [
+        [
+          -70.7,
+          -2.3
+        ],
+        [
+          49.3,
+          -2.3
+        ],
+        [
+          49.3,
+          -5.3
+        ],
+        [
+          71.5,
+          -5.3
+        ],
+        [
+          71.5,
+          5.3
+        ],
+        [
+          49.3,
+          5.3
+        ],
+        [
+          49.3,
+          2.3
+        ],
+        [
+          -70.7,
+          2.3
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -70.3,
+          0
+        ],
+        [
+          71,
+          0
+        ]
+      ],
+      "deckHeights": [
+        2.15,
+        2.15
+      ],
+      "deckProfile": [
+        [
+          -70.3,
+          2.15,
+          0
+        ],
+        [
+          71,
+          2.15,
+          0
+        ]
+      ],
+      "approachFeatureIds": [
+        35184484766246,
+        112677414
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/112677414",
+    "notes": "Origin in the middle of the mapped pier, +X seaward along it, +Z to the north."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87y/hanalei_pier/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "deck": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.8
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "steel": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "steel": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "steel": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "steel": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "middle-of-the-pier",
+      "position": [
+        -31.5,
+        3.67,
+        0.2
+      ],
+      "lookAt": [
+        60,
+        3.2,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "land-end",
+      "position": [
+        -55,
+        3.7,
+        0.2
+      ],
+      "lookAt": [
+        40,
+        2.6,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-the-north-beach",
+      "position": [
+        -42,
+        2.6,
+        40
+      ],
+      "lookAt": [
+        14,
+        2.4,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "shed",
+      "position": [
+        41,
+        3.2,
+        14
+      ],
+      "lookAt": [
+        60,
+        3.6,
+        -1
+      ],
+      "fov": 44
+    },
+    {
+      "name": "under-the-roof",
+      "position": [
+        51.5,
+        3.75,
+        2.6
+      ],
+      "lookAt": [
+        64,
+        3.9,
+        -1.4
+      ],
+      "fov": 66
+    },
+    {
+      "name": "piles",
+      "position": [
+        33,
+        1.1,
+        11
+      ],
+      "lookAt": [
+        46,
+        1.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "air",
+      "position": [
+        100,
+        34,
+        46
+      ],
+      "lookAt": [
+        30,
+        1,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Levels over the water come from photographs at an unknown tide and may be some 0.3 m off.",
+    "The underside of the platform and the seaward end are not shown in the photographs used; piles follow the spacing in the engineering record.",
+    "The roof trusses are estimated; the photographs show only the posts, braces and tie beams.",
+    "The roof is drawn in dark grey-green as seen from the front in 2021; no open photograph shows it from above after the restoration."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -70.30000305175781,
+      -6,
+      -4.900000095367432
+    ],
+    "max": [
+      71.5,
+      7.360000133514404,
+      5.230000019073486
+    ]
+  },
+  "size": [
+    141.8000030517578,
+    13.360000133514404,
+    10.130000114440918
+  ],
+  "mesh": {
+    "triangles": 6892,
+    "vertices": 13978,
+    "materials": 5,
+    "bytes": 589140,
+    "sha256": "sha256:efee3ec6bc0074c04503dc79dc8127cea972081d52705107c1eda382c15ce9cf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

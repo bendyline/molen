@@ -1,0 +1,95 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/svz.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/svz.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/svz.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/svz.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=44.580722,33.093722 --radius=300 --features=35184958214507 --anchor=44.580722,33.093722 --heading=90"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    44.580722,
+    33.093722
+  ],
+  "heading": 1.570796,
+  "headingBasis": "90 deg counterclockwise from east",
+  "groundAtAnchor": 38.99,
+  "groundRelative": {
+    "min": -6.69,
+    "max": 0
+  },
+  "features": [
+    {
+      "id": "35184958214507",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/20441/13188",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              -16.34,
+              22.56
+            ],
+            [
+              -16.34,
+              -21.97
+            ],
+            [
+              17.68,
+              -21.97
+            ],
+            [
+              17.68,
+              23.81
+            ],
+            [
+              45.94,
+              23.81
+            ],
+            [
+              45.94,
+              34.06
+            ],
+            [
+              -36.35,
+              34.06
+            ],
+            [
+              -36.35,
+              49.57
+            ],
+            [
+              -44.11,
+              49.57
+            ],
+            [
+              -44.11,
+              22.56
+            ],
+            [
+              -16.34,
+              22.56
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            0,
+            -0.67,
+            -0.04,
+            -1.51,
+            -6,
+            -6.69,
+            -1.11,
+            -1.81,
+            -2.8,
+            -1.55,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

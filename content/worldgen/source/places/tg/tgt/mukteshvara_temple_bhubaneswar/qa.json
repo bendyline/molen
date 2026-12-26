@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.mukteshvara_temple_bhubaneswar",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:45ca15cdbeea52756bb5de0fe41c55a5dd5bb2fe7340be90edd4932fe835f827",
+  "sourceHash": "sha256:30fdd83efc770ae9321af3b9391134da34904e12e779ab1ad342b86da0d87497",
+  "runtimeHash": "sha256:1a0a8fb48feb118cb779a52069de77c2d0c2dfe9c6e3674ca72f4db4afd16657",
+  "captureReportHash": "sha256:69dccfcaee21640103533bc2e70ba74ecc1980f2cc86f8ec857c33a9806145a6",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/from-the-air-north-west.png",
+      "shots/from-the-front-on-the-axis.png",
+      "shots/from-the-south-over-the-wall.png",
+      "shots/gateway-close.png",
+      "shots/hall-window.png",
+      "shots/tower-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The gateway on two thick pillars with its round arch, the low court wall with its rounded coping and row of small shrines, the hall under eleven slabs with crested bays and lions, and the lattice-covered tower under its wide disc match photographs 01, 10 and 13 in place and size. The orange sandstone with paler slabs and grey weathered crests follows the sunlit parts of the photographs, without brick joints. The coping stones that were turned inside out and the thin slits at the crest blocks and window frames are gone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=mukteshvara_temple_bhubaneswar --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-air-north-west.png",
+      "medium-fi/from-the-front-on-the-axis.png",
+      "medium-fi/from-the-south-over-the-wall.png",
+      "medium-fi/gateway-close.png",
+      "medium-fi/hall-window.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-close.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the small red temple with its tower, pyramid roof and separate gateway reads clearly at noon and in late light. All four levels keep the same outline; the flagpole is left out only in the farthest.",
+    "captureReportHash": "sha256:d95062ca86453c686433284489af9a8662cddd696b63af979cce1563b45673c9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=mukteshvara_temple_bhubaneswar"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The published 10.5 m of the tower and the mapped plan of 14.5 by 8.6 m fit cameras solved together on three photographs, good to about 0.2 m. The east line of the court wall is estimated, the north side repeats the south side and sculpture is reduced to plain figures; the limitations say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:300028eac30c70e7d0d7db63879baf6ad1ba2876837e650fefb9db613315c10f",
+    "notes": [
+      "The gateway faces west, 14 degrees off as mapped, and the tower stands on the mapped temple at the east end.",
+      "The check reads ok: clear, no neighbour replaced, ground level within 0.4 m, no bare ground left."
+    ]
+  }
+}

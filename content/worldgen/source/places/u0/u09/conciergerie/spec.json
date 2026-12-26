@@ -1,0 +1,365 @@
+{
+  "id": "conciergerie",
+  "planId": "conciergerie",
+  "title": "Conciergerie",
+  "assetId": "molen.worldgen.structure.conciergerie",
+  "wikidataId": "Q138101",
+  "category": "palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.3452576,
+    "latitude": 48.8562255
+  },
+  "visualBrief": "What stands of the medieval royal palace on the Quai de l'Horloge in Paris: the square Tour de l'Horloge with its tiled lantern and the great public clock on the boulevard; the restored eleven-bay Gothic range; the round Tour de Cesar and Tour d'Argent with a gabled hall between them; the seven-bay range with pointed relieving arches; the crenellated Tour Bonbec; and behind them the two barrel roofs of the Salle des Pas-Perdus, over the Salle des Gens d'armes, and the ranges round the women's court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/conciergerie/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Conciergerie_(21852639303).jpg",
+    "https://commons.wikimedia.org/wiki/File:Paris,_Conciergerie_--_2014_--_1320.jpg",
+    "https://commons.wikimedia.org/wiki/File:Quai_de_l'Horloge,_Paris,_%C3%8Ele-de-France_140320.jpg",
+    "https://commons.wikimedia.org/wiki/File:Paris_75001_Pont_au_Change_Quai_de_l'Horloge_20161127_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:P1160444_Paris_Ier_conciergerie_horloge_rwk.jpg",
+    "https://commons.wikimedia.org/wiki/File:Horloge_Palais_de_justice_-_Paris.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bd_palais_vu_du_N.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palais_de_justice_de_Paris_(7).jpg",
+    "https://geoservices.ign.fr/bdortho",
+    "https://geoservices.ign.fr/lidarhd",
+    "https://fr.wikipedia.org/wiki/Palais_de_la_Cit%C3%A9"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the towers, halls and ranges: front about 118 m from the clock tower to Tour Bonbec, double hall 71 by 27 m, round towers 9 and 10 m across",
+      "source": "footprint.json (OpenStreetMap building parts of the Palais de Justice)"
+    },
+    {
+      "fact": "Ridges 24-28 m, wall heads 16-22 m, clock tower walls 32 m over the street",
+      "source": "https://geoservices.ign.fr/lidarhd"
+    },
+    {
+      "fact": "The clock tower dates from 1350-1353; the front from it to Tour Bonbec was remade in a medieval style",
+      "source": "https://fr.wikipedia.org/wiki/Palais_de_la_Cit%C3%A9"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 39,
+    "anchor": [
+      2.3452576,
+      48.8562255
+    ],
+    "heading": 2.679897,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3444474,
+      48.8557193,
+      2.3463029,
+      48.8566869
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -68.6,
+          -28.7
+        ],
+        [
+          52,
+          -28.7
+        ],
+        [
+          52,
+          31.4
+        ],
+        [
+          8,
+          35.3
+        ],
+        [
+          -8,
+          35.3
+        ],
+        [
+          -68.6,
+          34
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/536982",
+    "notes": "The origin lies on the axis between the twin towers at the north wall of the great hall; +Z faces the Seine. The elevation data holds roofs, so the site is graded level."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/conciergerie/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "zinc": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "river-front",
+      "position": [
+        -8,
+        22,
+        120
+      ],
+      "lookAt": [
+        -8,
+        14,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "pont-au-change",
+      "position": [
+        -125,
+        24,
+        95
+      ],
+      "lookAt": [
+        -35,
+        16,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "clock",
+      "position": [
+        -105,
+        14,
+        30
+      ],
+      "lookAt": [
+        -66,
+        13,
+        20
+      ],
+      "fov": 40
+    },
+    {
+      "name": "roofs-southwest",
+      "position": [
+        85,
+        85,
+        -95
+      ],
+      "lookAt": [
+        -5,
+        12,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights of the river front are read from a photograph scaled to the mapped towers and the LiDAR ridges; they agree within about 0.5 m.",
+    "The hall fronts on the boulevard, seen only behind trees in open pictures, are simplified: a half-round light under each gable and three bays below.",
+    "Walls round the inner courts are plain with evenly spaced windows; the medieval halls below them are not modelled inside.",
+    "The clock's figures, inscriptions and lilies are reduced to a few facets; tracery, crockets and gargoyles are omitted.",
+    "The Cour de Cassation to the west and the rest of the Palais de Justice belong to the surrounding map.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -68.19999694824219,
+      -1.2000000476837158,
+      -29.5
+    ],
+    "max": [
+      50.54999923706055,
+      49.099998474121094,
+      33.97236633300781
+    ]
+  },
+  "size": [
+    118.74999618530273,
+    50.29999852180481,
+    63.47236633300781
+  ],
+  "mesh": {
+    "triangles": 26289,
+    "vertices": 50963,
+    "materials": 6,
+    "bytes": 2153756,
+    "sha256": "sha256:46e263bac81c819eb958613028f0d21c75fb94c340f076b486642afc8be62dd8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ujjayanta_palace",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:095e30696616b4115e5480212b658f1f003addcfcee9fc3727cda4796e02b5b5",
+  "sourceHash": "sha256:70c79e1844e01263cf3a3b8e1f051d352f16e68f94bcba3c264a12813bf804d9",
+  "runtimeHash": "sha256:4aabbd169d7f6d2c70c47d5110bdfbca74fd1a04e12ec5a66cc50de0277dd13b",
+  "captureReportHash": "sha256:ea14d33551260f7a3bc6afe1a58ac12d16a4df9d21bab4ab3217b3ffe94b6b25",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/across-the-tank.png",
+      "shots/air.png",
+      "shots/bow-close.png",
+      "shots/canal-axis.png",
+      "shots/north-east-roofs.png",
+      "shots/stair-from-south-east.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-front.png"
+    ],
+    "notes": "From the canal axis, the south-west and the south-east the palace matches photographs 01, 12, 13 and 16: the octagonal domed tower over the segment-headed porch, the great stair, the bowed bay, both ribbed halls, the belvedere at the west end, the pyramid over its open loggia and the long plain east wing. The white paint and dark arched openings are right. The openings one can look through (balustrades, loggia, carriage arch) are open on the real building too, and the hole check lists no spots. The two statues by the stair stand a little small and the curved cheeks of the side stairs are straight; a visitor hardly notices.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=ujjayanta_palace --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/across-the-tank.png",
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/bow-close.png",
+      "medium-fi/canal-axis.png",
+      "medium-fi/north-east-roofs.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stair-from-south-east.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-front.png"
+    ],
+    "notes": "The four levels keep the same outline, tower and roof halls. The windows disappear only in the skyline level, which leaves plain white ranges at that distance. Noon, low sun and silhouette frames show the domes and the pyramid clearly, with nothing floating or sunk.",
+    "captureReportHash": "sha256:747bf628bab8791295a2150539d83e6e4bf50800ae32c4aa519db0bd69ce9c6b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=ujjayanta_palace"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Length and depth follow the mapped outline (123 m by up to 42 m). The published dome height is 26.2 m; the model's dome ends at 25.5 m and its lantern at 27.4 m. Other heights come from cameras fitted to four photographs. The back is seen only above the parapet, so its walls repeat the plain bays, as the limitations state."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:c77353c10f29831ef67feb40aa15eea67fd6ca83d68cac50c311c5124b59e3ed",
+    "notes": [
+      "The plan lies on the mapped outline with the stair to the south, towards the canal garden, as photographed.",
+      "The placement check reads ok: one mapped building is replaced, 9 m2 of its outline stay bare, and the ground matches the model's floor. A mapped neighbour of 2,078 m2 touches the palace and keeps its place.",
+      "There was no World sheet for this model on 2026-12-25 at 05:21, so it was not seen in the World."
+    ]
+  }
+}

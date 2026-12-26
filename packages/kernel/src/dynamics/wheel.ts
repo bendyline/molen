@@ -17,6 +17,27 @@ const PEAK_RATIO_SHARE = 0.7;
 /** Road speed below which slip is measured against this speed, m/s: keeps a standing start finite. */
 export const SLIP_REFERENCE_SPEED = 3;
 
+/**
+ * How far loose ground flattens the curve. On a road the rubber lets go past its peak and slides
+ * on less. On gravel, sand or snow the tire ploughs: it needs more slip to reach its best, and
+ * sliding or spinning it digs in and keeps nearly all of it.
+ */
+const LOOSE_SHAPE = 0.2;
+/** Share of a tire's stiffness lost where the ground itself gives way under the tread. */
+const LOOSE_GIVE = 0.45;
+
+/** The tire curve on ground this loose (0 a road, 1 dry sand): its shape and its peak's scale. */
+function tireCurve(loose: number): { shape: number; peak: number } {
+  if (!(loose > 0)) return { shape: TIRE_SHAPE, peak: TIRE_PEAK };
+  const shape = TIRE_SHAPE - LOOSE_SHAPE * m.min(1, loose);
+  return { shape, peak: m.tan(m.PI / (2 * shape)) };
+}
+
+/** Cornering stiffness left on ground this loose. */
+export function looseStiffness(stiffness: number, loose = 0): number {
+  return stiffness * (1 - LOOSE_GIVE * m.clamp(loose, 0, 1));
+}
+
 export interface TireInput {
   /** (Wheel surface speed − road speed) / road speed: positive under drive, -1 locked. */
   slipRatio: number;
@@ -28,6 +49,8 @@ export interface TireInput {
   friction: number;
   /** Side force per unit load per radian of slip before it saturates. */
   stiffness: number;
+  /** 0–1: how loose the ground is (`VehicleSurface.loose`); default 0, a road. */
+  loose?: number;
 }
 
 export interface TireForces {
@@ -40,30 +63,32 @@ export interface TireForces {
 }
 
 /** Slip angle at which a tire's side force peaks, rad. */
-export function tirePeakAngle(friction: number, stiffness: number): number {
-  return (TIRE_PEAK * TIRE_SHAPE * friction) / stiffness;
+export function tirePeakAngle(friction: number, stiffness: number, loose = 0): number {
+  const { shape, peak } = tireCurve(loose);
+  return (peak * shape * friction) / stiffness;
 }
 
 /** Slip ratio at which a tire's drive or brake force peaks. */
-export function tirePeakRatio(friction: number, stiffness: number): number {
-  return PEAK_RATIO_SHARE * tirePeakAngle(friction, stiffness);
+export function tirePeakRatio(friction: number, stiffness: number, loose = 0): number {
+  return PEAK_RATIO_SHARE * tirePeakAngle(friction, stiffness, loose);
 }
 
 /**
  * Tire force from combined slip. Sideways and lengthwise slip each count against their own
  * peak; together they use up one grip, shared in the direction the contact patch is slipping
  * (a friction ellipse, a little stronger lengthwise). Past the peak the tire slides and holds
- * about 85% of it.
+ * about 85% of it, nearly all of it on loose ground.
  */
 export function tireForces(input: TireInput): TireForces {
   const { load, friction } = input;
   if (!(load > 0) || !(friction > 0)) return { longitudinal: 0, lateral: 0, over: 0 };
-  const peakAngle = tirePeakAngle(friction, input.stiffness);
+  const { shape, peak } = tireCurve(input.loose ?? 0);
+  const peakAngle = (peak * shape * friction) / input.stiffness;
   const along = input.slipRatio / (PEAK_RATIO_SHARE * peakAngle);
   const across = input.slipAngle / peakAngle;
   const slip = m.hypot(along, across);
   if (slip < 1e-9) return { longitudinal: 0, lateral: 0, over: 0 };
-  const share = m.sin(TIRE_SHAPE * m.atan(TIRE_PEAK * slip)) / slip;
+  const share = m.sin(shape * m.atan(peak * slip)) / slip;
   return {
     longitudinal: LONGITUDINAL_GRIP * friction * load * share * along,
     lateral: -friction * load * share * across,

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.graceland",
+  "kind": "static-structure",
+  "title": "Graceland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.graceland",
+        "output": "assets/places/9y/9yp/graceland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8b2567065476f810a2d57d4a7920bb779479e79d11dd1d8bddacccefc424b64"
+      }
+    ],
+    "generators": [
+      {
+        "id": "graceland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "id": "inuyama_castle",
+  "planId": "inuyama_castle",
+  "title": "Inuyama Castle",
+  "assetId": "molen.worldgen.structure.inuyama_castle",
+  "wikidataId": "Q1155484",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.939277,
+    "latitude": 35.38833
+  },
+  "visualBrief": "A broad white hall over black boards on a field-stone base, under one great hip-and-gable roof with a wave-shaped gable on its slope, and on the ridge a small lookout with bell-shaped windows, an open balcony and dark timber eaves; a gabled turret stands at the south-east corner and a small gabled annex at the north-west corner.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn3/inuyama_castle/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/35.38833/136.93928",
+    "https://ja.wikipedia.org/wiki/犬山城",
+    "https://commons.wikimedia.org/wiki/File:Castle_in_Inuyama.JPG",
+    "https://commons.wikimedia.org/wiki/File:Inuyama_castle_front_gate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_from_Kakamigahara_City_-_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_from_Inuyama_Zenkoji.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_2023.jpg",
+    "https://qualla.com/inuyama-castle/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Stone base 5 m, keep 19 m above it; three roofs, four storeys and two basement levels",
+      "source": "https://ja.wikipedia.org/wiki/犬山城"
+    },
+    {
+      "fact": "First and second storeys 9 bays by 8, third and fourth 3 by 4; floor areas 282.8, 246.0, 81.9 and 49.8 square metres",
+      "source": "https://ja.wikipedia.org/wiki/犬山城"
+    },
+    {
+      "fact": "Mapped plan 19.6 m by 17.5 m, taken as the edge of the eaves; walls 16.6 m by 14.8 m from the published floor area",
+      "source": "https://www.openstreetmap.org/#map=19/35.38833/136.93928"
+    },
+    {
+      "fact": "Eaves at 9.0 m, 11.6 m and 19.5 m, great ridge about 17.3 m, balcony floor 16.3 m above the landing at the entrance; turret 4.4 m wide with its ridge at 11.5 m; measured by fitting the camera to the mapped plan",
+      "source": "https://commons.wikimedia.org/wiki/File:Castle_in_Inuyama.JPG"
+    },
+    {
+      "fact": "Windows of the front and the gap of the entrance in the stone base, measured the same way",
+      "source": "https://commons.wikimedia.org/wiki/File:Inuyama_castle_front_gate.jpg"
+    },
+    {
+      "fact": "North side: three shuttered windows above and two below, closed door and bell windows of the lookout, stone-drop boards leaning out at both corners, annex 1.95 m beyond the west wall with its ridge about 11.1 m; measured by fitting the camera to the plan",
+      "source": "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_from_Kakamigahara_City_-_2.jpg"
+    },
+    {
+      "fact": "East side: two windows in the second storey, the window in the great gable, four plain bays of the lookout, top ridge 23.5 m and 7.6 m long; measured the same way",
+      "source": "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_from_Inuyama_Zenkoji.jpg"
+    },
+    {
+      "fact": "West side: gable and window of the annex, which is 4.9 m deep; measured the same way",
+      "source": "https://commons.wikimedia.org/wiki/File:Inuyama_Castle_2023.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 87.5,
+    "anchor": [
+      136.939277,
+      35.38833
+    ],
+    "heading": 0.329624,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the landing before the entrance, taken as 87.5 m from the ground tiles beside it; the site grade lays it under the keep, and the stone base goes down 6.6 m below it because the hill falls to the river behind.",
+    "bounds": [
+      136.9391263,
+      35.3881873,
+      136.939453,
+      35.388441
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.2,
+          -9.5
+        ],
+        [
+          10.4,
+          -9.5
+        ],
+        [
+          10.6,
+          5.6
+        ],
+        [
+          12.4,
+          5.6
+        ],
+        [
+          12.4,
+          13.1
+        ],
+        [
+          4.6,
+          13.1
+        ],
+        [
+          4.6,
+          16.1
+        ],
+        [
+          -2,
+          16.1
+        ],
+        [
+          -2,
+          9.6
+        ],
+        [
+          -10.4,
+          9.6
+        ],
+        [
+          -10.4,
+          -0.9
+        ],
+        [
+          -11.2,
+          -0.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped keep and the canopy at its entrance, which the model replaces, with the turret and the annex the map leaves out."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/35.38833/136.93928",
+    "notes": "Origin in the middle of the mapped keep, square to its south front."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/xn/xn3/inuyama_castle/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "under": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "boards": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.72
+      },
+      "rows": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.72
+      },
+      "paint": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "cloth": {
+        "slot": "door",
+        "graph": "fabric_canvas",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "under": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "cloth": {
+            "slot": "door",
+            "graph": "fabric_canvas",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "under": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "cloth": {
+            "slot": "door",
+            "graph": "fabric_canvas",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "under": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "cloth": {
+            "slot": "door",
+            "graph": "fabric_canvas",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southeast",
+      "position": [
+        20,
+        2,
+        46.2
+      ],
+      "lookAt": [
+        2.8,
+        13.4,
+        11.9
+      ],
+      "fov": 29
+    },
+    {
+      "name": "entrance",
+      "position": [
+        4.7,
+        1.7,
+        35.1
+      ],
+      "lookAt": [
+        1.2,
+        8.1,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "lookout",
+      "position": [
+        14,
+        14.6,
+        24
+      ],
+      "lookAt": [
+        0,
+        18.1,
+        2
+      ],
+      "fov": 40
+    },
+    {
+      "name": "turret",
+      "position": [
+        19,
+        2.6,
+        24
+      ],
+      "lookAt": [
+        7,
+        7.6,
+        8
+      ],
+      "fov": 44
+    },
+    {
+      "name": "air",
+      "position": [
+        36,
+        38.6,
+        -34
+      ],
+      "lookAt": [
+        0,
+        9.6,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "north",
+      "position": [
+        -30,
+        8,
+        -52
+      ],
+      "lookAt": [
+        -1,
+        10,
+        -3
+      ],
+      "fov": 32
+    },
+    {
+      "name": "annex",
+      "position": [
+        -30,
+        9,
+        -17
+      ],
+      "lookAt": [
+        -6,
+        9.6,
+        -3
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "Trees hide the first storey of the east side, most of the west side and the foot of the base in the open photographs; windows there are estimates.",
+    "The base is a regular rectangle; the real one is slightly out of square, and its foot on the river side is estimated.",
+    "The entrance stands on a landing some ten steps above the castle court; the ground is laid level at the landing and the steps are left out.",
+    "The visitors' canopy at the entrance is simplified, the ticket booth and hedges are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.666528701782227,
+      -6.599999904632568,
+      -9.149999618530273
+    ],
+    "max": [
+      11.96655559539795,
+      25.56599998474121,
+      15.420000076293945
+    ]
+  },
+  "size": [
+    23.633084297180176,
+    32.16599988937378,
+    24.56999969482422
+  ],
+  "mesh": {
+    "triangles": 32475,
+    "vertices": 66227,
+    "materials": 6,
+    "bytes": 2777600,
+    "sha256": "sha256:88d9031b6ee122787f74937c3085ecf915ddf3012816230d04591f3c5d4d13d0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

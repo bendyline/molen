@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rouen_cathedral",
+  "kind": "static-structure",
+  "title": "Rouen Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rouen_cathedral",
+        "output": "assets/places/u0/u0b/rouen_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:435d83783281c093e7b07de0876554867e6c191f3967a01782a3905391c7a555"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rouen_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

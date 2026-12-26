@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.miaoying_temple",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:19b7285956d4ae2f633d52a7c92cf3557b8d05f324996fbdaf1a6c15fdc06296",
+  "sourceHash": "sha256:cd5403529348fb2b150de78ae5419b44b6f7c572c1dd0cd7f121ef16a266f0d5",
+  "runtimeHash": "sha256:63f44db448e4a9966178fdaf0f5b25cf3509e5187bb002e2b432b2cbbdf5d272",
+  "captureReportHash": "sha256:93e68b67fb7a5d90f4992baaf45e4ab6087d402e14c3e7079d245f0b453491c1",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/base.png",
+      "shots/canopy.png",
+      "shots/from-the-south.png",
+      "shots/gate.png",
+      "shots/hall-front.png",
+      "shots/pagoda.png",
+      "shots/wings.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photographs of the pagoda from the south and from the street, of the small throne, the canopy, the gate and the front hall, two of them laid over the model with a solved camera. Two thrones whose square corners step back twice on each side, the ring of lotus petals, the broad vase, the thirteen rings, the bronze canopy with its fringe of bells and the gilded finial agree; plan points of the thrones come within about 0.1 m. The thrones had cut corners and the vase was a tenth too slender before the correction. Weaker points: the front rim of the canopy is about 0.7 m off in the overlay, the white is cleaner than the stained plaster, and the painted beams of the halls are plain fields of colour.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=miaoying_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/base.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/canopy.png",
+      "medium-fi/from-the-south.png",
+      "medium-fi/gate.png",
+      "medium-fi/hall-front.png",
+      "medium-fi/pagoda.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/wings.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The white vase over the red walls and grey roofs reads the same at every level; the stepped corners become plain corners only at skyline distance. The slit that showed between the two thrones is closed.",
+    "captureReportHash": "sha256:65b1f601ef085cbd8f4d38a4aade15960e04bd26a5c407f829113b8cfde0e020",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=miaoying_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 50.9 m, the base of 9 m and the vase of 18.4 m are published; the photographs ask for a base about a metre higher and a vase of 19 m, and the facts say that the model follows the photographs there. The halls take their size from the mapped outlines, their eaves and ridges are scaled from photographs and called estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:ba4cf96d75e7bd1d9de41849607fb02aa5338757bff4b14907bb3eace10d5202",
+    "notes": [
+      "The pagoda, its walled court, the halls and the gate stand on their mapped outlines along the axis of the temple, with the gate to the south.",
+      "The place check found it ok: it replaces 10 mapped buildings, all parts of the temple, the nearest neighbours stand 2 and 3 m away, 13 m² are left bare, and the ground is levelled at 55.9 m."
+    ]
+  }
+}

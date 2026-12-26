@@ -1,0 +1,395 @@
+{
+  "id": "cobar_post_office",
+  "planId": "cobar_post_office",
+  "title": "Cobar Post Office",
+  "assetId": "molen.worldgen.structure.cobar_post_office",
+  "wikidataId": "Q38168746",
+  "category": "post office",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.837828,
+    "latitude": -31.499575
+  },
+  "visualBrief": "Single-storey country post office of red brick: a parapeted front banded with cream and blue mouldings, a cream rendered archway lettered COBAR 2835 under a small brick gable with a round panel, a projecting room on the left and an open porch under a wide white arch on the right, and behind it the long pale iron roof of the tall gabled hall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/r4/r4r/cobar_post_office/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/node/4292090395",
+    "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_101.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_003.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office,_2017_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_002.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_004.JPG",
+    "https://qualla.com/cobar-post-office/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Front 18.0 m long between its corners; scaled from the mapped outline",
+      "source": "https://www.openstreetmap.org/node/4292090395"
+    },
+    {
+      "fact": "String course at 3.41 to 3.76 m, parapet 4.35 m, frontispiece gable 5.2 m above the pavement; fitted in five photographs with the mapped length for scale",
+      "source": "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_101.JPG"
+    },
+    {
+      "fact": "Hall 18.55 by 8.95 m, eaves 4.76 m, ridge 7.5 m, chimney 9.2 m; fitted in the same photographs",
+      "source": "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_003.JPG"
+    },
+    {
+      "fact": "Arch of the porch 2.42 m wide, its head 2.95 m up; windows 0.63 m by 2.13 m, sills at 0.9 m; fitted",
+      "source": "https://commons.wikimedia.org/wiki/File:Cobar_Post_Office_101.JPG"
+    },
+    {
+      "fact": "Original office 26 ft wide and 24 ft deep inside, opened 15 August 1885; residence 1892; front altered 1899 and 1907 to 1909",
+      "source": "https://en.wikipedia.org/?curid=58490268"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 237.99,
+    "anchor": [
+      145.837828,
+      -31.499575
+    ],
+    "heading": 1.473058,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement at the right corner of the front. The tiles are level to 0.1 m under the plan; in the photographs the pavement falls about 0.3 m to the left end of the front, so all walls and plinths go 1.4 m below Y = 0. No grade is needed.",
+    "bounds": [
+      145.8377198,
+      -31.4997236,
+      145.8380611,
+      -31.4995236
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.5,
+          -8.9
+        ],
+        [
+          3.5,
+          -8.9
+        ],
+        [
+          3.5,
+          6.6
+        ],
+        [
+          6.4,
+          6.6
+        ],
+        [
+          6.4,
+          21.6
+        ],
+        [
+          -14.5,
+          21.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Mapped outline of the post office with its residence, widened by 0.6 to 1 m. The council chambers' annexe 3.7 m to the north and the shed behind are clear of it."
+    },
+    "source": "https://www.openstreetmap.org/node/4292090395",
+    "notes": "Origin at the story's point. The front (+z) looks east to Linsley Street, along the sides of the mapped outline. The front corners were set on the mapped outline (18 m apart); the photographs then put the projecting room 0.4 m further out than mapped and the hall's far end wall 0.8 m inside the mapped line, which follows the eaves."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/r4/r4r/cobar_post_office/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.9
+      },
+      "render": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.55
+      },
+      "base": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      },
+      "dark": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "render": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "render": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "render": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "street-north",
+      "position": [
+        15.28,
+        1.5,
+        26.61
+      ],
+      "lookAt": [
+        -1.6,
+        3,
+        17.85
+      ],
+      "fov": 31
+    },
+    {
+      "name": "street-south",
+      "position": [
+        -17,
+        1.6,
+        50
+      ],
+      "lookAt": [
+        -5.2,
+        3,
+        17
+      ],
+      "fov": 27
+    },
+    {
+      "name": "archway-close",
+      "position": [
+        -3.6,
+        1.6,
+        25
+      ],
+      "lookAt": [
+        -5.4,
+        2.7,
+        19
+      ],
+      "fov": 46
+    },
+    {
+      "name": "porch-low",
+      "position": [
+        6.5,
+        1.3,
+        24
+      ],
+      "lookAt": [
+        3.6,
+        1.9,
+        18
+      ],
+      "fov": 50
+    },
+    {
+      "name": "side-lane",
+      "position": [
+        -22,
+        2.2,
+        27
+      ],
+      "lookAt": [
+        -12,
+        3.4,
+        12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "air-front",
+      "position": [
+        17,
+        17,
+        42
+      ],
+      "lookAt": [
+        -3,
+        2,
+        10
+      ],
+      "fov": 38
+    },
+    {
+      "name": "air-back",
+      "position": [
+        -24,
+        17,
+        -25
+      ],
+      "lookAt": [
+        -3,
+        2,
+        5
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "The residence behind the hall appears in no photograph beyond a piece of its south eaves. Its plan is the mapped outline, its arrangement (gable roof running back to a hip, end section under a carried-on slope, verandah on the north side, filled-in recess on the south) comes from the heritage description; heights, windows and the number and place of its chimneys are estimates.",
+    "The link towards the council chambers is modelled as deep as the hall with a flat roof; only its front is seen in photographs, and it is not mapped. The brown brick ramp building beyond it belongs to the council side and is left out.",
+    "The south wall's lower openings are read from a steep view: one door and two windows as the heritage description says. Street trees, bench, telephone box, bollard, gate and air conditioners are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.576000213623047,
+      -1.399999976158142,
+      -8.5
+    ],
+    "max": [
+      9.109999656677246,
+      9.210000038146973,
+      21.239999771118164
+    ]
+  },
+  "size": [
+    22.685999870300293,
+    10.610000014305115,
+    29.739999771118164
+  ],
+  "mesh": {
+    "triangles": 5725,
+    "vertices": 11639,
+    "materials": 6,
+    "bytes": 491104,
+    "sha256": "sha256:a31fee609fdd1cf266aa4d2fbb11f55b1f93043880ad3c899dd80cf871cc4615"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

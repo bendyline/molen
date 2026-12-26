@@ -43,6 +43,17 @@ it('catalogs a livery for every painted vehicle and for nothing else', () => {
   expect([...painted.keys()].sort()).toEqual(Object.keys(catalog).sort());
 });
 
+it('selects only cataloged liveries in the shared scenes', async () => {
+  const missing = [];
+  for (const path of Object.values(project.scenes))
+    for (const { id, type, components } of (await read(path)).entities) {
+      const selected = components?.livery?.selected;
+      if (selected && !catalog[type]?.variants.some((variant) => variant.id === selected))
+        missing.push(`${path} ${id}: ${type} has no livery ${selected}`);
+    }
+  expect(missing).toEqual([]);
+});
+
 // A Bendy design's liveries are named by their colors, like a civil aircraft scheme (NOTICE.md
 // §4c): "Red", not "Vespa red". Only the provenance names the make, model, operator or ship the
 // reference photograph shows. A word of the id or label that also appears in a reference's title

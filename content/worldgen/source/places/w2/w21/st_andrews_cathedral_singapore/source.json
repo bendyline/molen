@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_andrews_cathedral_singapore",
+  "kind": "static-structure",
+  "title": "St Andrew's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_andrews_cathedral_singapore",
+        "output": "assets/places/w2/w21/st_andrews_cathedral_singapore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7403dd521260206c8a23e46fc0ccf3b77ab3960a6a3b07241665379c94fc984a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_andrews_cathedral_singapore",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

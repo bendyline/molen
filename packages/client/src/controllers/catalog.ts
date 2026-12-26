@@ -295,6 +295,8 @@ function driveMode(): ControlMode {
             positive: side(A.leanRight, 'Lean right'),
             roles: ['yaw'],
           },
+          hold(A.digIn, 'Dig in to speed up (skis, snowboard)'),
+          hold(A.skid, 'Skid to slow down (skis, snowboard)'),
         ],
       },
       {
@@ -306,6 +308,7 @@ function driveMode(): ControlMode {
           hold(A.horn, 'Horn', ['horn']),
           button(A.recover, 'Recover', ['recover']),
           button(A.uncouple, 'Uncouple rail cars'),
+          button(A.handling, 'Switch handling (sport, assisted, direct)'),
           button(A.boost, 'Travel boost', ['boost']),
           LOOK_X,
           LOOK_Y,

@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.childrens_peace_monument",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:768f2cbbd1dc36e5cd9015fcd97c6f39fdbeecf4d494905f24033a0c45d35eba",
+  "sourceHash": "sha256:aef7ac99a91200c7ee2719866e92182a44fa3d7ed7c78e15540e0e146433a64e",
+  "runtimeHash": "sha256:d28c53e4332103d8cce9479033afd92b85fe3bc47e51aa02788b158a26835062",
+  "captureReportHash": "sha256:e73ef8c3216e070a76c01d4c7b4648243388a35ed48fd386c7048b522e342474",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-back.png",
+      "shots/air.png",
+      "shots/booths.png",
+      "shots/boy.png",
+      "shots/from-the-east.png",
+      "shots/from-the-south-east.png",
+      "shots/front.png",
+      "shots/girl-and-bell.png",
+      "shots/sadako.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with four open photographs, from the front, the south-east, the east and from below on the boy's side, whose cameras were fitted to the mapped booths and the shell. The outline of the shell on three legs, the girl lifting the wire crane, the poses of the girl and the boy at the sides, the red opening at the front, the dark bell and the black stone agree. The figures have no faces or folds, the shell lacks its soft ridges, and the pictures in the booths are simple motifs rather than the ones on show, with their colours toned down to the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=childrens_peace_monument --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-back.png",
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/booths.png",
+      "medium-fi/boy.png",
+      "medium-fi/from-the-east.png",
+      "medium-fi/from-the-south-east.png",
+      "medium-fi/front.png",
+      "medium-fi/girl-and-bell.png",
+      "medium-fi/sadako.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Up close the figures, the crane and the paper cranes in the booths read well; against the sky the bronze looks almost black, as in the photograph from below. At block distance the slim shell before the white arc of booths remains recognisable. The four levels keep that outline; in the plainest one each booth is a block of one colour.",
+    "captureReportHash": "sha256:6b994e328450f23856784fa2cfe16871240d00acccd68c5a104d8719f295b712",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=childrens_peace_monument"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of nine metres is published. Shell, arches, figures and openings are scaled from it in the four fitted photographs, which agree within about 0.1 m for the heads of the side figures. The boy's legs are seen in one photograph only, so how far they stand out is an estimate, as are the back of the booths and the number of roof posts."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:124afcce4590d3b7d1522d15889abf3e160a66282f36dace48cd038e92ab5d43",
+    "notes": [
+      "The booths and their roof follow the mapped outline of the arc, and the shell stands in the middle of the mapped circle.",
+      "The front with the inscribed stone looks about 15 degrees west of south; two photographs gave the same direction within 5 degrees.",
+      "The place check says ok and clear: no neighbours, level ground, no bare footing and no bare ground."
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.wat_pho",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:aaab7d526d1f0d0cd8c37646ba59ab390f20fcf9d65412bd2835bb9847a2d576",
+  "sourceHash": "sha256:d6bb76720fe9c0eec32539915773cb7fd439430901d1e22dfa504e26edc42d07",
+  "runtimeHash": "sha256:f38812a58d3a25b2b3113660a068cd4034bf5f6a6cd1e7cd81d41912482c8f8b",
+  "captureReportHash": "sha256:69ce0d81afeda371d433184d34d3b202fa7075de62b911c607d53988ed899f86",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/cloister-prang.png",
+      "shots/from-the-air.png",
+      "shots/from-the-west.png",
+      "shots/great-chedis.png",
+      "shots/mondop-gate.png",
+      "shots/reclining-north-east.png",
+      "shots/reclining-roof.png",
+      "shots/ubosot-corner.png",
+      "shots/viharn-and-chedis.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared at full size with the photographs of the hall of the reclining Buddha, the ordination hall, the great chedis and the porcelain gate. The dark roof in three steps with its gilded barge boards, the tall white pillars, the four chedis in green, white, yellow and blue, the green and orange cloister roofs and the library behind its gate with two guardian niches agree in number, order and colour. White pillars now stand out against the slightly darker walls, and the tridents of the four marble prangs are joined to their rods. Weaker: mosaic flowers, gable reliefs and carved windows are plain surfaces.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=wat_pho --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "pending",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/cloister-prang.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-west.png",
+      "medium-fi/great-chedis.png",
+      "medium-fi/mondop-gate.png",
+      "medium-fi/reclining-north-east.png",
+      "medium-fi/reclining-roof.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/ubosot-corner.png",
+      "medium-fi/viharn-and-chedis.png"
+    ],
+    "notes": "PENDING: the gap finder was run on the closeup only before this passed. The street level lists 462 see-through spots, the largest about 4.7 m² summed over 13 views. To be repaired, landed and looked at again. Earlier note: At street distance the tiers of the roofs, the bordered tiles and the ringed spires read in noon and late light. At block and skyline distance the dark hall, the red hall inside the green cloister and the group of four spires keep their places and colours; small salas become simple gabled blocks and the thinner chedis fewer, without gaps. Buildings of the synthetic test street stand inside the grounds in some frames and hide the view; they are not part of the model.",
+    "captureReportHash": "sha256:8a8d9f03968201f27b6146d55d333c49aa7786e904ac32f4333bb9cc7bc5ae62",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=wat_pho"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans of all halls, galleries and chedis are the mapped ones and the great chedis have the published 42 m. Ridges and eaves of the two great halls come from cameras solved against mapped corners. Heights of the prayer halls, galleries, salas and small chedis are estimates from plans and partial views, and the record calls them so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5a632b1ce51dd49c841423fa85d1d3fbb1f3de5d1e91f88a35941e6859d0a8f1",
+    "notes": [
+      "Every hall, gallery and chedi stands on its mapped outline inside the temple grounds; the monks' quarters and the massage school stay with the map.",
+      "The place check is ok: 23 neighbours of unknown height, 90 outlines cleared, 130 m² of bare ground inside the courts, no footing bared.",
+      "The courts are graded level at 7 m like the Grand Palace across the road; in the World sheet the temple stands on them without a step at its edges."
+    ]
+  }
+}

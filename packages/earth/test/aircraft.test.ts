@@ -617,6 +617,43 @@ describe('earth aircraft', () => {
     expect((flown.position as number[])[0]).toBeGreaterThan(2600);
   });
 
+  it('starts up a hill long before its foot on autopilot, and keeps the nose steady over it', () => {
+    // Level ground, then from 4 km a hill rising 250 m in a kilometre and falling as steeply.
+    const hill = (x: number) => Math.max(0, 250 - Math.abs(x - 5000) / 4);
+    const { aircraft: flown, fly: flyOver, vehicles } = setup(undefined, (x) => hill(x));
+    const id = flown.spawn(P51, {
+      position: [0, 250, 0],
+      heading: Math.PI / 2,
+      airborne: { speed: 130 },
+    });
+    expect(flown.board(id)).toBe(true);
+    flown.setPower(0.7);
+    expect(flown.engageAutopilot({ heading: Math.PI / 2, height: 250 })).toBe(true);
+    let atFoot: number | undefined;
+    let least = Number.POSITIVE_INFINITY;
+    let swing = 0;
+    let last = flown.status()?.pitch ?? 0;
+    for (let tick = 0; tick < 30 * 46; tick++) {
+      flyOver(1 / 30);
+      const [x, y] = flown.position as [number, number, number];
+      const pitch = flown.status()?.pitch ?? 0;
+      if (x > 4000) atFoot ??= y;
+      if (tick > 150) {
+        least = Math.min(least, y - hill(x));
+        swing = Math.max(swing, Math.abs(pitch - last) * 30);
+      }
+      last = pitch;
+    }
+    expect(flown.autopilot).toBeDefined();
+    expect((flown.position as number[])[0]).toBeGreaterThan(5500);
+    expect(atFoot).toBeGreaterThan(300);
+    expect(least).toBeGreaterThan(225);
+    // Under 4 degrees a second, where it once went through 20.
+    expect(swing).toBeLessThan(0.07);
+    flown.dispose();
+    vehicles.dispose();
+  }, 20_000); // 46 s of flight: 3 s alone, more on a loaded machine.
+
   it('climbs on back pressure and adds power with the throttle lever', () => {
     const { aircraft, fly } = setup();
     aircraft.board(aircraft.spawn(P51, { position: [0, 512, 0], heading: 0, airborne: {} }));

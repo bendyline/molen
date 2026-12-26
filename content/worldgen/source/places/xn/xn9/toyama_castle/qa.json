@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.toyama_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:da3ddf21d698a9adf6fcca918f3ffbe28b2bd9e7c4f43707c4898e0f8efcdf54",
+  "sourceHash": "sha256:bb17e5158c5e3ed7d1cdc8d295a01e7a3028ef829cfd46022b620cac07812006",
+  "runtimeHash": "sha256:a396c07391b791c8a601581ba22c484bcec13f0ca725af521d7cdf4d3be2f1cf",
+  "captureReportHash": "sha256:b2d77cded8a6b876f014ec8e2a37854294467b8ccdfd190155d7996ca94757b3",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/court.png",
+      "shots/entrance.png",
+      "shots/moat.png",
+      "shots/north.png",
+      "shots/northeast.png",
+      "shots/south.png",
+      "shots/tower.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with six open photographs laid over the model with solved cameras: the court side straight on (minque, 2008), two from the north-east (Immanuelle, 2024), the south side and the moat side, and one from the air. Three tower roofs, the waved gables, the brown balcony with its net, the two-storey wing with its corner turret, the low moat wing, the gabled entrance block and the number of windows on each visible wall agree. Weaker: the stones of the base are squarer and more regular than the real field stones, and the net round the balcony is a thin frame only.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=toyama_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court.png",
+      "medium-fi/entrance.png",
+      "medium-fi/moat.png",
+      "medium-fi/north.png",
+      "medium-fi/northeast.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "White walls, almost black tiles, the brown balcony and the grey stone base read at street and block distance, at noon and in late light. The street level shows larger stones, the district level plain stone and paler windows, the skyline level drops windows and balcony; outline and colours hold through all four.",
+    "captureReportHash": "sha256:58338bb0bfbbec9f056b59a91e75faa2f94e14b72f1b60400793e58d12910b7a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=toyama_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "No published height was found, so the heights (stone 3.8 m, tower ridge 22.4 m) are measured from photographs fitted to the mapped outline and agree between three separate cameras within about 0.3 m. Windows, gables, entrance block and stone were measured the same way. The storehouse hides two north windows of the moat wing, which follow the south side's, and the depth of the entrance recess is an estimate; the limitations say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:d4718c16ceb2914471ec75a2810f6cc8ed8e554d768eb81fab637ec0a3c7c779",
+    "notes": [
+      "The eaves follow the mapped outline on all wings and the entrance faces the court, about north, as in the photographs.",
+      "The place check says ok: one mapped part cleared, 6 m2 of bare ground, no bare footing; the only neighbour is a 145 m2 building 4 m away, the storehouse in the court, which stays as it is mapped."
+    ]
+  }
+}

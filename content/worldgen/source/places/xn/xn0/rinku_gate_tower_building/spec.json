@@ -1,0 +1,442 @@
+{
+  "id": "rinku_gate_tower_building",
+  "planId": "rinku_gate_tower_building",
+  "title": "Rinku Gate Tower Building",
+  "assetId": "molen.worldgen.structure.rinku_gate_tower_building",
+  "wikidataId": "Q2673535",
+  "category": "skyscraper",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.3,
+    "latitude": 34.411111
+  },
+  "visualBrief": "A 256 m tower of three pale slabs of the same width, each set back and to the side of the one in front of it. The tallest has a wall of hotel balconies and a wide hood that stops short of a step in the roof; the granite base has curved blue balconies.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn0/rinku_gate_tower_building/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/34.41111/135.30000",
+    "https://en.wikipedia.org/wiki/Rinku_Gate_Tower_Building",
+    "https://maps.gsi.go.jp/#18/34.411111/135.300000/",
+    "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-07.jpg",
+    "https://qualla.com/rinku-gate-tower-building/"
+  ],
+  "dimensions": [
+    {
+      "fact": "256 m high (256.1 m), 56 storeys, completed in August 1996",
+      "source": "https://en.wikipedia.org/wiki/Rinku_Gate_Tower_Building"
+    },
+    {
+      "fact": "Outline 97 m by 44 m, with the low slab 54 m wide at the front left",
+      "source": "https://www.openstreetmap.org/#map=19/34.41111/135.30000"
+    },
+    {
+      "fact": "Setbacks and heights of the three slabs (50, 125 and 244 to 252.5 m) and of the podium (32 m) from cameras fitted to mapped corners in four photographs, 2.9 pixels off on average, scaled to the published height",
+      "source": "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-03.jpg"
+    },
+    {
+      "fact": "14 bays on the long sides, 16 rows of office windows, 22 rows of hotel rooms counted",
+      "source": "https://commons.wikimedia.org/wiki/File:Rinku-Gate-Tower-Bldg-01.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.8,
+    "anchor": [
+      135.3,
+      34.411111
+    ],
+    "heading": 2.384861,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the level street and forecourt, 3.6 to 4.1 m over the sea in the 5 m laser survey; the walls go down 1.5 m below it.",
+    "bounds": [
+      135.2992853,
+      34.4108304,
+      135.3004091,
+      34.411718
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          72.8,
+          -18.5
+        ],
+        [
+          72.8,
+          24.2
+        ],
+        [
+          66.8,
+          24.6
+        ],
+        [
+          66.5,
+          27.3
+        ],
+        [
+          45.5,
+          27.3
+        ],
+        [
+          45.3,
+          26.5
+        ],
+        [
+          29,
+          27.4
+        ],
+        [
+          -25.9,
+          27.3
+        ],
+        [
+          -25.9,
+          -18.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building, which the model replaces, and the balconies over its edge; no neighbour is touched."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/34.41111/135.30000",
+    "notes": "Origin at the point of the story, inside the mapped building; +Z faces the front in the north-east."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/xn/xn0/rinku_gate_tower_building/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "clad": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.78
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.16,
+        "metallic": 0.1
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "dark": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "clad": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16,
+            "metallic": 0.1
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "clad": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16,
+            "metallic": 0.1
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "clad": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16,
+            "metallic": 0.1
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-street",
+      "position": [
+        -45.3,
+        9,
+        244.8
+      ],
+      "lookAt": [
+        10,
+        99,
+        0
+      ],
+      "fov": 54.2
+    },
+    {
+      "name": "front-right",
+      "position": [
+        161.3,
+        3,
+        261.4
+      ],
+      "lookAt": [
+        14,
+        103,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "left-close",
+      "position": [
+        -88,
+        2,
+        68
+      ],
+      "lookAt": [
+        -4,
+        108,
+        6
+      ],
+      "fov": 78
+    },
+    {
+      "name": "rear-left",
+      "position": [
+        -168.4,
+        6,
+        -261
+      ],
+      "lookAt": [
+        2,
+        108,
+        -6
+      ],
+      "fov": 48.8
+    },
+    {
+      "name": "crown",
+      "position": [
+        104,
+        262,
+        96
+      ],
+      "lookAt": [
+        14,
+        236,
+        -6
+      ],
+      "fov": 34
+    },
+    {
+      "name": "podium",
+      "position": [
+        84,
+        3,
+        86
+      ],
+      "lookAt": [
+        42,
+        16,
+        20
+      ],
+      "fov": 58
+    },
+    {
+      "name": "hotel-balconies",
+      "position": [
+        14,
+        150,
+        70
+      ],
+      "lookAt": [
+        14,
+        152,
+        2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "air-front",
+      "position": [
+        -210,
+        300,
+        290
+      ],
+      "lookAt": [
+        10,
+        128,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The heights are fitted to photographs and scaled to the published total; single edges may be off by about a metre.",
+    "The podium is seen from the front and the right only; its rear and its roof are plain by assumption.",
+    "The lettering of the hotel, the stairs and raised walkway in front of the podium and the masts on the hood are left out.",
+    "The low wing on the left, its canopy and the domed pavilion on its roof are simplified from one photograph."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.28499984741211,
+      -1.5,
+      -21.420000076293945
+    ],
+    "max": [
+      73.62033081054688,
+      256.1000061035156,
+      28.100000381469727
+    ]
+  },
+  "size": [
+    98.90533065795898,
+    257.6000061035156,
+    49.52000045776367
+  ],
+  "mesh": {
+    "triangles": 41768,
+    "vertices": 83808,
+    "materials": 6,
+    "bytes": 3521956,
+    "sha256": "sha256:ecdbe647b2158b7c9e2dc749a20709de323e6108fe65e497587edb3d7e33be71"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "id": "elysee_palace",
+  "planId": "elysee_palace",
+  "title": "Élysée Palace",
+  "assetId": "molen.worldgen.structure.elysee_palace",
+  "wikidataId": "Q188190",
+  "category": "palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.31648,
+    "latitude": 48.87008
+  },
+  "visualBrief": "The residence of the President of France in Paris: the early 18th-century town house with its pedimented porch toward the court of honour and its columned balcony, round-arched windows and slate mansard toward the garden; the low balustraded wings that curve round the court to the arched gate on the Rue du Faubourg Saint-Honoré; the ballroom wing and the east wing on either side of the garden front.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/elysee_palace/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Palais_de_l'%C3%89lys%C3%A9e_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_cour_Elys%C3%A9e.jpg",
+    "https://commons.wikimedia.org/wiki/File:Facade_cot%C3%A9_jardin_du_palais_de_l'%C3%89lys%C3%A9e.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palais_%C3%89lys%C3%A9e_depuis_jardin.JPG",
+    "https://commons.wikimedia.org/wiki/File:Elysee_Palace_entrance_dsc00799.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aile_Est_du_palais_de_l'%C3%89lys%C3%A9e.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterieur_salle_des_fetes_Palais_de_l'%C3%89lys%C3%A9e.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cour_d'honneur_elysee_1.JPG",
+    "https://fr.wikipedia.org/wiki/Palais_de_l%27%C3%89lys%C3%A9e"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: main building 44 by 18 m, court of honour 34 m wide and about 50 m deep, street front about 104 m, ballroom wing 22 by 34 m",
+      "source": "footprint.json (OpenStreetMap)"
+    },
+    {
+      "fact": "String course 6 m, cornice 13.4 m, break of the mansard 17.2 m, roof 18.9 m, pediment 16.5 m above the court",
+      "source": "Read from the photograph 'Palais de l'Élysée 2019.jpg', scaled to the mapped width of the court front"
+    },
+    {
+      "fact": "The court is lined by arcaded walls under balustrades; the gate toward the street is crowned by a round arch",
+      "source": "https://fr.wikipedia.org/wiki/Palais_de_l%27%C3%89lys%C3%A9e"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 41,
+    "anchor": [
+      2.31648,
+      48.87008
+    ],
+    "heading": -0.457276,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.3157005,
+      48.869785,
+      2.3175059,
+      48.8709635
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.3,
+          -77.6
+        ],
+        [
+          -47,
+          -86.3
+        ],
+        [
+          -50.2,
+          -84
+        ],
+        [
+          -49.8,
+          -7
+        ],
+        [
+          -45.6,
+          -6
+        ],
+        [
+          -45.6,
+          36.6
+        ],
+        [
+          -21.7,
+          36.6
+        ],
+        [
+          -21.7,
+          5
+        ],
+        [
+          22.5,
+          5
+        ],
+        [
+          22.5,
+          -11.4
+        ],
+        [
+          45.4,
+          -11.2
+        ],
+        [
+          45.2,
+          8
+        ],
+        [
+          58,
+          8
+        ],
+        [
+          58.2,
+          -28
+        ],
+        [
+          53.6,
+          -28.5
+        ],
+        [
+          54,
+          -60.4
+        ],
+        [
+          20,
+          -69.4
+        ],
+        [
+          18,
+          -67.8
+        ],
+        [
+          7.6,
+          -70.4
+        ],
+        [
+          7.4,
+          -72.8
+        ],
+        [
+          -1.3,
+          -75
+        ],
+        [
+          -2.6,
+          -73
+        ],
+        [
+          -12,
+          -75.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35185466603459
+    ],
+    "source": "https://www.openstreetmap.org/relation/1060803",
+    "notes": "The origin lies in the main building; +Z faces the garden and the street gate stands at z = -70. The site falls about a metre from garden to street and is graded level."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/elysee_palace/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "zinc": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden",
+      "position": [
+        10,
+        14,
+        75
+      ],
+      "lookAt": [
+        2,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "street-gate",
+      "position": [
+        -14,
+        7,
+        -112
+      ],
+      "lookAt": [
+        3,
+        7,
+        -68
+      ],
+      "fov": 45
+    },
+    {
+      "name": "court",
+      "position": [
+        2.5,
+        12,
+        -58
+      ],
+      "lookAt": [
+        2.5,
+        8,
+        -14
+      ],
+      "fov": 60
+    },
+    {
+      "name": "roofs-southeast",
+      "position": [
+        95,
+        70,
+        85
+      ],
+      "lookAt": [
+        0,
+        5,
+        -25
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Public aerial pictures and height data are blurred over the palace; the roofs of the service ranges, their chimneys and the side courts are plain and estimated.",
+    "The street front is generic apart from the gate; security posts, sentry boxes and street furniture are omitted.",
+    "The gate's arms and trophies, the reliefs and capitals are reduced to simple shapes.",
+    "The garden is left to the surrounding map.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -49.85136032104492,
+      -1.2000000476837158,
+      -85.99337768554688
+    ],
+    "max": [
+      57.5,
+      28,
+      36.099998474121094
+    ]
+  },
+  "size": [
+    107.35136032104492,
+    29.200000047683716,
+    122.09337615966797
+  ],
+  "mesh": {
+    "triangles": 32122,
+    "vertices": 60402,
+    "materials": 6,
+    "bytes": 2563544,
+    "sha256": "sha256:e66ec1ce0afd09fbb5853ecd1c1a8f39204b148396301ae87a84809df5308352"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

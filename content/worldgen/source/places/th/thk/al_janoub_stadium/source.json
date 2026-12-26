@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_janoub_stadium",
+  "kind": "static-structure",
+  "title": "Al Janoub Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_janoub_stadium",
+        "output": "assets/places/th/thk/al_janoub_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6f361ad424b111c914f0cceb8317b5b6cf8bacf505f069360ee5475a30535968"
+      }
+    ],
+    "generators": [
+      {
+        "id": "al_janoub_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "id": "sacred_heart_cathedral_broken_hill",
+  "planId": "sacred_heart_cathedral_broken_hill",
+  "title": "Sacred Heart Cathedral, Broken Hill",
+  "assetId": "molen.worldgen.structure.sacred_heart_cathedral_broken_hill",
+  "wikidataId": "Q113946420",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.4590711,
+    "latitude": -31.9533301
+  },
+  "visualBrief": "Gothic cathedral of rough brown-grey stone with pinkish painted dressings and steep dark corrugated roofs: a high gabled front with three stepped lights under one arch and a gabled porch before it, and beside it a square battlemented tower with louvred belfry arches, long sloping buttresses and a tall metal cross on a mast; buttressed sides with single lancets, a low chancel and gabled side wings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/r4/r4k/sacred_heart_cathedral_broken_hill/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/1418574125",
+    "https://commons.wikimedia.org/wiki/File:BrokenHillRomanCatholicCathedral.JPG",
+    "https://commons.wikimedia.org/wiki/File:BrokenHillRomanCatholicCathedral1.JPG",
+    "https://commons.wikimedia.org/wiki/File:BrokenHillCathedral.JPG",
+    "https://commons.wikimedia.org/wiki/File:BrokenHillCathedral_Interior.JPG",
+    "https://qualla.com/sacred-heart-cathedral-broken-hill/"
+  ],
+  "dimensions": [
+    {
+      "fact": "About 38 m long with tower and chancel, nave 15 m wide; mapped",
+      "source": "https://www.openstreetmap.org/way/1418574125"
+    },
+    {
+      "fact": "Nave ridge 17.3 m, front gable 18 m and eaves 9 m above the ground at the front of the model; fitted in three photographs with the mapped plan for scale",
+      "source": "https://commons.wikimedia.org/wiki/File:BrokenHillCathedral.JPG"
+    },
+    {
+      "fact": "Tower 5.5 m wide, its battlements 20.2 m and the top of its metal cross 28.7 m above the same ground; fitted in three photographs",
+      "source": "https://commons.wikimedia.org/wiki/File:BrokenHillRomanCatholicCathedral.JPG"
+    },
+    {
+      "fact": "Seven bays of about 4.2 m; counted on the street side, windows and buttresses measured in the fitted photographs",
+      "source": "https://commons.wikimedia.org/wiki/File:BrokenHillCathedral.JPG"
+    },
+    {
+      "fact": "Foundation stone 6 December 1903, opened 2 July 1905, architect W. T. Knox",
+      "source": "https://en.wikipedia.org/?curid=71624197"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 324.94,
+    "anchor": [
+      141.4590711,
+      -31.9533301
+    ],
+    "heading": 0.617847,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the elevation tile's height at the anchor and at the street corner before the church. The photographs show the ground rising about 3 m from the front to the back along Sulphide Street; the grades give the back of the plot the height the tiles have on the street beside it (326 m). All walls go down to -2.7.",
+    "bounds": [
+      141.4588272,
+      -31.95353,
+      141.4592589,
+      -31.953072
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.8,
+          18.2
+        ],
+        [
+          -12.8,
+          10.4
+        ],
+        [
+          -8.8,
+          10.4
+        ],
+        [
+          -8.8,
+          -8.6
+        ],
+        [
+          -12.2,
+          -8.6
+        ],
+        [
+          -12.2,
+          -22.6
+        ],
+        [
+          17.8,
+          -22.6
+        ],
+        [
+          17.8,
+          3.2
+        ],
+        [
+          9.4,
+          3.2
+        ],
+        [
+          9.4,
+          17.4
+        ],
+        [
+          5.2,
+          17.4
+        ],
+        [
+          5.2,
+          21.8
+        ],
+        [
+          -3.6,
+          21.8
+        ],
+        [
+          -3.6,
+          18.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Mapped outline of the cathedral with its tower, widened to the street-side wing, the lobby, the porch steps and the annexe that the photographs show. No other mapped building stands inside."
+    },
+    "source": "https://www.openstreetmap.org/way/1418574125",
+    "notes": "Entrance gable towards Lane Street (south-east), tower at the corner with Sulphide Street, as in the mapped outline. The photographs give a length of about 38.5 m from the tower's front to the back; the mapped outline has 38.1 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/r4/r4k/sacred_heart_cathedral_broken_hill/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_basalt",
+        "roughness": 0.92
+      },
+      "iron": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.7
+      },
+      "dress": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "dark": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.7
+          },
+          "dress": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.7
+          },
+          "dress": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.7
+          },
+          "dress": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "street-corner",
+      "position": [
+        -52,
+        1.6,
+        57
+      ],
+      "lookAt": [
+        -4,
+        10,
+        8
+      ],
+      "fov": 32
+    },
+    {
+      "name": "entrance-side",
+      "position": [
+        25,
+        1.4,
+        49
+      ],
+      "lookAt": [
+        2.5,
+        10.5,
+        8
+      ],
+      "fov": 40
+    },
+    {
+      "name": "sulphide-street",
+      "position": [
+        -48,
+        1.6,
+        30
+      ],
+      "lookAt": [
+        -6,
+        8.6,
+        2
+      ],
+      "fov": 37
+    },
+    {
+      "name": "front-low",
+      "position": [
+        2,
+        1.2,
+        42
+      ],
+      "lookAt": [
+        -1,
+        10.5,
+        14
+      ],
+      "fov": 58
+    },
+    {
+      "name": "porch-close",
+      "position": [
+        13,
+        2.2,
+        31
+      ],
+      "lookAt": [
+        1,
+        5.6,
+        16
+      ],
+      "fov": 42
+    },
+    {
+      "name": "tower-top",
+      "position": [
+        -28,
+        16,
+        38
+      ],
+      "lookAt": [
+        -8.3,
+        18.5,
+        14
+      ],
+      "fov": 30
+    },
+    {
+      "name": "back-air",
+      "position": [
+        36,
+        28,
+        -52
+      ],
+      "lookAt": [
+        2,
+        7,
+        -4
+      ],
+      "fov": 38
+    },
+    {
+      "name": "air",
+      "position": [
+        -46,
+        42,
+        44
+      ],
+      "lookAt": [
+        0,
+        6,
+        -2
+      ],
+      "fov": 36
+    }
+  ],
+  "limitations": [
+    "Only three open photographs of the outside were found, all from the street. The rear wall, the back of the wings and the far side behind the annexe are plain estimates; the three lights in the chancel's end wall follow the interior photograph.",
+    "The real ground falls about 3 m from the back to the front; the published elevation falls the other way. The model has two terraces about 1 m apart, so the front stands up to 1.5 m lower over the ground than in the photographs and the back about 1 m higher.",
+    "The stone and iron fence on the street, the fence's gates and the parish notice board are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.3503999710083,
+      -2.691999912261963,
+      -22.607200622558594
+    ],
+    "max": [
+      17.27519989013672,
+      28.700000762939453,
+      21.3799991607666
+    ]
+  },
+  "size": [
+    29.62559986114502,
+    31.392000675201416,
+    43.987199783325195
+  ],
+  "mesh": {
+    "triangles": 19228,
+    "vertices": 38220,
+    "materials": 6,
+    "bytes": 1610112,
+    "sha256": "sha256:1f007db7fba4ed16c18a5cc80f16f0808d284daee54c64686067c06d59ead2f3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

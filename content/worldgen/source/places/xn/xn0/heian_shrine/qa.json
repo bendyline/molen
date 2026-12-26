@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.heian_shrine",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:d9628b4b3c695ad9a0ffa9ff18a0376eb0dd8bf8a7555ca54355dae2e031adab",
+  "sourceHash": "sha256:0a8c758f9f5f6d6826656986dcbf3dd6f114747db44c0783cefba8d7bada26f4",
+  "runtimeHash": "sha256:38a9cdf3a5fd449e893596d5c34f184a1890f660c7a6e56eaf518333ddb07e97",
+  "captureReportHash": "sha256:941a2b696fd5aef8377c4e8482ecb72c7ee32cba2a3cb450a87bdaab4ee9d100",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/approach-from-the-air.png",
+      "shots/corner-tower.png",
+      "shots/court.png",
+      "shots/daigokuden.png",
+      "shots/great-torii.png",
+      "shots/otenmon.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with Commons photographs of the Otenmon, the Daigokuden, the great torii, the water pavilion and two wide panoramas of the court. The gate's five bays, open middle, two roofs and side passages agree, as do the hall's posts, steps and gilt ridge ends, the corner towers with their five turrets, and the red balustrade between the two courts. The bracket sets under the eaves of the towers are simplified, and the hall behind the Daigokuden is known from above only. The undersides of the gable boards, which let thin lines of sky through before, are closed.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=heian_shrine --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/court.png",
+      "medium-fi/otenmon.png",
+      "medium-fi/air.png"
+    ],
+    "notes": "At street distance the green roofs, red frames and white panels read clearly at noon and in late light, on high and economy settings. At block distance the court, side halls and towers stay distinct. The four levels keep one outline; at the skyline level the walls turn to a single warm red mixed from posts and panels.",
+    "captureReportHash": "sha256:36156f437c77fcdc5863a949322ea292f8199a6d42a7cad286d075030be85c45",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=heian_shrine"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan follows the mapped outlines and the torii's published height is used for the torii. Heights of the gate, hall and towers are estimates scaled from photographs against mapped widths and post spacings. The inner halls, sanctuaries and the office wing are taken from the national orthophoto for plan and roof shape, with estimated heights, and are listed as such."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:1c447870c9df387bfbe7f80e422302d1b62f1df904443b399a7bb719e75a0831",
+    "notes": [
+      "The plan covers 43 mapped outlines and faces south towards the torii on the avenue, as mapped.",
+      "The place check reports ok: 1 square metre of bare ground, no bare footings, and one annex of 1,784 square metres that touches the model by 3 percent and stays the map's."
+    ]
+  }
+}

@@ -42,8 +42,9 @@ models are still imported by the build. Prefer a generator for anything new.
 There is no lock file. The bundle's release name, `assets-<16 hex>`, hashes what builds it:
 `asset-build.json`, every generator script with the relative modules it imports, the authored
 masters and the source data `asset-build.json` declares, less its `inputs.exclude` names: documents,
-review records and `*.test.mjs` files (`scripts/asset-inputs.mjs`). Outputs are
-not inputs, so every machine computes the same name. `node scripts/asset-packs.mjs key --explain`
+review records, the lists derived from them and `*.test.mjs` files (`scripts/asset-inputs.mjs`). A
+model must therefore never depend on a file with one of those names. Outputs are not inputs, so
+every machine computes the same name. `node scripts/asset-packs.mjs key --explain`
 prints the name and the inputs that differ from the installed bundle. Engine code under
 `packages/` is not an input; bump `inputs.version` in `asset-build.json` when an engine change
 should rebuild the assets. The exception is a generator that carves engine code into its models and
@@ -250,6 +251,8 @@ invalidate their job. Successful jobs survive a failed sibling, so retrying resu
 Existing batch generators remain one cache unit; imports are cached per model. A record whose
 job was stopped is kept as stale: never reused, but its after-import outputs stay in place for the
 job to verify, so the landmark LODs reuse their unchanged levels instead of rebuilding them all.
+A generator that opens `structure-index.json` only to find its own model's folder does not depend on
+the list, so adding a place does not rerun it (`scripts/asset-lookups.mjs`).
 
 Local builds use file size, modification/change timestamps and file identity as a fast hint,
 reusing saved content hashes when those are unchanged. A changed hint triggers hashing; merely

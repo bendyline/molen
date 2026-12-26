@@ -9,12 +9,33 @@ const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../..');
 const path = resolve(root, 'content/worldgen/source/authoring-index.json');
 const previous = await readOptionalJson(path);
 const previousRecipes = new Map(previous?.entries.map((entry) => [entry.assetId, entry.recipes]));
+const known = knownSourceEntries().filter((e) => e.hasModel);
+const keysOf = (entry) => [entry.key, entry.candidateId, entry.assetId].filter(Boolean);
+const wanted = new Set(known.flatMap(keysOf));
 const text = new Map();
+/**
+ * Which files name each key as 'key', "key", `key` or | key |. A file is split at each delimiter
+ * once, when it is first read: searching every file for every model took minutes.
+ */
+const named = new Map();
+function addText(path, source) {
+  if (text.has(path)) return;
+  text.set(path, source);
+  const note = (key) => {
+    if (!wanted.has(key)) return;
+    if (!named.has(key)) named.set(key, new Set());
+    named.get(key).add(path);
+  };
+  for (const quote of ["'", '"', '`'])
+    for (const piece of source.split(quote).slice(1, -1)) note(piece);
+  for (const cell of source.split('|').slice(1, -1))
+    if (cell.length > 2 && cell.startsWith(' ') && cell.endsWith(' ')) note(cell.slice(1, -1));
+}
 async function dependencies(path, found = new Set()) {
   if (found.has(path)) return found;
   found.add(path);
   const source = text.get(path) ?? (await readFile(resolve(root, path), 'utf8'));
-  text.set(path, source);
+  addText(path, source);
   for (const match of source.matchAll(/(?:from\s*|import\s*)['"]([.][^'"]+\.mjs)['"]/g)) {
     const child = relative(root, resolve(root, dirname(path), match[1])).replaceAll('\\', '/');
     if (!child.includes('/dist/')) await dependencies(child, found);
@@ -27,27 +48,17 @@ for (const job of plan.generators.filter((j) => j.id.startsWith('worldgen-'))) {
   const files = [...(await dependencies(job.command[1]))];
   if (job.id === 'worldgen-structure-catalog') {
     const brief = 'examples/world-explorer/STRUCTURE-EXPANSION-PLAN.md';
-    text.set(brief, await readFile(resolve(root, brief), 'utf8'));
+    addText(brief, await readFile(resolve(root, brief), 'utf8'));
     files.push(brief);
   }
   jobs.push({ ...job, dependencies: files });
 }
 
 const entries = [];
-for (const entry of knownSourceEntries().filter((e) => e.hasModel)) {
+for (const entry of known) {
   const dir = resolve(root, entry.sourcePath);
   const source = JSON.parse(await readFile(resolve(dir, 'source.json'), 'utf8'));
-  const keys = new Set([entry.key, entry.candidateId, entry.assetId].filter(Boolean));
-  const references = [...keys].flatMap((key) => [
-    `'${key}'`,
-    `"${key}"`,
-    `\`${key}\``,
-    `| ${key} |`,
-  ]);
-  const recipes = new Set();
-  for (const [path, body] of text) {
-    if (references.some((reference) => body.includes(reference))) recipes.add(path);
-  }
+  const recipes = new Set(keysOf(entry).flatMap((key) => [...(named.get(key) ?? [])]));
   const spec = JSON.parse(await readFile(resolve(dir, 'spec.json'), 'utf8'));
   for (const definition of [spec.runtimeLodOverlay, spec.sourceGeometry].filter(Boolean)) {
     const module = definition.module;

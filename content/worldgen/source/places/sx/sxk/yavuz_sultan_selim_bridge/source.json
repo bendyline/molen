@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yavuz_sultan_selim_bridge",
+  "kind": "static-structure",
+  "title": "Yavuz Sultan Selim Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yavuz_sultan_selim_bridge",
+        "output": "assets/places/sx/sxk/yavuz_sultan_selim_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0386505e0fe393c83fabc5a0216ef4e7b9fcdfa1f7172806de7ed2a4ad210c8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yavuz_sultan_selim_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

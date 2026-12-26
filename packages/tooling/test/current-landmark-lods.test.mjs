@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve, sep } from 'node:path';
+import { basename, join, resolve, sep } from 'node:path';
 import { afterEach, expect, it } from 'vitest';
 import { currentLandmarkLods } from '../scripts/current-landmark-lods.mjs';
 
@@ -79,4 +79,22 @@ it('cannot recover missing or changed derivative bytes from report metadata', as
   await writeFile(path, JSON.stringify(data));
   await writeFile(join(directory, 'model.street.glb'), 'changed');
   expect(await currentLandmarkLods(path, 'current recipe', previous)).toBeUndefined();
+});
+it('asks the given hash of every file, and still refuses one that differs', async () => {
+  const { path, data } = await fixture();
+  const asked = [];
+  const known = new Map([
+    ['model.glb', data.hash],
+    ...data.runtimeLods.levels.map((level) => [level.file, level.hash]),
+  ]);
+  const hashFile = async (file) => {
+    asked.push(basename(file));
+    return known.get(basename(file));
+  };
+  expect(await currentLandmarkLods(path, 'current recipe', undefined, hashFile)).toEqual(
+    data.runtimeLods,
+  );
+  expect(asked.sort()).toEqual([...known.keys()].sort());
+  known.set('model.street.glb', hash('other bytes'));
+  expect(await currentLandmarkLods(path, 'current recipe', undefined, hashFile)).toBeUndefined();
 });

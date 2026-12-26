@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_museum_of_iran",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:52a90a282d18e8409323d89a53b77d943f4e44cf6e20c6f896c20f72ab904ab5",
+  "sourceHash": "sha256:6d34774a2e2c4a40fe6c9d2c9a3548dc19252d7210d961e0fde0592f3eff1afd",
+  "runtimeHash": "sha256:ba90e0383508670c1099c0145b8e5096dca47b52af92aa6c5b25f38335e32b5e",
+  "captureReportHash": "sha256:b9b34f26b427d04edc12bef4749f41d01ad5d345a3c2fc62f84dd4cf4b87a3d0",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/back-north.png",
+      "shots/from-the-air.png",
+      "shots/from-the-corner.png",
+      "shots/great-arch.png",
+      "shots/half-columns.png",
+      "shots/long-side.png",
+      "shots/whole-front.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the five exterior photographs that the facts name, since the numbered set shows only exhibits and rooms. The screen with its great stepped arch, header bricks along its edge, pairs of toothed half columns, tall latticed windows in the corners, pale stone foot and steps, and the two pavilions with two storeys of round-headed windows agree in number and proportion. The review changed the brick from orange-red to a light brown-pink and made the teeth of the half columns finer. Weaker: brick patterns under the windows are reduced, and the street fence, trees and hanging lamp are left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=national_museum_of_iran --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/back-north.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-corner.png",
+      "medium-fi/great-arch.png",
+      "medium-fi/half-columns.png",
+      "medium-fi/long-side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/whole-front.png"
+    ],
+    "notes": "The arch, half columns and latticed windows read clearly at street distance; the back of the arch is dark at noon, as in the photographs. At block and skyline distance the long low block with two courts and the one large arch between pavilions identifies it through all levels. The long sides keep their rhythm of windows and flat pilasters.",
+    "captureReportHash": "sha256:07c2f5dc67efb181f68658c9142be69fab746453cb472b90a38b0b6eea88ed4c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=national_museum_of_iran"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan is the mapped outline made symmetrical, and heights are scaled from a nearly frontal photograph against its width, with a second reading given beside them. The number of bays on the long sides and the depth of the arch are stated as worked out. North arms, courts and roof were not seen and are said to be estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:af4069e4265e01a036cb8fdaf3556de1428eeabca1887b35cc8d0a51c1364806",
+    "notes": [
+      "The building lies on its mapped outline beside the tree-lined street, with the arch looking south to the crossing road and the museum of the Islamic era standing separate to the east.",
+      "The place check is ok: one building cleared, four neighbours of unknown height left, the nearest 2 m from the north end, ground 0.2 m under the paving, bared footing 0 m.",
+      "The World pictures seen are from before the refit; the brick was redder there and nothing else of the placement changed."
+    ]
+  }
+}

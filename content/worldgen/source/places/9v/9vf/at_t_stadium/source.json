@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.at_t_stadium",
+  "kind": "static-structure",
+  "title": "AT&T Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.at_t_stadium",
+        "output": "assets/places/9v/9vf/at_t_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fb7ed00eeeef632588677b1b0084cdcff84b74b05f0f34fac5c85520760de7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "at_t_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.monument_to_party_founding",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:47f61604a565481d5928bf4809ad0e5087456f529370e47d2582e863a3e2eb07",
+  "sourceHash": "sha256:b1e1fa4ae72b651fde696d801ef2e2def4ed729b7001657f9b26907c64cebd96",
+  "runtimeHash": "sha256:f8cf7309cfae992d2ecd4ff6a4ed49981bb86957c7a17e66d37dcc500c1e0182",
+  "captureReportHash": "sha256:455cf9c113010de138b1c6a11a146be928e7d7e0db4c1815564558277490e20b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/fists.png",
+      "shots/front.png",
+      "shots/inside.png",
+      "shots/plaza.png",
+      "shots/river.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the front photographs from the plaza, the steep views from inside the ring and the photographs of the three reliefs. The hammer on the left, the sickle on the right and the brush behind, the fists with their four fingers and the thumb, the flared forearms with a seam at the wrist, the ring with its gold inscription and the three flights of steps between splayed cheeks agree in shape and proportion. After a correction the forearms run down into their blocks without a gap, and the reliefs show 7, 13 and 15 figures at the places and sizes of the photographs. Weaker points: the figures have no faces or dress, the words on the third relief are missing, and the granite is cleaner than the weathered stone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=monument_to_party_founding --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/fists.png",
+      "medium-fi/front.png",
+      "medium-fi/inside.png",
+      "medium-fi/plaza.png",
+      "medium-fi/river.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The three tools over the ring keep their outline at every level; the joints of the blocks and the reliefs appear only close by. Nothing floats, flickers or opens.",
+    "captureReportHash": "sha256:9a460b9a63ba35dd96a7a9a9055ccfa1da6b433e06b36a474c0b6451d3c742a5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=monument_to_party_founding"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 50 m, the ring of 42 m, its 216 slabs and the foundation of 70 m are published. The proportions come from photographs solved together; the size lies between the mapped ring, which is 2 % larger, and the published height, as the facts say. The back was not seen, and its steps are drawn like the front ones."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:4b54306236bb716fd91f5a84f5dd1789569706c4522ea3bd8bb4591db7593bef",
+    "notes": [
+      "The ring lies on the mapped ring and the front looks over the plaza toward the river, between the hammer and the sickle.",
+      "The place check found it clear, with nothing left bare and no bared footing; the ground is levelled at 20.9 m because the elevation tiles vary by 5 m under the ring."
+    ]
+  }
+}

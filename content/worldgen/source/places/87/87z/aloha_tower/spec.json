@@ -1,0 +1,366 @@
+{
+  "id": "aloha_tower",
+  "planId": "aloha_tower",
+  "title": "Aloha Tower",
+  "assetId": "molen.worldgen.structure.aloha_tower",
+  "wikidataId": "Q448450",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.8660116,
+    "latitude": 21.3070599
+  },
+  "visualBrief": "Honolulu Harbor's welcome of 1926: a pale concrete shaft on a broad base with a great arch on each side, three columns of windows between corner piers, a clock and the word ALOHA on all four faces, round-headed piers round an octagonal roof, and a copper gallery under a signal mast.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87z/aloha_tower/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/21.30706/-157.86601",
+    "https://en.wikipedia.org/wiki/Aloha_Tower",
+    "https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aloha_Tower_from_Sand_Island_(11007879065).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aloha_Tower_(closeup),_Honolulu.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aloha_Tower_821.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aloha_Tower_43.jpg",
+    "https://qualla.com/aloha-tower/"
+  ],
+  "dimensions": [
+    {
+      "fact": "184 feet (56 m) to the top of the gallery and a 40-foot (12 m) flagpole above it; ten storeys",
+      "source": "https://en.wikipedia.org/wiki/Aloha_Tower"
+    },
+    {
+      "fact": "Plan of the base 12.8 m by 12.1 m, mapped height 56 m",
+      "source": "https://www.openstreetmap.org/#map=19/21.30706/-157.86601"
+    },
+    {
+      "fact": "Roof of the base 11.3 m, clock centres 38 m, balcony 40.7 m and heads of the corner piers 49.4 m, scaled from the published height",
+      "source": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_from_Sand_Island_(11007879065).jpg"
+    },
+    {
+      "fact": "Shaft about 9.1 m wide, great arches about 5.5 m clear, scaled by the mapped width of the base",
+      "source": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0.99,
+    "anchor": [
+      -157.8660116,
+      21.3070599
+    ],
+    "heading": 0.473356,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the plaza at the height of the ground tiles; the walls go down 1.2 m below it.",
+    "bounds": [
+      -157.8660994,
+      21.3069797,
+      -157.8659238,
+      21.3071401
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -6.9,
+          -6.5
+        ],
+        [
+          6.9,
+          -6.5
+        ],
+        [
+          6.9,
+          6.5
+        ],
+        [
+          -6.9,
+          6.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped tower, which the model replaces; the marketplace beside it stays."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/21.30706/-157.86601",
+    "notes": "Origin in the middle of the mapped tower, square to its walls."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87z/aloha_tower/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "palm-walk",
+      "position": [
+        3,
+        2,
+        62
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "across-the-harbour",
+      "position": [
+        -150,
+        14,
+        95
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 26
+    },
+    {
+      "name": "base",
+      "position": [
+        13,
+        2,
+        19
+      ],
+      "lookAt": [
+        0,
+        6,
+        3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "crown",
+      "position": [
+        17,
+        44,
+        25
+      ],
+      "lookAt": [
+        0,
+        47,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "air",
+      "position": [
+        -60,
+        72,
+        -62
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "The clocks show one fixed time.",
+    "Stays of the mast and the lamps of the marketplace are left out.",
+    "The interior of the passage is plain; its mosaic floor is not modelled.",
+    "The marketplace buildings round the tower are the map's."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.03000020980835,
+      -1.2000000476837158,
+      -7.03000020980835
+    ],
+    "max": [
+      7.03000020980835,
+      68.19999694824219,
+      7.03000020980835
+    ]
+  },
+  "size": [
+    14.0600004196167,
+    69.3999969959259,
+    14.0600004196167
+  ],
+  "mesh": {
+    "triangles": 9374,
+    "vertices": 18404,
+    "materials": 6,
+    "bytes": 778652,
+    "sha256": "sha256:83126565909bc48f3ffbcae193892e96aef63addfcabcd903ebd6cafd6756b58"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

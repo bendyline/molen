@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponte_25_de_abril",
+  "kind": "static-structure",
+  "title": "25 de Abril Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponte_25_de_abril",
+        "output": "assets/places/ey/eyc/ponte_25_de_abril/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9af41e0b712ec2f2a79e8788e434716ca482733aa45806f49f49ae8123719099"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ponte_25_de_abril",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

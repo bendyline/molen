@@ -1,0 +1,405 @@
+{
+  "id": "at_t_stadium",
+  "planId": "at_t_stadium",
+  "title": "AT&T Stadium",
+  "assetId": "molen.worldgen.structure.at_t_stadium",
+  "wikidataId": "Q838284",
+  "category": "stadium",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -97.09287,
+    "latitude": 32.74774
+  },
+  "visualBrief": "The domed football stadium of Arlington, Texas, by HKS, opened in 2009. Two steel arches carry a white dome from end to end and come down through the open air as latticed trusses onto concrete feet outside; the walls lean outward in bands of glass, and tall glass doors close both ends.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9vf/at_t_stadium/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/AT%26T_Stadium",
+    "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium_Aerial.jpeg",
+    "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium_roof_closed_2022-08-24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_1_(AT%26T_Stadium).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_2_(AT%26T_Stadium).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_4_(AT%26T_Stadium).jpg",
+    "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium,_home_of_the_Dallas_Cowboys_National_Football_League_team_in_Arlington,_Texas_LCCN2015630685.tif",
+    "https://commons.wikimedia.org/wiki/File:Cowboys_Stadium,_a_domed_stadium_with_a_retractable_roof_in_Arlington,_Texas_LCCN2013650777.tif",
+    "https://commons.wikimedia.org/wiki/File:Cowboys_Stadium_April_10_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dallas_Stadium_Support.JPG",
+    "https://commons.wikimedia.org/wiki/File:Outside_North_End_Zone_(10143490583).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cowboysstadium_js.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the plaza (174.1 m above sea level): crown of the fixed dome 78.9 m, sliding panels 4.6 m above the dome, top of the leaning walls 30.4 m, stone slabs 35.3 m; the plaza lies 4 m lower on the north",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Building 319 m by 244 m; feet of the arches 403 m apart from outside to outside",
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "fact": "Two arches nearly 300 feet high span the length of the dome and stand on the ground at each end",
+      "source": "https://en.wikipedia.org/wiki/AT%26T_Stadium"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 172.3,
+    "anchor": [
+      -97.09287,
+      32.74774
+    ],
+    "heading": 0.367392,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -97.0950297,
+      32.7466146,
+      -97.0906474,
+      32.7490728
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          213,
+          8.2
+        ],
+        [
+          209,
+          36.3
+        ],
+        [
+          208.2,
+          37.5
+        ],
+        [
+          141.1,
+          80.6
+        ],
+        [
+          96.1,
+          101.1
+        ],
+        [
+          74,
+          107.6
+        ],
+        [
+          24.1,
+          114.8
+        ],
+        [
+          -25.6,
+          114.8
+        ],
+        [
+          -58.8,
+          110
+        ],
+        [
+          -73.3,
+          105.8
+        ],
+        [
+          -124.9,
+          82.2
+        ],
+        [
+          -195.2,
+          37
+        ],
+        [
+          -195.9,
+          36.1
+        ],
+        [
+          -198.5,
+          18.4
+        ],
+        [
+          -198.5,
+          -34.3
+        ],
+        [
+          -195.5,
+          -55
+        ],
+        [
+          -194.8,
+          -56.2
+        ],
+        [
+          -127.2,
+          -99.6
+        ],
+        [
+          -81.9,
+          -120.3
+        ],
+        [
+          -62.4,
+          -126
+        ],
+        [
+          -14.9,
+          -132.8
+        ],
+        [
+          47.9,
+          -132.8
+        ],
+        [
+          75,
+          -128.9
+        ],
+        [
+          85,
+          -126
+        ],
+        [
+          141.4,
+          -100.2
+        ],
+        [
+          208.4,
+          -57.2
+        ],
+        [
+          209.2,
+          -56
+        ],
+        [
+          213,
+          -29.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "X runs along the field and the arches; +X looks east-north-east, -Z north-north-west. Y = 0 is the plaza."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9v/9vf/at_t_stadium/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.72
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.22
+      }
+    },
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        },
+        "errorMeters": 1.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-end",
+      "position": [
+        330,
+        20,
+        60
+      ],
+      "lookAt": [
+        120,
+        22,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        260,
+        150,
+        260
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-side",
+      "position": [
+        0,
+        12,
+        300
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "arch-foot",
+      "position": [
+        235,
+        6,
+        70
+      ],
+      "lookAt": [
+        170,
+        18,
+        20
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The roof is drawn closed and the inside is not drawn; the glass is dark.",
+    "Lettering, the mark on the roof, flags, screens, tents and gates are left out.",
+    "The lean of the glass walls and the members of the trusses are read from photographs.",
+    "The ground is levelled round the building; the real plaza lies about four metres lower on the north side."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -195.39999389648438,
+      -7,
+      -131.0398712158203
+    ],
+    "max": [
+      209.39999389648438,
+      84.4000015258789,
+      112.03986358642578
+    ]
+  },
+  "size": [
+    404.79998779296875,
+    91.4000015258789,
+    243.0797348022461
+  ],
+  "mesh": {
+    "triangles": 8392,
+    "vertices": 17702,
+    "materials": 4,
+    "bytes": 740752,
+    "sha256": "sha256:1fb7ed00eeeef632588677b1b0084cdcff84b74b05f0f34fac5c85520760de7c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

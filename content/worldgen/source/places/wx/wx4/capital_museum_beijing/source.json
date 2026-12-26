@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.capital_museum_beijing",
+  "kind": "static-structure",
+  "title": "Capital Museum, Beijing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.capital_museum_beijing",
+        "output": "assets/places/wx/wx4/capital_museum_beijing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8204632900d6560d605bef08f72d1ceac3a53f116cf26a2ea4c376036ffac62d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "capital_museum_beijing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

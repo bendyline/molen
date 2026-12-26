@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gemini_observatory",
+  "kind": "static-structure",
+  "title": "Gemini Observatory (Gemini North)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gemini_observatory",
+        "output": "assets/places/8e/8e9/gemini_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1df4704053de2ec3433d792a415453b3ce72384e14559315f893139270171c64"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gemini_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

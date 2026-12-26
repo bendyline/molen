@@ -42,12 +42,15 @@ values are offered under CC BY-SA 4.0, not MIT:
 ## Architectural styles by place
 
 `regional.catalog.json` says which building styles stand in which cities, and in what proportion.
-The styles and the choice of them are Molen's own estimates. Four sources went into the rest:
+The styles and the choice of them are Molen's own estimates. Five sources went into the rest:
 
 - **OpenStreetMap**: © OpenStreetMap contributors, ODbL 1.0
   (https://www.openstreetmap.org/copyright): the positions of most listed cities.
 - **GeoNames** (https://www.geonames.org), CC BY 4.0: the populations that set how far a city's
   streets and its centre reach. Changes: turned into radii by a rule of Molen's.
+- **Basisregistratie Adressen en Gebouwen (BAG)**, buildings by year of construction in the old
+  centres of fourteen Dutch towns, Kadaster via PDOK, CC0 1.0
+  (https://service.pdok.nl/lv/bag/wfs/v2_0). Read 24 December 2026.
 - **Eurostat**, 2021 census, dwellings by period of construction (`cens_21dwop_r3`), © European
   Union, CC BY 4.0: the ages of buildings in 32 European entries. Changes: grouped into four periods.
 - **United States Census Bureau**, American Community Survey 2018-2022, table B25034 (public

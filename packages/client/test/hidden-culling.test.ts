@@ -295,6 +295,31 @@ describe('HiddenCulling', () => {
     expect(culling.info).toMatchObject({ draws: 5, hidden: 1, triangles: 12, drawn: 1 });
   });
 
+  it('keeps what says it is never to be culled, by bounds without end', () => {
+    const { group } = setting([block(-20, -30, 20, -20, 15)]);
+    const material = new THREE.MeshBasicMaterial();
+    const endless = () =>
+      new THREE.Sphere(new THREE.Vector3(200, 0, -90), Number.POSITIVE_INFINITY);
+    const carriers = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 2), material, 1);
+    carriers.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, 2, -5));
+    const single = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), material);
+    // Turned, so the view looks along no axis: then every term of the sums is endless.
+    for (const to of [
+      [0, 1.7, -10],
+      [6, 1, -10],
+      [-6, 4, -10],
+    ] as [number, number, number][]) {
+      const culling = pass(camera([0, 1.7, 0], to), group);
+      const items = [item(carriers), item(single)];
+      carriers.boundingSphere = endless();
+      single.geometry.boundingSphere = endless();
+      const list = listOf([...items]);
+      culling.leaveOut(list as never);
+      expect(culling.info.drawn).toBeGreaterThan(0);
+      expect(list.opaque).toEqual(items);
+    }
+  });
+
   it('draws only the parts of a large mesh in sight', () => {
     const { group } = setting([block(-60, -30, 20, -20, 15)]);
     const lens = camera([0, 1.7, 0], [0, 1.7, -10]);

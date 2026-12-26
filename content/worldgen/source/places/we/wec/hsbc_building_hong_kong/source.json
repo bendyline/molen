@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hsbc_building_hong_kong",
+  "kind": "static-structure",
+  "title": "HSBC Building, Hong Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hsbc_building_hong_kong",
+        "output": "assets/places/we/wec/hsbc_building_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a6b49023d8a5964fbeef230a7bbde686d42c4a4d00daecdbc61ba1ed8c97eee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hsbc_building_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

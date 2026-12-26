@@ -895,8 +895,9 @@ export class HiddenCulling {
         : geometry;
       const box = bounds.boundingBox;
       const sphere = bounds.boundingSphere;
-      // Three culls by the sphere, so that is what an owner widens for parts that move.
-      if (sphere === null || sphere.radius < 0) {
+      // Three culls by the sphere, so that is what an owner widens for parts that move: without
+      // end, for what is never to be culled (sums of infinities would put it out of view).
+      if (sphere === null || !(sphere.radius >= 0 && sphere.radius < Number.POSITIVE_INFINITY)) {
         kept.push(item);
         continue;
       }

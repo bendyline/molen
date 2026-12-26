@@ -1,0 +1,385 @@
+{
+  "id": "dwarkadhish_temple",
+  "planId": "dwarkadhish_temple",
+  "title": "Dwarkadhish Temple",
+  "assetId": "molen.worldgen.structure.dwarkadhish_temple",
+  "wikidataId": "Q1268294",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 68.96742,
+    "latitude": 22.237615
+  },
+  "visualBrief": "A tan limestone temple of the 16th century: a tall spire built of smaller spires nested one in front of another, with a stack of window bays up each side and a very long triangular flag at the top, and beside it an open many-storeyed hall under a low stepped roof covered in stone bells.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/te/tec/dwarkadhish_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/22.23762/68.96742",
+    "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+    "https://commons.wikimedia.org/wiki/File:Dwarkadheesh_temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:DwarkadeeshTemple.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dwarakadheesh_temple_in_Dwarka_-_Gujarat,_India_(5933545645).jpg",
+    "https://qualla.com/dwarkadhish-temple/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 29 m east to west and 23 m north to south; five storeys on 72 pillars",
+      "source": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple"
+    },
+    {
+      "fact": "Finial of the spire about 40 m above the street, crown at 37 m, foot of the spire at 26 m; dome of the hall 26 m; from cameras solved together on four photographs and scaled by the published plan",
+      "source": "https://commons.wikimedia.org/wiki/File:DwarkadeeshTemple.jpg"
+    },
+    {
+      "fact": "Outline of the temple precinct, about 1,250 square metres",
+      "source": "https://www.openstreetmap.org/#map=19/22.23762/68.96742"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15.4,
+    "anchor": [
+      68.96742,
+      22.237615
+    ],
+    "heading": 3.141593,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the level of the northern street, set by the site grade; walls go down 3 m.",
+    "bounds": [
+      68.9671386,
+      22.2374129,
+      68.9676665,
+      22.2378351
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -17,
+          4
+        ],
+        [
+          -17,
+          -5
+        ],
+        [
+          -25.4,
+          -6.8
+        ],
+        [
+          -23,
+          -13.4
+        ],
+        [
+          -8.5,
+          -15.6
+        ],
+        [
+          -4.5,
+          -20.9
+        ],
+        [
+          4,
+          -22.5
+        ],
+        [
+          10.2,
+          -21.6
+        ],
+        [
+          16.5,
+          -9
+        ],
+        [
+          23.6,
+          -11
+        ],
+        [
+          28,
+          -3.4
+        ],
+        [
+          29,
+          4.4
+        ],
+        [
+          22.7,
+          8.2
+        ],
+        [
+          25.4,
+          13
+        ],
+        [
+          24.9,
+          20.4
+        ],
+        [
+          18.8,
+          24.5
+        ],
+        [
+          8.5,
+          24
+        ],
+        [
+          -6.5,
+          19
+        ],
+        [
+          -14.8,
+          9.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped precinct outline, which the model replaces with the temple, one shrine and the paved court."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/22.23762/68.96742",
+    "notes": "Origin in the middle of the main temple, front to the north where the pilgrims enter, tower at the east end. The map holds one outline for the whole precinct, so the tower and hall were set inside it by its eastern edge and the published plan."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/te/tec/dwarkadhish_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "cloth": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "cloth": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "cloth": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "cloth": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-northern-street",
+      "position": [
+        24,
+        9,
+        62
+      ],
+      "lookAt": [
+        -1,
+        19,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "tower-from-the-north",
+      "position": [
+        -9,
+        3,
+        52
+      ],
+      "lookAt": [
+        -7.8,
+        21,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "hall-and-window-porch",
+      "position": [
+        14,
+        20,
+        31
+      ],
+      "lookAt": [
+        2,
+        19,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "from-the-south-west-in-the-air",
+      "position": [
+        48,
+        46,
+        -52
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "low-from-the-south",
+      "position": [
+        6,
+        3,
+        -50
+      ],
+      "lookAt": [
+        -2,
+        17,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "spire-close",
+      "position": [
+        -20,
+        33,
+        16
+      ],
+      "lookAt": [
+        -7.8,
+        31,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The published height of 78 m does not agree with the photographs, which give about 40 m at the published plan; the model follows the photographs.",
+    "The lower storeys, the south and west sides are hidden in the photographs and repeat what shows above the street wall on the north.",
+    "The spired shrine north-east of the tower is left out: its place falls on a building the map gives to a neighbour.",
+    "The gate and wall on the northern street and the smaller shrines of the court are not modelled; the court is a paved platform on the mapped outline.",
+    "Carving is reduced to rows of miniature spires, mouldings and stone bells."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.5,
+      -3,
+      -21.600000381469727
+    ],
+    "max": [
+      28,
+      47.80203628540039,
+      23.600000381469727
+    ]
+  },
+  "size": [
+    52.5,
+    50.80203628540039,
+    45.20000076293945
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 131556,
+    "materials": 4,
+    "bytes": 5506728,
+    "sha256": "sha256:3c1e6d58f569843ce5947dc5353828c35a8d8431d514680bc15d575c0cc43307"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

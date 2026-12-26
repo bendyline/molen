@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.childrens_peace_monument",
+  "kind": "static-structure",
+  "title": "Children's Peace Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.childrens_peace_monument",
+        "output": "assets/places/wy/wyn/childrens_peace_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aef7ac99a91200c7ee2719866e92182a44fa3d7ed7c78e15540e0e146433a64e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "childrens_peace_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

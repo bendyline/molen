@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dormition_cathedral_moscow",
+  "kind": "static-structure",
+  "title": "Dormition Cathedral, Moscow",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dormition_cathedral_moscow",
+        "output": "assets/places/uc/ucf/dormition_cathedral_moscow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe5f99155fb38815511b9ccc153ed97ce9d2f051428ede11cc7731273f5ba728"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dormition_cathedral_moscow",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

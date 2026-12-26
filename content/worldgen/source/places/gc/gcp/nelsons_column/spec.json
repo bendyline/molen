@@ -1,0 +1,368 @@
+{
+  "id": "nelsons_column",
+  "planId": "nelsons_column",
+  "title": "Nelson's Column",
+  "assetId": "molen.worldgen.structure.nelsons_column",
+  "wikidataId": "Q842089",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.1279315,
+    "latitude": 51.507757
+  },
+  "visualBrief": "Nelson's Column in Trafalgar Square, London: William Railton's fluted granite column of 1840-43 with its bronze Corinthian capital and E. H. Baily's statue of the admiral, 51.6 m high, on a stepped base with four bronze battle reliefs and Landseer's four couchant lions of 1867. The square round it is drawn too: the north terrace wall with balustrade and busts, the central stairs, the quarter-round corner flights, the side walls, the two fountains and the four corner plinths with George IV, Havelock and Napier.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/nelsons_column/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Columna_de_Nelson,_Plaza_de_Trafalgar,_Londres,_Inglaterra,_2014-08-07,_DD_020.JPG",
+    "https://commons.wikimedia.org/wiki/File:Top_of_Nelson's_Column.jpg",
+    "https://commons.wikimedia.org/wiki/File:2017_Trafalgar_Square_-_Nelson's_column.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fountain_in_Trafalgar_Square_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Nacional,_Londres,_Inglaterra,_2014-08-07,_DD_036.JPG",
+    "https://commons.wikimedia.org/wiki/File:Exterior_of_the_National_Gallery,_London.jpg",
+    "https://commons.wikimedia.org/wiki/File:Trafalgar_Square_from_the_London_Eye_-_geograph.org.uk_-_7444338.jpg",
+    "https://en.wikipedia.org/wiki/Nelson%27s_Column"
+  ],
+  "dimensions": [
+    {
+      "fact": "51.59 m (169 ft 3 in) from the bottom of the pedestal to the top of the hat (survey of 2006); statue about 5.2-5.5 m; column 98 ft (30 m)",
+      "source": "https://en.wikipedia.org/wiki/Nelson%27s_Column"
+    },
+    {
+      "fact": "Base 17 m square with diagonal arms to 12.7 m, steps at 1.7, 2.7 and 3.7 m, pedestal 5.2 m wide to 14 m",
+      "source": "footprint.json: mapped buildings 35184523009190, 35184525431302, 35184525431304, 35184525431306"
+    },
+    {
+      "fact": "Square 103 m wide, terrace wall 61 m north of the column, central stairs 26 m wide with 16 steps, pools 28 m across",
+      "source": "OpenStreetMap ways 297964859, 297964862, 150915471, 95782138, 150915494 (https://www.openstreetmap.org/way/297964859)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 9.3,
+    "anchor": [
+      -0.1279315,
+      51.507757
+    ],
+    "heading": 0.254818,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -0.1289504,
+      51.5075801,
+      -0.1271709,
+      51.5086076
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -54.5,
+          -8
+        ],
+        [
+          -47,
+          7
+        ],
+        [
+          -30,
+          12.5
+        ],
+        [
+          -13,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          30,
+          12.5
+        ],
+        [
+          47,
+          7
+        ],
+        [
+          54.5,
+          -8
+        ],
+        [
+          56.8,
+          -9
+        ],
+        [
+          56.8,
+          -62
+        ],
+        [
+          53.5,
+          -71
+        ],
+        [
+          46,
+          -76.5
+        ],
+        [
+          41,
+          -77.5
+        ],
+        [
+          41,
+          -87
+        ],
+        [
+          -41,
+          -87
+        ],
+        [
+          -41,
+          -77.5
+        ],
+        [
+          -46,
+          -76.5
+        ],
+        [
+          -53.5,
+          -71
+        ],
+        [
+          -56.8,
+          -62
+        ],
+        [
+          -56.8,
+          -9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35184376425828,
+      35184484059890,
+      35185627069427
+    ],
+    "source": "https://www.openstreetmap.org/way/150915494",
+    "notes": "The anchor is the axis of the column, the middle of the four mapped lions; the heading is that of the square. The floor of the square is graded level; the model brings the terrace slab, the stairs and the pavements outside the side walls, which cover the slope the grade leaves behind the walls."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcp/nelsons_column/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "water": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.15
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south",
+      "position": [
+        8,
+        14,
+        75
+      ],
+      "lookAt": [
+        0,
+        22,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "pedestal",
+      "position": [
+        24,
+        9,
+        28
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "statue",
+      "position": [
+        6,
+        48,
+        17
+      ],
+      "lookAt": [
+        0,
+        46,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northwest-above",
+      "position": [
+        -85,
+        45,
+        -115
+      ],
+      "lookAt": [
+        0,
+        6,
+        -35
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The published size of the reliefs (18 ft square) does not fit the mapped pedestal of 5.2 m; they are drawn 4.3 m square, as they appear in photographs.",
+    "The four reliefs share one simplified composition; statues, lions and fountain groups are simplified bronzes, the three generals' and the king's likenesses are not drawn.",
+    "The fourth plinth is drawn empty, since its works change; the statue of Charles I, the Beatty and Jellicoe inscriptions, railings, bollards on the terrace, toilets and seasonal installations are left out. No water jets.",
+    "The square is drawn symmetrical about the column; the mapped halves differ by up to 1 m.",
+    "The floor is drawn level at one height; it really falls slightly to the south. Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -55.70000076293945,
+      -1.2000000476837158,
+      -86
+    ],
+    "max": [
+      55.70000076293945,
+      51.619998931884766,
+      13.239999771118164
+    ]
+  },
+  "size": [
+    111.4000015258789,
+    52.81999897956848,
+    99.23999977111816
+  ],
+  "mesh": {
+    "triangles": 15992,
+    "vertices": 35518,
+    "materials": 4,
+    "bytes": 1473248,
+    "sha256": "sha256:841cf326c358b851d3301bb3077833f6bb2673873372ff99722655da4a592f11"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

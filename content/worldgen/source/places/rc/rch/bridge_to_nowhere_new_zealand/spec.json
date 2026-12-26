@@ -1,0 +1,366 @@
+{
+  "id": "bridge_to_nowhere_new_zealand",
+  "planId": "bridge_to_nowhere_new_zealand",
+  "title": "Bridge to Nowhere",
+  "assetId": "molen.worldgen.structure.bridge_to_nowhere_new_zealand",
+  "wikidataId": "Q913679",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.9723876,
+    "latitude": -39.2710559
+  },
+  "visualBrief": "A narrow road bridge of weathered grey concrete in dense bush: two slender arched ribs under the deck, square posts on their haunches, tall braced frames at their feet and a pierced balustrade that curves out at the ends. No road leads to it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/rc/rch/bridge_to_nowhere_new_zealand/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/198795853",
+    "https://www.openstreetmap.org/way/1006615828",
+    "https://en.wikipedia.org/wiki/Bridge_to_Nowhere_(New_Zealand)",
+    "https://commons.wikimedia.org/wiki/File:Bridge_to_Nowhere.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bridge_to_Nowhere_(25993837226).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bridge_to_Nowhere_(25430934253).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bridge_To_Nowhere.jpg",
+    "https://qualla.com/a/bridge-to-nowhere-new-zealand-wp"
+  ],
+  "dimensions": [
+    {
+      "fact": "Length 130 ft (39.6 m), 125 ft over the stream",
+      "source": "https://en.wikipedia.org/wiki/Bridge_to_Nowhere_(New_Zealand)"
+    },
+    {
+      "fact": "About 40 m long and about 36.6 m over the stream; the deck joins the crown of the arch and stands on posts on the haunches",
+      "source": "https://www.heritage.org.nz/list-details/7168/Listing"
+    },
+    {
+      "fact": "Bays of 10 ft (3.05 m): nine between the doubled posts over the arch and two on each approach, counted in two photographs; they give the published length",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge_to_Nowhere_(25993837226).jpg"
+    },
+    {
+      "fact": "Width 4.7 m over the balustrades, from the outline of the bridge on the map",
+      "source": "https://www.openstreetmap.org/way/1006615828"
+    },
+    {
+      "fact": "Shape of the arch, 7 m deep at its feet, and the levels of the braces, scaled from the height of the balustrade (1.05 m, from the bicycles)",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge_to_Nowhere.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 55.4,
+    "anchor": [
+      174.9723876,
+      -39.2710559
+    ],
+    "heading": 0.867269,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the stream, 36.6 m below the deck as published. The deck is set at 92 m, the height of the track in the ground tiles at its south-western end.",
+    "bounds": [
+      174.9710103,
+      -39.2720827,
+      174.9737649,
+      -39.2700291
+    ],
+    "replaceRoads": {
+      "length": 39.6,
+      "width": 5.4,
+      "outline": [
+        [
+          -19.8,
+          -2.7
+        ],
+        [
+          19.8,
+          -2.7
+        ],
+        [
+          19.8,
+          2.7
+        ],
+        [
+          -19.8,
+          2.7
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -19.8,
+          0
+        ],
+        [
+          19.8,
+          0
+        ]
+      ],
+      "deckHeights": [
+        36.6,
+        36.6
+      ],
+      "deckProfile": [
+        [
+          -19.8,
+          36.6,
+          0
+        ],
+        [
+          19.8,
+          36.6,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184570884685,
+        198795853
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/198795853",
+    "notes": "Origin in the middle of the mapped bridge, +X north-east along it. The coordinate of the story lies 38 m west of it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/rc/rch/bridge_to_nowhere_new_zealand/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "track",
+      "position": [
+        -21,
+        40.5,
+        22
+      ],
+      "lookAt": [
+        3,
+        34.8,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "arch",
+      "position": [
+        -8,
+        36,
+        21
+      ],
+      "lookAt": [
+        8,
+        33.4,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "deck",
+      "position": [
+        -19,
+        38.3,
+        0.3
+      ],
+      "lookAt": [
+        10,
+        37,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "above",
+      "position": [
+        -24,
+        48,
+        14
+      ],
+      "lookAt": [
+        2,
+        35.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "frame",
+      "position": [
+        7,
+        32,
+        9
+      ],
+      "lookAt": [
+        14.5,
+        33,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "side",
+      "position": [
+        0,
+        33,
+        46
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "end",
+      "position": [
+        30,
+        39,
+        7
+      ],
+      "lookAt": [
+        19,
+        36.5,
+        0
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Only one end of the bridge shows in the photographs; the other is drawn alike.",
+    "The lower ends of the frames and the footings are hidden by bush in all photographs and are an estimate.",
+    "The mapped line is 35 m long, the published length is 39.6 m; the model takes the published one about the same middle.",
+    "The ground tiles smooth the gorge and hold it about 20 m too far east. A bank carries the north-eastern end and the gorge is cut under the arch to the height of the valley floor in the tiles, 28 m below the deck instead of the published 36.6 m.",
+    "The height above sea level comes from the ground tiles at the track south-west of the bridge (90 to 94 m), not from a survey.",
+    "Bush that grows against the bridge is left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.54689598083496,
+      24.600000381469727,
+      -4.271434783935547
+    ],
+    "max": [
+      22.54689598083496,
+      37.779998779296875,
+      4.271434307098389
+    ]
+  },
+  "size": [
+    45.09379196166992,
+    13.179998397827148,
+    8.542869091033936
+  ],
+  "mesh": {
+    "triangles": 14820,
+    "vertices": 29640,
+    "materials": 3,
+    "bytes": 1247328,
+    "sha256": "sha256:7fa3fc1948eec746ed2f13bf48b05b968d81867e9586616b0ec77ca6772eeeb4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waikiki_natatorium_war_memorial",
+  "kind": "static-structure",
+  "title": "Waikiki Natatorium War Memorial",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waikiki_natatorium_war_memorial",
+        "output": "assets/places/87/87z/waikiki_natatorium_war_memorial/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c0131959471ce9eae06a7d462dbc81a0fb9f71309a73c5af023ed9bb8ea497e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waikiki_natatorium_war_memorial",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

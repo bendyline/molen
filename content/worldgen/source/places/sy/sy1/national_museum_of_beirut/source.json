@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_beirut",
+  "kind": "static-structure",
+  "title": "National Museum of Beirut",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_beirut",
+        "output": "assets/places/sy/sy1/national_museum_of_beirut/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25c230d5f447e5e91132e887269d79b44b71b2c807c2e492f029ab6ceb565a0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_beirut",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.royal_palace_of_cambodia",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:21c2db2f825a057a15c18f7ab72abd740cb5da922db67c10e69251be63774cf1",
+  "sourceHash": "sha256:a81da45193b01a092f4bfcfe97f2891c175a68f39dd4b0396c2082c041a1f542",
+  "runtimeHash": "sha256:b758c141d455077456b4e5f3381d2a94c505449b6ed8cda99fc53bb2081f9cc3",
+  "captureReportHash": "sha256:f1862fa9eaecb0f25462de1ecbdf56412ea60bf008c0829e8988840e2435a5c4",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/chanchhaya.png",
+      "shots/eaves-close.png",
+      "shots/from-the-air.png",
+      "shots/from-the-river.png",
+      "shots/napoleon-close.png",
+      "shots/phochani.png",
+      "shots/silver-pagoda.png",
+      "shots/spire-close.png",
+      "shots/throne-hall-front.png",
+      "shots/throne-hall-south-east.png",
+      "shots/west-air.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared at full size with the photographs of the Throne Hall from the front corner and the south-east, the Chanchhaya and Phochani pavilions and the view from the river. The stacked orange roofs with green borders, the three tiered spires with the white faces under the tallest, twelve bays along the nave and seven across the front, the yellow podium with its dark red stair, and the white iron pavilion before the long yellow hall agree. The stair cheeks are yellow with a pale coping as photographed, and the roof of the Damnak Chan is closed. Weaker: bracket figures, gable reliefs, nagas and lions are strongly simplified.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=royal_palace_of_cambodia --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "pending",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/chanchhaya.png",
+      "medium-fi/eaves-close.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-river.png",
+      "medium-fi/napoleon-close.png",
+      "medium-fi/phochani.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/silver-pagoda.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/spire-close.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/throne-hall-front.png",
+      "medium-fi/throne-hall-south-east.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-air.png"
+    ],
+    "notes": "PENDING: the gap finder was run on the closeup only before this passed. The street level lists 591 see-through spots, the largest about 8.4 m² over 13 views, and its district level 101. To be repaired, landed and looked at again. Earlier note: At street distance the tiles are matt and keep their orange in noon and late light, with the green borders and gilded edges clear against them. At block and skyline distance the group of gabled roofs round the tall spire keeps its outline and colours and shows no open strips between the roofs. The iron pavilion loses its galleries at the district level and the open pavilions their columns at the skyline level.",
+    "captureReportHash": "sha256:b29d3cc15846d102f66194c940536c7b286bdef159287dd4ef0f4550b0ab07e2",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=royal_palace_of_cambodia"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans and places are the mapped ones and the spire has the published 59 m; the other heights of the Throne Hall come from two photographs solved together and are scaled by 1.09 to that figure, which the record states. The other halls rest on one photograph each and may be 5 to 10 per cent off. The west wing and the north side of the Throne Hall are estimates and are called so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:4f1e396281cd33122374cd4bbf106af4b94bfe42f149cff3507ac680bd9c439c",
+    "notes": [
+      "The eight halls stand on their mapped outlines with the nave of the Throne Hall pointing east to the boulevard.",
+      "The place check is ok: 2 neighbours of unknown height, 12 outlines cleared, 27 m² of bare ground, no footing bared.",
+      "In the World sheet the halls stand level on the paved courts among the mapped gardens and walls and touch no neighbour."
+    ]
+  }
+}

@@ -46,6 +46,7 @@ import {
   aircraftCollisionProbes,
   aircraftEngineRpm,
   aircraftEngines,
+  aircraftGroundAhead,
   aircraftTotalFuelFlow,
   flyAircraft,
   IDLE_AIRCRAFT_INPUT,
@@ -300,8 +301,6 @@ export interface EarthFlightHold {
 
 /** Stick travel, 0..1, that takes the airplane back from its autopilot. */
 const AUTOPILOT_OVERRIDE = 0.25;
-/** Seconds ahead along its path the autopilot reads the ground, to climb before a hillside. */
-const AUTOPILOT_LOOK_AHEAD = [1.5, 3, 4.5, 6] as const;
 /** The lowest height above the ground an autopilot will hold, meters. */
 const AUTOPILOT_FLOOR = 30;
 /** The room an altitude keeps over the ground ahead by default, meters. */
@@ -628,11 +627,11 @@ export class EarthAircraft {
    * Have the autopilot fly the airplane the pilot is in: it holds `hold.heading` and
    * `hold.height` above the ground, each as the airplane has it now where it is not given, with
    * the stick and rudder (`aircraftAutopilot` of `@bendyline/molen-kernel/aircraft`). Power, gear
-   * and flaps stay the pilot's. It follows the ground, reading it a few seconds ahead along its
-   * path so that it climbs before a hillside, and it knows nothing of what stands on the ground:
-   * hold a height that clears the buildings. It ends when the pilot moves the stick, on the
-   * ground, in a crash, and with the flight. False, with `message` saying why, on foot, in a
-   * helicopter, on the ground or in a wreck.
+   * and flaps stay the pilot's. It follows the ground, reading it 25 seconds ahead along its path
+   * so that it climbs and descends ahead of the hills, steadily, and it knows nothing of what
+   * stands on the ground: hold a height that clears the buildings. It ends when the pilot moves
+   * the stick, on the ground, in a crash, and with the flight. False, with `message` saying why,
+   * on foot, in a helicopter, on the ground or in a wreck.
    */
   engageAutopilot(hold: Partial<EarthFlightHold> = {}): boolean {
     const id = this.mountedId;
@@ -698,31 +697,22 @@ export class EarthAircraft {
       this.hold = undefined;
       return undefined;
     }
-    // The least clearance over the next seconds of the path: a ridge ahead reads as ground
-    // rising now, while there is still room to climb.
-    let clearance = state.altitudeAGL;
-    const t = this.world.get(id, Transform);
-    if (t) {
-      for (const seconds of AUTOPILOT_LOOK_AHEAD) {
-        const ground = this.sampleHeight(
-          t.pos[0] + state.velocity[0] * seconds,
-          t.pos[2] + state.velocity[2] * seconds,
-        );
-        if (ground !== undefined) clearance = Math.min(clearance, t.pos[1] - ground);
-      }
-    }
+    const spec = this.world.get(id, Aircraft)?.spec;
+    const position = this.world.get(id, Transform)?.pos;
+    // The hills on the way, so that it climbs and descends ahead of them.
+    const ahead =
+      position &&
+      aircraftGroundAhead(state, position, hold.target, (x, z) => this.sampleHeight(x, z));
     // A sleigh on guidance takes its stick differently from a wing: the autopilot is told.
-    const flight = this.world.get(id, Aircraft)?.spec.guidedFlight;
-    const guided = flight ? { guided: { flight, power } } : {};
-    // An altitude is flown level while the ground ahead leaves room under it; nearer, the
-    // ground's own rule climbs it away.
-    if (hold.altitude !== undefined && t && clearance >= hold.target.height)
-      return aircraftAutopilot(
-        state,
-        { heading: hold.target.heading, height: hold.altitude },
-        { clearance: t.pos[1], ...guided },
-      );
-    return aircraftAutopilot(state, hold.target, { clearance, ...guided });
+    const flight = spec?.guidedFlight;
+    return aircraftAutopilot(state, hold.target, {
+      ...(spec ? { spec } : {}),
+      ...(ahead ? { ahead } : {}),
+      ...(position && hold.altitude !== undefined
+        ? { aboveAltitude: position[1] - hold.altitude }
+        : {}),
+      ...(flight ? { guided: { flight, power } } : {}),
+    });
   }
 
   /**

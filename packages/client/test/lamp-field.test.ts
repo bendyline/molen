@@ -291,6 +291,16 @@ describe('lamp field', () => {
     expect(anchor.toArray()).toEqual([20.5, 220, -40.25, 90]);
   });
 
+  it('starts off, so that a day before the first night costs its lit pixels nothing', () => {
+    const { uniforms } = new LampField();
+    // The shader leaves at once when neither the lamps nor the first beam has a strength.
+    expect(uniforms.molenLampAnchor.value.w).toBe(0);
+    for (let i = 0; i < LAMP_FIELD_MAX_BEAMS; i++)
+      expect(uniforms.molenLampBeams.value[i * LAMP_FIELD_BEAM_VECTORS]?.w).toBe(0);
+    // A kind with no reach of its own takes the field's colour and reach: so does an unnamed one.
+    for (const tone of uniforms.molenLampPalette.value) expect(tone.w).toBe(0);
+  });
+
   it('packs beams against the anchor, ends the list, and drops what does not fit', () => {
     const field = new LampField();
     field.setView({

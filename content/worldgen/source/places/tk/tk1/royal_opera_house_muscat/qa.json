@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.royal_opera_house_muscat",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:52bcd2219482bd832c88e3d0032833101de3dfbd628a2adba86ad1817ffd394e",
+  "sourceHash": "sha256:40dcead881fcec844c4537d5b7ec4a4b9683666451d6937b90214a5d5ae53b74",
+  "runtimeHash": "sha256:dd1a2b151ccc0aa456928074a0a90575b00f4157f41165f5cb802963c3f82ff3",
+  "captureReportHash": "sha256:bc097a6afccd1480caeea7cfdcf2061f435f720da4a3dcfb262cfea21ec259ed",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/arcade-close.png",
+      "shots/from-the-air.png",
+      "shots/from-the-park.png",
+      "shots/from-the-square.png",
+      "shots/from-the-street.png",
+      "shots/portal.png",
+      "shots/shops.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared mainly with photograph 07, the one full view from the square. The stepped cream blocks with slit windows, the high hall with seven arched windows, the small square towers with three slits, the white stone portal of three pointed arches, the low arcades on both sides, the shops with square upper windows and the red and white flower beds agree in order and proportion. The review took out two brown planks that hung over the arcade: a floor that ran past the shops and a gate wall without a front. Weaker: the park and street sides are known only from distant views and are plainer than the square side.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=royal_opera_house_muscat --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/arcade-close.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-park.png",
+      "medium-fi/from-the-square.png",
+      "medium-fi/from-the-street.png",
+      "medium-fi/portal.png",
+      "medium-fi/shops.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the arcades, slits and portal read clearly in both lights, and the stone joints of the portal wing set it off from the plastered blocks. At block and skyline distance the stepped fort-like mass with the long wing of shops keeps its shape through the four levels. The marble square is matt here, where the photograph shows it wet and shining.",
+    "captureReportHash": "sha256:f78c9d3767db8f1fe30681473a9c841353ccd44dc00af0a97d2f81e9ae975311",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=royal_opera_house_muscat"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan follows the map. Heights are read from one view with a camera placed from that plan, checked against a view from the street, and are given as good to about 10 percent. The parts that repeat a seen bay or are seen only small are named in the limitations."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:26c44e4cc679adaa3acee520f0ebff5a65fb2f0f8fb750b04a1351d32d8f14f0",
+    "notes": [
+      "The model covers the mapped opera house and its long wing of shops between the avenue and the motorway, as the World pictures show.",
+      "The place check is ok: seven mapped buildings cleared, two neighbours of unknown height left, one of them the mapped car park.",
+      "On the street side the ground lies up to 8.5 m under the square and 293 m of wall shows down to it. The walls go down to 10 m under the square, and photographs show that side about 5 m lower.",
+      "The World pictures seen are from before the refit and from more than 700 m, so the foot of the street walls was not seen close there."
+    ]
+  }
+}

@@ -45,6 +45,7 @@ import {
   createEarthSky,
   createEarthTilePreloader,
   createEarthWorldgen,
+  createRegionalGrass,
   createRegionalGroundColor,
   createRegionalWaterTint,
   createSnowPace,
@@ -60,6 +61,7 @@ import {
   EarthAudioTerrain,
   type EarthDioramaOptions,
   type EarthFleet,
+  EarthGroundSurface,
   EarthHarbors,
   EarthMovingMap,
   EarthNightLighting,
@@ -1326,6 +1328,14 @@ async function main(): Promise<void> {
     : !params.has('freeze');
   const ambientTiles = ambientWanted ? new SemanticTileBuffer() : undefined;
   const audioTerrain = new EarthAudioTerrain();
+  // What a wheel rolls on, read from the tiles the ground is painted from. (The audio terrain is
+  // for footsteps: it puts grass within a few meters of a lane's middle, on the lane beside it.)
+  const groundSurface = new EarthGroundSurface({
+    ...(worldgen?.environment !== undefined
+      ? { grassAt: createRegionalGrass(worldgen.environment) }
+      : {}),
+    paveBuiltUp: worldgen !== undefined,
+  });
   let audioTerrainSample: ReturnType<EarthAudioTerrain['sample']> | undefined;
   let audioTerrainAt = -Infinity;
   /** The camera is inside a tunnel bore: its walls ring. */
@@ -1382,6 +1392,14 @@ async function main(): Promise<void> {
       content.airports,
     );
   };
+  /** The land cover's tiles, for the ground's sounds and for what wheels roll on. */
+  const observeGround = (
+    renderer: WorldgenSemanticRenderers['classification'],
+  ): WorldgenSemanticRenderers['classification'] =>
+    observeSemanticTiles(
+      observeSemanticTiles(renderer, audioTerrain.observer),
+      groundSurface.observer,
+    );
   const waterFeatures = selectEarthWaterFeatures(
     content.waterFeatures,
     viewingDate ?? params.get('date')?.slice(0, 10),
@@ -1442,6 +1460,7 @@ async function main(): Promise<void> {
           loaded.descriptor.surface?.seaLevel !== undefined
             ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
             : {}),
+          ...(content.levelGround ? { levelGround: content.levelGround } : {}),
           ...(waterFeatures?.size
             ? {
                 exclude: (feature: TerrainWaterFeature) =>
@@ -1483,12 +1502,11 @@ async function main(): Promise<void> {
                 renderer: withEarthAirports(
                   withEarthLandcoverPatches(
                     explorerOverrides.wrap(
-                      wildlifeCover !== undefined
-                        ? observeSemanticTiles(
-                            observeSemanticTiles(worldgen.classification, wildlifeCover),
-                            audioTerrain.observer,
-                          )
-                        : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
+                      observeGround(
+                        wildlifeCover !== undefined
+                          ? observeSemanticTiles(worldgen.classification, wildlifeCover)
+                          : worldgen.classification,
+                      ),
                     ),
                     landcoverPatches,
                     metersPerUnit,
@@ -1512,13 +1530,12 @@ async function main(): Promise<void> {
               landcoverLayer: {
                 renderer: withEarthAirports(
                   explorerOverrides.wrap(
-                    observeSemanticTiles(
+                    observeGround(
                       createDefaultTerrainSemanticRenderer({
                         renderWater: false,
                         renderTransportation: false,
                         renderBuildings: false,
                       }),
-                      audioTerrain.observer,
                     ),
                   ),
                   content.airports,
@@ -1726,6 +1743,8 @@ async function main(): Promise<void> {
           ? { minimumSurfaceResolution: siteGrading.minimumSurfaceResolution }
           : {}),
         ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
+        // Canal towns stand on their streets, not on their roofs (the water staging has them too).
+        ...(content.levelGround ? { levelGround: content.levelGround } : {}),
         ...(useWorker && params.get('elevationWorker') !== '0'
           ? {
               elevationWorker: new Worker(new URL('./elevation-worker.ts', import.meta.url), {
@@ -2183,6 +2202,7 @@ async function main(): Promise<void> {
   const sailingWind = (): readonly number[] =>
     weatherOf(vehicles.world)?.atmosphere?.windVelocity ??
     earthPrevailingWind(frameLatitude, vehicles.world.tick / vehicles.world.tickRate);
+  const handling = params.get('handling');
   const vehicles: EarthVehicles = new EarthVehicles({
     root: stream.object,
     sampleHeight,
@@ -2213,8 +2233,12 @@ async function main(): Promise<void> {
     ...(plates ? { plates } : {}),
     track: explorerTrains.rail.network,
     ...(movingMap !== undefined ? { map: movingMap } : {}),
-    // Cars grip, drag and shake by the mapped road or land cover under them.
-    surfaceAt: (x, z) => audioTerrain.sample(x, z).surface,
+    // Cars grip, drag and shake by the road or land cover drawn under them.
+    surfaceAt: (x, z) => groundSurface.at(x, z),
+    // `?handling=assisted` keeps a car in line, `direct` drives it without any aids (G switches).
+    ...(handling === 'assisted' || handling === 'direct' ? { handling } : {}),
+    // `?tires=0` leaves no rubber, tracks, smoke or dust.
+    ...(params.get('tires') === '0' ? { tireEffects: false as const } : {}),
   });
   explorerTrains.attach(vehicles, content.types);
   // The last seconds of play, kept to replay and export as a video: everything in the vehicles'
@@ -2661,6 +2685,7 @@ async function main(): Promise<void> {
       harbors?.dispose();
       effects.dispose();
       audioTerrain.clear();
+      groundSurface.clear();
       controllerControls.dispose();
       input.dispose();
       airportPopulation?.dispose();
@@ -2880,7 +2905,9 @@ async function main(): Promise<void> {
       help.textContent = snowRides.includes(kind)
         ? kind.endsWith('.snowmobile')
           ? 'W throttle · S brake, then reverse · A/D steer · Space brake · L headlight · R step off · V change view'
-          : 'Point downhill to slide · A/D or Q/E carve · S or Space stop on the edges · W push along the flat · R step off · V change view'
+          : kind.endsWith('.skis')
+            ? 'Point downhill to slide · A/D carve · Q/E plant a pole and turn hard · C dig the poles in to speed up · Z skid sideways to slow down · S stop, then back up · Space stop · W push along the flat · R step off · V change view'
+            : 'Point downhill to slide · A/D carve · Q/E hand down and turn hard · C kick to speed up · Z skid sideways to slow down · S stop, then back up · Space stop · W push along the flat · R step off · V change view'
         : 'W ride (push on a skateboard) · S brake · A/D or Q/E steer and lean · R step off · V change view · drag to look';
     } else help.textContent = vehicles.message || 'No room to set a ride down here';
     canvas.focus();
@@ -2939,7 +2966,7 @@ async function main(): Promise<void> {
           ? trainHelp
           : vehicles.mountedId && vehicles.isBoat(vehicles.mountedId)
             ? boatHelp
-            : 'W/S accelerate / brake / reverse · A/D steer · Space brake · Shift handbrake · 1–4 doors · 5 hood · 6 rear access · K wipers · L lights · R exit · V change view · drag to look';
+            : 'W/S accelerate / brake / reverse · A/D steer · Space brake · Shift handbrake · G handling · 1–4 doors · 5 hood · 6 rear access · K wipers · L lights · R exit · V change view · drag to look';
     }
   };
   // The "Replace building" controls act on the scene from here on: its stream, its vehicles and
@@ -3407,6 +3434,8 @@ async function main(): Promise<void> {
     if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
     if ((frameInput.recover ?? 0) > 0) vehicles.recover();
     if ((frameInput.uncouple ?? 0) > 0) explorerTrains.uncouple();
+    // G steps a car through sport, assisted and direct handling; the status line names it.
+    vehicles.switchHandling(frameInput.handling ?? 0);
     // The driven car or the flown aircraft casts from a sun map of its own where there is one
     // (WebGL). Without it, from the seat it leaves a map too coarse for its cabin: last frame's.
     const ownShadow = viewer.renderer.setShadowSubject(
@@ -3444,6 +3473,9 @@ async function main(): Promise<void> {
         brake: fullBrake || brakePedal > 0.02,
         ...(!fullBrake && brakePedal > 0.02 ? { brakePedal } : {}),
         handbrake: frameInput.sprint,
+        // On skis or a snowboard: C digs in, Z skids (Q/E, the lean, swing round a pole).
+        ...(frameInput.dig ? { dig: true } : {}),
+        ...(frameInput.skid !== undefined ? { skid: frameInput.skid } : {}),
       },
       frameInput.lean,
     );
@@ -4162,7 +4194,7 @@ async function main(): Promise<void> {
             : flight.message ||
               (vehicles.mountedId
                 ? ((vehicles.waiting ? undefined : explorerTrains.status()) ??
-                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)} · ${flyby ? 'flyby' : vehicles.view} · ${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
+                  `${vehicles.label(vehicles.mountedId)} · ${Math.abs(vehicles.speed * 3.6).toFixed(0)} km/h · ${drivelineStatus(vehicles)}${vehicles.carHandling === undefined ? '' : ` · ${vehicles.carHandling}`} · ${flyby ? 'flyby' : vehicles.view} · ${vehicles.waiting ? 'Waiting for terrain…' : vehicles.message || 'R exit · V view'}`)
                 : vehicles.message ||
                   (nearDoor
                     ? doorPrompt(nearDoor)

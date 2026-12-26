@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.senso_ji",
+  "kind": "static-structure",
+  "title": "Sensō-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.senso_ji",
+        "output": "assets/places/xn/xn7/senso_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bbd2412efd5d4304884d22ded506cfe5dbcbbf8c59f1aafcead4d34110d9ae5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "senso_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

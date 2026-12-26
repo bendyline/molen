@@ -13,10 +13,10 @@ import type { EarthCourse } from '@bendyline/molen-earth/client';
 const slalom: EarthCourse = {
   id: 'slalom',
   gates: [
-    { id: 'start', latitude: 47.4205, longitude: -121.4163, heading: 2.9, width: 8, style: 'arch' },
+    { id: 'start', latitude: 47.4205, longitude: -121.4163, heading: 2.9, width: 8, style: 'arch', checkered: true },
     { id: 'g1', latitude: 47.4201, longitude: -121.4162, heading: 2.9, width: 7 },
     { id: 'g2', latitude: 47.4197, longitude: -121.4164, heading: 3.0, width: 7 },
-    { id: 'finish', latitude: 47.4192, longitude: -121.4163, heading: 2.9, width: 12, style: 'arch' },
+    { id: 'finish', latitude: 47.4192, longitude: -121.4163, heading: 2.9, width: 12, style: 'arch', checkered: true },
   ],
 };
 
@@ -48,12 +48,19 @@ Earth view. `width` is the way between its posts in meters.
 | `style` | Drawn as | Default `height` |
 | --- | --- | --- |
 | `poles` (default) | two slim poles with flags, a ski gate | 8 |
-| `arch` | two posts and a beam: a start or a finish | 5, the underside of the beam |
+| `arch` | a banner across the way between two truss towers | 5, the underside of the banner |
+| `flags` | a tall feather flag at either side, as at a rally or a bicycle race | 8 |
+| `buoys` | two inflatable marks afloat, as in a boat race: 3.6 m tall, and less at a gate under 20 m wide, as for swimmers | 8 |
 | `pylons` | two tall cones, as in an air race | 25, how tall they stand |
 | `hoop` | a ring in the air, `width` across | the ring itself |
 | `target` | rings on the ground, `width` across | 3 |
 | `none` | nothing | 8 |
 
+On the ground and on the water a gate looks like a thing an event would put there, lit and shadowed as
+the map around it is. In the air there is nothing real to stand one on: `hoop` and `pylons` are in
+flat color, to be read from a kilometer off.
+
+- `checkered: true` makes an arch a start or a finish: its banner is in black and white checks.
 - `height` is how far above its base passing still counts. Someone flying over a ski gate has not
   gone through it.
 - With neither `elevation` nor `altitude`, each post stands on its own ground, or on the water over
@@ -71,7 +78,12 @@ Earth view. `width` is the way between its posts in meters.
 | `missed` | gray |
 | `hidden` | not drawn; still judged |
 
-Set `beacon: false` on the course to leave the column of light out.
+Set `beacon: false` on the course to leave the column of light out, and let the gates be all there is
+to see.
+
+`view.courses.styles` lists the styles the running molen draws. `set` throws on one it does not know,
+so a host that may run on an older molen looks there first (`flags` and `buoys` came later than the
+rest, and `styles` with them).
 
 `signs` are boards beside the way whose arrows point `left`, `right` or `ahead`, facing a viewer who
 comes along their `heading`. They are never judged.
@@ -128,8 +140,8 @@ Use it for a countdown too: read `view.courses.time` in a `frame` handler.
 
 ## Cost
 
-A course draws in at most five calls however many gates it has (up to 256, with 256 signs and 2,000
-blocks of barrier, about 6 km). Only its barriers cast shadows. Its shaders are compiled before it is
+A course draws in at most six calls however many gates it has (up to 256, with 256 signs and 2,000
+blocks of barrier, about 6 km). What stands on the ground casts a shadow; hoops and pylons do not. Its shaders are compiled before it is
 first shown. Changing a gate's state rewrites colors
 only. As finer ground streams in, the gates stand on it again a few at a time.
 

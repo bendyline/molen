@@ -1,0 +1,333 @@
+{
+  "id": "gum_moscow",
+  "planId": "gum_moscow",
+  "title": "GUM (department store)",
+  "assetId": "molen.worldgen.structure.gum_moscow",
+  "wikidataId": "Q549498",
+  "category": "department-store",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.62136,
+    "latitude": 55.75452
+  },
+  "visualBrief": "The Upper Trading Rows on Red Square, built 1890-1893 by Alexander Pomerantsev with glass roofs by Vladimir Shukhov, now the GUM department store. The cream stone front runs 240 m along the square in the manner of seventeenth-century Moscow: shop windows under awnings, a range of great round arches over triple lights, paired windows under pointed hoods and a panelled cornice, broken by two pavilions under steep green tent roofs with iron cresting and by the main entrance, whose arcaded storeys carry twin tent towers with lanterns and spires. Behind it three glazed barrel vaults run the length of the block, with an octagonal glass dome on the crossing. The fronts on Nikolskaya, Ilyinka and Vetoshny repeat the bays round their own portals.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/gum_moscow/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Moscow_05-2017_img34_Kitay-Gorod.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_central_part_of_the_GUM_facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_northern_part_of_the_GUM_facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Red_Square_(July_2025)_-_0_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_GUM_panorama1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow,_GUM_and_Middle_Trade_Rows_May_2022_02.jpg",
+    "https://en.wikipedia.org/wiki/GUM_(department_store)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the block, 260 by 95 m, its piers, pavilions, arcade vaults 16-21 m, crossing dome 16-25 m, front pavilions 19 m under roofs to 27-28 m and corner roofs to 22 m, as mapped in OpenStreetMap (building 52776561463813 and its parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1890-1893; architect Alexander Pomerantsev, engineer Vladimir Shukhov; the front on Red Square is 242 m long; the arcades are glazed over their whole length",
+      "source": "https://en.wikipedia.org/wiki/GUM_(department_store)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 150,
+    "anchor": [
+      37.62136,
+      55.75452
+    ],
+    "heading": -0.722566,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      37.6194039,
+      55.7536197,
+      37.6235778,
+      55.7557897
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -132.7,
+          34.6
+        ],
+        [
+          -66.6,
+          34.8
+        ],
+        [
+          -66.6,
+          30.5
+        ],
+        [
+          -31,
+          30.5
+        ],
+        [
+          -31,
+          31
+        ],
+        [
+          9.8,
+          31
+        ],
+        [
+          9.8,
+          30
+        ],
+        [
+          44.8,
+          30
+        ],
+        [
+          44.8,
+          35.7
+        ],
+        [
+          110.8,
+          35.7
+        ],
+        [
+          128,
+          -62.5
+        ],
+        [
+          126.5,
+          -66.6
+        ],
+        [
+          -137.6,
+          -66.8
+        ],
+        [
+          -140.6,
+          -27
+        ],
+        [
+          -143.2,
+          8
+        ],
+        [
+          -143.4,
+          21
+        ],
+        [
+          -138.5,
+          28.2
+        ],
+        [
+          -132.7,
+          28.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/55.75472/37.62150",
+    "notes": "+Z faces Red Square, square to the mapped arcades. The elevation data carries the building itself (up to 157 m), so the site is graded level in terrain/site-grades.json at the height of the square before the front."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/uc/ucf/gum_moscow/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "red-square-front",
+      "position": [
+        70,
+        28,
+        150
+      ],
+      "lookAt": [
+        -5,
+        14,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "main-entrance",
+      "position": [
+        -10,
+        10,
+        88
+      ],
+      "lookAt": [
+        -10,
+        19,
+        28
+      ],
+      "fov": 45
+    },
+    {
+      "name": "arcade-roofs",
+      "position": [
+        -170,
+        90,
+        -150
+      ],
+      "lookAt": [
+        0,
+        10,
+        -10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "lane-and-ilyinka",
+      "position": [
+        180,
+        45,
+        -110
+      ],
+      "lookAt": [
+        70,
+        10,
+        -20
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights and the towers of the main entrance (tents to 31 m, spires to 39 m, finials to 42 m) are read from photographs against the mapped heights, not surveyed.",
+    "Carved ornament is reduced to hoods, archivolts, colonnettes, panels and courses. The bays of the back and side fronts are evenly spaced within the mapped lengths.",
+    "The arcade glazing is drawn as ribbed panels in one tone; the thousands of panes, the bridges and galleries inside are omitted. Floodlights, aerials and seasonal lights are omitted.",
+    "The square really falls gently along the front; the site is levelled, so the plinth is one height all round."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -142.10386657714844,
+      -1.2000000476837158,
+      -65.22000122070312
+    ],
+    "max": [
+      126.30683135986328,
+      42,
+      34.869998931884766
+    ]
+  },
+  "size": [
+    268.4106979370117,
+    43.200000047683716,
+    100.09000015258789
+  ],
+  "mesh": {
+    "triangles": 54585,
+    "vertices": 113823,
+    "materials": 3,
+    "bytes": 4755020,
+    "sha256": "sha256:58f2d726ba434440f27bf3e678ccdbfe506580a647762477da75304548b8fe11"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

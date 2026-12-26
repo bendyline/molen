@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palenque",
+  "kind": "static-structure",
+  "title": "Palenque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palenque",
+        "output": "assets/places/9g/9gn/palenque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0be2103ae1da90ca3878792a93802d8912d712e24fb8cecdf9760245563019f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palenque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

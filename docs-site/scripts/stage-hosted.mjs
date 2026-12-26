@@ -26,10 +26,11 @@
 // so it builds no route, search entry or page for them. `.vitepress/config.mts` keeps root-relative
 // links to them out of its client-side router.
 //
-// The script never builds a sample: that is each example's own `build`, which `pnpm -r build` (the
-// root `predocs:site:build`) runs first. The ordering comes from this package's devDependencies —
-// every example is one — so the check below that the declared list matches examples/ on disk is
-// what keeps a new sample from being staged before it is built. A missing or root-absolute build
+// The script never builds a sample: that is each example's own `build`, which the root
+// `predocs:site:build` (scripts/build-site-inputs.mjs) runs first. In a plain `pnpm -r build` the
+// ordering comes from this package's devDependencies — every example is one — so the check below
+// that the declared list matches examples/ on disk is what keeps a new sample from being staged
+// before it is built. A missing or root-absolute build
 // fails the step instead of publishing a partial gallery.
 import { access, cp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';

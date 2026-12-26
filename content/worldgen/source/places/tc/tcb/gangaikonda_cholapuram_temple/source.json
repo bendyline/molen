@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gangaikonda_cholapuram_temple",
+  "kind": "static-structure",
+  "title": "Brihadisvara Temple, Gangaikonda Cholapuram",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gangaikonda_cholapuram_temple",
+        "output": "assets/places/tc/tcb/gangaikonda_cholapuram_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:494a72dc145b8df79a5fe33ba69873e8d44ed3c452550a6dd1fd76d069e0a9cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gangaikonda_cholapuram_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

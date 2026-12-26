@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kilauea_point_lighthouse",
+  "kind": "static-structure",
+  "title": "Kilauea Point Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kilauea_point_lighthouse",
+        "output": "assets/places/87/87y/kilauea_point_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:107bbae3921171dcf673b2302b84cf345e6b4a027338d0b5ccceaf0754e4734e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kilauea_point_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

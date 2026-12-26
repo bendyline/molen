@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chenab_rail_bridge",
+  "kind": "static-structure",
+  "title": "Chenab Rail Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chenab_rail_bridge",
+        "output": "assets/places/tt/ttv/chenab_rail_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a2bc347a29afb4a2636b81ebd8791898dc7d335ac19530f4762ba61070ce1199"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chenab_rail_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

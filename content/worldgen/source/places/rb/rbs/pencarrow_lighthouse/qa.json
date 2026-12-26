@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.pencarrow_lighthouse",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:90c30ed47bc30a0aa205c7a807c9d7a55048e0669e97b362f349d220543aa12d",
+  "sourceHash": "sha256:064a17745a023402395ee24c7d73853749b1838c04e9062af7689dc3a352317c",
+  "runtimeHash": "sha256:e2d036b179a8e2dc6a0a6529a0c885ea2ca032048bd0f1ddcd6f1d3414024cfa",
+  "captureReportHash": "sha256:50b7ff60d78ece0d4bcca81ac04033df6fbcbba1c1dba814b201199ce73f8ece",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/door-side.png",
+      "shots/from-the-sea.png",
+      "shots/gallery.png",
+      "shots/lantern.png",
+      "shots/plaque-side.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 2 and 8 (the two close views) and the ships' photographs 3 and 4. Tapering octagon, ring joints, double door under its canopy, plaque, one high window over the door and two on every second face, bracketed gallery with its perforated floor, painted and clear lantern panes, and ball with arrow vane agree; height to gallery width is 1.99 in photo and model, door and canopy sit at the same share of the height. The joints of the plates show a little more strongly than in the photographs, and the plinth is darker on its shaded side.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=pencarrow_lighthouse --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/door-side.png",
+      "medium-fi/from-the-sea.png",
+      "medium-fi/gallery.png",
+      "medium-fi/lantern.png",
+      "medium-fi/plaque-side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the white tower, dark roof, gallery and door read clearly in noon and late light; at block and skyline distance it stays a small white tower with a dark cap. The four levels keep one outline and one set of colours; the lantern panes close to a grey-green face at the two far levels.",
+    "captureReportHash": "sha256:fbc8cf6003bcae449ffa17b66e7ab0667d57c450414ba6938c6b5a8e18d3cc97",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=pencarrow_lighthouse"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 11.5 m is published. Widths, door, plates, gallery and plinth are measured in two photographs whose cameras were solved together and scaled to that height. The direction of the door and the two seaward faces are estimates and are called so in the limitations."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:bef0c68242410915cf144794afd78a2658265545653e1775de85254fc368aa62",
+    "notes": [
+      "No outline is mapped, so the model stands on the mapped lighthouse point and has no cutout; the door faces north-east, away from the sea behind it in photo 2.",
+      "Drawn on the World's ground the plinth meets a level hilltop that falls away on all sides; the place check reads ok, clear, bared footing 0 m."
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mohaka_viaduct",
+  "kind": "static-structure",
+  "title": "Mohaka Viaduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mohaka_viaduct",
+        "output": "assets/places/rc/rcj/mohaka_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eceb65d666d1cfc6591cd3130758a2802cda13b5a2b6179d3c8b22460dd11882"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mohaka_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

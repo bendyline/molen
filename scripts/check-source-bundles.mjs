@@ -50,6 +50,9 @@ const listedPaths = (manifest) => [
   ...manifest.files.sounds.map((entry) => entry.path),
   ...manifest.files.documents,
 ];
+// The review tools write these beside a manifest that was finished before them. Nothing looks them
+// up in its list, so a place that was reviewed after it was listed is not a fault.
+const REVIEW_RECORDS = new Set(['preview.png', 'qa.json']);
 // Reports may retain historical capture paths. Their optional images are local QA output,
 // while definitions, source models/textures, reports and summary previews remain required.
 const requiredPaths = (manifest) => {
@@ -197,7 +200,8 @@ export async function checkSourceBundles({ root = ROOT, log = console.log } = {}
       problems.push(`${manifestPath}: listed source files do not exist: ${missing.join(', ')}`);
     const local = relative(root, directory).split(sep).join('/');
     const omitted = (await ownedFiles(directory)).filter(
-      (path) => !listed.has(path) && !isReferenceMaterial(`${local}/${path}`),
+      (path) =>
+        !listed.has(path) && !REVIEW_RECORDS.has(path) && !isReferenceMaterial(`${local}/${path}`),
     );
     if (omitted.length > 0)
       problems.push(`${manifestPath}: source files missing from manifest: ${omitted.join(', ')}`);

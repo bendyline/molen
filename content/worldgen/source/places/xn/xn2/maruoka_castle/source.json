@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maruoka_castle",
+  "kind": "static-structure",
+  "title": "Maruoka Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maruoka_castle",
+        "output": "assets/places/xn/xn2/maruoka_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0669f0f91dfa47ce63ff86fe2a6f4060394fc23f09c11b7c0d8efb6f2e85a4eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maruoka_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

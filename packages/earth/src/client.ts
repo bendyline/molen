@@ -321,6 +321,7 @@ export {
   type EarthLandcoverPatches,
   withEarthLandcoverPatches,
 } from './client/landcover-patches';
+export { type EarthLevelGround, readEarthLevelGround } from './client/level-ground';
 export {
   type EarthLocality,
   type EarthLocateOptions,
@@ -792,6 +793,8 @@ export {
   type EarthTrafficOccupants,
   EarthVehicles,
   type EarthVehiclesOptions,
+  type VehicleHandling,
+  vehicleHandlingLabel,
 } from './client/vehicles';
 export {
   type EarthEffectsRenderer,

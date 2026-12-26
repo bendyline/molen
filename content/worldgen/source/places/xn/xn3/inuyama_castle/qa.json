@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.inuyama_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:bd95d549d7b58bc378969cfc74167442b23e6a1e190fed5478245b0e66ce1038",
+  "sourceHash": "sha256:7b9d7bbb56ca3c5e0d1bdc0286aadcc0376ba7aabf0acf276e6398e14c828fa6",
+  "runtimeHash": "sha256:9f29a04e4f386ab660a687e8a5b971e8cc9edfed855e717b8d33ff86a14ca1bd",
+  "captureReportHash": "sha256:ade06881e854e8e1199f4836a5774da72559170d2c74bbf15dd6f7508b5e412c",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/annex.png",
+      "shots/entrance.png",
+      "shots/lookout.png",
+      "shots/north.png",
+      "shots/southeast.png",
+      "shots/turret.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with Inuyama castle front gate.jpg (south-east) and two KKPCW photographs of the north side from Kakamigahara and the east side from Zenkoji, laid over the model with solved cameras. Three roofs, black boards under white walls, waved gables north and south, great gables east and west, the lookout with its balcony, the turret at the entrance and the low annex at the north-west corner agree. Weaker: the field stones of the base are squarer than the real ones, and the visitors' canopy is simplified.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=inuyama_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/annex.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/entrance.png",
+      "medium-fi/lookout.png",
+      "medium-fi/north.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/southeast.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/turret.png"
+    ],
+    "notes": "Dark boards, white bands, grey tiles and the tan stone base read at street and block distance, at noon and in late light. The street level shows larger stones, the district level drops stone joints and tile rows but keeps every window, and the skyline level drops the windows; outline and colours hold.",
+    "captureReportHash": "sha256:138a2a01b85563e285ba9098ee8b61353f9be98f0849274769b6f2d4f4b9c8fc",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=inuyama_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The published figures are met: base 5 m, keep 19 m above it, first storey 9 bays by 8, walls from the published floor area. Eaves, gables, windows, annex and balcony were measured by camera fits, mostly within 0.3 m. Trees hide the first storey of the east side, most of the west side and the foot of the base, so the windows there are estimates, as the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:d57e71f4c5d4b5355bd7a8f62536763ed86aa9d59a9138a6f9f6b7741810247e",
+    "notes": [
+      "The eaves follow the mapped outline and the turret and annex stand outside it as in the photographs; the entrance faces about south-south-east.",
+      "The place check says ok: two mapped parts cleared, no bare ground, no bare footing, no neighbour near.",
+      "The ground is laid level at the entrance landing, 87.5 m; the ten steps up to it from the court are left out."
+    ]
+  }
+}

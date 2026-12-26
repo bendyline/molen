@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.canada_france_hawaii_telescope",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:5c9ecbe6d1c1de57bb00958a6705eb6408461f5b797ba0ba93dcbb51053db229",
+  "sourceHash": "sha256:31abbfdcd254d6b7efae86309b59ad8efb21b88b1a2e28494a1294320a752256",
+  "runtimeHash": "sha256:96bf4f54fbc6dee49936db851aa049663918260efd71ba90b5dd7f2d31631f7c",
+  "captureReportHash": "sha256:c12181c1b8cffa9f9a34f8bc366f8d4f0e1902f902bd0ec61cf917921796ee3a",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/approach-road.png",
+      "shots/foot.png",
+      "shots/from-gemini.png",
+      "shots/shutter.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 2, 5 and 7. White dome wider than its drum, closed shutter between two raised girders with ladders and landings, the row of tall shuttered vents, the round portholes under them, the walkway round the drum, the ribbed cladding and the sloping window canopies at the foot agree, as does the small monitor tower on its lattice. After the correction the drum is white in shade as well. Facets of the dome show a little at the closest distance.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=canada_france_hawaii_telescope --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/approach-road.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/foot.png",
+      "medium-fi/from-gemini.png",
+      "medium-fi/shutter.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the shutter, vents, walkway and canopies read in both lights; at block and skyline distance it stays a tall white dome on a drum with the little tower in front. The four levels keep outline and colours; the vents fade to faint panels in the far levels.",
+    "captureReportHash": "sha256:a4d3a8f374a96ec6a3c1395e438fdce07df60fa8703c4aa5e6f95de4671bd22a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=canada_france_hawaii_telescope"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The dome's 32 m diameter and the building's 38 m height are published by the observatory; plan sizes come from the map. Heights of walkway, joint, portholes and vents are scaled from one photograph by the mapped width of the walkway. The north side and the exact place of the tower are estimates and are called so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:19bbef67e978e20f0e4ec270346050b9059aa3dd659b3482de6df983a16d58f2",
+    "notes": [
+      "The model covers the mapped drum, dome and slit, and the shutter lies on the mapped line of the slit; the tower stands some 50 m south.",
+      "Place check ok and clear: 9 mapped parts cleared, no bare ground left, ground within 0.4 m, bared footing 0 m."
+    ]
+  }
+}

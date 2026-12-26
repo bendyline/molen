@@ -441,6 +441,49 @@ describe('navigation input source', () => {
     source.dispose();
   });
 
+  it('digs in with C and skids with Z in a vehicle only, C still uncoupling a train', () => {
+    const surface = new FakeSurface();
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'drive',
+      progressiveKeys: false,
+    });
+    const idle = source.read(0);
+    expect(idle.dig).toBeUndefined();
+    expect(idle.skid).toBeUndefined();
+    surface.emit('keydown', { code: 'KeyC' });
+    const pushing = source.read(0);
+    expect(pushing.dig).toBe(true);
+    expect(pushing.uncouple).toBe(1);
+    // Held it goes on digging, but uncouples once.
+    const held = source.read(0);
+    expect(held.dig).toBe(true);
+    expect(held.uncouple ?? 0).toBe(0);
+    surface.emit('keyup', { code: 'KeyC' });
+    expect(source.read(0).dig).toBeUndefined();
+    surface.emit('keydown', { code: 'KeyZ' });
+    const skidding = source.read(0);
+    expect(skidding.skid).toBe(1);
+    expect(skidding.move).toEqual(idle.move);
+    surface.emit('keyup', { code: 'KeyZ' });
+    expect(source.read(0).skid).toBeUndefined();
+    // Actions of their own, for a pad button or a host's touch button.
+    source.map.setVirtual('pad', A.digIn, 1);
+    source.map.setVirtual('pad', A.skid, 0.5);
+    const mapped = source.read(0);
+    expect(mapped.dig).toBe(true);
+    expect(mapped.uncouple ?? 0).toBe(0);
+    expect(mapped.skid).toBeCloseTo(0.5);
+    source.map.setVirtual('pad', A.digIn, 0);
+    source.map.setVirtual('pad', A.skid, 0);
+    source.setProfile('pilot');
+    for (const code of ['KeyC', 'KeyZ']) surface.emit('keydown', { code });
+    const flying = source.read(0);
+    expect(flying.dig).toBeUndefined();
+    expect(flying.skid).toBeUndefined();
+    source.dispose();
+  });
+
   it('reads flight controls only in the pilot profile, with edge-triggered switches', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({
@@ -465,8 +508,12 @@ describe('navigation input source', () => {
     expect(leaving.interact).toBe(1);
     expect(leaving.recover).toBeUndefined();
     surface.emit('keyup', { code: 'KeyR' });
+    // G switches a car's handling, once a press; it is the landing gear only in an aircraft.
     surface.emit('keydown', { code: 'KeyG' });
-    expect(source.read(0).pilot).toBeUndefined();
+    const switching = source.read(0);
+    expect(switching.handling).toBe(1);
+    expect(switching.pilot).toBeUndefined();
+    expect(source.read(0).handling).toBeUndefined();
     surface.emit('keyup', { code: 'KeyG' });
     source.setProfile('pilot');
     for (const code of ['KeyS', 'KeyD', 'KeyQ', 'KeyC']) surface.emit('keydown', { code });
@@ -476,6 +523,7 @@ describe('navigation input source', () => {
     surface.emit('keydown', { code: 'KeyJ' });
     surface.emit('keydown', { code: 'KeyM' });
     const frame = source.read(0);
+    expect(frame.handling).toBeUndefined();
     // S pulls the nose up (pitch = -forward), D banks right, Q is left rudder, C adds power.
     expect(frame.move.forward).toBe(-1);
     expect(frame.move.right).toBe(1);

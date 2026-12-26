@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yankee_stadium",
+  "kind": "static-structure",
+  "title": "Yankee Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yankee_stadium",
+        "output": "assets/places/dr/dr7/yankee_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a60ebc2dc108945a046898dd579e10f1bf5c20681c61cbdfdb6564a4da9703ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yankee_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

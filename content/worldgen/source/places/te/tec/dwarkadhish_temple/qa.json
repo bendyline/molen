@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dwarkadhish_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:adc78cb0454324e0bdd2857d01ffb15603bf20ee9a119e49a22e81b7d976c39c",
+  "sourceHash": "sha256:3c1e6d58f569843ce5947dc5353828c35a8d8431d514680bc15d575c0cc43307",
+  "runtimeHash": "sha256:2f723a1abdefed2684325264265486a97462860e445248d6b5dc2e4ba9816ff0",
+  "captureReportHash": "sha256:88549ee653acebdacb8b6712a19092a45e63496d2b5a094283d439fe637acdfe",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/from-the-northern-street.png",
+      "shots/from-the-south-west-in-the-air.png",
+      "shots/hall-and-window-porch.png",
+      "shots/low-from-the-south.png",
+      "shots/spire-close.png",
+      "shots/tower-from-the-north.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Beside photographs 05, 10 and 13 the captures show the same three masses: the tall curved spire with its rows of small spires and the stone box for the flagpole, the many-storeyed pillared hall under a stepped roof, and the smaller shrine on the north-west. The crowns are now as narrow as in the photographs, with the red cloths round the ribbed discs, and the white flag flies from the mast. Close up nothing is open, floating or turned inside out; the hall's storeys are dark behind their columns.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=dwarkadhish_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-northern-street.png",
+      "medium-fi/from-the-south-west-in-the-air.png",
+      "medium-fi/hall-and-window-porch.png",
+      "medium-fi/low-from-the-south.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/spire-close.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-from-the-north.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The warm grey-brown stone reads the same at noon and in the late afternoon and stays apart from the paler paving. The weathered limestone carries no brick joints over the small spires. All four levels keep the spire, the hall roof and the small shrine in the same places, and only the flag thins out in the two farthest.",
+    "captureReportHash": "sha256:15ca2e1cf087f85bfc27cfb9f4e72ca103734f2dd0a88a2eeaf4ae319d7316c1",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=dwarkadhish_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights and plan were drawn through cameras solved together on four photographs, which put the finial at about 40 m above the street. The published 78 m and about 52 m disagree with every photograph and are named as such in the facts. The lower storeys, the south and the west are hidden in the photographs and repeat what is seen, which the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:77f571bc16be98a41ccfa209a733c4f31e14cdf0883c3edd166075982d54330e",
+    "notes": [
+      "The plan stands inside the mapped outline of the temple, with the spire at the west end and the smaller shrine by the northern street as in the photographs.",
+      "The check reads ok: one mapped building replaced, 16 neighbours left alone with the nearest 6 m away, 5 m2 of bare ground."
+    ]
+  }
+}

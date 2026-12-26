@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.institut_du_monde_arabe",
+  "kind": "static-structure",
+  "title": "Institut du monde arabe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.institut_du_monde_arabe",
+        "output": "assets/places/u0/u09/institut_du_monde_arabe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f29f14b71cc27c1ad40cac686d527f4b35318e6476f8bb933d7912382acfad14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "institut_du_monde_arabe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

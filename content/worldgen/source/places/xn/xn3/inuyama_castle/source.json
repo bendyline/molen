@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.inuyama_castle",
+  "kind": "static-structure",
+  "title": "Inuyama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.inuyama_castle",
+        "output": "assets/places/xn/xn3/inuyama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88d9031b6ee122787f74937c3085ecf915ddf3012816230d04591f3c5d4d13d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "inuyama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

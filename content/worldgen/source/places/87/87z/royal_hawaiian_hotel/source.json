@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_hawaiian_hotel",
+  "kind": "static-structure",
+  "title": "Royal Hawaiian Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_hawaiian_hotel",
+        "output": "assets/places/87/87z/royal_hawaiian_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:539120b9b9c31419b99a4513b1290daf0cf31ad8cfcfcff3cbba8080361d4ef8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_hawaiian_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

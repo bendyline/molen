@@ -1,0 +1,322 @@
+{
+  "id": "carnegie_hall",
+  "planId": "carnegie_hall",
+  "title": "Carnegie Hall",
+  "assetId": "molen.worldgen.structure.carnegie_hall",
+  "wikidataId": "Q200959",
+  "category": "concert hall",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.97988,
+    "latitude": 40.76495
+  },
+  "visualBrief": "The music hall of 1891 on the corner of 57th Street and Seventh Avenue in Manhattan: brown Roman brick with terracotta bands, five great arches over the entrance loggia, balcony and iron canopy, blind arches and the slanting iron stair on the avenue, the studio storey with rows of arched lights over the main cornice, the slim studio tower with its loggia on 57th Street and the broad studio block with a corner tower on 56th Street.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/carnegie_hall/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://www.nyc.gov/site/doitt/initiatives/3d-building.page",
+    "https://en.wikipedia.org/wiki/Carnegie_Hall",
+    "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_-_Full_(48155558466).jpg",
+    "https://commons.wikimedia.org/wiki/File:57th_St_7th_Av_td_(2018-08-16)_03_-_Carnegie_Hall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_October_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_August_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carnegie_Hall,_NYC,_NY.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_Resnick_Education_Wing_Green_Roof.JPG",
+    "https://commons.wikimedia.org/wiki/File:W_57th_St_Aug_2021_99.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_York,_2019_(48621301128).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 46 by 61 m of the mapped building; mapped height 55.2 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Roof heights over the street: hall 36.1 m, block with balls 40.0 m, south block 55.6 m, 57th Street tower 57.2 m",
+      "source": "https://www.nyc.gov/site/doitt/initiatives/3d-building.page"
+    },
+    {
+      "fact": "Cornices and sills between them (string 21.3 m, main cornice 28.3 m, studio cornice 34.6 m, tower loggia 51.2 m)",
+      "source": "https://commons.wikimedia.org/wiki/File:57th_St_7th_Av_td_(2018-08-16)_03_-_Carnegie_Hall.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 23.6,
+    "anchor": [
+      -73.97988,
+      40.76495
+    ],
+    "heading": 2.635207,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -73.9803525,
+      40.7646335,
+      -73.979472,
+      40.7653564
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          29.3,
+          35.4
+        ],
+        [
+          29.3,
+          -29.3
+        ],
+        [
+          -19.7,
+          -29.3
+        ],
+        [
+          -19.7,
+          -17.2
+        ],
+        [
+          -14,
+          -17.2
+        ],
+        [
+          -14,
+          2.8
+        ],
+        [
+          -19.7,
+          2.8
+        ],
+        [
+          -19.7,
+          35.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/265148502",
+    "notes": "+Z looks across 57th Street, +X across Seventh Avenue. Y = 0 is the sidewalk at the main entrance (23.6 m); the street falls about 1.3 m from the corner to the east end and the walls run down with it, so no grade. Carnegie Hall Tower next door stays the map's."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/carnegie_hall/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.93
+      },
+      "terra": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "gravel",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "terra": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "terra": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "terra": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "corner-57th-and-7th",
+      "position": [
+        62,
+        14,
+        72
+      ],
+      "lookAt": [
+        8,
+        18,
+        14
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front-57th",
+      "position": [
+        7,
+        16,
+        92
+      ],
+      "lookAt": [
+        4,
+        20,
+        30
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        70,
+        85,
+        60
+      ],
+      "lookAt": [
+        4,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "56th-street",
+      "position": [
+        50,
+        30,
+        -75
+      ],
+      "lookAt": [
+        4,
+        28,
+        -12
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights between the measured roofs are read from one fitted photograph, good to about 0.5 m.",
+    "Of the 56th Street front only the corner tower and one bay are seen in open pictures; the bay is repeated to the east end. The hidden east walls and the machinery on the roofs are plain.",
+    "Terracotta ornament is reduced to bands, wreaths and rosettes; posters, lettering and lamps are left out; the flags are plain fields without the hall's emblem.",
+    "Trees of the roof garden are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.350000381469727,
+      -2.200000047683716,
+      -28.950000762939453
+    ],
+    "max": [
+      29.32200050354004,
+      58.400001525878906,
+      38.343448638916016
+    ]
+  },
+  "size": [
+    48.672000885009766,
+    60.60000157356262,
+    67.29344940185547
+  ],
+  "mesh": {
+    "triangles": 35409,
+    "vertices": 68223,
+    "materials": 4,
+    "bytes": 2883724,
+    "sha256": "sha256:dd524caad1c2fa445cf52f65e4b7d560265cf986998dbf3849a075dd040c9ab8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

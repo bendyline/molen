@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.somnath_temple",
+  "kind": "static-structure",
+  "title": "Somnath Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.somnath_temple",
+        "output": "assets/places/te/ted/somnath_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:799840bc4c9720dddfb1a6d3dfa0424e1390c2307a1e2625b02a70b9c2a98ac6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "somnath_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

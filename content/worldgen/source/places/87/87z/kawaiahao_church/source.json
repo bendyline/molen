@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kawaiahao_church",
+  "kind": "static-structure",
+  "title": "Kawaiahaʻo Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kawaiahao_church",
+        "output": "assets/places/87/87z/kawaiahao_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01d2d5963b436b5910de8d780866ce1ed6ea3fd69e693de22c824d7436358389"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kawaiahao_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

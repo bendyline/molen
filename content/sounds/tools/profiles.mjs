@@ -149,6 +149,35 @@ function car({
   ];
 }
 
+/**
+ * The squeal of an axle's tires spinning at a stand or off the line, by how fast they slide
+ * (`vehicleState.wheelSlide`: front left, front right, rear left, rear right). It hands over to the
+ * squeal of a sliding car, `skid`, as that comes up with the car's speed.
+ */
+const wheelspin = (name, wheel) => ({
+  name,
+  sound: 'vehicle.skid',
+  gainFrom: [
+    curve(`vehicleState.wheelSlide.${wheel}`, [
+      [1.2, 0],
+      [4, 0.45],
+      [14, 0.8],
+    ]),
+    speed([
+      [2, 1],
+      [6, 0],
+    ]),
+    rough([
+      [0.25, 1],
+      [0.42, 0],
+    ]),
+  ],
+  pitchFrom: curve(`vehicleState.wheelSlide.${wheel}`, [
+    [2, 0.92],
+    [18, 1.12],
+  ]),
+});
+
 /** Tires, skid, wind and road noise: every road vehicle on four wheels. */
 const ROLLING = [
   {
@@ -216,6 +245,8 @@ const ROLLING = [
       ]),
     ],
   },
+  wheelspin('spin-front', 0),
+  wheelspin('spin-rear', 2),
   {
     // Rough ground under the wheels: a low rumble and its bumps, rising as the kernel's shake
     // does (the ground's roughness, full from 8 m/s), and kept small: it sits under the engine.

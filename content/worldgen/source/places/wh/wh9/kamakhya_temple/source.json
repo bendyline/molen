@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kamakhya_temple",
+  "kind": "static-structure",
+  "title": "Kamakhya Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kamakhya_temple",
+        "output": "assets/places/wh/wh9/kamakhya_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5492f252a98eaf724e31fdd87d7d59bcaef81cd7ad9555620f3cba3548e8aed9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kamakhya_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.church_of_the_saviour_beijing",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:3914874d1243f8c92490caa0e76c7584e2027fa2adc9705f9fd9bec6f09823bd",
+  "sourceHash": "sha256:9e50c1de60ce859aed03ba95aa6b62666a5156aef687d5f1a46092da238ac14e",
+  "runtimeHash": "sha256:e419acb4a44d932c905646825bc935114ff11d0ca20397f61707e289e42a2ef9",
+  "captureReportHash": "sha256:db0d5207fb0f36acdab5fe1fc1b732ecc5c08d716686adad03a534733ed78ad9",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/front.png",
+      "shots/front-low.png",
+      "shots/portals.png",
+      "shots/west-side.png",
+      "shots/east-side.png",
+      "shots/choir.png",
+      "shots/pavilion.png",
+      "shots/air.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_2.png"
+    ],
+    "notes": "Compared with the rectified frontal photograph, an oblique view of the west side and views of the pavilions. Three pointed portals, four niches with statues, the rose window, two storeys of louvred lights, the gables with gilt figures and the spires of both towers stand where the photograph has them, widths within 1 to 2 percent and heights within about 2.5 percent. The grey brick, white marble, brick-red doors and louvres and dark slate roofs agree with the photographs. Weaker: relief, tracery and leaf work are simplified, and the terrace with its steps and balustrade is left out, as the limitations say.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=church_of_the_saviour_beijing --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street and block distance the white front with red louvres, the dark nave roof and the two yellow pavilions read clearly at noon and in late light. The street and district levels keep spires, pavilions and window rhythm. The lowest level turns the pavilions into closed red boxes under yellow roofs and drops the flank windows, which is only seen at skyline distance.",
+    "captureReportHash": "sha256:ce58754632c57c943bcbe94df1cf31ce8ef26fc0150cdae79f3811b892e28e1e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=church_of_the_saviour_beijing"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The 31 m of the towers, the 16.5 m of the walls, eleven spires and the opening date are published; the outlines of church and pavilions are mapped. The front is measured in one rectified photograph scaled to the published height and checked against the mapped width. The flank is scaled from an oblique photograph; transepts, choir and chapels follow the map and an old aerial view, and the north end repeats the flank because no open photograph shows it, which the facts state."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:9e7ad3d7d7f79eedd476de7350cb9301ca2013946bb5bb2f30550c1c6d26b51d",
+    "notes": [
+      "Church, east annexe and both pavilions cover their mapped outlines; the front looks south.",
+      "The place check is ok: no bare ground, level ground, no bared footing. Six neighbours of unknown height stand 8 m and more away.",
+      "Y = 0 is the paving at the doors, held level by a graded area at 54.8 m; the real terrace is raised above the street in front, which the model does not show. No photograph of the finished model on the real ground was available."
+    ]
+  }
+}

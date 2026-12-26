@@ -500,6 +500,7 @@ export {
   terrainGroundToneShare,
   withTerrainGroundTone,
 } from './ground-tone-grid';
+export type { TerrainLevelGround } from './level-ground';
 export { retireTerrainObjects } from './retire';
 export {
   createTerrainRoadGrading,

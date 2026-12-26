@@ -72,6 +72,8 @@ export interface CarBodyStep {
   travel: Four;
   /** 0–1: the worst any loaded tire is past its grip. */
   skid: number;
+  /** How fast each contact patch slides over the ground, m/s (`WheelForces.slide`). */
+  slide: Four;
   /** 0–1: how hard traction or stability control is intervening. */
   assist: number;
   /** Road speed the driven wheels are turning at, m/s. */
@@ -154,6 +156,7 @@ export function stepCarBody(body: CarBody, input: CarBodyInput): CarBodyStep {
         landed: [],
         travel: [-reach, -reach, -reach, -reach],
         skid: 0,
+        slide: [0, 0, 0, 0],
         assist: 0,
         drivenSpeed: 0,
       };
@@ -339,6 +342,7 @@ export function stepCarBody(body: CarBody, input: CarBodyInput): CarBodyStep {
     landed,
     travel,
     skid,
+    slide: tires.slide,
     assist: tires.assist,
     drivenSpeed: controls.frontDrive * frontSpeed + (1 - controls.frontDrive) * rearSpeed,
   };
@@ -414,7 +418,17 @@ export function carBodyGroundContacts(
         normal: [-body.velocity[0] / along, 0, -body.velocity[2] / along],
         depth: along * h + 0.01,
       });
-    else contacts.push({ point, normal: [0, 1, 0], depth });
+    else {
+      // The ground as it lies. Taken as level, a hillside met the car's own way down it as a
+      // fall: at 50 km/h down a 1 in 4 slope a hub touching the ground was a 3 m/s blow straight
+      // up, and three of those rolled the car over on open ground.
+      const normal = groundNormal(
+        ground,
+        groundHeight(point[0] + SLOPE_SAMPLE, point[2], point[1]) ?? ground,
+        groundHeight(point[0], point[2] + SLOPE_SAMPLE, point[1]) ?? ground,
+      );
+      contacts.push({ point, normal, depth: depth * normal[1] });
+    }
     return true;
   };
   for (const corner of outline.corners) {

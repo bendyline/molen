@@ -1,0 +1,446 @@
+{
+  "id": "kiyosu_castle",
+  "planId": "kiyosu_castle",
+  "title": "Kiyosu Castle",
+  "assetId": "molen.worldgen.structure.kiyosu_castle",
+  "wikidataId": "Q1357421",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.8436082,
+    "latitude": 35.2165632
+  },
+  "visualBrief": "A keep on a high base of tan and grey stones with a tiled entrance cut into its front, two black-boarded storeys under white eaves and grey tiles, broad white gables with barred windows on all four sides, a low gabled bay on beam ends at each end, and a slim lookout with a red railing, red-brown timbers and gilded shachi.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn3/kiyosu_castle/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/35.21656/136.84361",
+    "https://commons.wikimedia.org/wiki/File:Kiyosu_Castle.JPG",
+    "https://commons.wikimedia.org/wiki/File:Newkiyosujo.jpg",
+    "https://commons.wikimedia.org/wiki/File:KIYOSU_CASTLE_PARK.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kiyosu-jo_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:清洲城公園側からの清洲城.jpg",
+    "https://ja.wikipedia.org/wiki/清洲城",
+    "https://qualla.com/kiyosu-castle/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped plan of the stone foot 18.9 by 17.2 m",
+      "source": "https://www.openstreetmap.org/#map=19/35.21656/136.84361"
+    },
+    {
+      "fact": "Concrete replica keep, built in 1989 for the centenary of the town",
+      "source": "https://ja.wikipedia.org/wiki/清洲城"
+    },
+    {
+      "fact": "Stone base 5.7 m, eaves at 9.7, 12.2 and 19 m, balcony floor 16.4 m, ridge about 21.9 m, storeys 14.4 by 13 m and 14.2 by 13.1 m, lookout 5.3 by 7 m, gables and windows, measured by fitting the camera, scaled by a man of 1.7 m in the garden",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiyosu_Castle.JPG"
+    },
+    {
+      "fact": "The same parts checked in a second view of the front; seven openings in the gable window",
+      "source": "https://commons.wikimedia.org/wiki/File:Newkiyosujo.jpg"
+    },
+    {
+      "fact": "Rear and south side: the same gable, long window and eaves as in front; the south bay stands 0.8 m before the wall, 7.4 m wide, measured by a camera fit to the parts above (within about 0.25 m)",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiyosu-jo_01.jpg"
+    },
+    {
+      "fact": "Rear and north side: bay eaves at 8.35 m, its ridge at 10.6 m, its barred window and the beam ends below it, the north gable with a window of six openings, measured by a camera fit (within about 0.3 m)",
+      "source": "https://commons.wikimedia.org/wiki/File:清洲城公園側からの清洲城.jpg"
+    },
+    {
+      "fact": "The stone reaches about 2 m lower at the rear than at the front, estimated from the view of the park",
+      "source": "https://commons.wikimedia.org/wiki/File:KIYOSU_CASTLE_PARK.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 6.7,
+    "anchor": [
+      136.8436082,
+      35.2165632
+    ],
+    "heading": -1.76566,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the garden court before the front, 6.3 to 6.9 m by the ground tiles; the park behind is about 2 m lower, and the stone goes down 3 m below Y = 0.",
+    "bounds": [
+      136.8434952,
+      35.2164645,
+      136.8437212,
+      35.2166619
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.5,
+          -8.6
+        ],
+        [
+          9.5,
+          -8.6
+        ],
+        [
+          9.5,
+          8.6
+        ],
+        [
+          -9.5,
+          8.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped keep, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/35.21656/136.84361",
+    "notes": "Origin in the middle of the mapped keep, its front to the garden in the west."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/xn/xn3/kiyosu_castle/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "under": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "boards": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.72
+      },
+      "rows": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.72
+      },
+      "paint": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "under": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "under": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "under": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "boards": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "rows": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "paint": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden",
+      "position": [
+        -1,
+        1.6,
+        43.8
+      ],
+      "lookAt": [
+        0.1,
+        8.5,
+        4.4
+      ],
+      "fov": 43.8
+    },
+    {
+      "name": "park",
+      "position": [
+        19.86,
+        -0.56,
+        -39.15
+      ],
+      "lookAt": [
+        6.36,
+        7.76,
+        -13.68
+      ],
+      "fov": 38
+    },
+    {
+      "name": "north",
+      "position": [
+        -32.84,
+        -1.35,
+        -19.41
+      ],
+      "lookAt": [
+        -12.25,
+        8.69,
+        -0.04
+      ],
+      "fov": 47
+    },
+    {
+      "name": "lookout",
+      "position": [
+        -12,
+        17,
+        26
+      ],
+      "lookAt": [
+        0,
+        16,
+        2
+      ],
+      "fov": 34
+    },
+    {
+      "name": "entrance",
+      "position": [
+        4,
+        1.7,
+        22
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        5
+      ],
+      "fov": 42
+    },
+    {
+      "name": "side",
+      "position": [
+        38,
+        5,
+        12
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "air",
+      "position": [
+        -34,
+        38,
+        36
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 32
+    }
+  ],
+  "limitations": [
+    "The scale comes from a man of assumed height 1.7 m; heights may be off by about 5 percent.",
+    "The shutters of the second storey at the north and south ends are in deep shade or hidden in the photographs and are placed as at the front.",
+    "The south gable's window is taken from the north gable.",
+    "The garden rocks and hedges, the low white house and the wall beside the keep are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.812784194946289,
+      -3,
+      -10.112420082092285
+    ],
+    "max": [
+      10.80948257446289,
+      23.4689998626709,
+      10.111937522888184
+    ]
+  },
+  "size": [
+    21.62226676940918,
+    26.4689998626709,
+    20.22435760498047
+  ],
+  "mesh": {
+    "triangles": 31748,
+    "vertices": 65488,
+    "materials": 5,
+    "bytes": 2741792,
+    "sha256": "sha256:fd119cb723ea2773ecb2c47c321181610ef932675cb1cdf7a1a1c5e590df5c33"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

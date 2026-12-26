@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.humen_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e58b6ba8c9e79d270ed9af1fd98c453b44af6d428e88165a05db9771431811fd",
+  "sourceHash": "sha256:8a099ef8284499614ce0ba4f19e4e77d73cc3524c93eb7b3e27113874e351bc8",
+  "runtimeHash": "sha256:38b20867f8dd5032719db27147e2e241314a14d133a46574a3a01c02407931f1",
+  "captureReportHash": "sha256:798979f01761a4d0dca2ff57a8d3148e1311d4b23a355364a46623031bf96bc8",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/from-the-battery.png",
+      "shots/hillside.png",
+      "shots/island-anchorage.png",
+      "shots/main-span.png",
+      "shots/on-the-deck.png",
+      "shots/portal-name.png",
+      "shots/under-the-deck.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 02, 06, 07, 09, 12 and 15 after two refits. Two pale concrete portals with two beams each, the red name on the upper beam, the cable with its close hangers over the main span only, the shallow steel box, the row of twin concrete piers on the island side and the green screens on the approach agree. Portal legs, lower beam and pier rhythm were corrected in review.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=humen_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-battery.png",
+      "medium-fi/hillside.png",
+      "medium-fi/island-anchorage.png",
+      "medium-fi/main-span.png",
+      "medium-fi/on-the-deck.png",
+      "medium-fi/portal-name.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under-the-deck.png"
+    ],
+    "notes": "At noon and in late light the pale portals and the thin deck line read clearly. The standard block and street frames look at the ground under the main span and show only a strip of deck, so the levels were also judged on the levels sheet: shape and colour stay the same in all four, the red railing becomes one thin line at district distance.",
+    "captureReportHash": "sha256:650fd4e3971eb0c7b1232b931feb7e1b6d8d187a42c09c2dfd0a3b9fe6c033f4",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=humen_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Main span, clearance, width of the steel box, sag of the cable and the opening year follow published figures. Heights and depths of the portals, hanger spacing and pier positions were measured with cameras fitted to photographs and are given as estimates, to about 3 m. The anchorages are estimated shapes."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:9f007d37a79be56e51560999a4a689e9c39da293c0f1e69f60fabb2ed91d9dd0",
+    "notes": [
+      "The bridge lies on the two mapped roadways and replaces only ways of this bridge. Only the eastern 1.45 km are modelled; at the western end the map's own bridge goes on from 61.6 m, as the limitations say.",
+      "The place check is ok: ground 0 to 61.6 m, bared footing 0 m, one mapped building of 164 square metres stands 11 m away and is left. No picture in the World was at hand at the time of this review."
+    ]
+  }
+}

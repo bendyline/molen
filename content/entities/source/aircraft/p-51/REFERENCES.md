@@ -28,6 +28,36 @@ restoration. Additional engine/system instruments and switches are visual; the e
 airspeed, altitude, heading, climb, RPM, attitude and stick pivots remain live. The game solver's
 level ground pose is retained; a parked Mustang normally has a nose-up taildragger attitude.
 
+## The wartime cockpit
+
+The cockpit pass of 2026-12-24 used only public-domain and Creative Commons photographs. The two
+Warbird Heritage photographs above are all rights reserved and were not used for it.
+
+- [USAAF cockpit photograph, 1944–45](https://commons.wikimedia.org/wiki/File:North_American_P-51D_Mustang_cockpit.jpg),
+  United States Army Air Forces, public domain: the hood and crash roll seen from the seat, the K-14
+  and its mount, the sight cable and the order of the panel.
+- [J 26 North American P-51D Mustang](https://commons.wikimedia.org/wiki/File:J_26_North_American_P-51D_Mustang.jpg),
+  David Brohede, CC BY-SA 4.0: a 1945 aircraft of the Swedish Air Force with its service cockpit.
+  The main source for the walls, consoles, seat, switch panels, data plates and colours.
+- [P-51 instrument panel](https://commons.wikimedia.org/wiki/File:P-51_instrument_panel.jpg),
+  Per80, CC BY-SA 3.0: a bare panel, square to the camera. The panel's outline and the dials'
+  positions were measured on it, taking the panel as 0.58 m wide.
+- N6328T at Ottawa, 2013, frames
+  [10](https://commons.wikimedia.org/wiki/File:North_American_P-51D_Mustang_N6328T_OTT_2013_10_cockpit.jpg) and
+  [11](https://commons.wikimedia.org/wiki/File:North_American_P-51D_Mustang_N6328T_OTT_2013_11_cockpit.jpg),
+  Julian Herzog, CC BY 4.0: the hood's section and how the roll meets the sill. Its GPS and modern
+  radios were left out.
+- Cripes A'Mighty 3rd, Valder137, CC BY 2.0:
+  [windscreen](https://commons.wikimedia.org/wiki/File:North_American_P-51D-30-NT_Mustang_Cripes_A_Mighty_3rd_Cockpit_HUD_and_windscreen_FOF_19Feb2010_(14567571156).jpg),
+  [left side](https://commons.wikimedia.org/wiki/File:North_American_P-51D-30-NT_Mustang_Cripes_A_Mighty_3rd_Cockpit_LSide_FOF_19Feb2010_(14403922527).jpg)
+  and [right side](https://commons.wikimedia.org/wiki/File:North_American_P-51D-30-NT_Mustang_Cripes_A_Mighty_3rd_Cockpit_RSide_FOF_19Feb2010_(14610694173).jpg):
+  the windscreen frame, the reflector and both walls.
+- Two photographs by Armchair Aviator ([241217642](https://www.flickr.com/photos/92653143@N00/241217642),
+  [1502729797](https://www.flickr.com/photos/92653143@N00/1502729797)) and one by Michel Curi
+  ([16568678784](https://www.flickr.com/photos/119886413@N05/16568678784)), Flickr, CC BY 2.0: cross-checks of the roll's padding and the seat.
+
+Photographs were inspected and measured. None is embedded in the model, and all lettering was redrawn.
+
 ## Side profile, radiator scoop and wing insignia
 
 The profile pass of 2026-12-07 was measured against these. Only the drawing was traced, as

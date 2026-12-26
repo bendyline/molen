@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.united_kingdom_infrared_telescope",
+  "kind": "static-structure",
+  "title": "United Kingdom Infrared Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.united_kingdom_infrared_telescope",
+        "output": "assets/places/8e/8e9/united_kingdom_infrared_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d50696cb95a059c949ee0a9d52fa261d38774b3654da7a3a8df7353551569e25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "united_kingdom_infrared_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

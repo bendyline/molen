@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.smoky_cape_lighthouse",
+  "kind": "static-structure",
+  "title": "Smoky Cape Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.smoky_cape_lighthouse",
+        "output": "assets/places/r6/r6s/smoky_cape_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2bdf21dc5036e4503b3e6278ff4c3ed00cd4a0107e181af3539b33af79ecbb09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "smoky_cape_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "quarters",
+        "path": "models/quarters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

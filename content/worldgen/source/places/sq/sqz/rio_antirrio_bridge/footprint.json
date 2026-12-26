@@ -1,0 +1,75 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/sqz.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/sqz.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=21.7733058,38.3204761 --radius=1900 --features=35184530045644 --anchor=21.7733058,38.3204761 --heading=-66.697 --map=https://qualla.com/_data/tiles/hd/20261127/g3/sqz.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/sqz.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    21.7733058,
+    38.3204761
+  ],
+  "heading": -1.164082,
+  "headingBasis": "-66.697 deg counterclockwise from east",
+  "groundAtAnchor": 0.08,
+  "groundRelative": {
+    "min": 0.14,
+    "max": 0.86
+  },
+  "features": [
+    {
+      "id": "35184530045644",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/18365/12600",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              -1706.13,
+              123.34
+            ],
+            [
+              -1744.07,
+              98.33
+            ],
+            [
+              -1727.94,
+              73.9
+            ],
+            [
+              -1693.69,
+              96.82
+            ],
+            [
+              -1697.36,
+              102.38
+            ],
+            [
+              -1693.86,
+              104.91
+            ],
+            [
+              -1706.13,
+              123.34
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            0.59,
+            0.86,
+            0.43,
+            0.14,
+            0.26,
+            0.28,
+            0.59
+          ]
+        }
+      ]
+    }
+  ]
+}

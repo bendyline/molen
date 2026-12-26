@@ -10,14 +10,18 @@
  * a run and rebuilds no tile. Only its barriers are solid: vehicles and walkers run into them as
  * into anything drawn, because their mesh is the one without `walkIgnore` (walk-collision.ts).
  *
- * Drawing: a course is at most five meshes under the stream root, whatever its number of gates.
- * `tint` (posts, flags, hoops, beams and arrows, in each gate's color), `neutral` (poles and sign
- * panels, lit), `flat` (targets, draped on the ground), `wall` (barriers, lit and shadowed) and one
- * translucent `beacon` over the next gate. Every vertex keeps its offset from an anchor (the ground under its own post, the top of
- * the higher post, the course's air), so standing the gates again on ground that has streamed in
- * finer only rewrites heights, a few gates a frame. Colors are vertex colors: a change of state
- * rewrites a gate's range and compiles nothing. Vertices are kept about the course's own origin,
- * since world X/Z run past what a float32 holds to the centimeter.
+ * Drawing: a gate on the ground or the water is a thing an event would put there (ski poles, a truss
+ * gantry with a banner, feather flags, inflatable buoys), lit and shadowed as the map around it is.
+ * One in the air is a sign, in flat color that reads from a kilometer off. A course is at most six
+ * meshes under the stream root, whatever its number of gates: `cloth` (banners, flags, buoys and ski
+ * poles, in each gate's color, lit), `neutral` (trusses, checks and sign panels, lit), `tint` (hoops,
+ * pylons and arrows, in color, unlit), `flat` (targets, draped on the ground), `wall`
+ * (barriers) and one translucent `beacon` over the next gate. Every vertex keeps its offset from an
+ * anchor (the ground under its own post, the top of the higher post, the course's air), so standing
+ * the gates again on ground that has streamed in finer only rewrites heights, a few gates a frame.
+ * Colors are vertex colors: a change of state rewrites a gate's range and compiles nothing. Vertices
+ * are kept about the course's own origin, since world X/Z run past what a float32 holds to the
+ * centimeter.
  *
  * The clock (`time`) is simulated seconds: see course-crossing.ts and `EarthCourseFrame.time`.
  *
@@ -37,7 +41,15 @@ import * as THREE from 'three';
 import { CourseWatch, type Crossing, type CrossingGate } from './course-crossing';
 
 /** How a gate is drawn, and what counts as going through it. */
-export type EarthCourseGateStyle = 'poles' | 'arch' | 'hoop' | 'pylons' | 'target' | 'none';
+export type EarthCourseGateStyle =
+  | 'poles'
+  | 'arch'
+  | 'flags'
+  | 'buoys'
+  | 'hoop'
+  | 'pylons'
+  | 'target'
+  | 'none';
 
 /** How a gate looks now: a host's rules, told to the view. */
 export type EarthCourseGateState = 'ahead' | 'next' | 'passed' | 'missed' | 'hidden';
@@ -52,14 +64,19 @@ export interface EarthCourseGate {
   /** Meters between its posts; a hoop's or target's diameter. */
   width: number;
   /**
-   * `poles` (default): two slim poles with flags, as a ski gate. `arch`: two posts and a beam, a
-   * start or finish. `hoop`: a ring in the air. `pylons`: two tall cones, as in an air race.
-   * `target`: rings on the ground to land or stop on. `none`: nothing drawn, still judged.
+   * `poles` (default): two slim poles with flags, as a ski gate. `arch`: a banner across the way
+   * between two truss towers, as over a street race. `flags`: a tall feather flag at either side, as
+   * at a rally or a bicycle race. `buoys`: two inflatable marks afloat, as in a boat race, smaller at
+   * a gate under 20 m wide, as for swimmers. `hoop`: a
+   * ring in the air. `pylons`: two tall cones, as in an air race. `target`: rings on the ground to
+   * land or stop on. `none`: nothing drawn, still judged.
    */
   style?: EarthCourseGateStyle;
+  /** An arch's banner in black and white checks: a start or a finish (default false). */
+  checkered?: boolean;
   /**
-   * Meters above its base within which passing counts. It is also the underside of an arch's beam
-   * and the height of pylons. Defaults: poles and none 8, arch 5, pylons 25, target 3.
+   * Meters above its base within which passing counts. It is also the underside of an arch's banner
+   * and the height of pylons. Defaults: poles, flags, buoys and none 8, arch 5, pylons 25, target 3.
    */
   height?: number;
   /**
@@ -124,6 +141,8 @@ export interface EarthCourses {
   clear(): void;
   get(id: string): EarthCourse | undefined;
   list(): EarthCourse[];
+  /** Every gate style this version draws, for a host that also runs on an older one. */
+  readonly styles: readonly EarthCourseGateStyle[];
   /** Change how a gate looks. False when there is no such course or gate. */
   setState(course: string, gate: string, state: EarthCourseGateState): boolean;
   /**
@@ -179,22 +198,40 @@ const PASSED = '#35b36b';
 const MISSED = '#8b9099';
 const POLE = '#f4f4f0';
 const PANEL = '#fbfbf7';
+const CHECK = '#17181a';
+const TRUSS = '#b9bfc4';
+const BALLAST = '#4b5056';
 /** How far a gate still ahead leans to gray, so the next one stands out. */
 const AHEAD_MUTE = 0.3;
 const DEFAULT_HEIGHT: Readonly<Record<EarthCourseGateStyle, number>> = {
   poles: 8,
   none: 8,
+  flags: 8,
+  buoys: 8,
   arch: 5,
   pylons: 25,
   target: 3,
   hoop: 0,
 };
+const STYLES = Object.freeze(Object.keys(DEFAULT_HEIGHT)) as readonly EarthCourseGateStyle[];
 /** Meters: a ski pole's height, a target's drape spacing and lift, the beacon. */
 const POLE_HEIGHT = 2.1;
 const TARGET_STEP = 3;
 const TARGET_LIFT = 0.14;
 const BEACON_HEIGHT = 45;
 const BEACON_RADIUS = 0.45;
+/** Meters: an arch's ballast blocks (their side and height, over the terrain: a sidewalk is drawn up to
+ * half a meter above it), a feather flag, a buoy over the water. */
+const BALLAST_SIDE = 0.9;
+const BALLAST_HEIGHT = 0.75;
+const FLAG_HEIGHT = 4.2;
+const FLAG_WIDTH = 0.95;
+const BUOY_HEIGHT = 3.6;
+const BUOY_RADIUS = 1.35;
+/** A gate this wide or wider has buoys of that size; a narrower one, for swimmers and paddlers, has
+ * smaller ones, down to the least share. */
+const BUOY_FULL_WIDTH = 20;
+const BUOY_LEAST = 0.4;
 /** Meters: a barrier's blocks, their height, half their width at the foot and the top, how deep
  * they are sunk into a slope. */
 const BLOCK_LENGTH = 3;
@@ -210,8 +247,10 @@ const SAMPLES_PER_FRAME = 96;
 const RESTAND = 0.03;
 const RENDER_ORDER = 5;
 
-type Part = 'tint' | 'neutral' | 'flat' | 'wall';
-const PARTS: readonly Part[] = ['tint', 'neutral', 'flat', 'wall'];
+type Part = 'cloth' | 'neutral' | 'tint' | 'flat' | 'wall';
+const PARTS: readonly Part[] = ['cloth', 'neutral', 'tint', 'flat', 'wall'];
+/** The parts in a gate's own color, which its state changes. */
+const COLORED = ['cloth', 'tint', 'flat'] as const;
 
 /** The buffers of one mesh, appended to while a course is laid out. */
 class Buffers {
@@ -377,8 +416,10 @@ class CourseLayer {
     this.group.userData.walkIgnore = true;
     this.group.visible = false;
     const materials: Record<Part, THREE.Material> = {
+      // One sided, so their shadows are cast by their backs and leave no stripes on their fronts.
+      cloth: new THREE.MeshLambertMaterial({ vertexColors: true }),
+      neutral: new THREE.MeshLambertMaterial({ vertexColors: true }),
       tint: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }),
-      neutral: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
       flat: new THREE.MeshBasicMaterial({
         vertexColors: true,
         side: THREE.DoubleSide,
@@ -404,15 +445,18 @@ class CourseLayer {
       return mesh;
     };
     this.meshes = {
-      tint: add('tint', materials.tint),
+      cloth: add('cloth', materials.cloth),
       neutral: add('neutral', materials.neutral),
+      tint: add('tint', materials.tint),
       flat: add('flat', materials.flat),
       wall: add('wall', materials.wall),
     };
     // Drawn is solid (walk-collision.ts), to wheels and feet alike.
     this.meshes.wall.userData.walkIgnore = false;
-    this.meshes.wall.castShadow = true;
-    this.meshes.wall.receiveShadow = true;
+    for (const part of ['cloth', 'neutral', 'wall'] as const) {
+      this.meshes[part].castShadow = true;
+      this.meshes[part].receiveShadow = true;
+    }
     this.meshes.flat.renderOrder = RENDER_ORDER;
     // A needle of light: wide at the gate, nothing at the top.
     const needle = new THREE.CylinderGeometry(0.04, BEACON_RADIUS, BEACON_HEIGHT, 8, 1, true);
@@ -574,8 +618,9 @@ class CourseLayer {
     this.origin = first === undefined ? [0, 0] : frame.toWorld(first.latitude, first.longitude);
     this.group.position.set(this.origin[0], 0, this.origin[1]);
     const buffers: Record<Part, Buffers> = {
-      tint: new Buffers(),
+      cloth: new Buffers(),
       neutral: new Buffers(),
+      tint: new Buffers(),
       flat: new Buffers(),
       wall: new Buffers(),
     };
@@ -699,7 +744,7 @@ class CourseLayer {
           : item.state === 'next'
             ? own
             : own.lerp(color(MISSED), AHEAD_MUTE);
-    for (const part of ['tint', 'flat'] as const) {
+    for (const part of COLORED) {
       const range = item.ranges[part];
       const colors = this.meshes[part].geometry.getAttribute('color') as
         | THREE.BufferAttribute
@@ -819,6 +864,101 @@ class Sketch {
     if (away > 0) ids.reverse();
     for (let i = 1; i < ids.length - 1; i++)
       this.buffers[part].indices.push(ids[0] as number, ids[i] as number, ids[i + 1] as number);
+  }
+
+  /** Cloth across the way: a face each way, `thick` apart, so either is lit from its own side. */
+  sheet(
+    part: Part,
+    corners: readonly Corner[],
+    anchor: number,
+    tone: THREE.Color,
+    thick = 0.03,
+  ): void {
+    for (const side of [-1, 1])
+      this.quad(
+        part,
+        corners.map(([a, y, f]): Corner => [a, y, f + (side * thick) / 2]),
+        anchor,
+        [0, 0, side],
+        tone,
+      );
+  }
+
+  /** A square bar between two points, each on its own anchor. */
+  bar(
+    part: Part,
+    from: Corner,
+    to: Corner,
+    thick: number,
+    [low, high]: readonly [from: number, to: number],
+    tone: THREE.Color,
+  ): void {
+    const along = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
+    const across = new THREE.Vector3(
+      Math.abs(along.y) > 0.9 ? 1 : 0,
+      Math.abs(along.y) > 0.9 ? 0 : 1,
+      0,
+    )
+      .cross(along)
+      .normalize();
+    const over = across.clone().cross(along);
+    const half = thick / 2;
+    const corner = (end: Corner, n: THREE.Vector3, w: THREE.Vector3, way: number): Corner => [
+      end[0] + (n.x + w.x * way) * half,
+      end[1] + (n.y + w.y * way) * half,
+      end[2] + (n.z + w.z * way) * half,
+    ];
+    for (const [n, w] of [
+      [across, over],
+      [across.clone().negate(), over],
+      [over, across],
+      [over.clone().negate(), across],
+    ] as const)
+      this.quad(
+        part,
+        [corner(from, n, w, -1), corner(from, n, w, 1), corner(to, n, w, 1), corner(to, n, w, -1)],
+        [low, low, high, high],
+        [n.x, n.y, n.z],
+        tone,
+      );
+  }
+
+  /** A round body: rings of `[y, radius]` from the bottom up, smooth between them. */
+  lathe(
+    part: Part,
+    a: number,
+    f: number,
+    rings: readonly (readonly [y: number, r: number])[],
+    anchor: number,
+    tone: THREE.Color,
+    sides = 16,
+  ): void {
+    // A ring's normal leans by the profile either side of it.
+    const lean = rings.map((_, i): [out: number, up: number] => {
+      const [y0, r0] = rings[Math.max(0, i - 1)] as readonly [number, number];
+      const [y1, r1] = rings[Math.min(rings.length - 1, i + 1)] as readonly [number, number];
+      const length = Math.hypot(y1 - y0, r1 - r0) || 1;
+      return [(y1 - y0) / length, (r0 - r1) / length];
+    });
+    const ids = rings.map(([y, r], ring) =>
+      Array.from({ length: sides + 1 }, (_, i) => {
+        const angle = (i / sides) * Math.PI * 2;
+        const [c, s] = [Math.cos(angle), Math.sin(angle)];
+        const [out, up] = lean[ring] as [number, number];
+        return this.vertex(part, a + c * r, y, f + s * r, anchor, [c * out, up, s * out], tone);
+      }),
+    );
+    for (let ring = 0; ring < ids.length - 1; ring++)
+      for (let i = 0; i < sides; i++) {
+        const [low, high] = [ids[ring] as number[], ids[ring + 1] as number[]];
+        const [p, q, r, s] = [low[i], low[i + 1], high[i + 1], high[i]] as [
+          number,
+          number,
+          number,
+          number,
+        ];
+        this.buffers[part].indices.push(p, q, r, p, r, s);
+      }
   }
 
   /** An upright round post, from radius `r0` at `y0` to `r1` at `y1`. */
@@ -948,11 +1088,11 @@ function drawGate(sketch: Sketch, gate: EarthCourseGate): number {
         const anchor = foot(side * half);
         const a = side * half;
         // Sunk a little: a slope under the pole must not show its end.
-        sketch.post('tint', a, 0, -0.3, POLE_HEIGHT, 0.045, 0.035, anchor, tint);
+        sketch.post('cloth', a, 0, -0.3, POLE_HEIGHT, 0.045, 0.035, anchor, tint);
         // The flag hangs outward, off the way through.
         const out = a + side * 0.75;
-        sketch.quad(
-          'tint',
+        sketch.sheet(
+          'cloth',
           [
             [a, POLE_HEIGHT - 0.6, 0],
             [out, POLE_HEIGHT - 0.55, 0],
@@ -960,49 +1100,64 @@ function drawGate(sketch: Sketch, gate: EarthCourseGate): number {
             [a, POLE_HEIGHT - 0.05, 0],
           ],
           anchor,
-          [0, 0, -1],
           tint,
         );
       }
       return middle;
     }
-    case 'arch': {
-      const top = aloft
-        ? middle
-        : sketch.anchor([
-            [0, 0],
-            [-half, 0],
-            [half, 0],
-          ]);
-      const thick = Math.min(0.9, Math.max(0.35, gate.width * 0.06));
+    case 'arch':
+      drawArch(sketch, gate, height, foot, aloft ? middle : undefined, tint);
+      return middle;
+    case 'flags': {
+      for (const side of [-1, 1]) drawFeather(sketch, side, half, foot(side * half), tint);
+      return middle;
+    }
+    case 'buoys': {
+      const size = Math.min(1, Math.max(BUOY_LEAST, gate.width / BUOY_FULL_WIDTH));
+      const [r, h] = [BUOY_RADIUS * size, BUOY_HEIGHT * size];
       for (const side of [-1, 1]) {
-        const inner = side * half;
-        const outer = side * (half + thick);
-        const [a0, a1] = [Math.min(inner, outer), Math.max(inner, outer)];
-        sketch.box('tint', [a0, -0.6, -thick / 2], [a1, height, thick / 2], foot(inner), tint);
-      }
-      // The beam rests on the higher post; the lower one's top is hidden behind its end.
-      sketch.box(
-        'tint',
-        [-half - thick, height, -thick / 2],
-        [half + thick, height + thick * 1.3, thick / 2],
-        top,
-        tint,
-      );
-      // A white band along the beam, both faces, so it reads as a line to cross.
-      for (const f of [-thick / 2 - 0.02, thick / 2 + 0.02])
-        sketch.quad(
-          'neutral',
+        const a = side * (half + r);
+        const anchor = foot(a);
+        // A white belt round the middle, and a rounded top.
+        const belt = [h * 0.42, h * 0.62] as const;
+        sketch.lathe(
+          'cloth',
+          a,
+          0,
           [
-            [-half, height + thick * 0.45, f],
-            [half, height + thick * 0.45, f],
-            [half, height + thick * 0.85, f],
-            [-half, height + thick * 0.85, f],
+            [-0.8, r * 0.9],
+            [0, r],
+            [belt[0], r],
           ],
-          top,
-          [0, 0, Math.sign(f)],
+          anchor,
+          tint,
+        );
+        sketch.lathe(
+          'neutral',
+          a,
+          0,
+          [
+            [belt[0], r],
+            [belt[1], r],
+          ],
+          anchor,
           pole,
         );
+        sketch.lathe(
+          'cloth',
+          a,
+          0,
+          [
+            [belt[1], r],
+            [h * 0.84, r * 0.97],
+            [h * 0.93, r * 0.8],
+            [h * 0.985, r * 0.45],
+            [h, 0],
+          ],
+          anchor,
+          tint,
+        );
+      }
       return middle;
     }
     case 'pylons': {
@@ -1113,6 +1268,176 @@ function drawGate(sketch: Sketch, gate: EarthCourseGate): number {
       band(3, pole);
       return middle;
     }
+  }
+}
+
+/**
+ * An arch: a banner between two square truss towers that stand on ballast blocks clear of the way.
+ * `air` is the anchor of an arch hung in the air, whose towers have no ground of their own.
+ */
+function drawArch(
+  sketch: Sketch,
+  gate: EarthCourseGate,
+  height: number,
+  foot: (a: number) => number,
+  air: number | undefined,
+  tint: THREE.Color,
+): void {
+  const half = gate.width / 2;
+  const middle = half + BALLAST_SIDE / 2;
+  const white = color(PANEL);
+  const [truss, ballast] = [color(TRUSS), color(BALLAST)];
+  // The banner hangs level over the higher tower's ground.
+  const top =
+    air ??
+    sketch.anchor([
+      [0, 0],
+      [-middle, 0],
+      [middle, 0],
+    ]);
+  const banner = Math.min(1.5, Math.max(0.9, gate.width * 0.1));
+  const crown = height + banner;
+  const side = 0.42;
+  const chord = 0.07;
+  const reach = side / 2 - chord / 2;
+  for (const way of [-1, 1]) {
+    const a = way * middle;
+    const ground = foot(a);
+    const block = BALLAST_SIDE / 2;
+    sketch.box(
+      'neutral',
+      [a - block, -0.6, -block],
+      [a + block, BALLAST_HEIGHT, block],
+      ground,
+      ballast,
+    );
+    const corners = [
+      [-reach, -reach],
+      [reach, -reach],
+      [reach, reach],
+      [-reach, reach],
+    ] as const;
+    for (const [da, df] of corners)
+      sketch.bar(
+        'neutral',
+        [a + da, BALLAST_HEIGHT, df],
+        [a + da, crown + 0.12, df],
+        chord,
+        [ground, top],
+        truss,
+      );
+    // Lacing zigzags up each face of the tower, as far as the banner on the lower ground.
+    const bays = Math.max(2, Math.round((height - BALLAST_HEIGHT) / 0.75));
+    const rise = (height - BALLAST_HEIGHT) / bays;
+    for (const [i, from] of corners.entries()) {
+      const to = corners[(i + 1) % corners.length] as readonly [number, number];
+      for (let bay = 0; bay < bays; bay++) {
+        const [p, q] = bay % 2 === 0 ? [from, to] : [to, from];
+        const y = BALLAST_HEIGHT + bay * rise;
+        sketch.bar(
+          'neutral',
+          [a + p[0], y, p[1]],
+          [a + q[0], y + rise, q[1]],
+          0.035,
+          [ground, ground],
+          truss,
+        );
+      }
+    }
+  }
+  const deep = 0.12;
+  const end = middle - reach;
+  sketch.box('cloth', [-end, height, -deep], [end, crown, deep], top, tint);
+  // Its frame: a rail along each edge, front and back.
+  for (const y of [height, crown])
+    for (const f of [-deep, deep])
+      sketch.bar('neutral', [-end, y, f], [end, y, f], chord, [top, top], truss);
+  const faces = [-deep - 0.012, deep + 0.012] as const;
+  const field = (a0: number, y0: number, a1: number, y1: number, tone: THREE.Color): void => {
+    for (const f of faces)
+      sketch.quad(
+        'neutral',
+        [
+          [a0, y0, f],
+          [a1, y0, f],
+          [a1, y1, f],
+          [a0, y1, f],
+        ],
+        top,
+        [0, 0, Math.sign(f)],
+        tone,
+      );
+  };
+  if (gate.checkered !== true) {
+    // A white band along the banner, so it reads as a line to cross.
+    field(-half, height + banner * 0.4, half, height + banner * 0.66, white);
+    return;
+  }
+  const black = color(CHECK);
+  const rows = 2;
+  const [y0, y1] = [height + banner * 0.2, height + banner * 0.86];
+  const check = (y1 - y0) / rows;
+  const columns = Math.max(4, Math.round(gate.width / check));
+  const wide = gate.width / columns;
+  for (let row = 0; row < rows; row++)
+    for (let column = 0; column < columns; column++)
+      field(
+        -half + column * wide,
+        y0 + row * check,
+        -half + (column + 1) * wide,
+        y0 + (row + 1) * check,
+        (row + column) % 2 === 0 ? black : white,
+      );
+}
+
+/** A feather flag beside the way: a pole that bends over at its top, and a tall sail outward of it. */
+function drawFeather(
+  sketch: Sketch,
+  side: number,
+  half: number,
+  anchor: number,
+  tint: THREE.Color,
+): void {
+  const mast = color(TRUSS);
+  const white = color(PANEL);
+  // Meters outward of the pole's foot, at a share of its height: straight, then over in an arc.
+  const bend = (t: number): number => FLAG_WIDTH * Math.max(0, (t - 0.55) / 0.45) ** 2.4;
+  const at = (t: number): number => side * (half + bend(t));
+  const outer = side * (half + FLAG_WIDTH);
+  sketch.box(
+    'neutral',
+    [side * half - 0.32, -0.3, -0.32],
+    [side * half + 0.32, 0.09, 0.32],
+    anchor,
+    color(BALLAST),
+  );
+  const rows = [0.17, 0.3, 0.42, 0.55, 0.66, 0.76, 0.85, 0.93, 1] as const;
+  let below = 0;
+  for (const t of rows) {
+    sketch.bar(
+      'neutral',
+      [at(below), below * FLAG_HEIGHT, 0],
+      [at(t), t * FLAG_HEIGHT, 0],
+      0.055,
+      [anchor, anchor],
+      mast,
+    );
+    if (below > 0) {
+      // A white band above the foot of the sail.
+      const banded = below === rows[1];
+      sketch.sheet(
+        banded ? 'neutral' : 'cloth',
+        [
+          [at(below), below * FLAG_HEIGHT, 0],
+          [outer, below * FLAG_HEIGHT, 0],
+          [outer, t * FLAG_HEIGHT, 0],
+          [at(t), t * FLAG_HEIGHT, 0],
+        ],
+        anchor,
+        banded ? white : tint,
+      );
+    }
+    below = t;
   }
 }
 
@@ -1288,6 +1613,7 @@ export class EarthCourseDirector implements EarthCourses {
   /** The layer whose ground is looked at first this frame, so none starves. */
   private turn = 0;
   private disposed = false;
+  readonly styles: readonly EarthCourseGateStyle[] = STYLES;
 
   constructor(private readonly host: EarthCourseHost = {}) {}
 

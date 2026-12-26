@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.war_remnants_museum",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:d9145dfca072e82be9282cc88e11a527f2e41998277e77cfe8f465b47e0b1e0f",
+  "sourceHash": "sha256:094213b0aec514aadb4ef88d315659116ed681a9d03be2ae72b1c7c6647bc161",
+  "runtimeHash": "sha256:44177fc93196f2555b984688606296ef27a71e7f9f3f348fc406ebc9ebc43f61",
+  "captureReportHash": "sha256:b048c098a1a11e8fcdcb1cfd255f3ddc54dde2a546c20dfc605aaaa1f22c49e0",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/back.png",
+      "shots/court-fighter.png",
+      "shots/fighter-close.png",
+      "shots/from-the-air.png",
+      "shots/front-corner.png",
+      "shots/front.png",
+      "shots/name-close.png",
+      "shots/side.png",
+      "shots/under-the-box.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared at full size with photographs 07 and 11. The raised box on dark columns, the stepped edge between the grey wall and the stone in long courses with its pale bands, the round emblem with the white dove over three bombs, the gilt name in two lines, the mauve banner with its star and the recess beside it agree in place, number and colour. The banner now has the dull mauve measured in photograph 07. Weaker: the words of the emblem's rim are left out and the letters are plain block shapes.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=war_remnants_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court-fighter.png",
+      "medium-fi/fighter-close.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/front-corner.png",
+      "medium-fi/front.png",
+      "medium-fi/name-close.png",
+      "medium-fi/side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under-the-box.png"
+    ],
+    "notes": "At street distance the name, the emblem and the banner read in noon and late light and the columns stay dark under the box. At block and skyline distance the flat box with its two tones, the glass pyramid and the banner keep their place; the small flags drop out at the district level, the fighter and the emblem only at the skyline level.",
+    "captureReportHash": "sha256:7d9abb820c4f2a4657bd7f7a44a8e1e32e4d08298d28716e797b7657ea4a2428",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=war_remnants_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan is the mapped one, 37.6 by 40.5 m. The underside at 5.4 m and the parapet at 15.5 m come from one photograph with its vanishing points. The back and the south-west side are plain walls, the height of the glass pyramid and the place of the fighter are estimates, and the record calls them so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:49d7bd956f693985e57f38a5faa0e57161e0fd782d48b4798dee89d4e5240b4f",
+    "notes": [
+      "The museum fills its mapped outline and its front with the name faces south-east over the court to Vo Van Tan Street.",
+      "The place check is ok: 7 neighbours of unknown height, 12 outlines cleared, no bare ground, no footing bared.",
+      "In the World sheet it stands level on its court among the mapped neighbours without touching them; the fighter is in the court in front."
+    ]
+  }
+}

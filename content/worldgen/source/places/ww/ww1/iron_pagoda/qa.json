@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.iron_pagoda",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:cf87a65907e177c01928b21e9806116b61f7d305de34b225582eb8282002ca7c",
+  "sourceHash": "sha256:4779db9fc0861aab6a5793188327c4eb093716622c2f06b89a8898ed06e614bb",
+  "runtimeHash": "sha256:913d660e32abeb85bd90d52c26edef6ee01bfa2b693c1c8fa2966b9519b0190b",
+  "captureReportHash": "sha256:e89b789a964b9384fe2d5885c3db08d4db52dbb508cd4aa75274260de5bff017",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/avenue.png",
+      "shots/crown.png",
+      "shots/foot.png",
+      "shots/from-the-corner.png",
+      "shots/storeys.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with open photographs by Windmemories (2014, 2025) and laid over the corner view of 2025 with a solved camera: after a correction the thirteen eaves agree within about 0.3 m and the corners within about 0.1 m, with the ground read at the foot of the railing. Each storey has its two rows of tile brackets, its short eave with buff roundels, and up to the eleventh storey a ledge on brackets of its own, as the photographs show. The brown glazes, the reddish bands of the foot, the orange-buff niches and the dark open windows agree with daylight photographs. The figures on the glazed tiles are only panels of mixed colour, and the railing round the pagoda is left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=iron_pagoda --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/avenue.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/crown.png",
+      "medium-fi/foot.png",
+      "medium-fi/from-the-corner.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/storeys.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The thirteen eaves, the taper and the brown tone hold from level to level; nothing floats, flickers or turns inside out, and the slit over the brackets that let light through is closed.",
+    "captureReportHash": "sha256:a1b817500d8017ed8c1abce3587a5eb48273d0e335180e89f7df20af81b1367f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=iron_pagoda"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 56.88 m, the thirteen storeys, the eight sides and the date are published. Heights and widths of the storeys, the ledges and the bands of the foot are scaled from photographs by the published height. Which niches are open windows follows a repeating order read from three photographs, which the facts say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:c156c7c41da839bc6b8468e9cd3c50fc3695840d9d107a04c902f8928ecfed61",
+    "notes": [
+      "The model stands on the mapped octagon of about 11 m, square to its longest side, and replaces only that outline.",
+      "The place check found it clear of its one neighbour 6 m away, with no bare ground and no bared footing; the ground is levelled at 77 m, as on the avenue to the south."
+    ]
+  }
+}

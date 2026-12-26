@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_chiang_man",
+  "kind": "static-structure",
+  "title": "Wat Chiang Man",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_chiang_man",
+        "output": "assets/places/w5/w5q/wat_chiang_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a32c620c8d21cd3a467f5073f2823db7f93fc96213ed8910cca49b6a6cf241dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_chiang_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "lanna",
+        "path": "models/lanna.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bagrati_cathedral",
+  "kind": "static-structure",
+  "title": "Bagrati Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bagrati_cathedral",
+        "output": "assets/places/sz/szw/bagrati_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:327c98dd034fdeff6386c38ee952c02476d9a884bf5094a7ec85fee7d5fde7e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bagrati_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

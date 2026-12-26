@@ -1,0 +1,364 @@
+{
+  "id": "avukana_buddha_statue",
+  "planId": "avukana_buddha_statue",
+  "title": "Avukana Buddha Statue",
+  "assetId": "molen.worldgen.structure.avukana_buddha_statue",
+  "wikidataId": "Q3491563",
+  "category": "statue",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.5127341,
+    "latitude": 8.0108917
+  },
+  "visualBrief": "A standing Buddha about 12 m high cut from a granite cliff: right arm bent with the open hand raised, edge on to the front, left hand gathering the robe at the shoulder, right shoulder bare, thin robe in close parallel pleats with a turned-up corner at the hem, small curls and a stone flame on the head. It stands on a round lotus pedestal between the low stone walls of a lost image house, with the brown cliff behind it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tc/tc3/avukana_buddha_statue/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/node/4081329203",
+    "https://en.wikipedia.org/wiki/Avukana_Buddha_statue",
+    "https://commons.wikimedia.org/wiki/File:Avukana_Buddha_Statue_06.JPG",
+    "https://commons.wikimedia.org/wiki/File:Avukana_Buddha_Statue_05.JPG",
+    "https://commons.wikimedia.org/wiki/File:Buda_de_Avukana_-_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Avukana_Buddha_Statue_04.JPG",
+    "https://commons.wikimedia.org/wiki/File:Avukana10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Avukana14.jpg",
+    "https://commons.wikimedia.org/wiki/File:Avukana15.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aukana_Buddha.jpg",
+    "https://qualla.com/avukana-buddha-statue/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Figure 11.84 m (38 ft 10 in) from sole to crown, over 14 m with its pedestal; image house 22.6 by 19.2 m (74 by 63 ft)",
+      "source": "https://en.wikipedia.org/wiki/Avukana_Buddha_statue"
+    },
+    {
+      "fact": "Widths, depths and heights of the figure, robe, pedestal, cliff and walls from cameras solved together on four photographs (2.9 px), scaled by the published height; the image house then comes out 22.6 by 19 m as published",
+      "source": "https://commons.wikimedia.org/wiki/File:Avukana_Buddha_Statue_06.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 136,
+    "anchor": [
+      80.5127341,
+      8.0108917
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the sandy court in front of the pedestal; walls and rock go down 1 to 1.5 m.",
+    "bounds": [
+      80.5126343,
+      8.0107884,
+      80.5129065,
+      8.0110462
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.5,
+          -11
+        ],
+        [
+          17.2,
+          -11
+        ],
+        [
+          17.2,
+          -1.5
+        ],
+        [
+          11.5,
+          -1.5
+        ],
+        [
+          11.5,
+          19
+        ],
+        [
+          -11.5,
+          19
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Outline of the model itself (image house, cliff and the two boulders beside it); no building is mapped there."
+    },
+    "source": "https://www.openstreetmap.org/node/4081329203",
+    "notes": "The figure faces east (Wikipedia). The mapped point is taken as the middle of the image house, which puts the feet 9 m west of it, 8 m from the coordinate on Wikipedia. The coordinate given with the target lies about 1.5 km away."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tc/tc3/avukana_buddha_statue/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "statue": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "rock": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 1
+      },
+      "brick": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "sand": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "statue": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "statue": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "statue": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-as-in-the-photograph",
+      "position": [
+        0.2,
+        8.5,
+        37.4
+      ],
+      "lookAt": [
+        -0.1,
+        6.6,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "from-the-court-in-front-low",
+      "position": [
+        -0.1,
+        1.7,
+        14.5
+      ],
+      "lookAt": [
+        -0.1,
+        6.9,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "from-the-right-front-as-in-the-photograph",
+      "position": [
+        -19,
+        6.8,
+        19.5
+      ],
+      "lookAt": [
+        0,
+        7.2,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "head-and-hands-close",
+      "position": [
+        -2.6,
+        11.6,
+        7.6
+      ],
+      "lookAt": [
+        -0.2,
+        11.8,
+        0.6
+      ],
+      "fov": 42
+    },
+    {
+      "name": "from-the-air-north-east",
+      "position": [
+        22,
+        22,
+        30
+      ],
+      "lookAt": [
+        0,
+        4,
+        3
+      ],
+      "fov": 44
+    },
+    {
+      "name": "feet-and-hem",
+      "position": [
+        -2.4,
+        3.4,
+        8.2
+      ],
+      "lookAt": [
+        0,
+        2.5,
+        1.5
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "No outline of the statue or its walls is mapped; the position is good to about 10 m.",
+    "Depths may be off by 15 per cent: no photograph shows the figure from the side.",
+    "The left side of the figure, the back of the cliff and the north walls are assumed.",
+    "The carving on the walls is reduced to plain pilasters and ledges.",
+    "Offering tables, lamps, signs and the trees on the cliff are not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.449999809265137,
+      -1.5,
+      -10.874615669250488
+    ],
+    "max": [
+      17,
+      14.430000305175781,
+      19.600000381469727
+    ]
+  },
+  "size": [
+    28.449999809265137,
+    15.930000305175781,
+    30.474616050720215
+  ],
+  "mesh": {
+    "triangles": 37167,
+    "vertices": 103411,
+    "materials": 5,
+    "bytes": 4172036,
+    "sha256": "sha256:e55ed07c29c21368d8bb51a821ae802225b37d009256401c45a907ee90b0209a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

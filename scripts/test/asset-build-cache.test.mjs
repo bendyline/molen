@@ -297,6 +297,44 @@ test('only a changed model is regenerated, and shared dynamic recipe changes inv
   assert.deepEqual(runIds(await build(root)), []);
 });
 
+test('a place added to the structure index reruns only jobs that go through the list', async () => {
+  const root = await fixture();
+  const index = 'content/worldgen/source/structure-index.json';
+  const list = (...keys) =>
+    put(root, index, JSON.stringify(keys.map((key) => ({ key, sourcePath: `assets/${key}` }))));
+  await put(
+    root,
+    'packages/worldgen/scripts/structure-source-paths.mjs',
+    `import { readFileSync } from 'node:fs';
+     export const knownSourceEntries = () => JSON.parse(readFileSync('${index}', 'utf8'));
+     export const structureSourceDirectory = (key) =>
+       knownSourceEntries().find((entry) => entry.key === key).sourcePath;`,
+  );
+  const job = (id, name, body) =>
+    put(
+      root,
+      `scripts/${id}.mjs`,
+      `import { mkdirSync, writeFileSync } from 'node:fs';
+       import { ${name} } from '../packages/worldgen/scripts/structure-source-paths.mjs';
+       const directory = ${body};
+       mkdirSync(directory, { recursive: true });
+       writeFileSync(directory + '/model.glb', '${id}');`,
+    );
+  // "one" asks where its model lives; "two" goes through every place.
+  await job('one', 'structureSourceDirectory', "structureSourceDirectory('one')");
+  await job('two', 'knownSourceEntries', "'assets/two-of-' + knownSourceEntries().length");
+  await list('one');
+  await build(root);
+  await list('one', 'another');
+  assert.deepEqual(runIds(await build(root)), ['two']);
+  assert.deepEqual(runIds(await build(root)), []);
+  // A folder that moves takes the model with it, so its job runs again.
+  await put(root, index, JSON.stringify([{ key: 'one', sourcePath: 'assets/moved' }]));
+  await rm(join(root, 'assets/one'), { recursive: true });
+  assert.deepEqual(runIds(await build(root)), ['one', 'two']);
+  assert.ok(existsSync(join(root, 'assets/moved/model.glb')));
+});
+
 /** A published bundle's release: its listing and its attachments, served as GitHub serves them. */
 function releaseServer(root, manifest) {
   const packs = join(root, '.artifacts/asset-packs');
@@ -774,6 +812,24 @@ test('a build imports what changed, writes its sidecars, and changes no committe
   assert.deepEqual(await committedFiles(root), committed);
 });
 
+test('a build killed in a later stage keeps the records of its generators', async () => {
+  const root = await fixture();
+  const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
+  plan.afterImport = [{ id: 'later', command: ['node', 'scripts/later.mjs'] }];
+  await put(root, 'asset-build.json', JSON.stringify(plan));
+  await put(
+    root,
+    'scripts/later.mjs',
+    `
+    import { existsSync, writeFileSync } from 'node:fs';
+    ${HOLD}
+    writeFileSync('assets/one/level.glb', 'level');
+  `,
+  );
+  await killBuildWhileHeld(root);
+  assert.deepEqual(runIds(await build(root)), []);
+});
+
 test('a copied model keeps the bytes of its source, and its sidecar says so', async () => {
   const root = await library('copy');
   await build(root);
@@ -961,11 +1017,14 @@ test('a build killed outright leaves committed files alone, and the next one jus
   `,
   );
   const committed = await committedFiles(root);
+  // A model no job makes is set aside while the jobs run, and must outlive the build that did it.
+  await put(root, 'assets/mine/model.glb', 'made by hand');
   await killBuildWhileHeld(root);
   assert.deepEqual(await committedFiles(root), committed);
   const report = await build(root);
   assert.deepEqual(runIds(report), ['one', 'two']);
   assert.deepEqual(await committedFiles(root), committed);
+  assert.equal(await readFile(join(root, 'assets/mine/model.glb'), 'utf8'), 'made by hand');
 });
 
 test('an after-import job that read rewritten metadata still owns its outputs', async () => {

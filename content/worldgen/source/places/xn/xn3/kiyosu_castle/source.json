@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kiyosu_castle",
+  "kind": "static-structure",
+  "title": "Kiyosu Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kiyosu_castle",
+        "output": "assets/places/xn/xn3/kiyosu_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd119cb723ea2773ecb2c47c321181610ef932675cb1cdf7a1a1c5e590df5c33"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kiyosu_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "id": "cathedral_of_the_archangel_moscow",
+  "planId": "cathedral_of_the_archangel_moscow",
+  "title": "Cathedral of the Archangel",
+  "assetId": "molen.worldgen.structure.cathedral_of_the_archangel_moscow",
+  "wikidataId": "Q917830",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.617828,
+    "latitude": 55.750197
+  },
+  "visualBrief": "The burial church of the tsars on the south side of Cathedral Square in the Kremlin, built 1505-1508 by the Italian Alevisio Novy. Its white walls carry two storeys of pilasters with full entablatures, five uneven bays on the long sides and three on the short ones, under round gables filled with scallop shells; the middle gable of the west front holds four round windows over a paired window and a deep painted porch. One tall gilded onion and four silver helmets stand on white drums over a dark copper roof. Five apses, two round chapels, raking buttresses and a vaulted annexe crowd its east and river sides.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/cathedral_of_the_archangel_moscow/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_Cathedral_of_the_Archangel-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Archangel_in_Moscow_Kremlin.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow._Kremlin._Cathedral_of_the_Archangel_P5152599_2600.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow._Kremlin._Cathedral_of_the_Archangel_P5152492_2600.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moscow_-_2026-3_-_View_of_the_Kremlin_%D1%81hurches_from_the_Sofiyskaya_Embankment.jpg",
+    "https://en.wikipedia.org/wiki/Cathedral_of_the_Archangel"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan with its uneven bays, apses, chapels, annexe and drums (central drum 6.4 m across, 32.5-35.5 m; walls 19.5 m; vaults 22-23.5 m; ridge 25.5 m), as mapped in OpenStreetMap (building 92491 and its parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1505-1508 by Aloisio the New (Alevisio Novy); five domes, scallop shells in the gables, vaulted annexe and buttresses on the south",
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_the_Archangel"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 157,
+    "anchor": [
+      37.617828,
+      55.750197
+    ],
+    "heading": 0.1309,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      37.6174737,
+      55.7500112,
+      37.6181304,
+      55.7503388
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.6,
+          -13.6
+        ],
+        [
+          17.4,
+          -13.6
+        ],
+        [
+          17.4,
+          13
+        ],
+        [
+          13,
+          13.6
+        ],
+        [
+          13,
+          20.1
+        ],
+        [
+          3.9,
+          20.1
+        ],
+        [
+          3.9,
+          18.6
+        ],
+        [
+          -16.9,
+          18.6
+        ],
+        [
+          -16.9,
+          13.2
+        ],
+        [
+          -20.6,
+          13.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/55.750197/37.617828",
+    "notes": "The central dome stands at the anchor; +X runs along the mapped walls to the apses. The site is graded in terrain/site-grades.json with Cathedral Square."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/uc/ucf/cathedral_of_the_archangel_moscow/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.34,
+        "metallic": 0.5
+      }
+    },
+    "errorMeters": 1.3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.34,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.34,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.34,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -68,
+        8,
+        -14
+      ],
+      "lookAt": [
+        -6,
+        19,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northeast-above",
+      "position": [
+        36,
+        34,
+        -46
+      ],
+      "lookAt": [
+        -1,
+        17,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southwest",
+      "position": [
+        -46,
+        14,
+        52
+      ],
+      "lookAt": [
+        -3,
+        17,
+        2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast-above",
+      "position": [
+        44,
+        38,
+        46
+      ],
+      "lookAt": [
+        0,
+        16,
+        2
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey, gable, drum and dome heights are scaled from photographs against the mapped plan (gables spring at 18.4 m, central drum 32 m, cross 45 m); they may be about 1 m off, and the mapped wall height is 1 m more.",
+    "The two northern side domes are not separate in the map data and are placed as the mirror of the southern ones, as photographs show.",
+    "Leaf ornament, capitals and porch frescoes are simplified; gutters are few.",
+    "The site is levelled at 157 m, the south end of Cathedral Square; the elevation data shows the churches' own mass."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.899999618530273,
+      -1.600000023841858,
+      -13.699999809265137
+    ],
+    "max": [
+      15.605189323425293,
+      44.900001525878906,
+      18.899999618530273
+    ]
+  },
+  "size": [
+    36.505188941955566,
+    46.500001549720764,
+    32.59999942779541
+  ],
+  "mesh": {
+    "triangles": 28406,
+    "vertices": 57810,
+    "materials": 4,
+    "bytes": 2424876,
+    "sha256": "sha256:4d208f703bdc0c31f86aa14f5b0e85bb6ccb6b74257d73ffc795dcc8606ccd0d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

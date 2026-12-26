@@ -26,16 +26,25 @@
 // distances give the caster's, and sixteen taps over a disc of the width that makes blur the edge.
 // They lie on a golden-angle spiral, whose taps line up along no edge, so the blur has neither steps
 // nor noise. What stands closer keeps the sharp edge above.
+//
+// What it costs. three's unroller writes the softening's loops out in full: left as loops, their
+// texture reads took a fifth of the time to draw a night frame in which none of them ran, and more
+// by day (2026-12-24, Chrome on an Apple M5 Max; the same reads without a loop cost next to nothing
+// idle). Keep it so: no `for` around a `texture` here without the pragmas. A light that
+// gives no light, the sun at night, is not looked up at all. The maps' coordinates are worked out
+// here rather than passed (lit-inputs.ts).
 
 import * as THREE from 'three';
 import type { FarShadowUniforms } from './far-shadow';
+import { beforeLighting, knowsShadowCoords, passedWhen } from './lit-inputs';
 import type { NearShadowUniforms } from './near-shadow';
 
 /** Where a map starts handing over to the next one out, as a share of its half-width. */
 export const HANDOVER = 0.8;
 
-const PARS_VERTEX = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+/** `passed`: GLSL condition under which the vertex shader passes the coordinates (lit-inputs.ts). */
+const parsVertexCode = (passed: string): string => /* glsl */ `
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0 && ${passed}
 	uniform mat4 molenNearShadowMatrix;
 	uniform vec4 molenNearShadow;
 	uniform mat4 molenFarShadowMatrix;
@@ -46,22 +55,46 @@ const PARS_VERTEX = /* glsl */ `
 `;
 
 // Sunlight is parallel: the maps' coordinates need no divide.
-const VERTEX = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+const vertexCode = (passed: string): string => /* glsl */ `
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0 && ${passed}
 	vMolenNearShadowCoord = ( molenNearShadowMatrix * ( worldPosition + vec4( shadowWorldNormal * molenNearShadow.z, 0.0 ) ) ).xyz;
 	vMolenFarShadowCoord = ( molenFarShadowMatrix * ( worldPosition + vec4( shadowWorldNormal * molenFarShadow.z, 0.0 ) ) ).xyz;
 #endif
 `;
 
-const PARS_FRAGMENT = /* glsl */ `
+/** The same, and three's own coordinates for each light, in the fragment shader. */
+const FRAGMENT_COORDS = /* glsl */ `		#pragma unroll_loop_start
+		for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
+			vDirectionalShadowCoord[ i ] = directionalShadowMatrix[ i ] * ( litPlace + litNormal * directionalLightShadows[ i ].shadowNormalBias );
+		}
+		#pragma unroll_loop_end
+		#if defined( SHADOWMAP_TYPE_PCF )
+		vMolenNearShadowCoord = ( molenNearShadowMatrix * ( litPlace + litNormal * molenNearShadow.z ) ).xyz;
+		vMolenFarShadowCoord = ( molenFarShadowMatrix * ( litPlace + litNormal * molenFarShadow.z ) ).xyz;
+		#endif`;
+
+/** three's own declaration and sum of those coordinates, in its shadow chunks. */
+const THREE_COORD = 'varying vec4 vDirectionalShadowCoord[ NUM_DIR_LIGHT_SHADOWS ];';
+const THREE_COORD_SET =
+  'vDirectionalShadowCoord[ i ] = directionalShadowMatrix[ i ] * shadowWorldPosition;';
+
+const parsFragmentCode = (passed: string): string => /* glsl */ `
 #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+	#if ! ( ${passed} ) || defined( SHADOWMAP_TYPE_PCF )
+	uniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];
+	#endif
 	#if defined( SHADOWMAP_TYPE_PCF )
 	uniform vec4 molenNearShadow;
 	uniform vec4 molenFarShadow;
 	uniform sampler2DShadow molenNearShadowMap;
 	uniform sampler2DShadow molenFarShadowMap;
+	#if ${passed}
 	varying vec3 vMolenNearShadowCoord;
 	varying vec3 vMolenFarShadowCoord;
+	#else
+	vec3 vMolenNearShadowCoord;
+	vec3 vMolenFarShadowCoord;
+	#endif
 	// A tent over 3 x 3 texels, in four taps the hardware blends four texels in.
 	float molenShadowTent3( sampler2DShadow map, vec2 size, vec3 coord ) {
 		vec2 at = coord.xy * size;
@@ -84,7 +117,6 @@ const PARS_FRAGMENT = /* glsl */ `
 		vec2 fromCenter = abs( coord.xy - 0.5 ) * 2.0;
 		return max( fromCenter.x, fromCenter.y );
 	}
-	uniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];
 	uniform mat4 molenNearShadowMatrix;
 	uniform mat4 molenFarShadowMatrix;
 	float molenDepthToward( mat4 matrix, vec3 toSun ) {
@@ -117,24 +149,34 @@ const PARS_FRAGMENT = /* glsl */ `
 		// starts between them.
 		vec2 ring = 1.35 * widest / mapSize;
 		float open = 0.0;
-		for ( int i = 0; i < 16; i += 2 )
-			open += texture( map, vec3( coord.xy + molenDisc[ i ] * ring, coord.z + toward * MOLEN_SOFT_FROM ) );
+		#pragma unroll_loop_start
+		for ( int i = 0; i < 8; i ++ ) {
+			open += texture( map, vec3( coord.xy + molenDisc[ UNROLLED_LOOP_INDEX * 2 ] * ring, coord.z + toward * MOLEN_SOFT_FROM ) );
+		}
+		#pragma unroll_loop_end
 		if ( open > 7.99 ) return lit;
 		if ( open < 0.01 && lit < 0.01 ) {
 			// Dark all round: but a gap between leaves is smaller than the blur, and lights all of it.
 			float gaps = 0.0;
-			for ( int i = 1; i < 16; i += 2 )
-				gaps += texture( map, vec3( coord.xy + molenDisc[ i ] * widest / mapSize, coord.z + toward * MOLEN_SOFT_FROM ) );
+			#pragma unroll_loop_start
+			for ( int i = 0; i < 8; i ++ ) {
+				gaps += texture( map, vec3( coord.xy + molenDisc[ UNROLLED_LOOP_INDEX * 2 + 1 ] * widest / mapSize, coord.z + toward * MOLEN_SOFT_FROM ) );
+			}
+			#pragma unroll_loop_end
 			if ( gaps < 0.01 ) return 0.0;
 		}
 		// Each probe at two distances, as far from the middle of the range on either side.
 		float beyond = 0.0;
-		for ( int i = 0; i < 16; i += 2 ) {
-			vec2 at = coord.xy + molenDisc[ i ] * ring;
-			float share = ( float( i ) + 1.0 ) / 32.0;
-			vec2 away = MOLEN_SOFT_FROM * pow( vec2( MOLEN_SOFT_TO / MOLEN_SOFT_FROM ), vec2( share, 1.0 - share ) );
-			beyond += 2.0 - texture( map, vec3( at, coord.z + toward * away.x ) ) - texture( map, vec3( at, coord.z + toward * away.y ) );
+		#pragma unroll_loop_start
+		for ( int i = 0; i < 8; i ++ ) {
+			{
+				vec2 at = coord.xy + molenDisc[ UNROLLED_LOOP_INDEX * 2 ] * ring;
+				float share = ( float( UNROLLED_LOOP_INDEX * 2 ) + 1.0 ) / 32.0;
+				vec2 away = MOLEN_SOFT_FROM * pow( vec2( MOLEN_SOFT_TO / MOLEN_SOFT_FROM ), vec2( share, 1.0 - share ) );
+				beyond += 2.0 - texture( map, vec3( at, coord.z + toward * away.x ) ) - texture( map, vec3( at, coord.z + toward * away.y ) );
+			}
 		}
+		#pragma unroll_loop_end
 		float away = MOLEN_SOFT_FROM * pow( MOLEN_SOFT_TO / MOLEN_SOFT_FROM, clamp( beyond / ( 2.0 * ( 8.0 - open ) ), 0.0, 1.0 ) );
 		float radius = clamp( 0.5 * molenSunSoft.w * away * texels, 1.0, widest );
 		// The sharp shadow with all that stands close left out: lit where there is nothing else.
@@ -151,11 +193,15 @@ const PARS_FRAGMENT = /* glsl */ `
 		// each from as close to the surface as a tilted one leaves it.
 		bool under = past < 0.02;
 		float soft = 0.0;
+		#pragma unroll_loop_start
 		for ( int i = 0; i < 16; i ++ ) {
-			vec2 off = molenDisc[ i ] * radius;
-			float from = under ? max( 0.2, 1.5 * length( off ) / texels ) : MOLEN_SOFT_FROM;
-			soft += texture( map, vec3( coord.xy + off / mapSize, coord.z + toward * from ) );
+			{
+				vec2 off = molenDisc[ i ] * radius;
+				float from = under ? max( 0.2, 1.5 * length( off ) / texels ) : MOLEN_SOFT_FROM;
+				soft += texture( map, vec3( coord.xy + off / mapSize, coord.z + toward * from ) );
+			}
 		}
+		#pragma unroll_loop_end
 		return min( soft / 16.0, under ? 1.0 : lit / past );
 	}
 	// The first directional light's shadow, from whichever of its maps this fragment is in. A
@@ -242,6 +288,11 @@ export function createSunSoftUniforms(): SunSoftUniforms {
 /** Three's shadow lookup for a directional light, as its lighting chunk writes it (r184-r186). */
 export const DIRECTIONAL_SHADOW_CALL: string = `getShadow( ${ARGUMENTS} )`;
 
+/** Where that chunk has a directional light's color, before its shadow is looked up. */
+const DIRECTIONAL_INFO = 'getDirectionalLightInfo( directionalLight, directLight );';
+/** A dark light is not visible, as three has it for point and spot lights: no lookup is made. */
+const DARK_UNSEEN = 'directLight.visible = directLight.color != vec3( 0.0 );';
+
 /**
  * Give a WebGL shader built from three's lighting chunks the sun's nested maps; false if it
  * has none of them (an unlit or hand-written shader), which is then left as it was.
@@ -267,11 +318,41 @@ export function injectSunShadow(
     !fragment.includes(DIRECTIONAL_SHADOW_CALL)
   )
     return false;
+  const chunks = THREE.ShaderChunk;
+  const known =
+    knowsShadowCoords(shader, fragment) &&
+    chunks.shadowmap_pars_vertex.includes(THREE_COORD) &&
+    chunks.shadowmap_vertex.includes(THREE_COORD_SET) &&
+    chunks.shadowmap_pars_fragment.includes(THREE_COORD);
+  const passed = passedWhen(known);
+  if (known) fragment = beforeLighting(fragment, FRAGMENT_COORDS);
+  /** One of three's chunks, with `code` in it only where the coordinates are passed. */
+  const own = (include: string, chunk: string, code: string, otherwise = ''): string =>
+    known
+      ? chunk.replace(code, `\n#if ${passed}\n${code}\n#else\n${otherwise}\n#endif\n`)
+      : include;
   shader.vertexShader = shader.vertexShader
-    .replace(parsVertex, `${parsVertex}\n${PARS_VERTEX}`)
-    .replace(vertex, `${vertex}\n${VERTEX}`);
+    .replace(
+      parsVertex,
+      () =>
+        `${own(parsVertex, chunks.shadowmap_pars_vertex, THREE_COORD)}\n${parsVertexCode(passed)}`,
+    )
+    .replace(
+      vertex,
+      () => `${own(vertex, chunks.shadowmap_vertex, THREE_COORD_SET)}\n${vertexCode(passed)}`,
+    );
   shader.fragmentShader = fragment
-    .replace(parsFragment, `${parsFragment}\n${PARS_FRAGMENT}`)
+    .replace(
+      parsFragment,
+      () =>
+        `${own(
+          parsFragment,
+          chunks.shadowmap_pars_fragment,
+          THREE_COORD,
+          THREE_COORD.replace('varying ', ''),
+        )}\n${parsFragmentCode(passed)}`,
+    )
+    .replace(DIRECTIONAL_INFO, `${DIRECTIONAL_INFO}\n\t\t${DARK_UNSEEN}`)
     .replace(
       DIRECTIONAL_SHADOW_CALL,
       `molenSunShadow( UNROLLED_LOOP_INDEX, ${ARGUMENTS}, ${FACING} )`,

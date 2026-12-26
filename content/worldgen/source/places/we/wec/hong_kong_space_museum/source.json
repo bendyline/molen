@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hong_kong_space_museum",
+  "kind": "static-structure",
+  "title": "Hong Kong Space Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hong_kong_space_museum",
+        "output": "assets/places/we/wec/hong_kong_space_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af37140a6b9409bda702d20a05a27047aca7915dfc60a8dab247805df3002021"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hong_kong_space_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

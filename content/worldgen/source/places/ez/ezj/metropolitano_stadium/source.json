@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.metropolitano_stadium",
+  "kind": "static-structure",
+  "title": "Metropolitano Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.metropolitano_stadium",
+        "output": "assets/places/ez/ezj/metropolitano_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:649e869f99a6655b9ee1cf5983f1f29f1d988a29438fb749d56a2d2e3ed64d4d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "metropolitano_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.mohaka_viaduct",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:703606ea8a6a936eda885115f8b32bb99978ccf69db087a783e155af38cb760d",
+  "sourceHash": "sha256:eceb65d666d1cfc6591cd3130758a2802cda13b5a2b6179d3c8b22460dd11882",
+  "runtimeHash": "sha256:cdcf0081a6fc3801b2d57a5a9caa9a9f4f32b8c0b08f70981cf0b330a1267b4d",
+  "captureReportHash": "sha256:09a8332d3a02a3c5a6fbada9564bcba40764d4b9116ac56797f98f73bc054c3b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/deck.png",
+      "shots/downstream.png",
+      "shots/east-bent.png",
+      "shots/feet.png",
+      "shots/girder.png",
+      "shots/highway.png",
+      "shots/north-bank.png",
+      "shots/tower.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photo sheets. The laced legs, the crossed bracing with its hangers, the plate-girder trough with slatted windbreaks, the rust on the lowest storeys and the plain footings agree with the photographs in shape and proportion. After the refit the footings and abutments read as plain concrete.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=mohaka_viaduct --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/deck.png",
+      "medium-fi/downstream.png",
+      "medium-fi/east-bent.png",
+      "medium-fi/feet.png",
+      "medium-fi/girder.png",
+      "medium-fi/highway.png",
+      "medium-fi/north-bank.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the two tall towers, the lacing and the windbreaks read in both lights. At skyline distance the towers are reduced to legs and struts, and the outline of girder and towers stays.",
+    "captureReportHash": "sha256:e3d174b79aacd6a7b9c5938f928168b911433152d37cf8c94ec6c7e2c2b119b0",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=mohaka_viaduct"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The length of 276.8 m, the height of 95 m and the twelve spans are published. The order of the spans and the heights of the feet are read from photographs and the map, and the abutments are an estimate. The ground tiles hold the river about 17 m too high, so the lowest storey of the tall towers stands below the ground there."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:6f3e35fd9e77e9ea65d12517be55bcd44435505056be5ad420b323422974b816",
+    "notes": [
+      "The World sheet shows the version before the refit: a strip of the map's own railway bridge, about 70 m long and with a pier of its own, stood beside the model. No sheet of the new version existed at this review. Measured on the World's tiles, the widened outline now holds all of that line but its last 5 m beyond the eastern end.",
+      "In that sheet the railway meets both ends, the highway passes under the western spans and the river runs between the two tall towers; the refit did not move the model.",
+      "Place check ok and clear, no building replaced, ground 16.7 to 91.7 m, bared footing 0 m.",
+      "The coordinate of the story lies 5.4 km from the viaduct; the model stands on the mapped viaduct."
+    ]
+  }
+}

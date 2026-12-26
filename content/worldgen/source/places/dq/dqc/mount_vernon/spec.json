@@ -1,0 +1,407 @@
+{
+  "id": "mount_vernon",
+  "planId": "mount_vernon",
+  "title": "Mount Vernon",
+  "assetId": "molen.worldgen.structure.mount_vernon",
+  "wikidataId": "Q731635",
+  "category": "historic house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.086152,
+    "latitude": 38.707968
+  },
+  "visualBrief": "George Washington's house above the Potomac: a two-storey wooden mansion with bevelled boards sanded to look like stone, a red shingled hip roof with dormers, two brick chimneys and an eight-sided cupola with the dove of peace; a two-storey piazza of eight square columns toward the river; and two curved open colonnades leading to the kitchen and the servants' hall, which close the courtyard toward the bowling green.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/mount_vernon/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Mount_Vernon",
+    "https://commons.wikimedia.org/wiki/File:WestFrontMansionMountVernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mount_Vernon_Mansion_East_Front.jpg",
+    "https://commons.wikimedia.org/wiki/File:MJK50351_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:MJK50312_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mount_Vernon_mansion_-_Mount_Vernon,_Virginia,_USA_-_DSC00547.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kitchen_-_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Looking_S_across_front_of_mansion_-_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mansion_piazza_-_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cornice_and_cupola_of_mansion_-_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palladian_window_-_Mount_Vernon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Back_right_side_of_mansion.jpg",
+    "https://commons.wikimedia.org/wiki/File:L-16-06-02-F-052_(27350694851).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped mansion 29.0 by 14.7 m with the piazza, kitchen 7.9 by 12.8 m, servants' hall 8.1 by 12.8 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over 37.9 m: eaves 7.1 m, ridge 10.9 m, chimneys 12.7 m, cupola roof 13.4 to 15.2 m; side houses eaves 4 m, ridge 8 m, chimneys 9.4 m; colonnade roofs 3.4 to 4.3 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Piazza the length of the house with eight square columns; cupola and dove weathervane of 1787; front doors and windows not quite symmetrical",
+      "source": "https://en.wikipedia.org/wiki/Mount_Vernon"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 37.9,
+    "anchor": [
+      -77.086152,
+      38.707968
+    ],
+    "heading": 1.003564,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0865794,
+      38.7078013,
+      -77.0859584,
+      38.7083075
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.6,
+          10
+        ],
+        [
+          15.6,
+          10
+        ],
+        [
+          15.6,
+          5.6
+        ],
+        [
+          17.5,
+          5.6
+        ],
+        [
+          17.5,
+          -5
+        ],
+        [
+          22,
+          -12
+        ],
+        [
+          27.6,
+          -12
+        ],
+        [
+          27.6,
+          -26.9
+        ],
+        [
+          17.8,
+          -26.9
+        ],
+        [
+          17.8,
+          -13.2
+        ],
+        [
+          12.5,
+          -6.9
+        ],
+        [
+          7,
+          -7.5
+        ],
+        [
+          -7,
+          -7.5
+        ],
+        [
+          -12.5,
+          -6.9
+        ],
+        [
+          -16.6,
+          -13.2
+        ],
+        [
+          -16.6,
+          -27.2
+        ],
+        [
+          -26.4,
+          -27.2
+        ],
+        [
+          -26.4,
+          -12.4
+        ],
+        [
+          -21.5,
+          -12.4
+        ],
+        [
+          -17.5,
+          -5
+        ],
+        [
+          -17.5,
+          5.6
+        ],
+        [
+          -15.6,
+          5.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/189853023",
+    "notes": "+Z faces the Potomac, +X runs north along the house. Y = 0 is the ground of the courtyard (37.9 m). A small pad keeps the lawn at the paving of the piazza; the side houses stand on the World's slope with deep footings."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/mount_vernon/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "boards": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.7
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "brick": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        0,
+        9,
+        -62
+      ],
+      "lookAt": [
+        0,
+        5,
+        -6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "river-front",
+      "position": [
+        30,
+        9,
+        40
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-colonnade",
+      "position": [
+        -46,
+        8,
+        10
+      ],
+      "lookAt": [
+        -10,
+        4,
+        -6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "courtyard-above",
+      "position": [
+        24,
+        34,
+        -60
+      ],
+      "lookAt": [
+        0,
+        2,
+        -10
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The joints of the sanded boards are carried by the wall's material, not modelled one by one.",
+    "Windows of the river front and the backs of the two side houses are placed after views at an angle and even spacing.",
+    "The low railing on the piazza roof seen in old pictures is not there today and is left out; lightning rods, bollards, chains, benches and fences are left out.",
+    "The other outbuildings, the walled gardens, the bowling green and the circle in front stay the map's."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.600000381469727,
+      -1.399999976158142,
+      -26.219999313354492
+    ],
+    "max": [
+      26.799999237060547,
+      17.549999237060547,
+      9.300000190734863
+    ]
+  },
+  "size": [
+    52.39999961853027,
+    18.94999921321869,
+    35.519999504089355
+  ],
+  "mesh": {
+    "triangles": 13094,
+    "vertices": 26192,
+    "materials": 5,
+    "bytes": 1103272,
+    "sha256": "sha256:7681b4783ab366c3f1b166d42ef26d1a297574b10bd5e5c5caa4ae883d762d5f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

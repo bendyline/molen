@@ -1,0 +1,356 @@
+{
+  "id": "tanah_lot",
+  "planId": "tanah_lot",
+  "title": "Tanah Lot",
+  "assetId": "molen.worldgen.structure.tanah_lot",
+  "wikidataId": "Q515253",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.08682,
+    "latitude": -8.62118
+  },
+  "visualBrief": "Bali's sea temple on its wave-worn rock off Beraban: ragged beds of dark stone hollowed by caves on the landward side, a lower platform with stairs to the west, and on top a five-tiered and a three-tiered meru, open pavilions and small shrines under palm thatch among trees and flowering creepers.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/qw/qw3/tanah_lot/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/30905191",
+    "https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Tanah_Lot,_20220827_0957_1108.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Tanah_Lot,_20220827_1005_1141.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Tanah_Lot,_20220827_1003_1124.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pura_Tanah_Lot,_Bali,_Indonesia,_20220827_1028_1187.jpg",
+    "https://commons.wikimedia.org/wiki/File:TanahLot_2014.JPG",
+    "https://commons.wikimedia.org/wiki/File:014_Pura_Luhur_Tanah_Lot,_The_Tanah_Lot_Area,_Tabanan,_Bali,_photograph_by_Anandajoti_Bhikkhu.jpg",
+    "https://commons.wikimedia.org/wiki/File:016_Pura_Luhur_Tanah_Lot,_The_Tanah_Lot_Area,_Tabanan,_Bali,_photograph_by_Anandajoti_Bhikkhu.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Rock about 43 m by 40 m at the water",
+      "source": "https://www.openstreetmap.org/way/30905191"
+    },
+    {
+      "fact": "Lower platform about 5 m, court about 9 m, ridge of the largest pavilion 14 m and top of the meru 17 m above the sea, scaled in photographs by the mapped width of the rock",
+      "source": "https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Tanah_Lot,_20220827_1005_1141.jpg"
+    },
+    {
+      "fact": "Lone rock about 20 m long and 4 m high some 25 m to the west-north-west, placed by the lines of sight of two photographs",
+      "source": "https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Tanah_Lot,_20220827_0957_1108.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 0,
+    "anchor": [
+      115.08682,
+      -8.62118
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      115.0866219,
+      -8.621396,
+      115.0870453,
+      -8.6210027
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.8,
+          -7.6
+        ],
+        [
+          -18.8,
+          0.4
+        ],
+        [
+          -13.8,
+          7.6
+        ],
+        [
+          -9.4,
+          16.6
+        ],
+        [
+          -2.4,
+          24
+        ],
+        [
+          8.2,
+          22.3
+        ],
+        [
+          17.4,
+          17.8
+        ],
+        [
+          24.8,
+          11
+        ],
+        [
+          24.4,
+          2.4
+        ],
+        [
+          22.6,
+          -8.2
+        ],
+        [
+          16.6,
+          -14.2
+        ],
+        [
+          5,
+          -16.4
+        ],
+        [
+          -4.9,
+          -19.6
+        ],
+        [
+          -12.8,
+          -19.7
+        ],
+        [
+          -18.8,
+          -14
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/30905191",
+    "notes": "The whole islet, from below the water; Y = 0 is the sea."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/qw/qw3/tanah_lot/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      },
+      "thatch": {
+        "slot": "roof",
+        "graph": "thatch",
+        "roughness": 0.98
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "leaf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-west",
+      "position": [
+        -62,
+        16,
+        -58
+      ],
+      "lookAt": [
+        -2,
+        7,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "north",
+      "position": [
+        -6,
+        8,
+        -75
+      ],
+      "lookAt": [
+        -2,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "landward-side",
+      "position": [
+        62,
+        16,
+        -34
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "court",
+      "position": [
+        -24,
+        15,
+        -19
+      ],
+      "lookAt": [
+        2,
+        10.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south",
+      "position": [
+        14,
+        12,
+        68
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The plan of the shrines on the court is read from photographs taken from the shore; the court itself is closed to visitors.",
+    "The rock is modelled at high water; the tidal flat that joins it to the beach is the map's sea.",
+    "Carved guardians are plain stone posts; the trees belong to the model.",
+    "Part of the rock face is a repair of the 1990s in artificial stone; it is not told apart."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -47.211421966552734,
+      -4.105000019073486,
+      -27.410335540771484
+    ],
+    "max": [
+      24.429763793945312,
+      18.8799991607666,
+      26.60099220275879
+    ]
+  },
+  "size": [
+    71.64118576049805,
+    22.984999179840088,
+    54.01132774353027
+  ],
+  "mesh": {
+    "triangles": 23798,
+    "vertices": 68018,
+    "materials": 4,
+    "bytes": 2736928,
+    "sha256": "sha256:0c004aa996934b1b8323bad272483106ef9cb439aef7a4fcee351b9d04593532"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.thatch",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

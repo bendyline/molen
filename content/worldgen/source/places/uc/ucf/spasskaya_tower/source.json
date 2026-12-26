@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spasskaya_tower",
+  "kind": "static-structure",
+  "title": "Spasskaya Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spasskaya_tower",
+        "output": "assets/places/uc/ucf/spasskaya_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b88fd59bb23dae8d0da91cbd9e83b8b4b50d3e9413f4631da05b6d28c9df2aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spasskaya_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

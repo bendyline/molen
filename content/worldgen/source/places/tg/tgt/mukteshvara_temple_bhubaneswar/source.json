@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mukteshvara_temple_bhubaneswar",
+  "kind": "static-structure",
+  "title": "Mukteshvara Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mukteshvara_temple_bhubaneswar",
+        "output": "assets/places/tg/tgt/mukteshvara_temple_bhubaneswar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:30fdd83efc770ae9321af3b9391134da34904e12e779ab1ad342b86da0d87497"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mukteshvara_temple_bhubaneswar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "indic",
+        "path": "models/indic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

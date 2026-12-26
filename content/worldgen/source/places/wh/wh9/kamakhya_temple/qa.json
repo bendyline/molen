@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kamakhya_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:310edefcb79f4097de244102db2f884407bb40825fc6015c590115083d1bc531",
+  "sourceHash": "sha256:5492f252a98eaf724e31fdd87d7d59bcaef81cd7ad9555620f3cba3548e8aed9",
+  "runtimeHash": "sha256:0f2733506408d1f70f9b2ac132be82bf563048ad0d799b6957fbfaf3d6a6fd3c",
+  "captureReportHash": "sha256:1bf8a75260992d3dfa0b956a9b9c0c00c036a2cbd00b47cf692540418f2967d5",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/court-on-the-north-side.png",
+      "shots/dome-and-base-from-the-south-east.png",
+      "shots/from-the-air-south-west.png",
+      "shots/from-the-north-west-as-in-the-photograph.png",
+      "shots/rounded-end-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/turrets-close.png"
+    ],
+    "notes": "Compared with photos 01 and 10, on which one camera each was solved together. The ribbed dome with its ring of turrets, the gabled middle hall, the five red cupolas and the long hall with its rounded west end agree in place, width and height; the points used for the solution fall within about 3 to 4 pixels of the photographs. The order of doors, figure niches and pairs of niches along the rounded end follows the photographs. Figures are simple standing shapes and the paint is flatter than the real one.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kamakhya_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court-on-the-north-side.png",
+      "medium-fi/dome-and-base-from-the-south-east.png",
+      "medium-fi/from-the-air-south-west.png",
+      "medium-fi/from-the-north-west-as-in-the-photograph.png",
+      "medium-fi/rounded-end-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/turrets-close.png"
+    ],
+    "notes": "At street distance the salmon roof, white and red wall and grey-brown dome are distinct in noon and late light. At block and skyline distance the row of dome, gable and cupolas still reads. The four levels keep the same outline and colours, and no gaps or floating parts were seen in the captures.",
+    "captureReportHash": "sha256:530db27725e7e3437fa8bd68b188924821f26b41787af7c560b944d4f3494064",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kamakhya_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights are estimates from two solved photographs, scaled so that seven people in them come out between 1.54 and 1.72 m tall; the top of the finial is 16.75 m. The south side is assumed to mirror the north side, sculpture is reduced to plain figures and the metal awnings and railings are left out; all are listed as limitations."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:849a049fef6312942ee9b7d23ff9ca2db6fc9d5b7169fdff35e1e3c2317f8626",
+    "notes": [
+      "The model lies along the axis of the one mapped outline, a plain rectangle of 38.4 by 18.7 m that also takes in the paved court beside the temple; the rounded west end reaches about 2.7 m past it, as the solved cameras require.",
+      "Place check: ok. The 276 square metres of cleared rectangle that the model leaves open are that court, not a missing part.",
+      "The nearest of 4 neighbours is about 1 m from the model and none is touched. The ground is level under the whole model."
+    ]
+  }
+}

@@ -204,9 +204,8 @@ export async function buildStructureSourceIndex({ includeLegacy = false } = {}) 
       geohash2,
       geohash3,
       legacySourcePath,
-      hasModel:
-        existsSync(resolve(dir, 'models/source.glb')) ||
-        sourceBundleReportsModel(optionalJson(resolve(dir, 'source.json')), assetId),
+      // From the committed manifest alone: a GLB on disk would make the index differ by machine.
+      hasModel: sourceBundleReportsModel(optionalJson(resolve(dir, 'source.json')), assetId),
     });
   }
   entries.sort((a, b) => a.key.localeCompare(b.key));

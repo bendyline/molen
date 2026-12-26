@@ -129,6 +129,19 @@ test('a source bundle may name its references, and no checkout has to hold them'
   );
 });
 
+test('a review saved after a bundle was listed does not have to be added to it', async () => {
+  const root = await fixture();
+  await bundle(root, ['references/provenance.json']);
+  await put(root, `${seattle}/preview.png`, 'preview');
+  await put(root, `${seattle}/qa.json`, '{}');
+  await checkSourceBundles({ root, log: quiet });
+  await put(root, `${seattle}/models/extra.mjs`, 'export {};');
+  await assert.rejects(
+    checkSourceBundles({ root, log: quiet }),
+    /source files missing from manifest: models\/extra\.mjs$/,
+  );
+});
+
 test('committed reference material fails source checks until it is removed', async () => {
   const root = await fixture();
   await put(root, photo, 'north elevation photo bytes');

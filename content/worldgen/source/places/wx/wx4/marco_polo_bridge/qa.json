@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.marco_polo_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:8f593007ea1d8d36d4f0844471d7a90522d58c3e79e0a833b91d91e0155db307",
+  "sourceHash": "sha256:8a2ebb984b254a990a25dd793b8feab64117ccff1ec6a5e882f7797be8100ff0",
+  "runtimeHash": "sha256:ca322164a584bda87023ab81977252b7eb8381c778ca272513d2fd72f0d9d230",
+  "captureReportHash": "sha256:e80267cfaf030695d830732be9b9eba271378d96e00c42b9e7ff97f30bd251a4",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/cutwaters.png",
+      "shots/east-end.png",
+      "shots/from-above.png",
+      "shots/from-downstream.png",
+      "shots/lions.png",
+      "shots/on-the-bridge.png",
+      "shots/pier-downstream.png",
+      "shots/western-arches.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 02, 04 and 07. Eleven low arches with pale voussoir rings, blunt platforms downstream, sharp cutwaters upstream, the row of square posts with small seated lions, the worn old stones down the middle of the road and the black hand rails agree. Paving, arch rhythm and lions were corrected in review. Weaker: every lion is one figure with small changes.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=marco_polo_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/cutwaters.png",
+      "medium-fi/east-end.png",
+      "medium-fi/from-above.png",
+      "medium-fi/from-downstream.png",
+      "medium-fi/lions.png",
+      "medium-fi/on-the-bridge.png",
+      "medium-fi/pier-downstream.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/western-arches.png"
+    ],
+    "notes": "In noon and late light the coursed grey stone, the arch rings and the lions read clearly at street distance. The four levels keep the same arches, piers and colours; the lions become small blocks further away and drop out at skyline distance.",
+    "captureReportHash": "sha256:725fca5aa4a6f1d3461ffcd93b0492fa52e2f394cf67f67e712400f88535da14",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=marco_polo_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Length, width, number of arches and posts, the span between the abutments and the memorial stones follow published figures; the spans and pier widths add up to the published 212.75 m. Heights of road and arches are scaled from a photograph with the 1.4 m of the posts and are given as estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:bfbe8e515abb00a18c53abd80f4fe1424119bfcb3129806a6c97ee329c8d3aa9",
+    "notes": [
+      "The bridge lies on the mapped footway from bank to bank, cutwaters on the upstream side, and claims no mapped building.",
+      "The place check is ok: ground -0.1 to 4.3 m, bared footing 0 m, four small neighbours of unknown height stand 4 to 13 m away and are left."
+    ]
+  }
+}

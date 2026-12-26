@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dhakeshwari_temple",
+  "kind": "static-structure",
+  "title": "Dhakeshwari Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dhakeshwari_temple",
+        "output": "assets/places/wh/wh0/dhakeshwari_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b3c385ea8d1bed2fb5e5d147ae4ab91577a30ee1a70eb244657a3e93b847c03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dhakeshwari_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.bhimashankar_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:84a3d4ae00864b0251cdb56bf0420b11683473dde7a03f545572395c7a06277f",
+  "sourceHash": "sha256:edc09ddf2d60fc1837e036043bfda110d66dbbca8c397bb4ad238cc98b999e1e",
+  "runtimeHash": "sha256:33b2753970783c3c668e880ac5012fbee3ad6cf94fe2ae444a4954ccf27d5d52",
+  "captureReportHash": "sha256:7c4495bcb5f6e99e7603caa3387a751ef665c3a0d14be8869bd42b41c75c30d4",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/at-the-hall-front.png",
+      "shots/from-the-air-south-east.png",
+      "shots/from-the-steps-in-front-of-the-court-as-in-the-photograph.png",
+      "shots/shrine-from-the-south-as-in-the-photograph.png",
+      "shots/tower-over-the-hall-roof.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The front with its five arched bays, fan-shaped grille, rosettes and railings, the parapet round the flat roof and the curved tower behind it agree with photographs 01, 04 and 06 in place and proportion. The strips of sky that the previous captures showed along the thresholds are gone: every opening now ends in a stone sill before the dark interior. The red bell frame and the black lamp tower stand in the court as photographed.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=bhimashankar_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/at-the-hall-front.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-air-south-east.png",
+      "medium-fi/from-the-steps-in-front-of-the-court-as-in-the-photograph.png",
+      "medium-fi/shrine-from-the-south-as-in-the-photograph.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-over-the-hall-roof.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Olive basalt on the tower, brown on the pillared hall and the pale roof stay apart at noon and in late light, and the joint-free stone no longer draws bricks across pillars and carving. All four levels keep the tower, the parapet and the lamp tower in the same places.",
+    "captureReportHash": "sha256:672dba8e1db0b5ca3f736dadcdc2f09e8d79faa6e7b5eabcaf26c717d666de31",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=bhimashankar_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "No published size was found, so the mapped width of the hall scales everything and heights may be off by about 5 percent; the facts say so. The west and north faces repeat the south one, and awnings, wires and the loudspeaker pole are left out, as the limitations state."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:176ff7f275ca4092bbd3e30b3a2750df992015195c61fbf09cb3bee8feecd3ab",
+    "notes": [
+      "Hall and shrine fill the mapped outline, with the front door on the east side facing the court.",
+      "The check reads ok: one mapped building replaced, 7 neighbours left alone with the nearest 6 m away, 15 m2 of bare ground, level ground."
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.los_angeles_memorial_coliseum",
+  "kind": "static-structure",
+  "title": "Los Angeles Memorial Coliseum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.los_angeles_memorial_coliseum",
+        "output": "assets/places/9q/9q5/los_angeles_memorial_coliseum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3775e2e846ba7f8054e689ea088a7e8da3bb9540b74e60be4388d80d8ce2b1e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "los_angeles_memorial_coliseum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

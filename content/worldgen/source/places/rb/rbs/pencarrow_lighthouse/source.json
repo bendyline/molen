@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pencarrow_lighthouse",
+  "kind": "static-structure",
+  "title": "Pencarrow Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pencarrow_lighthouse",
+        "output": "assets/places/rb/rbs/pencarrow_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:064a17745a023402395ee24c7d73853749b1838c04e9062af7689dc3a352317c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pencarrow_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "dome",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

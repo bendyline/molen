@@ -5,7 +5,8 @@
 Portable source bundle for `molen.entities.aircraft.p51d`. The entity definition owns all concrete flight tuning, seats, collision probes, visual bindings, and behavior-script attachment. Molen supplies the generic `airplane` or `helicopter` solver.
 
 - Editable model: `models/source.glb`
-- Model-owned cockpit layout and builder: `models/interior.json`, `models/interior.mjs`
+- Model-owned cockpit: layout `models/interior.json`; builders `models/interior.mjs` (walls, seat,
+  controls), `models/instruments.mjs` (panel) and `models/hood.mjs` (hood, crash roll, gunsight)
 - Instrument/control node names and calibration: `aircraft.spec.visual.interior` in the entity definition
 - Model generator: `models/generate.mjs`. It keeps `source.json`'s pin current and will not overwrite a hand-edited `models/source.glb`
 - Entity definition: `entity.types.json`
@@ -95,7 +96,29 @@ The lower cockpit has an inward-facing fuselage lining, fitted olive-green side 
 reinforced canopy channels, trim wheels and right-side equipment. Its floor and dark footboards
 clear the wing crown. The 2026-10-27 enclosure correction and pilot-eye review are recorded in
 [COCKPIT-REVIEW.json](COCKPIT-REVIEW.json); [cockpit preview](cockpit-preview.png).
-The follow-up reference pass narrows the panel crown and gives its silver support long sloping
-legs. The K-14 gunsight stands alone above the panel centre, as in the cockpit photographs; the
-checklist card and canopy-release warning that an earlier pass put there are gone, because they
-hid the sight from the seat.
+
+## The wartime cockpit (2026-12-24)
+
+The cockpit was rebuilt against openly licensed photographs of a stock 1945 aircraft and a USAAF
+wartime photograph ([REFERENCES.md](REFERENCES.md)). It carries only what the aircraft left the
+factory with or its squadron fitted: no GPS, no later radios, no jump seat.
+
+- **Hood and crash roll.** One black hood runs from the foot of the windscreen back to a fat
+  leather-covered roll and down over the canopy sill on both sides. It rises to a narrow crown over
+  the panel. The roll is the hood's padded lip, so nothing shows between the two. It replaces a
+  brushed-metal tube that arched 7–8 cm above the panel and touched nothing.
+- **Panel.** The outline and the dial positions were measured on a bare panel: compass, clock,
+  suction and manifold pressure across the top, the flight instruments inside the white line, the
+  engine dials on the right. The switch box, ignition, bomb switches and fuel selector hang below.
+- **K-14 sight.** A padded head with its wingspan scale, range drum and tilted reflector, on a ring
+  mount in front of the hood's crown.
+- **Seat and eye.** The pilot's eye is 7 cm higher (`pilotEye` and the driver seat in the entity
+  definition), and the seat pan, back, armour plate and head pad rose with it.
+- **Walls.** Riveted longeron bands, canopy rails, data plates, throttle quadrant, trim knobs,
+  oxygen regulator, SCR-522 control box, and red canopy release.
+- **Behind the seat.** The SCR-522 radio and the battery stand on their shelf ahead of a closing
+  bulkhead. Before, the rear fuselage was open and could be seen through from outside.
+
+Deliberate departures: the dials are drawn about 10% over size so they can be read from the seat;
+one fuel gauge sits on the panel, where the real aircraft had its gauges on the floor and behind the
+seat; and the figures on the data plates were read by eye from a photograph.

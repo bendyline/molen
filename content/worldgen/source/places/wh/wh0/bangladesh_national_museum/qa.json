@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.bangladesh_national_museum",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:7671910ee6b3a1343dfd45930b671a4b7c6ab7746132ef85ad03dcbfc1f880b9",
+  "sourceHash": "sha256:53eeeef12bda178568c6aa07f5b9dc4fe0bbed0332fda19a2b4c2314131a6014",
+  "runtimeHash": "sha256:9401cca46fae37030ef96afb5a6442b6d893c1fecb2d8162184565ef8cc99555",
+  "captureReportHash": "sha256:755503016cfa7aa5ab21fad7924ab6091f215a4df9f51e95d2d1419dbd9011b8",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-rear.png",
+      "shots/air.png",
+      "shots/arcade.png",
+      "shots/canopy-close.png",
+      "shots/court.png",
+      "shots/front.png",
+      "shots/hoods-close.png",
+      "shots/south-east-corner.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The square museum matches photographs 01, 02 and 11: thirteen barrel vaults a side ending in shell hoods over half-round windows, the tall blank wall above an open arcade of slim piers, the set-back corner towers with their window strips, the red canopy, the flat-roofed core in the court and the thin mast. The cream-pink paint with a pinker court is right. The see-through gaps over the feet of the last vaults are closed: after the refit the hole check lists no spots in the three near levels.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=bangladesh_national_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-rear.png",
+      "medium-fi/air.png",
+      "medium-fi/arcade.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/canopy-close.png",
+      "medium-fi/court.png",
+      "medium-fi/front.png",
+      "medium-fi/hoods-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east-corner.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The levels keep the ranges, towers, court and mast in place; the arcade piers and windows go only in the skyline level, where the arcade becomes one dark band. That farthest level still has thin one-sided rims on the towers, which do not show in its frames. Noon and low sun both bring out the row of hoods.",
+    "captureReportHash": "sha256:711874211ee6dc011291490c97b8cc57e87a3415eeee767469c16c0f599758e4",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=bangladesh_national_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan (97 by 95 m, court about 60 by 59 m) is mapped; heights and the 4.5 m bays come from three photographs fitted to the mapped corners and may be a few per cent out. West and north fronts repeat the visible sides and the lower court walls are plain, as the limitations state."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5ee84f6f3b04931568cc2f947da4c78db442304258102e4a1a0f3abffb4d1d5a",
+    "notes": [
+      "The plan lies on the mapped outline, with the canopy to the east towards the garden and Shahbagh road.",
+      "The placement check reads ok: two mapped buildings are replaced, no ground stays bare, and the levelled ground lies 0.6 m below the arcade floor, as the steps before the canopy show.",
+      "There was no World sheet for this model on 2026-12-25 at 05:42, so it was not seen in the World."
+    ]
+  }
+}

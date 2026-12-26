@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carnegie_hall",
+  "kind": "static-structure",
+  "title": "Carnegie Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carnegie_hall",
+        "output": "assets/places/dr/dr5/carnegie_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd524caad1c2fa445cf52f65e4b7d560265cf986998dbf3849a075dd040c9ab8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carnegie_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "id": "clifden_suspension_bridge",
+  "planId": "clifden_suspension_bridge",
+  "title": "Clifden Suspension Bridge",
+  "assetId": "molen.worldgen.structure.clifden_suspension_bridge",
+  "wikidataId": "Q5132506",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 167.7151216,
+    "latitude": -46.0298722
+  },
+  "visualBrief": "A single narrow timber deck between bare lattice trusses, hung from two bundles of reddish ropes that pass through the heads of four free-standing concrete towers. The towers taper like obelisks and end in a fluted neck and a heavy cornice, low above a wide green river.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/px/pxz/clifden_suspension_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/174273881",
+    "https://commons.wikimedia.org/wiki/File:Clifden_Suspension_Bridge_Southland_II.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clifden_Suspension_Bridge,_the_span.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clifden_suspension_bridge,_New_Zealand,_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clifden_Suspension_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:2001-12-02_01-03_Neuseeland_311.jpg",
+    "https://qualla.com/a/clifden-suspension-bridge-wp"
+  ],
+  "dimensions": [
+    {
+      "fact": "Span 111.5 m, deck 3.5 m wide, towers approximately 7.5 m high, 28 steel ropes through the heads of the towers",
+      "source": "https://www.engineeringnz.org/documents/6/clifden_suspension_bridgereport-pdf.pdf"
+    },
+    {
+      "fact": "Line of the deck, 112 m long, and the edges of the river on the map",
+      "source": "https://www.openstreetmap.org/way/174273881"
+    },
+    {
+      "fact": "Truss about 1.8 m deep with 73 panels of about 1.53 m, scaled from the width of the deck and the height of the towers",
+      "source": "https://commons.wikimedia.org/wiki/File:Clifden_suspension_bridge,_New_Zealand,_2010.jpg"
+    },
+    {
+      "fact": "Base of a tower about 2.3 m square, neck 1 m, cornice 1.45 m, scaled from its height",
+      "source": "https://commons.wikimedia.org/wiki/File:2001-12-02_01-03_Neuseeland_311.jpg"
+    },
+    {
+      "fact": "Deck about 7 m over the river, from the size of the near and the far tower in one photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:2001-12-02_01-03_Neuseeland_311.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 59.6,
+    "anchor": [
+      167.7151216,
+      -46.0298722
+    ],
+    "heading": -1.5654488,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the river, 59.6 m in the ground tiles; the deck lies 6.6 m above it. Towers and abutments go down to 1 m below the river.",
+    "bounds": [
+      167.7137682,
+      -46.0314445,
+      167.716475,
+      -46.0282999
+    ],
+    "replaceRoads": {
+      "length": 114.6,
+      "width": 5,
+      "outline": [
+        [
+          -57.3,
+          -2.5
+        ],
+        [
+          57.3,
+          -2.5
+        ],
+        [
+          57.3,
+          2.5
+        ],
+        [
+          -57.3,
+          2.5
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -57.3,
+          0
+        ],
+        [
+          57.3,
+          0
+        ]
+      ],
+      "deckHeights": [
+        6.6,
+        6.6
+      ],
+      "deckProfile": [
+        [
+          -57.3,
+          6.6,
+          0
+        ],
+        [
+          57.3,
+          6.6,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184546362713,
+        174273881
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/174273881",
+    "notes": "Origin in the middle of the mapped bridge, +X south along it. The coordinate of the story lies 24 m south of it, on the bridge."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/px/pxz/clifden_suspension_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "wire": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "wire": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "wire": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "wire": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "river-bank",
+      "position": [
+        73,
+        7.2,
+        13
+      ],
+      "lookAt": [
+        34,
+        9.4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "along-the-deck",
+      "position": [
+        10,
+        8.3,
+        0.2
+      ],
+      "lookAt": [
+        -50,
+        8.4,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "truss",
+      "position": [
+        -24,
+        6.4,
+        24
+      ],
+      "lookAt": [
+        -38,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "tower",
+      "position": [
+        61.5,
+        7,
+        9
+      ],
+      "lookAt": [
+        56,
+        10.4,
+        3
+      ],
+      "fov": 62
+    },
+    {
+      "name": "from-the-water",
+      "position": [
+        22,
+        1.6,
+        34
+      ],
+      "lookAt": [
+        6,
+        7,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "side",
+      "position": [
+        0,
+        9,
+        120
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "air",
+      "position": [
+        -75,
+        45,
+        60
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The ground tiles are flat here and hold river and banks at one height. The ends of the bridge are raised to the deck by graded banks; the river is kept at the height of the tiles.",
+    "The height of the deck over the river, 6.6 m, is an estimate from one photograph and changes with the water.",
+    "The number of panels is worked out from their size, not counted over the whole span.",
+    "Where the ropes enter the ground is an estimate; the blocks there are plain. The memorial plaque, signs, the barrier at the end and the block of the old punt on the bank are left out.",
+    "The timber is shown weathered, as before the repairs of 2013."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -73.75,
+      -1,
+      -4.539999961853027
+    ],
+    "max": [
+      73.75,
+      14.100000381469727,
+      4.539999961853027
+    ]
+  },
+  "size": [
+    147.5,
+    15.100000381469727,
+    9.079999923706055
+  ],
+  "mesh": {
+    "triangles": 17814,
+    "vertices": 35572,
+    "materials": 5,
+    "bytes": 1497488,
+    "sha256": "sha256:81a3a9107d41a563053900e3ebfca6d9ee0bdca8c7ad72b18418d4daa4469cae"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

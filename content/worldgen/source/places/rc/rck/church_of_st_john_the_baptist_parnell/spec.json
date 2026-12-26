@@ -1,0 +1,406 @@
+{
+  "id": "church_of_st_john_the_baptist_parnell",
+  "planId": "church_of_st_john_the_baptist_parnell",
+  "title": "Church of St John the Baptist, Parnell",
+  "assetId": "molen.worldgen.structure.church_of_st_john_the_baptist_parnell",
+  "wikidataId": "Q77975038",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.78049,
+    "latitude": -36.85499
+  },
+  "visualBrief": "Small white weatherboard church on a street corner: steep green iron roofs, a square gabled bell tower astride the entrance gable with a ringed cross, pointed windows with stone-coloured casings, an open timber porch over double doors, and a wider, slightly higher rear part.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/rc/rck/church_of_st_john_the_baptist_parnell/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/331964378",
+    "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_NW.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_SW.jpg",
+    "https://commons.wikimedia.org/wiki/File:St_John_the_Baptist%27s_Church,_Parnell.JPG",
+    "https://commons.wikimedia.org/wiki/File:NZ_AK_St_Johns_Parnell_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrane,_Church_of_St_John_the_Baptist,_Parnell.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gable_and_bell_tower,_Church_of_St_John_the_Baptist,_Parnell.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eglise_St_Jean-Baptiste_%C3%A0_Parnell_(Auckland).JPG",
+    "https://qualla.com/church-of-st-john-the-baptist-parnell/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Church 28.5 m long and 9.9 m wide over the rear part, lean-to 5.3 m by 7.3 m; mapped",
+      "source": "https://www.openstreetmap.org/way/331964378"
+    },
+    {
+      "fact": "Nave 8 m wide, ridge 9 m and eaves 4.6 m above the pavement at the entrance; fitted in two photographs with the mapped length for scale",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_NW.jpg"
+    },
+    {
+      "fact": "Tower 3.5 m wide and 3.4 m deep, ridge 12.2 m and top of the cross 13.9 m above the pavement; same fit",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_SW.jpg"
+    },
+    {
+      "fact": "Rear part: ridge 1.2 m above the nave ridge; same fit",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_NW.jpg"
+    },
+    {
+      "fact": "Three tall windows on each side of the nave 3.5 m apart and three on the rear part towards Denby Street, counted",
+      "source": "https://commons.wikimedia.org/wiki/File:St_John_the_Baptist%27s_Church,_Parnell.JPG"
+    },
+    {
+      "fact": "Built 1861, enlarged 1898",
+      "source": "https://en.wikipedia.org/wiki/Church_of_St._John_the_Baptist,_Parnell"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 38.64,
+    "anchor": [
+      174.78049,
+      -36.85499
+    ],
+    "heading": -1.092168,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the elevation tile's height at the anchor. The entrance stands on the pavement at 0.95; the rendered plinth goes down to -4, below the tiles all round, because Denby Street falls about 1.8 m along the church.",
+    "bounds": [
+      174.7803246,
+      -36.8550922,
+      174.7807128,
+      -36.8548799
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.2,
+          -16.6
+        ],
+        [
+          11.1,
+          -16.6
+        ],
+        [
+          11.1,
+          -6.6
+        ],
+        [
+          5.6,
+          -6.6
+        ],
+        [
+          5.6,
+          13.9
+        ],
+        [
+          -5.2,
+          13.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Mapped church outline with the porches and the veranda; the convent and the shops across the street lie outside."
+    },
+    "source": "https://www.openstreetmap.org/way/331964378",
+    "notes": "Front square to the mapped long walls, facing Parnell Road. The mapped outline fits the wider rear part; the nave is 0.95 m narrower on each side, fitted in the photographs."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/rc/rck/church_of_st_john_the_baptist_parnell/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_weatherboard",
+        "roughness": 0.75
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "iron": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.6
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.75
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.75
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.75
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northwest-corner",
+      "position": [
+        -13.1,
+        2.1,
+        31
+      ],
+      "lookAt": [
+        -1,
+        6.2,
+        2.5
+      ],
+      "fov": 38
+    },
+    {
+      "name": "southwest-corner",
+      "position": [
+        20.3,
+        2.7,
+        30.4
+      ],
+      "lookAt": [
+        4,
+        5.8,
+        5
+      ],
+      "fov": 38
+    },
+    {
+      "name": "front-low",
+      "position": [
+        0.3,
+        2.4,
+        24
+      ],
+      "lookAt": [
+        0.3,
+        7,
+        8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entrance-close",
+      "position": [
+        1.8,
+        2.5,
+        18.5
+      ],
+      "lookAt": [
+        0.2,
+        3.2,
+        12
+      ],
+      "fov": 45
+    },
+    {
+      "name": "denby-street",
+      "position": [
+        -22,
+        2.4,
+        -22
+      ],
+      "lookAt": [
+        -2,
+        5,
+        -4
+      ],
+      "fov": 42
+    },
+    {
+      "name": "yard",
+      "position": [
+        22,
+        3.4,
+        4
+      ],
+      "lookAt": [
+        4,
+        4,
+        -6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "air",
+      "position": [
+        -24,
+        26,
+        28
+      ],
+      "lookAt": [
+        0,
+        4,
+        -2
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "The end wall and the back of the lean-to are not seen in any open photograph; they are plain boarded walls.",
+    "The door on the yard side beside the front corner is half hidden by hedges and follows its twin on Denby Street.",
+    "Leaded lights are drawn as plain bars without their coloured glass; the interior is a dark lobby.",
+    "Fences, ramp railings, sign posts and hedges round the church are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.210000038146973,
+      -4,
+      -16.510000228881836
+    ],
+    "max": [
+      10.899999618530273,
+      14.850000381469727,
+      13.770000457763672
+    ]
+  },
+  "size": [
+    16.109999656677246,
+    18.850000381469727,
+    30.280000686645508
+  ],
+  "mesh": {
+    "triangles": 8941,
+    "vertices": 17463,
+    "materials": 6,
+    "bytes": 739496,
+    "sha256": "sha256:1fee97b0057bbe223011a55d0db3c9b1f45c1a4a2e5eef12bbe9b94cd3d396e1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

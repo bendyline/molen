@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.paphos_castle",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:3e570fb0e46a436d49fe55725486094db0491ce6f3a8446a5f21f6603a387bb0",
+  "sourceHash": "sha256:eac1ec5662371ffdb304a3f3594cf8a65a20e7028ce3054b021d21df08e71616",
+  "runtimeHash": "sha256:848872e2d8c3b284f91be5493be946372405a6823b285cec78c4515f2eda8654",
+  "captureReportHash": "sha256:640c625f41df4563b530b9b476eab30257a8bf5af66dd377b15fb109186fbe5b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/door.png",
+      "shots/harbour.png",
+      "shots/left-end.png",
+      "shots/right-end.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs of the harbour side, both ends and the bridge. The roll moulding under the broken merlons, the roof tower with its bartizan, the rebuilt breach with its paler seam, the spreading foot at both ends, the door with its two long slots and marble slab, and the wooden bridge rails agree in place and count. The golden brown stone matches the photographs taken in sun. Weaker: all courses are one regular size, where the real blocks vary and are worn.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=paphos_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/door.png",
+      "medium-fi/harbour.png",
+      "medium-fi/left-end.png",
+      "medium-fi/right-end.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the low block with its uneven merlons, the smaller tower on the roof and the bridge read at noon and in late light. The street, district and skyline levels keep the outline of the closeup, and no level shows open or missing faces.",
+    "captureReportHash": "sha256:20c031e1774b24e124c5f61a3b4ceb5bd89861e38db306cdae08eb43212808bc",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=paphos_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan is the mapped outline; heights of 7.9 m to the roll moulding and 12.9 m to the top of the roof tower come from cameras fitted to five photographs. The roof tower measures less in the fit than the published 15 by 10 m, and the facts say so. The court inside is left out and the merlons of the back wall come from one view at a sharp angle."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5713df4e911b331979f1b0a16b1e9297cfbfd722356a695aa8e8f01cd837ee85",
+    "notes": [
+      "Seen in the World from three sides and from above: the fort stands level on its mapped outline and nothing on the map runs through it.",
+      "The dark patch along the north-west end and under the bridge is water on the map, the shallow pool that photographs show there; the bridge reaches over it to the quay.",
+      "The place check is ok: 1 m² of cleared ground left bare and no bared footing."
+    ]
+  }
+}

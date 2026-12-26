@@ -1,0 +1,430 @@
+{
+  "id": "chateau_de_chantilly",
+  "planId": "chateau_de_chantilly",
+  "title": "Château de Chantilly",
+  "assetId": "molen.worldgen.structure.chateau_de_chantilly",
+  "wikidataId": "Q766938",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.4858333,
+    "latitude": 49.193889
+  },
+  "visualBrief": "The château of the princes of Condé, standing in its lake. Round the Cour d'Honneur a triangle of pale stone wings by Honoré Daumet: three round towers with fish-scale domes, stone lanterns and tall needles, the steep-roofed logis, the painting gallery under its glass ridge, the domed octagonal porch, open arcades either side of the triumphal gate, and the chapel with corner turrets, a slender flèche and a round apse. Beside it Jean Bullant's older Petit Château with its rows of dormers and its great arched entrance, the parterre garden of the Volière, and the raised Terrasse du Connétable with the constable on his horse, the grand stairs, the ramp and the bridge to the gate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/chateau_de_chantilly/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Ch%C3%A2teau_de_Chantilly_(view_from_the_southeast).jpg",
+    "https://commons.wikimedia.org/wiki/File:Chantilly-Ch%C3%A2teau_V0-2012_09_17.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023-06-08_13H39M11S_Chateau_de_Chantilly.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chantilly_Ch%C3%A2teau_de_Chantilly_21.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chantilly_Ch%C3%A2teau_de_Chantilly_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chantilly_Ch%C3%A2teau_de_Chantilly_Tor_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chantilly_-_Vue_ext%C3%A9rieure_-_PA00114578_-_006.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap building and its parts",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights above the lake (41.0 m NGF): court 6.9 m, upper court 9.1 m, garden 0.9 m, Petit Château court 2.1 m, terrace 8 m; logis ridge 25.2 m, towers 25.7 m under their lanterns, northeast wing 25 m, painting gallery 20.7 m, Tribune 23.3 m, arcades 14.7 m, gate 23.9 m, chapel ridge 28.5 m, Petit Château ridges 17.7, 14 and 18.3 m",
+      "source": "https://geoservices.ign.fr/lidarhd"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 43.1,
+    "anchor": [
+      2.4858333,
+      49.193889
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      2.4847336,
+      49.1932816,
+      2.4861495,
+      49.1943659
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -63,
+          -53
+        ],
+        [
+          -14,
+          -49
+        ],
+        [
+          23,
+          -34
+        ],
+        [
+          23,
+          -21
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          -3,
+          33
+        ],
+        [
+          -4,
+          52
+        ],
+        [
+          -18,
+          54
+        ],
+        [
+          -24,
+          52
+        ],
+        [
+          -49,
+          67.5
+        ],
+        [
+          -56,
+          60
+        ],
+        [
+          -80,
+          16
+        ],
+        [
+          -44.5,
+          -4.5
+        ],
+        [
+          -57,
+          -26
+        ],
+        [
+          -58,
+          -41
+        ],
+        [
+          -64,
+          -45
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/2658413",
+    "notes": "Y = 0 is the lake (41.0 m NGF), set on the level the World gives the lake, estimated at 43.1 m; walls run 3 m below it. The island is graded under the model's own courts and garden in terrain/site-grades.json. The raised terrace is part of the model: the elevation data does not carry it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u0/u09/chateau_de_chantilly/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      },
+      "green": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.98
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "green": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "green": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "green": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southeast-high",
+      "position": [
+        90,
+        75,
+        130
+      ],
+      "lookAt": [
+        -20,
+        10,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "lake-west",
+      "position": [
+        -175,
+        30,
+        -20
+      ],
+      "lookAt": [
+        -35,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northeast",
+      "position": [
+        60,
+        18,
+        -130
+      ],
+      "lookAt": [
+        -15,
+        12,
+        -20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "gate",
+      "position": [
+        70,
+        24,
+        10
+      ],
+      "lookAt": [
+        -10,
+        13,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey and window heights are read from photographs and scaled between the LiDAR heights; courtyard fronts are simplified where no square-on open picture was found.",
+    "Carved ornament, vases and trophies are plain shapes; the grottoes and river gods under the grand stairs are left out.",
+    "The terrace ends in a plain wall where its bridge leads on to the Château d'Enghien. The ramp comes down over 54 m, more steeply than the real one, to meet the World's ground, and the grand stairs run on 3 m lower than in life for the same reason.",
+    "The lake is the World's; its level is estimated at 43.1 m from the elevation data."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -101.01963806152344,
+      -4.5,
+      -86.41271209716797
+    ],
+    "max": [
+      98.64759063720703,
+      41.400001525878906,
+      128
+    ]
+  },
+  "size": [
+    199.66722869873047,
+    45.900001525878906,
+    214.41271209716797
+  ],
+  "mesh": {
+    "triangles": 54517,
+    "vertices": 105385,
+    "materials": 7,
+    "bytes": 4452176,
+    "sha256": "sha256:f59655a86eb4ef63cde92a519fbf95b3b737f2be205efc5be736568d107d0449"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

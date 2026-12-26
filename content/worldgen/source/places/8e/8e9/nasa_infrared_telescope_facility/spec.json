@@ -1,0 +1,386 @@
+{
+  "id": "nasa_infrared_telescope_facility",
+  "planId": "nasa_infrared_telescope_facility",
+  "title": "NASA Infrared Telescope Facility",
+  "assetId": "molen.worldgen.structure.nasa_infrared_telescope_facility",
+  "wikidataId": "Q1662664",
+  "category": "observatory",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -155.4719712,
+    "latitude": 19.8263058
+  },
+  "visualBrief": "A dome of bare aluminium sheets, 20 m across, on a low white building with rounded corners. Two ribs run right over the dome, and between them the closed shutter steps down in overlapping leaves with ladders beside it and fenced platforms at the crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e9/nasa_infrared_telescope_facility/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/19.82631/-155.47197",
+    "https://commons.wikimedia.org/wiki/File:NASA_Telescope._Mauna_Kea_Summit_(503948)_(22017703056).jpg",
+    "https://commons.wikimedia.org/wiki/File:Afshin_Darian_-_NASA_Infrared_Telescope_Facility.jpg",
+    "https://commons.wikimedia.org/wiki/File:NASA_IRTF.JPG",
+    "https://commons.wikimedia.org/wiki/File:NASA_Infrared_Telescope_Facility_(MaunaKea_Summit_Dome).tiff",
+    "https://qualla.com/nasa-infrared-telescope-facility/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Building about 35 by 32 m with rounded corners, base ring of the dome about 22 m across",
+      "source": "https://www.openstreetmap.org/#map=19/19.82631/-155.47197"
+    },
+    {
+      "fact": "Dome 20.3 m across, roof of the building 4.7 m and top of the shutter about 18 m above the ground, scaled by the mapped width of the building",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA_Telescope._Mauna_Kea_Summit_(503948)_(22017703056).jpg"
+    },
+    {
+      "fact": "Slit about 6.4 m wide between two ribs, 24 rows of sheets round the dome",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA_Telescope._Mauna_Kea_Summit_(503948)_(22017703056).jpg"
+    },
+    {
+      "fact": "Lips of the shutter and depth of its foot leaf, scaled from a side view",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA_IRTF.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4155.4,
+    "anchor": [
+      -155.4719712,
+      19.8263058
+    ],
+    "heading": 0.022689,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the levelled top of the hill round the building; the concrete foot goes down 3 m below it.",
+    "bounds": [
+      -155.4721391,
+      19.8261435,
+      -155.4717905,
+      19.8264504
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          15.3,
+          17.75
+        ],
+        [
+          16.95,
+          17.31
+        ],
+        [
+          18.16,
+          16.1
+        ],
+        [
+          18.6,
+          14.45
+        ],
+        [
+          18.6,
+          -12.45
+        ],
+        [
+          18.16,
+          -14.1
+        ],
+        [
+          16.95,
+          -15.31
+        ],
+        [
+          15.3,
+          -15.75
+        ],
+        [
+          -14,
+          -15.75
+        ],
+        [
+          -15.65,
+          -15.31
+        ],
+        [
+          -16.86,
+          -14.1
+        ],
+        [
+          -17.3,
+          -12.45
+        ],
+        [
+          -17.3,
+          14.45
+        ],
+        [
+          -16.86,
+          16.1
+        ],
+        [
+          -15.65,
+          17.31
+        ],
+        [
+          -14,
+          17.75
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building with its dome, which the model replaces; nothing else stands near."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/19.82631/-155.47197",
+    "notes": "Origin on the axis of the mapped dome, +X and +Z along the mapped walls, east and south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/8e/8e9/nasa_infrared_telescope_facility/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "silver": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
+        "metallic": 0.6
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "silver": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.6
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "silver": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.6
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "silver": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.6
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-ridge",
+      "position": [
+        132,
+        34,
+        150
+      ],
+      "lookAt": [
+        1,
+        8.5,
+        0
+      ],
+      "fov": 13
+    },
+    {
+      "name": "shutter",
+      "position": [
+        24,
+        9,
+        40
+      ],
+      "lookAt": [
+        2,
+        9.5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "entrance",
+      "position": [
+        -66,
+        1.6,
+        -8
+      ],
+      "lookAt": [
+        0,
+        8.5,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "crown",
+      "position": [
+        -14,
+        23,
+        22
+      ],
+      "lookAt": [
+        1.5,
+        13,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "air",
+      "position": [
+        -42,
+        46,
+        -46
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 36
+    }
+  ],
+  "limitations": [
+    "The dome is shown closed with its slit toward the south-east; in use it turns.",
+    "The real ground falls about 1.5 m from the west side to the east side. The model stands on level ground, so the west entrance has a raised ramp.",
+    "No photograph used shows the north wall; its two doors are estimated.",
+    "Weather instruments, cables down the walls, the transformer and the fence of the road are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.724748611450195,
+      -3,
+      -15.25
+    ],
+    "max": [
+      19,
+      18.7003116607666,
+      17.270000457763672
+    ]
+  },
+  "size": [
+    44.724748611450195,
+    21.7003116607666,
+    32.52000045776367
+  ],
+  "mesh": {
+    "triangles": 10140,
+    "vertices": 20444,
+    "materials": 5,
+    "bytes": 860712,
+    "sha256": "sha256:7554c3b5844119fd7829d391b595753d30acdcea55722dcb2d59cfc47ee89c4a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_pho",
+  "kind": "static-structure",
+  "title": "Wat Pho",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_pho",
+        "output": "assets/places/w4/w4r/wat_pho/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0cba1ccb693961948c22368c2b9a8b7639d9ba8017a174b4dc39c5298c199fe3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_pho",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "thai",
+        "path": "models/thai.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/temple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

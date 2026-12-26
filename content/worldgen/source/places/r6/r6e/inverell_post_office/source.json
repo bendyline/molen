@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.inverell_post_office",
+  "kind": "static-structure",
+  "title": "Inverell Post Office",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.inverell_post_office",
+        "output": "assets/places/r6/r6e/inverell_post_office/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40c03d8211f1e901cd7cdf8cc4a56a8a24911b8d28e676a5d6740684f63955b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "inverell_post_office",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "letters",
+        "path": "models/letters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ram_mandir_ayodhya",
+  "kind": "static-structure",
+  "title": "Ram Mandir, Ayodhya",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ram_mandir_ayodhya",
+        "output": "assets/places/tu/tuf/ram_mandir_ayodhya/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c376877ed2c6fe782dcc43a336023946d999e37134c219d0849fca364395c38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ram_mandir_ayodhya",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

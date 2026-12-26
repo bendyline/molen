@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glengallan_homestead",
+  "kind": "static-structure",
+  "title": "Glengallan Homestead",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glengallan_homestead",
+        "output": "assets/places/r7/r7h/glengallan_homestead/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f7270840e78a682c393d87019de4e9923e4965286df4e625ebf6e5503a82cd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glengallan_homestead",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

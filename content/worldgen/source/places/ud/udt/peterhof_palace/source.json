@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peterhof_palace",
+  "kind": "static-structure",
+  "title": "Peterhof Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peterhof_palace",
+        "output": "assets/places/ud/udt/peterhof_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50438de0e0f070b560105e1e606d3935e50f6ad262e455de7c611da0659f2907"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peterhof_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "id": "sarawak_state_museum",
+  "planId": "sarawak_state_museum",
+  "title": "Sarawak State Museum (old building)",
+  "assetId": "molen.worldgen.structure.sarawak_state_museum",
+  "wikidataId": "Q3329752",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 110.3434598,
+    "latitude": 1.5548015
+  },
+  "visualBrief": "A long two-storey museum of 1891 in white plaster with pale blue-grey quoins and a slate roof: three cross wings with shaped gables and stone buds, two ranges of five lattice-topped windows between them, small dormers with scalloped bargeboards, and a flat concrete porch dated 1891.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w2/w2q/sarawak_state_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/1.55480/110.34346",
+    "https://en.wikipedia.org/wiki/Sarawak_State_Museum",
+    "https://commons.wikimedia.org/wiki/File:View_of_Borneo_Cultures_Museum_and_Sarawak_State_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:View_of_Borneo_Cultures_Museum_and_Sarawak_State_Museum_from_Tugu_Pahlawan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sarawak_Museum,_Kuching_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sarawak_Museum,_Aug_5_2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sarawak_Museum.JPG",
+    "https://commons.wikimedia.org/wiki/File:Sarawak_Museum,_Kuching.jpg",
+    "https://qualla.com/sarawak-state-museum/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: mapped outline 49.6 m by 15.1 m, taken as the eaves",
+      "source": "https://www.openstreetmap.org/#map=19/1.55480/110.34346"
+    },
+    {
+      "fact": "Walls 48.8 m by 13.4 m: the published 160 feet by 44 feet",
+      "source": "https://en.wikipedia.org/wiki/Sarawak_State_Museum"
+    },
+    {
+      "fact": "Wings 6.9, 8.2 and 7.6 m wide; string course 3.8 m, cornice 8.2 to 8.6 m, end gables 12.55 m, middle gable 13.55 m: camera positions solved on this photograph and five others with the published length and width",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarawak_Museum,_Kuching_03.jpg"
+    },
+    {
+      "fact": "Porch 5.9 m wide and 5.3 m deep, beam from 3.45 m, top 4.8 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarawak_Museum.JPG"
+    },
+    {
+      "fact": "Dormers 1.2 m wide on the lawn side, window sills 4.97 m and heads 6.95 m, roof ridge about 12.2 m",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Borneo_Cultures_Museum_and_Sarawak_State_Museum.jpg"
+    },
+    {
+      "fact": "End wall: two three-light windows over two pairs of arched windows, two dormers",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarawak_Museum,_Kuching.jpg"
+    },
+    {
+      "fact": "Opened on 4 August 1891, new wing 1911, closed for restoration on 23 October 2017",
+      "source": "https://en.wikipedia.org/wiki/Sarawak_State_Museum"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 15.4,
+    "anchor": [
+      110.3434598,
+      1.5548015
+    ],
+    "heading": 2.672554,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the lawn along the foot of the walls, level on the photographs. Walls go down 1.1 m below it.",
+    "bounds": [
+      110.3432237,
+      1.5546343,
+      110.3436959,
+      1.5549687
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          25.4,
+          -8
+        ],
+        [
+          25.4,
+          8
+        ],
+        [
+          3.4,
+          8
+        ],
+        [
+          3.4,
+          13
+        ],
+        [
+          -0.6,
+          13
+        ],
+        [
+          -0.6,
+          15.6
+        ],
+        [
+          -7.9,
+          15.6
+        ],
+        [
+          -7.9,
+          8
+        ],
+        [
+          -25.4,
+          8
+        ],
+        [
+          -25.4,
+          -8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped outline of the building 0.6 m outside, the porch as measured, and the small mapped square off the entrance, which is the porch drawn about 4 m too far out."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/1.55480/110.34346",
+    "notes": "Origin in the middle of the mapped outline, porch to the north-north-east, dormers over the lawn to the south-south-west. The small mapped outline 2 to 8 m off the entrance has the size of the porch (5.9 by 5.8 m) and nothing else stands there on the photographs, so it is taken as the porch, mapped about 4 m off."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/w2/w2q/sarawak_state_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.75
+      },
+      "white": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "metal": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5,
+        "metallic": 0.2
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "metal": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "metal": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "white": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "metal": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "lawn",
+      "position": [
+        -12.4,
+        1.3,
+        -42.8
+      ],
+      "lookAt": [
+        18.6,
+        4.2,
+        -17.9
+      ],
+      "fov": 49.8
+    },
+    {
+      "name": "entrance-west",
+      "position": [
+        36.9,
+        1.2,
+        80.2
+      ],
+      "lookAt": [
+        4,
+        6,
+        0
+      ],
+      "fov": 26
+    },
+    {
+      "name": "entrance",
+      "position": [
+        1.5,
+        1.6,
+        58
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-end",
+      "position": [
+        -36.1,
+        1.5,
+        15.6
+      ],
+      "lookAt": [
+        -4,
+        10.4,
+        -6.6
+      ],
+      "fov": 48.1
+    },
+    {
+      "name": "tugu-lawn",
+      "position": [
+        -33.5,
+        1.5,
+        -98
+      ],
+      "lookAt": [
+        -2,
+        6,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -38,
+        38,
+        48
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "porch",
+      "position": [
+        14,
+        1.7,
+        26
+      ],
+      "lookAt": [
+        -1,
+        5,
+        7
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "No open photograph shows the entrance side since the restoration. Its porch, canopy and blind arches are modelled from pictures of 2011 to 2017, in the colours of the restored lawn side.",
+    "The west end is taken to repeat the photographed east end.",
+    "Heights are solved from photographs and agree within about half a metre; the ridge height within 0.6 m.",
+    "The lower windows of the middle wing on the lawn side stand behind shrubs; they are drawn like the arched pairs of the end wings.",
+    "Flagpoles, signs, cannon, air conditioners, planting and the bridge to the Borneo Cultures Museum are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.030000686645508,
+      -1.100000023841858,
+      -7.380000114440918
+    ],
+    "max": [
+      25.030000686645508,
+      14.350000381469727,
+      12.34000015258789
+    ]
+  },
+  "size": [
+    50.060001373291016,
+    15.450000405311584,
+    19.72000026702881
+  ],
+  "mesh": {
+    "triangles": 30081,
+    "vertices": 60251,
+    "materials": 7,
+    "bytes": 2533880,
+    "sha256": "sha256:04da3f664a6555560c6a218d6e72c1ed4661262afe5cc964aaffb1d868110334"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

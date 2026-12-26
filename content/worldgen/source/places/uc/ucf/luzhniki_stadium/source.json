@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.luzhniki_stadium",
+  "kind": "static-structure",
+  "title": "Luzhniki Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.luzhniki_stadium",
+        "output": "assets/places/uc/ucf/luzhniki_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb6ff27fd06460b351ebaad63d686ef8950681df9eb21d70a01a4d658f8d2986"
+      }
+    ],
+    "generators": [
+      {
+        "id": "luzhniki_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

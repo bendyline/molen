@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.humber_bridge",
+  "kind": "static-structure",
+  "title": "Humber Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.humber_bridge",
+        "output": "assets/places/gc/gcx/humber_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7491e222941d90cc8adfc7a2c4a7eabd9cd47c4c31db00d03985dd852c77f866"
+      }
+    ],
+    "generators": [
+      {
+        "id": "humber_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kiyosu_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:578d75a55aeeaf6e172039f6623dabad2fdb374b9b3517525546278495ceb81d",
+  "sourceHash": "sha256:fd119cb723ea2773ecb2c47c321181610ef932675cb1cdf7a1a1c5e590df5c33",
+  "runtimeHash": "sha256:57a65301588587b7b6ae36c3e2d2d3616e50e3dbeceab125ee4528d4d471001c",
+  "captureReportHash": "sha256:fffcee00d463b41de7996261539d3ba80d602181a84a1281fd79ae33486ff16e",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/entrance.png",
+      "shots/garden.png",
+      "shots/lookout.png",
+      "shots/north.png",
+      "shots/park.png",
+      "shots/side.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with Kiyosu_Castle.JPG and Newkiyosujo.jpg (front), Kiyosu-jo 01.jpg (rear and south) and the 2025 view from the castle park (rear and north). Storeys, the three tiers of eaves, the white gables with their barred windows, the bays with a small gable on both ends, the red balcony and the pale upper courses over darker stones agree. Weaker: the real lower stones are browner and more irregular, and the balcony red is a little brighter than in the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kiyosu_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/entrance.png",
+      "medium-fi/garden.png",
+      "medium-fi/lookout.png",
+      "medium-fi/north.png",
+      "medium-fi/park.png",
+      "medium-fi/side.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street distance the black storeys, white eaves and red balcony read at noon and in late light; at block distance the roofs and the white gable boards still separate. The balcony rail and stone joints go in the coarser levels, the skyline level keeps the same outline and colours, and the entrance stays a brown patch in the base.",
+    "captureReportHash": "sha256:5b6ad2c1101e6671193495bb53c46f4b11cbe60ce62b01f2140c2c0070bfa709",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kiyosu_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "No height of the keep was found published: the scale rests on a man taken as 1.7 m tall in the garden photograph, so heights may be off by about 5 percent. Eaves, bays, gables and windows were measured by camera fits that agree within about 0.3 m between the front and the two rear photographs. The window of the south gable and the end shutters of the second storey are estimates and are named as such."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:a182df4e3480442219c94269b8b56d728a5f23ffb42f24d60029008a6dcaf836",
+    "notes": [
+      "The stone foot covers the mapped outline of 18.9 by 17.2 m and reaches 1 to 2 m beyond it; the front faces the garden in the west, as in the photographs.",
+      "The place check says ok: nothing left standing, no bare ground and no bare footing, the ground 0 to 2 m lower at the rear, where the stone goes down.",
+      "A mapped neighbour of 50 m2 at the north end touches the stone foot with a tenth of its area and is left alone."
+    ]
+  }
+}

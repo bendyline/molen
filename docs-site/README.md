@@ -16,8 +16,9 @@ the page anatomy (one title, a lede, nested headings), and writing for a reader 
 npm. `scripts/check-style.mjs` checks the mechanical rules at the end of every generation run:
 warnings while you work, a failure under `docs:site:check`.
 
-Each of those runs `pnpm -r build` first — the generators read packages' built `dist/`, per the
-repo's build invariant, and the build stages the examples' `dist/` output.
+Each of those needs built packages first: the generators read their `dist/`, per the repo's build
+invariant. `docs:site:build` also stages the examples' `dist/` output, so it first builds the
+packages, the content packs and the examples, each once (`scripts/build-site-inputs.mjs`).
 
 Generation, checks, builds and staging share a lock in `.artifacts/docs-site.lock`. A concurrent
 command waits until the current command finishes, so regeneration cannot delete API pages while

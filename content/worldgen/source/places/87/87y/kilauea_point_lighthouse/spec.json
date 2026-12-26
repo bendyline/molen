@@ -1,0 +1,404 @@
+{
+  "id": "kilauea_point_lighthouse",
+  "planId": "kilauea_point_lighthouse",
+  "title": "Kilauea Point Lighthouse",
+  "assetId": "molen.worldgen.structure.kilauea_point_lighthouse",
+  "wikidataId": "Q6406516",
+  "category": "lighthouse",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -159.4020043,
+    "latitude": 22.2317046
+  },
+  "visualBrief": "White, slightly tapering concrete tower on a green headland, with a small grey-edged classical porch, a round gallery on curved brackets and a lantern with diamond glazing bars, a green lens and a red conical roof with a ball.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/87/87y/kilauea_point_lighthouse/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/1252339534",
+    "https://en.wikipedia.org/wiki/K%C4%ABlauea_Point_Lighthouse",
+    "https://commons.wikimedia.org/wiki/File:Kilauea_Lighthouse_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kilauea_Lighthouse_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Daniel_K._Inouye_Kilauea_Point_Lighthouse_-_Pacific_Region_(8758368604).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kilauea_Lighthouse_(circa_2006).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kilauea_Point_Light_Station_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kilauea_Point_Light_Station_05.JPG",
+    "https://qualla.com/kilauea-point-lighthouse/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower about 52 feet (15.85 m) high, reinforced concrete, first lit in 1913",
+      "source": "https://en.wikipedia.org/wiki/K%C4%ABlauea_Point_Lighthouse"
+    },
+    {
+      "fact": "Base 5.0 m across, shaft 4.7 m tapering to 4.5 m, gallery deck 5.5 m across at 9.95 m, lantern 3.8 m across; read from the frontal photograph, scaled to 15.85 m between the ground and the top of the ball",
+      "source": "https://commons.wikimedia.org/wiki/File:Kilauea_Lighthouse_04.jpg"
+    },
+    {
+      "fact": "Mapped outline 5.6 m across; it includes the slab round the foot of the tower",
+      "source": "https://www.openstreetmap.org/way/1252339534"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 55.5,
+    "anchor": [
+      -159.4020043,
+      22.2317046
+    ],
+    "heading": 0.087266,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The photographs show the tower on a level lawn. Y = 0 is that lawn, at the graded height; the base goes down 1.5 m below it.",
+    "bounds": [
+      -159.4020401,
+      22.2316715,
+      -159.4019685,
+      22.2317377
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          0,
+          3.7
+        ],
+        [
+          1.85,
+          3.2
+        ],
+        [
+          3.2,
+          1.85
+        ],
+        [
+          3.7,
+          0
+        ],
+        [
+          3.2,
+          -1.85
+        ],
+        [
+          1.85,
+          -3.2
+        ],
+        [
+          0,
+          -3.7
+        ],
+        [
+          -1.85,
+          -3.2
+        ],
+        [
+          -3.2,
+          -1.85
+        ],
+        [
+          -3.7,
+          0
+        ],
+        [
+          -3.2,
+          1.85
+        ],
+        [
+          -1.85,
+          3.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped round outline of the tower, which the model replaces; the beacon house and the oil house stay."
+    },
+    "source": "https://www.openstreetmap.org/way/1252339534",
+    "notes": "Origin in the middle of the mapped round outline. The porch looks about 5 degrees east of south, estimated from the photograph taken from the road, using the mapped places of the tower and its two neighbours."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/87/87y/kilauea_point_lighthouse/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "red": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "iron": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "lens": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.18
+      },
+      "wood": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "slab": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "red": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "iron": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "lens": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "red": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "iron": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "lens": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "red": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "iron": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "lens": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18
+          },
+          "wood": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -0.5,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "from-west",
+      "position": [
+        -19,
+        1.7,
+        9
+      ],
+      "lookAt": [
+        0.5,
+        7.4,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "porch",
+      "position": [
+        -3.4,
+        1.7,
+        8.4
+      ],
+      "lookAt": [
+        0,
+        2,
+        2.6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "lantern-low",
+      "position": [
+        4,
+        4,
+        10
+      ],
+      "lookAt": [
+        0,
+        11.8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "lantern-level",
+      "position": [
+        2,
+        12.5,
+        9
+      ],
+      "lookAt": [
+        0,
+        12.4,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "air",
+      "position": [
+        26,
+        26,
+        34
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 30
+    }
+  ],
+  "limitations": [
+    "The lantern has no glass, only its bars, so that the lens can be seen.",
+    "The lens is a simplified ribbed body with a bull's-eye on two sides, not the exact clamshell.",
+    "No photograph shows the north side; it is drawn without windows.",
+    "The oil house and the radio beacon house beside the tower are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.7300000190734863,
+      -1.5,
+      -2.7300000190734863
+    ],
+    "max": [
+      2.7300000190734863,
+      16.549999237060547,
+      5.199999809265137
+    ]
+  },
+  "size": [
+    5.460000038146973,
+    18.049999237060547,
+    7.929999828338623
+  ],
+  "mesh": {
+    "triangles": 15345,
+    "vertices": 28657,
+    "materials": 6,
+    "bytes": 1219324,
+    "sha256": "sha256:107bbae3921171dcf673b2302b84cf345e6b4a027338d0b5ccceaf0754e4734e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

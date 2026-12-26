@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.maruoka_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:58ec09f37d4e0a5b05d5c0602bbcc89aad61661663e4c19bd625a5a45f49326c",
+  "sourceHash": "sha256:8890b57517e9fea769c2101dadf865546610819031bf630579ebc4a372180900",
+  "runtimeHash": "sha256:5229730fcc98ac96df4bfef9501e69b516ed6d2cdac63a345f5c26c00632e09b",
+  "captureReportHash": "sha256:857ac281c3b3cc359f443957b47fb5d167c43d54b6da70367ce744952fb52bfd",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/gable.png",
+      "shots/northeast.png",
+      "shots/southwest.png",
+      "shots/stairs.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with Maruoka Castle 20100529-01 and -02 (front and south-east), Keep of Maruoka Castle 1 (south side) and 3. The brown boards under a white band, the entrance south of the middle between heavy posts, the loopholes and the propped window, the front gable, the railed balcony and the tan stone tiles agree. Weaker: the field stones of the base are drawn squarer and more even than the round uncut stones, the carved gable ornament is simplified, and the balcony rail is a little darker than the bleached real one.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=maruoka_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/gable.png",
+      "medium-fi/northeast.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/southwest.png",
+      "medium-fi/stairs.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Boards, white band, tan roofs and the long stairs read at street and block distance, at noon and in late light. The levels keep outline and colours; the street level shows fewer, larger steps and stones, and the district level replaces them with plain surfaces of the same tone.",
+    "captureReportHash": "sha256:be66340648b19d18d7fd5f9d5cdab4247f01bd0e528754390304a9dec56aefa3",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=maruoka_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Storeys rest on the floor areas on the castle's own tablet; base, eaves, balcony and ridge were measured by camera fits that agree within about 0.35 m. The same tablet gives 22 m for the height, the photographs give 19.6 m to the tip of the shachi, and the limitations say which is used. A web search quotes about 12 m for the keep alone, which I could not confirm on a page; the model has 11.5 m from base to ridge. The west side is an estimate."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:bbb4a96adc959da280a856c6ee20c9a32ef09168f48c6d74e92f3e45e7bf854e",
+    "notes": [
+      "The great roof covers the mapped outlines with 0.6 m to spare; the front with the stairs faces east, as in the photographs.",
+      "The place check says ok: three mapped parts cleared, no bare ground, no bare footing, the ground level within 0.5 m.",
+      "No mapped neighbour comes near the base."
+    ]
+  }
+}

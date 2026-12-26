@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.besakih_temple",
+  "kind": "static-structure",
+  "title": "Pura Besakih",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.besakih_temple",
+        "output": "assets/places/qw/qwd/besakih_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d396f905c3b893ab082e6c6d3d6083742ccb864431d575e8d4c69d4b77da249"
+      }
+    ],
+    "generators": [
+      {
+        "id": "besakih_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

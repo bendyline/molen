@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stadium_australia",
+  "kind": "static-structure",
+  "title": "Stadium Australia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stadium_australia",
+        "output": "assets/places/r3/r3g/stadium_australia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54fdfcfc0bc11b4487d0e204d9c02a10b81b47f9c5c2a2f97a0a452c03970219"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stadium_australia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

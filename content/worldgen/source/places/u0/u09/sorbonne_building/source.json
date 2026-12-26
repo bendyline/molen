@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sorbonne_building",
+  "kind": "static-structure",
+  "title": "Sorbonne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sorbonne_building",
+        "output": "assets/places/u0/u09/sorbonne_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c57a8b0a5c99c84c3f6c48a8b5e070e4b713781ffe312bea1ec26c5b1f822e3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sorbonne_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

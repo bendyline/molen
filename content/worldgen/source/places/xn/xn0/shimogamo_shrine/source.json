@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shimogamo_shrine",
+  "kind": "static-structure",
+  "title": "Shimogamo Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shimogamo_shrine",
+        "output": "assets/places/xn/xn0/shimogamo_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d13a57f393258a4c789acf41e20a0535f85ff304d77a675b54bd1263eb0acd3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shimogamo_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "halls",
+        "path": "models/halls.mjs"
+      },
+      {
+        "id": "precinct",
+        "path": "models/precinct.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

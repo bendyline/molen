@@ -1,0 +1,351 @@
+{
+  "id": "kamakhya_temple",
+  "planId": "kamakhya_temple",
+  "title": "Kamakhya Temple",
+  "assetId": "molen.worldgen.structure.kamakhya_temple",
+  "wikidataId": "Q3629418",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 91.7052533,
+    "latitude": 26.1664463
+  },
+  "visualBrief": "A temple of four joined buildings in a line: a many-sided beehive dome of brick in thin courses on a carved stone base ringed by small turrets with red flags, a square chamber under curved Bengal roofs with a vaulted porch, a flat hall with five orange cupolas and golden finials, and a long cream hall with a rounded end under a smooth roof like an upturned boat.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wh/wh9/kamakhya_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/261074437",
+    "https://en.wikipedia.org/wiki/Kamakhya_Temple",
+    "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple_-_DEV_8829.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ashyam.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kamakhya1.JPG",
+    "https://qualla.com/kamakhya-temple/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped outline about 38.4 by 18.7 m, its axis 12.5 degrees north of west",
+      "source": "https://www.openstreetmap.org/way/261074437"
+    },
+    {
+      "fact": "Dome about 9.7 m across and its stone and gold finial 16.8 m above the court; big cupola 5.6 m across and 11.6 m high; long hall 10 m wide with eaves at 2.8 m and a level ridge at about 6.6 m; estimates from cameras solved together on two photographs, in which seven people standing in the court come out 1.54 to 1.72 m tall",
+      "source": "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple_-_DEV_8829.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 235.8,
+    "anchor": [
+      91.7052533,
+      26.1664463
+    ],
+    "heading": -1.788962,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paved court beside the north wall; the site is graded level to it and the walls go down 1.2 to 1.4 m.",
+    "bounds": [
+      91.7050136,
+      26.1663217,
+      91.7054773,
+      26.166574
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.6,
+          -20.8
+        ],
+        [
+          9.6,
+          -20.8
+        ],
+        [
+          9.6,
+          22.4
+        ],
+        [
+          -9.6,
+          22.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped outline of this temple with about a metre and a half added at the east end and three metres at the west, where the model's rounded end reaches past it; the strips beside the hall are its paved court."
+    },
+    "source": "https://www.openstreetmap.org/way/261074437",
+    "notes": "Origin in the middle of the mapped outline, front (the rounded end of the long hall) to the west by north; the dome is at the east end."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wh/wh9/kamakhya_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "foundation",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.8
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.65
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-north-west-as-in-the-photograph",
+      "position": [
+        -12.2,
+        5.8,
+        27.1
+      ],
+      "lookAt": [
+        3.5,
+        5.2,
+        5.5
+      ],
+      "fov": 62
+    },
+    {
+      "name": "court-on-the-north-side",
+      "position": [
+        -11.5,
+        1.7,
+        4
+      ],
+      "lookAt": [
+        -3,
+        4.6,
+        -9
+      ],
+      "fov": 66
+    },
+    {
+      "name": "dome-and-base-from-the-south-east",
+      "position": [
+        9.5,
+        2.2,
+        -26
+      ],
+      "lookAt": [
+        0,
+        6.2,
+        -14
+      ],
+      "fov": 68
+    },
+    {
+      "name": "rounded-end-close",
+      "position": [
+        -7.5,
+        1.8,
+        25.5
+      ],
+      "lookAt": [
+        -1.5,
+        2.6,
+        16
+      ],
+      "fov": 62
+    },
+    {
+      "name": "from-the-air-south-west",
+      "position": [
+        24,
+        24,
+        30
+      ],
+      "lookAt": [
+        0,
+        3,
+        -2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "turrets-close",
+      "position": [
+        6.5,
+        5,
+        -23.5
+      ],
+      "lookAt": [
+        1.5,
+        3.8,
+        -15
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Heights rest on the size of people in the photographs and may be off by a tenth.",
+    "The south side is barely seen; it follows the north side without the porch.",
+    "The metal awnings and railings round the temple are not modelled.",
+    "Sculpture is reduced to plain figures.",
+    "The photographs make the line of buildings about 42 m long, three and a half metres more than the simple mapped rectangle, so both ends reach a little past it."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.850000381469727,
+      -1.399999976158142,
+      -19.8700008392334
+    ],
+    "max": [
+      6.369999885559082,
+      16.75,
+      22.020000457763672
+    ]
+  },
+  "size": [
+    15.220000267028809,
+    18.149999976158142,
+    41.89000129699707
+  ],
+  "mesh": {
+    "triangles": 44374,
+    "vertices": 89804,
+    "materials": 5,
+    "bytes": 3768604,
+    "sha256": "sha256:5492f252a98eaf724e31fdd87d7d59bcaef81cd7ad9555620f3cba3548e8aed9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

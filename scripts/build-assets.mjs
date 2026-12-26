@@ -19,6 +19,7 @@ import { holdBuildLock } from './asset-build-lock.mjs';
 import { createAssetFileCache } from './asset-file-cache.mjs';
 import { assetInputs, inputDigest, writeOnlyFiles } from './asset-inputs.mjs';
 import { createJobCache } from './asset-job-cache.mjs';
+import { forgetIndexLookups } from './asset-lookups.mjs';
 import { overlayChanges, overlayEnvironment } from './asset-overlay.mjs';
 import {
   ASSET_ROOTS,
@@ -675,6 +676,11 @@ async function build({
   // The bundle is named by the inputs the build starts from; until it finishes, none is installed.
   const inputs = await assetInputs(root, { fileCache });
   const previous = await readStamp(root);
+  // A build that was killed left the GLBs it had set aside there: put them back before judging
+  // what is current. One may be somebody's own model, which no job can make again.
+  const backup = join(root, OUT, 'previous');
+  await restoreMoved(root, await inventory(backup), backup, () => true);
+  await forgetIndexLookups(root, plan.generators);
   const cache = await createJobCache(root, plan, {
     force,
     inputs: inputs.inputs,
@@ -746,7 +752,6 @@ async function build({
         ...(plan.afterImport ?? []),
       ])
         for (const path of cache.outputs(job)) generated.delete(path);
-    const backup = join(out, 'previous');
     const moved = await stageAside(root, [...generated], backup);
     const owned = new Set(previous?.files.map((f) => f.path));
     log(`Running ${jobs.length} generators (${current.size} cached; ${concurrency} at a time).`);
@@ -790,6 +795,8 @@ async function build({
     // A moved GLB the last build or fetch did not place, and no generator rebuilt, is someone's
     // work: keep it. Outputs of the previous bundle stay in the backup, so stale ones disappear.
     await restoreMoved(root, moved, backup, (path) => !owned.has(path));
+    // Kept now, not only at the end: a build that dies in a later stage keeps what it generated.
+    await cache.save();
   }
 
   await adoptImportRecords(root, imports);
@@ -841,6 +848,7 @@ async function build({
       },
       signal,
     );
+    await cache.save();
     for (const job of plan.afterImport ?? []) {
       signal.throwIfAborted();
       if (await cache.current(job)) {
@@ -876,7 +884,7 @@ async function build({
     seconds: Math.round((Date.now() - started) / 1000),
     bundle: { release: inputs.release, key: inputs.key },
   });
-  await rm(join(out, 'previous'), { recursive: true, force: true });
+  await rm(backup, { recursive: true, force: true });
 
   const paths = (kind) => changes.flatMap((change) => change[kind]).sort();
   report.metadata = {

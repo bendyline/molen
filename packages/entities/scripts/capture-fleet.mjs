@@ -116,11 +116,17 @@ for (const category of ['vehicles', 'cycles', 'watercraft', 'transit', 'rail', '
         if (error.code === 'ENOENT') return {};
         throw error;
       });
-    const cabinCamera = referenceReview.cabinCamera ?? {
-      position: [cabinX, eye[1], eye[2] - 0.3],
-      lookAt: [cabinX, eye[1] - (category === 'cycles' ? 0.75 : 0.42), eye[2] + 0.65],
-      fov: 78,
-    };
+    // A craft flown from a harness has no cabin, and its hang strap would fill that view: show the
+    // control frame and the harnesses under the wing, from behind the passenger's side.
+    const cabinCamera =
+      referenceReview.cabinCamera ??
+      (components.aircraft?.spec.harness
+        ? { position: [-1.75, 1.05, -2.35], lookAt: [0.02, 1.42, 0.2], fov: 50 }
+        : {
+            position: [cabinX, eye[1], eye[2] - 0.3],
+            lookAt: [cabinX, eye[1] - (category === 'cycles' ? 0.75 : 0.42), eye[2] + 0.65],
+            fov: 78,
+          });
     const cabin = await screenshotScene({
       scene,
       projectPath: `${root}/project.json`,

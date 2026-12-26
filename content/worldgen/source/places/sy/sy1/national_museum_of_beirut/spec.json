@@ -1,0 +1,417 @@
+{
+  "id": "national_museum_of_beirut",
+  "planId": "national_museum_of_beirut",
+  "title": "National Museum of Beirut",
+  "assetId": "molen.worldgen.structure.national_museum_of_beirut",
+  "wikidataId": "Q2915627",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.5149,
+    "latitude": 33.878219
+  },
+  "visualBrief": "A flat-topped museum of ochre limestone in the Egyptian Revival manner: a portico with four papyrus columns between square piers on a broad flight of steps, one flat cornice under a low attic, and tall windows in stepped frames.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sy/sy1/national_museum_of_beirut/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/33.87822/35.5149",
+    "https://en.wikipedia.org/wiki/National_Museum_of_Beirut",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Beirut,_Lebanon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nationalmuseum_Beirut_Front.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E7%B4%84%E6%97%A6%E5%8F%A4%E8%B9%9F_931.jpg",
+    "https://commons.wikimedia.org/wiki/File:Beirut_National_Museum,_Main_Entrance,_March_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D9%88%D8%A7%D8%AC%D9%87%D8%A9_%D9%85%D8%AA%D8%AD%D9%81_%D8%A8%D9%8A%D8%B1%D9%88%D8%AA.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_national_de_Beyrouth_All%C3%A9gorie_alphabet_ph%C3%A9nicien.jpg",
+    "https://qualla.com/national-museum-of-beirut/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped outline: 67.5 m long, 26 m deep, the front stepping forward by 6 m over 48 m and by a further 3.8 m over the 20.9 m of the portico",
+      "source": "https://www.openstreetmap.org/#map=19/33.87822/35.51490"
+    },
+    {
+      "fact": "Portico: opening 11.55 m high, cornice 14.3 m and attic 16.6 m above its floor, columns 3.8 m apart, piers 1.85 m wide, from cameras fitted to five photographs at the mapped width",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Beirut,_Lebanon.jpg"
+    },
+    {
+      "fact": "Tall windows 0.85 by 5 m in frames of 1.7 by 9 m, three on each wing",
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%B4%84%E6%97%A6%E5%8F%A4%E8%B9%9F_931.jpg"
+    },
+    {
+      "fact": "Terrace 1.9 m under the floor of the portico, twelve steps; pavement about 0.85 m lower, up to five steps",
+      "source": "https://commons.wikimedia.org/wiki/File:Beirut_National_Museum,_Main_Entrance,_March_2017.jpg"
+    },
+    {
+      "fact": "Built 1930 to 1937 in ochre limestone",
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Beirut"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 50.25,
+    "anchor": [
+      35.5149,
+      33.878219
+    ],
+    "heading": 2.236352,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement at the foot of the front steps, set to the ground of the map there (48 to 51 m); the floor of the portico is 2.75 m higher. Walls go down 1.85 m below Y = 0.",
+    "bounds": [
+      35.5145615,
+      33.8779255,
+      35.5152415,
+      33.8785504
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -32.2,
+          14.85
+        ],
+        [
+          -22.35,
+          14.85
+        ],
+        [
+          -22.35,
+          20.75
+        ],
+        [
+          -8.3,
+          20.75
+        ],
+        [
+          -8.3,
+          24.5
+        ],
+        [
+          12.9,
+          24.5
+        ],
+        [
+          12.9,
+          20.75
+        ],
+        [
+          26.15,
+          20.75
+        ],
+        [
+          26.15,
+          14.4
+        ],
+        [
+          35.6,
+          14.4
+        ],
+        [
+          35.5,
+          -11.9
+        ],
+        [
+          -32.2,
+          -11.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped museum, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/33.87822/35.51490",
+    "notes": "Origin inside the building; the front of the portico lies 24.35 m in front of it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sy/sy1/national_museum_of_beirut/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "iron": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "street",
+      "position": [
+        9,
+        1.45,
+        58
+      ],
+      "lookAt": [
+        2.3,
+        8.75,
+        20
+      ],
+      "fov": 55
+    },
+    {
+      "name": "left-wing",
+      "position": [
+        -15,
+        2.25,
+        45
+      ],
+      "lookAt": [
+        2,
+        10.25,
+        20
+      ],
+      "fov": 60
+    },
+    {
+      "name": "portico-right",
+      "position": [
+        24.5,
+        2.45,
+        40
+      ],
+      "lookAt": [
+        7,
+        9.05,
+        22
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portico-front",
+      "position": [
+        2.3,
+        2.75,
+        46
+      ],
+      "lookAt": [
+        2.3,
+        9.75,
+        20
+      ],
+      "fov": 42
+    },
+    {
+      "name": "back",
+      "position": [
+        -45,
+        6.75,
+        -45
+      ],
+      "lookAt": [
+        0,
+        8.75,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "air",
+      "position": [
+        45,
+        44.75,
+        62
+      ],
+      "lookAt": [
+        2,
+        5.75,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are fitted from photographs, about 3 percent.",
+    "No open photograph shows the ends, the back or the roof: the ends and the back repeat the windows of the front, and the roof is flat.",
+    "The iron grilles of doors and windows are reduced to plain bars.",
+    "Garden walls, the gate at the right and the stair lift are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.86000061035156,
+      -1.850000023841858,
+      -12.550000190734863
+    ],
+    "max": [
+      36.20000076293945,
+      19.389999389648438,
+      32.290000915527344
+    ]
+  },
+  "size": [
+    69.06000137329102,
+    21.239999413490295,
+    44.84000110626221
+  ],
+  "mesh": {
+    "triangles": 6494,
+    "vertices": 13036,
+    "materials": 6,
+    "bytes": 550916,
+    "sha256": "sha256:25c230d5f447e5e91132e887269d79b44b71b2c807c2e492f029ab6ceb565a0c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

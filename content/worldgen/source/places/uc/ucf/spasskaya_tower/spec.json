@@ -1,0 +1,370 @@
+{
+  "id": "spasskaya_tower",
+  "planId": "spasskaya_tower",
+  "title": "Spasskaya Tower",
+  "assetId": "molen.worldgen.structure.spasskaya_tower",
+  "wikidataId": "Q2416732",
+  "category": "tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.621357,
+    "latitude": 55.7525128
+  },
+  "visualBrief": "The gate tower of the Kremlin on Red Square: a brick shaft of 1491 by Pietro Antonio Solari behind a lower battlemented barbican, crowned in 1624-1625 by Bazhen Ogurtsov and Christopher Galloway with a gallery of white stone gablets and spirelets, four clock faces 6 m across, an open belfry with bells, a green tiled tent and since 1937 a ruby star, 71 m above the ground. The Kremlin wall with its swallow-tailed merlons runs from it north-west to the Senate Tower and south to the Alarm Tower, carrying the little Tsar's Tower on four fat balusters.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/spasskaya_tower/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:2019-07-26-Moscow-3099-Kremlin.jpg",
+    "https://commons.wikimedia.org/wiki/File:0228_Kreml_-_Erl%C3%B6serturm.jpg",
+    "https://commons.wikimedia.org/wiki/File:7074._Spasskaya_Tower_of_Moscow_Kremlin.jpg",
+    "https://commons.wikimedia.org/wiki/File:7073._Moscow_Kremlin.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kremlin_-_tour_Tsarska%C3%AFa.jpg",
+    "https://api.openstreetmap.org/api/0.6/map",
+    "https://en.wikipedia.org/wiki/Spasskaya_Tower",
+    "https://en.wikipedia.org/wiki/List_of_Moscow_Kremlin_towers"
+  ],
+  "dimensions": [
+    {
+      "fact": "Shaft 16.7 x 15.7 m to 28.5 m, barbican 10.3 x 9.4 m to 14 m, clock tier 35-41 m, octagon and belfry 41-51 m, tent 50-67 m, star top 71 m, wall 4 m thick and 12 m high with merlons to 14.5 m, as mapped in OpenStreetMap (building 93904 and its parts, walls 03296, 03287 and 03282)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Height 71 m with the star; clock faces 6.12 m in diameter; built 1491, upper tiers 1624-1625; star from 1937",
+      "source": "https://en.wikipedia.org/wiki/Spasskaya_Tower"
+    },
+    {
+      "fact": "Tsar's Tower on the wall south of it, 1680, 16.7 m high with its weathervane",
+      "source": "https://en.wikipedia.org/wiki/List_of_Moscow_Kremlin_towers"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 151,
+    "anchor": [
+      37.621357,
+      55.7525128
+    ],
+    "heading": 2.405064,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      37.6195574,
+      55.7518194,
+      37.6218925,
+      55.753505
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          154,
+          9.2
+        ],
+        [
+          10.5,
+          -0.8
+        ],
+        [
+          10.5,
+          9.8
+        ],
+        [
+          7.3,
+          10.5
+        ],
+        [
+          7.3,
+          18.6
+        ],
+        [
+          -7.3,
+          18.6
+        ],
+        [
+          -7.3,
+          10.7
+        ],
+        [
+          -22.8,
+          9.6
+        ],
+        [
+          -21.6,
+          3
+        ],
+        [
+          -30,
+          -3.8
+        ],
+        [
+          -31,
+          -11
+        ],
+        [
+          -74.3,
+          -32
+        ],
+        [
+          -71.7,
+          -39
+        ],
+        [
+          -25.6,
+          -16.6
+        ],
+        [
+          -10.9,
+          -9.3
+        ],
+        [
+          -10.9,
+          -10.3
+        ],
+        [
+          10.5,
+          -10.3
+        ],
+        [
+          10.5,
+          -8.1
+        ],
+        [
+          154,
+          2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35184582284369
+    ],
+    "source": "https://www.openstreetmap.org/#map=19/55.7525128/37.621357",
+    "notes": "The tower's axis stands at the anchor; +Z faces Red Square, +X runs along the wall to the Senate Tower. The site is graded in terrain/site-grades.json."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/uc/ucf/spasskaya_tower/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.42,
+        "metallic": 0.25
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.25
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "red-square",
+      "position": [
+        -46,
+        6,
+        92
+      ],
+      "lookAt": [
+        2,
+        31,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "kremlin-side",
+      "position": [
+        44,
+        14,
+        -84
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "crown",
+      "position": [
+        26,
+        40,
+        36
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "wall-south",
+      "position": [
+        -70,
+        16,
+        34
+      ],
+      "lookAt": [
+        -22,
+        14,
+        -8
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The carved stone of the gallery (beasts, figures, lace on the arches) is reduced to pinnacles and plain mouldings; the icon over the gate is a plain panel.",
+    "The Senate Tower and the Alarm Tower at the two ends of the wall are not part of the model, nor is the necropolis at the foot of the wall.",
+    "The clock hands are fixed at ten past ten. The Tsar's Tower is placed in the gap the map leaves in the wall.",
+    "The gate passage is open and flat; the elevation data smears tower and wall into a bank up to 162 m, which is levelled to 151-150 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -72.19679260253906,
+      -6,
+      -36.73733901977539
+    ],
+    "max": [
+      152.65374755859375,
+      71,
+      17.020000457763672
+    ]
+  },
+  "size": [
+    224.8505401611328,
+    77,
+    53.75733947753906
+  ],
+  "mesh": {
+    "triangles": 21575,
+    "vertices": 44837,
+    "materials": 4,
+    "bytes": 1875800,
+    "sha256": "sha256:5b88fd59bb23dae8d0da91cbd9e83b8b4b50d3e9413f4631da05b6d28c9df2aa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

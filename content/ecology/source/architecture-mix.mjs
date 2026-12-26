@@ -16,6 +16,10 @@
  *      past the city. © European Union, CC BY 4.0. Read 23 December 2026.
  *    - `acs`: American Community Survey 2018-2022, table B25034 (US Census Bureau, public domain).
  *      Its oldest class is "1939 or earlier"; that is split evenly between the first two periods.
+ *    - `bag`: the Dutch register of buildings (Basisregistratie Adressen en Gebouwen, Kadaster,
+ *      CC0), by year of construction. It counts buildings, not dwellings, and was asked for the
+ *      old centre alone, so its mix is `counted`: `SETTING_FACTORS` is left out. Read 24 December
+ *      2026.
  *    - `estimate`: no open table was read. The figure is a judgement from the region's general
  *      history of building and should be replaced when one is.
  * 2. `old`, `mid`, `post`, `late`: which styles were built in each period, percent. These are
@@ -710,6 +714,55 @@ export const architectureMixes = [
     },
     post: postWest,
     late: lateWest,
+    tower: towersNew,
+  },
+  {
+    // The canal rings themselves, each drawn round the middle of its city's circle above or
+    // standing alone. What stands there was counted, house by house, in the national building
+    // register (BAG, CC0): of 62,000 buildings in these centres 63 in a hundred are older than 1919.
+    id: 'dutch_old_towns',
+    title: 'The old centres of the Dutch canal towns',
+    places: [
+      ['Amsterdam within the Singelgracht', 4.895, 52.37, 1.8],
+      ['Haarlem within its moat', 4.637, 52.381, 0.9],
+      ['Leiden within its moat', 4.493, 52.16, 1],
+      ['Delft within its moat', 4.357, 52.011, 0.8],
+      ['Utrecht within its moat', 5.121, 52.09, 0.9],
+      ['Alkmaar', 4.749, 52.632, 0.7],
+      ['Hoorn', 5.06, 52.64, 0.7],
+      ['Enkhuizen', 5.293, 52.704, 0.7],
+      ['Gouda', 4.71, 52.012, 0.7],
+      ['Dordrecht', 4.665, 51.815, 0.8],
+      ['Middelburg', 3.611, 51.5, 0.7],
+      ['Zwolle', 6.092, 52.512, 0.6],
+      ['Leeuwarden', 5.794, 53.201, 0.8],
+      ['Groningen', 6.567, 53.217, 0.9],
+    ],
+    within: 'library.low_countries',
+    ages: [63, 10, 7, 20],
+    counted: true,
+    source: 'bag',
+    old: {
+      block: { dutch_gable: 78, neoclassical_street: 12, local: 10 },
+      row: { dutch_gable: 88, local: 12 },
+      grand: { neoclassical_palace: 45, gothic_revival: 25, exchange_classical: 30 },
+    },
+    mid: {
+      block: { brick_expressionist: 60, commercial_classical: 25, dutch_gable: 15 },
+      row: { local: 55, brick_expressionist: 25, dutch_gable: 20 },
+      grand: { brick_expressionist: 60, stripped_classical: 40 },
+    },
+    // Building in these centres has long been held to their plots, brick and pitched roofs.
+    post: {
+      block: { postwar_modern: 55, local: 45 },
+      row: { local: 80, postwar_modern: 20 },
+      grand: civicPost,
+    },
+    late: {
+      block: { contemporary_infill: 40, local: 35, dutch_gable: 25 },
+      row: { local: 60, dutch_gable: 25, contemporary_infill: 15 },
+      grand: civicLate,
+    },
     tower: towersNew,
   },
   {

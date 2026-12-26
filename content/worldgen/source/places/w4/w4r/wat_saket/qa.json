@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.wat_saket",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:4ea98fe07b71104b68ba81d4df7f3534471d5911b1255ddfda2030107e514cac",
+  "sourceHash": "sha256:319cf966572a676fa59007390222509c27da93daafa9bb5c4ccf5f0bd2da5616",
+  "runtimeHash": "sha256:64085ef7aec6eb2197cde17c1418ca43a5e3d2c2c122da3d0358763da71e5698",
+  "captureReportHash": "sha256:c6bbac3cb68a12d501648b47a4e976685666306e94263c2f37c21774013e8dcc",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/chedi-close.png",
+      "shots/from-the-air.png",
+      "shots/from-the-east.png",
+      "shots/from-the-west.png",
+      "shots/frontal.png",
+      "shots/north-west-air.png",
+      "shots/stair-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared at full size with photographs 06, 11 and 02. The level terraces and rising humps of the upper stair with their white balustrades, the battered white walls with the ledge and the buttress corner on the east side, the redented shrine with five dark windows a side under an orange skirt roof, the white-panelled parapet with its triple crests, the four turrets and the ringed base, bell, colonnade and ringed spire of the chedi agree. The walls are white and bare down to the treetops in photograph 06, so the bare drum is right; trees at its foot are left to the World. Weaker: flags, bells and lamps are left out, and the lower stairs are plain walls.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=wat_saket --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/chedi-close.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-east.png",
+      "medium-fi/from-the-west.png",
+      "medium-fi/frontal.png",
+      "medium-fi/north-west-air.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stair-close.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the balustrades, the red-brown steps and the dark windows read clearly in noon and late light. At block and skyline distance the white drum with its two spirals and the gold chedi identify the place. The four levels keep the same outline and colours; balusters and ring mouldings appear from the street level up.",
+    "captureReportHash": "sha256:8ea758fd9bf5da58a6678d4d60ee4dd1cd11a6e3a2a21421f3d85ab5b2c6c617",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=wat_saket"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The review solved the camera of photograph 06 again from nine points of its own and got the tip at 62.3 to 64.2 m, the foot of the shrine at 34.4 to 36.3 m and the turrets at 45.0 to 46.9 m, which supports the 63.5 m used against the 77 and 80 m published; both are named in the record. Plans of the mount, shrine, chedi and stairs are the mapped ones. The heights of the lower stairs between the visible points and the 13 m of wooded slope are estimates and are called so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:2a7feb1905a0cf833c9332b94b76282008df922e1e1ade157cf15d53e29077f1",
+    "notes": [
+      "The shrine and the chedi fill their mapped squares and the walls follow the mapped mount; both stairs run along the mapped paths and leave the neighbours alone.",
+      "The place check is ok: 11 neighbours of unknown height, 7 outlines cleared, no footing bared, ground 4.5 to 13.0 m under the model from the graded slope.",
+      "In the World sheet the mount stands on its slope without a step or a gap, between the canal and the halls of the temple, with trees round its foot."
+    ]
+  }
+}

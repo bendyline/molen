@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_provintia",
+  "kind": "static-structure",
+  "title": "Fort Provintia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_provintia",
+        "output": "assets/places/ws/wsj/fort_provintia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55c663fa1eff0de2e01569b064b41ebf7c78d7ce71f6d7e1e7b6da72eab324fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_provintia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

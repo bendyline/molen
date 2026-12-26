@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.hong_kong_museum_of_art",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:3aefdefc69ee01169078372736b11cc8b5fe7a3ab1a48149364fb9b6b2d72d37",
+  "sourceHash": "sha256:aa5aab7f66d07377ce5eb7797a8f6f1d8dd232c317319b0cb1b786afdfffc6eb",
+  "runtimeHash": "sha256:6ca86d5ab02ea527deb4497487b618009e14d1a6827f9f32eccbd9509efc6b50",
+  "captureReportHash": "sha256:db4a92bd3109dec272cccbedf75166f0084d74bb6ec9552e55c8f49e0fae62cc",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/avenue.png",
+      "shots/entrance.png",
+      "shots/garden.png",
+      "shots/harbour.png",
+      "shots/panels.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the 2019 photograph from the north-east and the 2022 photograph from the garden, on frames from nearly the same places. The three grey blocks with their rows of folded panels and ledges, the green glazed storey, the corner window, the splayed frame with the museum's letters, the glass entrance box with the name on its edge, the dark hall with its piers and the white annex agree. The first version had too few rows of panels and uneven block heights and was refitted. Weaker: the harbour side follows the other sides because no open photograph shows it after 2019, and the frame carries only the letters HKMOA.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=hong_kong_museum_of_art --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/avenue.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/entrance.png",
+      "medium-fi/garden.png",
+      "medium-fi/harbour.png",
+      "medium-fi/panels.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the folded panels catch light and shadow at noon and in late light. At block distance the district level draws the rows as lines, which is a visible but quiet change; at skyline distance the three blocks, the green storey and the dark hall still tell the building. The corner window turns from teal to near black at the skyline level.",
+    "captureReportHash": "sha256:a604317ca355170dc9bdfa9cc916d178f4dacd1022c66f31680cad660091593b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=hong_kong_museum_of_art"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan is the mapped outline. The heights (blocks 27.3 m, glazed storey 34.4 m, hall 10.6 m) come from cameras fitted to two photographs on mapped corners and may be off by about a metre; the map's 17 and 23 m contradict both photographs. The rows of cladding are counted, 20 on two blocks and 28 on the third. The rooms behind the glass and the roof plant are simplified."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7d52af3e774062006a418f1151a6499367d9185ffcdfe34816f16c2a4f37c845",
+    "notes": [
+      "The model covers the mapped museum with its annex and entrance box; the name side faces the garden to the north-west and the long side the Space Museum.",
+      "The four mapped neighbours, 8 to 15 m away, keep clear. The place check gives ok; about 50 m2 of the cleared ground is left open."
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.omkareshwar_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:06ffb039bbdda2d7ac949e5da92940a362bb82b703979491eea5f8f6f60896bd",
+  "sourceHash": "sha256:8a8ca92dccfdfe67cf95a571988bedffd8b363ad7686b6266062ae73c47a400a",
+  "runtimeHash": "sha256:980a90a47bfab3fb25d2b757bba5ea8dc55c22d96d33c65671a9691fd820a681",
+  "captureReportHash": "sha256:2d8866b4d11f9732c8da333fd25a8d2df297240419a46c495f900f11e420e29a",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/from-across-the-river-as-in-the-photograph.png",
+      "shots/from-the-air-south-west.png",
+      "shots/from-the-bank-below-the-gallery.png",
+      "shots/inside-the-east-wing.png",
+      "shots/spire-and-hall-from-the-court.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photograph taken across the river (photo 01), the only one that shows the whole temple. The two wings of the gallery with their bend, the number of storeys and posts, the row of red pyramids on the roof, the pillared hall and the curved spire with its orange pot agree in place and height. The rough green bank now carries the last posts of the east wing, as in the photograph. The spire is a little less yellow than in the photograph, and the clutter of awnings and stalls is left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=omkareshwar_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-across-the-river-as-in-the-photograph.png",
+      "medium-fi/from-the-air-south-west.png",
+      "medium-fi/from-the-bank-below-the-gallery.png",
+      "medium-fi/inside-the-east-wing.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/spire-and-hall-from-the-court.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the open post-and-beam gallery, the dark rock behind it and the pale spire are easy to tell apart in noon and late light. At skyline distance the spire over the long gallery still reads. The four levels keep the same outline and colours; the skyline level drops the rear posts and makes the bank a plain wedge.",
+    "captureReportHash": "sha256:7e6364763eac6dd6a9e47fb775d4cb3ea8bd6fe4190ac11f300654d0e7e19c18",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=omkareshwar_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "No published height was found. Heights come from one camera solved on photo 01 and scaled by the mapped precinct, so they may be off by a tenth, and facts.json says so. The sides away from the river, the court and the ramps inside the gallery are assumed and listed as limitations."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:b2fe158855377fdf987f3d26376c8a3095223124c499346f44e93c4d2c92c16d",
+    "notes": [
+      "The gallery follows the mapped river side of the precinct and the spire stands beside the published coordinate; position good to about 5 m.",
+      "The cutout clears 7 mapped buildings, all inside the temple precinct. 15 neighbours stay; two of them touch the model by 1 and 4 percent of their area.",
+      "Place check: ok, 30 square metres of bare ground, ground 0 to 20.7 m on the model because the court block runs into the hillside; the site grade holds the bank at 172 m."
+    ]
+  }
+}

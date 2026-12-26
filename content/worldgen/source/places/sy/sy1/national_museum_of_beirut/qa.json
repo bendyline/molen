@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_museum_of_beirut",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e0d2a09bcb20e253f3b831202f84ca7f54fd657ef3ed2a15af32d4a7b4abcecd",
+  "sourceHash": "sha256:25c230d5f447e5e91132e887269d79b44b71b2c807c2e492f029ab6ceb565a0c",
+  "runtimeHash": "sha256:3374e9a742f41bb600ac1f346af84193fe85877d9b4fa8325acb492cc134cc98",
+  "captureReportHash": "sha256:80e1a65aa8c6e16cc42890c35d12c4ed7edc76d753bbdb7be0d8ff12244ffa40",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/left-wing.png",
+      "shots/portico-front.png",
+      "shots/portico-right.png",
+      "shots/street.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with five photographs of the entrance front. The stepped front under one flat cornice, the low attics, the portico with four papyrus columns between square piers, the three doors, the tall windows in stepped frames, the small basement windows and the steps with planted bowls agree in place and count. The ochre stone matches the photographs in tone. Weaker: the iron grilles are plain bars, and the relief band over the doors is only two strings.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=national_museum_of_beirut --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/left-wing.png",
+      "medium-fi/portico-front.png",
+      "medium-fi/portico-right.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The long ochre block with its raised middle and dark column bays reads at street and block distance, at noon and in late light. The street and district levels keep the windows, the columns and the steps of the closeup; the skyline level keeps the stepped outline.",
+    "captureReportHash": "sha256:70ddc972b31f3e1c8ccbaa564e96fdaa036c5793eb981d9f5330b24375508ebd",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=national_museum_of_beirut"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan is the mapped outline, and heights of 14.3 m to the cornice and 16.6 m to the attic come from cameras fitted to five photographs at that width. No open photograph shows the ends, the back or the roof: the windows there repeat the front and the roof is flat, as the facts say. Garden walls, the gate and the stair lift are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:cbe25097107af6d9dcaea9ac92ee2eaab92c6abc48e075bd109d4df2a3fb6ae6",
+    "notes": [
+      "Seen in the World from three sides and from above: the building fills its mapped outline, the portico faces the junction to the north-east, and no road or mapped building runs through it.",
+      "The front terrace stands on a levelled court above the street; the ground rises about 4 m to the back, where the walls stand partly in it and no footing is bare.",
+      "The place check is ok with no cleared ground left bare; two neighbours of 283 and 228 m² stay on the map 3 and 7 m away."
+    ]
+  }
+}

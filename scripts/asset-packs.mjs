@@ -1692,7 +1692,9 @@ async function main() {
     );
   switch (positionals[0]) {
     case 'key': {
-      const current = await assetInputs(root);
+      const fileCache = await createAssetFileCache(root);
+      const current = await assetInputs(root, { fileCache });
+      await fileCache.save();
       console.log(current.release);
       if (values.explain) {
         const stamp = await readStamp(root);

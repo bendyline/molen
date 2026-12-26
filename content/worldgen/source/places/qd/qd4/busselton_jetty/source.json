@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.busselton_jetty",
+  "kind": "static-structure",
+  "title": "Busselton Jetty",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.busselton_jetty",
+        "output": "assets/places/qd/qd4/busselton_jetty/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1309ebd191923cee8f19d7b917f9db9ca3e4e33b8c25d3a69661b2706f717de9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "busselton_jetty",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

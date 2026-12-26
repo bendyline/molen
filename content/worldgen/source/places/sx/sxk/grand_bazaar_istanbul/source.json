@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_bazaar_istanbul",
+  "kind": "static-structure",
+  "title": "Grand Bazaar, Istanbul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_bazaar_istanbul",
+        "output": "assets/places/sx/sxk/grand_bazaar_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cccc51f369612c9b2b52789615bbe015822faa99c6ebe60614f3b1380863d000"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_bazaar_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

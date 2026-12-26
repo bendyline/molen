@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.soldier_field",
+  "kind": "static-structure",
+  "title": "Soldier Field",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.soldier_field",
+        "output": "assets/places/dp/dp3/soldier_field/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8340b6d3d68ba50d9c08d882a87990ee378785bc74ebe72645984fee6edadcf0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "soldier_field",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

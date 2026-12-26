@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tulum",
+  "kind": "static-structure",
+  "title": "Tulum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tulum",
+        "output": "assets/places/d5/d59/tulum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1de2e9795cebe302b9ecf66ec2fbf74fa5195459efe5965c9ff1e1007aa6eeee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tulum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

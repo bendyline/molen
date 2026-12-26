@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_library_of_indonesia",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:877529483fe0e18500e008babd4671f4b3612276a5a01f7a4cbe2716c9517bd5",
+  "sourceHash": "sha256:70d9b56cefd4014e89c838783be231a2e89d847f566e9bd4df66ddcc747fb44f",
+  "runtimeHash": "sha256:60a4ef39bc057d518491f0d862da891ebf0277922213ec19471d2ece4a97d9ac",
+  "captureReportHash": "sha256:eb3e777772cebbfc42bf3b91c45fd23d8a51f0403de326c6a0444861c6daea0a",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/canopy-air.png",
+      "shots/court.png",
+      "shots/entrance-close.png",
+      "shots/front-low.png",
+      "shots/north-air.png",
+      "shots/north-west.png",
+      "shots/south-east-air.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the photographs of the tower and of the entrance court. The dark blue glass tower with a pale frame round its front, the closed shafts at the sides, the wide floating canopy on short posts, the name over the top floor, the large splayed portal, the curved balconies and the curved name band over the entrance agree. The white top storey of the rear block, open at two corners before, now runs round them.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=national_library_of_indonesia --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/canopy-air.png",
+      "medium-fi/court.png",
+      "medium-fi/entrance-close.png",
+      "medium-fi/front-low.png",
+      "medium-fi/north-air.png",
+      "medium-fi/north-west.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east-air.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the glass stays dark blue and the frames pale. The four levels keep tower, frame, canopy, portal and court; the lettering is drawn in the nearer levels only.",
+    "captureReportHash": "sha256:59ab00e3f9094e9b390b06994e7cb37712016e23fb829c9e8e5c6b8d2c7b34af",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=national_library_of_indonesia"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Tower, frames and canopy are solved on three photographs together with the published height of 126.3 metres. Weaker, as the limitations say: the depth of the court is estimated from two photographs taken inside, the portal's height is a compromise at 31.5 metres, and the podium's side walls are simplified."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5e140ef908602faa70e5c976748c83c595a8d04a18a7d2b1a9a013f97ce60cdb",
+    "notes": [
+      "The World sheet shows the earlier landing: the tower stands level south of the street with its portal to the north, and no road or mapped building runs through it. The old tiled villa before it is a separate building and is drawn by the map as a plain block.",
+      "The place check gives ok: 3 features cleared, nothing left bare; the four neighbours 8 to 14 metres away are left to the map."
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beijing_temple_of_confucius",
+  "kind": "static-structure",
+  "title": "Beijing Temple of Confucius",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beijing_temple_of_confucius",
+        "output": "assets/places/wx/wx4/beijing_temple_of_confucius/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e927ff09801d14b4015cf0a522611494eb3c09521332db5da75291ba2d811ce1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beijing_temple_of_confucius",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "hall",
+        "path": "models/hall.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      },
+      {
+        "id": "terrace",
+        "path": "models/terrace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "id": "rajarani_temple",
+  "planId": "rajarani_temple",
+  "title": "Rajarani Temple",
+  "assetId": "molen.worldgen.structure.rajarani_temple",
+  "wikidataId": "Q6507638",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.8436105,
+    "latitude": 20.2434542
+  },
+  "visualBrief": "A mid-11th-century temple of dull red and yellow sandstone: a tall tower that looks like a bundle of curved ribs, with half-spires on its faces, miniature towers at its foot and a wide ribbed stone disc on top, and a square hall under a stepped pyramid of stone slabs with lions over the door and the north window, on a low platform.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tg/tgt/rajarani_temple/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/1377168360",
+    "https://en.wikipedia.org/wiki/Rajarani_Temple",
+    "https://commons.wikimedia.org/wiki/File:Rajarani_Temple_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rajarani_Temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_view_of_Rajarani_Temple_main_gate.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_view_of_Rajarani_Temple_picture_1.jpg",
+    "https://qualla.com/rajarani-temple/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 17.98 m high above the platform",
+      "source": "https://en.wikipedia.org/wiki/Rajarani_Temple"
+    },
+    {
+      "fact": "Tower about 9.4 by 8.8 m and hall 11 by 11 m outside",
+      "source": "https://en.wikipedia.org/wiki/Rajarani_Temple"
+    },
+    {
+      "fact": "Tower about 9.8 m across and 9.1 m from front to back, its disc 4.9 m; hall walls 9.7 m and lowest roof slab 10.2 m across at 4.8 m; hall roof top at 9.5 m and pot at 10.5 m; platform 1.16 m high; from cameras solved together on two photographs with the published height",
+      "source": "https://commons.wikimedia.org/wiki/File:Rajarani_Temple_2.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 26.02,
+    "anchor": [
+      85.8436105,
+      20.2434542
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the level lawn and paving at the middle of the temple; the tiles are level within half a metre under it and the walls go down 0.8 to 1.4 m.",
+    "bounds": [
+      85.8434774,
+      20.2433913,
+      85.8437331,
+      20.2435315
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -7,
+          -13.9
+        ],
+        [
+          8.6,
+          -13.9
+        ],
+        [
+          8.6,
+          -0.6
+        ],
+        [
+          7,
+          -0.6
+        ],
+        [
+          7,
+          10.2
+        ],
+        [
+          2.6,
+          10.2
+        ],
+        [
+          2.6,
+          12.8
+        ],
+        [
+          -2.6,
+          12.8
+        ],
+        [
+          -2.6,
+          10.2
+        ],
+        [
+          -7,
+          10.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped circle is the tower of this temple; the outline adds the hall and its platform."
+    },
+    "source": "https://www.openstreetmap.org/way/1377168360",
+    "notes": "Origin in the middle of the temple, front due east. Only the tower is mapped, as a circle of 6.5 m radius; its middle, checked against the middle of the paved court, sets the tower, and the hall follows from the solved photographs."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tg/tgt/rajarani_temple/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-north-east-as-in-the-photograph",
+      "position": [
+        33.7,
+        2.1,
+        24.8
+      ],
+      "lookAt": [
+        1.6,
+        7.9,
+        0.9
+      ],
+      "fov": 32
+    },
+    {
+      "name": "front-from-the-east",
+      "position": [
+        4.4,
+        2.2,
+        29
+      ],
+      "lookAt": [
+        -1.2,
+        7.6,
+        -0.5
+      ],
+      "fov": 42
+    },
+    {
+      "name": "door-close",
+      "position": [
+        1.2,
+        2.6,
+        15.5
+      ],
+      "lookAt": [
+        0,
+        3.3,
+        9
+      ],
+      "fov": 52
+    },
+    {
+      "name": "tower-wall-close",
+      "position": [
+        12,
+        3.2,
+        -1
+      ],
+      "lookAt": [
+        2,
+        6.2,
+        -7
+      ],
+      "fov": 62
+    },
+    {
+      "name": "from-the-air-south-east",
+      "position": [
+        -24,
+        22,
+        24
+      ],
+      "lookAt": [
+        0,
+        6,
+        -2
+      ],
+      "fov": 40
+    },
+    {
+      "name": "north-window",
+      "position": [
+        12,
+        2.6,
+        6
+      ],
+      "lookAt": [
+        4,
+        3.6,
+        3.2
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "The west side is not in the photographs used and the south side only at its edge; they follow the north side, without the lion, which is missing on the south.",
+    "The front of the tower above the hall is partly hidden; the stepped block and its small towers are simplified.",
+    "Sculpture is reduced to plain figures; the scroll carving is left out.",
+    "The map draws the tower as a circle, so the position is good to about 2 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.619999885559082,
+      -1.399999976158142,
+      -11.968500137329102
+    ],
+    "max": [
+      6.619999885559082,
+      19.079999923706055,
+      12.270000457763672
+    ]
+  },
+  "size": [
+    13.239999771118164,
+    20.479999899864197,
+    24.238500595092773
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 130726,
+    "materials": 2,
+    "bytes": 5476044,
+    "sha256": "sha256:246e2900e924b875cd948c7fda4e979c77117679a2601e25a45bf58f8599adf9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

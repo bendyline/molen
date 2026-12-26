@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eden_project",
+  "kind": "static-structure",
+  "title": "Eden Project",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eden_project",
+        "output": "assets/places/gb/gbu/eden_project/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b1443e98c06c4d15a96f338a95f41c54deb16c45e30a2c6fb2c4c311f7647e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eden_project",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

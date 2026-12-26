@@ -1,0 +1,440 @@
+{
+  "id": "ely_cathedral",
+  "planId": "ely_cathedral",
+  "title": "Ely Cathedral",
+  "assetId": "molen.worldgen.structure.ely_cathedral",
+  "wikidataId": "Q579004",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.263847,
+    "latitude": 52.398641
+  },
+  "visualBrief": "The \"Ship of the Fens\": the arcaded Norman west tower with its fourteenth-century octagonal belfry and four turrets, behind the Early English Galilee porch; the surviving southwest transept with two round, arcaded turrets and the apse of St Catherine's Chapel; the torn stub of the northwest arm; the long two-storeyed Norman nave under a lead roof; both transepts; the stone octagon of 1322 with eight tall pinnacles, and over it the lead-clad timber lantern with its eight turrets; the choir with flying buttresses and the three tiers of lancets of its east front; the Lady Chapel with its great traceried windows.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u1/u12/ely_cathedral/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Ely_Cathedral_Exterior%2C_Cambridgeshire%2C_UK_-_Diliff.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ely_Cathedral_-_geograph.org.uk_-_7884382.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ely_Cathedral_013.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ely_Cathedral_019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ely_Cathedral_Octagon_Andrew_Sharpe.jpg",
+    "https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb",
+    "https://en.wikipedia.org/wiki/Ely_Cathedral"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped OpenStreetMap building and its parts: west tower 15 m square (35185303187411), belfry (35185303187410), porch (35185303187412), octagon with unequal sides about 23 m across (35185303187425), lantern 10.6 m across (35185303187406), nave, transepts, choir, Lady Chapel (35185303187421), southwest transept and turrets",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights above the ground (20.2 m): nave aisle eave 15.7 m, lean-to top 17.6 m, clerestory eave 23.6-24.1 m, nave ridge 31.4 m, transept ridge 27-28 m, lantern roof 47.8 m, octagon gutter 34.4 m, tower belfry roof 60.1 m, porch upper floor 11.8 m",
+      "source": "Environment Agency LiDAR Composite first return DSM 1 m and DTM 1 m (Open Government Licence v3.0), https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb"
+    },
+    {
+      "fact": "West tower 66 m high; total length 163.7 m",
+      "source": "https://en.wikipedia.org/wiki/Ely_Cathedral"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 20.3,
+    "anchor": [
+      0.263847,
+      52.398641
+    ],
+    "heading": -0.232066,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      0.2623462,
+      52.3983402,
+      0.264796,
+      52.3990256
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -102.5,
+          -9.5
+        ],
+        [
+          -90,
+          -9.5
+        ],
+        [
+          -90,
+          -17
+        ],
+        [
+          -71,
+          -17
+        ],
+        [
+          -71,
+          -14.8
+        ],
+        [
+          -14,
+          -14.8
+        ],
+        [
+          -14,
+          -30.8
+        ],
+        [
+          8.8,
+          -30.8
+        ],
+        [
+          8.8,
+          -46
+        ],
+        [
+          47.5,
+          -46
+        ],
+        [
+          47.5,
+          -25.5
+        ],
+        [
+          34,
+          -25.5
+        ],
+        [
+          34,
+          -15.8
+        ],
+        [
+          62.5,
+          -15.8
+        ],
+        [
+          62.5,
+          15.8
+        ],
+        [
+          15,
+          15.8
+        ],
+        [
+          15,
+          30.8
+        ],
+        [
+          -14,
+          30.8
+        ],
+        [
+          -14,
+          19
+        ],
+        [
+          -55,
+          19
+        ],
+        [
+          -61,
+          25
+        ],
+        [
+          -70,
+          27
+        ],
+        [
+          -91.5,
+          27.2
+        ],
+        [
+          -92,
+          20
+        ],
+        [
+          -89.8,
+          9.5
+        ],
+        [
+          -102.5,
+          9.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/4311103",
+    "notes": "The lantern stands at the anchor; the heading runs from the west front to the east front along the mapped nave. The ground is level to about half a metre, so the site is not graded."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u1/u12/ely_cathedral/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front",
+      "position": [
+        -215,
+        30,
+        45
+      ],
+      "lookAt": [
+        -70,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast",
+      "position": [
+        135,
+        60,
+        120
+      ],
+      "lookAt": [
+        -5,
+        22,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -60,
+        45,
+        -165
+      ],
+      "lookAt": [
+        -15,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "octagon",
+      "position": [
+        45,
+        62,
+        70
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights of the fronts between the surveyed roof heights are read from photographs, not surveyed.",
+    "Arcading, tracery, crockets and the vesica of the porch door are simplified; sculpture, gargoyles and rainwater pipes are left out.",
+    "The southwest transept roof, St Catherine's Chapel and the surviving walk of the cloister are schematic. The upper room of the porch, open to the sky, is drawn with a floor just under its battlements.",
+    "The nave is drawn with twelve equal bays; Prior's Door and Monks' Door are not drawn.",
+    "Colours are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -100.9700698852539,
+      -1.2300000190734863,
+      -44.68000030517578
+    ],
+    "max": [
+      61.349998474121094,
+      70,
+      29.350000381469727
+    ]
+  },
+  "size": [
+    162.320068359375,
+    71.23000001907349,
+    74.03000068664551
+  ],
+  "mesh": {
+    "triangles": 59036,
+    "vertices": 119186,
+    "materials": 6,
+    "bytes": 5002784,
+    "sha256": "sha256:3791b7c8f981ad1618ae98fd0a168d263c830ea86f2a1f13b71ec71d0d51499e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

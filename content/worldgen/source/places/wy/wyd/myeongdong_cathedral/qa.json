@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.myeongdong_cathedral",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:bdca8482e70e7ec99b89ffba1415b3687595f00e0d37ab921481c1d1deea6c00",
+  "sourceHash": "sha256:a677a7af4aacefa25c0a9b2d548006162e2a86eebd322cd5499fe716346833ff",
+  "runtimeHash": "sha256:75f66d46668afdfecdbdd92ee3a338fd29f976f9bd1835b75927c13875ece08b",
+  "captureReportHash": "sha256:b5b9bbe9afcbaefca3e36ae0d92c9d42fbb51b553b912bed5bba2dabab001baa",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/choir-air.png",
+      "shots/crown-close.png",
+      "shots/front.png",
+      "shots/north-east-air.png",
+      "shots/photo-01-side.png",
+      "shots/portal-close.png",
+      "shots/south-west-court.png",
+      "shots/tower-corner.png",
+      "shots/transept-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared at full size with photographs 01, 11, 12, 14 and 16. The tower with its clocks, twin louvres and ring of small tabernacles under the green spire, the clerestory over lean-to aisles with triangular vents, the transept with its large window, the five-sided apse and the low passage round it agree in number and place. The brick has the muted red of the daylight photographs, the portal is a pointed arch of seven orders under a pierced gable, and the roofs are pale green sheets with standing seams. Weaker: the sculpture of the bronze door is left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=myeongdong_cathedral --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/choir-air.png",
+      "medium-fi/crown-close.png",
+      "medium-fi/front.png",
+      "medium-fi/north-east-air.png",
+      "medium-fi/photo-01-side.png",
+      "medium-fi/portal-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-west-court.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-corner.png",
+      "medium-fi/transept-close.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the grey buttresses and surrounds stand clearly against the red brick, and the lit roofs keep the pale green of photograph 01 in noon and late light. At block and skyline distance the spire over the cross-shaped roofs keeps its outline and colours through the four levels.",
+    "captureReportHash": "sha256:980b97da38c5316490b074c835ba3e36cf6ca17ccf89dc474b2f197f681b2bfc",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=myeongdong_cathedral"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The steeple has the published 45 m. Bays, transepts, ridge and eaves come from two photographs solved together with an error of 1.3 pixels at that scale. The north-east side mirrors the south-west side and the passage round the choir is partly an estimate; the mapped outline ends about 5 m short of the measured apse, and the record says so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:2887719ead4828cfafafd684cabaabea8b4bcf7955540a090a97effa4a586989",
+    "notes": [
+      "The body and the tower follow their mapped outlines and the portal faces north-north-west to the forecourt.",
+      "The place check is ok: 3 neighbours of unknown height, 2 outlines cleared, 75 m² of bare ground, no footing bared.",
+      "In the World sheet the church stands level on its paved court without touching the neighbours."
+    ]
+  }
+}

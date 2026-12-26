@@ -191,6 +191,10 @@ is also where the ODbL derivative data below is offered.
 - The Cartagena stone land-cover patch follows the excavated seats, orchestra and stage visible in the 2016 and 2019 [IGN PNOA historical archive](https://www.ign.es/web/ide-area-nodo-ide-ign), CC BY 4.0 scne.es, and the credited July 2017 CC0 photographs in the bundle.
 - The Georgia Guidestones historic site grade follows public-domain [USGS 3DEP 1 m bare-earth terrain](https://www.usgs.gov/3d-elevation-program). The dated grid uses the 2019 GA Statewide survey and is aligned to the retained Earth placement datum.
 
+**Level ground** (`terrain/level-ground.json`): street heights read from the Actueel
+Hoogtebestand Nederland (AHN), Rijkswaterstaat and the Dutch water authorities, via PDOK, CC0 1.0
+(https://service.pdok.nl/rws/ahn/wcs/v1_0).
+
 **Land-cover patches and water features** (`terrain/landcover-patches.json`,
 `hydrology/water-features.json`): outlines from © OpenStreetMap contributors (ODbL 1.0), seven
 patch outlines from the ČÚZK orthophoto of the Czech Republic, © ČÚZK, CC BY 4.0, and one paving

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_andrews_church_kyiv",
+  "kind": "static-structure",
+  "title": "St Andrew's Church, Kyiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_andrews_church_kyiv",
+        "output": "assets/places/u8/u8v/st_andrews_church_kyiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47b284ee6d6f42f37a77f295e620876214f713bf7c5f71990e7ff832117f9770"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_andrews_church_kyiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gum_moscow",
+  "kind": "static-structure",
+  "title": "GUM (department store)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gum_moscow",
+        "output": "assets/places/uc/ucf/gum_moscow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:58f2d726ba434440f27bf3e678ccdbfe506580a647762477da75304548b8fe11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gum_moscow",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

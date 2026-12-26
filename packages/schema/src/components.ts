@@ -1987,6 +1987,19 @@ const vehicleSpecSchema = z
             .describe(
               'Sidecut radius in meters: on edge the runner carves a turn of this radius times the cosine of the lean. Absent, it turns as it is steered.',
             ),
+          dig: z
+            .strictObject({
+              force: num
+                .positive()
+                .describe('Push from a stand, newtons averaged over a push (about 220 on poles).'),
+              power: num
+                .positive()
+                .describe('What the rider keeps up, watts: the push fades with speed.'),
+            })
+            .optional()
+            .describe(
+              "What the rider of a cycle on runners puts into vehicleInput.dig: double pushes of a skier's poles, or a boarder's kicks (cycle.kick). Absent: dig does nothing.",
+            ),
         })
         .optional()
         .describe(
@@ -2314,10 +2327,30 @@ registerComponent(
       .optional()
       .describe('How hard the brake pedal is pressed while brake is true, 0..1. Default 1.'),
     controlMode: z
-      .enum(['assisted', 'direct'])
+      .enum(['assisted', 'direct', 'sport'])
       .optional()
       .describe(
-        'assisted (default): the steering is held to what the tires can use and countersteers a slide, and the car has its traction, stability and anti-lock controls. direct: steering is the wheel angle and none of those act.',
+        'assisted (default): the steering is held to what the tires can use and countersteers a slide, and the car has its traction, stability and anti-lock controls. sport: the same controls, set to let the tires slide: wheelspin under hard power, and a tail that steps out and can be held there or lost (cars with wheels on struts; others drive as assisted). direct: steering is the wheel angle and none of those act.',
+      ),
+    dig: z
+      .boolean()
+      .optional()
+      .describe(
+        'On skis or a snowboard with runners.dig: dig in to speed up while true. A skier pushes off both poles, a boarder kicks with the rear foot; a push once begun is finished.',
+      ),
+    pivot: num
+      .min(-1)
+      .max(1)
+      .optional()
+      .describe(
+        'On skis or a snowboard: a harder turn than steering asks for, -1..1, right positive. The rider plants the pole (or a hand) on that side and swings round it, tighter and losing more speed; at a stand they step round on the spot. Turns by itself and adds to steering.',
+      ),
+    skid: num
+      .min(0)
+      .max(1)
+      .optional()
+      .describe(
+        'On skis or a snowboard: throw them across the way they are going and skid to slow down, 0..1. The way does not change.',
       ),
   }),
   {
@@ -2328,6 +2361,11 @@ registerComponent(
     docsRef: 'guide/vehicles.md',
   },
 );
+const poleCarrySchema = z.strictObject({
+  reach: vec3.describe('Meters the hand has moved from its grip: left, up and forward.'),
+  tilt: num.describe('Radians the pole leans about the hand, its tip back positive.'),
+  cant: num.describe('Radians the pole leans about the hand, its tip left positive.'),
+});
 registerComponent(
   'vehicleState',
   z.strictObject({
@@ -2392,6 +2430,36 @@ registerComponent(
     paddleAngle: num
       .optional()
       .describe("Cycles with cycle.paddle: the phase of the rider's backward walk, radians."),
+    stroke: num
+      .min(0)
+      .max(1)
+      .optional()
+      .describe(
+        "On runners: phase of the hard push under way (vehicleInput.dig), a double push of the poles or a boarder's kick. Present only during one.",
+      ),
+    plant: num
+      .min(-1)
+      .max(1)
+      .optional()
+      .describe(
+        'On runners: the hard turn being made round a planted pole or hand, -1 left to 1 right, eased. Present only while there is one.',
+      ),
+    across: num
+      .min(-1)
+      .max(1)
+      .optional()
+      .describe(
+        'On runners: how far they are thrown across the way to scrub speed, -1 (tips left) to 1 (tips right), eased; 1 is 1.2 radians. yaw stays the way they are going. Present only while they are.',
+      ),
+    poles: z
+      .strictObject({
+        left: poleCarrySchema.describe('The pole in the left hand.'),
+        right: poleCarrySchema.describe('The pole in the right hand.'),
+      })
+      .optional()
+      .describe(
+        'Skis: where the hands carry the poles while they work them. Present only then; the poles hang from the grips otherwise.',
+      ),
     lateralSpeed: num
       .optional()
       .describe('Sideways speed in meters per second, positive to the left: the slide.'),
@@ -2468,6 +2536,12 @@ registerComponent(
       .max(1)
       .optional()
       .describe('0–1: how far the tires are past their grip (sliding, wheelspin, locked wheels).'),
+    wheelSlide: z
+      .tuple([num.nonnegative(), num.nonnegative(), num.nonnegative(), num.nonnegative()])
+      .optional()
+      .describe(
+        'With wheels on struts: how fast each tire slides over the ground in m/s, front left, front right, rear left, rear right: what it leaves in rubber, smoke or thrown dirt. 0 for a tire that grips; absent while none slides.',
+      ),
     gear: z
       .int()
       .min(-1)

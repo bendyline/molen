@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.very_large_telescope",
+  "kind": "static-structure",
+  "title": "Very Large Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.very_large_telescope",
+        "output": "assets/places/67/67t/very_large_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa6534b4e1a3e6605dfb57ef96428987f5e6354980599e1fcf6cd3543d5ceb89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "very_large_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

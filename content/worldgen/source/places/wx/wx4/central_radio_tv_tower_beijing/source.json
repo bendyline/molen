@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.central_radio_tv_tower_beijing",
+  "kind": "static-structure",
+  "title": "Central Radio & TV Tower, Beijing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.central_radio_tv_tower_beijing",
+        "output": "assets/places/wx/wx4/central_radio_tv_tower_beijing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:861fe8ff26413b8b3815413a02d52c8650cd07a3eba2c27d05608866e7959f29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "central_radio_tv_tower_beijing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

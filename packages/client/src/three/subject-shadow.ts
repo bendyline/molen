@@ -27,6 +27,7 @@
 
 import * as THREE from 'three';
 import { isGlass } from '../vehicle-glass';
+import { beforeLighting, knowsShadowCoords, passedWhen } from './lit-inputs';
 import { DIRECTIONAL_SHADOW_CALL, noShadowMap } from './sun-shadow';
 
 /** One moving object with a sun shadow map of its own; see `Renderer.setShadowSubject`. */
@@ -96,24 +97,33 @@ const DEPTH_BIAS = 1;
 const NORMAL_BIAS = 1.5;
 const FILTER = 0.75;
 
-const PARS_VERTEX = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+/** `passed`: GLSL condition under which the vertex shader passes the coordinates (lit-inputs.ts). */
+const parsVertexCode = (passed: string): string => /* glsl */ `
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0 && ${passed}
 	uniform mat4 molenSubjectShadowMatrix;
 	uniform vec4 molenSubjectShadow;
 	varying vec4 vMolenSubjectShadowCoord;
 #endif
 `;
 
-const VERTEX = /* glsl */ `
-#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+const vertexCode = (passed: string): string => /* glsl */ `
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0 && ${passed}
 	vMolenSubjectShadowCoord = molenSubjectShadowMatrix * ( worldPosition + vec4( shadowWorldNormal * molenSubjectShadow.z, 0.0 ) );
 #endif
 `;
 
-const PARS_FRAGMENT = /* glsl */ `
+const FRAGMENT_COORD =
+  '\t\tvMolenSubjectShadowCoord = molenSubjectShadowMatrix * ( litPlace + litNormal * molenSubjectShadow.z );';
+
+const parsFragmentCode = (passed: string): string => /* glsl */ `
 #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
 	uniform vec4 molenSubjectShadow;
+	#if ${passed}
 	varying vec4 vMolenSubjectShadowCoord;
+	#else
+	uniform mat4 molenSubjectShadowMatrix;
+	vec4 vMolenSubjectShadowCoord;
+	#endif
 	#if defined( SHADOWMAP_TYPE_PCF )
 	uniform sampler2DShadow molenSubjectShadowMap;
 	#endif
@@ -175,11 +185,14 @@ export function injectSubjectShadow(
     !fragment.includes(DIRECTIONAL_SHADOW_CALL)
   )
     return false;
+  const known = knowsShadowCoords(shader, fragment);
+  const passed = passedWhen(known);
+  if (known) fragment = beforeLighting(fragment, FRAGMENT_COORD);
   shader.vertexShader = shader.vertexShader
-    .replace(parsVertex, `${parsVertex}\n${PARS_VERTEX}`)
-    .replace(vertex, `${vertex}\n${VERTEX}`);
+    .replace(parsVertex, `${parsVertex}\n${parsVertexCode(passed)}`)
+    .replace(vertex, `${vertex}\n${vertexCode(passed)}`);
   shader.fragmentShader = fragment
-    .replace(parsFragment, `${parsFragment}\n${PARS_FRAGMENT}`)
+    .replace(parsFragment, `${parsFragment}\n${parsFragmentCode(passed)}`)
     .replace(
       DIRECTIONAL_SHADOW_CALL,
       `molenSubjectShadowed( UNROLLED_LOOP_INDEX, ${DIRECTIONAL_SHADOW_CALL} )`,

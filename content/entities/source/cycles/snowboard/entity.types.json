@@ -4,7 +4,7 @@
   "owner": "@bendyline/molen-entities",
   "types": {
     "molen.entities.cycle.snowboard": {
-      "doc": "Bendy Snowboard. Rideable snowboard: the rider stands across it, slides downhill on lying snow under gravity, leans into turns and skates along the flat.",
+      "doc": "Bendy Snowboard. Rideable snowboard: the rider stands across it, slides downhill on lying snow under gravity, leans into turns and skates along the flat. The rider can kick hard to speed up, swing round a hand put down on the snow, throw the board across the way to slow down, and back up.",
       "components": {
         "transform": {
           "pos": [
@@ -74,7 +74,11 @@
               "friction": 0.055,
               "bareDrag": 3.5,
               "pushSpeed": 3.5,
-              "sidecut": 8
+              "sidecut": 8,
+              "dig": {
+                "force": 180,
+                "power": 450
+              }
             },
             "cycle": {
               "maxLean": 0.65,
@@ -111,13 +115,66 @@
                   0.16,
                   -0.26
                 ]
-              ]
+              ],
+              "paddle": {
+                "speed": 0.7,
+                "force": 600
+              }
             }
           },
           "visual": {
             "wheelNodes": [],
             "frontWheelNodes": [],
-            "paintMaterial": "vehicle-paint-and-trim"
+            "paintMaterial": "vehicle-paint-and-trim",
+            "animation": {
+              "sources": {
+                "across": {
+                  "component": "vehicleState",
+                  "path": [
+                    "across"
+                  ]
+                }
+              },
+              "derived": {
+                "turned": {
+                  "op": "coalesce",
+                  "args": [
+                    "across",
+                    0
+                  ]
+                }
+              },
+              "bindings": [
+                {
+                  "node": "body",
+                  "source": "turned",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": -1.2
+                },
+                {
+                  "node": "body",
+                  "source": "turned",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 0.22
+                },
+                {
+                  "node": "board-marks",
+                  "source": "turned",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": -1.2
+                },
+                {
+                  "node": "board-marks",
+                  "source": "turned",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 0.22
+                }
+              ]
+            }
           }
         },
         "vehicleInput": {
@@ -166,6 +223,55 @@
             ]
           ],
           "reach": 2.5
+        },
+        "model.signals": {
+          "sources": {
+            "across": {
+              "component": "vehicleState",
+              "path": [
+                "across"
+              ]
+            }
+          },
+          "derived": {
+            "turned": {
+              "op": "coalesce",
+              "args": [
+                "across",
+                0
+              ]
+            }
+          },
+          "bindings": [
+            {
+              "node": "body",
+              "source": "turned",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1.2
+            },
+            {
+              "node": "body",
+              "source": "turned",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.22
+            },
+            {
+              "node": "board-marks",
+              "source": "turned",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1.2
+            },
+            {
+              "node": "board-marks",
+              "source": "turned",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.22
+            }
+          ]
         }
       },
       "assets": [

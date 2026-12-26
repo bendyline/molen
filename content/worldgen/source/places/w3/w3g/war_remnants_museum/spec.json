@@ -1,0 +1,478 @@
+{
+  "id": "war_remnants_museum",
+  "planId": "war_remnants_museum",
+  "title": "War Remnants Museum",
+  "assetId": "molen.worldgen.structure.war_remnants_museum",
+  "wikidataId": "Q703871",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.692124,
+    "latitude": 10.779442
+  },
+  "visualBrief": "The War Remnants Museum in Ho Chi Minh City: a grey box of two tall storeys over an open ground floor of dark granite columns, tan stone stepping down from the top left of its front, the emblem, the gilt Vietnamese and English names, the magenta peace banner on the side, two flags on the roof and the captured F-5 fighter in the court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w3/w3g/war_remnants_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/186545017",
+    "https://commons.wikimedia.org/wiki/File:War_Remnants_Museum,_HCMC,_front.JPG",
+    "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_CTCT.JPG",
+    "https://commons.wikimedia.org/wiki/File:Banner_announcing_a_meeting_with_Agent_Orange_victims_at_the_War_Remnants_Museum,_Ho_Chi_Minh_City,_Vietnam_-_20120810.jpg",
+    "https://commons.wikimedia.org/wiki/File:Khu_tr%C6%B0ng_b%C3%A0y_m%C3%A1y_bay.JPG",
+    "https://qualla.com/war-remnants-museum/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main building 37.6 m wide along the front and 40.5 m deep on the north-east side, a pyramid of about 11 m over its middle, a recess in the north-east side",
+      "source": "https://www.openstreetmap.org/way/186545017"
+    },
+    {
+      "fact": "Underside of the box 5.4 m and parapet 15.5 m over the court, steps of the stone cladding, letters, emblem, banner and recess: measured in the photograph of the corner with its vanishing points, scaled by the mapped front",
+      "source": "https://commons.wikimedia.org/wiki/File:War_Remnants_Museum,_HCMC,_front.JPG"
+    },
+    {
+      "fact": "Columns, beams and the underside of the overhang",
+      "source": "https://commons.wikimedia.org/wiki/File:Banner_announcing_a_meeting_with_Agent_Orange_victims_at_the_War_Remnants_Museum,_Ho_Chi_Minh_City,_Vietnam_-_20120810.jpg"
+    },
+    {
+      "fact": "F-5A fighter: 14.4 m long, span 7.7 m, height 4 m (published size of the type); its place is estimated from two photographs",
+      "source": "https://en.wikipedia.org/wiki/Northrop_F-5"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 13,
+    "anchor": [
+      106.692124,
+      10.779442
+    ],
+    "heading": 0.813323,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paved court in front of the museum. The tiles read 10 to 14 m round the building; the photographs show a level court, set at 13 m.",
+    "bounds": [
+      106.6918979,
+      10.7791894,
+      106.6923667,
+      10.7797025
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.25,
+          -22.86
+        ],
+        [
+          18.46,
+          -22.68
+        ],
+        [
+          18.36,
+          19.16
+        ],
+        [
+          -20.59,
+          19.15
+        ],
+        [
+          -20.52,
+          -14.63
+        ],
+        [
+          -12.24,
+          -14.4
+        ],
+        [
+          -12.32,
+          -18.74
+        ],
+        [
+          -3.37,
+          -18.7
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -3.25,
+            -22.86
+          ],
+          [
+            18.46,
+            -22.68
+          ],
+          [
+            18.36,
+            19.16
+          ],
+          [
+            -20.59,
+            19.15
+          ],
+          [
+            -20.52,
+            -14.63
+          ],
+          [
+            -12.24,
+            -14.4
+          ],
+          [
+            -12.32,
+            -18.74
+          ],
+          [
+            -3.37,
+            -18.7
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped outline of the main building, 0.7 m outside it."
+    },
+    "source": "https://www.openstreetmap.org/way/186545017",
+    "notes": "Origin at the middle of the mapped pyramid on the roof; +X along the front to the north-east."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/w3/w3g/war_remnants_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "cladding": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.55
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.45
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.15
+      },
+      "paint": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "cladding": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          },
+          "paint": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "cladding": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          },
+          "paint": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "cladding": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          },
+          "paint": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-corner",
+      "position": [
+        23.5,
+        1.7,
+        34.5
+      ],
+      "lookAt": [
+        3,
+        8,
+        14
+      ],
+      "fov": 74
+    },
+    {
+      "name": "front",
+      "position": [
+        1,
+        1.7,
+        88
+      ],
+      "lookAt": [
+        -1,
+        7,
+        18
+      ],
+      "fov": 34
+    },
+    {
+      "name": "court-fighter",
+      "position": [
+        1,
+        3.2,
+        26
+      ],
+      "lookAt": [
+        -6,
+        2,
+        39
+      ],
+      "fov": 60
+    },
+    {
+      "name": "fighter-close",
+      "position": [
+        6,
+        2,
+        44
+      ],
+      "lookAt": [
+        -6,
+        1.8,
+        40
+      ],
+      "fov": 60
+    },
+    {
+      "name": "under-the-box",
+      "position": [
+        12,
+        2.6,
+        20.5
+      ],
+      "lookAt": [
+        -12,
+        4,
+        14
+      ],
+      "fov": 66
+    },
+    {
+      "name": "side",
+      "position": [
+        46,
+        6,
+        -2
+      ],
+      "lookAt": [
+        17,
+        8,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "back",
+      "position": [
+        -34,
+        14,
+        -46
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        42,
+        40,
+        62
+      ],
+      "lookAt": [
+        0,
+        6,
+        6
+      ],
+      "fov": 42
+    },
+    {
+      "name": "name-close",
+      "position": [
+        6,
+        7,
+        32
+      ],
+      "lookAt": [
+        6,
+        9,
+        18
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "The back and the south-west side are not in the photographs; they are plain clad walls.",
+    "The roof is not in the photographs: the pyramid is mapped, its height of 2.1 m is an estimate.",
+    "The rooms behind the open ground floor are simplified to dark glazing.",
+    "The place of the F-5 is estimated from two photographs and may be some metres off. The other aircraft, the helicopters, tanks and guns of the court are left out: their places are not known from open sources.",
+    "The gate, the ticket booth, the mock prison and the rear building are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.969999313354492,
+      -1.5,
+      -22.17999839782715
+    ],
+    "max": [
+      17.84000015258789,
+      19.899999618530273,
+      46.639678955078125
+    ]
+  },
+  "size": [
+    37.80999946594238,
+    21.399999618530273,
+    68.81967735290527
+  ],
+  "mesh": {
+    "triangles": 5184,
+    "vertices": 12312,
+    "materials": 6,
+    "bytes": 509140,
+    "sha256": "sha256:094213b0aec514aadb4ef88d315659116ed681a9d03be2ae72b1c7c6647bc161"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

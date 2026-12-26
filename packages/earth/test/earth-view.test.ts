@@ -965,6 +965,63 @@ describe('mountEarthView', () => {
     view.dispose();
   });
 
+  it('switches how the car handles on its key, and keeps it so across a re-anchor', async () => {
+    const content = {
+      packs: {
+        readBytes: async () => {
+          throw new Error('no models in unit tests');
+        },
+      },
+      types: ENTITY_TYPES,
+      parkedVehicles: [],
+      assets: { load: async () => new Uint8Array(), loadText: async () => '' },
+      stars: async () => [],
+    } as unknown as EarthContent;
+    const view = await mountEarthView({
+      canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+      terrain: earth,
+      archives: { elevation: archive },
+      content,
+      audio: false,
+      ambient: false,
+      camera: { latitude: 47.6, longitude: -122.33, range: 500 },
+      style: { sky: false },
+      onError: () => {},
+    });
+    try {
+      await pump(10);
+      const messages: string[] = [];
+      view.on('message', ({ text }) => messages.push(text));
+      const press = async () => {
+        view.input.map.setVirtual('test', 'nav-handling', 1);
+        await pump(2);
+        view.input.map.setVirtual('test', 'nav-handling', 0);
+        await pump(2);
+      };
+      // In the free camera there is no car, and nothing to say.
+      await press();
+      expect(messages).toEqual([]);
+      expect(view.setMode('drive', { vehicle: true, force: true })).toBe(true);
+      await pump(60);
+      expect(view.vehicleStatus()?.kind).toBe('car');
+      await press();
+      expect(messages.at(-1)).toMatch(/^Assisted handling/);
+      // Far away the view builds its vehicles anew: the next press goes on from the same place.
+      expect(view.setMode('orbit', { force: true })).toBe(true);
+      view.flyTo({ latitude: 40.7, longitude: -74, range: 500 }, { durationMs: 300 });
+      await pump(40);
+      await settle(view);
+      expect(view.stats().frameLatitude).toBeCloseTo(40.7, 6);
+      expect(view.setMode('drive', { vehicle: true, force: true })).toBe(true);
+      await pump(60);
+      expect(view.vehicleStatus()?.kind).toBe('car');
+      await press();
+      expect(messages.at(-1)).toMatch(/^Direct handling/);
+    } finally {
+      view.dispose();
+    }
+  });
+
   it('dresses what setMode adds in the livery asked for, and repaints the vehicle aboard', async () => {
     const content = {
       packs: {

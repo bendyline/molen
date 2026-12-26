@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.honolulu_museum_of_art",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:1d96108f9f72e20660447add92e3b5e4c7593e642adf9a2eaf4fd08245c9e507",
+  "sourceHash": "sha256:a9f7863f8b093766690c88f8f77312dd2a06b70a177b0574a39dc189574ab507",
+  "runtimeHash": "sha256:7621c46a19626bf42d1c44fb37146f43bdead5b72c60e9e1ff096b3e34a15fd5",
+  "captureReportHash": "sha256:d185adf27c9bee8b87fb03d46f07dd8fccd5beeb7edec86d8ed24d0fbfb0c6bf",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-front.png",
+      "shots/air-north-west.png",
+      "shots/entrance-lanai.png",
+      "shots/entrance-low.png",
+      "shots/lanai-piers.png",
+      "shots/niche.png",
+      "shots/steps.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photographs of the entrance lanai (the main one also from its own fitted viewpoint), of the niche in the court, and of the tea house grounds. Seven bays between slender white piers, the wider two-toned pair at the entrance, stone lions, lettering, pierced grilles, dark ribbed tiles and the tall arched niche with its tile panels agree. Weaker than the photographs: the lions are coarse, and the ranges behind the entrance, seen in no open photograph used, are plain hipped roofs with estimated windows.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=honolulu_museum_of_art --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-front.png",
+      "medium-fi/air-north-west.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/entrance-lanai.png",
+      "medium-fi/entrance-low.png",
+      "medium-fi/lanai-piers.png",
+      "medium-fi/niche.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/steps.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The low dark roofs round white courts read as one spread-out complex in the street, block and skyline frames under both lights, and the four levels keep the same plan and colours. The flat test ground hides the steps and the feet of the piers, which stand 1.65 m lower on the real slope; the shots without ground show them complete.",
+    "captureReportHash": "sha256:f67ccc38f2349246596b73f10cc232e58f8107092c954bd609b48e47a93ed6bf",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=honolulu_museum_of_art"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan of 131.6 by 74.8 m follows OpenStreetMap; materials, storeys and years come from the National Register record and Wikipedia. Pier sizes and the heights of the front are estimates from one photograph fitted to the mapped width, and may be out by about a tenth. The court of the niche and the colours of its tiles are assumptions, and the texts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5d9861a2a442f0a474b4d8865643edc2b456fe3a9f078289379a298ac109371e",
+    "notes": [
+      "The model covers the mapped outline with its courts and the lanai faces South Beretania Street, where the photographs show the entrance.",
+      "The place check reports ok: one building cleared, no bare ground, no neighbour touched.",
+      "The ground tiles fall from 1.6 m above the anchor at the back to 1.7 m below it at the entrance lawn. The lawn in the model lies at -1.65 m and the court floors at -0.3 m, above the tiles' -0.7 to -1.2 m there, so the courts are not buried; all walls go down to -3.2 m."
+    ]
+  }
+}

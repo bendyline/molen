@@ -1,0 +1,400 @@
+{
+  "id": "fort_santo_domingo",
+  "planId": "fort_santo_domingo",
+  "title": "Fort Santo Domingo",
+  "assetId": "molen.worldgen.structure.fort_santo_domingo",
+  "wikidataId": "Q713077",
+  "category": "fort",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.43292,
+    "latitude": 25.17534
+  },
+  "visualBrief": "A square red fort on a slope: plain battered-looking plastered walls under a stepped parapet with grey copings, brick lookouts on stone brackets at two corners, a tall flagpole, and along the south side a brick terrace with five arches, stepped battlements and a tiled porch with blue shutters.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ws/wsq/fort_santo_domingo/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/3986680",
+    "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%AF%9B%E5%9F%8E",
+    "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E7%B4%9A%E5%8F%A4%E8%B9%9F%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%AF%9B%E5%9F%8E.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Santo_Domingo,_New_Taipei,_Jan_2025_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Danshui_080120_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_San_Domingo.JPG",
+    "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E6%97%97%E9%A3%84%E6%8F%9A%E7%B4%85%E6%AF%9B%E5%9F%8E.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fort_san_domingo2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Official_consulate_fort_santo_domingo.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%AF%9B%E5%9F%8E-DSCN8571.JPG",
+    "https://qualla.com/fort-santo-domingo/"
+  ],
+  "dimensions": [
+    {
+      "fact": "The map draws the fort 16.8 m square; the published side is 15.25 m; the model is 15.6 m",
+      "source": "https://www.openstreetmap.org/relation/3986680"
+    },
+    {
+      "fact": "Side 15.25 m, height about 13 m, two storeys",
+      "source": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%AF%9B%E5%9F%8E"
+    },
+    {
+      "fact": "Parapet 10.15 and 10.55 m, lookouts 8.9 to 12.05 m, terrace floor 2.75 m, battlements 4.2 m, porch roof 5.9 to 6.7 m, flagpole 21.5 m",
+      "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E7%B4%9A%E5%8F%A4%E8%B9%9F%E6%B7%A1%E6%B0%B4%E7%B4%85%E6%AF%9B%E5%9F%8E.jpg"
+    },
+    {
+      "fact": "Terrace front 16.4 m long, 2.8 m before the fort, five arches 3.2 m apart",
+      "source": "https://commons.wikimedia.org/wiki/File:Danshui_080120_3.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 27,
+    "anchor": [
+      121.43292,
+      25.17534
+    ],
+    "heading": -0.293215,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the ground before the terrace, 27 m in the elevation data (the site grade); the yard lies 2.2 m lower and its walls go down 6 m.",
+    "bounds": [
+      121.4327451,
+      25.1752619,
+      121.4330696,
+      25.1755068
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.2,
+          -14.2
+        ],
+        [
+          11.4,
+          -14.4
+        ],
+        [
+          11.4,
+          3.8
+        ],
+        [
+          7.9,
+          3.9
+        ],
+        [
+          7.9,
+          6.7
+        ],
+        [
+          -0.7,
+          6.7
+        ],
+        [
+          -0.8,
+          4
+        ],
+        [
+          -17.2,
+          4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped fort with its porch and yard, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/3986680",
+    "notes": "Origin at the south wall of the mapped fort, square to it, +Z to the river. The corner of the red walls stands at (-5.8, 2.7)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/ws/wsq/fort_santo_domingo/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.85
+      },
+      "brick": {
+        "slot": "door",
+        "graph": "brick",
+        "roughness": 0.88
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.75
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "door",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "door",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "door",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "corner",
+      "position": [
+        -20.5,
+        -0.6,
+        18
+      ],
+      "lookAt": [
+        -1.5,
+        5.2,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "terrace",
+      "position": [
+        1,
+        0.6,
+        17
+      ],
+      "lookAt": [
+        3.5,
+        3.6,
+        3
+      ],
+      "fov": 62
+    },
+    {
+      "name": "lookout",
+      "position": [
+        -16,
+        3,
+        14
+      ],
+      "lookAt": [
+        -5,
+        9.6,
+        2
+      ],
+      "fov": 34
+    },
+    {
+      "name": "yard",
+      "position": [
+        -28,
+        11,
+        18
+      ],
+      "lookAt": [
+        -9,
+        0.5,
+        -4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "air",
+      "position": [
+        34,
+        30,
+        36
+      ],
+      "lookAt": [
+        -2,
+        2,
+        -5
+      ],
+      "fov": 36
+    },
+    {
+      "name": "north-east",
+      "position": [
+        30,
+        4,
+        -34
+      ],
+      "lookAt": [
+        2,
+        5,
+        -6
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "The north and east walls are not photographed as a whole; their windows are assumed. The second lookout is published to stand on the north-east corner.",
+    "The walls and rooms of the yard follow the map; only the wall by the stairs and one front are photographed.",
+    "The brick consul's residence of 1891, 35 m to the east, is left to the map: the open photographs show only a corner of it.",
+    "The flags on the pole and along the terrace are left out.",
+    "The path and the lawn around are the terrain's; the rubble wall before the lawn is simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.5,
+      -6,
+      -13.550000190734863
+    ],
+    "max": [
+      11.202333450317383,
+      21.579999923706055,
+      7.959987163543701
+    ]
+  },
+  "size": [
+    27.702333450317383,
+    27.579999923706055,
+    21.509987354278564
+  ],
+  "mesh": {
+    "triangles": 6276,
+    "vertices": 12688,
+    "materials": 6,
+    "bytes": 535648,
+    "sha256": "sha256:707bbb7682d22add42ab370a62f17ee82e411123dacbe6fdacff5b648e84f5d3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

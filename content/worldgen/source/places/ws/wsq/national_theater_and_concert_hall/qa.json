@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_theater_and_concert_hall",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:524b1e11be4902fed7aac3fde8637a285b1407922555551c64f4eded2180ca4d",
+  "sourceHash": "sha256:37c60d1c120084f91672f8ad314fc87ad62e429ae98a5b3f7bf0372af654dd0b",
+  "runtimeHash": "sha256:c0bd1c04a7d9657bdd009d7e1b49ec032e32ccc1a131f697f11eed00d8a02be4",
+  "captureReportHash": "sha256:c134c592f6e10f024a52359757128328f5507dc3ac60ecd2d5dffbca75e7a7d3",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/concert.png",
+      "shots/eaves.png",
+      "shots/gable.png",
+      "shots/level.png",
+      "shots/rear.png",
+      "shots/square.png",
+      "shots/stairs.png",
+      "shots/theater.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the panorama of the square, the night photograph of the theater and the aerial view of 2006. The two halls differ as they should: the theater with one hipped roof over a lower ring of eaves and eight columns on its front, the concert hall with a gabled cross roof, six front columns with a wider bay in the middle and two gold panels on each side of the doors. Golden tiles, green beams, red columns, pale walls and the white terraces with balustrades agree with the daylight pictures; the gables are blue with white scrolls and an oval medallion. Weaker: bracket sets, painted beams, gable relief and roof figures are simplified, the name boards carry no text, and the backs are not photographed and repeat the fronts without stairs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=national_theater_and_concert_hall --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/concert.png",
+      "medium-fi/eaves.png",
+      "medium-fi/gable.png",
+      "medium-fi/level.png",
+      "medium-fi/rear.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/square.png",
+      "medium-fi/stairs.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/theater.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The street views at noon and in late light, the block and skyline distances and the four level frames show the same roofs and colours. Columns become a plain red band and the gables plain pale blue at the farthest level, which reads the same from there. No flicker, gap or face turned inwards seen; the undersides of the eaves are dark at noon but keep their brackets. The small houses in front of the stairs belong to the test scene.",
+    "captureReportHash": "sha256:7681d206334e6785cef01a5fe887692ecca5a6d8ac9a0a05354e4944bb8e9440",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=national_theater_and_concert_hall"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans follow the two mapped outlines, corner points of the eaves included. Heights were checked again with a camera fitted to the panorama: terrace 5.5 m, eaves about 18 m, ridge about 45 m, roof figures to about 50 m. The map gives 37 m for the halls, which the photographs do not bear out; facts.json says so. Column counts and bays of the concert hall were corrected from the panorama in this review. The rear fronts are an assumption and are called that."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:e69f22df7db1618f3473c84f7f5e43b5e9ddd556d76a0b2f937dcf33cda2b5c1",
+    "notes": [
+      "In the plan both roofs cover their mapped outlines and the stairs of both halls face each other across the square, the theater to the south and the concert hall to the north.",
+      "The place check gives ok; about 7 m2 of the cleared ground is left open, and a 60 m2 building 12 m away stays.",
+      "The site grade sets the square at 8 m; the ground under the terraces is level and no footing shows."
+    ]
+  }
+}

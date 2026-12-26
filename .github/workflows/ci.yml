@@ -42,6 +42,10 @@ jobs:
       - run: pnpm lint
       # docs-src/schemas/*.md is generated from the built registries; fail if it is stale.
       - run: pnpm docs:check
+      # The indexes of places, which `pnpm content` writes. They read no GLB, so a stale one fails
+      # here in minutes instead of after the bundle is built.
+      - run: node packages/worldgen/scripts/index-structure-sources.mjs --check
+      - run: node packages/worldgen/scripts/index-structure-authoring.mjs --check
       # Asset/source-bundle tests run on fixtures; `preassets:test` builds the schema they read.
       - run: pnpm assets:test
       - run: pnpm audit:prod

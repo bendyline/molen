@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.victoria_memorial_kolkata",
+  "kind": "static-structure",
+  "title": "Victoria Memorial",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.victoria_memorial_kolkata",
+        "output": "assets/places/tu/tun/victoria_memorial_kolkata/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab5f893159358cc21662f8547549051c052a329786b0b7affcfba9b0394b35a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "victoria_memorial_kolkata",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moana_hotel",
+  "kind": "static-structure",
+  "title": "Moana Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moana_hotel",
+        "output": "assets/places/87/87z/moana_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93b8c9db56a15393b93f4d59d1af46f7e7f4e4bfbab2b93a847e86327aaf7b5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moana_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

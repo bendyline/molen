@@ -853,7 +853,7 @@ Left as found:
 
 - The solid-stop blow (`restOnStops`) gives a corner the road's rise rate without taking any
   forward speed, so a curb climbed fast adds energy. A 21 cm step at 22 km/h still hops the car
-  about 0.4 m.
+  about 0.4 m. (Capped 2026-12-24, "Slow hits" below.)
 - The drawn wheel follows the slower climb: at walking pace it sits into the curb's lip for a
   moment, up to about 0.4 m past the edge.
 - An edge above 0.6 of the wheel's radius is a wall. The captured block has steps of about
@@ -913,11 +913,86 @@ standstill on its tires, taller than its step limit, but not a wall".
 Left as found:
 
 - A tall edge taken at a run still hops the car: the blow gives the corner the road's rise rate,
-  and only its forward share is now paid for.
+  and only its forward share is now paid for. (Capped 2026-12-24, "Slow hits" below.)
 - The drawn wheel goes on sinking into a tall edge: the host's support (`TIRE_RINGS`, a fixed
   0.33 m tire) sees the edge 0.15 m ahead of the axle, a large wheel's probe 0.34 m.
 - The world's edges themselves. Planting strips and lawns 13 to 30 cm below a graded street are
   the terrain grid's, not the curb generator's.
+
+### Cars that slide: `sport`, loose ground, rubber (2026-12-24)
+
+Asked for more realistic, livelier driving (spin-outs, launches, braking, fishtailing, drifting),
+black rubber under hard acceleration, different driving surfaces, and because braking on S felt
+slow. Harness: `.artifacts/car-feel/`.
+
+What was there: the tires, differentials and brakes were right and the driver was too good.
+Traction and stability control, anti-lock and self-countersteering held every car inside its grip,
+so nothing ever slid. Braking was already at road-test figures (0.95 to 0.97 g); it felt weak
+because nothing squealed, marked or smoked, and the chase camera was bolted to the body, which hid
+the dive. `driveVehicle` also dropped `brakePedal` and `controlMode`, so no host could ask for less
+help. In the World Explorer the surface came from the footstep sampler, which reports grass within
+a few meters of a lane's middle: cars drove down paved lanes with half their wheels on turf.
+
+- **`controlMode: 'sport'`** (`vehicle-wheels.ts`, the `SPORT_*` constants) loosens the same
+  controllers. Earth hosts give it to a player's car; the autopilot asks for `assisted`.
+- **`assisted` is unchanged on pavement**, bit for bit over 254 drives, so the ledger, the trial
+  cards and the calibration stand. It does differ on rough and loose ground.
+- **Loose ground** (`VehicleSurface.loose`) flattens the tire curve past its peak and takes up to
+  45% of the stiffness. Each wheel now has its own looseness, drag and bumps (`bumpLength`).
+- **`wheelSlide`** is how fast each tire slides: it drives the marks and smoke
+  (`TireEffects`, client) and the squeal of wheels spinning at a stand.
+
+| From 100 km/h, dry | `assisted` | `sport` |
+|---|---|---|
+| Bendy Sedan | 39.4 m, 0.97 g | 35.2 m, 1.10 g |
+| Ford F-150 | 42.6 m | 38.2 m |
+| Bendy Sports Coupe | 34.0 m | 31.8 m |
+| Toyota GR Supra | 32.2 m | 30.2 m |
+
+Trap: on loose ground a tire peaks at so much more slip that anything measured against its peak
+(when stability control steps in, how far the driver lets the car wander) comes too late. The first
+version sent an F-150 on gravel, flat out with nobody steering, round in circles at 36 km/h instead
+of on at over 100. Both are now judged against the road tire's peak. Test: `vehicle-sport.test.ts`
+"drives on flat out with nobody steering".
+
+Left as found: the pack's stopping distances on loose ground are short (the drag of rough ground
+adds to the brakes), and a car held on power in a bend with the steering at full lock swings between
+about 10° and 30° instead of settling.
+
+### Slow hits that threw a car up or over (2026-12-24)
+
+Asked after an off-roader ended on its side at 10 to 20 mph on a hillside dirt road near Las Vegas
+(36.2485, -115.3631). Harness: `.artifacts/curb/` (`hits.mjs`: one car, one obstacle, 10 to 20 mph;
+`slopes.sh`: the same on a hillside; `roam.mjs`: random drives over the captured place;
+`spread.mjs`: slides across a curb). There were four faults, and none was the obstacle's size:
+
+- **A hillside was a floor.** `carBodyGroundContacts` met the ground with a level normal under every
+  slope, so a car off its plane was struck for the height it was losing down the hill: a blow of 7
+  to 9 m/s straight up, on open ground. The normal is now the ground's own.
+- **A closed strut passed on the whole climb.** `restOnStops` gave a corner the road's rise rate, up
+  to 4 m/s over a 25 cm edge at 30 km/h. It now gives at most `STOP_KICK` (0.5 m/s); the springs and
+  tires do the rest.
+- **A car off a lip was pulled down.** Its struts still counted as standing on the plane, which
+  followed the falling ground at 10 m/s. Past `LEFT_STRUTS` or `LEFT_LEAN` it is now a free body, so
+  a 15° ramp 5 m long throws a car at 45 mph, where it used to glue it to the road.
+- **A car sliding sideways tripped over its own tires.** With stability control, a car up on the
+  wheels of one side keeps `ROLL_CONTROL` (0.45) of their grip, as roll stability control does it.
+  `direct` has none, nor does a car built without stability control.
+
+| | Before | After |
+|---|---|---|
+| 0.25 m curb, square, 20 mph, 2025 Bronco: tilt, clear of the ground | 23°, 21 cm | 12°, 10 cm |
+| The same, left wheels only, 2025 Camry: tilt | 50° | 11° |
+| 768 slow hits on hillsides, Bronco: rolled over | 5 | 0 |
+| 400 slides over a street edge, Bronco: blows over 3 m/s | 44 | 7 |
+| The same, Camry | 60 | 10 |
+| The same, F-150 | 34 | 9 |
+
+`assisted` driving on ordinary roads is unchanged, bit for bit, over 381 drives. Tests:
+`vehicle-body.test.ts` "slow hits and rough ground"; each fails on the solver before.
+
+Left as found: broadside at 20 mph with the brakes locked into a half-meter ditch on a 30% hill, a
+Bronco still leans to about 69° (it was 142°, on its roof).
 
 ## Where v1 stood
 

@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_michaels_cathedral_qingdao",
+  "kind": "static-structure",
+  "title": "St. Michael's Cathedral, Qingdao",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_michaels_cathedral_qingdao",
+        "output": "assets/places/ww/wwm/st_michaels_cathedral_qingdao/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54947b845298dbdc03b045c21995e1cf75955cd991c3e3e13e576ff6656ba4d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_michaels_cathedral_qingdao",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "gothic",
+        "path": "models/gothic.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

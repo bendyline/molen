@@ -1,0 +1,395 @@
+{
+  "id": "momine_khatun_mausoleum",
+  "planId": "momine_khatun_mausoleum",
+  "title": "Momine Khatun Mausoleum",
+  "assetId": "molen.worldgen.structure.momine_khatun_mausoleum",
+  "wikidataId": "Q1816972",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.406712,
+    "latitude": 39.206012
+  },
+  "visualBrief": "A ten-sided brick tomb tower in Nakhchivan, 1186: tall sunken panels of carved brick with turquoise strips under small stalactite hoods, a turquoise band of script and a cornice of cells, on a red tufa plinth under a low metal roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tn/tnb/momine_khatun_mausoleum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/561725052",
+    "https://en.wikipedia.org/wiki/Momine_Khatun_Mausoleum",
+    "https://commons.wikimedia.org/wiki/File:Mu%27mine-Chatun-Mausoleum_Plan.jpg",
+    "https://commons.wikimedia.org/wiki/File:M%C3%B6m%C3%BCn%C9%99xatun_t%C3%BCrb%C9%99sind%C9%99_fasad_b%C9%99z%C9%99kl%C9%99ri-001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Momine_Hatoon_Mausoleum.jpg",
+    "https://commons.wikimedia.org/wiki/File:M%C3%B6m%C3%BCn%C9%99xatun_t%C3%BCrb%C9%99si_2018.jpg",
+    "https://commons.wikimedia.org/wiki/File:Momina_Khatun_Tomb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Details_of_exterior_of_Momine_Khatun_mausoleum_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Details_of_exterior_of_Momine_Khatun_mausoleum_(2).jpg",
+    "https://qualla.com/momine-khatun-mausoleum/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Ten sides, 25 m high today without the lost tent roof, plinth of three courses of red tufa, door on the east side",
+      "source": "https://en.wikipedia.org/wiki/Momine_Khatun_Mausoleum"
+    },
+    {
+      "fact": "13.5 m across the flats, cornice 22.7 m, portal 8.4 m: section and plan scaled to a height of 25 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Mu%27mine-Chatun-Mausoleum_Plan.jpg"
+    },
+    {
+      "fact": "Frame of a panel 2.8 m wide, panel 1.87 m, hood 1.93 m high: measured drawing with a scale bar",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%B6m%C3%BCn%C9%99xatun_t%C3%BCrb%C9%99sind%C9%99_fasad_b%C9%99z%C9%99kl%C9%99ri-001.jpg"
+    },
+    {
+      "fact": "Heights of plinth, columns, hoods and band read against the cornice",
+      "source": "https://commons.wikimedia.org/wiki/File:Momine_Hatoon_Mausoleum.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 885,
+    "anchor": [
+      45.406712,
+      39.206012
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving round the tower; the slab goes down 1.2 m.",
+    "bounds": [
+      45.4065891,
+      39.2059294,
+      45.4068291,
+      39.2061027
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          1.9,
+          -10.6
+        ],
+        [
+          6.8,
+          -5.7
+        ],
+        [
+          10.1,
+          -1.7
+        ],
+        [
+          7.6,
+          7.2
+        ],
+        [
+          -2.5,
+          10.1
+        ],
+        [
+          -9.2,
+          2.2
+        ],
+        [
+          -6.2,
+          -6.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped outline of the tomb, 0.6 m wider."
+    },
+    "source": "https://www.openstreetmap.org/way/561725052",
+    "notes": "Origin in the middle of the mapped outline. The story's coordinate lies 760 m further north, in the city; the tomb is named on the map here."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tn/tnb/momine_khatun_mausoleum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "tile_mosaic",
+        "roughness": 0.92
+      },
+      "tufa": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "glaze": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      },
+      "plain": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.92
+          },
+          "tufa": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glaze": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "plain": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.92
+          },
+          "tufa": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glaze": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "plain": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.92
+          },
+          "tufa": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glaze": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "plain": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-north-east",
+      "position": [
+        36,
+        6,
+        20
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "door-side",
+      "position": [
+        5,
+        1.7,
+        21
+      ],
+      "lookAt": [
+        0,
+        9.6,
+        5
+      ],
+      "fov": 68
+    },
+    {
+      "name": "hood-and-band",
+      "position": [
+        13,
+        9,
+        13
+      ],
+      "lookAt": [
+        2.5,
+        18,
+        5.5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portal",
+      "position": [
+        2.5,
+        1.9,
+        13
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        6
+      ],
+      "fov": 64
+    },
+    {
+      "name": "windows",
+      "position": [
+        -24,
+        2,
+        -2
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        28,
+        40,
+        34
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 34
+    }
+  ],
+  "limitations": [
+    "The nets of carved brick differ from side to side and are far finer than here: every panel has the same large stars and rings of turquoise strips over a mosaic texture.",
+    "The script of the band is only suggested by strokes.",
+    "Which two sides have windows besides the door side is worked out from the order of the sides in several photographs.",
+    "The entrance pit of the crypt, the stone rams and the wider terrace are left out; the paving is a plain ten-sided slab.",
+    "The door is taken to look exactly east."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.830060958862305,
+      -1.2000000476837158,
+      -10.300000190734863
+    ],
+    "max": [
+      10.830060958862305,
+      25,
+      10.300000190734863
+    ]
+  },
+  "size": [
+    21.66012191772461,
+    26.200000047683716,
+    20.600000381469727
+  ],
+  "mesh": {
+    "triangles": 17889,
+    "vertices": 34513,
+    "materials": 6,
+    "bytes": 1460748,
+    "sha256": "sha256:aec6d86e797f9b200364fa41cb5a59a79c64186ee72bc8b7fc82fc5b6d627370"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

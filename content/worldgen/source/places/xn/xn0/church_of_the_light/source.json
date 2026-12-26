@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_light",
+  "kind": "static-structure",
+  "title": "Church of the Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_light",
+        "output": "assets/places/xn/xn0/church_of_the_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb685d137e33b016553d7cf2b7fc258db2fbbd84b6fa1a0ac5cd4265f50be242"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

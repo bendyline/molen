@@ -225,6 +225,41 @@ describe('style mixes', () => {
     expect(downtown(10.2, 50)).toBe(false);
   });
 
+  it('gives a circle drawn round the middle of a wider one its whole reach', () => {
+    const only = (style: string) => ({ tables: { blocks: { [style]: 1 }, grand: { [style]: 1 } } });
+    const place = (at: [number, number], reach: number) => [{ title: 'Place', at, reach }];
+    const styles = createRegionalStyles(
+      {
+        stylePlans: new Map([[PLAN.id, PLAN]]),
+        styleMixes: new Map(
+          [
+            mix({ id: 'city', places: place([10, 50], 7000), ...only('x.city') }),
+            mix({ id: 'old', places: place([10.002, 50], 1800), ...only('x.old') }),
+          ].map((entry) => [entry.id, entry]),
+        ),
+        styleStoreys: new Map(),
+      },
+      1,
+    );
+    const at = (lon: number) => styles.at(...projectWgs84(lon, 50), () => undefined)[0]?.style;
+    expect(at(10)).toBe('x.old');
+    // 1.7 km out: a quarter of the city's reach and nearly all of the old centre's.
+    expect(at(10.0255)).toBe('x.old');
+    expect(at(10.03)).toBe('x.city');
+  });
+
+  it('builds the canal rings of the Dutch towns mostly as gabled canal houses', () => {
+    const row = { areaM2: 95, levels: 4, elongation: 2, labels: ['building', 'attached'] };
+    const canals = shares(rulesAt(4.8885, 52.3702), row);
+    expect(canals.get('dutch_gable')).toBeGreaterThan(0.55);
+    // The nineteenth-century belt past the Singelgracht keeps the city's own shares.
+    const belt = shares(rulesAt(4.893, 52.349), row);
+    expect(belt.get('dutch_gable')).toBeLessThan(canals.get('dutch_gable') as number);
+    // Leiden's middle, inside the circle its city has; and Hoorn's, which has no other.
+    expect(shares(rulesAt(4.4935, 52.1595), row).get('dutch_gable')).toBeGreaterThan(0.55);
+    expect(shares(rulesAt(5.06, 52.6405), row).get('dutch_gable')).toBeGreaterThan(0.55);
+  });
+
   it('refuses a mix whose plan or styles are missing, and two mixes of one region', () => {
     const doc = (styleMixes: RegionalStyleMix[]): RegionalCatalogDoc => ({
       ...catalog,

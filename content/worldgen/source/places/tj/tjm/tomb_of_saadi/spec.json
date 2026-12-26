@@ -1,0 +1,404 @@
+{
+  "id": "tomb_of_saadi",
+  "planId": "tomb_of_saadi",
+  "title": "Tomb of Saadi",
+  "assetId": "molen.worldgen.structure.tomb_of_saadi",
+  "wikidataId": "Q326263",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 52.5831457,
+    "latitude": 29.622489
+  },
+  "visualBrief": "The poet's mausoleum in Shiraz, 1952: a tall cube of pale travertine under a turquoise dome, a high flat portico on eight square pillars of brown granite before a wall of blue tiles, and a long low wing with seven round arches to its left.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tj/tjm/tomb_of_saadi/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/29.62249/52.58315",
+    "https://en.wikipedia.org/wiki/Tomb_of_Saadi",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Saadi,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Saadi,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sa%27adi_Shrine_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sa%27adi_Shrine_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saadi_tomb_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sa%27adi_Shrine_03.jpg",
+    "https://qualla.com/tomb-of-saadi/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main block with the portico roof 9.3 m by 17 m, wing 4.4 m deep and 20.8 m long, as mapped",
+      "source": "https://www.openstreetmap.org/#map=19/29.62249/52.58315"
+    },
+    {
+      "fact": "Portico with eight pillars; dome of turquoise tiles; built 1950 to 1952",
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_Saadi"
+    },
+    {
+      "fact": "Roof edge 9.9 m, cube 10.3 m, drum 11.2 m, wing 5.9 m and arches 4.4 m over the floor: between the heights read in a frontal photograph against the mapped width of the portico roof and those of a camera fitted to a view from beside the arcade, which come out about 12 percent lower",
+      "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Saadi,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_01.jpg"
+    },
+    {
+      "fact": "Seven arches 1.88 m from middle to middle and 1.31 m wide, cube 7.6 m wide and 8.1 m deep: from a camera fitted to the photograph and scaled by the mapped length of the wing",
+      "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Saadi,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_04.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1564.5,
+    "anchor": [
+      52.5831457,
+      29.622489
+    ],
+    "heading": -1.078613,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paved court; the floor is 0.55 m over it on low steps, and the walls go down 1.6 m below it.",
+    "bounds": [
+      52.5829764,
+      29.6223951,
+      52.5832448,
+      29.6227289
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -25.9,
+          -8.2
+        ],
+        [
+          5,
+          -8.2
+        ],
+        [
+          5,
+          12.8
+        ],
+        [
+          -5.3,
+          12.8
+        ],
+        [
+          -5.3,
+          4.7
+        ],
+        [
+          -25.9,
+          4.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building, and a second mapped outline (6446409487451603) as long as the wing and about 4.5 m behind it: photographs through the arches show trees there, so it is taken for a second, shifted detection of the wing."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/29.62249/52.58315",
+    "notes": "Origin in the middle of the cube, under the dome; the front looks west-south-west along the garden path. The story's coordinate lies about 7 m away, beside the building."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tj/tjm/tomb_of_saadi/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "travertine": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.85
+      },
+      "granite": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.6
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "tile_glazed",
+        "roughness": 0.4
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.8
+      },
+      "tile": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      },
+      "plaster": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "travertine": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.6
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.4
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.8
+          },
+          "tile": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "plaster": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "travertine": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.6
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.4
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.8
+          },
+          "tile": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "plaster": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "travertine": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.6
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.4
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.8
+          },
+          "tile": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "plaster": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "arcade-and-portico",
+      "position": [
+        -27.5,
+        2.2,
+        10.6
+      ],
+      "lookAt": [
+        -10,
+        6.6,
+        1.5
+      ],
+      "fov": 76
+    },
+    {
+      "name": "front",
+      "position": [
+        0,
+        0.6,
+        92
+      ],
+      "lookAt": [
+        -2,
+        6.6,
+        5
+      ],
+      "fov": 15
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -30,
+        26,
+        34
+      ],
+      "lookAt": [
+        -7,
+        3,
+        2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "portico",
+      "position": [
+        -3.4,
+        1.9,
+        17.5
+      ],
+      "lookAt": [
+        0.6,
+        8.4,
+        5
+      ],
+      "fov": 66
+    },
+    {
+      "name": "wing",
+      "position": [
+        -27.6,
+        1.9,
+        8.2
+      ],
+      "lookAt": [
+        -6.3,
+        6.4,
+        1.6
+      ],
+      "fov": 40
+    },
+    {
+      "name": "walk",
+      "position": [
+        -5,
+        2.2,
+        0.3
+      ],
+      "lookAt": [
+        -16,
+        3.2,
+        -0.2
+      ],
+      "fov": 70
+    },
+    {
+      "name": "back",
+      "position": [
+        14,
+        6,
+        -26
+      ],
+      "lookAt": [
+        -7,
+        5,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Photographs disagree on height against width by about 12 percent; the heights are set between two of them, scaled by the mapped plan, and may be 5 percent out.",
+    "The map sets the front of the wing about 1.5 m further forward than the photographs; the model follows the photographs.",
+    "The back and the side away from the wing show in no photograph used and are drawn plain.",
+    "The chamber with the gravestone is not modelled; its lattice and door are closed and dark.",
+    "Tiles, slab joints and lattice are drawn coarser than they are. Of the pools only the one before the arcade is modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.8700008392334,
+      -1.600000023841858,
+      -4.046000003814697
+    ],
+    "max": [
+      6.079999923706055,
+      15.36400032043457,
+      13.350000381469727
+    ]
+  },
+  "size": [
+    30.950000762939453,
+    16.964000344276428,
+    17.396000385284424
+  ],
+  "mesh": {
+    "triangles": 14502,
+    "vertices": 28014,
+    "materials": 6,
+    "bytes": 1186156,
+    "sha256": "sha256:a752acf2371c7101234897a0fb06cc1b6cf8e5f75fd8c659e1fe4e0c3ce53c00"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

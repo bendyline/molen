@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kapitan_keling_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:3f22d3aeb2c2780023c243d2d06036bae5399d4f068df473ec7fdaab59e91a0e",
+  "sourceHash": "sha256:acb3a612517bdd4457cbc3e137330427a374aab100542eb2811f62b29d9ab08d",
+  "runtimeHash": "sha256:60be55c263cd708d78545961c81c25c8b11f8cd2a881990b3af4a52a920436e0",
+  "captureReportHash": "sha256:97437b1081d04d63bd08a771b0c07f96d65a40866ca5d51303f801a6aeb6cd9e",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/back.png",
+      "shots/dome-close.png",
+      "shots/from-above.png",
+      "shots/gallery.png",
+      "shots/lawn.png",
+      "shots/north-gate.png",
+      "shots/porch.png",
+      "shots/street-corner.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 03, 08, 10, 12 and 13. The view across the lawn matches 08: the white arcades with scalloped arches, the side gallery with its small cupolas, the hipped tile roofs, the great porch between round towers and the detached minaret with two balconies. The great dome now fills its drum with the rounded shoulders and short point of the photographs, the smaller domes carry ribbed caps, and tiles, domes and the flowers of the borders are paler than before.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kapitan_keling_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/dome-close.png",
+      "medium-fi/from-above.png",
+      "medium-fi/gallery.png",
+      "medium-fi/lawn.png",
+      "medium-fi/north-gate.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-corner.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the dark domes, orange roofs and white walls stay clearly apart; the domes keep their seams and do not turn black in the light. The street and district levels hold the outline and colours; the farthest draws the great dome with straight sides under a cone and plain walls, which shows only at skyline distance.",
+    "captureReportHash": "sha256:eac536f7185b4ef3f76a497ef1544bb75573b6c03971e8a0fb278b9c639a49f6",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kapitan_keling_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights and positions are solved on six photographs against the mapped plan, within about half a metre, and the great dome's width of 11 m is measured on two of them. Weaker: the back of the hall and the mihrab bay are in no open photograph and are plain estimates on the mapped plan, and the north gallery repeats the south one, as the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:eb83675fec06e3de7ae1315ceca8f6faeadbecc0a8567e98f16a5775eba51760",
+    "notes": [
+      "In the World frames the mosque stands level in its compound with the minaret at the street corner; Buckingham Street and Jalan Masjid Kapitan Keling pass outside it and no mapped building stands in it.",
+      "The place check gives ok: 45 mapped parts of the mosque cleared, 16 square metres left bare.",
+      "The compound's other pavilions and the shophouses around are kept from the map."
+    ]
+  }
+}

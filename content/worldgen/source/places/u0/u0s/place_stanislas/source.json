@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.place_stanislas",
+  "kind": "static-structure",
+  "title": "Place Stanislas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.place_stanislas",
+        "output": "assets/places/u0/u0s/place_stanislas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d85d9595b2d9af43606987dd434c79222587b0f3600fb7980efb5ce9556a2404"
+      }
+    ],
+    "generators": [
+      {
+        "id": "place_stanislas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

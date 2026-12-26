@@ -6,6 +6,26 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The P-51D cockpit pass of 2026-12-24
+
+The owner saw a metal rail arching over the Mustang's panel, attached to nothing, and asked for a
+wartime cockpit without the modern equipment of restored aircraft. The rail stood 7–8 cm above the
+panel's crown with sky showing under it. On the real aircraft it is the padded lip of the hood.
+
+- **Hood:** `models/hood.mjs` draws one skin from the windscreen's foot to the leather roll and down
+  over the sill, so the roll cannot come away from the panel. It rises to a narrow crown.
+- **Panel:** its outline and dial positions were measured on a photograph of a bare panel.
+- **Seat:** the eye, seat, armour and head pad are 7 cm higher.
+- **Equipment:** wartime only. The SCR-522 radio, battery and a closing bulkhead fill the space
+  behind the seat, which used to be open and could be seen through from outside.
+
+Two checks found what the seat view hid. Rays cast through odd-coloured pixels
+separate a real gap from bare metal standing proud of a dark part. Close views of the windscreen's
+foot from outside, with `--scan`, show cabin parts that pass through the glass or the skin.
+
+Sources, licences and the deliberate departures are in the bundle's
+[references](source/aircraft/p-51/REFERENCES.md) and [README](source/aircraft/p-51/README.md).
+
 ## The ground, water and rail review of 2026-12-22
 
 All 167 vehicles that do not fly were reviewed against openly licensed photographs, outside and

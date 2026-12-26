@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.grafton_bridge_new_south_wales",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:f4887393d90ab21351abf21ebfe3a2097e5faafc9041dadfc6ac6f760dae91e7",
+  "sourceHash": "sha256:71837ffc619071df72dc7985f656319184cd8a6f7cfea1d62c803686ad87e70f",
+  "runtimeHash": "sha256:655c0e65f0ef9a02ff629b0993f7e646f0d24c7503611c8daf343b7cc471f48b",
+  "captureReportHash": "sha256:eaeaa030dee65fd10fd96df615214156e9571122c0fcd6dd3714c84172c08873",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-north.png",
+      "shots/air-south.png",
+      "shots/arches.png",
+      "shots/cabin.png",
+      "shots/footway.png",
+      "shots/lower-deck.png",
+      "shots/opening-span.png",
+      "shots/road-bend.png",
+      "shots/road.png",
+      "shots/under.png",
+      "shots/west-bank.png",
+      "shots/whole.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photo sheets. The double-deck truss with the road above and the railway below, the bascule span with its counterweight and cabin, the piers in the water, the footways, the curved road viaducts and the arches of the railway approach agree in shape and proportion. After the refit the concrete reads as plain cast concrete. Murals, mesh and wires are left out and stated.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=grafton_bridge_new_south_wales --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-north.png",
+      "medium-fi/air-south.png",
+      "medium-fi/arches.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/cabin.png",
+      "medium-fi/footway.png",
+      "medium-fi/lower-deck.png",
+      "medium-fi/opening-span.png",
+      "medium-fi/road-bend.png",
+      "medium-fi/road.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under.png",
+      "medium-fi/west-bank.png",
+      "medium-fi/whole.png"
+    ],
+    "notes": "At street and block distance the truss, the counterweight and the viaduct portals read in both lights. At skyline distance the truss, the piers and the bends of the viaducts stay. The four levels keep outline and colours.",
+    "captureReportHash": "sha256:9655eff76593e06c648f7a8fd645335418e473eda9e222393531ea730f7459d5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=grafton_bridge_new_south_wales"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The bascule span of 25.6 m is published and the trusses are 370 m long on the map; the other heights are scaled from a square photograph by the bascule span. The number of viaduct spans is an estimate, and the southern bend is drawn like the northern one, since no open photograph shows it. The outer ends of the road viaducts stand 4 to 6 m east of today's OpenStreetMap line, to meet the streets as the World draws them."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:4c972cd521a98205eb5f3b11559e54722ddfea70033422d7dee27f9c41daf57a",
+    "notes": [
+      "The World sheet shows the version before the refit: there the map's own road bridge stood beside the truss, because the World's map holds an older line of Craig Street. No sheet of the new version existed at this review. Measured on the World's tiles, all 746 m of that mapped bridge now lie inside the replaced outlines, and so does the railway bridge over the river.",
+      "Place check ok (it was FUSED with two houses). The viaduct has its mapped width; it had stood 5 to 6 m west of the World's street, over the two houses, and is now clear of them. One neighbour of unknown height (48 m2) stands 1 m away and was left.",
+      "Ground 0.0 to 9.4 m, bared footing 0 m; short grades meet the ends of road and railway.",
+      "The newer Summerland Way bridge, its cycleways and the railway viaduct farther north belong to other structures and are left to the map."
+    ]
+  }
+}

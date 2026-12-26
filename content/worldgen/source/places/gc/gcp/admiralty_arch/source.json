@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.admiralty_arch",
+  "kind": "static-structure",
+  "title": "Admiralty Arch, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.admiralty_arch",
+        "output": "assets/places/gc/gcp/admiralty_arch/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21da0feff0476b5fb9fe14d9d9e5b114991c05da4189448f36c60339fdcade95"
+      }
+    ],
+    "generators": [
+      {
+        "id": "admiralty_arch",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

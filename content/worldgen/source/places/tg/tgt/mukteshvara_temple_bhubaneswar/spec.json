@@ -1,0 +1,344 @@
+{
+  "id": "mukteshvara_temple_bhubaneswar",
+  "planId": "mukteshvara_temple_bhubaneswar",
+  "title": "Mukteshvara Temple",
+  "assetId": "molen.worldgen.structure.mukteshvara_temple_bhubaneswar",
+  "wikidataId": "Q3635669",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.8404987,
+    "latitude": 20.2426884
+  },
+  "visualBrief": "A small red sandstone temple of about AD 950: a curved tower covered in lattice carving under a wide ribbed stone disc, a low hall roofed with eleven stone slabs and guarded by lions, a carved waist-high wall, and an arched gateway on two thick pillars in front.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tg/tgt/mukteshvara_temple_bhubaneswar/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/1337725739",
+    "https://en.wikipedia.org/wiki/Mukteshvara_Temple,_Bhubaneswar",
+    "https://commons.wikimedia.org/wiki/File:Mukteshwar_Temple_Side_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mukteswar_Temple_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mukteswar(Ekamra).jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Arched_Gateway_to_the_Mukteswara_Temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bhuvanesvar013.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bhuvanesvar1002.jpg",
+    "https://qualla.com/mukteshvara-temple-bhubaneswar/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 10.5 m high",
+      "source": "https://en.wikipedia.org/wiki/Mukteshvara_Temple,_Bhubaneswar"
+    },
+    {
+      "fact": "Temple about 14.5 m by 8.6 m, its axis 14 degrees off west",
+      "source": "https://www.openstreetmap.org/way/1337725739"
+    },
+    {
+      "fact": "Tower 4.5 m square with a disc 3.1 m across; hall 7.6 m by 5.8 m under a roof of 8.3 m by 6.4 m, its eave at 2.9 m and its top at 5.3 m; gateway 3.4 m wide at the arch and 4.9 m high; court about 13 m wide; from cameras solved together on three photographs with the published height, good to about 0.2 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Mukteshwar_Temple_Side_View.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 24.15,
+    "anchor": [
+      85.8404987,
+      20.2426884
+    ],
+    "heading": -1.810763,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the ground tile at the middle of the temple; the tiles are level within half a metre here and the walls go down 0.8 to 1.2 m.",
+    "bounds": [
+      85.8403849,
+      20.2426044,
+      85.8406072,
+      20.2427692
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.2,
+          -9.9
+        ],
+        [
+          7.2,
+          -9.9
+        ],
+        [
+          7.2,
+          8.4
+        ],
+        [
+          2.6,
+          8.4
+        ],
+        [
+          2.6,
+          11.6
+        ],
+        [
+          -2.6,
+          11.6
+        ],
+        [
+          -2.6,
+          8.4
+        ],
+        [
+          -7.2,
+          8.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "No building is mapped here; the outline keeps the court and the gateway clear."
+    },
+    "source": "https://www.openstreetmap.org/way/1337725739",
+    "notes": "Origin in the middle of the temple, front to the west by north where the gateway stands. The map tiles hold no building here, so the plan comes from the OpenStreetMap outline of the temple and the solved photographs."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tg/tgt/mukteshvara_temple_bhubaneswar/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "cloth": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "cloth": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "cloth": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "cloth": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-front-on-the-axis",
+      "position": [
+        0.6,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        3.7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "from-the-south-over-the-wall",
+      "position": [
+        14.5,
+        4.1,
+        1.5
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        -1
+      ],
+      "fov": 60
+    },
+    {
+      "name": "gateway-close",
+      "position": [
+        0.9,
+        1.7,
+        16
+      ],
+      "lookAt": [
+        0,
+        2.5,
+        9.9
+      ],
+      "fov": 52
+    },
+    {
+      "name": "tower-close",
+      "position": [
+        7,
+        5.5,
+        -10
+      ],
+      "lookAt": [
+        0,
+        5,
+        -5
+      ],
+      "fov": 62
+    },
+    {
+      "name": "from-the-air-north-west",
+      "position": [
+        -19,
+        17,
+        20
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "hall-window",
+      "position": [
+        7.2,
+        2.6,
+        3.5
+      ],
+      "lookAt": [
+        2.6,
+        2.4,
+        1.6
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "The east side of the court wall is hidden in the photographs; its line is estimated.",
+    "The north side follows the south side.",
+    "Sculpture is reduced to plain figures, studs and small gables.",
+    "The small shrines round the court and the water tank behind the temple are not modelled.",
+    "The ground is drawn level; in the photographs the court wall stands 0.2 to 0.5 m lower than here against the temple."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.599999904632568,
+      -1.2000000476837158,
+      -9.300000190734863
+    ],
+    "max": [
+      6.599999904632568,
+      12.399999618530273,
+      11.399999618530273
+    ]
+  },
+  "size": [
+    13.199999809265137,
+    13.59999966621399,
+    20.699999809265137
+  ],
+  "mesh": {
+    "triangles": 51645,
+    "vertices": 106345,
+    "materials": 4,
+    "bytes": 4450900,
+    "sha256": "sha256:30fdd83efc770ae9321af3b9391134da34904e12e779ab1ad342b86da0d87497"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

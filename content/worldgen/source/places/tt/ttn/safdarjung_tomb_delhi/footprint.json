@@ -1,0 +1,65 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/ttn.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/ttn.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=77.210602,28.589237 --radius=60 --map=https://qualla.com/_data/tiles/hd/20261127/g3/ttn.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/ttn.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --features=35184475691081 --anchor=77.210602,28.589237 --heading=3"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    77.210602,
+    28.589237
+  ],
+  "heading": 0.05236,
+  "headingBasis": "3 deg counterclockwise from east",
+  "groundAtAnchor": 214.58,
+  "groundRelative": {
+    "min": -0.94,
+    "max": 0.65
+  },
+  "features": [
+    {
+      "id": "35184475691081",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/23411/13666",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              -14.96,
+              15.77
+            ],
+            [
+              -15.14,
+              -15.75
+            ],
+            [
+              15.05,
+              -15.74
+            ],
+            [
+              15.23,
+              15.78
+            ],
+            [
+              -14.96,
+              15.77
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -0.94,
+            0.65,
+            0.34,
+            0.37,
+            -0.94
+          ]
+        }
+      ]
+    }
+  ]
+}

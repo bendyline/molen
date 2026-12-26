@@ -1,0 +1,413 @@
+{
+  "id": "natural_history_museum_london",
+  "planId": "natural_history_museum_london",
+  "title": "Natural History Museum, London",
+  "assetId": "molen.worldgen.structure.natural_history_museum_london",
+  "wikidataId": "Q309388",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.1764029,
+    "latitude": 51.4959897
+  },
+  "visualBrief": "Alfred Waterhouse's Romanesque museum of 1873-80 on Cromwell Road: a front of 206 m in buff terracotta banded with blue-grey, two towers with octagonal lanterns and slate spires on either side of the deep round portal, wings of eleven bays with gabled dormers, and tall corner pavilions under truncated slate pyramids. Behind lie the ridged gallery roofs, the central hall and two rear towers; the Darwin Centre with its white cocoon building stands to the west, the Palaeontology building and the former Geological Museum to the east.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/natural_history_museum_london/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_front_facade_2025_dllu.jpg",
+    "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_South_Facade_2020_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:London_-_Natural_History_Museum,_east_side.jpg",
+    "https://commons.wikimedia.org/wiki/File:London_-_Cromwell_Road_-_View_on_the_Darwin_Centre_2009_%26_West_Wing_of_the_Natural_History_Museum_1881.jpg",
+    "https://commons.wikimedia.org/wiki/File:East_Wing,_Natural_History_Museum_-_geograph.org.uk_-_8347959.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kensington_Museums_aerial_2011_b.jpg",
+    "https://commons.wikimedia.org/wiki/File:London_Natural_History_Museum_Panorama.jpg",
+    "https://en.wikipedia.org/wiki/Natural_History_Museum,_London and Commons photographs scaled to the mapped widths",
+    "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the museum: front 206 m long, entrance block 31.5 m wide standing 8 m forward, corner pavilions 17 by 22 m, Darwin Centre block 53 by 27 m",
+      "source": "footprint.json: mapped buildings 35184396525278 and 35184377048715"
+    },
+    {
+      "fact": "The two entrance towers rise 192 ft (58.5 m); the front is about 680 ft long",
+      "source": "https://en.wikipedia.org/wiki/Natural_History_Museum,_London and Commons photographs scaled to the mapped widths"
+    },
+    {
+      "fact": "Built 1873-1880, opened 1881; Darwin Centre 2002 and 2009; Palaeontology building 1977; Geological Museum building 1935",
+      "source": "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 7.3,
+    "anchor": [
+      -0.1764029,
+      51.4959897
+    ],
+    "heading": 0.124442,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -0.1788535,
+      51.4957665,
+      -0.1739437,
+      51.4970991
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -105.2,
+          4.6
+        ],
+        [
+          -105.2,
+          -87
+        ],
+        [
+          -156.4,
+          -87
+        ],
+        [
+          -156.4,
+          -118
+        ],
+        [
+          -80.5,
+          -118
+        ],
+        [
+          -41.5,
+          -120
+        ],
+        [
+          34,
+          -120
+        ],
+        [
+          34,
+          -114.6
+        ],
+        [
+          54.6,
+          -114.6
+        ],
+        [
+          54.6,
+          -89.6
+        ],
+        [
+          174,
+          -89.6
+        ],
+        [
+          174,
+          -17.9
+        ],
+        [
+          167,
+          -17.9
+        ],
+        [
+          167,
+          -5.2
+        ],
+        [
+          151.8,
+          -5.2
+        ],
+        [
+          151.8,
+          -17.9
+        ],
+        [
+          105.9,
+          -17.9
+        ],
+        [
+          105.9,
+          4.6
+        ],
+        [
+          85.5,
+          4.6
+        ],
+        [
+          85.5,
+          1.6
+        ],
+        [
+          28,
+          1.6
+        ],
+        [
+          28,
+          21.5
+        ],
+        [
+          -28,
+          21.5
+        ],
+        [
+          -28,
+          1.6
+        ],
+        [
+          -85.5,
+          1.6
+        ],
+        [
+          -85.5,
+          4.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/24436446",
+    "notes": "The anchor lies on the portal's axis at the wall line of the wings; the heading is the mapped front. The elevation data holds the entrance terrace as a mound, so the site is graded level and the model brings its own terrace and steps. The small pavilion mapped in the east garden stays."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/gc/gcp/natural_history_museum_london/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        0,
+        14,
+        105
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southeast",
+      "position": [
+        190,
+        45,
+        110
+      ],
+      "lookAt": [
+        60,
+        18,
+        -10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southwest-above",
+      "position": [
+        -170,
+        95,
+        130
+      ],
+      "lookAt": [
+        -20,
+        8,
+        -40
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-above",
+      "position": [
+        60,
+        110,
+        -240
+      ],
+      "lookAt": [
+        0,
+        10,
+        -50
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Storey heights are read from photographs scaled to the mapped widths and agree with the published tower height within about 1 m.",
+    "The number of bays in the wings (eleven a side) is counted from an oblique aerial photograph.",
+    "The gallery roofs, the service blocks behind them, the Darwin Centre and the Exhibition Road buildings are simplified, with heights estimated from one aerial photograph; the 1935 front has an approximate order of columns.",
+    "The curved carriage ramps beside the steps, railings, gate piers, the west lodge and the garden are left out. Terracotta animals are plain finials.",
+    "Colors are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -154.6999969482422,
+      -1.2000000476837158,
+      -119
+    ],
+    "max": [
+      173.60000610351562,
+      58.599998474121094,
+      20.399999618530273
+    ]
+  },
+  "size": [
+    328.3000030517578,
+    59.79999852180481,
+    139.39999961853027
+  ],
+  "mesh": {
+    "triangles": 62603,
+    "vertices": 123139,
+    "materials": 5,
+    "bytes": 5187404,
+    "sha256": "sha256:5333bf5fec715fa8cfd65c1daf577e7e7223115a5b8df342ebef78d7552a7247"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

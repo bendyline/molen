@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.toyama_castle",
+  "kind": "static-structure",
+  "title": "Toyama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.toyama_castle",
+        "output": "assets/places/xn/xn9/toyama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb17e5158c5e3ed7d1cdc8d295a01e7a3028ef829cfd46022b620cac07812006"
+      }
+    ],
+    "generators": [
+      {
+        "id": "toyama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "keep",
+        "path": "models/keep.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

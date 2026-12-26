@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.las_lajas_sanctuary",
+  "kind": "static-structure",
+  "title": "Las Lajas Sanctuary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.las_lajas_sanctuary",
+        "output": "assets/places/d2/d20/las_lajas_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55854e0add67fde55fce16e72205c6ef058a21f9600a6040aed5f36f5501a24f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "las_lajas_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

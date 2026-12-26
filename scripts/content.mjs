@@ -10,15 +10,15 @@
  *
  * First the packages compile (the steps import their `dist`). Then the GLBs: `assets` restores the
  * published bundle for these inputs or builds the missing one from source, rerunning only the
- * generators whose recorded inputs changed (content/ASSET-PACKS.md). That changes no committed file.
- * Then the files derived from models and source data, in the order below. Each of those steps runs its script in
- * write mode under a tracer (scripts/trace-content-step.mjs) that records every repository file it
- * read, listed, probed and wrote, kept in `.artifacts/content/steps/`. The next run skips a step
- * while those files are unchanged (same size and mtime, else same SHA-256, where a text file's CRLF
- * line endings count as LF), and so are its command, the tracer, Node's version, the lockfile and
- * biome.json. A step that writes an asset input (an entity definition, the livery catalog) changes
- * the bundle's inputs, so the bundle is brought up to date again and the steps are looked at again,
- * until a pass runs nothing.
+ * generators whose recorded inputs changed (content/ASSET-PACKS.md). That changes no committed
+ * file. Then the files derived from models and source data, in the order below. Each of those steps
+ * runs its script in write mode under a tracer (scripts/trace-content-step.mjs) that records every
+ * repository file it read, listed, probed and wrote, kept in `.artifacts/content/steps/`. The next
+ * run skips a step while those files are unchanged (same size and mtime, else same SHA-256, where a
+ * text file's CRLF line endings count as LF), and so are its command, the tracer, Node's version,
+ * the lockfile and biome.json. A step that writes an asset input (an entity definition, the livery
+ * catalog) changes the bundle's inputs, so the bundle is brought up to date again and the steps are
+ * looked at again, until a pass runs nothing.
  *
  * `--check` runs no write: a step whose record is current passes, any other runs its own `--check`.
  * The package builds and `pnpm verify` still run their checks; this makes them pass.
@@ -92,7 +92,7 @@ export function contentSteps(root = ROOT) {
     }),
     step('worldgen:source-index', worldgen, 'scripts/index-structure-sources.mjs'),
     step('worldgen:structures', worldgen, 'scripts/generate-structures.mjs'),
-    // About five minutes to rebuild; `pnpm source:check` checks it.
+    // `pnpm source:check` checks it too.
     step(
       'worldgen:authoring-index',
       '.',

@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.bitchu_matsuyama_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:78ba63212f7363391b45b7ac38ad3dfd779fd04cecbafba8ecfcef5f144792a6",
+  "sourceHash": "sha256:4d949d893061504d7600f1c50da5bac12eb929d20435a34b5644e3f9c24ba9bb",
+  "runtimeHash": "sha256:8244c7e757e1be8462bcd72ef43d361b033a4fb46f81283fc6da29b5545b5b10",
+  "captureReportHash": "sha256:151a700e379bdb51863f10873905ba0b8c41c6d70e559a5d81c0d71e695c68fe",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/gate.png",
+      "shots/keep.png",
+      "shots/north.png",
+      "shots/plaza.png",
+      "shots/stairs.png",
+      "shots/turret-back.png",
+      "shots/turret.png",
+      "shots/zoom.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Eight open photographs were laid over the model with solved cameras, among them Bitchu Matsuyama Castle 5.JPG and 2.JPG (front), BitchuMatsuyamaCastleKeep Takahashi Okayama Japan 2015.jpg and Bitchu Marsuyama 2.JPG (north side) and the turret from the north-east; the gate turrets were compared with Bitchu Matsuyama 1.jpg. The wave gable that breaks the front eave, the lattice bay and corner boxes, the hip-and-gable wings behind and on the east, the black boards, the carved gables, the two-storey turret and the small gate agree. Weaker: the stones are squarer and more even than the real uncut rubble, and the engine shows shaded stone browner than daylight photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=bitchu_matsuyama_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/gate.png",
+      "medium-fi/keep.png",
+      "medium-fi/north.png",
+      "medium-fi/plaza.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stairs.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/turret-back.png",
+      "medium-fi/turret.png",
+      "medium-fi/zoom.png"
+    ],
+    "notes": "White plaster over black boards, grey roofs and the tan base read at street and block distance, at noon and in late light. The street level shows larger stones, the district level plain stone and pale windows, the skyline level drops the windows, the small gate and the walls of the passage; outline and colours of keep and turrets hold.",
+    "captureReportHash": "sha256:7b2dbb37f733601c4058589dbf725e5ab306a970ac7a0dc4cb7fdeb5697421aa",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=bitchu_matsuyama_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The published height of about 11 m is met: 10.5 m from the base to the ridge, a little more with the ridge ornaments. Eaves, ridges, wings, windows, walls and the small gate were measured by camera fits, mostly within 0.1 to 0.2 m. The east side of the keep, the north upper wall of the turret and the court side of the gate turrets are in no open photograph found; they are estimates and the limitations say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:1099a48a8b7f3848bd4a1b4644486db10f8adfd283cb73d900109f85eef620fc",
+    "notes": [
+      "The eaves of the keep, its wings and the turret follow the mapped outlines within about 0.3 m, except for a strip of 1.2 m at the front of the east wing and one before the bay; the front faces the court in the south-south-west, as in the photographs.",
+      "The place check says ok: five mapped parts cleared, 5 m2 of bare ground, no neighbour near. 44 m of the edge stands on bare footings up to 4.1 m high, the castle's real stone walls over the outer court, which the photographs from there show at that height.",
+      "The ground is laid level in steps for the outer court, the main court and the foot of the keep; the rock under the keep is left to the terrain."
+    ]
+  }
+}

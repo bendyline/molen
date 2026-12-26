@@ -1,0 +1,439 @@
+{
+  "id": "tomb_of_hafez",
+  "planId": "tomb_of_hafez",
+  "title": "Tomb of Hafez",
+  "assetId": "molen.worldgen.structure.tomb_of_hafez",
+  "wikidataId": "Q129479",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 52.5584998,
+    "latitude": 29.6257713
+  },
+  "visualBrief": "The poet's open pavilion in Shiraz: five round steps, eight stone columns with stalactite capitals and a patinated copper dome shaped like a dervish's hat, lined with a star of mosaic tiles; behind it the long flat hall of twenty columns with blue inscription panels and broad stairs to the garden.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tj/tjm/tomb_of_hafez/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/29.62577/52.55850",
+    "https://en.wikipedia.org/wiki/Tomb_of_Hafez",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_15.jpg",
+    "https://commons.wikimedia.org/wiki/File:20150925_120615_HDR.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:AramgahHafez.jpg",
+    "https://commons.wikimedia.org/wiki/File:Roof_hafez_tomb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hafez_Tomb_2.Shiraz-Iran.jpg",
+    "https://qualla.com/tomb-of-hafez/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Pavilion 6.7 m across the flats as mapped, hall outline 54.3 m by about 8.4 m",
+      "source": "https://www.openstreetmap.org/#map=19/29.62577/52.55850"
+    },
+    {
+      "fact": "Five round steps, floor 0.69 m, eave 6.43 m, columns 5.1 m high with their capitals: camera fitted to the photograph and scaled by the mapped width",
+      "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_15.jpg"
+    },
+    {
+      "fact": "Copper dome 3.05 m high over the eave, 6.2 m across: its proportions in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:20150925_120615_HDR.jpg"
+    },
+    {
+      "fact": "Hall of 20 columns, 56 m by 7 m, columns 5 m high",
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_Hafez"
+    },
+    {
+      "fact": "Bays of 3.95 m, beam 0.85 m deep, centre inscription 5.5 m long, others 2.1 m, floor 3.3 m over the garden: scaled by the 5 m columns",
+      "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_11.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1548,
+    "anchor": [
+      52.5584998,
+      29.6257713
+    ],
+    "heading": -0.785398,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving round the pavilion. The hall stands on a plinth going down 3.2 m; its stairs reach the entrance garden 2 m lower.",
+    "bounds": [
+      52.5580394,
+      29.6253826,
+      52.5585605,
+      29.6258221
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.9,
+          -4.1
+        ],
+        [
+          4.2,
+          -4.1
+        ],
+        [
+          4.2,
+          3.9
+        ],
+        [
+          -3.9,
+          3.9
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -3.9,
+            -4.1
+          ],
+          [
+            4.2,
+            -4.1
+          ],
+          [
+            4.2,
+            3.9
+          ],
+          [
+            -3.9,
+            3.9
+          ]
+        ],
+        [
+          [
+            -27.2,
+            26.4
+          ],
+          [
+            26.4,
+            26.4
+          ],
+          [
+            26.4,
+            34.8
+          ],
+          [
+            -28.2,
+            34.8
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped pavilion and hall, which the model replaces; clear of the buildings touching the ends of the hall."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/29.62577/52.55850",
+    "notes": "Origin in the middle of the mapped pavilion, square to the hall; the front looks south-west along the entrance garden."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/tj/tjm/tomb_of_hafez/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.85
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.6
+      },
+      "mosaic": {
+        "slot": "trim",
+        "graph": "tile_mosaic",
+        "roughness": 0.55
+      },
+      "tile": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      },
+      "timber": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.85
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.6
+          },
+          "mosaic": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.55
+          },
+          "tile": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "timber": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.85
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.6
+          },
+          "mosaic": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.55
+          },
+          "tile": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "timber": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.85
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.6
+          },
+          "mosaic": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.55
+          },
+          "tile": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          },
+          "timber": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pavilion",
+      "position": [
+        0.15,
+        2.2,
+        13.5
+      ],
+      "lookAt": [
+        0.15,
+        4.9,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "hall-front",
+      "position": [
+        0,
+        1.6,
+        51
+      ],
+      "lookAt": [
+        0,
+        4,
+        33
+      ],
+      "fov": 56
+    },
+    {
+      "name": "from-the-hall",
+      "position": [
+        -1.6,
+        2.9,
+        35
+      ],
+      "lookAt": [
+        0.4,
+        4.6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "ceiling",
+      "position": [
+        2.6,
+        1.6,
+        3.8
+      ],
+      "lookAt": [
+        0.1,
+        7.6,
+        -0.6
+      ],
+      "fov": 64
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        34,
+        26,
+        66
+      ],
+      "lookAt": [
+        0,
+        1,
+        20
+      ],
+      "fov": 44
+    },
+    {
+      "name": "court-side",
+      "position": [
+        -15,
+        3,
+        6
+      ],
+      "lookAt": [
+        4,
+        3.4,
+        26
+      ],
+      "fov": 58
+    },
+    {
+      "name": "capital",
+      "position": [
+        2.4,
+        3.4,
+        8
+      ],
+      "lookAt": [
+        1.2,
+        5.6,
+        2.8
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "The columns are published as ten metres high; the photographs and the mapped width give 5.1 m, which the model follows.",
+    "Neither end of the hall shows in the photographs used. The closed end rooms with a blind arch are an estimate, from the mapped length less ten columns a side.",
+    "The mosaic is reduced to its ribs, petals and main fields; the inscriptions are strokes, not the poems.",
+    "The three low steps between the pavilion's paving and the outer court, the pools, planters and glass screen are left out.",
+    "The other buildings round the court are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.729999542236328,
+      -3.5999999046325684,
+      -5
+    ],
+    "max": [
+      26.829999923706055,
+      9.529999732971191,
+      42.720001220703125
+    ]
+  },
+  "size": [
+    54.55999946594238,
+    13.12999963760376,
+    47.720001220703125
+  ],
+  "mesh": {
+    "triangles": 26835,
+    "vertices": 57405,
+    "materials": 6,
+    "bytes": 2392244,
+    "sha256": "sha256:9b4067e68b12802f0901d593cd28a4b81c3004ca59b61e45b6915909e48c7717"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.queensland_art_gallery",
+  "kind": "static-structure",
+  "title": "Queensland Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.queensland_art_gallery",
+        "output": "assets/places/r7/r7h/queensland_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94e32609537591ae85a27a3c17d32e4a4529876b305c9c20f76a92d0de55b691"
+      }
+    ],
+    "generators": [
+      {
+        "id": "queensland_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

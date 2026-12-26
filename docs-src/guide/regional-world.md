@@ -634,10 +634,11 @@ their region's:
 
 - `styleMixes` gives a place its shares. A mix names atlas `regions`, or `places`: circles on the
   globe (`at: [longitude, latitude]`, `reach` in meters) for a city whose streets differ from its
-  region's. Where circles overlap, the city nearest for its reach answers. A place's `centre`, in
-  meters, is the part of the circle that is downtown whatever the map shows. `tables` holds the
-  shares by kind of building, and `local` lists the region's own family styles, which every table
-  may give a share to under the name `local`.
+  region's. Where circles overlap, the city nearest for its reach answers, except that a circle
+  drawn round the middle of a wider one, as an old town's is in its city's, answers first. A place's
+  `centre`, in meters, is the part of the circle that is downtown whatever the map shows. `tables`
+  holds the shares by kind of building, and `local` lists the region's own family styles, which
+  every table may give a share to under the name `local`.
 - `stylePlans` says which buildings read which table, once for many places: a list of rules, each
   with the `when` of a style rule and the `shares` of the tables it draws on. The catalog has three:
   one for regions whose larger buildings are built like their houses, one for the others, and one

@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tobolsk_kremlin",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:aa790d3de5fed2c09aa3aaa1855a5bcf96b99a29812fa6772d7dcb092052f041",
+  "sourceHash": "sha256:1b5aa946fd81a8f5244766e346d659460c39641fd9a7d6224bb3ee5439e05430",
+  "runtimeHash": "sha256:9653d8dde60e66e1e5a95c65ae46e3d076cdfbd1976e28fca61a2ba67c294d50",
+  "captureReportHash": "sha256:9c3d6a21a9d0522d017893a85229da834371a4e79b00066f22a80b4eceb0aa41",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/arcades.png",
+      "shots/bell-tower.png",
+      "shots/bluff.png",
+      "shots/cathedral.png",
+      "shots/court.png",
+      "shots/holy-gate.png",
+      "shots/north-east.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 01, 03, 04, 06, 08-15. The cathedral has its rounded gables, four blue starred domes round the gold one, side chapel with a gold cupola, porch and sloping buttresses of photo 03; the bell tower its three tiers, clock stage and gold cap of 04 and 11; the arcades their corner towers under wide cones, the hipped gate tower and small upper windows of 08-13; the Bishop's House, round tower and stepped wall match 06; the Holy Gate its three cupolas, icon and pillared wall of 15. White walls, blue and gold read right in the engine.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=tobolsk_kremlin --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/arcades.png",
+      "medium-fi/bell-tower.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/bluff.png",
+      "medium-fi/cathedral.png",
+      "medium-fi/court.png",
+      "medium-fi/holy-gate.png",
+      "medium-fi/north-east.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "All four levels keep the same outline and colours; at a distance the arcades' and walls' windows drop out without a jump. The square brown houses inside the court belong to the synthetic setting, not to the model or the World. Two harmless marks: a hair-thin light line across the long range's roof where its two parts meet in late sun, and faint shadow streaks on the arcades' west wall at noon when the sun grazes it.",
+    "captureReportHash": "sha256:6bd43e5033917da88e9c7fd72b97f32b1bfc8431cfe25ba75e9e3a6d09939350",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=tobolsk_kremlin"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "No measured heights were found: they are fitted from six photographs at the mapped plan, about 3 percent for the main buildings and more for the small ones. The east wall is on the map but not in the 2009 aerial photograph and is drawn like the south wall. Backs of the Bishop's House, the long range and the arcades' court are evenly spaced estimates. The Governor's Palace, the Rentereya, monuments and paving are left to the map."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:10c154849941158d4cebbf28774dc8915a9d134982be5e99180ca51127a3b65e",
+    "notes": [
+      "World sheet looked at from three sides and above: the kremlin stands level on the court of the bluff, walls follow the bluff's edge, paths, lawns and the seminary buildings west of it stay clear.",
+      "The 805 m2 mapped building with a tenth of its outline under the east wall is a separate long building standing against the wall's inner side (its middle at 88 m east, 104 m south): a neighbour, so it is not claimed. In the World it reads as a building leaning on the wall, with nothing sticking through.",
+      "Preplace: 10 m of the edge on footings up to 2.4 m below the base, covered by walls that go down 4 to 11 m; 18 m2 of bare ground; no see-through spots in the closeup."
+    ]
+  }
+}

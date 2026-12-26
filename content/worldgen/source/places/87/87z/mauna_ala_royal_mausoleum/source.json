@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mauna_ala_royal_mausoleum",
+  "kind": "static-structure",
+  "title": "Royal Mausoleum (Mauna ʻAla)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mauna_ala_royal_mausoleum",
+        "output": "assets/places/87/87z/mauna_ala_royal_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ea2ea2fd53dabc58c5b0927a9687520d7965156116f798ff78e2187528e6345"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mauna_ala_royal_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

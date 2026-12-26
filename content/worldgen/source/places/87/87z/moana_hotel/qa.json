@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.moana_hotel",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:33139288e27cc3fb2e39c674286e57dc84363e4d248878b36ceaa43c7f011048",
+  "sourceHash": "sha256:96be53e40e9ff9c61ee2b56ffd7e1b5fdb8fbba0b7aa661c2374fc0b0b578626",
+  "runtimeHash": "sha256:12771fc8e697dc04ae7f6e2f7be2adeb30d65cc5333b3a7fcb1362623e2d1dc6",
+  "captureReportHash": "sha256:2f4fb9a3d865fe766abb2b9fc2d7727d709f57713a38722a0f8f3c8b5011e6ff",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-beach.png",
+      "shots/air-street.png",
+      "shots/court.png",
+      "shots/from-the-sea.png",
+      "shots/front-from-the-avenue.png",
+      "shots/front-middle.png",
+      "shots/north-west-wing.png",
+      "shots/pavilion-detail.png",
+      "shots/porte-cochere.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs of the avenue front, one of them also from its own fitted viewpoint, and with an open panorama of the street side. The porte-cochere with its white columns, the stepped roofs and little lookouts, the grey-beige boards with white trim, the arched windows and the balconies half a storey off the floors at the street ends of both wings agree. Weaker than the photographs: the 1969 tower is simplified, with a plain strip beside the balconies of its street end and all balconies rounded, and the banyan tree in the court is left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=moana_hotel --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-beach.png",
+      "medium-fi/air-street.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court.png",
+      "medium-fi/from-the-sea.png",
+      "medium-fi/front-from-the-avenue.png",
+      "medium-fi/front-middle.png",
+      "medium-fi/north-west-wing.png",
+      "medium-fi/pavilion-detail.png",
+      "medium-fi/porte-cochere.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The low white hotel in front of its slab tower reads at street, block and skyline distance under both lights. The four levels keep the same outlines and colours; at skyline level the windows of the wings merge into bands.",
+    "captureReportHash": "sha256:f9ad1355914085f177499c7048626b3f3e2bb9a40e36acadead5dacee1bfe8b5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=moana_hotel"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan and the heights of 23 m for the hotel and 65 m for the tower come from OpenStreetMap, the years 1901, 1918 and 1969 from published histories. Floors, eaves, columns and windows are estimates scaled from photographs by the mapped widths. No photograph used shows the beach ends of the wings or the north-west side of the north-west wing, so they repeat the sides that are seen, and the texts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:18082eecc30f2347b50d646912039ae5d58f1439748654f395b74e88d24cdf35",
+    "notes": [
+      "The wings, the centre, the link to the tower and the tower follow their mapped outlines, and the porte-cochere faces Kalakaua Avenue as in the photographs.",
+      "The place check reports ok: eight mapped parts cleared, about 60 square metres of cleared ground left open, no neighbour touched.",
+      "The ground is level within 0.1 m under the whole plan, and no footing shows."
+    ]
+  }
+}

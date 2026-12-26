@@ -1,0 +1,403 @@
+{
+  "id": "paphos_castle",
+  "planId": "paphos_castle",
+  "title": "Paphos Castle",
+  "assetId": "molen.worldgen.structure.paphos_castle",
+  "wikidataId": "Q2505824",
+  "category": "castle",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.4069594,
+    "latitude": 34.7536747
+  },
+  "visualBrief": "A squat fort of golden brown sandstone blocks at the end of the harbour, with a roll moulding under broken merlons, a smaller tower on its roof, spreading wall feet and a small bridge to the door.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swp/paphos_castle/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/34.75367/32.40696",
+    "https://en.wikipedia.org/wiki/Paphos_Castle",
+    "https://commons.wikimedia.org/wiki/File:Paphos_March_2013_471_(10126818234).jpg",
+    "https://commons.wikimedia.org/wiki/File:Castle_Paphos_Cyprus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castle_Paphos_Cyprus_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cyprus-Paphos-Castle-1647.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cyprus-Paphos-Castle-1112.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cyprus-Paphos-Castle-1218.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cyprus-Paphos-Castle-1724.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_pafos.jpg",
+    "https://qualla.com/paphos-castle/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped outline: 31 m along the door front and about 19 m deep; the feet of the walls reach 38 m at the back",
+      "source": "https://www.openstreetmap.org/#map=19/34.75367/32.40696"
+    },
+    {
+      "fact": "Published as about 40 by 20 m, with a roof tower of 15 by 10 m",
+      "source": "https://en.wikipedia.org/wiki/Paphos_Castle"
+    },
+    {
+      "fact": "Roll moulding 7.9 m and highest merlon 10 m above the quay, from cameras fitted to five photographs and scaled by the mapped front",
+      "source": "https://commons.wikimedia.org/wiki/File:Paphos_March_2013_471_(10126818234).jpg"
+    },
+    {
+      "fact": "Roof tower 12.9 by 7.1 m, top 12.9 m above the quay, from the same fit; less than the published size",
+      "source": "https://commons.wikimedia.org/wiki/File:Castle_Paphos_Cyprus.jpg"
+    },
+    {
+      "fact": "Door sill 0.95 m, door 2.1 m wide, bridge 2.6 m wide with a timber deck of 3 m and a stone ramp of 12 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Paphos_March_2013_471_(10126818234).jpg"
+    },
+    {
+      "fact": "Batter of the left end: from 5 m down to a knee at 2.85 m, 1.4 m out",
+      "source": "https://commons.wikimedia.org/wiki/File:Cyprus-Paphos-Castle-1647.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2.98,
+    "anchor": [
+      32.4069594,
+      34.7536747
+    ],
+    "heading": 2.266548,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving of the quay in front of the left end; walls go down 2.6 m below it, to the water seen in photographs.",
+    "bounds": [
+      32.4067482,
+      34.7534876,
+      32.4071564,
+      34.7538323
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.5,
+          9.7
+        ],
+        [
+          -17.9,
+          -0.4
+        ],
+        [
+          -19.1,
+          -0.2
+        ],
+        [
+          -20.2,
+          -8.3
+        ],
+        [
+          -0.6,
+          -10.95
+        ],
+        [
+          18.4,
+          -9.8
+        ],
+        [
+          14.75,
+          9.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped fort, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/34.75367/32.40696",
+    "notes": "Origin near the middle of the mapped outline, the front edge 9.6 m in front of it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sw/swp/paphos_castle/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "harbour",
+      "position": [
+        38,
+        3,
+        33
+      ],
+      "lookAt": [
+        -1,
+        4.5,
+        2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "left-end",
+      "position": [
+        -37,
+        1.7,
+        21
+      ],
+      "lookAt": [
+        -8,
+        4.5,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "right-end",
+      "position": [
+        50,
+        2,
+        6
+      ],
+      "lookAt": [
+        10,
+        5,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "door",
+      "position": [
+        -7,
+        1.7,
+        26
+      ],
+      "lookAt": [
+        -0.5,
+        4.5,
+        9
+      ],
+      "fov": 50
+    },
+    {
+      "name": "back",
+      "position": [
+        27,
+        2,
+        -27
+      ],
+      "lookAt": [
+        0,
+        5,
+        -6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "air",
+      "position": [
+        30,
+        30,
+        34
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Heights are fitted from photographs, about 3 percent.",
+    "The closed court inside is not modelled, because no photograph used here shows its opening; the roof is one level terrace.",
+    "The water beside the walls lies about 2.3 m under the quay; the arches of the bridge are mostly under the ground of the map and are left out.",
+    "Positions of the merlons on the back wall are read from one photograph taken at a sharp angle."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.989164352416992,
+      -2.5999999046325684,
+      -10.830936431884766
+    ],
+    "max": [
+      18.29033851623535,
+      13.300000190734863,
+      24.670000076293945
+    ]
+  },
+  "size": [
+    38.279502868652344,
+    15.900000095367432,
+    35.50093650817871
+  ],
+  "mesh": {
+    "triangles": 5260,
+    "vertices": 10472,
+    "materials": 6,
+    "bytes": 443764,
+    "sha256": "sha256:eac1ec5662371ffdb304a3f3594cf8a65a20e7028ce3054b021d21df08e71616"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

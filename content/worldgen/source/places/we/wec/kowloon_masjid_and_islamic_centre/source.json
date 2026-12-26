@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kowloon_masjid_and_islamic_centre",
+  "kind": "static-structure",
+  "title": "Kowloon Masjid and Islamic Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kowloon_masjid_and_islamic_centre",
+        "output": "assets/places/we/wec/kowloon_masjid_and_islamic_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c7f073fd3f90242c6492ce4f81db545a31be7371726275669ec58bbfedd91e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kowloon_masjid_and_islamic_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "id": "taq_kasra",
+  "planId": "taq_kasra",
+  "title": "Taq Kasra",
+  "assetId": "molen.worldgen.structure.taq_kasra",
+  "wikidataId": "Q1486703",
+  "category": "palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.580722,
+    "latitude": 33.093722
+  },
+  "visualBrief": "The brick ruin of the Sasanian palace of Ctesiphon at Salman Pak, south of Baghdad: the largest single-span vault of unreinforced brickwork in the world, open to the east, broken off toward the rear above its back wall. The tall southern wing keeps four storeys of blind arcades with half-columns and a ragged northern edge; the northern wing fell in 1888 and was rebuilt to its lowest storey in the 1980s; a buttress wall with two arched openings props the south end.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/svz/taq_kasra/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/Taq_Kasra",
+    "https://commons.wikimedia.org/wiki/File:Taki-kisra.jpg",
+    "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7919-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7940-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7989-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7914-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7945-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ctesiphon._Palais_sassanide._(Fa%C3%A7ade,_coupe_et_plan.)_(NYPL_b12482496-1542935).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ctesiphon_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arch_of_Ctesiphon_assessment_DVIDS221914.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the hall, its walls, both wings and the buttress wall",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Hall about 25.5 m wide and 48 m long, vault about 1 m thick at the crown and 7 m thick at its foot; north wing lost in 1888, partly rebuilt in the 1980s",
+      "source": "https://en.wikipedia.org/wiki/Taq_Kasra"
+    },
+    {
+      "fact": "Heights of the storeys, wings, vault and back wall as they stand, scaled from frontal photographs against the mapped width of 90 m",
+      "source": "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7945-2.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 35,
+    "anchor": [
+      44.580722,
+      33.093722
+    ],
+    "heading": 1.570796,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      44.5804647,
+      33.0933027,
+      44.5812796,
+      33.0941539
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -46.6,
+          20.8
+        ],
+        [
+          -18.3,
+          20.8
+        ],
+        [
+          -18.3,
+          -24
+        ],
+        [
+          19.7,
+          -24
+        ],
+        [
+          19.7,
+          21.8
+        ],
+        [
+          48,
+          21.8
+        ],
+        [
+          48,
+          38.4
+        ],
+        [
+          -34.4,
+          38.4
+        ],
+        [
+          -34.4,
+          52
+        ],
+        [
+          -46.6,
+          52
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "The anchor is the middle of the hall, +Z runs east out of its open front. Y = 0 is the ground at 35 m, graded level in terrain/site-grades.json (the elevation model has a 7 m bump over the ruin)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sv/svz/taq_kasra/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "core": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "core": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "core": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "core": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-east",
+      "position": [
+        14,
+        22,
+        118
+      ],
+      "lookAt": [
+        0,
+        14,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-wing",
+      "position": [
+        -8,
+        9,
+        78
+      ],
+      "lookAt": [
+        -28,
+        14,
+        34
+      ],
+      "fov": 48
+    },
+    {
+      "name": "hall",
+      "position": [
+        2,
+        3,
+        62
+      ],
+      "lookAt": [
+        0.7,
+        15,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "from-the-northwest",
+      "position": [
+        70,
+        38,
+        -70
+      ],
+      "lookAt": [
+        0,
+        12,
+        8
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The published height of 37 m does not fit photographs scaled on the mapped plan (about 30 m above today's ground); the model puts the crown at 33.4 m, between the two.",
+    "The backs of the wings are plain; no open picture shows them clearly.",
+    "The blue scaffolding under the vault and the concrete barriers of 2022 are left out.",
+    "The shape of the vault's broken rear edge follows photographs from the front only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.599998474121094,
+      -1.6299999952316284,
+      -22
+    ],
+    "max": [
+      45.900001525878906,
+      33.400001525878906,
+      49.900001525878906
+    ]
+  },
+  "size": [
+    90.5,
+    35.030001521110535,
+    71.9000015258789
+  ],
+  "mesh": {
+    "triangles": 5181,
+    "vertices": 10375,
+    "materials": 4,
+    "bytes": 438448,
+    "sha256": "sha256:0cc019dd30ce23767e6966cd5e94f1b72ba2354eb4aa3cbb848d8b235757428d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

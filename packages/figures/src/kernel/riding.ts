@@ -1,6 +1,11 @@
 /** Shared by the kernel, mirrored figure kind and Earth avatar renderer. No host state. */
 import { dmath as m, type Vec3 } from '@bendyline/molen-kernel/determinism';
-import type { SeatData, VehicleStateData } from '@bendyline/molen-kernel/vehicles';
+import {
+  RUNNER_ACROSS_ANGLE,
+  type SeatData,
+  strokeBend,
+  type VehicleStateData,
+} from '@bendyline/molen-kernel/vehicles';
 import type { AircraftData, AircraftStateData, VehicleData } from '@bendyline/molen-schema';
 import type { PoseEvalOptions } from './pose';
 
@@ -71,6 +76,11 @@ function paddleFoot(phase: number, x: number, hips: number): Vec3 {
  * The rider's posture and hand/foot targets for the driver of a handlebar-steered vehicle: a
  * cycle (seated, standing or sideways, see `CycleSpec.stance`) or a non-leaning vehicle with
  * `spec.handlebar`. Undefined for every other vehicle and seat.
+ *
+ * On runners the body follows what the rider is doing with them: hands on the poles wherever
+ * `vehicleState.poles` carries them, folding over a double push, sunk into a turn round a planted
+ * pole (a boarder's hand down on the snow), and legs swung with the skis or board thrown across
+ * the way.
  */
 export function cycleRiderPose(
   vehicle: VehicleData | undefined,
@@ -90,16 +100,41 @@ export function cycleRiderPose(
   const pivot = contacts.handlebarPivot;
   // A sideways rider has no bars to turn: the hands stay where the board carries them.
   const steer = stance === 'sideways' ? 0 : -(state?.steer ?? 0);
-  const hands = contacts.grips.map((p): Vec3 => {
-    const x = p[0] - pivot[0],
-      z = p[2] - pivot[2];
+  const carried = state?.poles;
+  const hands = contacts.grips.map((p, i): Vec3 => {
+    const reach = i === 0 ? carried?.left.reach : carried?.right.reach;
+    const x = p[0] + (reach?.[0] ?? 0) - pivot[0],
+      z = p[2] + (reach?.[2] ?? 0) - pivot[2];
     return relative([
       pivot[0] + x * m.cos(steer) + z * m.sin(steer),
-      p[1],
+      p[1] + (reach?.[1] ?? 0),
       pivot[2] - x * m.sin(steer) + z * m.cos(steer),
     ]);
   });
-  const feet = contacts.footrests.map(relative);
+  // Thrown across the way, the runners and the boots on them turn about the vehicle's middle.
+  const thrown = -(state?.across ?? 0) * RUNNER_ACROSS_ANGLE;
+  const swung = (p: Vec3): Vec3 =>
+    thrown === 0
+      ? p
+      : [
+          p[0] * m.cos(thrown) + p[2] * m.sin(thrown),
+          p[1],
+          p[2] * m.cos(thrown) - p[0] * m.sin(thrown),
+        ];
+  const feet = contacts.footrests.map((p) => relative(swung(p)));
+  const plant = state?.plant ?? 0;
+  if (stance === 'sideways') {
+    // Their free hands go round with their body, and one goes down to the snow inside the turn:
+    // the trailing hand in front of them on their toes, the leading one behind on their heels.
+    for (const [i, hand] of hands.entries()) hands[i] = swung(hand);
+    const down = hands[plant > 0 ? 1 : 0];
+    if (plant !== 0 && down !== undefined) {
+      const inside = plant > 0 ? -1 : 1;
+      const w = m.smoothstep(m.abs(plant));
+      down[0] += (inside * 0.55 - down[0]) * w;
+      down[1] += (-0.5 - down[1]) * w;
+    }
+  }
   const pedals = cycle?.pedals;
   if (pedals !== undefined) {
     const angle = state?.pedalAngle ?? 0;
@@ -122,17 +157,23 @@ export function cycleRiderPose(
     const [lead, deck] = rear === 1 ? [left, right] : [right, left];
     const ground = pushFoot((state?.pedalAngle ?? 0) / m.TAU, -1, lead[2] - 0.05, lead[2] - 0.75);
     const lift = 0.5 * push * (1 - push);
-    feet[rear] = relative([
-      deck[0] + (ground[0] - deck[0]) * push,
-      deck[1] + (ground[1] - deck[1]) * push + lift,
-      deck[2] + (ground[2] - deck[2]) * push,
-    ]);
+    feet[rear] = relative(
+      swung([
+        deck[0] + (ground[0] - deck[0]) * push,
+        deck[1] + (ground[1] - deck[1]) * push + lift,
+        deck[2] + (ground[2] - deck[2]) * push,
+      ]),
+    );
   }
   // Walking it backward (`cycle.paddle`): the feet leave the pedals or footrests for the ground
   // out beside the machine and step it back, half a step apart. A seated rider walks with both
   // feet; a standing or sideways rider keeps the front foot on the deck and walks with the rear
   // one, a sideways rider turning forward to do it, as to push off.
-  const paddle = cycle?.paddle !== undefined ? m.clamp(state?.paddle ?? 0, 0, 1) : 0;
+  // A skier's boots stay in the bindings: they push off the poles instead (`poles`).
+  const paddle =
+    cycle?.paddle !== undefined && spec?.runners?.flat !== true
+      ? m.clamp(state?.paddle ?? 0, 0, 1)
+      : 0;
   if (paddle > 0) {
     const [left, right] = contacts.footrests;
     const walkers = stance === 'seated' ? [0, 1] : [left[2] >= right[2] ? 1 : 0];
@@ -191,13 +232,29 @@ export function cycleRiderPose(
       }
     }
   }
+  // Folded over the poles in a push, and down into the knees for it, for a turn round a planted
+  // pole and to throw the runners across.
+  const bend = stance === 'standing' ? strokeBend(state?.stroke ?? 0) : 0;
+  const backing = spec?.runners?.flat === true ? m.clamp(state?.paddle ?? 0, 0, 1) : 0;
+  const crouch = m.max(
+    0.55 * bend,
+    m.max(
+      (stance === 'sideways' ? 1 : 0.8) * m.abs(plant),
+      m.max(0.7 * m.abs(state?.across ?? 0), 0.5 * backing),
+    ),
+  );
+  // A boarder folds down toward their toes for a turn to the right, and sits back for one left.
+  const over = stance === 'sideways' ? (plant > 0 ? 0.65 : -0.2) : 0.12;
   return {
-    lean: contacts.riderLean + m.abs(steer) * 0.2,
+    lean:
+      contacts.riderLean + m.abs(steer) * 0.2 + 0.5 * bend + over * m.abs(plant) + 0.25 * backing,
     turn: steer,
     ik: { 'hand.l': hands[0], 'hand.r': hands[1], 'foot.l': feet[0], 'foot.r': feet[1] },
     ...(stance !== 'seated' ? { stance } : {}),
     ...(turned > 0 ? { push: turned } : {}),
     ...(level !== 0 ? { level } : {}),
+    ...(crouch > 0 ? { crouch } : {}),
+    ...(thrown !== 0 ? { across: thrown } : {}),
     ...(reach.length > 0 ? { reach } : {}),
     ...(paddle > 0 && stance === 'seated' ? { afoot: paddle } : {}),
   };
