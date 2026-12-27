@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.desamparados_station_lima",
+  "kind": "static-structure",
+  "title": "Desamparados Station, Lima",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.desamparados_station_lima",
+        "output": "assets/places/6m/6mc/desamparados_station_lima/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10d98b39459d856627b20c8de796209d81c6b9236f4db24c8aa93b94ae93679f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "desamparados_station_lima",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

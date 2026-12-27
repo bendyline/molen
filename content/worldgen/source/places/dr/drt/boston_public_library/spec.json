@@ -1,0 +1,335 @@
+{
+  "id": "boston_public_library",
+  "planId": "boston_public_library",
+  "title": "Boston Public Library",
+  "assetId": "molen.worldgen.structure.boston_public_library",
+  "wikidataId": "Q894583",
+  "category": "library",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.0778457,
+    "latitude": 42.3494436
+  },
+  "visualBrief": "The Central Library on Copley Square. McKim, Mead & White's Renaissance palazzo of 1895 in pale pink-grey granite: a plain ground storey with three arched iron-gated doors between Bela Pratt's seated bronzes Art and Science and four spiky iron lantern brackets, a key-pattern belt course, thirteen deep splayed arches on the front and eleven on each flank with tablets of names below them, roundels and a carved inscription above, a heavy cornice with green copper cresting and a hipped brown tile roof with two iron masts. Inside, a buff-brick courtyard with a white marble arcade on three sides, the staircase block and a square pool. Behind, joined by a low link, Philip Johnson's extension of 1972 in the same granite at the same eaves: three giant bays a side with slab piers, glazed ground floor, lunette window and slot under a deep parapet, dark sloped roof edges round a white deck with roof lights.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/drt/boston_public_library/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Boston_Public_Library,_McKim_Building_(2019).jpg",
+    "https://commons.wikimedia.org/wiki/File:Boston_(2019)_-_274.jpg",
+    "https://commons.wikimedia.org/wiki/File:Copley_Square,_Boston_MA_(50986788232).jpg",
+    "https://commons.wikimedia.org/wiki/File:Renaissance_Revival_-_Boston,_MA_-_Boston_Public_Library_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:2007-0925-Boston-JohnHancockTower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Copley_Square_(18706873479)_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Courtyard_at_the_Boston_Public_Library.jpg",
+    "https://commons.wikimedia.org/wiki/File:Johnson_building_bpl.jpg",
+    "https://commons.wikimedia.org/wiki/File:2017_Boston_Public_Library_Johnson_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Boston_Public_Library_1_2019-11-20.jpg",
+    "https://en.wikipedia.org/wiki/Boston_Public_Library,_McKim_Building"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: McKim building 69.6 m on Copley Square by 69 m, court 42.8 x 30.5 m with the staircase standing 8 m into it; extension 70.3 x 69 m; link 60 x 9 m; roofs 24 m, link 18 m",
+      "source": "footprint.json (OpenStreetMap building 52776558197003 and its parts)"
+    },
+    {
+      "fact": "Heights above the terrace: belt course 7.2-8.3 m, arches 10.5-15.6 m at 4.78 m centres, cornice 17.9-19.3 m, cresting to 20.4 m; ground windows 1.2 x 2.2 m; doors 3.0 x 5.9 m",
+      "source": "Commons, Boston Public Library, McKim Building (2019).jpg, a square-on view scaled by the mapped front"
+    },
+    {
+      "fact": "McKim building opened 1895; Johnson building opened 1972, held to the same height and the same Milford granite",
+      "source": "https://en.wikipedia.org/wiki/Boston_Public_Library,_McKim_Building"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.1,
+    "anchor": [
+      -71.0778457,
+      42.3494436
+    ],
+    "heading": 1.913608,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -71.0792977,
+      42.3487802,
+      -71.0772297,
+      42.3498681
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -37.7,
+          -113.7
+        ],
+        [
+          36.8,
+          -113.7
+        ],
+        [
+          36.8,
+          -43
+        ],
+        [
+          37.2,
+          -36
+        ],
+        [
+          37.2,
+          36.1
+        ],
+        [
+          34.2,
+          36.1
+        ],
+        [
+          34.2,
+          41.6
+        ],
+        [
+          -34.2,
+          41.6
+        ],
+        [
+          -34.2,
+          36.1
+        ],
+        [
+          -37.4,
+          36.1
+        ],
+        [
+          -37.7,
+          -40
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/63755",
+    "notes": "The middle of the McKim building stands at the anchor, +Z faces Copley Square. Plan and roof lines from the mapped parts (footprint.json). The block falls less than a metre from Exeter Street to Dartmouth Street, so the ground is left as it is. The front terrace and steps belong to the model; the subway kiosk on Boylston Street stays the map's."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/drt/boston_public_library/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "copley-square-front",
+      "position": [
+        30,
+        14,
+        105
+      ],
+      "lookAt": [
+        0,
+        11,
+        30
+      ],
+      "fov": 48
+    },
+    {
+      "name": "northeast-air",
+      "position": [
+        115,
+        80,
+        95
+      ],
+      "lookAt": [
+        0,
+        8,
+        -30
+      ],
+      "fov": 45
+    },
+    {
+      "name": "exeter-street-johnson",
+      "position": [
+        85,
+        30,
+        -175
+      ],
+      "lookAt": [
+        0,
+        8,
+        -70
+      ],
+      "fov": 45
+    },
+    {
+      "name": "courtyard-from-west",
+      "position": [
+        6,
+        52,
+        -62
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Heights are read from one square-on photograph and agree with the mapped 24 m roof; the spacing of the flank arches is taken from the front, eleven to a side.",
+    "The mapped plan leans about one degree; the model is square. The back wall of the McKim building and the south side of the extension are simplified: no open photograph of them was found.",
+    "The three-by-two window groups low on the Blagden Street side are drawn as single windows. Tablets of names are plain panels, the inscription is a row of strokes, the seals are plain discs and supporters.",
+    "The court's planting is schematic; the figure in the pool stands for the copy of MacMonnies' Bacchante of 1893.",
+    "Pratt's bronzes of 1912 are simple seated figures. Flags and their poles are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.220001220703125,
+      -1.2000000476837158,
+      -112.04000091552734
+    ],
+    "max": [
+      36.220001220703125,
+      30.200000762939453,
+      41.20000076293945
+    ]
+  },
+  "size": [
+    72.44000244140625,
+    31.40000081062317,
+    153.2400016784668
+  ],
+  "mesh": {
+    "triangles": 42651,
+    "vertices": 82349,
+    "materials": 4,
+    "bytes": 3479192,
+    "sha256": "sha256:b82d8709ec5cad1cb0529e3e4d1cfe151a808d7e349136693835a69429267cb6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.freer_gallery_of_art",
+  "kind": "static-structure",
+  "title": "Freer Gallery of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.freer_gallery_of_art",
+        "output": "assets/places/dq/dqc/freer_gallery_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a505a39c03dee058b1a65537c1b03948bd636f62e0033beb53972c13f6a6cb27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "freer_gallery_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

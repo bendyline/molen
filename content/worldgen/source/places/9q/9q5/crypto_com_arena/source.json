@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.crypto_com_arena",
+  "kind": "static-structure",
+  "title": "Crypto.com Arena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.crypto_com_arena",
+        "output": "assets/places/9q/9q5/crypto_com_arena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6268e2a0920b0321322c97a3161557e629a9b381dfe2ed7daa8c92fed3721e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "crypto_com_arena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

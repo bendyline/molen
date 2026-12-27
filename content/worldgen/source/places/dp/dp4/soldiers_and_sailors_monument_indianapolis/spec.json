@@ -1,0 +1,377 @@
+{
+  "id": "soldiers_and_sailors_monument_indianapolis",
+  "planId": "soldiers_and_sailors_monument_indianapolis",
+  "title": "Soldiers' and Sailors' Monument, Indianapolis",
+  "assetId": "molen.worldgen.structure.soldiers_and_sailors_monument_indianapolis",
+  "wikidataId": "Q1748884",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.15804,
+    "latitude": 39.768518
+  },
+  "visualBrief": "Indiana's Silent Victors (Bruno Schmitz, 1888-1902), an obelisk of Indiana limestone in the middle of Monument Circle: a battered, rusticated base with tablets north and south and groups of War and Peace east and west, bronze bands for the army, the navy and the dates 1861 and 1865, a glazed lookout and a bronze Victory with torch and sword. It stands on a round terrace with bowed stairs, cascades and pools to east and west and four bronze candelabra.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dp4/soldiers_and_sailors_monument_indianapolis/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Indianapolis-indiana-soldiers-sailors-monument.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monument_Circle,_Indianapolis,_Indiana,_USA.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monumento_a_los_soldados_y_marineros,_Indianápolis,_Estados_Unidos,_2012-10-22,_DD_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monumento_a_los_soldados_y_marineros,_Indianápolis,_Estados_Unidos,_2012-10-22,_DD_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotel_English_and_Soldiers'_and_Sailors'_Monument,_Indianapolis,_1904.jpg",
+    "https://commons.wikimedia.org/wiki/File:Soldiers'_and_Sailors'_Monument_-_April_2016_-_Todd_Fowler_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:IndySoldiersandSailers_07.JPG",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Soldiers%27_and_Sailors%27_Monument_(Indianapolis)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the lawn: terrace 3.8 m, base cornice 22.3 m, navy band 34.4 m, capital 68.4 m, foot of Victory's globe 72 m, torch 84.2 m; pools 2.2 m below the lawn",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/"
+    },
+    {
+      "fact": "Plan: base 14.6 m square, terrace 31.6 m across, candelabra 22.9 m apart east to west and 43.9 m north to south, pools to 43 m from the axis",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/"
+    },
+    {
+      "fact": "284 ft 6 in tall over the street; Victory 38 ft",
+      "source": "https://en.wikipedia.org/wiki/Soldiers%27_and_Sailors%27_Monument_(Indianapolis)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 219.3,
+    "anchor": [
+      -86.15804,
+      39.768518
+    ],
+    "heading": -0.022689,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -86.158204,
+      39.7682634,
+      -86.1575362,
+      39.7687726
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.4,
+          -28
+        ],
+        [
+          13.4,
+          -28
+        ],
+        [
+          13.4,
+          28
+        ],
+        [
+          -13.4,
+          28
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          12,
+          -12.75
+        ],
+        [
+          41.5,
+          -12.75
+        ],
+        [
+          42.45,
+          -8.5
+        ],
+        [
+          43.05,
+          -3
+        ],
+        [
+          43.05,
+          3
+        ],
+        [
+          42.45,
+          8.5
+        ],
+        [
+          41.5,
+          12.75
+        ],
+        [
+          12,
+          12.75
+        ]
+      ],
+      "additionalOutlines": [
+        [
+          [
+            -12,
+            12.75
+          ],
+          [
+            -41.5,
+            12.75
+          ],
+          [
+            -42.45,
+            8.5
+          ],
+          [
+            -43.05,
+            3
+          ],
+          [
+            -43.05,
+            -3
+          ],
+          [
+            -42.45,
+            -8.5
+          ],
+          [
+            -41.5,
+            -12.75
+          ],
+          [
+            -12,
+            -12.75
+          ]
+        ]
+      ],
+      "basis": "The two fountain pools, whose water lies 2.2 m under the lawn; rims and basins are modelled."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the mapped monument and its parts; graded to the lawn round the terrace, the two pools open through the ground."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dp4/soldiers_and_sailors_monument_indianapolis/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "bronze": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.5
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south",
+      "position": [
+        14,
+        5,
+        62
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "east-cascade",
+      "position": [
+        52,
+        14,
+        26
+      ],
+      "lookAt": [
+        4,
+        18,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "base",
+      "position": [
+        19,
+        8,
+        27
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "lookout-and-victory",
+      "position": [
+        14,
+        74,
+        22
+      ],
+      "lookAt": [
+        0,
+        70,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The groups, guards and bronze trophies are simple figures and shapes in the poses and places of the originals.",
+    "The four portrait statues round the circle, the smaller candelabra, the outer ring of steps and the paving are left out.",
+    "The tablets carry bands in place of their text. The pools show still water; the falls are painted sheets."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.7010612487793,
+      -3,
+      -30.5
+    ],
+    "max": [
+      43.7010612487793,
+      84.24199676513672,
+      30.5
+    ]
+  },
+  "size": [
+    87.4021224975586,
+    87.24199676513672,
+    61
+  ],
+  "mesh": {
+    "triangles": 30718,
+    "vertices": 58860,
+    "materials": 4,
+    "bytes": 2490384,
+    "sha256": "sha256:07d092fd3d4534402cb9eb30b3147561bf6caefff7b7788b1c7ca5d7b9b20851"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

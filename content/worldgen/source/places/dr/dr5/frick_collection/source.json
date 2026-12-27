@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.frick_collection",
+  "kind": "static-structure",
+  "title": "Frick Collection",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.frick_collection",
+        "output": "assets/places/dr/dr5/frick_collection/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bde5d719d856f78e36343695b516734b8b49fe8e21f0f634cf5fb10a73fc8910"
+      }
+    ],
+    "generators": [
+      {
+        "id": "frick_collection",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

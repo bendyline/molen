@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bonampak_acropolis",
+  "kind": "static-structure",
+  "title": "Bonampak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bonampak_acropolis",
+        "output": "assets/places/9f/9fz/bonampak_acropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96283be871daffbae3d52ab0715914c548d11caeea93cf36af75ed0df943f5a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bonampak_acropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.slater_mill",
+  "kind": "static-structure",
+  "title": "Slater Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.slater_mill",
+        "output": "assets/places/dr/drm/slater_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4981baebed1a6c1a0c55b893e1ea19ca8a981533b78ce3741127080ba29f398f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "slater_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/c2b.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/c2b.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/c2b.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/c2b.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-123.121079,49.283752 --radius=70 --features=35184511660386 --anchor=-123.121079,49.283752 --heading=135.3"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [-123.121079, 49.283752],
+  "heading": 2.36143,
+  "headingBasis": "135.3 deg counterclockwise from east",
+  "groundAtAnchor": 34.17,
+  "groundRelative": {
+    "min": -0.71,
+    "max": 1.21
+  },
+  "features": [
+    {
+      "id": "35184511660386",
+      "kind": "building",
+      "height": 15,
+      "pieces": [
+        {
+          "tile": "15/5177/11213",
+          "crossesTileEdge": false,
+          "outline": [
+            [38.19, -20.87],
+            [39.27, 36.43],
+            [-18.72, 37.37],
+            [-38.96, 37.12],
+            [-39.35, -20.03],
+            [-31.64, -20.27],
+            [-31.82, -37.62],
+            [13.91, -38.49],
+            [13.93, -43.17],
+            [38.72, -43.59],
+            [38.94, -31.47],
+            [27.78, -31.39],
+            [27.86, -20.78],
+            [38.19, -20.87]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            0.41, 0.87, 0.45, -0.08, -0.15, -0.26, -0.71, 1.19, 1.21, 1.11, 0.87, 1.11, 0.65, 0.41
+          ]
+        }
+      ]
+    }
+  ]
+}

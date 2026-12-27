@@ -1,0 +1,391 @@
+{
+  "id": "fox_theatre",
+  "planId": "fox_theatre",
+  "title": "Fox Theatre (Atlanta)",
+  "assetId": "molen.worldgen.structure.fox_theatre",
+  "wikidataId": "Q1440190",
+  "category": "theatre",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.385505,
+    "latitude": 33.77239
+  },
+  "visualBrief": "The Fox Theatre on Peachtree Street and Ponce de Leon Avenue in Atlanta, begun as the Yaarab Temple of the Shriners and opened as a movie palace in 1929. Cream and buff brick in level bands. On the avenue the temple's entrance: two square towers with copper domes, a great pointed arch over a stone screen of horseshoe arches and a balcony, a crested parapet and a large onion dome in a brown and turquoise lattice. West of it a stair wall climbs in steps along the auditorium, which has a corbel table, a scalloped crest and a slate roof, to a corner tower with a tall minaret. Low shop fronts turn the corner to Peachtree Street, where a red marquee and the upright FOX sign hang before a crenellated gate between two small minarets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dn5/fox_theatre/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ga_m_3308413_se_16_030_20251011",
+    "https://commons.wikimedia.org/wiki/File:Side_and_elevated_view_of_Fabulous_Fox_Threater.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fox_Theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Fox_Theatre_(8215240071).jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlanta_-_generic_24.JPG",
+    "https://commons.wikimedia.org/wiki/File:VIEW_OF_THEATER_BUILDING_-_Fox_Theater,_Ponce_de_Leon_Avenue_and_East_Peachtree_Street,_Atlanta,_Fulton_County,_GA_HABS_GA,61-ATLA,2-1.tif",
+    "https://commons.wikimedia.org/wiki/File:Fox_Theatre,_Atlanta_(2024)-104A8449.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vertical_panorama_of_Bank_of_America_Plaza_with_the_Fox_Theatre_in_the_foreground,_Midtown_Atlanta.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Fox_Theatre_(8215231079).jpg",
+    "https://en.wikipedia.org/wiki/Fox_Theatre_(Atlanta)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 110 x 65 m with its parts: auditorium and stage 20 m, ballroom 17 m, shops 8 m high; onion dome 10 m and side domes 5.5 m across (35184580444278, 35184580444511 and nine parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1927-1929, opened 25 December 1929; auditorium of 4,665 seats; Moorish and Egyptian styles; 660 Peachtree Street",
+      "source": "https://en.wikipedia.org/wiki/Fox_Theatre_(Atlanta)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 311.6,
+    "anchor": [
+      -84.385505,
+      33.77239
+    ],
+    "heading": -0.071558,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -84.3862098,
+      33.7723223,
+      -84.3849324,
+      33.7729231
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -65.3,
+          -53.7
+        ],
+        [
+          -49.4,
+          -53.7
+        ],
+        [
+          -49.4,
+          -49
+        ],
+        [
+          -25,
+          -49
+        ],
+        [
+          -25,
+          -57.6
+        ],
+        [
+          23.3,
+          -57.6
+        ],
+        [
+          23.3,
+          -58.2
+        ],
+        [
+          47.4,
+          -58.2
+        ],
+        [
+          47.4,
+          -39.4
+        ],
+        [
+          50.3,
+          -39.4
+        ],
+        [
+          50.3,
+          -24
+        ],
+        [
+          47.2,
+          -24
+        ],
+        [
+          47.2,
+          3.3
+        ],
+        [
+          13.2,
+          6
+        ],
+        [
+          13.2,
+          6.6
+        ],
+        [
+          -12,
+          8.3
+        ],
+        [
+          -17,
+          8.3
+        ],
+        [
+          -49,
+          9.6
+        ],
+        [
+          -64.7,
+          9.6
+        ],
+        [
+          -64.7,
+          -42
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Mapped outline of the theatre, its shops and the marquee over the Peachtree Street pavement"
+    },
+    "source": "https://www.openstreetmap.org/#map=18/33.7724/-84.3855",
+    "notes": "The anchor is the onion dome's axis and the heading follows the auditorium's walls. The ground is 311.5-312.4 m along the shops and falls to 307.3 m at the west end, where the walls go down to -6 m; nothing is graded. The marquee and the sign reach 3.3 m over the pavement."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dn/dn5/fox_theatre/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "avenue-front",
+      "position": [
+        -10,
+        12,
+        62
+      ],
+      "lookAt": [
+        2,
+        10,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "peachtree",
+      "position": [
+        92,
+        9,
+        -62
+      ],
+      "lookAt": [
+        42,
+        9,
+        -28
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-west",
+      "position": [
+        -95,
+        45,
+        75
+      ],
+      "lookAt": [
+        -15,
+        10,
+        -10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-east",
+      "position": [
+        95,
+        50,
+        75
+      ],
+      "lookAt": [
+        15,
+        8,
+        -15
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are read from photographs scaled by mapped widths: the towers within about 0.5 m, the auditorium, west tower and minaret within about 1.5 m.",
+    "The north and west sides are not seen in the photographs: they are drawn plain, in the same brick bands, without their doors and windows.",
+    "Ponce de Leon Avenue falls about 5 m to the west in reality and 2 m in the World's ground, so the doors along the stair wall stand higher than they do.",
+    "Carved stone, tile panels, ironwork and the light bulbs of the signs are plain shapes; the marquee's screens are dark and carry no text; flags are plain.",
+    "Colors are estimated from photographs in sun and shade."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -64.19999694824219,
+      -6,
+      -56.810001373291016
+    ],
+    "max": [
+      49.72999954223633,
+      39.400001525878906,
+      9
+    ]
+  },
+  "size": [
+    113.92999649047852,
+    45.400001525878906,
+    65.81000137329102
+  ],
+  "mesh": {
+    "triangles": 26327,
+    "vertices": 56587,
+    "materials": 5,
+    "bytes": 2356276,
+    "sha256": "sha256:271f7864998e1ec4f1404bdfb6b09f7396e72d6a16af45092614f2deb7435123"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

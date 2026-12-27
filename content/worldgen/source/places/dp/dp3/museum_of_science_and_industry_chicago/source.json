@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_science_and_industry_chicago",
+  "kind": "static-structure",
+  "title": "Museum of Science and Industry (Chicago)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_science_and_industry_chicago",
+        "output": "assets/places/dp/dp3/museum_of_science_and_industry_chicago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6380ef61e5e6628068016b6caaeb6a5703c8ee84a88ec63072e2135c219e6114"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_science_and_industry_chicago",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "id": "bonampak_acropolis",
+  "planId": "bonampak_acropolis",
+  "title": "Bonampak",
+  "assetId": "molen.worldgen.structure.bonampak_acropolis",
+  "wikidataId": "Q605455",
+  "category": "archaeological_site",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -91.0649062,
+    "latitude": 16.703729
+  },
+  "visualBrief": "The Acropolis of the Classic Maya town of Bonampak in Chiapas (its murals date from about 790), built against a forested hill over its plaza: broad flights of steps from the lawn past two sheltered steles to the first terrace, the white Structure 3 on the left, on the right above seven tall grass-grown tiers the building of the murals with its three doors under a modern flat shelter, the worn upper stair and the row of small temples on top; in the plaza the great Stele 1 under its roof and two low ruins.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9f/9fz/bonampak_acropolis/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:The_Grand_Plaza_and_Acropolis_with_the_Temple_of_the_Murals_on_the_right_..._(49533802497).jpg",
+    "https://commons.wikimedia.org/wiki/File:VISTA_GENERAL_DE_LA_ACROPOLIS_DE_BONAMPAK.jpg",
+    "https://commons.wikimedia.org/wiki/File:La_Acrópolis_de_Bonampak.jpg",
+    "https://commons.wikimedia.org/wiki/File:From_left_to_right_Structures_6_to_4_..._(49533620736).jpg",
+    "https://commons.wikimedia.org/wiki/File:Structure_N°_3_..._(49533819162).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bonampak_-_panoramio_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mexico-2295_-_Bonampak_(2213859451).jpg",
+    "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/333073284",
+    "https://en.wikipedia.org/wiki/Bonampak"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outline of the Acropolis 90 by 45 m, of the building of the murals, the stair, Structure 3, Buildings 15 and 16 and the plaza",
+      "source": "https://www.openstreetmap.org/way/333073284"
+    },
+    {
+      "fact": "Structure 1, the building of the murals: 16 m long, 4 m deep and 7 m high",
+      "source": "https://en.wikipedia.org/wiki/Bonampak"
+    },
+    {
+      "fact": "Position of the bright masonry on 10 m pixels",
+      "source": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 294,
+    "anchor": [
+      -91.0649062,
+      16.703729
+    ],
+    "heading": 2.455678,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -91.0655094,
+      16.7029635,
+      -91.0639525,
+      16.7046874
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -61,
+          -60
+        ],
+        [
+          34,
+          -60
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          30,
+          14
+        ],
+        [
+          42,
+          48
+        ],
+        [
+          44,
+          100
+        ],
+        [
+          24,
+          118
+        ],
+        [
+          -12,
+          121
+        ],
+        [
+          -34,
+          119
+        ],
+        [
+          -38,
+          96
+        ],
+        [
+          -59,
+          88
+        ],
+        [
+          -62,
+          0
+        ]
+      ],
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/333073284",
+    "notes": "Y = 0 is the plaza at 294 m; the hill rises behind the masonry (terrain/site-grades.json). The outline clears the Acropolis and the plaza, the forest round them stays."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9f/9fz/bonampak_acropolis/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "sheet": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "sheet": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "sheet": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "sheet": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -10,
+        9,
+        62
+      ],
+      "lookAt": [
+        -12,
+        9,
+        -24
+      ],
+      "fov": 54
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        52,
+        44,
+        38
+      ],
+      "lookAt": [
+        -12,
+        7,
+        -28
+      ],
+      "fov": 50
+    },
+    {
+      "name": "murals-building",
+      "position": [
+        14,
+        20,
+        4
+      ],
+      "lookAt": [
+        2,
+        13,
+        -32
+      ],
+      "fov": 50
+    },
+    {
+      "name": "temples",
+      "position": [
+        -24,
+        30,
+        -16
+      ],
+      "lookAt": [
+        -24,
+        22,
+        -52
+      ],
+      "fov": 55
+    },
+    {
+      "name": "across-the-plaza",
+      "position": [
+        10,
+        16,
+        140
+      ],
+      "lookAt": [
+        -10,
+        6,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights of the terraces (3.4, 10 and 21 m) are read from photographs against the published size of Structure 1; no measured section was used.",
+    "The plan of the upper level is estimated: five of the small temples are drawn, two more ruinous ones on the left are left out.",
+    "The murals themselves are inside and not shown; the steles are plain slabs without their reliefs.",
+    "The hill behind keeps its forest and is shaped to meet the masonry; the large trees standing on the lawn are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -57.64799880981445,
+      -4,
+      -58
+    ],
+    "max": [
+      31.095972061157227,
+      27.100000381469727,
+      114.78672790527344
+    ]
+  },
+  "size": [
+    88.74397087097168,
+    31.100000381469727,
+    172.78672790527344
+  ],
+  "mesh": {
+    "triangles": 9162,
+    "vertices": 18586,
+    "materials": 5,
+    "bytes": 782076,
+    "sha256": "sha256:96283be871daffbae3d52ab0715914c548d11caeea93cf36af75ed0df943f5a1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_point_national_historic_site",
+  "kind": "static-structure",
+  "title": "Fort Point National Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_point_national_historic_site",
+        "output": "assets/places/9q/9q8/fort_point_national_historic_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6585e83260d7313a59a6b7a76bcd494cc3e113019f36b6b8b0628cfc4d43e09e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_point_national_historic_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

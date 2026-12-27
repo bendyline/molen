@@ -1,0 +1,388 @@
+{
+  "id": "gunston_hall",
+  "planId": "gunston_hall",
+  "title": "Gunston Hall",
+  "assetId": "molen.worldgen.structure.gunston_hall",
+  "wikidataId": "Q1554859",
+  "category": "historic house museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.1601797,
+    "latitude": 38.6640709
+  },
+  "visualBrief": "The plantation house of George Mason, author of the Virginia Declaration of Rights, built from 1755 to 1759 above the Potomac on land worked by enslaved people. A small brick house of one and a half storeys with pale stone quoins, a steep roof with five dormers on each side and paired chimneys at both ends; a pedimented porch on four columns faces the drive, and a half-octagonal porch with pointed ogee arches faces the garden.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/gunston_hall/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Gunston_Hall_VA_2014_02_02_22.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gunston_Hall_VA_2014_02_02_45.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gunston_Hall_VA_2014_02_02_19.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gunston_Hall_from_Garden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gunston_Hall_-_North_Front.jpg",
+    "https://commons.wikimedia.org/wiki/File:DETAIL_OF_SOUTH_PORCH_FROM_SOUTHEAST_-_Gunston_Hall,_10709_Gunston_Road,_Lorton,_Fairfax_County,_VA_HABS_VA,30-LORT,1-30.tif",
+    "https://commons.wikimedia.org/wiki/File:EAST_SIDE_OF_HOUSE_-_Gunston_Hall,_10709_Gunston_Road,_Lorton,_Fairfax_County,_VA_HABS_VA,30-LORT,1-34.tif",
+    "https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_OF_SOUTH_SIDE_OF_HOUSE_-_Gunston_Hall,_10709_Gunston_Road,_Lorton,_Fairfax_County,_VA_HABS_VA,30-LORT,1-27.tif",
+    "https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_OF_HOUSE_AND_GROUNDS_FROM_NORTHWEST_-_Gunston_Hall,_10709_Gunston_Road,_Lorton,_Fairfax_County,_VA_HABS_VA,30-LORT,1-18.tif",
+    "https://commons.wikimedia.org/wiki/File:EAST_AND_NORTH_SIDES_OF_HOUSE_-_Gunston_Hall,_10709_Gunston_Road,_Lorton,_Fairfax_County,_VA_HABS_VA,30-LORT,1-12.tif",
+    "https://commons.wikimedia.org/wiki/File:Kimball_-_Gunston_Hall_plan.png",
+    "https://commons.wikimedia.org/wiki/File:Gunston_hall_loc_tree.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Gunston_Hall"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 19 m by 13 m, land porch 4.8 m wide and 2.5 m deep, garden porch 4.5 m wide and 2.8 m deep (OpenStreetMap way 180143812)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights scaled from square-on photographs against the mapped width: eaves 5.2 m, ridge 10.5 m, chimneys 12.3 m, land porch pediment 4.7 m, porch floors 1 m above the ground",
+      "source": "reference-observations.json"
+    },
+    {
+      "fact": "Built between 1755 and 1759, interior by William Buckland with carving by William Bernard Sears",
+      "source": "https://en.wikipedia.org/wiki/Gunston_Hall"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 36.2,
+    "anchor": [
+      -77.1601797,
+      38.6640709
+    ],
+    "heading": -2.314307,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.160337,
+      38.6639465,
+      -77.1600243,
+      38.664195
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          3.53,
+          -7.66
+        ],
+        [
+          11.8,
+          -7.59
+        ],
+        [
+          11.8,
+          7.72
+        ],
+        [
+          3.39,
+          7.75
+        ],
+        [
+          3.45,
+          11.5
+        ],
+        [
+          -3.73,
+          11.5
+        ],
+        [
+          -3.79,
+          7.72
+        ],
+        [
+          -11.6,
+          7.76
+        ],
+        [
+          -11.6,
+          -7.68
+        ],
+        [
+          -3.38,
+          -7.71
+        ],
+        [
+          -3.35,
+          -8.45
+        ],
+        [
+          -1.71,
+          -11.8
+        ],
+        [
+          1.78,
+          -11.8
+        ],
+        [
+          3.43,
+          -8.17
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/180143812",
+    "notes": "The anchor lies in the middle of the house; +Z runs northwest to the land front and the drive. The outline covers the house, both porches with their steps, the side door steps and the cellar hood; the yard buildings stay as mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/gunston_hall/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.8
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 0.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "land-front",
+      "position": [
+        2,
+        2.4,
+        27
+      ],
+      "lookAt": [
+        0,
+        5,
+        4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "garden-front",
+      "position": [
+        -13,
+        3.5,
+        -25
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        -4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "northeast-gable",
+      "position": [
+        -27,
+        3,
+        9
+      ],
+      "lookAt": [
+        -4,
+        5.2,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southwest-gable-60m",
+      "position": [
+        62,
+        21,
+        17
+      ],
+      "lookAt": [
+        9.5,
+        5,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "land-porch-close",
+      "position": [
+        3.4,
+        1.9,
+        16.5
+      ],
+      "lookAt": [
+        0,
+        2.7,
+        7
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Heights come from photographs, good to about 0.3 m.",
+    "The kitchen, schoolhouse and other yard buildings, the fences and the boxwood garden are not part of the model.",
+    "The carved details of the porches and the cellar hood on the southwest end are simplified.",
+    "The rooms are not modeled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.300000190734863,
+      -1.4299999475479126,
+      -11.5
+    ],
+    "max": [
+      11.699999809265137,
+      12.350000381469727,
+      11.0600004196167
+    ]
+  },
+  "size": [
+    23,
+    13.78000032901764,
+    22.5600004196167
+  ],
+  "mesh": {
+    "triangles": 11159,
+    "vertices": 22085,
+    "materials": 5,
+    "bytes": 932188,
+    "sha256": "sha256:97b2a6a58245450c82541942661b39c1a73ca16629dcaa974800677aeafb75b4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

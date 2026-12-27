@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.keck_observatory",
+  "kind": "static-structure",
+  "title": "W. M. Keck Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.keck_observatory",
+        "output": "assets/places/8e/8e9/keck_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6353a9c97aa357667f34c7d7899e6df0562cf1679965f67f0290448128978fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "keck_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

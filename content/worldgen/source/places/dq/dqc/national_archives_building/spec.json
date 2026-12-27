@@ -1,0 +1,307 @@
+{
+  "id": "national_archives_building",
+  "planId": "national_archives_building",
+  "title": "National Archives Building",
+  "assetId": "molen.worldgen.structure.national_archives_building",
+  "wikidataId": "Q6970416",
+  "category": "government building",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.023,
+    "latitude": 38.8928
+  },
+  "visualBrief": "John Russell Pope's temple for the records of the United States, 1931-1937: a tall windowless limestone stack with medallions, crested cornice and stepped attic, standing on a broad base ringed by fluted Corinthian columns, with a pedimented portico of eight columns and a wide flight of steps on Constitution Avenue, a second portico toward Pennsylvania Avenue, colonnades of ten columns on the side streets and plain corner blocks between them.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_archives_building/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/National_Archives_Building",
+    "https://commons.wikimedia.org/wiki/File:US_National_Archives_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Archives_Building_at_night.jpg",
+    "https://commons.wikimedia.org/wiki/File:2018_March_For_Our_Lives_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:2018_March_For_Our_Lives_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Archives_DC_2007s.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Side colonnades 112 m apart, 92 m between the pediments; stack 88 by 52 m at its cornice",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Over the ground at 3.6 m: portico floor 4 m, cornice 24.5 m, pediments 30.6 m, stack cornice 40 m, attic 47.5 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Columns 17 m high with base and capital, 4.5 m apart in the porticoes and 4.4 m in the colonnades",
+      "source": "https://commons.wikimedia.org/wiki/File:US_National_Archives_Building.jpg"
+    },
+    {
+      "fact": "72 Corinthian columns",
+      "source": "https://en.wikipedia.org/wiki/National_Archives_Building"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.6,
+    "anchor": [
+      -77.023,
+      38.8928
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0236752,
+      38.8922871,
+      -77.0222036,
+      38.8932499
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -58.5,
+          -50
+        ],
+        [
+          69,
+          -50
+        ],
+        [
+          69,
+          57
+        ],
+        [
+          -58.5,
+          57
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south; the main front looks south to Constitution Avenue. Y = 0 is the levelled ground at 3.6 m, between Pennsylvania Avenue (4 m) and Constitution Avenue (3 m)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_archives_building/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "constitution-avenue",
+      "position": [
+        8,
+        4,
+        118
+      ],
+      "lookAt": [
+        5,
+        20,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "southeast-corner",
+      "position": [
+        100,
+        14,
+        78
+      ],
+      "lookAt": [
+        12,
+        18,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "steps",
+      "position": [
+        28,
+        3.5,
+        62
+      ],
+      "lookAt": [
+        4,
+        13,
+        30
+      ],
+      "fov": 55
+    },
+    {
+      "name": "pennsylvania-avenue",
+      "position": [
+        -30,
+        10,
+        -104
+      ],
+      "lookAt": [
+        4,
+        18,
+        -10
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The sculpture of 1935 is left out, since it may be in copyright: both pediments are plain, the medallions are empty and the two plinths by the steps carry no figure.",
+    "Windows behind the side colonnades follow those of the north front; no open picture shows them.",
+    "The dry moat round the south, east and west sides, about 5 m deep, is drawn as a walled strip at ground level.",
+    "Inscriptions, capitals, cresting and the bronze doors are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -56.220001220703125,
+      -1.7999999523162842,
+      -46.45000076293945
+    ],
+    "max": [
+      66.22000122070312,
+      48.400001525878906,
+      53.599998474121094
+    ]
+  },
+  "size": [
+    122.44000244140625,
+    50.20000147819519,
+    100.04999923706055
+  ],
+  "mesh": {
+    "triangles": 40054,
+    "vertices": 81770,
+    "materials": 4,
+    "bytes": 3427184,
+    "sha256": "sha256:630624d279c8db37967e07f2870229409dae2436c947865341345ada6a17dc97"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

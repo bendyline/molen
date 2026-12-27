@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eso_3_6_m_telescope",
+  "kind": "static-structure",
+  "title": "ESO 3.6 m Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eso_3_6_m_telescope",
+        "output": "assets/places/66/66v/eso_3_6_m_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40e424488478a4ae2fdde8208c5f48a0608449ed4cb3164843493dc1f2b94f65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eso_3_6_m_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

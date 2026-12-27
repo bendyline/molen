@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_saint_louis_king_of_france",
+  "kind": "static-structure",
+  "title": "Basilica of Saint Louis, King of France",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_saint_louis_king_of_france",
+        "output": "assets/places/9y/9yz/basilica_saint_louis_king_of_france/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15f96e5eaae39e3e19dbee918b00aeedab7864f641f8adf9c521fac2209d8eaf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_saint_louis_king_of_france",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

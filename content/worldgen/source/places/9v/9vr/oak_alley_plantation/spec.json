@@ -1,0 +1,317 @@
+{
+  "id": "oak_alley_plantation",
+  "planId": "oak_alley_plantation",
+  "title": "Oak Alley Plantation",
+  "assetId": "molen.worldgen.structure.oak_alley_plantation",
+  "wikidataId": "Q2472127",
+  "category": "historic_house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.7759617,
+    "latitude": 30.0042353
+  },
+  "visualBrief": "The Greek Revival big house of 1839 at Vacherie, at the head of its alley of live oaks beside the Mississippi. A pale stuccoed brick block of two storeys stands inside a square peristyle of twenty-eight Tuscan columns, eight to a side, with a railed gallery at the upper floor all round, shuttered French doors, a hall door under an elliptical fanlight on each floor, a deep plain entablature, a hipped slate roof with three arched dormers to a side, four brick chimneys and a railed belvedere.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9vr/oak_alley_plantation/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Main_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:OakAlleyPlantation2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oak_Alley_Plantation_southwest_corner.JPG",
+    "https://commons.wikimedia.org/wiki/File:Oak_Alley_Plantation_(7570433730).jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Oak_Alley_Plantation"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the mapped building: 24.9 by 23.9 m at the eaves",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Square plan with 28 colossal Doric (Tuscan) columns on all four sides, built 1837 to 1839 by George Swainy for Jacques Telesphore Roman; the brick walls are finished in stucco",
+      "source": "https://en.wikipedia.org/wiki/Oak_Alley_Plantation"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.87,
+    "anchor": [
+      -90.7759617,
+      30.0042353
+    ],
+    "heading": -2.964519,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -90.7761326,
+      30.004087,
+      -90.7757908,
+      30.0043836
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.2,
+          -14.2
+        ],
+        [
+          14.2,
+          -14.2
+        ],
+        [
+          14.2,
+          14.2
+        ],
+        [
+          -14.2,
+          14.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184833486971 in the zoom-15 tiles)",
+    "notes": "The middle of the house stands at the anchor; +Z looks down the oak alley to the river. The ground is level to a few centimetres, so nothing is graded."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9v/9vr/oak_alley_plantation/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "brick": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "river-front",
+      "position": [
+        3,
+        3,
+        40
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "corner",
+      "position": [
+        -26,
+        4,
+        28
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof",
+      "position": [
+        20,
+        26,
+        -26
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "gallery",
+      "position": [
+        6,
+        5.5,
+        20
+      ],
+      "lookAt": [
+        -1,
+        5,
+        6
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The live oaks, the brick walk and the formal gardens are left to the World's own trees and ground.",
+    "Heights are scaled from one photograph against the mapped width, to about 0.3 m.",
+    "The east and west sides are taken to have three pairs of doors to a storey; the photographs show them only in part.",
+    "The rear pair of chimneys is placed to match the front pair."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12,
+      -1.2000000476837158,
+      -12
+    ],
+    "max": [
+      12,
+      14.880000114440918,
+      12
+    ]
+  },
+  "size": [
+    24,
+    16.080000162124634,
+    24
+  ],
+  "mesh": {
+    "triangles": 17684,
+    "vertices": 34912,
+    "materials": 5,
+    "bytes": 1472124,
+    "sha256": "sha256:987d7194b582ccd1c181ab23bcc010e2bf8e132d1ee7409e18de51f3ad8d5eea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

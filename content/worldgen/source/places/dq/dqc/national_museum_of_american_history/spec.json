@@ -1,0 +1,302 @@
+{
+  "id": "national_museum_of_american_history",
+  "planId": "national_museum_of_american_history",
+  "title": "National Museum of American History",
+  "assetId": "molen.worldgen.structure.national_museum_of_american_history",
+  "wikidataId": "Q148584",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.030037,
+    "latitude": 38.891232
+  },
+  "visualBrief": "The Smithsonian's museum of 1964 beside the Washington Monument (McKim, Mead & White): a long block of pinkish-grey marble in which ten wide blank slabs a side stand forward of nine blank bays, with tall strips of dark glass in the sides of the slabs, under a flat roof plate that is open in slots above the bays; a storey set back under a deep fascia and a long upper block, on a terrace level with the Mall and one storey above Constitution Avenue, where a wide low entrance is cut under it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_american_history/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/National_Museum_of_American_History",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_American_History_-_2026_(55256384290).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nat._Museum_of_American_History,_Washington,_D.C._IMG_4758.JPG",
+    "https://commons.wikimedia.org/wiki/File:DCA_GEM_electric_car_02_2010_9205.jpg",
+    "https://commons.wikimedia.org/wiki/File:Washington_-_Museums_on_Mall_(1965)_(4391901843).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Roof plate 150 by 67 m, terrace 177 by 98 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the terrace at 9.2 m: roof plate 18.05 m, set-back storey 23.3 m, upper block 27.6 m; Constitution Avenue side about 6 m lower",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Slabs 7.9 m wide and bays 7.36 m wide on the long sides; bays 1.8 m deep; doors 3.5 m high",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_American_History_-_2026_(55256384290).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 9.2,
+    "anchor": [
+      -77.030037,
+      38.891232
+    ],
+    "heading": 0.015708,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0310915,
+      38.8906524,
+      -77.0289801,
+      38.8917486
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -90.5,
+          -56
+        ],
+        [
+          90.6,
+          -56
+        ],
+        [
+          90.6,
+          63
+        ],
+        [
+          -90.5,
+          63
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs along the building, 0.9 degrees north of east; +Z toward the Mall. Y = 0 is the terrace and Mall side at 9.2 m; Constitution Avenue lies about 6 m lower."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_american_history/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.75
+      },
+      "granite": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.75
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.75
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.75
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "mall-front",
+      "position": [
+        -35,
+        2.5,
+        98
+      ],
+      "lookAt": [
+        0,
+        9,
+        32
+      ],
+      "fov": 55
+    },
+    {
+      "name": "constitution-avenue",
+      "position": [
+        34,
+        -3.5,
+        -82
+      ],
+      "lookAt": [
+        -4,
+        3,
+        -43
+      ],
+      "fov": 60
+    },
+    {
+      "name": "west-end",
+      "position": [
+        -150,
+        14,
+        30
+      ],
+      "lookAt": [
+        -60,
+        6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -120,
+        90,
+        110
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Jose de Rivera's sculpture Infinity (1967) in front of the Mall entrance is left out, since it may be in copyright.",
+    "The east end repeats the west end, which is known from one aerial picture of 1965.",
+    "The two sunken docks at the south corners are closed boxes 0.7 m higher than they are, to clear the levelled ground.",
+    "Trees, flags and signs are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -88.30000305175781,
+      -9,
+      -54
+    ],
+    "max": [
+      88.69999694824219,
+      27.600000381469727,
+      61
+    ]
+  },
+  "size": [
+    177,
+    36.60000038146973,
+    115
+  ],
+  "mesh": {
+    "triangles": 14285,
+    "vertices": 28803,
+    "materials": 4,
+    "bytes": 1211096,
+    "sha256": "sha256:56035dde2c8e9af21b2f1e6e6eea6d4f2adaa3308835c015107f7577c2e90362"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

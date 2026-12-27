@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.war_memorial_opera_house",
+  "kind": "static-structure",
+  "title": "War Memorial Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.war_memorial_opera_house",
+        "output": "assets/places/9q/9q8/war_memorial_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f6e1c5620108884535c88bd1e0939ed0b8fe16542a1d25b4b9275e0e9219dae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "war_memorial_opera_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

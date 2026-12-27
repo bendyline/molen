@@ -1,0 +1,303 @@
+{
+  "id": "parthenon_nashville",
+  "planId": "parthenon_nashville",
+  "title": "Parthenon (Nashville)",
+  "assetId": "molen.worldgen.structure.parthenon_nashville",
+  "wikidataId": "Q1467467",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.8134304,
+    "latitude": 36.1496894
+  },
+  "visualBrief": "A full-size replica of the Athenian Parthenon in Centennial Park, first built in plaster for the Tennessee Centennial Exposition of 1897 and rebuilt in tan exposed-aggregate concrete between 1921 and 1931. Unlike the ruin it stands whole: eight by seventeen Doric columns, triglyphs and red-ground metopes, both pediments filled with sculpture, griffins at the corners, a palmette on each peak and a low tiled roof with antefixes. The art museum's entrance opens under the east steps, between two flights of stairs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dn6/parthenon_nashville/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Nashville_Parthenon_004.JPG",
+    "https://commons.wikimedia.org/wiki/File:Building_Nashville_-_Tennessee.jpg",
+    "https://commons.wikimedia.org/wiki/File:Centennial_Park,_Parthenon_back.JPG",
+    "https://commons.wikimedia.org/wiki/File:Parthenon_Nashville.png",
+    "https://commons.wikimedia.org/wiki/File:Nashville_Parthenon_from_south.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Parthenon",
+    "https://en.wikipedia.org/wiki/Parthenon_(Nashville)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Stylobate 30.9 by 69.5 m, 8 by 17 columns 10.43 m high and 1.9 m in lower diameter, entablature 3.3 m: the measurements of the Athenian original, repeated at full size",
+      "source": "https://en.wikipedia.org/wiki/Parthenon"
+    },
+    {
+      "fact": "Mapped plan 32.7 by 82.6 m including the entrance stairs on the east",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Full-scale replica of 1897, rebuilt in concrete 1920-1931",
+      "source": "https://en.wikipedia.org/wiki/Parthenon_(Nashville)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 164.2,
+    "anchor": [
+      -86.8134304,
+      36.1496894
+    ],
+    "heading": 2.158798,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -86.8138982,
+      36.1493602,
+      -86.8128682,
+      36.1500695
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.5,
+          -38.2
+        ],
+        [
+          18.5,
+          -38.2
+        ],
+        [
+          18.5,
+          48.4
+        ],
+        [
+          -18.5,
+          48.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184503002187 in the zoom-15 tiles)",
+    "notes": "The temple's middle stands at the anchor, measured from the mapped west steps; +Z is the east front. The site is graded level at the lowest step."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dn/dn6/parthenon_nashville/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-front",
+      "position": [
+        6,
+        4,
+        78
+      ],
+      "lookAt": [
+        0,
+        9,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-corner",
+      "position": [
+        30,
+        3,
+        -62
+      ],
+      "lookAt": [
+        0,
+        9,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "pediment",
+      "position": [
+        -8,
+        10,
+        62
+      ],
+      "lookAt": [
+        0,
+        16,
+        34
+      ],
+      "fov": 32
+    },
+    {
+      "name": "aerial",
+      "position": [
+        -62,
+        48,
+        78
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "The curvature and inward lean of the original are left out; the columns stand upright on a level floor.",
+    "Pediment figures and metopes are simple stand-ins in the right number, scale and place, not copies of the sculpture.",
+    "The interior, with the statue of Athena, is not modelled.",
+    "The gates and planters in the entrance court are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.860000610351562,
+      -3.200000047683716,
+      -36.52000045776367
+    ],
+    "max": [
+      16.860000610351562,
+      21.829999923706055,
+      47.25
+    ]
+  },
+  "size": [
+    33.720001220703125,
+    25.02999997138977,
+    83.77000045776367
+  ],
+  "mesh": {
+    "triangles": 37020,
+    "vertices": 72272,
+    "materials": 4,
+    "bytes": 3048844,
+    "sha256": "sha256:ca2917a21371c4e8eddf410f33f4a1efa2820a53c536d0300cff85b0559ecb25"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

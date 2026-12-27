@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_moultrie",
+  "kind": "static-structure",
+  "title": "Fort Moultrie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_moultrie",
+        "output": "assets/places/dj/djz/fort_moultrie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:152a3d5dc5b1f581624cc9cb801ece934575c45cfc32774f4e4bd811e996e047"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_moultrie",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

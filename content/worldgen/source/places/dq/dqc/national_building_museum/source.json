@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_building_museum",
+  "kind": "static-structure",
+  "title": "National Building Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_building_museum",
+        "output": "assets/places/dq/dqc/national_building_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9a2269dacf6ce74f3c0814324f4972db2146902946e1420d947b9fdafe366b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_building_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

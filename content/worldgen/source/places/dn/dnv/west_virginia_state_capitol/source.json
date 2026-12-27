@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.west_virginia_state_capitol",
+  "kind": "static-structure",
+  "title": "West Virginia State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.west_virginia_state_capitol",
+        "output": "assets/places/dn/dnv/west_virginia_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e7684462a757ecf18c35375c99d19f44b094fe70719525e553176466e9dfe37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "west_virginia_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

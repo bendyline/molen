@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eads_bridge",
+  "kind": "static-structure",
+  "title": "Eads Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eads_bridge",
+        "output": "assets/places/9y/9yz/eads_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47f9c57459fe942c69d0bbdfafebc9ec0515b9e3b3ce1f321518e991ec73b926"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eads_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

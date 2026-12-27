@@ -1,0 +1,316 @@
+{
+  "id": "emanuel_african_methodist_episcopal_church",
+  "planId": "emanuel_african_methodist_episcopal_church",
+  "title": "Emanuel African Methodist Episcopal Church",
+  "assetId": "molen.worldgen.structure.emanuel_african_methodist_episcopal_church",
+  "wikidataId": "Q20155475",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.93308,
+    "latitude": 32.78742
+  },
+  "visualBrief": "Mother Emanuel, the Gothic Revival church of 1891 on Calhoun Street in Charleston, South Carolina: a white stucco front with a steep gable, three pointed doors above a double stair behind a street wall, buttresses with sloped offsets, and a square tower at its west corner under an eight-sided brown shingled spire.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dj/djz/emanuel_african_methodist_episcopal_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/32.78742/-79.93308",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/sc_m_3207909_se_17_030_20250419",
+    "https://en.wikipedia.org/wiki/Emanuel_African_Methodist_Episcopal_Church",
+    "https://commons.wikimedia.org/wiki/File:110_Calhoun.JPG",
+    "https://commons.wikimedia.org/wiki/File:Emanuel_African_Methodist_Episcopal_(AME)_Church_Corrected.jpg",
+    "https://commons.wikimedia.org/wiki/File:Emanuel_African_Methodist_Episcopal_Church.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_tower_of_Mother_Emanuel_AME_Church_in_Charleston,_SC.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Nave 20.4 by 28.6 m, tower 5.2 to 5.6 m square at the front's west end, stair 14.4 m wide on the street, side block 6.5 by 3.7 m; the spire's top is mapped at 38 m.",
+      "source": "https://www.openstreetmap.org/#map=19/32.78742/-79.93308"
+    },
+    {
+      "fact": "Nave ridge 18.9 m, eaves 10.4 m, tower cornice 21 m, doors' sill 2.45 m: scaled from the front by its mapped width and the height of the spire.",
+      "source": "https://commons.wikimedia.org/wiki/File:110_Calhoun.JPG"
+    },
+    {
+      "fact": "Built in 1891-1892 to designs by John Henry Devereux.",
+      "source": "https://en.wikipedia.org/wiki/Emanuel_African_Methodist_Episcopal_Church"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2.5,
+    "anchor": [
+      -79.93308,
+      32.78742
+    ],
+    "heading": 0.483456,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement of Calhoun Street and the churchyard, level at 2.5 m; walls go 1.2 m into the ground.",
+    "bounds": [
+      -79.933322,
+      32.7872799,
+      -79.9328659,
+      32.787692
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.4,
+          -27
+        ],
+        [
+          13.6,
+          -27
+        ],
+        [
+          13.6,
+          -3
+        ],
+        [
+          20,
+          -3
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          13.6,
+          5
+        ],
+        [
+          13.6,
+          11.6
+        ],
+        [
+          -11.4,
+          11.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Encloses the one mapped outline of the church, with the tower's building part, the stair and the side block."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/32.78742/-79.93308",
+    "notes": "+Z looks to Calhoun Street, south-south-east; the origin lies in the nave 4 m behind its front."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dj/djz/emanuel_african_methodist_episcopal_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "street-front",
+      "position": [
+        -8,
+        2,
+        38
+      ],
+      "lookAt": [
+        -1,
+        14,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "from-the-east",
+      "position": [
+        34,
+        8,
+        30
+      ],
+      "lookAt": [
+        1,
+        11,
+        -6
+      ],
+      "fov": 56
+    },
+    {
+      "name": "spire",
+      "position": [
+        -24,
+        24,
+        22
+      ],
+      "lookAt": [
+        -6.9,
+        26,
+        3.6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -48,
+        46,
+        48
+      ],
+      "lookAt": [
+        1,
+        10,
+        -8
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The north end and the side block are estimates: no open photograph shows them.",
+    "The pictures in the windows' coloured glass, the fence, the wording of the notice boards and the memorial being built beside the church are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.600000381469727,
+      -1.2000000476837158,
+      -25.139999389648438
+    ],
+    "max": [
+      18.299999237060547,
+      40.70000076293945,
+      10
+    ]
+  },
+  "size": [
+    28.899999618530273,
+    41.90000081062317,
+    35.13999938964844
+  ],
+  "mesh": {
+    "triangles": 9911,
+    "vertices": 19589,
+    "materials": 4,
+    "bytes": 826920,
+    "sha256": "sha256:8ff92edb9590a82c5c1eef3240bcddc8b5a19d12f91fa42ab46267316eb11f66"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

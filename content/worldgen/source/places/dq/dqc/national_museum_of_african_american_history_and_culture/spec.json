@@ -1,0 +1,366 @@
+{
+  "id": "national_museum_of_african_american_history_and_culture",
+  "planId": "national_museum_of_african_american_history_and_culture",
+  "title": "National Museum of African American History and Culture",
+  "assetId": "molen.worldgen.structure.national_museum_of_african_american_history_and_culture",
+  "wikidataId": "Q3073495",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.032704,
+    "latitude": 38.89106
+  },
+  "visualBrief": "David Adjaye's Smithsonian museum of 2016 beside the Washington Monument: a square building wrapped in a three-tiered corona of patterned bronze-colored panels, each tier leaning outward by the angle of the Monument's capstone, over a glazed ground floor. A few dark lens windows cut the screen: a long slit and a slanting one to the west, single openings to the south, north and east. Inside the corona stand the glass-edged top floor and a roof of solar panels. A long thin porch on two leaning piers shelters the south entrance behind a reflecting pool, and the round skylight of the Contemplative Court lies in the north lawn.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_african_american_history_and_culture/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Construction_of_the_National_Museum_of_African_American_History_and_Culture.JPG",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_African_American_History_and_Culture_Angle.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_African_American_History_and_Culture_(53832039799).jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/National_Museum_of_African_American_History_and_Culture"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 60 x 59.5 m at the ground, porch roof 58 m long and 11.7 m deep at 7 m, oculus 14 m across: the mapped OpenStreetMap outlines (way 398810868, 898560007, 898560016)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Porch about 200 ft (61 m) long over the main entrance; 3,600 bronze-colored panels in three tiers; five storeys above ground",
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_African_American_History_and_Culture"
+    },
+    {
+      "fact": "Top of the corona 64 m square, tiers of equal height (8.2 m), ground floor 4.7 m, top of the glazed penthouse 31.9 m: read from the square-on south photograph and the southwest one, scaled by the mapped plan; roof layout from the orthophoto",
+      "source": "reference-observations.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.3,
+    "anchor": [
+      -77.032704,
+      38.89106
+    ],
+    "heading": 0.019199,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0330804,
+      38.8905793,
+      -77.032325,
+      38.8915701
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -32,
+          -32.3
+        ],
+        [
+          32,
+          -32.3
+        ],
+        [
+          32,
+          44
+        ],
+        [
+          22.5,
+          44
+        ],
+        [
+          22.5,
+          53
+        ],
+        [
+          -22.5,
+          53
+        ],
+        [
+          -22.5,
+          44
+        ],
+        [
+          -32,
+          44
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -32,
+            -32.3
+          ],
+          [
+            32,
+            -32.3
+          ],
+          [
+            32,
+            44
+          ],
+          [
+            22.5,
+            44
+          ],
+          [
+            22.5,
+            53
+          ],
+          [
+            -22.5,
+            53
+          ],
+          [
+            -22.5,
+            44
+          ],
+          [
+            -32,
+            44
+          ]
+        ],
+        [
+          [
+            10.6,
+            -42.9
+          ],
+          [
+            4.9,
+            -37.2
+          ],
+          [
+            -3.1,
+            -37.2
+          ],
+          [
+            -8.8,
+            -42.9
+          ],
+          [
+            -8.8,
+            -50.9
+          ],
+          [
+            -3.1,
+            -56.6
+          ],
+          [
+            4.9,
+            -56.6
+          ],
+          [
+            10.6,
+            -50.9
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/398810868",
+    "notes": "The centre of the square plan stands at the anchor; +Z runs south to the Mall. The model replaces the mapped museum, its porch roof and the oculus. The ground slopes about 2 m from the Mall to Constitution Avenue, so the building's plot is leveled."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_african_american_history_and_culture/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "bronze": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest",
+      "position": [
+        -85,
+        14,
+        95
+      ],
+      "lookAt": [
+        0,
+        14,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northwest",
+      "position": [
+        -80,
+        30,
+        -90
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "roof",
+      "position": [
+        60,
+        85,
+        70
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "porch",
+      "position": [
+        -25,
+        6,
+        72
+      ],
+      "lookAt": [
+        5,
+        9,
+        30
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Heights are read from photographs, good to about 0.7 m; no surveyed heights were available.",
+    "The cast pattern of the panels is reduced to two darker lozenges a panel in four tones; the screen is drawn closed, not see-through.",
+    "Two small openings of the east side and the finer window framing are estimated.",
+    "Garden walls, the service ramp on 14th Street and the paving are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.17584991455078,
+      -2.4000000953674316,
+      -54.29999923706055
+    ],
+    "max": [
+      32.07514190673828,
+      32.599998474121094,
+      51.400001525878906
+    ]
+  },
+  "size": [
+    64.25099182128906,
+    34.999998569488525,
+    105.70000076293945
+  ],
+  "mesh": {
+    "triangles": 26214,
+    "vertices": 52256,
+    "materials": 3,
+    "bytes": 2198176,
+    "sha256": "sha256:d0d0f8cadd83c8133e7370a7f0ea754dab36eb232e57801d0ce8ff66d53d50a9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

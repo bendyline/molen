@@ -1,0 +1,319 @@
+{
+  "id": "usafa_cadet_chapel",
+  "planId": "usafa_cadet_chapel",
+  "title": "United States Air Force Academy Cadet Chapel",
+  "assetId": "molen.worldgen.structure.usafa_cadet_chapel",
+  "wikidataId": "Q7889201",
+  "category": "religious",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -104.89038,
+    "latitude": 39.008446
+  },
+  "visualBrief": "Walter Netsch's chapel for the Air Force Academy, finished in 1962: seventeen rows of aluminium-clad steel tetrahedra, a hundred in all, stacked into spires 150 feet high. A pipe line ties the rows at half height, ribbons of stained glass fill the gaps between them, and dark glass walls close both ends behind the open last row. The spires stand on leaning concrete buttresses over a glazed lower storey, on a paved podium above the Terrazzo, and a broad stair climbs to the gilded doors on the south.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9w/9wv/usafa_cadet_chapel/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:USAFA_Cadet_Chapel.jpg",
+    "https://commons.wikimedia.org/wiki/File:US_Air_Force_Academy_Chapel.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chapelclose.jpg",
+    "https://commons.wikimedia.org/wiki/File:AFA_chapel_front.jpg",
+    "https://commons.wikimedia.org/wiki/File:Picture4_-_Flickr_-_markwgallagher.jpg",
+    "https://commons.wikimedia.org/wiki/File:120911-F-JM997-622_(7983182991).jpg",
+    "https://commons.wikimedia.org/wiki/File:USAFA_Chapel_from_terrazzo.JPG",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://en.wikipedia.org/wiki/United_States_Air_Force_Academy_Cadet_Chapel",
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+  ],
+  "dimensions": [
+    {
+      "fact": "17 rows of spires, 100 tetrahedra each 75 ft long, 150 ft high; building 280 by 84 ft",
+      "source": "https://en.wikipedia.org/wiki/United_States_Air_Force_Academy_Cadet_Chapel"
+    },
+    {
+      "fact": "Row spacing 4.27 m (14 ft), rows 72.6 m long together, feet 25.6 m apart, stair 12 m long, podium edges: read from the NAIP orthophoto of September 2019 at 0.6 m",
+      "source": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "fact": "Mapped footprint 30.4 by 88.6 m, height 46 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Side corners of the lower tetrahedra at 0.20, pipe line at 0.50 and upper corners at 0.71 of the height from foot to peak",
+      "source": "https://commons.wikimedia.org/wiki/File:Picture4_-_Flickr_-_markwgallagher.jpg"
+    },
+    {
+      "fact": "Ground 2183.7 m on the Terrazzo side and 2188.3 m on the west",
+      "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2188.5,
+    "anchor": [
+      -104.89038,
+      39.008446
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -104.8907777,
+      39.0077819,
+      -104.8901222,
+      39.0088644
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.6,
+          -46.5
+        ],
+        [
+          22.3,
+          -46.5
+        ],
+        [
+          22.3,
+          73.8
+        ],
+        [
+          -34.4,
+          73.8
+        ],
+        [
+          -34.4,
+          50
+        ],
+        [
+          -21.6,
+          50
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184529105588 in the zoom-15 tiles)",
+    "notes": "Middle of the chapel at the anchor, +Z to the entrance stair (south). Y = 0 is the podium's paving, level with the lawn on the west; its retaining wall shows on the north, east and south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9w/9wv/usafa_cadet_chapel/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.15
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.28
+      }
+    },
+    "errorMeters": 0.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        4,
+        3,
+        96
+      ],
+      "lookAt": [
+        0,
+        22,
+        20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-west",
+      "position": [
+        -72,
+        5,
+        72
+      ],
+      "lookAt": [
+        0,
+        20,
+        6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "terrazzo",
+      "position": [
+        84,
+        2,
+        -60
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "aerial",
+      "position": [
+        -90,
+        80,
+        110
+      ],
+      "lookAt": [
+        0,
+        14,
+        6
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The chapel has stood inside a weatherproof shelter for restoration since 2019; the model shows the finished building.",
+    "The height of the upper floor above the podium (3.5 m) and the depth of the porches are estimated from photographs.",
+    "The lower storey behind the buttresses is a plain dark glass wall; the cross and the furnishings are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -34.43000030517578,
+      -7,
+      -46.529998779296875
+    ],
+    "max": [
+      22.329999923706055,
+      46.807289123535156,
+      73.83000183105469
+    ]
+  },
+  "size": [
+    56.760000228881836,
+    53.807289123535156,
+    120.36000061035156
+  ],
+  "mesh": {
+    "triangles": 9416,
+    "vertices": 19086,
+    "materials": 4,
+    "bytes": 802808,
+    "sha256": "sha256:ee6bed66851b69c7eb9ad884f3472b546560c673ab52e2e1a8f289b0e6fa6d09"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

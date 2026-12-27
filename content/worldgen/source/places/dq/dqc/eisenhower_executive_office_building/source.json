@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eisenhower_executive_office_building",
+  "kind": "static-structure",
+  "title": "Eisenhower Executive Office Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eisenhower_executive_office_building",
+        "output": "assets/places/dq/dqc/eisenhower_executive_office_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba07ea3a27f297f306aa0f09338b888e41806340611283eaa1ba0ecb7d76f8ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eisenhower_executive_office_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

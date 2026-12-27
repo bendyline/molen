@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alabama_state_capitol",
+  "kind": "static-structure",
+  "title": "Alabama State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alabama_state_capitol",
+        "output": "assets/places/dj/djf/alabama_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76ad70759cda9869ace9e743f9d20848d6a159fc15ebdd8cf3e45f71c2399536"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alabama_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

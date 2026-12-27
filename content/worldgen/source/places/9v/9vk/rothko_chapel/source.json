@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rothko_chapel",
+  "kind": "static-structure",
+  "title": "Rothko Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rothko_chapel",
+        "output": "assets/places/9v/9vk/rothko_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b113449c5809c3a9a5e74cae6240443d1bb88708a3d533a26b6bd3ec87abb82e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rothko_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

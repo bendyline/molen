@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_library_of_argentina",
+  "kind": "static-structure",
+  "title": "National Library of Argentina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_library_of_argentina",
+        "output": "assets/places/69/69y/national_library_of_argentina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a01b53021b349568895e8824ad14fac696b17cc76c98a2cc93ac264605126773"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_library_of_argentina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "id": "mission_san_xavier_del_bac",
+  "planId": "mission_san_xavier_del_bac",
+  "title": "Mission San Xavier del Bac",
+  "assetId": "molen.worldgen.structure.mission_san_xavier_del_bac",
+  "wikidataId": "Q489984",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.0079804,
+    "latitude": 32.1071452
+  },
+  "visualBrief": "The Franciscan mission church on the San Xavier reservation south of Tucson, built from 1783 to 1797 for the Tohono O'odham: a white plastered brick church with two towers, of which only the western one was ever given its dome, a brown carved plaster portal between them, a great dome over the crossing, wavy parapets with finials, and the convento's wings and courtyards, north gate, walled forecourt and small mortuary chapel around it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9t/9t9/mission_san_xavier_del_bac/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:San_Xavier_del_Bac_architectural_drawings",
+    "https://commons.wikimedia.org/wiki/File:Mission_San_Xavier_del_Bac_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Xavier_-_2016_-_aerial_photo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_San_Xavier_del_Bac_as_seen_from_a_nearby_hill.jpg",
+    "https://commons.wikimedia.org/wiki/File:1998-12-21-Mission-San-Xavier-del-Bac-Gesamtkomplex.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Xavier_SW01.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip"
+  ],
+  "dimensions": [
+    {
+      "fact": "Church 105 ft 2 in (32.1 m) long and 66 ft 9 in (20.4 m) wide; towers 22 ft 9 in square; transept 27 ft 3 in deep",
+      "source": "HABS AZ-13, sheets 2, 6 and 7 (1940)"
+    },
+    {
+      "fact": "Heights above the ground at the front (HABS 97 ft 4 in): string course 4.5 m, tower cornice 9.9 m, corner piers 13.0 m, belfry cornice 14.8 m, octagon 19.6 m, lantern 23.4 m, portal 12.6 m, crossing dome 16.9 m",
+      "source": "HABS AZ-13, sheet 8"
+    },
+    {
+      "fact": "North gate 9.1 m high with seven arches; wall between the courts with waves and a small bell gable",
+      "source": "HABS AZ-13, sheets 13 and 15"
+    },
+    {
+      "fact": "Wings, forecourt and chapel stand where the map has them",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 767.2,
+    "anchor": [
+      -111.0079804,
+      32.1071452
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -111.0084216,
+      32.1068618,
+      -111.0073653,
+      32.1075879
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -41.6,
+          13.8
+        ],
+        [
+          -34.5,
+          12
+        ],
+        [
+          -12.8,
+          12
+        ],
+        [
+          -12.8,
+          -2
+        ],
+        [
+          -17.1,
+          -2
+        ],
+        [
+          -17.1,
+          -9.3
+        ],
+        [
+          -12.8,
+          -9.3
+        ],
+        [
+          -12.8,
+          -13
+        ],
+        [
+          -28.7,
+          -13
+        ],
+        [
+          -29.8,
+          -48
+        ],
+        [
+          35,
+          -48.2
+        ],
+        [
+          48.1,
+          -49.2
+        ],
+        [
+          48.1,
+          -18
+        ],
+        [
+          58,
+          -18
+        ],
+        [
+          58,
+          -1
+        ],
+        [
+          48.2,
+          -0.4
+        ],
+        [
+          48.2,
+          26.6
+        ],
+        [
+          3.6,
+          26.6
+        ],
+        [
+          3.6,
+          31.5
+        ],
+        [
+          -3.6,
+          31.5
+        ],
+        [
+          -3.6,
+          26.6
+        ],
+        [
+          -35,
+          26.6
+        ],
+        [
+          -41.6,
+          24
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (buildings 35184593644855 and 35184593644856 in the zoom-15 tiles)",
+    "notes": "+Z looks south out of the church. The outline takes in both courts, the forecourt and the garden of the mortuary chapel. The ground is levelled at 766.9 m, 0.3 m below the doors and paving."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9t/9t9/mission_san_xavier_del_bac/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "adobe": {
+        "slot": "foundation",
+        "graph": "stucco",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "adobe": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "adobe": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "adobe": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -14,
+        3,
+        56
+      ],
+      "lookAt": [
+        0,
+        10,
+        12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "portal",
+      "position": [
+        5,
+        3,
+        34
+      ],
+      "lookAt": [
+        0,
+        7,
+        16
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east",
+      "position": [
+        84,
+        26,
+        30
+      ],
+      "lookAt": [
+        14,
+        4,
+        -12
+      ],
+      "fov": 44
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -52,
+        20,
+        -74
+      ],
+      "lookAt": [
+        2,
+        5,
+        -14
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The carved plaster of the portal is a pattern of curls, columns and figures, not a copy of each motif.",
+    "The west court's wings, unseen in the photographs, are plain flat-roofed blocks on the mapped plan; the small enclosure west of the transept is left out.",
+    "Garden planting is left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -39.97999954223633,
+      -1.600000023841858,
+      -46.79999923706055
+    ],
+    "max": [
+      56.525001525878906,
+      24.700000762939453,
+      29.799999237060547
+    ]
+  },
+  "size": [
+    96.50500106811523,
+    26.30000078678131,
+    76.5999984741211
+  ],
+  "mesh": {
+    "triangles": 33790,
+    "vertices": 65308,
+    "materials": 5,
+    "bytes": 2759732,
+    "sha256": "sha256:d8ad852c7b1427aa76a2f01bb405cb25cf4bd0eb4c79dd8a982b552fb0e9409c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

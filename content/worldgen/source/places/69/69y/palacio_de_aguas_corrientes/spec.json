@@ -1,0 +1,335 @@
+{
+  "id": "palacio_de_aguas_corrientes",
+  "planId": "palacio_de_aguas_corrientes",
+  "title": "Palacio de Aguas Corrientes",
+  "assetId": "molen.worldgen.structure.palacio_de_aguas_corrientes",
+  "wikidataId": "Q3361112",
+  "category": "water works palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.394983,
+    "latitude": -34.60033
+  },
+  "visualBrief": "The Palacio de Aguas Corrientes in Buenos Aires (Carlos Nyströmer and Olaf Boye, 1887-1894): water tanks behind a palace front that fills a whole city block. Red terracotta piers banded in cream below, cream pilasters between grey-green glazed fields above, brown terracotta window frames, blue shields, red parapet panels with urns and round dormers, slate mansards with iron cresting, iron lanterns over the four corner pavilions and over the middle of the fronts to Avenida Córdoba and Calle Viamonte, splayed porches with balconies to the two side streets, a light well in the metal roof and a garden strip behind iron railings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/69/69y/palacio_de_aguas_corrientes/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_Aguas_Corrientes,_Buenos_Aires_(40044140535).jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_aguas_corrientes_1890s.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aguas_Corrientes-fachada-HDR.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aguas-argentinas.JPG",
+    "https://commons.wikimedia.org/wiki/File:CABA_-_Recoleta_-_Palacio_de_Aguas_Corrientes_(AySA).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aguas_Corrientes_(calle_Riobamba).JPG",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_Aguas_Corrientes_panorama.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/relation/1376292"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan 98.7 m by 100.2 m with a light well 16.4 m by 15.4 m",
+      "source": "https://www.openstreetmap.org/relation/1376292"
+    },
+    {
+      "fact": "Main cornice about 19 m, corner lanterns to 28.5 m, middle lantern to 31 m: scaled from a frontal photograph with people at the railing",
+      "source": "https://commons.wikimedia.org/wiki/File:Palacio_aguas_corrientes_1890s.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 41.3,
+    "anchor": [
+      -58.394983,
+      -34.60033
+    ],
+    "heading": -3.101799,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -58.3956723,
+      -34.6008646,
+      -58.394341,
+      -34.5997847
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -56.6,
+          -57.2
+        ],
+        [
+          56.6,
+          -57.2
+        ],
+        [
+          56.6,
+          -54
+        ],
+        [
+          64.8,
+          -54
+        ],
+        [
+          64.8,
+          -40
+        ],
+        [
+          56.6,
+          -40
+        ],
+        [
+          56.6,
+          58.4
+        ],
+        [
+          -56.6,
+          58.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/1376292",
+    "notes": "Y = 0 is the pavement, graded level at 41.3 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/69/69y/palacio_de_aguas_corrientes/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.8
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "zinc": {
+        "slot": "foundation",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -26,
+        14,
+        112
+      ],
+      "lookAt": [
+        0,
+        13,
+        45
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-west-corner",
+      "position": [
+        92,
+        20,
+        88
+      ],
+      "lookAt": [
+        36,
+        11,
+        36
+      ],
+      "fov": 45
+    },
+    {
+      "name": "side-street",
+      "position": [
+        104,
+        16,
+        -20
+      ],
+      "lookAt": [
+        50,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -95,
+        85,
+        110
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Five bays are drawn in every wing; the ornament of each piece of terracotta is reduced to bands, panels, shields and studs.",
+    "The back front on Calle Viamonte is taken to match the front on Avenida Córdoba; no photograph of it was found.",
+    "The levels of the sloping block are averaged: the building stands on one level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -55.16999816894531,
+      -1.2000000476837158,
+      -55.619998931884766
+    ],
+    "max": [
+      55.16999816894531,
+      38.5,
+      56.91999816894531
+    ]
+  },
+  "size": [
+    110.33999633789062,
+    39.700000047683716,
+    112.53999710083008
+  ],
+  "mesh": {
+    "triangles": 62959,
+    "vertices": 129217,
+    "materials": 5,
+    "bytes": 5410488,
+    "sha256": "sha256:28044568aaaae47340de75b1b5b8a9b7c8d94c9efcf1c3681052e57e27b642e8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

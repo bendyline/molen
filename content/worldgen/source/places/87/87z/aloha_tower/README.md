@@ -1,27 +1,27 @@
 # Aloha Tower
 
-Honolulu Harbor's welcome of 1926: a pale concrete shaft on a broad base with a great arch on each side, three columns of windows between corner piers, a clock and the word ALOHA on all four faces, round-headed piers round an octagonal roof, and a copper gallery under a signal mast.
+The cream-colored tower of 1926 at Pier 9 of Honolulu Harbor: a cross-shaped base with an arched portal in each arm, lettered ALOHA over a green lattice; a square shaft with a tall slot of windows on each side; a 12 ft clock on each face under a balcony that says ALOHA again; a lookout between four corner turrets with rounded heads; an eight-sided copper roof with a pointed dormer on each side, a green crown and the white signal mast with its yard. A passage leads through the ground floor from the town to the pier.
 
 ## Dimensions and sources
 
-- 184 feet (56 m) to the top of the gallery and a 40-foot (12 m) flagpole above it; ten storeys (https://en.wikipedia.org/wiki/Aloha_Tower)
-- Plan of the base 12.8 m by 12.1 m, mapped height 56 m (https://www.openstreetmap.org/#map=19/21.30706/-157.86601)
-- Roof of the base 11.3 m, clock centres 38 m, balcony 40.7 m and heads of the corner piers 49.4 m, scaled from the published height (https://commons.wikimedia.org/wiki/File:Aloha_Tower_from_Sand_Island_(11007879065).jpg)
-- Shaft about 9.1 m wide, great arches about 5.5 m clear, scaled by the mapped width of the base (https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg)
+- 184 ft (56 m) high, ten stories, with a flag mast of 40 ft (12 m) on top; opened on 11 September 1926; designed by Arthur Reynolds; a clock on each of the four sides (https://en.wikipedia.org/wiki/Aloha_Tower)
+- Shaft 9.8 m wide, corner blocks at its foot 12 m, balcony of the lookout 10.7 m; clock 3.7 m across at 38.4 m; roof from 46.3 to 55 m; mast to 68 m with a yard of 11.6 m: scaled on the height of 184 ft in a photograph taken from far along the street (https://commons.wikimedia.org/wiki/File:1956-08-24_Aloha_Tower,_Honolulu.jpg)
+- Base 11.6 m high and 16.6 m over its arms, each arm 12.2 m wide; portal 4.3 m wide, passage 3.7 m high, arch to 9.3 m: scaled on the shaft (https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg)
+- Place and heading: axis of the outline (https://www.openstreetmap.org/way/61956192)
 
 ## References
 
-- https://www.openstreetmap.org/#map=19/21.30706/-157.86601: OpenStreetMap contributors, ODbL 1.0, 2026-11. Outline and height of the tower and of the marketplace round it.
-- https://en.wikipedia.org/wiki/Aloha_Tower: Wikipedia contributors, CC BY-SA 4.0, 2026. Published heights, storeys and date.
-- https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg: Daniel Ramirez, CC BY 2.0, 2011. A whole side from the palm walk: arch, windows, clock, crown.
-- https://commons.wikimedia.org/wiki/File:Aloha_Tower_from_Sand_Island_(11007879065).jpg: Eric Tessmer, CC BY 2.0, 2013. Heights of shaft, balcony, roof and mast across the harbour.
-- https://commons.wikimedia.org/wiki/File:Aloha_Tower_(closeup),_Honolulu.jpg: MPSharwood, CC BY-SA 4.0, 2015. Arch, sign, passage, windows of the base.
-- https://commons.wikimedia.org/wiki/File:Aloha_Tower_821.jpg: Gillfoto, CC BY-SA 3.0, 2013. Clocks, balcony, corner piers, roof, gallery and mast.
-- https://commons.wikimedia.org/wiki/File:Aloha_Tower_43.jpg: Gillfoto, CC BY-SA 3.0, 2013. Base and shaft from a corner; slots and cornice.
+- https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg: Daniel Ramirez from Honolulu, USA, CC BY 2.0. Front in full: portal, lattice, name, balcony, seven rows of windows with their spandrels, clock, lookout, roof, mast.
+- https://commons.wikimedia.org/wiki/File:1956-08-24_Aloha_Tower,_Honolulu.jpg: Kolforn, CC BY-SA 4.0. The whole outline from far away: proportions of all parts.
+- https://commons.wikimedia.org/wiki/File:Honolulu01.JPG: ErgoSum88, Public domain. From the air: arms of the base, corner turrets, dormers, eight-sided roof.
+- https://commons.wikimedia.org/wiki/File:Aloha_Tower_821.jpg: Gillfoto, CC BY-SA 3.0. The top from below at an angle: turrets with slits, dormers, balcony with its letters, crown.
+- https://commons.wikimedia.org/wiki/File:Aloha_Tower_43.jpg: Gillfoto, CC BY-SA 3.0. Corner view of the base: portals on two sides, narrow lights in the flanks, balconies on brackets.
+- https://commons.wikimedia.org/wiki/File:Aloha_Tower_(closeup),_Honolulu.jpg: MPSharwood, CC BY-SA 4.0. The portal close: lattice, name, pilasters, small windows, passage to the pier.
+- https://www.openstreetmap.org/way/61956192: OpenStreetMap contributors, ODbL 1.0. Place, heading, height 56 m.
+- https://en.wikipedia.org/wiki/Aloha_Tower: Wikipedia contributors, CC BY-SA 4.0. Height, mast, date, architect, clocks.
 
 ## Limitations
 
-- The clocks show one fixed time.
-- Stays of the mast and the lamps of the marketplace are left out.
-- The interior of the passage is plain; its mosaic floor is not modelled.
-- The marketplace buildings round the tower are the map's.
+- The map's outline (12.8 by 12.1 m) is smaller than the base is in the photographs; the model follows the photographs.
+- All four sides are drawn alike; the portals to the north-west and south-east show closed doors.
+- The bronze "Aloha 'Oe" statue beside the portal (1990s, in copyright) is left out.

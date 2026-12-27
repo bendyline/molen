@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edmund_pettus_bridge",
+  "kind": "static-structure",
+  "title": "Edmund Pettus Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edmund_pettus_bridge",
+        "output": "assets/places/dj/djf/edmund_pettus_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03e4d7b030269f42fa9456dfa70368ef857169aa4bb25372bf380c3ad5b62e26"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edmund_pettus_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

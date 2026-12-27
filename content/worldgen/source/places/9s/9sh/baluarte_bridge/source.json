@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baluarte_bridge",
+  "kind": "static-structure",
+  "title": "Baluarte Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baluarte_bridge",
+        "output": "assets/places/9s/9sh/baluarte_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0dcc99e4121551eaa7cff5ac96d63b233b24b706692e113fec1e8854cac8d019"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baluarte_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

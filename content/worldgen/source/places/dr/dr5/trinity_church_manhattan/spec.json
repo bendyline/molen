@@ -1,0 +1,392 @@
+{
+  "id": "trinity_church_manhattan",
+  "planId": "trinity_church_manhattan",
+  "title": "Trinity Church (Manhattan)",
+  "assetId": "molen.worldgen.structure.trinity_church_manhattan",
+  "wikidataId": "Q866896",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.0119185,
+    "latitude": 40.7079127
+  },
+  "visualBrief": "Richard Upjohn's brownstone Gothic Revival church of 1846 at the head of Wall Street. The tower stands forward on Broadway with paneled angle buttresses in four stages, a gabled porch with bronze doors, a tall four-light window under an ogee hood, a diamond clock on each side and paired belfry lights; behind its pierced parapet and four crocketed turrets rises an octagonal crocketed spire with gabled lights and a gilt cross. The nave stands over its aisles between battlements and rows of pinnacles, and ends over Trinity Place in a gabled wall with the great seven-light window between octagonal turrets. All Saints' Chapel of 1913 stands to the north, the low sacristy across the end and the Manning wing to the south.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/trinity_church_manhattan/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Trinity_Church_NYC,_front.JPG",
+    "https://commons.wikimedia.org/wiki/File:Trinity_Church,_Manhattan_spire.jpg",
+    "https://commons.wikimedia.org/wiki/File:Trinity_Church_&_Graveyard_18.jpg",
+    "https://commons.wikimedia.org/wiki/File:Trinity_Church_(29373567051).jpg",
+    "https://commons.wikimedia.org/wiki/File:TrinityChurchManhattan2019ChapelOfAllSaintsAndAstorCrossFromSoldiersMonumentFarther.jpg",
+    "https://commons.wikimedia.org/wiki/File:Detroit_Photographic_Company_(0628)_-_Trinity_Church,_Manhattan.jpg",
+    "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+    "https://en.wikipedia.org/wiki/Trinity_Church_(Manhattan)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and part heights of the mapped OpenStreetMap building: tower 13.8 m square with its buttresses at the foot, 12.1 m and 10.8 m higher up, parapet at 41 m; nave 13.7 m wide and 25 m high; aisles 25.2 m across; chapel, sacristy and wing",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "The spire stands 281 ft (85.6 m) high; consecrated 1846, designed by Richard Upjohn; the Chapel of All Saints was added in 1913 and the Manning wing in 1966",
+      "source": "https://en.wikipedia.org/wiki/Trinity_Church_(Manhattan)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 11.1,
+    "anchor": [
+      -74.0119185,
+      40.7079127
+    ],
+    "heading": 2.586098,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -74.0126538,
+      40.7077646,
+      -74.0117159,
+      40.7083474
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.4,
+          -9.3
+        ],
+        [
+          3.6,
+          -9.3
+        ],
+        [
+          3.6,
+          -21.6
+        ],
+        [
+          14.8,
+          -21.6
+        ],
+        [
+          14.8,
+          -15.6
+        ],
+        [
+          26.3,
+          -15.6
+        ],
+        [
+          26.3,
+          -28.4
+        ],
+        [
+          55.4,
+          -28.4
+        ],
+        [
+          55.4,
+          -15
+        ],
+        [
+          53.5,
+          -15
+        ],
+        [
+          53.5,
+          2.7
+        ],
+        [
+          57.2,
+          2.7
+        ],
+        [
+          57.2,
+          9.2
+        ],
+        [
+          61.3,
+          9.2
+        ],
+        [
+          61.8,
+          18.5
+        ],
+        [
+          4.4,
+          18.5
+        ],
+        [
+          4.4,
+          13.4
+        ],
+        [
+          -11.8,
+          13.4
+        ],
+        [
+          -11.8,
+          5.8
+        ],
+        [
+          -9.4,
+          5.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/40.70801/-74.01221",
+    "notes": "The origin stands in the tower; +X runs from Broadway to Trinity Place along the mapped aisle wall. The cutout also takes in a small unnamed block (6888668414371206) that the map draws over the corner of the tower, where the aerials show only a scaffold shed. The floor is levelled at 11.1 m, the churchyard's height."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/dr5/trinity_church_manhattan/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      },
+      "gilt": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.6
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.6
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.6
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "broadway-front",
+      "position": [
+        -75,
+        14,
+        -12
+      ],
+      "lookAt": [
+        0,
+        34,
+        -1
+      ],
+      "fov": 62
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -22,
+        40,
+        75
+      ],
+      "lookAt": [
+        18,
+        20,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "trinity-place",
+      "position": [
+        118,
+        30,
+        -30
+      ],
+      "lookAt": [
+        15,
+        28,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "spire-and-roofs",
+      "position": [
+        -55,
+        75,
+        -50
+      ],
+      "lookAt": [
+        8,
+        30,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Heights are read from one photograph by perspective and scaled by the mapped plan, not surveyed; they agree with the mapped parapet within about 1 m.",
+    "The chapel, the sacristy and the Manning wing are estimated from oblique photographs; the wing's windows are regular placeholders.",
+    "Tracery is simplified to pointed heads and rings; carved bosses, gargoyles and the churchyard with its monuments are left out.",
+    "The saints in their niches are plain faceted figures.",
+    "The cast-iron footbridge over Trinity Place is left to the map; only its stone landing is drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.199999809265137,
+      -2.5999999046325684,
+      -26.959999084472656
+    ],
+    "max": [
+      59.79999923706055,
+      85.6500015258789,
+      17.950000762939453
+    ]
+  },
+  "size": [
+    68.99999904632568,
+    88.25000143051147,
+    44.90999984741211
+  ],
+  "mesh": {
+    "triangles": 33730,
+    "vertices": 78026,
+    "materials": 5,
+    "bytes": 3216912,
+    "sha256": "sha256:d61a41b3e811ba9059662635f858c70dd79dbb067feedbce0062f62ebd362363"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

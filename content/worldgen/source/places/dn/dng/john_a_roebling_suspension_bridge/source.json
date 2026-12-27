@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.john_a_roebling_suspension_bridge",
+  "kind": "static-structure",
+  "title": "John A. Roebling Suspension Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.john_a_roebling_suspension_bridge",
+        "output": "assets/places/dn/dng/john_a_roebling_suspension_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37babd2cef096e0815fc4fd5848cf342c5288b43bb50a8b9f3e911bf6c01f682"
+      }
+    ],
+    "generators": [
+      {
+        "id": "john_a_roebling_suspension_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

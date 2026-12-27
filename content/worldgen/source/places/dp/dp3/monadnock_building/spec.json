@@ -1,0 +1,306 @@
+{
+  "id": "monadnock_building",
+  "planId": "monadnock_building",
+  "title": "Monadnock Building",
+  "assetId": "molen.worldgen.structure.monadnock_building",
+  "wikidataId": "Q1199833",
+  "category": "skyscraper",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -87.629552,
+    "latitude": 41.877538
+  },
+  "visualBrief": "Two skyscrapers in one long, thin block of the Chicago Loop. The northern half, by Burnham & Root (1891), carries sixteen storeys on brick walls six feet thick, without ornament: the foot flares, canted bays run up thirteen floors, the corners are cut back as they climb and the parapet swells like an Egyptian capital. Holabird & Roche's southern half (1893) hides a steel frame behind a terracotta base with arched entrances, an arcade and a bracketed cornice.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dp3/monadnock_building/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey_PHOTOCOPY_OF_MEASURED_DRAWING_BY_DIETER_SENGLER,_1964_EAST_(DEARBORN_STREET)_ELEVATION_-_Monadnock_Block,_53_West_Jackson_Boulevard,_Chicago,_HABS_ILL,16-CHIG,88-6.tif",
+    "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey_PHOTOCOPY_OF_MEASURED_DRAWING_BY_DIETER_SENGLER,_1964_ELEVATION,_PLAN_AND_SECTION_OF_TYPICAL_BAY_SHOWING_SECOND,_THIRD,_FIFTEENTH_AND_SIXTEENTH_HABS_ILL,16-CHIG,88-9.tif",
+    "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey_Cervin_Robinson,_Photographer_August_3,_1963_EXTERIOR_FROM_NORTHEAST_-_Monadnock_Block,_53_West_Jackson_Boulevard,_Chicago,_Cook_County,_IL_HABS_ILL,16-CHIG,88-1.tif",
+    "https://commons.wikimedia.org/wiki/File:Monadnock.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monadnock_Building_South_Facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monadnock_Building_Elevated_East.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monadnock_Building_East_Facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monadnock_Building_South_Entrance.jpg",
+    "https://commons.wikimedia.org/wiki/File:MONADNOCK_BUILDING_AERIAL_1910.jpg",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_4County_Cook_2017_LAS_2019/",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Monadnock_Building"
+  ],
+  "dimensions": [
+    {
+      "fact": "Northern parapet 61.8 m, southern cornice 62.7 m and roof 64.1 m, lift houses to 69.4 m over the pavement",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_4County_Cook_2017_LAS_2019/"
+    },
+    {
+      "fact": "Storeys of 3.54 m, bays 5.7 m wide standing out 0.78 m, five to a long side and two on Jackson Boulevard",
+      "source": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey_PHOTOCOPY_OF_MEASURED_DRAWING_BY_DIETER_SENGLER,_1964_EAST_(DEARBORN_STREET)_ELEVATION_-_Monadnock_Block,_53_West_Jackson_Boulevard,_Chicago,_HABS_ILL,16-CHIG,88-6.tif"
+    },
+    {
+      "fact": "Built 1889-1893; architects Burnham & Root and Holabird & Roche",
+      "source": "https://en.wikipedia.org/wiki/Monadnock_Building"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 181.4,
+    "anchor": [
+      -87.629552,
+      41.877538
+    ],
+    "heading": 0.016232,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -87.6297139,
+      41.8769721,
+      -87.6293901,
+      41.8781057
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.4,
+          -62.9
+        ],
+        [
+          12.4,
+          -62.9
+        ],
+        [
+          12.4,
+          62.7
+        ],
+        [
+          -12.4,
+          62.7
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the one mapped building."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dp3/monadnock_building/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "terracotta": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "terracotta": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "terracotta": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "terracotta": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "jackson-corner",
+      "position": [
+        48,
+        2,
+        -104
+      ],
+      "lookAt": [
+        2,
+        28,
+        -44
+      ],
+      "fov": 62
+    },
+    {
+      "name": "dearborn-entrances",
+      "position": [
+        42,
+        2,
+        58
+      ],
+      "lookAt": [
+        8,
+        14,
+        22
+      ],
+      "fov": 55
+    },
+    {
+      "name": "south-front",
+      "position": [
+        34,
+        24,
+        112
+      ],
+      "lookAt": [
+        0,
+        34,
+        48
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roofs",
+      "position": [
+        -70,
+        104,
+        -80
+      ],
+      "lookAt": [
+        0,
+        52,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The Federal Street side repeats the Dearborn Street side; no open photograph shows it whole.",
+    "Terracotta ornament, rope mouldings, lamps, shop signs and fire escapes are simplified or left out.",
+    "Letters over the entrances are not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.729999542236328,
+      -1.2000000476837158,
+      -62.08000183105469
+    ],
+    "max": [
+      11.729999542236328,
+      69.5199966430664,
+      62.630001068115234
+    ]
+  },
+  "size": [
+    23.459999084472656,
+    70.71999669075012,
+    124.71000289916992
+  ],
+  "mesh": {
+    "triangles": 35848,
+    "vertices": 72896,
+    "materials": 4,
+    "bytes": 3057232,
+    "sha256": "sha256:a0c8ba2d86602156ef36123063a63f4192b28b9c655994a288a064bebf994f11"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

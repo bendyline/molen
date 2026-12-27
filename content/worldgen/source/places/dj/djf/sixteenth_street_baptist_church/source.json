@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sixteenth_street_baptist_church",
+  "kind": "static-structure",
+  "title": "16th Street Baptist Church, Birmingham",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sixteenth_street_baptist_church",
+        "output": "assets/places/dj/djf/sixteenth_street_baptist_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e723074ffe4a164c41671d4e74a39c3c4d0415e507d7153371a2f8b851d0d924"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sixteenth_street_baptist_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

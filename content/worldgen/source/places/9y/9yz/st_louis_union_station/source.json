@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_louis_union_station",
+  "kind": "static-structure",
+  "title": "St. Louis Union Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_louis_union_station",
+        "output": "assets/places/9y/9yz/st_louis_union_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c6c05c173b86378359a17ceda4acdb1e8b5e4c468befd47c31e5c29eedda0a2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_louis_union_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

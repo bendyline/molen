@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rose_bowl_stadium",
+  "kind": "static-structure",
+  "title": "Rose Bowl Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rose_bowl_stadium",
+        "output": "assets/places/9q/9q5/rose_bowl_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a16a0ee031da2ee805e9979dd113f169ba8f34dbf11c54ee07588a360754479f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rose_bowl_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_war_memorial_canada",
+  "kind": "static-structure",
+  "title": "National War Memorial (The Response)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_war_memorial_canada",
+        "output": "assets/places/f2/f24/national_war_memorial_canada/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba8b62dc99f3def9bf4d6c551f59a69be7e84402825607c3d30849f5646c6961"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_war_memorial_canada",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

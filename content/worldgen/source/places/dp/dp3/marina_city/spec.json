@@ -1,0 +1,314 @@
+{
+  "id": "marina_city",
+  "planId": "marina_city",
+  "title": "Marina City",
+  "assetId": "molen.worldgen.structure.marina_city",
+  "wikidataId": "Q653584",
+  "category": "skyscraper",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -87.628761,
+    "latitude": 41.887986
+  },
+  "visualBrief": "Bertrand Goldberg's pair of corncob towers on the Chicago River, built 1959-1967 as a city within a city. Each stands on fifteen turns of parking ramp held by flared columns, breaks open for a laundry floor, then climbs forty storeys of wedge-shaped flats whose sixteen balconies a floor swell out like petals round a concrete core. A saddle-roofed theatre, a slab of former offices and a podium over the marina complete the block.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dp3/marina_city/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Marina_City_marina_by_Matthew_Bisanz.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015_Chicago_05.JPG",
+    "https://commons.wikimedia.org/wiki/File:Marina_City_Parking.jpg",
+    "https://commons.wikimedia.org/wiki/File:Marinacity466.JPG",
+    "https://commons.wikimedia.org/wiki/File:Marina_City_Chicago_2012-0224.jpg",
+    "https://commons.wikimedia.org/wiki/File:Marina_City_on_the_Chicago_River.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chicago_(ILL)_River_North,_Marina_city,_1964_(4825276058).jpg",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_4County_Cook_2017_LAS_2019/",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Marina_City"
+  ],
+  "dimensions": [
+    {
+      "fact": "Roofs 165 m and core tops 180.5 m over the lower level at 177.0 m (NAVD88); plaza 9.6 m, top deck of the ramps 52.5 m, theatre vault 25.6-37.8 m, hotel slab 63.7 m",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_4County_Cook_2017_LAS_2019/"
+    },
+    {
+      "fact": "Sixteen bays round each tower, 40.4 m across the balconies",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_4County_Cook_2017_LAS_2019/"
+    },
+    {
+      "fact": "Two residential towers of 65 storeys, 179 m; built 1959-1967; architect Bertrand Goldberg",
+      "source": "https://en.wikipedia.org/wiki/Marina_City"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 177,
+    "anchor": [
+      -87.628761,
+      41.887986
+    ],
+    "heading": 0,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -87.6294669,
+      41.887734,
+      -87.6281939,
+      41.8888939
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -58.5,
+          -100.9
+        ],
+        [
+          43.2,
+          -100.9
+        ],
+        [
+          43.2,
+          -55
+        ],
+        [
+          47,
+          -55
+        ],
+        [
+          47,
+          28
+        ],
+        [
+          -58.5,
+          28
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the two towers with their parts, the theatre, the hotel and the low block behind it, the plaza's restaurants and the bridge house at the corner."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dp3/marina_city/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-river",
+      "position": [
+        25,
+        3,
+        135
+      ],
+      "lookAt": [
+        -4,
+        62,
+        -10
+      ],
+      "fov": 62
+    },
+    {
+      "name": "ramps-and-podium",
+      "position": [
+        -62,
+        14,
+        82
+      ],
+      "lookAt": [
+        -14,
+        30,
+        -6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "balconies",
+      "position": [
+        72,
+        96,
+        48
+      ],
+      "lookAt": [
+        23.9,
+        108,
+        -23.8
+      ],
+      "fov": 45
+    },
+    {
+      "name": "theatre-and-hotel",
+      "position": [
+        -150,
+        60,
+        20
+      ],
+      "lookAt": [
+        -24,
+        28,
+        -40
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The ramps wind up in a continuous spiral; they are drawn as level decks.",
+    "The balconies' thin railings are left out; from the lower levels of detail the balconies are bands on a fluted shaft.",
+    "The hotel's street fronts, the low block north of it and the street sides of the podium are simplified, since open photographs hardly show them.",
+    "The World's streets lie at the river level here, so the plaza stands 9.6 m over them as it does over the lower level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -56.58000183105469,
+      -3,
+      -99.68000030517578
+    ],
+    "max": [
+      45.29999923706055,
+      180.5,
+      25.996116638183594
+    ]
+  },
+  "size": [
+    101.88000106811523,
+    183.5,
+    125.67611694335938
+  ],
+  "mesh": {
+    "triangles": 54892,
+    "vertices": 102554,
+    "materials": 4,
+    "bytes": 4353436,
+    "sha256": "sha256:703d8e198832b83c1ba7c281f904db7ea55c21a297ef7aaf965b0fa07171a91c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

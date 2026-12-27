@@ -1,0 +1,478 @@
+{
+  "id": "mackinac_bridge",
+  "planId": "mackinac_bridge",
+  "title": "Mackinac Bridge",
+  "assetId": "molen.worldgen.structure.mackinac_bridge",
+  "wikidataId": "Q12568",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.7280824,
+    "latitude": 45.8153351
+  },
+  "visualBrief": "David B. Steinman's suspension bridge of 1957 across the Straits of Mackinac: a 1,158 m main span between two ivory steel towers 168 m high, each with three arched struts above the road and one below it pierced by three crossed panels; side spans of 549 m to the concrete cable bents; the short backstay spans in which the cables run down inside the truss to the anchorages with their folded side blocks; and green deck trusses on hammerhead and twin-column piers down to Mackinaw City in the south and the causeway of St. Ignace in the north. The two inner lanes of the suspended spans are open steel grating and read darker than the outer ones.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f0/f05/mackinac_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/375341624",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Mackinac_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:LightningVolt_Mackinac_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:2007_Michigan_Mackinac_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mackinac_Bridge_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mackinac_Bridge-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:2009-0618-MackinawCity-MackinawBridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mackinac_Bridge_2022.jpg",
+    "https://en.wikipedia.org/wiki/Mackinac_Bridge"
+  ],
+  "dimensions": [
+    {
+      "fact": "Main span 3,800 ft (1,158 m), 7,400 ft (2,256 m) from cable bent to cable bent, towers 552 ft (168 m) above the water, road 200 ft (61 m) above the water at mid-span, clearance 155 ft (47 m), roadway 54 ft (16.5 m) with a 3 ft catwalk, curb and rail on each side, stiffening truss 68 ft (20.7 m) wide and 38 ft (11.6 m) deep, cables 24.5 in (62 cm)",
+      "source": "https://en.wikipedia.org/wiki/Mackinac_Bridge"
+    },
+    {
+      "fact": "Tower positions (ways 1110904881 and 1110904882, 1,158 m apart), anchorages from 1,277 to 1,316 m from the middle, cable bents at 1,128 m, both ends of the bridge",
+      "source": "https://www.openstreetmap.org/way/375341624"
+    },
+    {
+      "fact": "Positions of the approach piers, the dark grated inner lanes between the cable bents, plan of the anchorages, start of the causeway",
+      "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer"
+    },
+    {
+      "fact": "Road 53 m above the water at the towers and falling about 1.6 % southward and 2.5 % northward; struts at 30-38, 85-93, 123-131 and 156-165 m; cable sag of the side spans",
+      "source": "https://commons.wikimedia.org/wiki/File:2007_Michigan_Mackinac_Bridge.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 176.93,
+    "anchor": [
+      -84.7280824,
+      45.8153351
+    ],
+    "heading": 1.467124,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the water of the straits in the World's elevation data, 176.93 m. Pedestals, piers and anchorages go 14 m below it; the bents on the southern shore 3 m below it, the last of them between the two lanes of Huron Avenue, under ground that lies 1 to 6 m above the water.",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "maxDistance": 80
+    },
+    "bounds": [
+      -84.7330302,
+      45.7859641,
+      -84.7242217,
+      45.8374119
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -589,
+          -24
+        ],
+        [
+          -572,
+          -24
+        ],
+        [
+          -572,
+          26
+        ],
+        [
+          -589,
+          26
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -589,
+            -24
+          ],
+          [
+            -572,
+            -24
+          ],
+          [
+            -572,
+            26
+          ],
+          [
+            -589,
+            26
+          ]
+        ],
+        [
+          [
+            569,
+            -26
+          ],
+          [
+            586,
+            -26
+          ],
+          [
+            586,
+            24
+          ],
+          [
+            569,
+            24
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The two tower blocks of the map, which the model's towers replace."
+    },
+    "source": "https://www.openstreetmap.org/way/375341624",
+    "notes": "Origin midway between the towers, +X north to St. Ignace. replaceRoads takes both carriageways of I 75 off between Huron Avenue in Mackinaw City and the causeway, and hands the road's heights (10.4 m and 6.8 m) to the mapped road beyond.",
+    "replaceRoads": {
+      "length": 5619,
+      "width": 26,
+      "outline": [
+        [
+          -3217,
+          -13
+        ],
+        [
+          2402,
+          -13
+        ],
+        [
+          2402,
+          13
+        ],
+        [
+          -3217,
+          13
+        ]
+      ],
+      "deckHeights": [
+        10.4,
+        6.8
+      ],
+      "deckEndpoints": [
+        [
+          -3217,
+          0
+        ],
+        [
+          2402,
+          0
+        ]
+      ],
+      "deckProfile": [
+        [
+          -3217,
+          10.4,
+          0
+        ],
+        [
+          -2700,
+          18.75,
+          0
+        ],
+        [
+          -2200,
+          26.82,
+          0
+        ],
+        [
+          -1700,
+          34.9,
+          0
+        ],
+        [
+          -1200,
+          42.97,
+          0
+        ],
+        [
+          -850,
+          48.63,
+          0
+        ],
+        [
+          -579.1,
+          53,
+          0
+        ],
+        [
+          -400,
+          57.18,
+          0
+        ],
+        [
+          -200,
+          60.05,
+          0
+        ],
+        [
+          0,
+          61,
+          0
+        ],
+        [
+          200,
+          60.05,
+          0
+        ],
+        [
+          400,
+          57.18,
+          0
+        ],
+        [
+          579.1,
+          53,
+          0
+        ],
+        [
+          850,
+          46.13,
+          0
+        ],
+        [
+          1200,
+          37.26,
+          0
+        ],
+        [
+          1600,
+          27.13,
+          0
+        ],
+        [
+          2000,
+          16.99,
+          0
+        ],
+        [
+          2402,
+          6.8,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184410625843,
+        38537011,
+        35184412029019,
+        39940187,
+        35184412029022,
+        39940190,
+        35184983337524,
+        611248692,
+        35184451725166,
+        79636334,
+        35184983337535,
+        611248703
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f0/f05/mackinac_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.92
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-bridge-from-the-east",
+      "position": [
+        -900,
+        260,
+        2300
+      ],
+      "lookAt": [
+        -100,
+        40,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "south-tower",
+      "position": [
+        -1000,
+        60,
+        330
+      ],
+      "lookAt": [
+        -600,
+        85,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-anchorage",
+      "position": [
+        -1480,
+        75,
+        190
+      ],
+      "lookAt": [
+        -1240,
+        28,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "road-to-the-tower",
+      "position": [
+        380,
+        82,
+        -50
+      ],
+      "lookAt": [
+        579,
+        85,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Heights of the road between the published mid-span level and the two shores are scaled from photographs taken from the side, to a meter or two; the grades are drawn straight.",
+    "Each pair of suspender ropes is drawn as one rope, thicker than the real ones so that it stays visible; the lower lateral bracing is reduced to cross struts.",
+    "Panel lengths of the approach trusses are even divisions of each span; which spans are deepened over their piers is generalized from photographs.",
+    "The visitor centre built under the southern girder spans and the causeway beyond the northern end are the World's own."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3217.030029296875,
+      -14.029999732971191,
+      -17.950000762939453
+    ],
+    "max": [
+      2402.39990234375,
+      170.60000610351562,
+      17.950000762939453
+    ]
+  },
+  "size": [
+    5619.429931640625,
+    184.63000583648682,
+    35.900001525878906
+  ],
+  "mesh": {
+    "triangles": 57193,
+    "vertices": 114091,
+    "materials": 3,
+    "bytes": 4796052,
+    "sha256": "sha256:b02337925bf3eac20538edee5147e328bd3cec9133a6759f060ea380d1f3e058"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

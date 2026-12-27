@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vizcaya_miami",
+  "kind": "static-structure",
+  "title": "Vizcaya Museum and Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vizcaya_miami",
+        "output": "assets/places/dh/dhw/vizcaya_miami/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00c87f932f4854770b251a3bb3a8aff2b65733288b6bb349b270b927b54f8656"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vizcaya_miami",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boston_public_library",
+  "kind": "static-structure",
+  "title": "Boston Public Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boston_public_library",
+        "output": "assets/places/dr/drt/boston_public_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b82d8709ec5cad1cb0529e3e4d1cfe151a808d7e349136693835a69429267cb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boston_public_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

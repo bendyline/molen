@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xunantunich_el_castillo",
+  "kind": "static-structure",
+  "title": "Xunantunich",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xunantunich_el_castillo",
+        "output": "assets/places/d5/d50/xunantunich_el_castillo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed3044472c97b6ad47bf12586625a6c6bfb5d1ddfd29a6b07e9625888f71b6e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xunantunich_el_castillo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

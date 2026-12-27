@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.supreme_federal_court_palace",
+  "kind": "static-structure",
+  "title": "Supreme Federal Court Palace, Brasília",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.supreme_federal_court_palace",
+        "output": "assets/places/6v/6vj/supreme_federal_court_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd75eb35393f11f55155fb0735fa28440a85aa10a9c0748f9bcdccfbfc3d2736"
+      }
+    ],
+    "generators": [
+      {
+        "id": "supreme_federal_court_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.natural_history_museum_of_los_angeles",
+  "kind": "static-structure",
+  "title": "Natural History Museum of Los Angeles County",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.natural_history_museum_of_los_angeles",
+        "output": "assets/places/9q/9q5/natural_history_museum_of_los_angeles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe7e58a026822dbe4a7a73d3e428fd2601d183951f7a92d63d8a62f444315118"
+      }
+    ],
+    "generators": [
+      {
+        "id": "natural_history_museum_of_los_angeles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

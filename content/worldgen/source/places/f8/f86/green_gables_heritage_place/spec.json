@@ -1,0 +1,459 @@
+{
+  "id": "green_gables_heritage_place",
+  "planId": "green_gables_heritage_place",
+  "title": "Green Gables Heritage Place",
+  "assetId": "molen.worldgen.structure.green_gables_heritage_place",
+  "wikidataId": "Q1109932",
+  "category": "farmstead museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -63.3821695,
+    "latitude": 46.488155
+  },
+  "visualBrief": "The farm at Cavendish that Lucy Maud Montgomery gave to Anne of Green Gables: the white L-shaped farmhouse with green gables, shutters and roof, its picket fence, flower beds and apple tree, the shingled barn, granary and sheds round the farmyard with a buggy standing in it, and the visitors' centre of 2019 with its barn-shaped halls, on their sloping lawns.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f8/f86/green_gables_heritage_place/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/copyright",
+    "https://commons.wikimedia.org/wiki/File:Green_Gables_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Gables_Heritage_Place.jpg",
+    "https://commons.wikimedia.org/wiki/File:Greengablesfarmpano.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Gables_(8061958871).jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Gables_House_front_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Gables_House_backyard.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Gables_Heritage_Place,_Cavendish_(471121)_(9447896415).jpg",
+    "https://sabmagazine.com/?p=35985",
+    "https://www.constructioncanada.net/",
+    "https://en.wikipedia.org/wiki/Green_Gables_(Prince_Edward_Island)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Farmhouse 17 m long and 10 to 11 m deep, ridge 8 m; barn wings 26 m and 24 m long, ridge 9 m; visitors' centre about 58 x 36 m, ridges 9.2 m; ground 11 to 15 m over the sea",
+      "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+    },
+    {
+      "fact": "Gables, paired sashes, shutters, porch, side entries, dormers and chimneys of the farmhouse",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_Gables_02.jpg"
+    },
+    {
+      "fact": "House of the 1830s, home of Montgomery's cousins the Macneills; in the national park since 1937",
+      "source": "https://en.wikipedia.org/wiki/Green_Gables_(Prince_Edward_Island)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 13.9,
+    "anchor": [
+      -63.3821695,
+      46.488155
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 13.9 m above the sea in the survey, the ground at the barn and the house; the site grade lays the surveyed slope under the model.",
+    "bounds": [
+      -63.3826392,
+      46.4875791,
+      -63.381752,
+      46.4888839
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -36,
+          -78
+        ],
+        [
+          -22,
+          -81
+        ],
+        [
+          0,
+          -76
+        ],
+        [
+          8,
+          -70
+        ],
+        [
+          32,
+          -68
+        ],
+        [
+          32,
+          -36
+        ],
+        [
+          27,
+          -14
+        ],
+        [
+          27,
+          54
+        ],
+        [
+          -2,
+          54
+        ],
+        [
+          -2,
+          48
+        ],
+        [
+          -12,
+          62
+        ],
+        [
+          -19,
+          64
+        ],
+        [
+          -26,
+          56
+        ],
+        [
+          -35,
+          43
+        ],
+        [
+          -29,
+          37
+        ],
+        [
+          -24,
+          32
+        ],
+        [
+          -26,
+          14
+        ],
+        [
+          -28,
+          10
+        ],
+        [
+          -28,
+          -2
+        ],
+        [
+          -22,
+          -10
+        ],
+        [
+          -22,
+          -30
+        ],
+        [
+          -16,
+          -36
+        ],
+        [
+          -16,
+          -44
+        ],
+        [
+          -27,
+          -47
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Origin 46.488155 N, 63.38217 W, +X east. The survey puts the buildings about 4 m east of their mapped outlines."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f8/f86/green_gables_heritage_place/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.88
+      },
+      "shingle": {
+        "slot": "door",
+        "graph": "shingle_cedar",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.9
+      },
+      "turf": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "shingle_asphalt",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "shingle": {
+            "slot": "door",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "turf": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "shingle": {
+            "slot": "door",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "turf": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "shingle": {
+            "slot": "door",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "turf": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_asphalt",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-of-the-house",
+      "position": [
+        33,
+        5,
+        63
+      ],
+      "lookAt": [
+        12,
+        3.5,
+        42
+      ],
+      "fov": 45
+    },
+    {
+      "name": "house-from-the-farmyard",
+      "position": [
+        -7,
+        3.5,
+        18
+      ],
+      "lookAt": [
+        9,
+        3.5,
+        41
+      ],
+      "fov": 50
+    },
+    {
+      "name": "barn-from-the-yard",
+      "position": [
+        22,
+        3,
+        26
+      ],
+      "lookAt": [
+        2,
+        3,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "visitors-centre",
+      "position": [
+        -1,
+        14,
+        -112
+      ],
+      "lookAt": [
+        2,
+        2,
+        -58
+      ],
+      "fov": 55
+    },
+    {
+      "name": "courtyard-between",
+      "position": [
+        52,
+        6,
+        -14
+      ],
+      "lookAt": [
+        6,
+        3,
+        -34
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above",
+      "position": [
+        95,
+        60,
+        95
+      ],
+      "lookAt": [
+        2,
+        0,
+        -4
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "No openly licensed photograph of the visitors' centre was found: its volumes and roofs are surveyed, its windows, colours and materials follow written descriptions.",
+    "The three western sheds and the north side of the barn are plain, with estimated doors and windows.",
+    "Only the apple tree before the house stands in the model; the woods west of the yard are left to the World. Insides are not modelled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33,
+      -5.547999858856201,
+      -83
+    ],
+    "max": [
+      44,
+      10.600000381469727,
+      72
+    ]
+  },
+  "size": [
+    77,
+    16.148000240325928,
+    155
+  ],
+  "mesh": {
+    "triangles": 10082,
+    "vertices": 20064,
+    "materials": 5,
+    "bytes": 846496,
+    "sha256": "sha256:cec58e83a6ee714f1818858867db499edc137cd296c02cb23a6cefd727592893"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_asphalt",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

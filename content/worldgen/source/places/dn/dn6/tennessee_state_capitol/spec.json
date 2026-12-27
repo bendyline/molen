@@ -1,0 +1,420 @@
+{
+  "id": "tennessee_state_capitol",
+  "planId": "tennessee_state_capitol",
+  "title": "Tennessee State Capitol",
+  "assetId": "molen.worldgen.structure.tennessee_state_capitol",
+  "wikidataId": "Q2570396",
+  "category": "government",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.7842361,
+    "latitude": 36.1658292
+  },
+  "visualBrief": "The Greek Revival statehouse on Nashville's highest hill, designed by William Strickland and built of local limestone between 1845 and 1859; the architect is buried in its walls. Eight fluted Ionic columns stand on rusticated piers across each end under a pediment, and six more before each long side under a flat attic. A square tower of rough ashlar rises through the low green copper roof and carries a round lantern with Corinthian columns after the Choragic Monument of Lysicrates in Athens. The whole stands on a stone terrace with broad stairs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dn6/tennessee_state_capitol/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Tennessee_State_Capitol_2022e.jpg",
+    "https://commons.wikimedia.org/wiki/File:TennCap3.jpg",
+    "https://commons.wikimedia.org/wiki/File:TennCap9.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tennessee_State_Capitol_2022f.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tennessee_State_Capitol_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tennessee_State_Capitol_aerial_view_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tennesse_State_Capitol_(55257844256).jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Tennessee_State_Capitol"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped plan: main block 34.4 by 73 m, side porticoes to 41.2 m wide and 21.2 m long, terrace 42 by 82 m with side parts to 49.5 m, tower 11 m square, lantern 9.4 m across",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Total height 206 ft 7 in from the ground to the top of the tower (published as 206 feet)",
+      "source": "https://en.wikipedia.org/wiki/Tennessee_State_Capitol"
+    },
+    {
+      "fact": "Built 1845-1859 to the design of William Strickland; Ionic porticoes modelled on the Erechtheion, lantern on the Choragic Monument of Lysicrates",
+      "source": "https://en.wikipedia.org/wiki/Tennessee_State_Capitol"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 170.9,
+    "anchor": [
+      -86.7842361,
+      36.1658292
+    ],
+    "heading": 0.497689,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -86.7846894,
+      36.1653904,
+      -86.7837828,
+      36.166268
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -23,
+          -43
+        ],
+        [
+          -6,
+          -43
+        ],
+        [
+          -6,
+          -47
+        ],
+        [
+          6,
+          -47
+        ],
+        [
+          6,
+          -43
+        ],
+        [
+          23,
+          -43
+        ],
+        [
+          23,
+          -20
+        ],
+        [
+          26.5,
+          -20
+        ],
+        [
+          26.5,
+          -10.5
+        ],
+        [
+          30,
+          -10.5
+        ],
+        [
+          30,
+          10.5
+        ],
+        [
+          26.5,
+          10.5
+        ],
+        [
+          26.5,
+          20
+        ],
+        [
+          23,
+          20
+        ],
+        [
+          23,
+          43
+        ],
+        [
+          6,
+          43
+        ],
+        [
+          6,
+          47
+        ],
+        [
+          -6,
+          47
+        ],
+        [
+          -6,
+          43
+        ],
+        [
+          -23,
+          43
+        ],
+        [
+          -23,
+          20
+        ],
+        [
+          -26.5,
+          20
+        ],
+        [
+          -26.5,
+          10.5
+        ],
+        [
+          -30,
+          10.5
+        ],
+        [
+          -30,
+          -10.5
+        ],
+        [
+          -26.5,
+          -10.5
+        ],
+        [
+          -26.5,
+          -20
+        ],
+        [
+          -23,
+          -20
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (buildings 35184621236461, 454, 464 and 465 in the zoom-15 tiles)",
+    "notes": "The middle of the building stands at the anchor; +Z faces Charlotte Avenue. The hilltop is graded level at the drive."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dn/dn6/tennessee_state_capitol/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "ashlar": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.7
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.7
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        10,
+        6,
+        92
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "corner",
+      "position": [
+        -62,
+        5,
+        66
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "side-portico",
+      "position": [
+        64,
+        4,
+        0
+      ],
+      "lookAt": [
+        10,
+        13,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "aerial",
+      "position": [
+        -70,
+        72,
+        110
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs and fitted to the published total height, to about 0.4 m.",
+    "The west side is drawn like the east side; its stair may be narrower than built.",
+    "The Corinthian capitals, the crest and the finial are simplified.",
+    "The statues, tombs and gardens in the grounds are left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.299999237060547,
+      -2.5999999046325684,
+      -45.900001525878906
+    ],
+    "max": [
+      29.299999237060547,
+      69.9000015258789,
+      45.79999923706055
+    ]
+  },
+  "size": [
+    58.599998474121094,
+    72.50000143051147,
+    91.70000076293945
+  ],
+  "mesh": {
+    "triangles": 32084,
+    "vertices": 64886,
+    "materials": 5,
+    "bytes": 2724092,
+    "sha256": "sha256:b799082053428ebc1b12622255139588b5a7d0dbe5b87c4ab438fd8122b3b40b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

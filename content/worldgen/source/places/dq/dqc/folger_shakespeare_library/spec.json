@@ -1,0 +1,301 @@
+{
+  "id": "folger_shakespeare_library",
+  "planId": "folger_shakespeare_library",
+  "title": "Folger Shakespeare Library",
+  "assetId": "molen.worldgen.structure.folger_shakespeare_library",
+  "wikidataId": "Q728116",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.003,
+    "latitude": 38.8893
+  },
+  "visualBrief": "Paul Cret's white marble library of 1932 on Capitol Hill: a long, low, flat-roofed block whose front is a classical colonnade stripped to fluted piers, with nine tall windows behind geometric metal screens, a door in a stepped recess at each end under a flat hood, planters beside the steps, and thin mouldings and inscriptions on the plain wall above.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/folger_shakespeare_library/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Folger_Shakespeare_Library",
+    "https://commons.wikimedia.org/wiki/File:Folger_Shakespeare_Library_(53830789502).jpg",
+    "https://commons.wikimedia.org/wiki/File:Folger_Shakespeare_Library_under_renovation.jpg",
+    "https://commons.wikimedia.org/wiki/File:Construction_bollards_at_the_Folger_Shakespeare_Library.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "69 m long and 34 m deep",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the ground at 29 m: parapet 14.25 m, roof deck 13.6 m or more, stair houses up to 16 m, reading room in the south court 9 to 10.4 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Nine bays of 4.44 m: piers 1.4 m wide, glass 1.8 m wide from 3.2 to 8.55 m; doors 26.4 m either side of the middle",
+      "source": "https://commons.wikimedia.org/wiki/File:Folger_Shakespeare_Library_(53830789502).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 29,
+    "anchor": [
+      -77.003,
+      38.8893
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0032147,
+      38.8892136,
+      -77.0023491,
+      38.8895969
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.6,
+          -33
+        ],
+        [
+          56.4,
+          -33
+        ],
+        [
+          56.4,
+          9.6
+        ],
+        [
+          -18.6,
+          9.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south; the front looks north to East Capitol Street. Y = 0 is the lawn in front at 29 m; the ground behind lies about 1 m lower."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/folger_shakespeare_library/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.7
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        19,
+        2.5,
+        -78
+      ],
+      "lookAt": [
+        19,
+        7,
+        -27
+      ],
+      "fov": 50
+    },
+    {
+      "name": "northwest-corner",
+      "position": [
+        -36,
+        8,
+        -56
+      ],
+      "lookAt": [
+        10,
+        6,
+        -24
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-door",
+      "position": [
+        -14,
+        2.5,
+        -44
+      ],
+      "lookAt": [
+        -5,
+        5,
+        -27
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above",
+      "position": [
+        62,
+        40,
+        38
+      ],
+      "lookAt": [
+        18,
+        8,
+        -8
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The nine reliefs by John Gregory (1932), the masks over the doors and the fountain figure are left out, since they may be in copyright: their panels are plain.",
+    "No open picture shows the south side; its windows are a guess, and the reading room in the court follows the laser survey only.",
+    "The ramps and sunken gardens of 2024 in front of the building are left out: they are lower than the levelled ground.",
+    "Inscriptions are rows of short strokes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.449999809265137,
+      -2,
+      -30.200000762939453
+    ],
+    "max": [
+      54.04999923706055,
+      15.899999618530273,
+      7.019999980926514
+    ]
+  },
+  "size": [
+    69.49999904632568,
+    17.899999618530273,
+    37.22000074386597
+  ],
+  "mesh": {
+    "triangles": 4902,
+    "vertices": 9802,
+    "materials": 4,
+    "bytes": 414472,
+    "sha256": "sha256:9faffeebccdb53d704f8a27ff1858ff6e4fe3baec6c1d385360c8c2c3abfd738"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

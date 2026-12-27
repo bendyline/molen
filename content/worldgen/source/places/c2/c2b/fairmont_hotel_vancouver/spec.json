@@ -1,0 +1,371 @@
+{
+  "id": "fairmont_hotel_vancouver",
+  "planId": "fairmont_hotel_vancouver",
+  "title": "Fairmont Hotel Vancouver",
+  "assetId": "molen.worldgen.structure.fairmont_hotel_vancouver",
+  "wikidataId": "Q930702",
+  "category": "hotel",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.121079,
+    "latitude": 49.283752
+  },
+  "visualBrief": "The chateau of 1939 over West Georgia Street: two long grey stone wings that step back twice along Burrard and Hornby Street, a forecourt block with tall windows and the canopied entrance between them, the body with its corbelled storey of round-headed windows, stone dormers and corner turrets, a very steep hipped copper roof with an octagonal chimney and finials on its ridge, a pointed copper roof on each side, the rear of buff brick with square towers, the low service blocks and the gateway from Hornby Street.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c2/c2b/fairmont_hotel_vancouver/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:The_Fairmont_Hotel_Vancouver_(42914562450).jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotel_Vancouver.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotelindowntonvancouver.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotel_Vancouver_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:Facade_of_Hotel_Vancouver_-_Vancouver_-_BC_-_Canada_(37269677994)_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:HotVan_detail.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotel_Vancouver_-_Vancouver_BC_-_Canada_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luxury_Fairmont_Hotel_in_Vancouver_(44723867431).jpg",
+    "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092g/2025/pointcloud/bc_092g025_3_4_2_xyes_8_utm10_20250826_20250826.laz",
+    "https://www.openstreetmap.org/way/139571554",
+    "https://en.wikipedia.org/wiki/Hotel_Vancouver"
+  ],
+  "dimensions": [
+    {
+      "fact": "Built 1928-1939 by Archibald & Schofield for the Canadian National; 17 storeys, 111 m",
+      "source": "https://en.wikipedia.org/wiki/Hotel_Vancouver"
+    },
+    {
+      "fact": "Ridge 102 m and chimney 109.3 m over the pavement; eaves 71 m; side roofs 85.5 m; square towers 75.7 m; wings 55.5 and 37.5 m, their stepped bays 40.8 and 44.5 m; forecourt 17.3 m; ballroom 21.5 m: lidar of 2025",
+      "source": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092g/2025/pointcloud/bc_092g025_3_4_2_xyes_8_utm10_20250826_20250826.laz"
+    },
+    {
+      "fact": "Outline, building parts, place and heading",
+      "source": "https://www.openstreetmap.org/way/139571554"
+    },
+    {
+      "fact": "Storeys, windows, arcade, dormers, corbels and turrets scaled on the lidar heights",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Fairmont_Hotel_Vancouver_(42914562450).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 34.3,
+    "anchor": [
+      -123.121079,
+      49.283752
+    ],
+    "heading": 2.36143,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -123.1219259,
+      49.2832861,
+      -123.120296,
+      49.2842635
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -41.2,
+          -22
+        ],
+        [
+          -41.2,
+          39.2
+        ],
+        [
+          41.2,
+          39.2
+        ],
+        [
+          41.2,
+          -45.8
+        ],
+        [
+          12.6,
+          -45.8
+        ],
+        [
+          12.6,
+          -40.4
+        ],
+        [
+          -33.6,
+          -39.6
+        ],
+        [
+          -33.6,
+          -22
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/139571554",
+    "notes": "Replaces the outline and all building parts; 777 Hornby Street behind stays. The site is graded level."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/c2/c2b/fairmont_hotel_vancouver/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.95
+      },
+      "copper": {
+        "slot": "roof",
+        "localRef": "palette:#94c9b4",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#2e3438",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "copper": {
+            "slot": "roof",
+            "localRef": "palette:#94c9b4",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#2e3438",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "copper": {
+            "slot": "roof",
+            "localRef": "palette:#94c9b4",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#2e3438",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "copper": {
+            "slot": "roof",
+            "localRef": "palette:#94c9b4",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#2e3438",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-west-georgia-street",
+      "position": [
+        62,
+        14,
+        118
+      ],
+      "lookAt": [
+        0,
+        44,
+        10
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roofs-and-dormers",
+      "position": [
+        44,
+        72,
+        74
+      ],
+      "lookAt": [
+        2,
+        78,
+        12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "hornby-street-flank",
+      "position": [
+        -108,
+        34,
+        46
+      ],
+      "lookAt": [
+        -8,
+        38,
+        4
+      ],
+      "fov": 54
+    },
+    {
+      "name": "rear",
+      "position": [
+        -46,
+        58,
+        -118
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The lidar lies about 0.5 m from the map here; the model keeps the place of the map.",
+    "The two wings are drawn alike; windows of the rear blocks are left out where no photograph shows them.",
+    "Carving is simplified to shields, scrolls and crouching figures; flags are left out.",
+    "The pavement falls about 1.3 m across the site; the model stands on one level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -40.47999954223633,
+      -2,
+      -44.52000045776367
+    ],
+    "max": [
+      44.720001220703125,
+      109.30000305175781,
+      43.02000045776367
+    ]
+  },
+  "size": [
+    85.20000076293945,
+    111.30000305175781,
+    87.54000091552734
+  ],
+  "mesh": {
+    "triangles": 46974,
+    "vertices": 97734,
+    "materials": 6,
+    "bytes": 4085716,
+    "sha256": "sha256:9794676bf16e69b2e5ffec09cb6d17be58711b7afdee8341c8393015a3b6c6f6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

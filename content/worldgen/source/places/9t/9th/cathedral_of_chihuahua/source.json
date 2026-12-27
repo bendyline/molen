@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_chihuahua",
+  "kind": "static-structure",
+  "title": "Cathedral of Chihuahua",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_chihuahua",
+        "output": "assets/places/9t/9th/cathedral_of_chihuahua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f93268e3568ebc51c7bc07b1f925c6fa913fd7a1fb68c356de04bcdbcb561902"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_chihuahua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

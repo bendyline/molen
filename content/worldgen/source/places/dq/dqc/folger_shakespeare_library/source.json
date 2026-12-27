@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.folger_shakespeare_library",
+  "kind": "static-structure",
+  "title": "Folger Shakespeare Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.folger_shakespeare_library",
+        "output": "assets/places/dq/dqc/folger_shakespeare_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9faffeebccdb53d704f8a27ff1858ff6e4fe3baec6c1d385360c8c2c3abfd738"
+      }
+    ],
+    "generators": [
+      {
+        "id": "folger_shakespeare_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

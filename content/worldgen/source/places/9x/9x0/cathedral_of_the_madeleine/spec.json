@@ -1,0 +1,371 @@
+{
+  "id": "cathedral_of_the_madeleine",
+  "planId": "cathedral_of_the_madeleine",
+  "title": "Cathedral of the Madeleine",
+  "assetId": "molen.worldgen.structure.cathedral_of_the_madeleine",
+  "wikidataId": "Q2942483",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.88172,
+    "latitude": 40.76956
+  },
+  "visualBrief": "Salt Lake City's Catholic cathedral, begun in 1900 and dedicated in 1909 to designs by Carl M. Neuhausen and Bernard O. Mecklenburg: a sandstone church on the slope above South Temple, with two square towers that end in open gables and round turrets, a twelve-petalled rose window, a triple gabled porch above a walled flight of stairs, a steep metal roof with a flèche at the crossing and a polygonal apse on the uphill side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9x/9x0/cathedral_of_the_madeleine/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Madeleine.jpg",
+    "https://commons.wikimedia.org/wiki/File:Front_of_The_Madeleine_Cathedral_in_Salt_Lake_City_Utah.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Madeleine_-_Salt_Lake_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Madeleine_-_Salt_Lake_City_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_exterior.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_Madeline_1908.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Madeleine.jpg (camera solved from 22 points on the mapped plan, mean error about 15 of 2888 pixels)",
+    "https://en.wikipedia.org/wiki/Cathedral_of_the_Madeleine"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped plan: 31 m across the towers, 57 m from the front to the back of the sacristies, transepts 30 m wide, towers 7.7 by 8.6 m",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights above the pavement at the south-west corner: courses at 4.0, 7.6, 14.5, 24.6 and 39.4 m, turret balls 47.3 m, tower gables 49 m, nave eaves 18.6 m, ridge 33 m, centre of the rose 17.4 m, tip of the flèche 46.5 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Madeleine.jpg (camera solved from 22 points on the mapped plan, mean error about 15 of 2888 pixels)"
+    },
+    {
+      "fact": "Built 1900 to 1909, sandstone, restored 1975; eight gargoyles renewed in 1993",
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_the_Madeleine"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1334,
+    "anchor": [
+      -111.88172,
+      40.76956
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -111.8819323,
+      40.7695105,
+      -111.8815207,
+      40.7701629
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.2,
+          -6.6
+        ],
+        [
+          -9.6,
+          -6.6
+        ],
+        [
+          -9.6,
+          5.5
+        ],
+        [
+          9.6,
+          5.5
+        ],
+        [
+          9.6,
+          -6.5
+        ],
+        [
+          16.4,
+          -6.5
+        ],
+        [
+          16.4,
+          -18.2
+        ],
+        [
+          13.2,
+          -18.2
+        ],
+        [
+          13.2,
+          -36.8
+        ],
+        [
+          16.8,
+          -36.8
+        ],
+        [
+          16.8,
+          -58.8
+        ],
+        [
+          15.4,
+          -58.8
+        ],
+        [
+          15.4,
+          -64.4
+        ],
+        [
+          12.8,
+          -67
+        ],
+        [
+          -13.6,
+          -67
+        ],
+        [
+          -16.4,
+          -64.2
+        ],
+        [
+          -16.4,
+          -58.8
+        ],
+        [
+          -17.9,
+          -58.8
+        ],
+        [
+          -17.9,
+          -37.2
+        ],
+        [
+          -13.6,
+          -37.2
+        ],
+        [
+          -13.6,
+          -18.4
+        ],
+        [
+          -17.2,
+          -18.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184838277035 and its parts in the zoom-15 tiles)",
+    "notes": "+Z looks south down the front stairs. The ground rises 6.5 m from front to back and is left as it is; the walls run down through it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9x/9x0/cathedral_of_the_madeleine/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-west",
+      "position": [
+        -42,
+        2,
+        46
+      ],
+      "lookAt": [
+        -1,
+        21,
+        -14
+      ],
+      "fov": 52
+    },
+    {
+      "name": "front",
+      "position": [
+        6,
+        3,
+        58
+      ],
+      "lookAt": [
+        0,
+        22,
+        -10
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-east",
+      "position": [
+        48,
+        26,
+        -100
+      ],
+      "lookAt": [
+        0,
+        18,
+        -34
+      ],
+      "fov": 46
+    },
+    {
+      "name": "towers",
+      "position": [
+        -40,
+        46,
+        26
+      ],
+      "lookAt": [
+        -6,
+        38,
+        -12
+      ],
+      "fov": 34
+    }
+  ],
+  "limitations": [
+    "The rear has not been photographed under an open licence: the windows of the apse, transepts and sacristies follow the mapped plan and the 1908 view.",
+    "The tympanum's figures, capitals and gargoyles are simplified shapes.",
+    "The rectory next door stays as mapped."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.10266876220703,
+      -3,
+      -65.69999694824219
+    ],
+    "max": [
+      17.10266876220703,
+      49.95000076293945,
+      6.300000190734863
+    ]
+  },
+  "size": [
+    34.20533752441406,
+    52.95000076293945,
+    71.99999713897705
+  ],
+  "mesh": {
+    "triangles": 29507,
+    "vertices": 58141,
+    "materials": 4,
+    "bytes": 2449884,
+    "sha256": "sha256:3de588290569da26d54a2fa45d2c73447da8e1b7ee64ca315084b6aa2afca954"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

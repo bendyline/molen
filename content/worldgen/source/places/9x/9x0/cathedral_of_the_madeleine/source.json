@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_the_madeleine",
+  "kind": "static-structure",
+  "title": "Cathedral of the Madeleine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_the_madeleine",
+        "output": "assets/places/9x/9x0/cathedral_of_the_madeleine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3de588290569da26d54a2fa45d2c73447da8e1b7ee64ca315084b6aa2afca954"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_the_madeleine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

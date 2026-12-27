@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.don_cesar",
+  "kind": "static-structure",
+  "title": "The Don CeSar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.don_cesar",
+        "output": "assets/places/dh/dhv/don_cesar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6e4dff11c33c9667ecd706db9a8c3f2608b2b6e82623103c97a8956df1a31ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "don_cesar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

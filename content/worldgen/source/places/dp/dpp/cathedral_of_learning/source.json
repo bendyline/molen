@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_learning",
+  "kind": "static-structure",
+  "title": "Cathedral of Learning",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_learning",
+        "output": "assets/places/dp/dpp/cathedral_of_learning/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0fc5487e255841ce9ae68c0061aee36a9ffc942dc9dd7c8fe371bfc266b2f9e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_learning",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "preview.png",
+      "placement-report.json"
+    ]
+  }
+}

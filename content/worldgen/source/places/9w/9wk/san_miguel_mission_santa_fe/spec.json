@@ -1,0 +1,360 @@
+{
+  "id": "san_miguel_mission_santa_fe",
+  "planId": "san_miguel_mission_santa_fe",
+  "title": "San Miguel Chapel",
+  "assetId": "molen.worldgen.structure.san_miguel_mission_santa_fe",
+  "wikidataId": "Q1985568",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.9375761,
+    "latitude": 35.683455
+  },
+  "visualBrief": "The small adobe church on the Old Santa Fe Trail in Santa Fe, built about 1610 and rebuilt in 1710, known as the oldest church in the continental United States: a blunt battered tower with an open belfry, one bell and a white cross over a deep doorway, rough stone buttresses against the front and the north side, a flat-roofed nave with a higher sanctuary, and the low former convento with its porch along the south side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9w/9wk/san_miguel_mission_santa_fe/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:HABS_images_of_San_Miguel_Mission_(Santa_Fe)",
+    "https://commons.wikimedia.org/wiki/File:Santa_Fe_San_miguel_chapel.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Miguel_Mission_Chapel_-_Santa_Fe,_NM_USA.JPG",
+    "https://commons.wikimedia.org/wiki/File:San_Miguel_Mission,_Santa_Fe_NM.jpg",
+    "https://commons.wikimedia.org/wiki/File:Santa_Fe-06-aelteste_Kirche_der_USA-1982-gje.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip"
+  ],
+  "dimensions": [
+    {
+      "fact": "Nave walls 24 ft 8 in (7.5 m) and sanctuary 29 ft 1 in (8.9 m) above the entrance floor in 1934; nave about 16 m long inside its thick walls; tower 5.6 m wide with a recess 9 ft 10 in wide and 8 ft 2 in deep",
+      "source": "HABS NM-1, sheets 2, 4 and 5 (1934)"
+    },
+    {
+      "fact": "North buttresses 5 ft wide, 12 ft 8 in to 13 ft tall; front buttresses 3 ft 1 in wide, reaching 6 ft 6 in out from the tower",
+      "source": "HABS NM-1, sheets 2 and 5"
+    },
+    {
+      "fact": "Today's tower: corners 11.1 m, crown 11.6 m, cross 14.1 m, belfry opening 1.9 m wide from 8.1 to 10.2 m, front of the nave 8.4 m, front wall of the convento 5.3 m",
+      "source": "Solved from a photograph on the mapped plan"
+    },
+    {
+      "fact": "Mapped plan of both buildings and a height of 11 m",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2136.85,
+    "anchor": [
+      -105.9375761,
+      35.683455
+    ],
+    "heading": -1.891937,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -105.9378846,
+      35.6832735,
+      -105.9373963,
+      35.6835886
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -8,
+          -8
+        ],
+        [
+          -6,
+          -13.5
+        ],
+        [
+          -2.5,
+          -15.3
+        ],
+        [
+          2,
+          -16
+        ],
+        [
+          2,
+          -17.8
+        ],
+        [
+          15.2,
+          -18.2
+        ],
+        [
+          15,
+          11.3
+        ],
+        [
+          11.6,
+          13.9
+        ],
+        [
+          11.4,
+          24
+        ],
+        [
+          6,
+          27.4
+        ],
+        [
+          -3.5,
+          27.4
+        ],
+        [
+          -7.6,
+          24.2
+        ],
+        [
+          -8,
+          17
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (buildings 35184833817989 and 35184833818000 in the zoom-15 tiles)",
+    "notes": "+Z looks west-northwest out of the tower to Old Santa Fe Trail; +X is the convento's side. The outline takes in both mapped buildings and the brick forecourt. The ground is levelled at 2136.55 m, 0.3 m below the entrance floor and paving."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9w/9wk/san_miguel_mission_santa_fe/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        2.2,
+        33
+      ],
+      "lookAt": [
+        1.5,
+        5.5,
+        8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -15,
+        3,
+        27
+      ],
+      "lookAt": [
+        1,
+        5,
+        6
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-east",
+      "position": [
+        32,
+        16,
+        -32
+      ],
+      "lookAt": [
+        4,
+        3,
+        -2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "belfry",
+      "position": [
+        -9,
+        12,
+        24
+      ],
+      "lookAt": [
+        0,
+        8,
+        9
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "The convento's porch, its doors and windows and the two windows over its roof follow the 1934 drawings; no open photograph shows them today.",
+    "The rubble of the buttresses is modelled as uneven courses, not stone by stone.",
+    "The low walls and planting along the streets are left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.559999942779541,
+      -1.600000023841858,
+      -16.41223907470703
+    ],
+    "max": [
+      13.699999809265137,
+      14.100000381469727,
+      26
+    ]
+  },
+  "size": [
+    20.259999752044678,
+    15.700000405311584,
+    42.41223907470703
+  ],
+  "mesh": {
+    "triangles": 5108,
+    "vertices": 10044,
+    "materials": 5,
+    "bytes": 426020,
+    "sha256": "sha256:79befd49d2da69dba7105c87c4fe2ecbe61f413092800cccaefa2f809a2ce9a5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

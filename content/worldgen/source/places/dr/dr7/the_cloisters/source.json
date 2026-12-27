@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_cloisters",
+  "kind": "static-structure",
+  "title": "The Cloisters",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_cloisters",
+        "output": "assets/places/dr/dr7/the_cloisters/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3437feb94bd1b3db2f344362ae75412a80bf1db0a8e8914f1c07d4dfbec2fed1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_cloisters",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

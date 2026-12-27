@@ -1,0 +1,278 @@
+{
+  "id": "fairmont_san_francisco",
+  "planId": "fairmont_san_francisco",
+  "title": "Fairmont San Francisco",
+  "assetId": "molen.worldgen.structure.fairmont_san_francisco",
+  "wikidataId": "Q4272608",
+  "category": "building",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.410103,
+    "latitude": 37.792433
+  },
+  "visualBrief": "The Fairmont hotel on Nob Hill (opened 1907): a pale Beaux-Arts block with banded arched ground floor, attic, five floors of windows between giant pilasters, a column front over Mason Street, a heavy bracketed cornice with a crest, a columned porch with a balustrade full of flags and a black bowed awning; behind it the terrace garden over Powell Street and the slab tower of 1961 with its glass lift.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q8/fairmont_san_francisco/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel,_San_Francisco.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fairmont_San_Francisco,_exterior,_Nob_Hill_(September_2008).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fairmont_San_Francisco,_exterior,_Nob_Hill_(June_2012)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel_(San_Francisco)_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel_(San_Francisco).JPG",
+    "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel_tower,_San_Francisco.jpg",
+    "https://commons.wikimedia.org/wiki/File:2009-0722-FairmontSF.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Hotel_Fairmont_--_2022_--_2940.jpg",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+    "https://www.openstreetmap.org/copyright",
+    "https://commons.wikimedia.org/wiki/Category:Fairmont_San_Francisco"
+  ],
+  "dimensions": [
+    {
+      "fact": "Metres above sea level: Mason Street 87.6, roof of the old hotel 116.9, cornice 119, penthouses to 129.8, tower 162.4 with its blank western part 168.4 and top 170.9; terrace over Powell Street 88.4, Powell Street 68 to 73; the block measures 128 by 86 m",
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/"
+    },
+    {
+      "fact": "Rows of windows, pilasters, colonnade, porch, flags, tower grid",
+      "source": "https://commons.wikimedia.org/wiki/Category:Fairmont_San_Francisco"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 87.6,
+    "anchor": [
+      -122.410103,
+      37.792433
+    ],
+    "heading": 0.158825,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 87.6 m, Mason Street in front of the hotel in the survey of 2023. The World's ground falls from there to 68 m in Powell Street, as the real hill does, and the outer walls go down to 63 m.",
+    "bounds": [
+      -122.4109173,
+      37.7919454,
+      -122.4092868,
+      37.7929226
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -65.4,
+          -44.6
+        ],
+        [
+          65.6,
+          -44.6
+        ],
+        [
+          65.6,
+          44.4
+        ],
+        [
+          -65.4,
+          44.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Replaces the hotel, the tower and the low buildings of the terrace mapped with them. The model fills the whole block between Mason, California, Powell and Sacramento streets."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9q/9q8/fairmont_san_francisco/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "mason-street",
+      "position": [
+        -125,
+        14,
+        42
+      ],
+      "lookAt": [
+        -40,
+        16,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "porch",
+      "position": [
+        -92,
+        7,
+        6
+      ],
+      "lookAt": [
+        -50,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "powell-street-corner",
+      "position": [
+        118,
+        30,
+        95
+      ],
+      "lookAt": [
+        30,
+        22,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -110,
+        110,
+        120
+      ],
+      "lookAt": [
+        5,
+        15,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The walls of the terrace over Powell Street and the east end of the tower are drawn plainly: no openly licensed picture shows them well.",
+    "The flags are plain two-coloured cloths, not the flags of particular countries.",
+    "The name on the awning is in plain letters.",
+    "Trees and planting of the garden are simplified; the inside of the court is drawn without its details."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63.79999923706055,
+      -24.6299991607666,
+      -43
+    ],
+    "max": [
+      64.30000305175781,
+      83.30000305175781,
+      43
+    ]
+  },
+  "size": [
+    128.10000228881836,
+    107.93000221252441,
+    86
+  ],
+  "mesh": {
+    "triangles": 49484,
+    "vertices": 97754,
+    "materials": 3,
+    "bytes": 4115284,
+    "sha256": "sha256:2acdff64fb9c8d37d10e0949a0ed39f060f5bd0c42b738df3943f4a096019067"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

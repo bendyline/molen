@@ -1,0 +1,105 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/9w2.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/9w2.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/9w2.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/9w2.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-111.664444,35.202778 --radius=140 --features=35184575412198,35184575413399 --anchor=-111.6644440,35.2027780 --heading=-3.9"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [-111.664444, 35.202778],
+  "heading": -0.068068,
+  "headingBasis": "-3.9 deg counterclockwise from east",
+  "groundAtAnchor": 2207.06,
+  "groundRelative": {
+    "min": -2.91,
+    "max": 2.17
+  },
+  "features": [
+    {
+      "id": "35184575412198",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/6219/12956",
+          "crossesTileEdge": true,
+          "outline": [
+            [-40.49, -27.64],
+            [-39.47, -12.79],
+            [-40.95, -12.94],
+            [-40.86, -18.81],
+            [-42.57, -18.7],
+            [-42.69, -27.74],
+            [-40.49, -27.64]
+          ],
+          "holes": [],
+          "groundAtVertices": [-1.88, -1.59, -1.53, -1.66, -1.56, -1.72, -1.88]
+        },
+        {
+          "tile": "15/6220/12956",
+          "crossesTileEdge": false,
+          "outline": [
+            [0.37, -13.06],
+            [-12.34, -12.93],
+            [-12.42, -10.48],
+            [-12.95, -7.51],
+            [-15.44, -4.65],
+            [-19.03, -3.43],
+            [-22.75, -4.15],
+            [-25.05, -5.71],
+            [-27.27, -9.47],
+            [-27.5, -12.88],
+            [-40.95, -12.94],
+            [-40.86, -18.81],
+            [-42.57, -18.7],
+            [-42.69, -27.74],
+            [0.59, -27.75],
+            [0.37, -13.06]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -0.75, -1.54, -1.41, -1.27, -1.27, -1.41, -1.64, -1.7, -1.8, -1.91, -1.53, -1.66, -1.56,
+            -1.72, -2.91, -0.75
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35184575413399",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/6220/12956",
+          "crossesTileEdge": false,
+          "outline": [
+            [36.38, 38.04],
+            [40.72, 37.25],
+            [41.49, 41.36],
+            [43.46, 41.47],
+            [45.23, 42.32],
+            [46.8, 43.93],
+            [48.24, 47.01],
+            [47.95, 49.96],
+            [46.64, 52.25],
+            [45.02, 53.59],
+            [41.66, 54.55],
+            [38.91, 53.76],
+            [36.87, 52.43],
+            [35.5, 50.32],
+            [35.14, 48.64],
+            [35.85, 44.67],
+            [37.42, 42.61],
+            [36.38, 38.04]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            2.12, 2.17, 2.02, 1.69, 1.09, 0.54, 0.01, 0.05, 0.47, 1.04, 1.64, 1.7, 1.73, 1.8, 1.85,
+            1.94, 1.99, 2.12
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "id": "cathedral_of_saint_helena",
+  "planId": "cathedral_of_saint_helena",
+  "title": "Cathedral of Saint Helena",
+  "assetId": "molen.worldgen.structure.cathedral_of_saint_helena",
+  "wikidataId": "Q2942479",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.03359,
+    "latitude": 46.59012
+  },
+  "visualBrief": "Helena's Catholic cathedral, begun in 1908 and dedicated in 1914 to designs by A. O. Von Herbulis after the Votive Church in Vienna, repaired and with its south tower rebuilt after the 1935 earthquakes: a limestone Gothic church on a rise above Warren Street, with two open octagonal belfries under red tiled spires and gilded crosses, a rose window above a deep gabled porch, a clerestory nave with aisles, transepts, octagonal corner chapels and an apse in a ring of low rooms.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c8/c82/cathedral_of_saint_helena/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Helena_Montana,_Front_View,_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Helena_Montana,_Side_View,_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Helena_Montana,_Angled_View,_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_Helena1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Helena_Cathedral_crop.png",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Helena_Montana,_Front_View,_2025.jpg and Side View (cameras solved from points on the mapped plan; the two agree within 0.5 m)",
+    "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Helena"
+  ],
+  "dimensions": [
+    {
+      "fact": "Mapped plan: 26 m across the towers, 36.5 m across the transepts, 58 m from the front to the back of the sacristies; spires 15.3 m apart",
+      "source": "footprint.json and https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+      "fact": "Heights above the doors: carved band 9.3 m, centre of the rose 14.3 m, blind arcade 18.2 m, gable 26.2 m, foot of the belfries 23.5 m, foot of the spires 39.5 m, tops of the crosses about 59.5 m; nave eaves 19.4 m, ridge 27.8 m; aisle eaves 9.8 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Helena_Montana,_Front_View,_2025.jpg and Side View (cameras solved from points on the mapped plan; the two agree within 0.5 m)"
+    },
+    {
+      "fact": "The published height of the spires is 230 feet (70 m); both photographs give about 59.5 m above the doors, 63.5 m above the street, and the model follows the photographs",
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Helena"
+    },
+    {
+      "fact": "Crosses 12 by 6 feet (3.7 by 1.8 m), 29 statues on the outside, Indiana limestone; cornerstone 4 October 1908, first mass November 1914",
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Helena"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1253.4,
+    "anchor": [
+      -112.03359,
+      46.59012
+    ],
+    "heading": -2.080432,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -112.034105,
+      46.5898699,
+      -112.0331727,
+      46.5903934
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.8,
+          35.8
+        ],
+        [
+          -6.5,
+          35.8
+        ],
+        [
+          -6.5,
+          41.5
+        ],
+        [
+          6.5,
+          41.5
+        ],
+        [
+          6.5,
+          35.8
+        ],
+        [
+          14.8,
+          35.8
+        ],
+        [
+          14.8,
+          22
+        ],
+        [
+          12.1,
+          22
+        ],
+        [
+          12.1,
+          4.2
+        ],
+        [
+          19.9,
+          4.2
+        ],
+        [
+          19.9,
+          -15.8
+        ],
+        [
+          17.2,
+          -16.5
+        ],
+        [
+          17.2,
+          -26.2
+        ],
+        [
+          -18.2,
+          -26.4
+        ],
+        [
+          -18.2,
+          -17.5
+        ],
+        [
+          -20.2,
+          -15.2
+        ],
+        [
+          -20.2,
+          3.4
+        ],
+        [
+          -13.2,
+          3.4
+        ],
+        [
+          -13.2,
+          21.2
+        ],
+        [
+          -14.8,
+          21.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (building 35184468829285 in the zoom-15 tiles)",
+    "notes": "+Z looks out of the west front down to Warren Street. The yard is levelled at 1253.1 m, 0.3 m below the doors."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/c8/c82/cathedral_of_saint_helena/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.75
+      },
+      "lead": {
+        "slot": "foundation",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "lead": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "lead": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "lead": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        8,
+        4,
+        84
+      ],
+      "lookAt": [
+        0,
+        26,
+        20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-west",
+      "position": [
+        62,
+        8,
+        58
+      ],
+      "lookAt": [
+        2,
+        22,
+        8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear",
+      "position": [
+        52,
+        24,
+        -66
+      ],
+      "lookAt": [
+        0,
+        15,
+        -8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "porch",
+      "position": [
+        -10,
+        3,
+        56
+      ],
+      "lookAt": [
+        0,
+        9,
+        33
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The World's ground falls only about a metre in front where the real bank falls four, so only the head of the front stairs is modelled.",
+    "Statues, crockets and tracery are simplified; the north side was not photographed and mirrors the south side on the mapped plan.",
+    "The published height of 70 m is not followed (see dimensions)."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.700000762939453,
+      -2,
+      -25.1200008392334
+    ],
+    "max": [
+      19.700000762939453,
+      59.599998474121094,
+      40.400001525878906
+    ]
+  },
+  "size": [
+    39.400001525878906,
+    61.599998474121094,
+    65.5200023651123
+  ],
+  "mesh": {
+    "triangles": 27203,
+    "vertices": 53137,
+    "materials": 5,
+    "bytes": 2242540,
+    "sha256": "sha256:137f906aeebf665ba21bc4499dd63e275dfc621d0cbab55918c8a89c5bb67c77"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

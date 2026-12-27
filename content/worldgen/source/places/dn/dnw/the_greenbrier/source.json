@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_greenbrier",
+  "kind": "static-structure",
+  "title": "The Greenbrier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_greenbrier",
+        "output": "assets/places/dn/dnw/the_greenbrier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f115ec87169a0ed21e4f7dacb1029d7ed56ab8bdf70a5cff61e1a64274c9d58c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_greenbrier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}
