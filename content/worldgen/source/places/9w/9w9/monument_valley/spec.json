@@ -1,0 +1,230 @@
+{
+  "id": "monument_valley",
+  "title": "Monument Valley",
+  "assetId": "molen.worldgen.structure.monument_valley",
+  "quallaRank": 4,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -110.083,
+    "latitude": 36.985
+  },
+  "visualBrief": "West Mitten, East Mitten and Merrick Butte on the desert floor. Each has a spreading talus apron, a banded sheer central shaft and a lighter weathering cap. The thumbs face one another.",
+  "referencePages": [
+    "https://qualla.com/a/monument-valley-wp",
+    "https://qualla.com/a/monument-valley-navajo-wk",
+    "https://qualla.com/monument-valley/",
+    "https://en.wikipedia.org/wiki/West_and_East_Mitten_Buttes",
+    "https://en.wikipedia.org/wiki/Merrick_Butte",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1590/3188.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1591/3188.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1590/3189.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1591/3189.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3182/6378.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "cap": {
+        "slot": "roof",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "desert": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9w9/monument_valley/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "desert": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "desert": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "desert": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Anchor chosen between the three buttes. Top widths and axes fitted to high DEM cells near the published summits. Thumb outlines and stepped joints are interpreted.",
+    "Ground clipped locally to substitute profile geometry for the coarse DEM cliffs. Colour and stratal spacing are estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2000,
+      -55,
+      -1100
+    ],
+    "max": [
+      2000,
+      328,
+      1100
+    ]
+  },
+  "size": [
+    4000,
+    383,
+    2200
+  ],
+  "mesh": {
+    "triangles": 55680,
+    "vertices": 167040,
+    "materials": 3,
+    "bytes": 6684004,
+    "sha256": "sha256:52390f1b1128cb5e7857461827f8a7bbc43f1a8720e4aa2af3cf504a09d3efea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1057.815709203274,
+        1376.5,
+        4517.812072824939
+      ],
+      "lookAt": [
+        0,
+        136.5,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        -283.03011058297835,
+        976.5,
+        4711.506548494164
+      ],
+      "lookAt": [
+        0,
+        136.5,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        786.2578833108929,
+        5816.5,
+        1439.2354015002113
+      ],
+      "lookAt": [
+        0,
+        136.5,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -55,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        136.5,
+        0
+      ]
+    },
+    "cameraYaw": -0.25
+  }
+}

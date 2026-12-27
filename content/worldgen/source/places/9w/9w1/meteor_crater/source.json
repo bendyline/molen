@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meteor_crater",
+  "kind": "static-structure",
+  "title": "Meteor Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meteor_crater",
+        "output": "assets/places/9w/9w1/meteor_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1edf33d8e5a4800153ec93d222af9b574eeddebf09491284a6660463ed0b60e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meteor_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

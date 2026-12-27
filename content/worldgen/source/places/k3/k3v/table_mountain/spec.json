@@ -1,0 +1,225 @@
+{
+  "id": "table_mountain",
+  "title": "Table Mountain",
+  "assetId": "molen.worldgen.structure.table_mountain",
+  "quallaRank": 6,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.417,
+    "latitude": -33.965
+  },
+  "visualBrief": "Cape Town’s high sandstone table spanning the upper cable station ridge to Maclear’s Beacon, the frontal ravines and the eastern buttresses.",
+  "referencePages": [
+    "https://qualla.com/a/table-mountain-wp",
+    "https://qualla.com/table-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4514/4918.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4515/4918.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9030/9837.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "granite": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "fynbos": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k3/k3v/table_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "fynbos": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "fynbos": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "fynbos": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The model bounds focus on the table and its immediate escarpments. Slopes continue outside the patch.",
+    "Summit correction towards 1084 m. Rock strata, fynbos cover, vertical joints and ledge spacing are interpreted from relief and height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2200,
+      -917,
+      -1400
+    ],
+    "max": [
+      2200,
+      26.999958038330078,
+      1400
+    ]
+  },
+  "size": [
+    4400,
+    943.9999580383301,
+    2800
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186408,
+    "sha256": "sha256:3be174b259f52f3eb556c552ab3d23e920ce5d7f0df60cbbd1dec42de0a8b6aa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -450.64353264402916,
+        918.999979019165,
+        -5084.066916011836
+      ],
+      "lookAt": [
+        0,
+        -445.00002098083496,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        1039.5940806754325,
+        478.99997901916504,
+        -5086.856411127072
+      ],
+      "lookAt": [
+        0,
+        -445.00002098083496,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        -632.8129427520742,
+        5802.999979019165,
+        -1689.3678638725964
+      ],
+      "lookAt": [
+        0,
+        -445.00002098083496,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -917,
+    "scale": 21,
+    "focus": {
+      "center": [
+        0,
+        -445.00002098083496,
+        0
+      ]
+    },
+    "cameraYaw": 2.68
+  }
+}

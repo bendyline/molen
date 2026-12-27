@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_cliffs_of_dover",
+  "kind": "static-structure",
+  "title": "White Cliffs of Dover",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_cliffs_of_dover",
+        "output": "assets/places/u1/u10/white_cliffs_of_dover/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c9653819c80986f71d46c655a5e09387d557c886fd009c1c11277d23671c5fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_cliffs_of_dover",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

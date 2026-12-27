@@ -1,0 +1,227 @@
+{
+  "id": "diamond_head_hawaii",
+  "title": "Diamond Head",
+  "assetId": "molen.worldgen.structure.diamond_head_hawaii",
+  "quallaRank": 13,
+  "category": "crater",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.805,
+    "latitude": 21.262
+  },
+  "visualBrief": "Leʻahi’s volcanic bowl. A steep southwest fin rises above a broad low crater floor and a lower broken eastern rim.",
+  "referencePages": [
+    "https://qualla.com/a/diamond-head-hawaii-wp",
+    "https://qualla.com/diamond-head-hawaii/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1009/7200.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1010/7200.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1009/7201.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1010/7201.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1010/7201.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "tuff": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "grass": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "soil": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/87/87z/diamond_head_hawaii/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "tuff": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "soil": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "tuff": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "soil": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "tuff": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "soil": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Anchor is on the crater floor, northeast of the story summit pin. DEM summit height is corrected towards 232 m.",
+    "Tuff grooves, grass cover and ground colour are stylized. Built facilities and tunnels are outside the natural landform model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -950,
+      -97,
+      -825
+    ],
+    "max": [
+      950,
+      143,
+      825
+    ]
+  },
+  "size": [
+    1900,
+    240,
+    1650
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186412,
+    "sha256": "sha256:f5d78bde5d2c7caba48caa5cd1ef655dc103a368b568803af8854c22de45019b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1402.927949617217,
+        1752,
+        1699.826217053623
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        873.0759234559943,
+        422,
+        2065.018748554468
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        638.1502317064777,
+        2721,
+        446.7720691504437
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -97,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        23,
+        0
+      ]
+    },
+    "cameraYaw": 0.2
+  }
+}

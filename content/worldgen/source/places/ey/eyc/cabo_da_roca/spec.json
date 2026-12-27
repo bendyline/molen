@@ -1,0 +1,257 @@
+{
+  "id": "cabo_da_roca",
+  "title": "Cabo da Roca",
+  "assetId": "molen.worldgen.structure.cabo_da_roca",
+  "quallaRank": 24,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.49885011,
+    "latitude": 38.78049439
+  },
+  "visualBrief": "The Atlantic face of Cabo da Roca, with jointed pink granite buttresses and a low green shelf carrying the stone viewpoint cross.",
+  "referencePages": [
+    "https://qualla.com/a/cabo-da-roca-wp",
+    "https://qualla.com/cabo-da-roca/",
+    "https://en.wikipedia.org/?curid=864359",
+    "https://www.openstreetmap.org/node/5151570737",
+    "https://www.openstreetmap.org/way/634206619",
+    "https://paisagemcultural.sintra.pt/patrimonio/zona-especial-de-protecao/arquitetura-publica/cruzeiro-do-cabo-da-roca.html",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7759/6274.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "cover": {
+        "slot": "roof",
+        "graph": "gravel",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ey/eyc/cabo_da_roca/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The mapped monument establishes plan origin. Sea surface establishes height datum. The stone cross stands on an approximately 140 m high shelf. Geometry spans the cliff immediately west of the viewpoint. The separate lighthouse lies inland outside this area.",
+    "Interpolate between coastal points at sea level and the mapped clifftop line. Ledges, erosion, talus, groundcover, end slopes and relief are representative estimates. The inland end should meet regional terrain.",
+    "The pebble plinth, cross, pale plaque, stone lookout and path are approximate in proportion and finish. No inscription reproduced."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -150.82455444335938,
+      -5,
+      -91
+    ],
+    "max": [
+      44,
+      146.55999755859375,
+      94
+    ]
+  },
+  "size": [
+    194.82455444335938,
+    151.55999755859375,
+    185
+  ],
+  "mesh": {
+    "triangles": 21070,
+    "vertices": 62316,
+    "materials": 4,
+    "bytes": 2499056,
+    "sha256": "sha256:758042ac6568072614945d2e2aba33e71d3b4bfaa34f8a28390ee37944c0a37c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -265.64542908225286,
+        137.02034729003907,
+        79.1627301183603
+      ],
+      "lookAt": [
+        -53.41227722167969,
+        70.77999877929688,
+        1.5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        -282.88051787230904,
+        125.3308740234375,
+        15.468039915211746
+      ],
+      "lookAt": [
+        -53.41227722167969,
+        70.77999877929688,
+        1.5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        -118.38633567382278,
+        347.43086608886716,
+        47.96372098013551
+      ],
+      "lookAt": [
+        -53.41227722167969,
+        70.77999877929688,
+        1.5
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5,
+    "scale": 1.6,
+    "focus": {
+      "center": [
+        -53.41227722167969,
+        70.77999877929688,
+        1.5
+      ]
+    },
+    "cameraYaw": -1.95
+  }
+}

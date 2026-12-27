@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.le_puy_cathedral",
+  "kind": "static-structure",
+  "title": "Le Puy Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.le_puy_cathedral",
+        "output": "assets/places/u0/u04/le_puy_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6bcf1497eb01bc21f9b202461ce00aed25e0165857e7993d66ae7a2ea701742"
+      }
+    ],
+    "generators": [
+      {
+        "id": "le_puy_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

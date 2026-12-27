@@ -1,0 +1,255 @@
+{
+  "id": "capilano_suspension_bridge",
+  "title": "Capilano Suspension Bridge",
+  "assetId": "molen.worldgen.structure.capilano_suspension_bridge",
+  "quallaRank": 7,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.11510503,
+    "latitude": 49.34290119
+  },
+  "visualBrief": "Deeply sagging forest footbridge with a slatted timber walkway, wire mesh guards, bundled edge cables and paired anchorage frames.",
+  "referencePages": [
+    "https://qualla.com/a/capilano-suspension-bridge-wk",
+    "https://qualla.com/capilano-suspension-bridge/",
+    "https://en.wikipedia.org/wiki/Capilano_Suspension_Bridge",
+    "https://www.openstreetmap.org/way/168949344",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2588/5602.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "planks": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "roughness": 0.54,
+        "metallic": 0.65
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c2b/capilano_suspension_bridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "planks": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.54,
+            "metallic": 0.65
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "planks": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.54,
+            "metallic": 0.65
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "planks": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.54,
+            "metallic": 0.65
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped 120 m footway between landings, shorter than reported overall length of about 140 m which may include approaches. Midpoint and alignment fitted to the mapped endpoints.",
+    "Datum is the lowest plank at midspan, about 70 m above river. The modeled deck rises 5.8 m to both ends. Short landing foundations embed in each bank.",
+    "Generic dimensions for walkway width, cable and guard profiles, timber frames, spacing, finish and sag. Mesh is simplified to spaced wires.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -58.6175422668457,
+      -0.32999420166015625,
+      -19.810251235961914
+    ],
+    "max": [
+      58.6175422668457,
+      7.900000095367432,
+      19.810251235961914
+    ]
+  },
+  "size": [
+    117.2350845336914,
+    8.229994297027588,
+    39.62050247192383
+  ],
+  "mesh": {
+    "triangles": 59896,
+    "vertices": 119792,
+    "materials": 4,
+    "bytes": 5034188,
+    "sha256": "sha256:d2ebf449a7e831b39bb32cffb6a17b646c6b98adaa4d3a53753a20329a2b1b5d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        83.2369100189209,
+        58.885492677688596,
+        121.92448791503907
+      ],
+      "lookAt": [
+        0,
+        3.7850029468536377,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -36.342876205444334,
+        21.370265626907347,
+        100.82217269897461
+      ],
+      "lookAt": [
+        0,
+        3.7850029468536377,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -58.6175422668457,
+        132.7435959339142,
+        -62.13459480285645
+      ],
+      "lookAt": [
+        0,
+        3.7850029468536377,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.32999420166015625,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.7850029468536377,
+        0
+      ]
+    }
+  }
+}

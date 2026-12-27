@@ -1,0 +1,229 @@
+{
+  "id": "meteor_crater",
+  "title": "Meteor Crater",
+  "assetId": "molen.worldgen.structure.meteor_crater",
+  "quallaRank": 1,
+  "category": "crater",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.02333,
+    "latitude": 35.02806
+  },
+  "visualBrief": "Barringer Crater’s raised ejecta apron, breached rim, exposed rock bands, radial gullies and pale central sediment pan.",
+  "referencePages": [
+    "https://qualla.com/a/meteor-crater-wp",
+    "https://qualla.com/a/meteor-crater-arizona-wk",
+    "https://qualla.com/a/meteor-crater-wk",
+    "https://qualla.com/meteor-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3138/6487.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3139/6487.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3138/6488.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3139/6488.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3139/6488.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sediment": {
+        "slot": "roof",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "scrub": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9w1/meteor_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sediment": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scrub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sediment": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scrub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sediment": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scrub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The outer 1.8 km square is a terrain transition. Model origin is the depression centre.",
+    "Erosion flutes, outcrop bands and desert colour are procedural interpretations. Summit peaks between control points are smoothed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -900,
+      -11,
+      -900
+    ],
+    "max": [
+      900,
+      182.62283325195312,
+      900
+    ]
+  },
+  "size": [
+    1800,
+    193.62283325195312,
+    1800
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186416,
+    "sha256": "sha256:1edf33d8e5a4800153ec93d222af9b574eeddebf09491284a6660463ed0b60e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        332.6564154105456,
+        1723.8114166259766,
+        2061.3305676883087
+      ],
+      "lookAt": [
+        0,
+        85.81141662597656,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        -275.3429189242318,
+        463.81141662597656,
+        2106.0774622502095
+      ],
+      "lookAt": [
+        0,
+        85.81141662597656,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        307.6506521927576,
+        2641.8114166259766,
+        670.8167232600651
+      ],
+      "lookAt": [
+        0,
+        85.81141662597656,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        85.81141662597656,
+        0
+      ]
+    },
+    "cameraYaw": -0.35
+  }
+}

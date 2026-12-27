@@ -91,13 +91,18 @@ it('preserves the detailed master and pins four budgeted shared-material tiers w
     expect(`sha256:${digest(b)}`).toBe(l.hash);
     const g = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12)));
     expect(g.images ?? []).toHaveLength(0);
-    if (i)
-      for (const graph of ['metal_stainless', 'metal_painted', 'concrete_plain', 'membrane'])
-        expect(
-          g.materials.some(
-            (m) => m.extras?.molenSurface?.ref === `matgraph:molen.worldgen.material.${graph}`,
-          ),
-        ).toBe(true);
+    // The silver shell and trim share a graph but occupy distinct material slots.
+    const surfaces = g.materials.map((m) => m.extras?.molenSurface);
+    const checkSurface = (slot, graph) =>
+      expect(surfaces, l.name).toContainEqual(
+        expect.objectContaining({ slot, ref: `matgraph:molen.worldgen.material.${graph}` }),
+      );
+    checkSurface('wall', 'metal_painted');
+    if (l.name !== 'skyline') {
+      checkSurface('trim', 'metal_painted');
+      checkSurface('foundation', 'concrete_plain');
+      checkSurface('roof', 'membrane');
+    }
     for (const m of g.meshes)
       for (const p of m.primitives) {
         const x = g.accessors[p.attributes.POSITION],

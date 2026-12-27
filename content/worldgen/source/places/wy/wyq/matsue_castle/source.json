@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.matsue_castle",
+  "kind": "static-structure",
+  "title": "Matsue Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.matsue_castle",
+        "output": "assets/places/wy/wyq/matsue_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54a87f29f307fc15d6b69e937042f467435ea0f060c55c4a29298a8bfe6eec3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "matsue_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

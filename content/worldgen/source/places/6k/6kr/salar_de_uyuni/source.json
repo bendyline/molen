@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.salar_de_uyuni",
+  "kind": "static-structure",
+  "title": "Salar de Uyuni",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.salar_de_uyuni",
+        "output": "assets/places/6k/6kr/salar_de_uyuni/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ebec700f5935069bbb346555d87352f7254fb4d54a2d5a9e956463b42997c6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "salar_de_uyuni",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

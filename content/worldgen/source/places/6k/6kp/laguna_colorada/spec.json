@@ -1,0 +1,225 @@
+{
+  "id": "laguna_colorada",
+  "title": "Laguna Colorada",
+  "assetId": "molen.worldgen.structure.laguna_colorada",
+  "quallaRank": 19,
+  "category": "lake",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -67.78111111,
+    "latitude": -22.19861111
+  },
+  "visualBrief": "A section of crimson Altiplano shallows with white borax islets, bands of mineral-laden water, salt hummocks and feeding flamingos.",
+  "referencePages": [
+    "https://qualla.com/a/laguna-colorada-wp",
+    "https://qualla.com/laguna-colorada/",
+    "https://en.wikipedia.org/?curid=12816123",
+    "https://www.openstreetmap.org/#map=19/-22.198611/-67.781111",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5107/9228.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "water": {
+        "slot": "wall",
+        "graph": "glass_frit_triangular",
+        "roughness": 0.22,
+        "metallic": 0.16
+      },
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "bird": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.89,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6k/6kp/laguna_colorada/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "water": {
+            "slot": "wall",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.22,
+            "metallic": 0.16
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "bird": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "water": {
+            "slot": "wall",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.22,
+            "metallic": 0.16
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "bird": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "water": {
+            "slot": "wall",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.22,
+            "metallic": 0.16
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "bird": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative local scene in open water at the story coordinate. A water skin about 380 by 240 m sits just above lake datum at the center. Its edge tapers into the surrounding lake.",
+    "Borax shoal placement, outline and relief, plankton color zones, flamingo morphology, number and locations are illustrative. Depiction is independent of seasonal water level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -180.6231689453125,
+      -0.3499999940395355,
+      -111.45521545410156
+    ],
+    "max": [
+      201.0734405517578,
+      1.4639999866485596,
+      128.2270050048828
+    ]
+  },
+  "size": [
+    381.6966094970703,
+    1.813999980688095,
+    239.68222045898438
+  ],
+  "mesh": {
+    "triangles": 36544,
+    "vertices": 83820,
+    "materials": 3,
+    "bytes": 3458540,
+    "sha256": "sha256:0fcd327222ed30bb244a80c87d96983af5fd9bf98760815dd26a531d73016c81"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        218.60325059673755,
+        286.82945711910725,
+        399.05470904742646
+      ],
+      "lookAt": [
+        10.225135803222656,
+        0.556999996304512,
+        8.385894775390625
+      ],
+      "fov": 52
+    },
+    {
+      "name": "profile",
+      "position": [
+        99.70619957434424,
+        80.71328799068928,
+        449.80984079060073
+      ],
+      "lookAt": [
+        10.225135803222656,
+        0.556999996304512,
+        8.385894775390625
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above",
+      "position": [
+        118.03831752471564,
+        542.5661854821443,
+        121.8195483492767
+      ],
+      "lookAt": [
+        10.225135803222656,
+        0.556999996304512,
+        8.385894775390625
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.3499999940395355,
+    "scale": 2,
+    "focus": {
+      "center": [
+        10.225135803222656,
+        0.556999996304512,
+        8.385894775390625
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

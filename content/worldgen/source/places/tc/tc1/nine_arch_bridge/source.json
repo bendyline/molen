@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nine_arch_bridge",
+  "kind": "static-structure",
+  "title": "Nine Arch Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nine_arch_bridge",
+        "output": "assets/places/tc/tc1/nine_arch_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53f43f0b0d49e84d2ecfcc780fe0a52a1a407dc75c4a0565e8b24346b93c3330"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nine_arch_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

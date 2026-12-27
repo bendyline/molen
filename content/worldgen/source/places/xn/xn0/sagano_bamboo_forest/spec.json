@@ -1,0 +1,253 @@
+{
+  "id": "sagano_bamboo_forest",
+  "title": "Sagano Bamboo Forest",
+  "assetId": "molen.worldgen.structure.sagano_bamboo_forest",
+  "quallaRank": 11,
+  "category": "grove",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.67146,
+    "latitude": 35.016816
+  },
+  "visualBrief": "Arashiyama bamboo path framed by two dense stands of tilted moso stems, with banded nodes, layered green crowns and woven fencing.",
+  "referencePages": [
+    "https://qualla.com/a/bamboo-forest-kyoto-japan-wp",
+    "https://qualla.com/bamboo-forest-kyoto-japan/",
+    "https://en.wikipedia.org/?curid=48666625",
+    "https://www.openstreetmap.org/way/1150077273",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14366/6488.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stem": {
+        "slot": "wall",
+        "graph": "bamboo",
+        "roughness": 0.68,
+        "metallic": 0
+      },
+      "leaf": {
+        "slot": "roof",
+        "graph": "bamboo",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "fence": {
+        "slot": "foundation",
+        "graph": "thatch",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn0/sagano_bamboo_forest/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stem": {
+            "slot": "wall",
+            "graph": "bamboo",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "leaf": {
+            "slot": "roof",
+            "graph": "bamboo",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "fence": {
+            "slot": "foundation",
+            "graph": "thatch",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stem": {
+            "slot": "wall",
+            "graph": "bamboo",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "leaf": {
+            "slot": "roof",
+            "graph": "bamboo",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "fence": {
+            "slot": "foundation",
+            "graph": "thatch",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stem": {
+            "slot": "wall",
+            "graph": "bamboo",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "leaf": {
+            "slot": "roof",
+            "graph": "bamboo",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "fence": {
+            "slot": "foundation",
+            "graph": "thatch",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Use a 28 m bend on the mapped Bamboo Path within the grove instead of the offset article pin. The terrain and walking surface remain exposed through a roughly 4 m opening. Stems and fence feet extend below grade.",
+    "Grove density, layers of foliage, culm diameter, pitch, path width and ochre brush fences are artist estimates. Heights range from 14 to 23 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.908443450927734,
+      -1,
+      -12.923319816589355
+    ],
+    "max": [
+      17.059316635131836,
+      24.12189483642578,
+      11.918028831481934
+    ]
+  },
+  "size": [
+    34.96776008605957,
+    25.12189483642578,
+    24.84134864807129
+  ],
+  "mesh": {
+    "triangles": 62964,
+    "vertices": 139608,
+    "materials": 4,
+    "bytes": 5784324,
+    "sha256": "sha256:b7990436621942c583d80ed297744ec3e19eab245c7eeedcd1eaad1e228f3297"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.bamboo",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.bamboo",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.thatch",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        24.402546253204346,
+        27.995794658660888,
+        35.863824996948246
+      ],
+      "lookAt": [
+        -0.4245634078979492,
+        11.56094741821289,
+        -0.5026454925537109
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -11.264569034576416,
+        16.806111431121828,
+        29.56962818145752
+      ],
+      "lookAt": [
+        -0.4245634078979492,
+        11.56094741821289,
+        -0.5026454925537109
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -17.908443450927734,
+        50.025483512878424,
+        -19.035558338165284
+      ],
+      "lookAt": [
+        -0.4245634078979492,
+        11.56094741821289,
+        -0.5026454925537109
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.4245634078979492,
+        11.56094741821289,
+        -0.5026454925537109
+      ]
+    }
+  }
+}
