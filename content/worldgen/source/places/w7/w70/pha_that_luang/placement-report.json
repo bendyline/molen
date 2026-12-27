@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pha_that_luang",
   "inputHash": "sha256:1df90eb0266a8c09d329fbaf09a888fb4dae0b6a21b34982e93cda2163ff9817",
+  "sourceHash": "sha256:cd5df3869a547abaf058ecd81f88bf1ea2f99b7575501a9fecfc9258a2698518",
+  "runtimeHash": "sha256:612e799a9643a06a3876ab45766059203ae4ee3a0adc1699871bcc8bffdff0c2",
   "placementHash": "sha256:d1e85dfe97e33c40c3708025de09dcb8593f3cae8fa6a43faef32b214ff85811",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "pha.that.luang",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "pha.that.luang",
     "title": "Pha That Luang",
@@ -53,5 +61,237 @@
     "source": "https://www.openstreetmap.org/relation/273288",
     "note": "The cloister with everything in it; the lawn of the court belongs to the model. Y = 0 is the court, 0.45 m above the levelled ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/relation/273288",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The cloister with everything in it; the lawn of the court belongs to the model. Y = 0 is the court, 0.45 m above the levelled ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e9071fcd2db7cc9a1aaef4b9a0ca19ebf5c91c14ecd2b551c6c09706620e25a9",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e4b7859fd5249405b7a6946e00481417c65402a0fa340efc5b8125a5ec5a9d9e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:d2eb751fa672badae6c57ac8ed4e176d409d0f5ff1880365c90829c1316075c4",
+          "camera": {
+            "eye": [
+              0,
+              1224.2,
+              0
+            ],
+            "look": [
+              0,
+              174.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:48f08015a4e380dfc58c831ecbe1eec4b487f06bb7cc22cec30bdc05e115fcf3",
+          "camera": {
+            "eye": [
+              -115.97380054939948,
+              248.2,
+              126.23421717635875
+            ],
+            "look": [
+              0,
+              193.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:61fa31551f3c57ff370865fd45487c943f6ac12892e496e901a1ada1326c27dc",
+          "camera": {
+            "eye": [
+              77.66916553466709,
+              238.2,
+              -150.37453482936692
+            ],
+            "look": [
+              0,
+              192.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:175d2213e671d7136f3502b7d22131d2cb05ec425f006dd2e22b3d3866d95940",
+          "camera": {
+            "eye": [
+              -84.88004166405709,
+              177.2,
+              27.228267060316785
+            ],
+            "look": [
+              -34.84227807230002,
+              186.2,
+              9.056249705729261
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:9ac0985114857cb52401a1af126bcddf3ea187d229dbfb1cb7109922a34a45ce",
+          "camera": {
+            "eye": [
+              52.75305137279185,
+              177.2,
+              -91.20370371240185
+            ],
+            "look": [
+              15.06295891388925,
+              178.2,
+              -49.37719381210808
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:6b03f20a6e96f0cd18597dc09c54b91b30fbf8a5dd5ff92bfb5971f9560232bd",
+          "camera": {
+            "eye": [
+              -10.125826773201439,
+              294.2,
+              32.595515522217426
+            ],
+            "look": [
+              0,
+              190.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:df3fc4ca9a18b04dd75b93f52d54ef66fe996dd841f0a0a1b1ae8eca9104d084",
+          "camera": {
+            "eye": [
+              -28.050090793003072,
+              177.2,
+              35.18795825995427
+            ],
+            "look": [
+              -4.839205287819447,
+              182.2,
+              1.257812459129064
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      52776558406536
+    ],
+    "bottomRanges": [
+      [
+        -0.7500131130218506,
+        -0.7500131130218506,
+        -0.7500131130218506
+      ],
+      [
+        -0.7500131130218506,
+        -0.7500131130218506,
+        -0.7500131130218506
+      ]
+    ],
+    "headingRadians": -1.316502,
+    "base": 174.2,
+    "baseR": 174.2,
+    "structure": 174.20000004768372,
+    "baseVertices": 2808,
+    "planetGaps": [
+      -0.7500131130218506,
+      0.4499838352203369,
+      0.5199911594390869
+    ],
+    "regionalGaps": [
+      -0.7500131130218506,
+      0.4499838352203369,
+      0.5199911594390869
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "pha-that-luang-cloister",
+        "hash": "sha256:2ccdf3684374e24de56bcfa912b17654e535149a32b349d75c6c385010ccf733"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6431-3680",
+      "hash": "sha256:892edac10bf35146ee6ba551ea9bc7965b103cce9fbbb4b9829a0218ea4021c7"
+    },
+    {
+      "path": "hd-15-25726-14720",
+      "hash": "sha256:f3025387fcba0dd7cee4d38b484ab2d09d8a04c4381d4af55eb73c63ec55c9b3"
+    },
+    {
+      "path": "14-12863-7360.png",
+      "hash": "sha256:a7838b8a29b1acee2e9812d6dcee0ba877e62421d84f2f9fe9bc0a07912b4827"
+    },
+    {
+      "path": "vis-pha_that_luang-terrain.json",
+      "hash": "sha256:85fc294c96cb706b73945c4789d77e3a81a232e9a6de5c137d310421989aec8d"
+    },
+    {
+      "path": "vis-pha_that_luang.json",
+      "hash": "sha256:564570d9da1cb4aa7d876d8eed9c9c02dce3f289a80cd71e7173ccbf63cf58a7"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The square court follows relation 273288 and opens toward the west-southwest plaza. The overlay shows the cloister matching the mapped outline with a single matching feature removed. Adjacent small structures remain separate. The 174.2 m court is 0.45 m above the surrounding grade on both grids across all 33 section probes. The footing extends another 0.75 m below the ground. The gate steps visibly bridge this change."
 }

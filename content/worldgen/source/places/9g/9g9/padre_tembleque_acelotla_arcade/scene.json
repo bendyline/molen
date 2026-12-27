@@ -3,22 +3,47 @@
   "name": "Padre Tembleque Aqueduct — Acelotla",
   "seed": "padre_tembleque_acelotla_arcade",
   "tickRate": 30,
-  "physics": { "engine": "none" },
+  "physics": {
+    "engine": "none"
+  },
   "camera": {
     "mode": "fixed",
-    "position": [-39.032202, 17, -21.611066],
-    "lookAt": [3.052801, 1, -8.771574],
+    "position": [
+      -23.5,
+      7.249999999999999,
+      7.249999999999999
+    ],
+    "lookAt": [
+      0,
+      2.436,
+      0
+    ],
     "fov": 51
   },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.padre_tembleque_acelotla_arcade",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -26,9 +51,17 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [0.54, 0.7, 0.48],
+            "direction": [
+              0.54,
+              0.7,
+              0.48
+            ],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -39,19 +72,10 @@
           "shadows": "high"
         }
       }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": { "pos": [0, -4.091646, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "primitive": { "size": [360, 1.18, 360] },
-          "materialRef": "palette:#979367",
-          "shadows": { "receive": true }
-        }
-      }
     }
-  ]
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.al_janoub_stadium",
-  "inputHash": "sha256:9242df731f75db77aab3e20ca6889f2c7c82668bd30c7d7a8e81514c0dc38059",
-  "placementHash": "sha256:f25ec0aa734244cbad84cca495d9a98285fd425f7c8b81a4fcc5a2c20dcb2a27",
+  "inputHash": "sha256:9a9aed9ae0d49e8ca5c60778b3808cce0e575a350eae2573a302d3696b621663",
+  "sourceHash": "sha256:6f361ad424b111c914f0cceb8317b5b6cf8bacf505f069360ee5475a30535968",
+  "runtimeHash": "sha256:9ceff994e90c21f2473219c1cb554358aa4bd8215be722a03de19739461de189",
+  "placementHash": "sha256:a538fdc92ec2c0111da9c3b0af769527b5243ed3b57169cdf90e74d7f34e060e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "al.janoub.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "al.janoub.stadium",
     "title": "Al Janoub Stadium",
@@ -515,7 +523,218 @@
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/",
-    "note": "The centre of the pitch is the anchor, +Z runs along it just east of south. Y = 0 is the ground at 14.6 m. The outline follows the mapped foot and the eaves. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The centre of the pitch is the anchor, +Z runs along it 13.3 degrees west of south. Y = 0 is the ground at 14.6 m. The outline follows the mapped foot and the eaves. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "al.janoub.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -13.30001,
+    "siteGrades": [
+      {
+        "name": "al-janoub-stadium",
+        "elevation": 14.6,
+        "gradeHash": "sha256:f26b7dd1a7dbe5416c9092dabd2bf52ed2bb9159fe42e99b19f402577c7d582a",
+        "basis": "The elevation model gives 12-18 m under and round the stadium, noise of the old radar survey on flat ground; the ring 15-50 m outside has a median of 14.6 m. The building stands level on that."
+      }
+    ],
+    "footprintWays": [],
+    "footprintRelations": [
+      "relation/9491636"
+    ],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 430,
+    "graded": {
+      "base": 14.6,
+      "baseR": 14.6,
+      "structure": 14.6,
+      "modelMin": 13.199999809265137,
+      "modelMax": 71.32563018798828,
+      "planetGaps": [
+        -1.4000238180160522,
+        -0.600023627281189,
+        -0.000023245811462402344
+      ],
+      "regionalGaps": [
+        -1.4000238180160522,
+        -0.600023627281189,
+        -0.000023245811462402344
+      ],
+      "baseVertices": 1356,
+      "footings": [
+        -1.4000238180160522,
+        -1.4000238180160522,
+        -1.3991745223235057
+      ],
+      "highestPoint": [
+        100.2374267578125,
+        23.695144653320312
+      ],
+      "mappedParts": 1,
+      "nearby": 5
+    }
+  },
+  "fixtureHash": "sha256:549dbb0431cfbf7cbec509bff904d70b0953da62a4eb82aa0d2186d6219335cb",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21078-14016",
+      "hash": "sha256:e8bbbc270225d0a9f3a0ed43ac6cef354f3e09ee134b11fe15eb707997259fca"
+    },
+    {
+      "path": "world-13-5269-3504",
+      "hash": "sha256:4d09497d85ec3f8466108f03d830654d1f5cc7f5d2cb88829fce8aa4612f2bc0"
+    },
+    {
+      "path": "terrarium-14-10539-7008",
+      "hash": "sha256:1a7ec60d2bdc197f3a8d7ad0af9e87d3ef1c0392448ee9bd7b1a2d573604ad77"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:478a0783ee6be5d6e881b0943e30e494d0faec7fcb8922dd4ee2a8baf5bd6785",
+      "camera": {
+        "eye": [
+          0,
+          1064.6,
+          0
+        ],
+        "look": [
+          0,
+          14.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f646cdec3f5701aa34c0698fecbba2defa3fc5c39107ed0f550cc50d41a40f3a",
+      "camera": {
+        "eye": [
+          -222,
+          140.6,
+          281
+        ],
+        "look": [
+          0,
+          36.6,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:7977ce08f3e9bb49c4ec5f2e67593ce874b0181cf1736d25a4e898368be8933a",
+      "camera": {
+        "eye": [
+          222,
+          140.6,
+          -281
+        ],
+        "look": [
+          0,
+          36.6,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:20729f2a596d7ffbfe00a89296a1371e731bf145184604431a5ae84c095907cd",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:393f99c586707af095cc79653f53289f55364feeeb1207a34d3c39b12dc854d9",
+          "camera": {
+            "eye": [
+              -222,
+              140.6,
+              281
+            ],
+            "look": [
+              0,
+              36.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:609a472872633daebb30f01625f1b8cf46a063556bcdf9dbbd54b0827cd97b70",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:e7a203229b288b544a1b4d2d25ad9290b1a36db7f780cb7c557f19830e51f185",
+          "camera": {
+            "eye": [
+              -222,
+              140.6,
+              281
+            ],
+            "look": [
+              0,
+              36.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:9ec3983d3d87d7f70c48e7d4ca794bdbda7c972b9d7a42729a9f5917b14fbb0e",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a07bcc18d79fa3b1c1a05110c6625fd6ea9655db78b05e0f65b3b817f110ffa9",
+          "camera": {
+            "eye": [
+              -222,
+              140.6,
+              281
+            ],
+            "look": [
+              0,
+              36.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:9166fda93b65b4823694545c0e78d24de9170474d988b24ebdf26ea326f2a11d",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:f646cdec3f5701aa34c0698fecbba2defa3fc5c39107ed0f550cc50d41a40f3a",
+          "camera": {
+            "eye": [
+              -222,
+              140.6,
+              281
+            ],
+            "look": [
+              0,
+              36.6,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The mapped stadium outline encloses a pitch axis 13.3 degrees west of south. The apron steps round the outer corners, with no adjacent substitute stands. Both grids support the podium on the 14.6 m grade. The pitch is clear in plan and the separate service building stays outside the entry deck in oblique views."
 }

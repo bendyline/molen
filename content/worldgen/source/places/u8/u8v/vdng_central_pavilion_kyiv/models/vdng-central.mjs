@@ -28,11 +28,11 @@ export const surfaces = {
     metallic: 0.37,
   },
 };
-const stone = [0.78, 0.73, 0.62],
-  pale = [0.88, 0.84, 0.73],
+const stone = [0.81, 0.8, 0.77],
+  pale = [0.88, 0.87, 0.82],
   grey = [0.58, 0.55, 0.48],
   roof = [0.56, 0.57, 0.49],
-  gold = [0.68, 0.53, 0.32],
+  gold = [0.9, 0.71, 0.3],
   shadow = [0.28, 0.32, 0.31];
 function circle(y, r, count) {
   return Array.from({ length: count }, (_, i) => {
@@ -58,76 +58,124 @@ function glazed(out, x, y, z, width, h) {
   quad(out, 'glass', p, normalFor(...p.slice(0, 3)), shadow);
 }
 function pavilion(out, detail) {
-  box(out, 'base', [-31.82, 0, -24.44], [31.82, 1.7, 25.31], grey);
-  box(out, 'wall', [-26.93, 1.67, -20.5], [26.93, 20.84, 20.5], stone);
-  box(out, 'trim', [-27.38, 19.87, -20.83], [27.38, 21.25, 20.89], pale);
-  box(out, 'wall', [-19.3, 20.82, -16.56], [19.3, 25.41, 16.56], stone);
-  box(out, 'trim', [-19.62, 24.8, -16.85], [19.62, 25.64, 16.85], pale);
-  box(out, 'wall', [-10.31, 25.41, -10.31], [10.31, 37.96, 10.31], stone);
-  box(out, 'trim', [-10.76, 36.58, -10.76], [10.76, 38.19, 10.76], pale);
-  box(out, 'trim', [-27.06, 17.24, 18.93], [27.06, 20.91, 24.18], pale);
-  box(out, 'trim', [-27.53, 20.63, 18.74], [27.53, 21.23, 24.47], pale);
-  const cols = detail === 0 ? 8 : 12;
-  for (let i = 0; i < cols; i++) {
-    const x = -24.12 + (48.24 * i) / (cols - 1);
-    if (detail)
-      tube(out, 'trim', [x, 1.72, 23.05], [x, 17.62, 23.05], 0.48, pale, detail === 2 ? 8 : 5);
-    else box(out, 'trim', [x - 0.46, 1.7, 22.59], [x + 0.46, 17.72, 23.51], pale);
-    if (detail === 2) {
-      box(out, 'trim', [x - 0.65, 16.72, 22.39], [x + 0.65, 17.54, 23.71], pale);
-      box(out, 'trim', [x - 0.61, 1.69, 22.43], [x + 0.61, 2.31, 23.68], pale);
-    }
-  }
+  box(out, 'base', [-27.25, 0, -30.2], [27.25, 1.7, 30.2], grey);
+  box(out, 'wall', [-27.15, 1.7, -30], [27.15, 17, 25.75], stone);
+  box(out, 'trim', [-27.35, 17, -30.23], [27.35, 17.88, 29.88], pale);
+  box(out, 'roof', [-27.38, 17.88, -30.28], [27.38, 18.19, 30], roof);
+  box(out, 'trim', [-24, 15.82, 25.75], [24, 17, 29.75], pale);
+  box(out, 'wall', [-15.6, 18.19, -15.6], [15.6, 23.18, 15.6], stone);
+  box(out, 'trim', [-15.87, 23.18, -15.87], [15.87, 23.6, 15.87], pale);
+  const n = detail ? 24 : 12;
   solid(
     out,
     'wall',
     [
-      [37.88, 9.0],
-      [39.28, 8.98],
-      [43.62, 6.55],
+      [23.6, 12.98],
+      [27.3, 12.7],
+      [28, 13],
     ],
-    detail ? 16 : 8,
+    n,
     stone,
+  );
+  solid(
+    out,
+    'glass',
+    [
+      [28, 10.5],
+      [37, 10.5],
+    ],
+    n,
+    shadow,
+  );
+  solid(
+    out,
+    'trim',
+    [
+      [37, 12.9],
+      [38.4, 13.1],
+      [38.9, 12.7],
+    ],
+    n,
+    pale,
   );
   solid(
     out,
     'roof',
     [
-      [43.33, 6.63],
-      [44.75, 5.82],
-      [47.16, 3.92],
-      [49.94, 2.8],
+      [38.9, 12.4],
+      [40.7, 12.25],
+      [41.5, 8.1],
+      [44, 7.4],
+      [44.6, 4.6],
+      [50, 4.2],
     ],
-    detail ? 16 : 8,
-    roof,
+    n,
+    [0.38, 0.39, 0.36],
+  );
+  for (let i = 0; i < n; i++) {
+    const a = (2 * Math.PI * i) / n,
+      x = 12 * Math.sin(a),
+      z = 12 * Math.cos(a);
+    if (detail) {
+      tube(out, 'trim', [x, 27.9, z], [x, 37.14, z], 0.58, pale, detail === 2 ? 9 : 5);
+      if (detail === 2) {
+        tube(out, 'trim', [x, 36.34, z], [x, 37.18, z], 0.82, stone, 8);
+        tube(out, 'trim', [x, 38.7, z], [x, 41.15, z], 0.25, pale, 6);
+      }
+    } else box(out, 'trim', [x - 0.61, 28, z - 0.61], [x + 0.61, 37, z + 0.61], pale);
+  }
+  solid(
+    out,
+    'finial',
+    [
+      [50, 1.48],
+      [51, 1.22],
+      [72.78, 0.22],
+      [73.25, 0.16],
+    ],
+    detail ? 14 : 8,
+    gold,
   );
   solid(
     out,
     'finial',
     [
-      [49.83, 2.82],
-      [51.18, 2.49],
-      [55.4, 1.63],
-      [61.3, 1.08],
-      [68.97, 0.62],
-      [73.92, 0.24],
-      [75, 0.1],
+      [73.25, 0.32],
+      [74, 0.94],
+      [75, 0.12],
     ],
-    detail ? 14 : 8,
+    detail ? 12 : 6,
     gold,
   );
+  const cols = 12;
+  for (let i = 0; i < cols; i++) {
+    const x = -22.55 + 4.1 * i;
+    if (detail) {
+      tube(out, 'trim', [x, 1.69, 28.33], [x, 16.06, 28.33], 0.71, pale, detail === 2 ? 10 : 6);
+      box(out, 'finial', [x - 0.84, 15.12, 27.49], [x + 0.84, 15.95, 29.17], gold);
+      if (detail === 2) box(out, 'trim', [x - 0.82, 1.7, 27.51], [x + 0.82, 2.32, 29.15], pale);
+    } else box(out, 'trim', [x - 0.69, 1.7, 27.64], [x + 0.69, 15.88, 29.02], pale);
+  }
   const steps = detail === 2 ? 10 : 4;
   for (let i = 0; i < steps; i++) {
-    const z = 25.28 + (i * 6.4) / steps;
-    box(out, 'base', [-28.8, 0, z], [28.8, (1.7 * (steps - i)) / steps, z + 6.4 / steps], grey);
+    const z = 30.2 + (i * 5.3) / steps;
+    box(out, 'base', [-24, 0, z], [24, (1.7 * (steps - i)) / steps, z + 5.3 / steps], grey);
   }
-  if (detail) {
-    for (const x of [-21.3, -15.9, -10.6, -5.3, 0, 5.3, 10.6, 15.9, 21.3]) {
-      glazed(out, x, 1.75, 20.56, 2.7, 8.7);
-      glazed(out, x, 12.2, 20.56, 2.4, 3.7);
+  for (const x of [-12.3, 0, 12.3]) {
+    glazed(out, x, 1.75, 25.81, 7.1, 10.5);
+    if (detail) {
+      for (let i = -3; i <= 3; i++)
+        box(out, 'trim', [x + i - 0.045, 1.75, 25.84], [x + i + 0.045, 12.28, 25.95], grey);
+      box(out, 'trim', [x - 3.6, 7, 25.85], [x + 3.6, 7.14, 25.98], grey);
     }
-    for (const x of [-6.7, -2.25, 2.25, 6.7]) glazed(out, x, 28.12, 10.37, 1.42, 6.36);
   }
+  if (detail)
+    for (const sign of [-1, 1]) {
+      for (let z = -28; z < 24; z += 5.2) {
+        const x = sign * 27.17;
+        box(out, 'trim', [x - 0.22, 1.74, z - 0.25], [x + 0.22, 16.96, z + 0.25], pale);
+      }
+    }
 }
 export function buildMaster(out) {
   pavilion(out, 2);

@@ -1,0 +1,343 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.london_sumatra_building_medan",
+  "inputHash": "sha256:718c0419b1f9c58fe20824edcda060c0c3d37cede9741077dec3e842923f7507",
+  "sourceHash": "sha256:6ac4c438be293574dcdb974abd4416119bf867513c9d4074019b8454b57840f5",
+  "runtimeHash": "sha256:e7f6a863cbed02fee8a53d97cec6e609857a1cb56772b08c42614cfa28bdc77a",
+  "placementHash": "sha256:0de95d91d2d238c21c583ae9d1e30d43578b7124110a1df172c2f0fb4f47d069",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "london.sumatra.building.medan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "london.sumatra.building.medan",
+    "title": "London Sumatra Building",
+    "asset": "molen.worldgen.structure.london_sumatra_building_medan",
+    "anchor": [
+      98.67809,
+      3.58853
+    ],
+    "heading": 1.884,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/289694858",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "featureIds": [
+        "way/289694858"
+      ],
+      "names": [
+        "London Sumatra Building"
+      ],
+      "scope": "The rounded northeast end of way 289694858 matches the pediment at the street corner. Preserve the neighboring shops."
+    },
+    "note": "The rounded northeast end of way 289694858 matches the pediment at the street corner. Preserve the neighboring shops.",
+    "elevation": 29.44,
+    "minLevel": 15,
+    "bounds": [
+      98.677746,
+      3.588186,
+      98.678434,
+      3.588874
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          19.3,
+          -17.42
+        ],
+        [
+          15.45,
+          8.2
+        ],
+        [
+          13.93,
+          12.02
+        ],
+        [
+          11.52,
+          14.59
+        ],
+        [
+          7.9,
+          16.4
+        ],
+        [
+          -12.5,
+          20.39
+        ],
+        [
+          -12.22,
+          -16.51
+        ],
+        [
+          -9.59,
+          -16.49
+        ],
+        [
+          -5.61,
+          -16.46
+        ],
+        [
+          2.89,
+          -16.4
+        ],
+        [
+          19.3,
+          -17.42
+        ]
+      ],
+      "minimumCoverage": 0.65,
+      "basis": "Use OSM way 289694858 and replace only features with at least 65 percent of their area within its mapped footprint."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the unmodified terrain with the new grade on the same revised model. The lowest and highest runtime vertices have small symmetric rounding offsets from mesh quantization. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/289694858",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "OSM way nodes and named feature tags from the public API. The rounded northeast end of way 289694858 matches the pediment at the street corner. Preserve the neighboring shops."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:66fa127b6c39bb5e2564ad177aa38be0354f6f53e5378bb39cc6a60f015700f8",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:a40218787cc157b00644597f9fb5d671c5d84066c699ded13990be977c785240",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:34854729cf93dc4d3381cb75762f755601c503532c56ac6f64bccdce4386dd0c",
+          "camera": {
+            "eye": [
+              50.627033274712105,
+              73.26986122131348,
+              -77.36215807357752
+            ],
+            "look": [
+              0,
+              40.26986122131348,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:861efc351ca50379edfdd63d88ac3e9a9f378a47d739d1af940ccd2b086b4cf8",
+          "camera": {
+            "eye": [
+              0,
+              1079.44,
+              0
+            ],
+            "look": [
+              0,
+              29.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:12367814c6f3213aca9101351f5efee50bf89c8423152e7c755633061bd935ff",
+          "camera": {
+            "eye": [
+              50.627033274712105,
+              72.44,
+              -77.36215807357752
+            ],
+            "look": [
+              0,
+              39.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:087f6f44c50d78c177993a8bc79a24854844b6f859ae22f1a538260a821f64b9",
+          "camera": {
+            "eye": [
+              -50.627033274712105,
+              61.44,
+              77.36215807357752
+            ],
+            "look": [
+              0,
+              39.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:cd13fd1bc9b91093eef08f562354ddec01f69250ce67899265b95a8c8919abc4",
+          "camera": {
+            "eye": [
+              44.12432590283381,
+              32.44,
+              -19.545942382512777
+            ],
+            "look": [
+              10.800000452249957,
+              35.44,
+              -5.5999991278035655
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:17ac72f96ccfe69058ad1069587fdff271fe429fcb802863dc1e1cb23a824e95",
+          "camera": {
+            "eye": [
+              -24.470274390721627,
+              33.44,
+              51.02161964542867
+            ],
+            "look": [
+              -9.232433013460145,
+              33.44,
+              7.194593848993231
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:81888950fa10a9684af5164b30a6abf215811364ace3bf5f5204efefbae756bc",
+          "camera": {
+            "eye": [
+              -2.945943900780666,
+              94.44,
+              -25.324324562235677
+            ],
+            "look": [
+              1.2864866899116725,
+              38.44,
+              -2.5189188150236417
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:bbb1bfc58d274b5203c41ca4ed0a3ca16ab6ff421d46d4bbdd1727754f58deac",
+          "camera": {
+            "eye": [
+              14.956760628383345,
+              34.44,
+              -47.94053933264875
+            ],
+            "look": [
+              11.80540639328349,
+              37.44,
+              -12.232431479040514
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184661783690
+    ],
+    "headingRadians": 1.884,
+    "base": 29.44,
+    "baseR": 29.44,
+    "structure": 29.439355850219727,
+    "baseVertices": 36,
+    "planetGaps": [
+      -0.0006597042083740234,
+      -0.0006597042083740234,
+      -0.0006597042083740234
+    ],
+    "regionalGaps": [
+      -0.0006597042083740234,
+      -0.0006597042083740234,
+      -0.0006597042083740234
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "London Sumatra Building, Medan",
+        "hash": "sha256:da22ed07aafad3fea07e05f3aaeabe079503af3d3335e3f5dfc7dd7ecab47977"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6341-4014",
+      "hash": "sha256:bea3ba3ac2815164b3dcc3a50adf9e56569fa7ec31dc2bcfef526733d4709fc2"
+    },
+    {
+      "path": "hd-15-25365-16057",
+      "hash": "sha256:61003479e028e53aaddbb66dbc57734af7e42b7d180423e8c786882663f2ff03"
+    },
+    {
+      "path": "14-12682-8028.png",
+      "hash": "sha256:c3d607a618f9f3be9aaae802e89bff4d24e4c43022ab2584eaee07617efd28b4"
+    },
+    {
+      "path": "osm7-289694858.json",
+      "hash": "sha256:732027915baeb2a1320d7271273dfcb9a4817c599742d5b05bf4fed0c5c75897"
+    },
+    {
+      "path": "prior-london_sumatra_building_medan-terrain.json",
+      "hash": "sha256:20e7cdcd1f550be7f2c1bd5187147357df681c2fcdac33002e3cb87d897f6e5c"
+    },
+    {
+      "path": "vis-london_sumatra_building_medan-terrain.json",
+      "hash": "sha256:e87874fa5d1b570aa7562b28bbdfe192687bdba0d7331561b8f3d71b6b6b970c"
+    },
+    {
+      "path": "vis-london_sumatra_building_medan.json",
+      "hash": "sha256:e19214b80619599c66ad39c5edb7ddb0b474fba42ce1a81ec3fee6a65f8f857d"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The pointed end in the old preview stood over the shops. The tapered walls now follow the OSM way 289694858 street corner at the northeast end of the block. The inset at the two shared edges accommodates HD quantization. Only the office is replaced, and its cornice projection clears the neighboring shops. The 29.44 m level meets the viewer and regional samples within 0.7 mm. No other catalog anchor falls within 200 m. No mapped water was present in the sampled square."
+}

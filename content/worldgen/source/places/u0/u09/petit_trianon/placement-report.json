@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.petit_trianon",
   "inputHash": "sha256:dc51bfc5dd49edb9c0289958ea9fbf7aea82af53de05207626f0b3816beb269a",
+  "sourceHash": "sha256:508abc6f0a4925a3175049f84a2e9c718815ce07f9ddfc6ed03f6f9cafa93c7e",
+  "runtimeHash": "sha256:775f15f6595a38b6666c1a2dc0eb6d862451e98d7ca15c6bb8abb015d82193b3",
   "placementHash": "sha256:3128d7fcd0b493c7cafd1c8e2d50e4b248d8ee0c35ec1f4c2482d0e4ec7f8b34",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "petit.trianon",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "petit.trianon",
     "title": "Petit Trianon",
@@ -197,5 +205,177 @@
     "source": "https://www.openstreetmap.org/relation/11724480",
     "note": "+Z runs to the entrance court, -X to the French garden. Y = 0 is the court; the gardens to the west and north lie 2.7 m higher, as the graded ground does. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:1615bdd9d9041f3af39212c7f9f7617e653ba4e177d1e43d75a4abe396a06e63",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:71d4d9b622fc5141f194dfe16395c601918b11bdd897be66d12655e2fd65ba40",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:31a004ea8b1ddf0d73537914faafbb267309116073f506486d412fb0b0966104",
+          "camera": {
+            "eye": [
+              86.80734097087301,
+              180.425,
+              107.64914330159154
+            ],
+            "look": [
+              0,
+              125.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:e2140a050caf4ce64169dea6a7ca77557a505cd2680718329a09a3d7ef616a72",
+          "camera": {
+            "eye": [
+              0,
+              920.5,
+              0
+            ],
+            "look": [
+              0,
+              125.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c63434cdfc4377a89c613d572aac071fded2e508ce16a0bda68fcc6dbb38abc9",
+          "camera": {
+            "eye": [
+              86.80734097087301,
+              180.425,
+              107.64914330159154
+            ],
+            "look": [
+              0,
+              125.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bc2105382d3126b64cfd4d2e96d6d35b35fe1501d33e927e5b9d584e08ea0c23",
+          "camera": {
+            "eye": [
+              -86.80734097087301,
+              180.425,
+              -107.64914330159154
+            ],
+            "look": [
+              0,
+              125.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:805d9e6b66b052c2ea8182f60ac5d160ec4bdb316adfaefd105b0530d93a8b1d",
+    "base": 120.5,
+    "baseR": 120.5,
+    "structure": 120.5,
+    "contacts": [
+      {
+        "maxGap": -1.1922235002509751,
+        "half": -1,
+        "probes": 70,
+        "below": 70,
+        "maxEmbed": 4.386039372706364,
+        "minY": 119.0999984741211
+      },
+      {
+        "maxGap": -1.238872058363313,
+        "half": 1,
+        "probes": 91,
+        "below": 91,
+        "maxEmbed": 4.399326532489113,
+        "minY": 119.0999984741211
+      }
+    ],
+    "planetGaps": [
+      -4.399326532489113,
+      -2.9949747875798494,
+      0.09213342432508398
+    ],
+    "regionalGaps": [
+      -4.399326532489113,
+      -2.9949747875798494,
+      0.09213342432508398
+    ],
+    "grades": [
+      {
+        "name": "petit-trianon-court-and-gardens",
+        "hash": "sha256:2d860ee95c22767047d8e75a3a91bcfb3c649d2e392e73b82f6d879695bac1a1"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16575-11278",
+      "hash": "sha256:c23bd2dc3d68c3ae9f1f870b5bfeb5c8a0683c3a75b4396bef7d5cf448d3fac4"
+    },
+    {
+      "path": "hd-15-16576-11278",
+      "hash": "sha256:9edb261b1c2be53bf90e08adc8a43a3c5dab79dcec5f2118ae056e247ce341cc"
+    },
+    {
+      "path": "world-13-4143-2819",
+      "hash": "sha256:70f968dda87b6fb5a70548528016036ebb65b8a980dce4213aea41ec82a99d86"
+    },
+    {
+      "path": "world-13-4144-2819",
+      "hash": "sha256:d0c7694237c7d5ac8458b6acf5ca1b384ebe45825fdfa5003899954832b9003c"
+    },
+    {
+      "path": "terrarium-14-8287-5639",
+      "hash": "sha256:1d367a14488003891882c5a28b54a592cf3a6c5078053629d827c6be33a5e440"
+    },
+    {
+      "path": "terrarium-14-8288-5639",
+      "hash": "sha256:84794ad5bc2af5c53ef168167debd012f026375003ee338f832a880eea9def1e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Petit Trianon. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The court opens toward the south. The steps and walls fit the mapped garden edges and the stepped ground hides the lower storey on the west. All 161 measured foundations enter both grids by more than a metre."
 }

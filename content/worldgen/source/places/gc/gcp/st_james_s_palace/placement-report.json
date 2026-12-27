@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_james_s_palace",
-  "inputHash": "sha256:da7dd989a2454ce3df27a92c6fdcf3520b5863b61e88fb0a9e5f0fa08627b41a",
+  "inputHash": "sha256:fa929873675601bb6c8b1ae62710b30794734eebc1a48764aa84a3ea7419f2b9",
+  "sourceHash": "sha256:71e13e94e733b6e50c3d37d38a847a49aeee332e1836c5dcbf53c92266353ae6",
+  "runtimeHash": "sha256:af87b17582e8136b2d5f0fa78f247f09ac09e62439d5ba60d865dfb07cae4db2",
   "placementHash": "sha256:807a65210724d6840ea8bccd06cd0801cc5f882df092200151161ad24fa465d3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "st.james.s.palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "st.james.s.palace",
     "title": "St James's Palace, London",
@@ -157,5 +165,215 @@
     "source": "https://www.openstreetmap.org/relation/545040",
     "note": "+Z is the front on Cleveland Row and Pall Mall, -X Marlborough Road. The ground is level within half a metre. The footway through the arcade and the carriage way into Engine Court are kept. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:b7634529384afc43b6fe2581017688ddc23e76e9f06800ad35ae48d9ab510782",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:8c4f7d9d65e9ed02537b219437bf153bf8d95985dadba77a5f5e85d4be157604",
+          "camera": {
+            "eye": [
+              0,
+              3507.4,
+              0
+            ],
+            "look": [
+              0,
+              19.16,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:0527b31249a48b40fae3564435d9684199ae1dfd16e9afbb589b980e67a39d3d",
+          "camera": {
+            "eye": [
+              -262.4094168970636,
+              148.3436,
+              -192.17859939104318
+            ],
+            "look": [
+              0,
+              19.16,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:86343bd3a7df050e48a438b916daffa932491db211264853ea673cc24e20bb23",
+          "camera": {
+            "eye": [
+              262.4094168970636,
+              148.3436,
+              192.17859939104318
+            ],
+            "look": [
+              0,
+              19.16,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:fcb5a5882bc12bb77cb9580b579f5d8f4fcbf30a63e14c4514cd90d1ff21f37d",
+          "camera": {
+            "eye": [
+              -12.743581673603558,
+              12.4,
+              -83.3402731344708
+            ],
+            "look": [
+              -5.85306706186303,
+              16.4,
+              -34.982018323266225
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:7af60ab54f17162f0c1d2a795430bf777887db5e529c24263c723445db2c93a7",
+          "camera": {
+            "eye": [
+              72.85923870699771,
+              16.4,
+              -43.778206165131145
+            ],
+            "look": [
+              38.399630214019204,
+              12.4,
+              -25.406070129529745
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:b2911205002156f483a24a671f4a2670933b44be7fb32f7ec52e68dba0de7fe0",
+          "camera": {
+            "eye": [
+              85.40042401282992,
+              23.4,
+              -9.314911616803666
+            ],
+            "look": [
+              25.05288216887263,
+              11.4,
+              22.278983258501356
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6ce87ec8c6cec41702ffd9070a229179abb660897cc64516047487a153091d08",
+          "camera": {
+            "eye": [
+              15.358980203969054,
+              92.4,
+              -120.0587428182308
+            ],
+            "look": [
+              -7.707135517101813,
+              9.4,
+              16.297240935846403
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:15266de415bbf610899fddc4f3c3f328388fd5f0d52ab33403fab9c800366b6a",
+    "features": [
+      "way 54478457",
+      "way 160537347",
+      "way 161800470",
+      "way 183993056",
+      "way 183993057",
+      "way 276075217",
+      "way 276075228",
+      "way 276075229",
+      "way 276075232",
+      "way 415467417",
+      "way 415467422",
+      "way 868706028",
+      "way 868706029",
+      "way 868706038",
+      "way 1185170787",
+      "way 1193575126",
+      "way 1193575127",
+      "way 1193575128",
+      "way 1193575129",
+      "way 1193575130",
+      "relation 545040"
+    ],
+    "base": 7.4,
+    "baseR": 7.4,
+    "structure": 7.4,
+    "contacts": [
+      {
+        "maxGap": -1.2212990279053884,
+        "half": -1,
+        "probes": 410,
+        "below": 410,
+        "maxEmbed": 1.759037950098218,
+        "minY": 6
+      },
+      {
+        "maxGap": -1.0766168871707578,
+        "half": 1,
+        "probes": 58,
+        "below": 58,
+        "maxEmbed": 1.553189992904663,
+        "minY": 6
+      }
+    ],
+    "planetGaps": [
+      -1.759037950098218,
+      -1.400602102279663,
+      0.13254835300301693
+    ],
+    "regionalGaps": [
+      -1.956503834416253,
+      -1.4353349531133972,
+      0.14009265751428757
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16371-10896",
+      "hash": "sha256:fa02edae409dc3519304a44bedc81d5367eb49f49d7ac13dfc6a4ccd52bc729e"
+    },
+    {
+      "path": "world-13-4092-2724",
+      "hash": "sha256:22e93710e27c156bb264178bfee864395797e0aa835b75d5ad3925178cd6e216"
+    },
+    {
+      "path": "terrarium-14-8185-5448",
+      "hash": "sha256:3b0e1f298b80a4b80b9fba097ee6df49ec91c0d27cc163a4349ca711d8e6175e"
+    }
+  ],
+  "notes": "The towered gate fronts Cleveland Row and the long wings enclose the mapped courts. All 468 low points meet both grids. Generic buildings obscure the top of two placed detail views. The closer approach check shows the threshold against the ground."
 }

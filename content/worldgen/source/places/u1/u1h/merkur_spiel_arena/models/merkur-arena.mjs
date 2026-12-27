@@ -154,6 +154,13 @@ function roofs(out, tier) {
 }
 
 function bowl(out, tier) {
+  // Line the concourse behind the seating up to the roof soffit.
+  for (const side of [-1, 1]) {
+    const x = 99.45 * side;
+    const z = 116.45 * side;
+    box(out, 'concrete', [x - 0.2, 0.5, -116.25], [x + 0.2, 35.4, 116.25], color.dark);
+    box(out, 'concrete', [-99.65, 0.5, z - 0.2], [99.65, 35.4, z + 0.2], color.dark);
+  }
   box(out, 'turf', [-35.1, 0.48, -55.2], [35.1, 0.56, 55.2], color.pitch);
   for (let i = 0; i < 10; i++) {
     const z = -52.5 + i * 10.5;
@@ -192,7 +199,11 @@ function bowl(out, tier) {
     for (let i = 0; i < inner.length; i++) {
       const j = (i + 1) % inner.length;
       const p = (samples, k, y) => [samples[k][0], y, samples[k][1]];
-      const shade = tint(color.seats[(row * 3 + i * 5) % 4], 0.83 + (i % 6) * 0.049);
+      // A dark circulation band separates the two banks of coloured seating.
+      const shade =
+        row === Math.floor(rows / 2)
+          ? color.dark
+          : tint(color.seats[(row * 3 + i * 5) % 4], 0.83 + (i % 6) * 0.049);
       panel(
         out,
         'concrete',
@@ -204,7 +215,7 @@ function bowl(out, tier) {
 }
 
 function arrival(out, tier) {
-  box(out, 'concrete', [36, 0.5, 113.4], [85, 9.9, 121], tint(color.base, 0.89));
+  box(out, 'concrete', [36, 0, 113.4], [85, 9.9, 121], tint(color.base, 0.89));
   box(out, 'screen', [43, 9.9, 112.2], [84, 24.9, 120.2], tint(color.aluminum, 0.68));
   box(out, 'roof', [42.8, 24.9, 112], [84.2, 25.5, 120.41], tint(color.roof, 0.85));
   const n = tier === 'skyline' ? 7 : tier === 'district' ? 12 : 19;
@@ -229,8 +240,8 @@ function arrival(out, tier) {
     box(
       out,
       'concrete',
-      [-81, 0.5, 118 - run],
-      [20, 1.0 + 0.44 * i, 125 - run],
+      [-81, 0, 118 - run],
+      [-32, 0.55 + 0.44 * i, 125 - run],
       tint(color.base, 1.02 + (i % 2) * 0.06),
     );
   }

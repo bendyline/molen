@@ -22,7 +22,7 @@ export const surfaces = {
 };
 
 const warmGranite = [0.61, 0.58, 0.54];
-const paving = [0.72, 0.69, 0.62];
+const paving = [0.64, 0.64, 0.63];
 const dark = [0.105, 0.112, 0.117];
 const roofTop = [0.158, 0.165, 0.169];
 const marble = [0.269, 0.325, 0.29];
@@ -68,26 +68,20 @@ function steelPiece(out, side, west, south, east, north, floor, ceiling) {
 }
 
 function terrace(out, level) {
-  slab(out, 'granite', -65, -58, 65, 42.8, 0, terraceY - 0.1, warmGranite);
-  slab(out, 'terrace', -65, -58, 65, 42.8, terraceY - 0.1, terraceY, paving);
-  slab(out, 'granite', -46.5, -80.5, 46.5, -58, 0, 0.13, paving);
-  slab(out, 'granite', -48.1, -82, -46.5, -57.8, 0, 1.78, warmGranite);
-  slab(out, 'granite', 46.5, -82, 48.1, -57.8, 0, 1.78, warmGranite);
-  slab(out, 'granite', -46.5, -82, 46.5, -80.5, 0, 1.78, warmGranite);
-  const steps = level === 'skyline' ? 3 : 10;
-  for (let step = 0; step < steps; step++) {
-    const lo = 42.8 + (5.2 * step) / steps;
-    const hi = 42.8 + (5.2 * (step + 1)) / steps;
-    slab(out, 'granite', -45.5, lo, 45.5, hi, 0, (terraceY * (steps - step)) / steps, paving);
+  // The two street-side setbacks follow way 25652321, relative to the roof centre.
+  for (const [x0, z0, x1, z1] of [
+    [-54.3, -54.4, 39.7, 18],
+    [39.7, -35, 50.6, 18],
+    [-43.4, 18, 50.6, 48],
+  ]) {
+    slab(out, 'granite', x0, z0, x1, z1, 0, terraceY - 0.1, warmGranite);
+    slab(out, 'terrace', x0, z0, x1, z1, terraceY - 0.1, terraceY, paving);
   }
-  if (level === 'master') {
-    for (const x of [-47.1, 47.1]) {
-      slab(out, 'terrace', x - 1, 42.8, x + 1, 48, 0, terraceY, warmGranite);
-    }
-    for (let run = -2; run <= 2; run++) {
-      const x = run * 17 - 3;
-      slab(out, 'granite', x, -75.2, x + 6, -66.4, 0.13, 0.21, [0.46, 0.49, 0.39]);
-    }
+  const steps = level === 'skyline' ? 4 : 10;
+  for (let step = 0; step < steps; step++) {
+    const lo = 48 + (4.5 * step) / steps + (step > steps / 2 ? 1.5 : 0);
+    const hi = 48 + (4.5 * (step + 1)) / steps + (step >= steps / 2 ? 1.5 : 0);
+    slab(out, 'granite', -43.4, lo, 50.6, hi, 0, (terraceY * (steps - step)) / steps, paving);
   }
 }
 
@@ -131,13 +125,17 @@ function roof(out, level) {
       soffit - 0.08,
       top,
     );
+    for (let i = -8; i <= 8; i += increment) {
+      const x = i * 3.6;
+      steelPiece(out, side, x - 0.08, roofRadius, x + 0.08, roofRadius + 0.13, soffit, top);
+    }
   }
 }
 
 function columns(out, side, level) {
   for (const x of [-14.4, 14.4]) {
     const radius = 31.4;
-    steelPiece(out, side, x - 0.31, radius - 0.11, x + 0.31, radius + 0.11, terraceY, soffit);
+    steelPiece(out, side, x - 0.31, radius - 0.11, x + 0.31, radius + 0.11, terraceY, soffit + 0.04);
     steelPiece(
       out,
       side,
@@ -146,7 +144,7 @@ function columns(out, side, level) {
       x + 0.11,
       radius + 0.31,
       terraceY,
-      soffit + 0.005,
+      soffit + 0.04,
     );
     if (level === 'master') {
       steelPiece(

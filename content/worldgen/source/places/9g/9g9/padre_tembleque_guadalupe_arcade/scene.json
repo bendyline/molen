@@ -3,22 +3,47 @@
   "name": "Padre Tembleque Aqueduct — Guadalupe de Arcos",
   "seed": "padre_tembleque_guadalupe_arcade",
   "tickRate": 30,
-  "physics": { "engine": "none" },
+  "physics": {
+    "engine": "none"
+  },
   "camera": {
     "mode": "fixed",
-    "position": [-184.116407, 57, -77.451521],
-    "lookAt": [-15.502883, 2, 5.695816],
+    "position": [
+      118,
+      24,
+      65
+    ],
+    "lookAt": [
+      0,
+      2.8,
+      46
+    ],
     "fov": 51
   },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.padre_tembleque_guadalupe_arcade",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -26,9 +51,17 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [0.57, 0.78, -0.43],
+            "direction": [
+              0.57,
+              0.78,
+              -0.43
+            ],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -39,19 +72,10 @@
           "shadows": "high"
         }
       }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": { "pos": [0, -1.248249, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "primitive": { "size": [984, 1.18, 984] },
-          "materialRef": "palette:#979367",
-          "shadows": { "receive": true }
-        }
-      }
     }
-  ]
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
 }

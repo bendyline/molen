@@ -1,0 +1,240 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.neuer_zollhof",
+  "inputHash": "sha256:5500571e8e294f2a2b87503c97c5121f377555b82690127545b288438568650d",
+  "sourceHash": "sha256:6f09ba208bd6f3c08ff470a8331e061af8a34fe3374645611f09fef47640be75",
+  "runtimeHash": "sha256:ba3da7e6d0410a4e28d870fcb147ae61056f1830e12691b63a93f8e2f25661bc",
+  "placementHash": "sha256:a1547515d2684d5988c8a11411315d54739c00aa4a36dbd78a355e568b2bbc5a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "neuer.zollhof",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "neuer.zollhof",
+    "title": "Neuer Zollhof",
+    "asset": "molen.worldgen.structure.neuer_zollhof",
+    "anchor": [
+      6.7577785103,
+      51.2162504971
+    ],
+    "heading": 0.529,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/23442531",
+    "note": "The anchor bisects the rotated limits of OSM ways 25548488, 23442531 and 23442540. The quay between the waterfront path and the harbour sets the bearing, with the brick wings toward the southwest and the plaster towers toward the northeast. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.",
+    "elevation": -0.06,
+    "minLevel": 13,
+    "replaceFootprint": false,
+    "bounds": [
+      6.7564160853,
+      51.2153970975,
+      6.7591409353,
+      51.2171038966
+    ],
+    "terrainReference": {
+      "anchor": [
+        6.7577785103,
+        51.2162504971
+      ],
+      "modelHeight": 0,
+      "basis": "The three groups sit on a shared waterfront terrace. The origin bisects the local extents of the three OSM ways."
+    },
+    "mapIdentity": {
+      "names": [
+        "Neuer Zollhof",
+        "Gehry-Bauten"
+      ],
+      "maxDistance": 53
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -84,
+          -31
+        ],
+        [
+          84,
+          -31
+        ],
+        [
+          84,
+          31
+        ],
+        [
+          -84,
+          31
+        ]
+      ],
+      "minimumCoverage": 0.96,
+      "basis": "Include the brick, steel and plaster wings and their mapped parts. Keep the shelter east of the white house and the offices across the street."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 1 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7a418402ddab00fdd369d592a436370c6cc47cc5836ca933b2d0e246d4bab085",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e54038cc608dd68dd16b7c8c3578d5abc2799c7a2705985e29f6bb126fd5e954",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:a032d9aaeb8f1aca1092d453126a6c653c043737b126880df00e01a076f009c7",
+          "camera": {
+            "eye": [
+              318.8564568221348,
+              215.39990675399895,
+              239.47493014802725
+            ],
+            "look": [
+              0,
+              57.018176753998944,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:55d828d70119b2cc40efdf0819dd690f8747d2b8ebc1dfe5d1f8aef4c3df404d",
+          "camera": {
+            "eye": [
+              0,
+              840.8399770879746,
+              0
+            ],
+            "look": [
+              0,
+              55.25797708797455,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e6e71420d42011dacb2e802d886b5e1ed72ae8c9e931a8105accfab692556787",
+          "camera": {
+            "eye": [
+              318.8564568221348,
+              213.63970708797456,
+              239.47493014802725
+            ],
+            "look": [
+              0,
+              55.25797708797455,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:9f31f8a4708f2352fdf62e73d70e4352c537d6117d99032dd8f33c8653151a47",
+          "camera": {
+            "eye": [
+              -318.8564568221348,
+              213.63970708797456,
+              -239.47493014802725
+            ],
+            "look": [
+              0,
+              55.25797708797455,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:c82203c29093607a629e23f3de21267bbb32de6bfb19f10417ede27fa7da83f9",
+    "base": 40.839977087974546,
+    "baseR": 40.839977087974546,
+    "structure": 40.839977087974546,
+    "contacts": [
+      {
+        "maxGap": -0.059999823570251465,
+        "half": -1,
+        "probes": 72,
+        "below": 72,
+        "maxEmbed": 0.059999823570251465,
+        "minY": 40.8399772644043
+      },
+      {
+        "maxGap": -0.059999823570251465,
+        "half": 1,
+        "probes": 171,
+        "below": 171,
+        "maxEmbed": 0.059999823570251465,
+        "minY": 40.8399772644043
+      }
+    ],
+    "planetGaps": [
+      -0.059999823570251465,
+      -0.059999823570251465,
+      -0.059999823570251465
+    ],
+    "regionalGaps": [
+      -0.059999823570251465,
+      -0.059999823570251465,
+      -0.059999823570251465
+    ],
+    "grades": [
+      {
+        "name": "Neuer Zollhof, Düsseldorf",
+        "hash": "sha256:524e780e4da5e04ebcc17ca20825d285244e3c9b5dc003c79dfe2bd7fcd4bd8d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16998-10938",
+      "hash": "sha256:42d96826c55d7a64c5e53b091c6d4f46ecd6f64ca18ed1665193df7171510eca"
+    },
+    {
+      "path": "hd-15-16999-10938",
+      "hash": "sha256:fd8a8156536ae7272488fe3e2a87dae761c83c313e2a4c0ea55602894ea22dc8"
+    },
+    {
+      "path": "world-13-4249-2734",
+      "hash": "sha256:075c1569125a14d9c8e2d710ff7253436bd78bfbf3d9932a5d95431506047da2"
+    },
+    {
+      "path": "terrarium-14-8499-5469",
+      "hash": "sha256:251680b1e226e7b73f70bf940eaf1e4ccac0a936cf77a36397fd318e50eb1478"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Qualla HD 2026-11-27 z15 outlines, local part heights, adjacent shelter, quay, harbour and inland street. See site-reference.json for the individual way numbers.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The quay-aligned plan follows the three mapped groups between the waterfront path and inland street. Simplified corners and connecting wings leave the two public gaps clear. The neighbouring shelter, west offices and opposite frontage remain outside the replacement. All 243 probes embed 6 cm at the 40.9 m terrace. The grade blend ends landward of the mapped harbour, whose water surface is omitted from the fixture."
+}

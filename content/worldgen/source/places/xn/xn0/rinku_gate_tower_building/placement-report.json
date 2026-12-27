@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rinku_gate_tower_building",
   "inputHash": "sha256:b3e422a55159fc13fe201c93708bc0e664b39dec476881eb05fa44aa2233e5ae",
+  "sourceHash": "sha256:ecdbe647b2158b7c9e2dc749a20709de323e6108fe65e497587edb3d7e33be71",
+  "runtimeHash": "sha256:29a69113e7284022c317fb64a39f5ad1eaefb66bd340f0e0d72cdbbeed5a74e8",
   "placementHash": "sha256:82870ec92a7fd38d437184bddedb4228afdffe04a9aaf4fecfb47cbb810a3c7b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rinku.gate.tower.building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rinku.gate.tower.building",
     "title": "Rinku Gate Tower Building",
@@ -73,5 +81,265 @@
     "source": "https://www.openstreetmap.org/#map=19/34.41111/135.30000",
     "note": "Origin at the point of the story, inside the mapped building; +Z faces the front in the north-east. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:80adc0d2a24e1ae6970b42094deb0436e9c1d2697ead4ed87a58b562b36e6079",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:7dc5e02a1a595c413c75845ae0e7b4487fc6f2b99f9f259981a3ab79620a7275",
+          "camera": {
+            "eye": [
+              0,
+              3503.8,
+              0
+            ],
+            "look": [
+              0,
+              11.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3b3cde7c4586057f3fce9d8995945ac5f387ff6fb947fc5cac7615c2a35411b8",
+          "camera": {
+            "eye": [
+              77.75940858550999,
+              99.67999999999999,
+              -207.1485862284165
+            ],
+            "look": [
+              0,
+              11.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:6a3b1158d991eb3adde761c028bad132a95d5156c61f0610f4f204f6d1abde04",
+          "camera": {
+            "eye": [
+              -77.75940858550999,
+              99.67999999999999,
+              207.1485862284165
+            ],
+            "look": [
+              0,
+              11.8,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3fa0aa9bb4d41d11902f1e8f2fad8d57171f6f2f0cd82abb0b8527d2384f93f5",
+          "camera": {
+            "eye": [
+              201.0040298742636,
+              12.8,
+              -146.88944813806793
+            ],
+            "look": [
+              -7.270837692865836,
+              102.8,
+              -6.86548754597963
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:011b5342dd63912d4f551e585fe7f3f5e2a513ea9e74048d18a061968af2658e",
+          "camera": {
+            "eye": [
+              62.1852324659816,
+              6.8,
+              -300.8000114081644
+            ],
+            "look": [
+              -10.17917277001217,
+              106.8,
+              -9.611682564371483
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:eaba8e139e58ecf61f04dfc224512254d40e54737c930bd6ad50b83fe4728eeb",
+          "camera": {
+            "eye": [
+              110.66868700988084,
+              5.8,
+              10.974594093133064
+            ],
+            "look": [
+              7.027627604734112,
+              111.8,
+              -1.616307597327649
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:f27e927549d99cba930bbaa6202c8cbde9daee71ae38ba187ab117a05ce12eea",
+          "camera": {
+            "eye": [
+              -56.748318202207685,
+              9.8,
+              305.38367405809527
+            ],
+            "look": [
+              -5.573460066160946,
+              111.8,
+              2.9894051065235754
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:565d0043eb9cc9837e3951eecc6001f28c1fdf4ae09af9826f997c317bcef6b6",
+          "camera": {
+            "eye": [
+              -9.70803156440023,
+              265.8,
+              -141.20111232970018
+            ],
+            "look": [
+              -14.29846529759995,
+              239.8,
+              -5.249179948651982
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:3ea5af15a2b6d383f605012f9c28f57e8f3bb21534dbdb3a8c470bd1d37577c1",
+          "camera": {
+            "eye": [
+              -2.0318437246481977,
+              6.8,
+              -120.19929954487509
+            ],
+            "look": [
+              -16.806543218077252,
+              19.8,
+              -43.37672307884612
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:a5b019ea002e0f712c0289a86497f30981ae1b34e6b42bebda78633244a66945",
+          "camera": {
+            "eye": [
+              37.879240051845244,
+              153.8,
+              -60.50754641443233
+            ],
+            "look": [
+              -8.806075260816245,
+              155.8,
+              -11.06585010294465
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:f6fedf25872340ba7a59e2175773c1b70061ef5d2d2f2514d4eab20cdd36584e",
+          "camera": {
+            "eye": [
+              351.7867303835918,
+              303.8,
+              -66.679054627537
+            ],
+            "look": [
+              -7.270837692865836,
+              131.8,
+              -6.86548754597963
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:89d6813fee560f11657cb96e6b6c21a99fed69582b3b0c93eaafb84674444c03",
+    "features": [
+      "way 438088179",
+      "way 758314890"
+    ],
+    "base": 3.8,
+    "baseR": 3.8,
+    "structure": 3.8,
+    "contacts": [
+      {
+        "maxGap": -0.5250344276428223,
+        "half": -1,
+        "probes": 67,
+        "below": 67,
+        "maxEmbed": 1.5000345706939697,
+        "minY": 2.299999952316284
+      },
+      {
+        "maxGap": -0.32503461837768555,
+        "half": 1,
+        "probes": 21,
+        "below": 21,
+        "maxEmbed": 1.5000345706939697,
+        "minY": 2.299999952316284
+      }
+    ],
+    "planetGaps": [
+      -1.5000345706939697,
+      -0.00003457069396972656,
+      -0.00003457069396972656
+    ],
+    "regionalGaps": [
+      -1.5000345706939697,
+      -0.00003457069396972656,
+      -0.00003457069396972656
+    ],
+    "grades": [
+      {
+        "name": "rinku-gate-tower-building-ground",
+        "hash": "sha256:734a6eb47d747f0260c4505685dbf6c55c756904d117f8889cea4605aad4998a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28699-13044",
+      "hash": "sha256:48ccfd30c916521b47c290f172f567460dbfed341794e6fbc97a87420dc6d3e5"
+    },
+    {
+      "path": "world-13-7174-3261",
+      "hash": "sha256:9b802b746e4b17a7434ec491cbb06e4972c8570a5c6901d8b669b9243a5044f4"
+    },
+    {
+      "path": "terrarium-14-14349-6522",
+      "hash": "sha256:d4b916c609842d48c12b6cec46a61ca2e65c79c0b6a59ff630bfa7bfd0f80505"
+    }
+  ],
+  "notes": "The front faces northeast along the mapped podium. The smaller side wing faces the open strip. The detached block in front lies outside the placement. All 88 low points meet the graded site."
 }

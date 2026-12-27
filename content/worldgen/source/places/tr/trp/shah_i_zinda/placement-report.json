@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.shah_i_zinda",
   "inputHash": "sha256:ad8942a0d12be183527673c11e8ff11734497cc7cd06a14167c36e087a810ceb",
+  "sourceHash": "sha256:33b2bb647df1473d9d851010d8de87c092efe24f0ef5ec8755952a630c5f4535",
+  "runtimeHash": "sha256:a5bf4333d6af8ddd6cb0be26bb9937f310e120f5701e4bbee02d8ba13928a56c",
   "placementHash": "sha256:9d81506f6e8eab0df4019b630d7e2d8d4d758645f45cfe0b498c1ea652846d8e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shah.i.zinda",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "shah.i.zinda",
     "title": "Shah-i-Zinda",
@@ -221,5 +229,349 @@
     "source": "https://www.openstreetmap.org/#map=18/39.66262/66.98788",
     "note": "+X is east, +Z south toward the street; the origin lies on the lane beside the central group. Y = 0 is the sill of the entrance gate at 693.8 m; the street is 1.8 m lower and the shrine's lane 10.4 m higher. Three grades with one profile along the lane in content/earth/terrain/site-grades.json carry the ground 0.4 m under the model's paving. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "shah.i.zinda",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Shah-i-Zinda entrance and stairs, Samarkand",
+        "elevation": 693.8,
+        "gradeHash": "sha256:c10a79955c2befc91847a8b8f0fc75e22d6d01ccb6e3e9de711a559eb912d773",
+        "basis": "Forty-two mapped steps climb about 8 m between the gate court and the lane; the elevation data smooths that bank over 80 m. The profile keeps the ground about 0.4 m under the modelled court and stairs."
+      },
+      {
+        "name": "Shah-i-Zinda lower and central tombs, Samarkand",
+        "elevation": 702,
+        "gradeHash": "sha256:230f7c99e596e6395102c0288fb90417e026def68f33b2d33e4fb876bffcb828",
+        "basis": "The lane is a gentle ramp on the crest of the old mound; the data drops 4 m across it to the west because it smooths the terrace the tombs stand on. The profile keeps the ground about 0.4 m under the modelled paving."
+      },
+      {
+        "name": "Shah-i-Zinda upper group, Samarkand",
+        "elevation": 703.8,
+        "gradeHash": "sha256:d00b867d2de3a572448d59df94796949f77e77aee5d248b11c1e989f90b95f61",
+        "basis": "Level terrace of the shrine of Kusam ibn Abbas and the tombs round it, 703 to 705 m in the elevation data, kept about 0.4 m under the modelled paving."
+      }
+    ],
+    "footprintWays": [
+      "way/920170601",
+      "way/919288022",
+      "way/560949721",
+      "way/920170600",
+      "way/920170602",
+      "way/919288023",
+      "way/920170612",
+      "way/920170604",
+      "way/920170603",
+      "way/919288016",
+      "way/920170611",
+      "way/920170605",
+      "way/920170598",
+      "way/920170599",
+      "way/919288017",
+      "way/920170610",
+      "way/919288021",
+      "way/920170607",
+      "way/920170609",
+      "way/920170606",
+      "way/919288018",
+      "way/919288020",
+      "way/920170613",
+      "way/920700661",
+      "way/920700662",
+      "way/167462759",
+      "way/920170594",
+      "way/203544250",
+      "way/203544264",
+      "way/560949716",
+      "way/203544265",
+      "way/221640842",
+      "way/919288033"
+    ],
+    "footprintRelations": [
+      "relation/17141904",
+      "relation/17141903",
+      "relation/17141905",
+      "relation/17141906",
+      "relation/17141902"
+    ],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 605,
+    "graded": {
+      "supports": {
+        "stairBase": {
+          "modelHeight": -3,
+          "count": 564,
+          "planet": [
+            -10.87940253781494,
+            -1.203230081460788
+          ],
+          "regional": [
+            -10.87940253781494,
+            -1.2083330204263802
+          ]
+        },
+        "streetWall": {
+          "modelHeight": -3.4,
+          "count": 15,
+          "planet": [
+            -2.649350905201345,
+            -1.9889583262445285
+          ],
+          "regional": [
+            -2.834893030698595,
+            -1.9891247355399173
+          ]
+        }
+      },
+      "base": 693.8,
+      "baseR": 693.8,
+      "structure": 693.8,
+      "modelMin": 690.4000244140625,
+      "modelMax": 718.7936401367188,
+      "planetGaps": [
+        -11.049962997436523,
+        -6.563859041341402,
+        1.743031847416205
+      ],
+      "regionalGaps": [
+        -12.347511472813494,
+        -6.563859041341402,
+        1.740576737583524
+      ],
+      "baseVertices": 1590,
+      "footings": [
+        -2.649350905201345,
+        -2.263679659845593,
+        -1.9889583262445285
+      ],
+      "highestPoint": [
+        4.84814453125,
+        108.36077880859375
+      ],
+      "mappedParts": 38,
+      "nearby": 190
+    }
+  },
+  "fixtureHash": "sha256:6fd0c249c88527bc5a2a763dea333c77a6f9820d5d87b7d045076102ab4f3042",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22481-12444",
+      "hash": "sha256:f60e2a91c65fdab7471877b0365654ab3f461c6f9d0cdc23700a2fdda8b2e98d"
+    },
+    {
+      "path": "hd-15-22481-12445",
+      "hash": "sha256:1a6c4255a62207c3e6db3d09ba7e11cf1c20824fc5f3d2a5bdc335e47858839e"
+    },
+    {
+      "path": "world-13-5620-3111",
+      "hash": "sha256:b2020efce26d752a2895d57e08a4e08b44e318b840912afcd5d2b05fbf497dd6"
+    },
+    {
+      "path": "terrarium-14-11240-6222",
+      "hash": "sha256:05ce04f493444d718b0746e601d156d71b7464c866911e6dcc923eb51decfa1b"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6b0a940fe2740927677d78af341c19e8cf3864c73eb78f0a9644defcba20fb41",
+      "camera": {
+        "eye": [
+          0,
+          1743.8,
+          0
+        ],
+        "look": [
+          0,
+          693.8,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:162f1b98a4bc8e22d494f0250a77ee1491a8eaa7aa77a6fc4b9a355b19b595ab",
+      "camera": {
+        "eye": [
+          -160,
+          806.8,
+          142
+        ],
+        "look": [
+          0,
+          703.8,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:05c1bdd72b463d9a0d12c9867731670f7734410019f1c9ffdcbbdbcd540c320e",
+      "camera": {
+        "eye": [
+          160,
+          806.8,
+          -142
+        ],
+        "look": [
+          0,
+          703.8,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:b485f9cbc59fb41b83f0b19a0163acca97622f883cb47e88fefca74e7a42d37d",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:4da16ada61910ca9d9610c93ee79a07c8a87e054e66f797a100c3fc4dea83529",
+          "camera": {
+            "eye": [
+              -160,
+              806.8,
+              142
+            ],
+            "look": [
+              0,
+              703.8,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:7f2d98321928561fc44e87b74b6cb0bfab227248da45ccc2ec53f8986a0ba39b",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:6e0bfe4b5e6a9c948a103b3e8c6b445281d547543b21ba21aeff529508060af0",
+          "camera": {
+            "eye": [
+              -160,
+              806.8,
+              142
+            ],
+            "look": [
+              0,
+              703.8,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:fcbe2de8c629e6dd0a9d2afc4657eb5987776607e0167152a04e57ad3199e2e8",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a0d1a59f5927052099df6aae3049c25af1edabd7270339dd60b4a58271e62833",
+          "camera": {
+            "eye": [
+              -160,
+              806.8,
+              142
+            ],
+            "look": [
+              0,
+              703.8,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:dfaa6114c85021bd781cf1c913b695b5ace63520f55619aeb035a5b70e7aa740",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:80e34c67237e245606b06283bc8a216f0abd1f862a80f6807e139666289996a9",
+          "camera": {
+            "eye": [
+              -160,
+              806.8,
+              142
+            ],
+            "look": [
+              0,
+              703.8,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan follows the OSM tomb outlines from the southern street up to the northern shrine. Three profiles follow the rising path. The supplementary street and upper stair views show the marble entrance steps and the brick stair meeting the slope. The positive street samples are stair treads above the pavement. Both terrain grids embed the stair base by at least 1.2 m and the street wall by at least 1.98 m.",
+  "entrance": {
+    "fixtureHash": "sha256:3b6c90462ca886c7639c35a424b9de2e87e2ec20df525d53c2a490128444947d",
+    "inspectedFrames": [
+      {
+        "path": "plan.png",
+        "hash": "sha256:6b0a940fe2740927677d78af341c19e8cf3864c73eb78f0a9644defcba20fb41",
+        "camera": {
+          "eye": [
+            0,
+            1743.8,
+            0
+          ],
+          "look": [
+            0,
+            693.8,
+            0
+          ]
+        }
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:8bbee29d4d9b4ba172bd325cb1eb3aababf582d49c1825707ec5d8cdf89f48aa",
+        "camera": {
+          "eye": [
+            -20,
+            715.8,
+            155
+          ],
+          "look": [
+            0,
+            701.8,
+            86
+          ]
+        }
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:4872085d0ac8832c8f2cebc7d0bcfcc29b4242a158a5795d2adb1a7d1b088600",
+        "camera": {
+          "eye": [
+            9,
+            709.8,
+            78
+          ],
+          "look": [
+            -2,
+            700.8,
+            50
+          ]
+        }
+      }
+    ]
+  }
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.senso_ji",
   "inputHash": "sha256:1272312a1133a08a3981d3a5e8ac75cbd5c3ad84a4d694c1da63f349453b5064",
+  "sourceHash": "sha256:4bbd2412efd5d4304884d22ded506cfe5dbcbbf8c59f1aafcead4d34110d9ae5",
+  "runtimeHash": "sha256:70879a6d7f430d583e2f9615103b08f60621a93dd6dce0b7e866d8b503f81976",
   "placementHash": "sha256:a7ab2f01f665e35bec8c028106063ec0b0a0fd4bdd646bf47d459cfc4bb3158f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "senso.ji",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "senso.ji",
     "title": "Sensō-ji",
@@ -159,5 +167,248 @@
     "source": "https://www.openstreetmap.org/way/91008673",
     "note": "The temple court from the Kannon hall to the Hozomon with the pagoda precinct, and the Kaminarimon as an outline of its own 300 m south. The shopping street between them is the map's. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ffbd3d872544e5882d1d76da35d8f9ba0bcf899272ff73a57f6bfd3b40dbdb07",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:b8e9d76e9e961b247c7e2719862dce8bba5e2252b3b2d4e9fed0b19ddf11e268",
+          "camera": {
+            "eye": [
+              0,
+              3510,
+              0
+            ],
+            "look": [
+              0,
+              53.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9e2cdeeffa7f581aa552a16c40a2988740ac5b60f3f3a1b901b979d183d4f274",
+          "camera": {
+            "eye": [
+              374.97388338261436,
+              533.5047999999999,
+              1148.4262920295762
+            ],
+            "look": [
+              0,
+              53.68,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d24a9efe3a53520de27d35be0b1696ed6235971e28e0e73ed242fcf45a4a4a9a",
+          "camera": {
+            "eye": [
+              -374.97388338261436,
+              533.5047999999999,
+              -1148.4262920295762
+            ],
+            "look": [
+              0,
+              53.68,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:f714f25284ecdaeae22d9b2f6c1c2b82eca48d5fd2a3a7c6ff137750c01fe7e7",
+          "camera": {
+            "eye": [
+              -105.33250004375343,
+              72,
+              121.77875198298217
+            ],
+            "look": [
+              -11.549958931795869,
+              20,
+              -5.966443553225726
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:624be49538a1a358d305e6e4330a4292eb59730dfd4aa82d4746ce182e9442e2",
+          "camera": {
+            "eye": [
+              4.642053985967759,
+              17,
+              -7.645347264275237
+            ],
+            "look": [
+              0.05352400451897443,
+              19,
+              48.16634857637582
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:47975bb8474a9b70750c1b7a55937dfd01310035b8a270b390003e2ddfee77cb",
+          "camera": {
+            "eye": [
+              -19.25048222919463,
+              16,
+              14.471314174720334
+            ],
+            "look": [
+              7.441328190119978,
+              22,
+              -29.48943259486228
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:5613d6ccbb3e267e9a83b0d2370462275ebc5d55b7096514eaa5e916aa1a3e4f",
+          "camera": {
+            "eye": [
+              -20.0163385785058,
+              20,
+              72.60403700835526
+            ],
+            "look": [
+              -55.60767676649579,
+              34,
+              29.542956599381252
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:e114974e4d99a83ca28872e5ed6cd96977ad19c23267354635450cbf38c40b49",
+          "camera": {
+            "eye": [
+              -35.286879219214995,
+              12.5,
+              380.3877444857662
+            ],
+            "look": [
+              -25.593081070364406,
+              15,
+              360.11386282858615
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:d282df6120e9b7b5fdcade28528f4091b799bc1414e4c844f930b93954ea296c",
+    "features": [
+      "way 91008673",
+      "way 573271561",
+      "way 173154770",
+      "way 675582837",
+      "way 675582836",
+      "way 173154849",
+      "way 99157053",
+      "way 99157051",
+      "way 99157059",
+      "way 173154781",
+      "way 1131139438",
+      "way 173154779",
+      "way 173154821"
+    ],
+    "base": 10,
+    "baseR": 10,
+    "structure": 10,
+    "contacts": [
+      {
+        "maxGap": -0.10000669956207275,
+        "half": -1,
+        "probes": 56,
+        "below": 56,
+        "maxEmbed": 2.194670557975769,
+        "minY": 7.599999904632568
+      },
+      {
+        "maxGap": -0.10000669956207275,
+        "half": 1,
+        "probes": 32,
+        "below": 32,
+        "maxEmbed": 2.271682573991029,
+        "minY": 7.599999904632568
+      }
+    ],
+    "planetGaps": [
+      -2.590674897379472,
+      -0.650006890296936,
+      0.4199928045272827
+    ],
+    "regionalGaps": [
+      -2.326733636903782,
+      -0.650006890296936,
+      0.4199928045272827
+    ],
+    "grades": [
+      {
+        "name": "senso-ji-court",
+        "hash": "sha256:daec7dc68e37e9b649bbe959a0566c33f0a7273f457556a5295e0eb60cd887d1"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-29108-12899",
+      "hash": "sha256:808ecb95eeeafde6a25dde9b0c561b7bc2ac6ae42dfa8b893b5c8faa88d2386f"
+    },
+    {
+      "path": "hd-15-29108-12900",
+      "hash": "sha256:3047b1a66eb41dbc96b620a3d861a6b6089f01193bdd104e71175015f76d66b5"
+    },
+    {
+      "path": "hd-15-29109-12899",
+      "hash": "sha256:b681c7a2e45f529a426ddae60d1c5a6c93a47d4ca0e7457c9fb79c02d9dc69e5"
+    },
+    {
+      "path": "hd-15-29109-12900",
+      "hash": "sha256:05f69c9fa6dca96438bc5c1e3c7938e38ddb586f9315d1f0f72bc2b898c27c54"
+    },
+    {
+      "path": "world-13-7277-3224",
+      "hash": "sha256:f2e9be6bcaaf0e8485e2e9192d3fade36869e4976a1987e1cd9df3fadea37e12"
+    },
+    {
+      "path": "world-13-7277-3225",
+      "hash": "sha256:61a9033b45c946c1a344ddcb6f1628d9e94fab1b7665da36a53aad5da18d8a3f"
+    },
+    {
+      "path": "terrarium-14-14554-6449",
+      "hash": "sha256:4cc9c30e604d06accb8a5727590d713201e04497ef4c86a51e33cf934bfc4232"
+    },
+    {
+      "path": "terrarium-14-14554-6450",
+      "hash": "sha256:39abaa8c01f6c906f0dac1460c088b84003a25b8f1dff0a650ca9b60cd312b7b"
+    }
+  ],
+  "notes": "The hall, two-storey gate and pagoda frame the main court. The separate gate sits at the southern end of the approach. The shopping street between remains on the map. All 88 low probes reach the graded court."
 }

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kotoku_in",
   "inputHash": "sha256:fff3dc7ceb10d29315627ae0eb79ce569e929dd37e96c70864e1a56da7299941",
+  "sourceHash": "sha256:0638f8ebbee79520db49a11ff4b36887a68aaf99d54555cc6c54bbdc14f7b93c",
+  "runtimeHash": "sha256:926cd8cd1b3e0f0f2af5737d3108f0bbd71ee4c37cce70f4b6ce5a1317053b8b",
   "placementHash": "sha256:a0d37fb5f0bab66b575aca6ef61bddfb466d5439dea1c0d9447b29b91e9f1af3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kotoku.in",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kotoku.in",
     "title": "Kōtoku-in (Great Buddha of Kamakura)",
@@ -85,5 +93,214 @@
     "source": "https://www.openstreetmap.org/way/914974547",
     "note": "The cutout takes the mapped cloister with the house behind it and the court they enclose, so that nothing grows among the foundation stones; the neighbouring houses to the east stay the map's. The ground is levelled at 18.6 m (site-grades.json). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7a75c59120caf6aa674f17d881384d4e12f43dc5c9b1f46740c8cf63d2c05616",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:838f5c14a8533e86200f2dbedf320de9bca5e143a2eac1df6eb37e9860f0c1ff",
+          "camera": {
+            "eye": [
+              0,
+              3518.6,
+              0
+            ],
+            "look": [
+              0,
+              25,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:de795c07abb0b635f0af0dcc1d896d72effe574e0d9d2129d5e6231ad24178e6",
+          "camera": {
+            "eye": [
+              40.968796543356426,
+              95.304,
+              172.2035935913913
+            ],
+            "look": [
+              0,
+              25,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bc1ba05405876e75d5193880cf0273ab7e6452361ab588d1aaed1dc72c0eb3d8",
+          "camera": {
+            "eye": [
+              -40.968796543356426,
+              95.304,
+              -172.2035935913913
+            ],
+            "look": [
+              0,
+              25,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:5f6b8becc5a850080b678f1f7581e6b18d613f19cf4f96256841e87e9c9de961",
+          "camera": {
+            "eye": [
+              -7.859496816525871,
+              21.8,
+              29.10718656605306
+            ],
+            "look": [
+              0,
+              25,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:12db60b66c20c179f9dd86ec357d7d068b26f9479321498be86172737aa4eb6c",
+          "camera": {
+            "eye": [
+              15.811618782706912,
+              25.6,
+              26.94425191892234
+            ],
+            "look": [
+              0,
+              24.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:d3a904a2cab353cabf34d0dc01c4e1b59276edceeb744a2d3a349911fe394446",
+          "camera": {
+            "eye": [
+              -7.599005613951001,
+              29.6,
+              -33.69354706288937
+            ],
+            "look": [
+              0.9865721533896253,
+              24.6,
+              0.16332601187856652
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:3ef4ee59e3deab4f96a1199de4a96c011f82776f17ac7d680fb49b3b914f9b21",
+          "camera": {
+            "eye": [
+              -4.7529945497739945,
+              27.6,
+              13.403695117758339
+            ],
+            "look": [
+              -0.09799560712713991,
+              29.6,
+              0.5919432920337752
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:827e01f56b8e852e7cf8936becc7bbabcd6561f14fbe6c955e920783203c9fb2",
+    "features": [
+      "way 490003820",
+      "way 867988635",
+      "way 606025821"
+    ],
+    "base": 18.6,
+    "baseR": 18.6,
+    "structure": 18.6,
+    "contacts": [
+      {
+        "maxGap": -0.6000168323516846,
+        "half": -1,
+        "probes": 44,
+        "below": 44,
+        "maxEmbed": 1.6000168323516846,
+        "minY": 17
+      },
+      {
+        "maxGap": -0.6000168323516846,
+        "half": 1,
+        "probes": 53,
+        "below": 53,
+        "maxEmbed": 1.6000168323516846,
+        "minY": 17
+      }
+    ],
+    "planetGaps": [
+      -1.6000168323516846,
+      -0.6000168323516846,
+      -0.000016450881958007812
+    ],
+    "regionalGaps": [
+      -1.6000168323516846,
+      -0.6000168323516846,
+      -0.000016450881958007812
+    ],
+    "grades": [
+      {
+        "name": "Kōtoku-in, court of the Great Buddha",
+        "hash": "sha256:3cf3ec6a4c7d0f4173bf259ccc6d8183c167de57f2a03976b4710d9fb4898b9d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-29084-12943",
+      "hash": "sha256:08d0eaf55941a4c9e30baea79a6996d5a25c3fa52afbeae7bbe34513283caba3"
+    },
+    {
+      "path": "hd-15-29084-12944",
+      "hash": "sha256:f8cf458007ec21d2a67d7ebe7fd9e164b71218a5e59d222ad2517f8dad770848"
+    },
+    {
+      "path": "world-13-7271-3235",
+      "hash": "sha256:f1321e09269ceb8d592cdb36eef97845a4bb1f312e6a93f38409ddb02b7e33b0"
+    },
+    {
+      "path": "world-13-7271-3236",
+      "hash": "sha256:c3933e32e113034f6c4def4d000a080d4ffff186398b8a88e4bedb17e3c8b49a"
+    },
+    {
+      "path": "terrarium-14-14542-6471",
+      "hash": "sha256:36534f80d3e9a24126c6810a09fc1fedd97b7f844eca53e5c2b7e40368d4dd8e"
+    },
+    {
+      "path": "terrarium-14-14542-6472",
+      "hash": "sha256:a1b3da57b8908f55525db3be3cb8292b0df0fd021ed05cc34f5fce584f780f52"
+    }
+  ],
+  "notes": "The statue faces south with a small turn toward the west. Its low cloister frames the court, while buildings east of the wall remain separate. All 97 low samples reach the 18.6 m site."
 }

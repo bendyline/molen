@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.edo_tokyo_museum",
   "inputHash": "sha256:eae34e995152beab547dcd593a664f10a8a68d2e744faa0d422f0bfc6f76004c",
+  "sourceHash": "sha256:9c769b00baa98595a9987bc12d7d1f54aa582ef4040842b37b255a3c191facc8",
+  "runtimeHash": "sha256:ee72cc9f4ee58012e4b63a0106094955612502630e05d93d3da261fb94cfca4a",
   "placementHash": "sha256:7df4e262394e1bfa23d5d2f0113179451b35b1a36a945d4a91ca54c72bfb70e4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "edo.tokyo.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "edo.tokyo.museum",
     "title": "Edo-Tokyo Museum",
@@ -133,5 +141,265 @@
     "source": "https://www.openstreetmap.org/#map=19/35.69644/139.79608",
     "note": "Origin in the middle of the mapped body; +Z faces west by north, the side with the name. The point of the story lies under the same body. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:eef13907d3032b3ec6bc476ef62a8cd0b47c41203e6e92c79e401277b7454e28",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:cf31a86bec0c7c20e18e7430d3e91eb0358a880c066f3c48e1f998b33532189d",
+          "camera": {
+            "eye": [
+              0,
+              3501.7,
+              0
+            ],
+            "look": [
+              0,
+              23.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d136977fcc68f2bee9817e6a51022453bd03fec490e2eec832a1ced6a8188da6",
+          "camera": {
+            "eye": [
+              -591.93721514565,
+              261.53479999999996,
+              95.68644260004866
+            ],
+            "look": [
+              0,
+              23.38,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bae8e0f805fe607ad53c9a63eabd13a11017a1b1f248205f0aa310b3ee70418d",
+          "camera": {
+            "eye": [
+              591.93721514565,
+              261.53479999999996,
+              -95.68644260004866
+            ],
+            "look": [
+              0,
+              23.38,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:898db3c67986346f0b4ccf2cbac8bcda8324430c4c17e05f25d8d49a48ee737d",
+          "camera": {
+            "eye": [
+              -323.3256508430427,
+              42.1,
+              118.906574700152
+            ],
+            "look": [
+              -44.89031985192422,
+              45.1,
+              6.938961276152087
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:e6ec0a04d8aa8dcca69282eeeda683fda5eca7a93e90d5b412f4860ed27e2ef6",
+          "camera": {
+            "eye": [
+              -159.20980561114098,
+              9.299999999999999,
+              18.48128234897944
+            ],
+            "look": [
+              -62.431168664917784,
+              38.300000000000004,
+              -6.461360470720344
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:3826ad366e327ba11cf43b139ffb5d88ca9986f4aa03b103ab7726387704d372",
+          "camera": {
+            "eye": [
+              -39.817176960238264,
+              31.7,
+              185.84830485887426
+            ],
+            "look": [
+              0,
+              34.7,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:e9ce227e05674ec270fa970be0000ca24458c4e07901ca34b9faacfbb2bc2fb9",
+          "camera": {
+            "eye": [
+              -88.47984628219943,
+              10.7,
+              -25.52090911151797
+            ],
+            "look": [
+              -21.32035659353953,
+              18.7,
+              3.0728479826238484
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:55315a0b0520d47045e6ed19d48127b0145170fcde6c329d29293d0e96ffacb8",
+          "camera": {
+            "eye": [
+              -25.41133902595301,
+              15.7,
+              71.01594080844157
+            ],
+            "look": [
+              -5.643408263577893,
+              19.7,
+              23.32706460681628
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:972ed6b045c31c236612e0fee4abe4cf00dc3d2b7881916ea8c5f19a9a261bb6",
+          "camera": {
+            "eye": [
+              -162.2540945613706,
+              121.7,
+              32.765970122518986
+            ],
+            "look": [
+              -19.439220505680233,
+              46.7,
+              -4.702840219648245
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:57d5c5f961381030c0b6576a5d30f3f2471827bd9fc3ff4faacccb6bbd56e5f6",
+          "camera": {
+            "eye": [
+              -23.046359869678867,
+              41.7,
+              -159.9026744515465
+            ],
+            "look": [
+              -43.89521104455233,
+              19.7,
+              -31.196321054800844
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:52f6c65dabc323d53f2f758c74bd0770ea8cd181c733ec0eae0f03c5b22f3964",
+          "camera": {
+            "eye": [
+              -194.0782752432587,
+              4.7,
+              -5.798541075297855
+            ],
+            "look": [
+              -82.45972224236917,
+              31.7,
+              0.6278596270872541
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:2fad470372cb0defd3c0887e93bab35eaaf3968eca865e19b91e88d55daf67c7",
+    "features": [
+      "way 76187056",
+      "way 181376633"
+    ],
+    "base": 1.7,
+    "baseR": 1.7,
+    "structure": 1.7,
+    "contacts": [
+      {
+        "maxGap": -1.5000138729810715,
+        "half": -1,
+        "probes": 96,
+        "below": 96,
+        "maxEmbed": 1.5000138729810715,
+        "minY": 0.20000000298023224
+      },
+      {
+        "maxGap": -1.5000138729810715,
+        "half": 1,
+        "probes": 42,
+        "below": 42,
+        "maxEmbed": 1.5000138729810715,
+        "minY": 0.20000000298023224
+      }
+    ],
+    "planetGaps": [
+      -1.5000138729810715,
+      -0.000013828277587890625,
+      0.01998615264892578
+    ],
+    "regionalGaps": [
+      -1.5000138729810715,
+      -0.000013828277587890625,
+      0.01998615264892578
+    ],
+    "grades": [
+      {
+        "name": "edo-tokyo-museum-ground",
+        "hash": "sha256:81380112d1f35954f9b8af3279b268543d2d7dcf6365dc66901e380a1b48ef18"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-29108-12901",
+      "hash": "sha256:ba0425b5d7d3e87ece144fc5ce00dd427185adbcdf522c3da4fa0eedb8f3282a"
+    },
+    {
+      "path": "world-13-7277-3225",
+      "hash": "sha256:61a9033b45c946c1a344ddcb6f1628d9e94fab1b7665da36a53aad5da18d8a3f"
+    },
+    {
+      "path": "terrarium-14-14554-6450",
+      "hash": "sha256:39abaa8c01f6c906f0dac1460c088b84003a25b8f1dff0a650ca9b60cd312b7b"
+    }
+  ],
+  "notes": "The signed side faces west by north. The long upper body sits over its mapped supports and leaves an open plaza. The lower stairs run out onto the apron. All 138 low probes meet the level site."
 }

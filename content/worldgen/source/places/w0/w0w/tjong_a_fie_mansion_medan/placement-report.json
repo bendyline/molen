@@ -1,0 +1,340 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tjong_a_fie_mansion_medan",
+  "inputHash": "sha256:d0ea3835c3edae71bd90a62660e1efd28a818b3c6d896d39be97f51c7f44169a",
+  "sourceHash": "sha256:73193d499e56a4ae55e417cc4da7e7e2d5e3ef1283e2d27a69bfce2f3b4b843e",
+  "runtimeHash": "sha256:2b2576ecd3badf6f585034c004645f2991250e092f6f781d368d7d6883de2169",
+  "placementHash": "sha256:4847e65de38713026697dbb9cfe955d4987051bffaa74ddb0720c79959ded574",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tjong.a.fie.mansion.medan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "tjong.a.fie.mansion.medan",
+    "title": "Tjong A Fie Mansion",
+    "asset": "molen.worldgen.structure.tjong_a_fie_mansion_medan",
+    "anchor": [
+      98.68056,
+      3.58557
+    ],
+    "heading": -1.027,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/288727156",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q7810631",
+      "featureIds": [
+        "way/288727156"
+      ],
+      "names": [
+        "Tjong A Fie Mansion"
+      ],
+      "scope": "The courtyard house and projecting two-story entrance follow the southwest front of the historic manor on Jalan Ahmad Yani. The gate and garden are separate."
+    },
+    "note": "The courtyard house and projecting two-story entrance follow the southwest front of the historic manor on Jalan Ahmad Yani. The gate and garden are separate.",
+    "elevation": 30.31,
+    "minLevel": 15,
+    "bounds": [
+      98.680139,
+      3.585149,
+      98.680981,
+      3.585991
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.07,
+          26.33
+        ],
+        [
+          -7.06,
+          17.42
+        ],
+        [
+          -17.52,
+          17.4
+        ],
+        [
+          -17.47,
+          -18.57
+        ],
+        [
+          18.5,
+          -18.52
+        ],
+        [
+          18.44,
+          16.68
+        ],
+        [
+          11.24,
+          16.68
+        ],
+        [
+          11.22,
+          26.4
+        ],
+        [
+          2.17,
+          26.4
+        ],
+        [
+          -7.07,
+          26.33
+        ]
+      ],
+      "minimumCoverage": 0.65,
+      "basis": "Use OSM way 288727156 and replace only features with at least 65 percent of their area within its mapped footprint."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the unmodified terrain with the new grade on the same revised model. The lowest and highest runtime vertices have small symmetric rounding offsets from mesh quantization. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/288727156",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "OSM way nodes and named feature tags from the public API. The courtyard house and projecting two-story entrance follow the southwest front of the historic manor on Jalan Ahmad Yani. The gate and garden are separate."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:5a9a764231e4b79336f71d9dd8af1637ca111583a44e45ef7bc8bb36985fa09f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:a40218787cc157b00644597f9fb5d671c5d84066c699ded13990be977c785240",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d550ea104322ab72331d1b051609d0474e4dfaf3b47ce8eb7b8c1b1cafde654e",
+          "camera": {
+            "eye": [
+              -31.605520312199452,
+              72.15838360786438,
+              86.88550561396963
+            ],
+            "look": [
+              0,
+              39.15838360786438,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:2f122385c6a8e7fb1954a9566fab6ce99c2951f6529a3efcdb465f5afcedc8b5",
+          "camera": {
+            "eye": [
+              0,
+              1080.31,
+              0
+            ],
+            "look": [
+              0,
+              30.31,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2e0810566a37e88872777d9d0a84f16e071ec0de63d155c5d890ff1ece290736",
+          "camera": {
+            "eye": [
+              -31.605520312199452,
+              73.31,
+              86.88550561396963
+            ],
+            "look": [
+              0,
+              40.31,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cd6b8aa4ad10e6b337017566a13d143a9c523a838b79fb020263bff450da4266",
+          "camera": {
+            "eye": [
+              31.605520312199452,
+              62.31,
+              -86.88550561396963
+            ],
+            "look": [
+              0,
+              40.31,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:97df522b08ede511cbf1d8f0f0507aee0c4361a007a67977d3eec07996614264",
+          "camera": {
+            "eye": [
+              -38.48909039515226,
+              33.31,
+              29.113397612676504
+            ],
+            "look": [
+              -9.234231282740605,
+              36.31,
+              7.92016241101499
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:c402150ed838d2a9f3757c0b51483b144f906b84ddca68a0559a8ad998418e3c",
+          "camera": {
+            "eye": [
+              12.16135113072383,
+              34.31,
+              -55.26392619670848
+            ],
+            "look": [
+              7.343703762819562,
+              34.31,
+              -9.114275343874016
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:d38161b3fbc1f93ec57a457ee84d8f4bcb4029ad3fa950a4cbb1f4822fe3eeec",
+          "camera": {
+            "eye": [
+              8.655957149276219,
+              95.31,
+              23.980709035178545
+            ],
+            "look": [
+              -0.6767245114624132,
+              39.31,
+              2.7462781970488637
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:a73a4886fca5aecac17a0d0e16713b870e3fbf3fdfd489b6bf694593eaa8ff3b",
+          "camera": {
+            "eye": [
+              -3.603844359445638,
+              35.31,
+              50.090041982742356
+            ],
+            "look": [
+              -8.697152785744388,
+              38.31,
+              14.606831737971746
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184660815988
+    ],
+    "headingRadians": -1.027,
+    "base": 30.31,
+    "baseR": 30.31,
+    "structure": 30.311107635498047,
+    "baseVertices": 36,
+    "planetGaps": [
+      0.001087784767150879,
+      0.001087784767150879,
+      0.001087784767150879
+    ],
+    "regionalGaps": [
+      0.001087784767150879,
+      0.001087784767150879,
+      0.001087784767150879
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Tjong A Fie Mansion, Medan",
+        "hash": "sha256:6a7e3369156dd7e24b9938bbdc85bc08b71304d818b4edd781a9edc755a2c51f"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6341-4014",
+      "hash": "sha256:bea3ba3ac2815164b3dcc3a50adf9e56569fa7ec31dc2bcfef526733d4709fc2"
+    },
+    {
+      "path": "hd-15-25366-16057",
+      "hash": "sha256:3279678bd88655df126cd26f1f50e8e4817559ac301daf7fe4cec68e21a19a2a"
+    },
+    {
+      "path": "14-12683-8028.png",
+      "hash": "sha256:e6a86c20a7acc6459121f804bf0653ce875b5ab0a0b4ae6ef379639d54a06a79"
+    },
+    {
+      "path": "osm7-288727156.json",
+      "hash": "sha256:bfe4bd2f397b5806f8051257215f58a6893660adc70fb6be4e6494cd4636a49c"
+    },
+    {
+      "path": "prior-tjong_a_fie_mansion_medan-terrain.json",
+      "hash": "sha256:28d45f30482eba3d3a89832500701760db3626dd98538e72bc55697ebb69c5ee"
+    },
+    {
+      "path": "vis-tjong_a_fie_mansion_medan-terrain.json",
+      "hash": "sha256:f00c02a00394ed53b9824b65c36669e8670c26a28b675a1a746e55f658d34b66"
+    },
+    {
+      "path": "vis-tjong_a_fie_mansion_medan.json",
+      "hash": "sha256:af3ef403ebb6a33fb4761ec9dabb09fd9e605763a3d299d0a563f6db2d542609"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The manor follows way 288727156 at −1.027 radians. Its approximately 36 m square encloses a court, with an 18 m entrance projection on the garden side. The earlier wide porch and gate overlapped the approach. The revised building leaves the garden, street gate and side shops as separate features. Only the manor footprint is suppressed. Both grids meet its plinth within 1.1 mm at 30.31 m."
+}

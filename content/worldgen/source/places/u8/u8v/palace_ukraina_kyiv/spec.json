@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 30.521306,
-    "latitude": 50.4223083
+    "longitude": 30.5212891081,
+    "latitude": 50.4223339841
   },
   "sourceFacts": {
     "architecturalHeightMeters": 28,
@@ -17,26 +17,24 @@
   "visualBrief": "Broad low trapezoidal concert hall. Tall glazed foyer behind closely spaced stone fins. Wide horizontal cornice and shallow granite steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Draft arrival faces Velyka Vasylkivska Street approximately southwest.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z looks west-southwest across the forecourt.",
+    "origin": "The local centre lies 50.3 m in front of the midpoint of the back wall. Offset the ground datum 0.76 m below the centre sample to meet the front stair. The rising ground is retained by the closed sides and rear."
   },
   "referencePages": [
-    "https://architect-atlas.com/buildings/palace-ukraina-kyiv/",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+    "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%C2%AB%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0%C2%BB.jpg",
+    "https://commons.wikimedia.org/wiki/File:80-382-0614_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0,_103.jpg",
+    "https://commons.wikimedia.org/wiki/File:1.%D0%9A%D0%B8%D1%97%D0%B2_(48).JPG",
     "https://elib.uacu.edu.ua/xmlui/bitstream/handle/123456789/141/BQW-%20Shuldyk.pdf?sequence=1#page=28",
-    "https://palac.ua/en/",
-    "https://palac.ua/en/changes/the-ukraine-palace-has-been-restored-following-an-enemy-attack/",
-    "https://whc.unesco.org/en/list/527/maps/",
-    "https://whc.unesco.org/en/decisions/7977",
-    "https://en.wikipedia.org/wiki/Palace_%22Ukraine%22",
-    "https://whc.unesco.org/en/list/527/maps/"
+    "https://architect-atlas.com/buildings/palace-ukraina-kyiv/"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "The mapped trapezoid and curved entrance carry a continuous cornice. A narrower cap brings the hall to the published 28 m. The three open exterior views show the repeated fins, curved canopy, front steps and side stair. Wall bases extend into the uphill terrace.",
   "limitations": [
-    "The exterior follows the documented architecture and venue photos. The present plaza outline, stair profiles and current glazing details remain provisional."
+    "The entrance stairs, blade spacing, canopy depth, side return and rooftop services are approximations. Temporary banners, signs and public art are omitted."
   ],
   "qaCameras": [
     {
-      "name": "glazed plaza face",
+      "name": "glazed-plaza-face",
       "position": [
         92,
         70,
@@ -50,7 +48,7 @@
       "fov": 42
     },
     {
-      "name": "tapered archive side",
+      "name": "tapered-archive-side",
       "position": [
         -88,
         68,
@@ -64,7 +62,7 @@
       "fov": 44
     },
     {
-      "name": "foyer and stone fins",
+      "name": "foyer-and-stone-fins",
       "position": [
         20,
         10,
@@ -136,20 +134,20 @@
     }
   },
   "size": [
-    87.19999694824219,
-    28,
-    104.58000183105469
+    126,
+    29.799999952316284,
+    112.83495712280273
   ],
   "actualBounds": {
     "min": [
-      -43.599998474121094,
-      0,
-      -59
+      -65,
+      -1.7999999523162842,
+      -50.29999923706055
     ],
     "max": [
-      43.599998474121094,
+      61,
       28,
-      45.58000183105469
+      62.53495788574219
     ]
   },
   "sharedSurfaces": [
@@ -164,11 +162,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
@@ -180,10 +173,25 @@
     }
   ],
   "mesh": {
-    "triangles": 898,
-    "vertices": 1796,
-    "materials": 6,
-    "bytes": 79128,
-    "sha256": "sha256:28e3792396529446fe93b820a0ca0bf366a14d18efa5133506405dab8bb53c78"
+    "triangles": 6800,
+    "vertices": 13554,
+    "materials": 5,
+    "bytes": 572800,
+    "sha256": "sha256:b2bee0efd719529c504a480cd3d741f4e621b36ef1b2019705e840e3431fdeb6"
+  },
+  "mediumFiContext": {
+    "scale": 1.4
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      30.5212891081,
+      50.4223339841
+    ],
+    "heading": -1.174,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/30919864",
+    "sourceDocument": "site-reference.json",
+    "note": "The rear edge of way 687145851 sets the bearing. The midpoint of its rear boundary and the recessed entrance fix the forecourt axis. The low canopy follows the outer curve of way 30919864. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   }
 }

@@ -1,5 +1,7 @@
 # National Circus of Ukraine
 
-Valentyn Zhukov designed this civic circus in Halytska Square, Kyiv. The exterior model depicts low shingled metal dome with tall lantern, circular main rooms and lower rear blocks, neoclassical white column row and pink granite base.
+Low shingled metal dome with tall lantern. Circular main rooms and lower rear blocks. Neoclassical white column row and pink granite base.
 
-The modeled dimensions are proportioned from the documented outer volumes and published images. Native footprint and plaza slopes need exact survey.
+The exact rib pattern of the dome, wing windows and stair spacing are estimates. No signage, banners or street furniture are included. See the [site controls](site-reference.json) and [open reference register](reference-rights.json). The earlier draft evidence records the superseded trial placement.
+
+Run `node content/worldgen/source/places/u8/u8v/national_circus_kyiv/models/generate.mjs` to regenerate the portable model.

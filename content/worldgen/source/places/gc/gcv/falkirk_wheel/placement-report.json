@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.falkirk_wheel",
-  "inputHash": "sha256:d79244d67b380a12cdbf9d4c305faf0781bcd840b87a3057cf1a6a435165fe2c",
+  "inputHash": "sha256:d501e99a8a9db5a09b34480b12493ea9e6a44da13fa3a7a44797e713fc3ca2b5",
+  "sourceHash": "sha256:bc04ed10e5fdc42d52eb9103629589db5fd6844660830c1b814e825c4faf7b4e",
+  "runtimeHash": "sha256:0047f14e6a65e858ad50be8b6275eb2e8f792a929435f9a82066eddc47ee13eb",
   "placementHash": "sha256:e79c26c8e6543bfa3cc1efc90b1572bea69abbc4c3c9c6c5c77f1a4990feee23",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "falkirk.wheel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "falkirk.wheel",
     "title": "Falkirk Wheel",
@@ -333,5 +341,247 @@
     "source": "https://www.openstreetmap.org/way/32466476",
     "note": "+X runs along the axle to the lower basin, -X up the aqueduct. Y = 0 is the lower basin, levelled at 45 m; the aqueduct and the upper basin stand 24 m above it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:3fbd8ab91c421828ef4497af27ffa3f49d5af690d7cf7157e54aa34f771070b8",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:379d94d916237a7735596a47cbf13203b29b120f2ea239b812c0927b3f688898",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:40318d9a99ec39fef2f800c60f0a305ddb477ba5e4191a8464ad4d116edf6403",
+          "camera": {
+            "eye": [
+              0,
+              3545,
+              0
+            ],
+            "look": [
+              0,
+              77.52000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:1202935bff1b14e62b26da38ab75524aee92a09263eca93484afd622cef54753",
+          "camera": {
+            "eye": [
+              794.2809365645495,
+              434.75219999999996,
+              -422.01339818397014
+            ],
+            "look": [
+              0,
+              77.52000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:8aeaa652a05f3ba697b3480ba23a1a1fc9653a986bc1ebcd14c64c328a7d5ce1",
+          "camera": {
+            "eye": [
+              -794.2809365645495,
+              434.75219999999996,
+              422.01339818397014
+            ],
+            "look": [
+              0,
+              77.52000000000001,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:386c2d30958c38fab8569d7aa595fc4c37724d9c20f22b1cf317d329cb6c29c0",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:1caa394173e239f64f1c6ccb1a11ef83ac62848cd109415a28c3e54b8dd2cf96",
+          "camera": {
+            "eye": [
+              46.1667985220864,
+              61,
+              -66.4577062064369
+            ],
+            "look": [
+              0.5437928048552488,
+              57,
+              5.975306635260458
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:9d07fadaa91b20b79118a94ec0f01e2607301d86aebf3244e7a3ba771617ff2f",
+          "camera": {
+            "eye": [
+              -20.28663153891897,
+              52,
+              -68.44306086670977
+            ],
+            "look": [
+              0,
+              58,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1e7105a4770900fd61298e390ad3ec25da114a7ca05b8bcccd14090aa45034b2",
+          "camera": {
+            "eye": [
+              52.87999066678175,
+              79,
+              73.50990808782906
+            ],
+            "look": [
+              1.2688498779955806,
+              58,
+              13.94238214894107
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:aceca43cb7b9867310d5cf993c7afad04f319b202931ce0d1e995ae6cadfc3c0",
+          "camera": {
+            "eye": [
+              -154.82059393006395,
+              140,
+              -46.158246231223366
+            ],
+            "look": [
+              7.250570731403317,
+              59,
+              79.67075513680611
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:823873e2317be3652c04dd4c5766f7b7742f4ce23188653bc3e08c867ac43772",
+    "features": [
+      "way 453717608",
+      "way 453717609",
+      "way 453717605"
+    ],
+    "base": 45,
+    "baseR": 45,
+    "structure": 45,
+    "contacts": [
+      {
+        "maxGap": -0.10003159195184708,
+        "half": -1,
+        "probes": 269,
+        "below": 269,
+        "maxEmbed": 6.600031495094299,
+        "minY": 38.40000009536743
+      },
+      {
+        "maxGap": -0.10003159195184708,
+        "half": 1,
+        "probes": 336,
+        "below": 336,
+        "maxEmbed": 6.600031495094299,
+        "minY": 38.40000009536743
+      }
+    ],
+    "planetGaps": [
+      -6.600031495094299,
+      -2.762994647026062,
+      0.07927527278661728
+    ],
+    "regionalGaps": [
+      -6.600031495094299,
+      -2.762994647026062,
+      0.07927527278661728
+    ],
+    "groundOpening": true,
+    "grades": [
+      {
+        "name": "Falkirk Wheel lower basin",
+        "hash": "sha256:39249a26a9782bc0842f19de8dd811136fad4040d280f2843f38e88df1e7ca8b"
+      },
+      {
+        "name": "Falkirk Wheel upper basin",
+        "hash": "sha256:4ade91a5d7fa6327e3e67d1f7eef3978165848431b82184e7493bfe8de382f94"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16033-10203",
+      "hash": "sha256:820226fffbe72bcbd3a65d8022ae65fc4a8c7825ce3b684fbaa488e6330f1fbd"
+    },
+    {
+      "path": "hd-15-16033-10204",
+      "hash": "sha256:204e4979917d44e5b7dc9379ad0f6e13580cee64540dd53d5d5cb0f85df15e2f"
+    },
+    {
+      "path": "hd-15-16034-10203",
+      "hash": "sha256:16459c7291519e6eff37ce7d72acf7564e57847ed323a0ad5d183afc368f7b1a"
+    },
+    {
+      "path": "hd-15-16034-10204",
+      "hash": "sha256:a4187d094784521d57c8685b71cf8bb3880c012883e25cd226fbfe50a61628cd"
+    },
+    {
+      "path": "world-13-4008-2550",
+      "hash": "sha256:42eec006a43afea6ac00cbee9c27e5629e1959a68a066c06c9151be6525791aa"
+    },
+    {
+      "path": "world-13-4008-2551",
+      "hash": "sha256:923531e800be5b96f6c35ffbfda8767e1bd5ee2470cf3a17a5753e11ac031624"
+    },
+    {
+      "path": "terrarium-14-8016-5101",
+      "hash": "sha256:c1342ad8a235e4664a56ef9a5d2989bb143b394162c9a9214e6f1eb8af31d490"
+    },
+    {
+      "path": "terrarium-14-8017-5101",
+      "hash": "sha256:9f8e50834ce61dcb1b438b7a3b05ee74d548d15f882feef456459924a64b21ca"
+    },
+    {
+      "path": "terrarium-14-8016-5102",
+      "hash": "sha256:88f7baec016a39329c9ca7887d4d80978943a8b0c356090701962e49edd6f119"
+    },
+    {
+      "path": "terrarium-14-8017-5102",
+      "hash": "sha256:b434467fab45e917ca3ba2207bfd2ec7890d66f0b01aeada6fc8e1a617598ddb"
+    },
+    {
+      "path": "falkirk_wheel-sea.json",
+      "hash": "sha256:388c4417e4fe911e9ff493c3680e518012c44dfeaa06d1ed15b3042837159f4d"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The axle points at the lower basin, with the aqueduct climbing away from the wheel. The lower gate is visible in the water view. One foreground building partly covers the base from the side. The 605 low probes meet both grids before excavation. The dock opening is clear in the mounted fixture, with terrain restored on unload. The detached flat stage exposes the dock walls. The standalone heightmap approximates the opening."
 }

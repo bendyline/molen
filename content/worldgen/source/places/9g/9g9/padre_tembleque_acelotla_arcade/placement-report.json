@@ -1,62 +1,236 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.padre_tembleque_acelotla_arcade",
-  "inputHash": "sha256:aa0bbf2231a4533e360c0326157b5847f310c4d9ac2f45f150c0bc3a62a2bf60",
-  "sourceHash": "sha256:d80c4546fc852e1ecd47e8de58db61c7f1e0bcf0b3f86de65424e005ea0d311b",
-  "runtimeHash": "sha256:d09033ed9cb24d754dc6693d26b8217687a8752351e2b54326734e8bc7b7982e",
-  "placementHash": "sha256:73ceb975ddecfc6612918e43e49dcc7a6e15422dba5af1ff0708b978f0a5e2dc",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:7d023386db049220ffe5be12bb1fb34ca1cf10149caa454a0b5867f942019fdb",
+  "sourceHash": "sha256:218557fdd21b7dc488acc7ab1f087719be113c9285ce8b081fe8c23fc850a4a3",
+  "runtimeHash": "sha256:b136023b35ed67d6e25c6472b67779b1731b9829bd0016c14c4c6130b182f21c",
+  "placementHash": "sha256:e724fd169835fca5b5cc5e6b9c1932aa5d441a4a767842571ee5a3e8d9df694d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "padre-tembleque-acelotla-arcade",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "padre-tembleque-acelotla-arcade",
-    "status": "draft",
+  "entry": {
+    "id": "padre-tembleque-acelotla-arcade",
+    "title": "Padre Tembleque Aqueduct — Acelotla",
+    "asset": "molen.worldgen.structure.padre_tembleque_acelotla_arcade",
+    "anchor": [
+      -98.64599774463193,
+      19.869886802964256
+    ],
+    "heading": -0.26371183446226615,
+    "orientation": "fixed",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 2499.4,
-    "groundAtAnchor": 2502.1,
-    "siteGrades": [],
-    "planM2": 35,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "elevation": 2503.4,
+    "bounds": [
+      -98.64605982082861,
+      19.869793601852134,
+      -98.64593566843529,
+      19.869980004021564
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2840764",
+      "names": [
+        "Padre Tembleque Aqueduct — Acelotla",
+        "Acelotla"
+      ],
+      "maxDistance": 55
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
+    "source": "https://www.academia.edu/20292230/Acueducto_del_Padre_Tembleque_M%C3%A9xico_Patrimonio_Mundial_UNESCO_Expediente_de_Postulaci%C3%B3n",
+    "note": "Published UTM zone 14Q reference point 537061 E, 2197122 N converted assuming WGS84. The Acelotla crossing is near the 537 km easting and 2197 km northing. The local intermittent stream trends east and slightly south. The estimated perpendicular points 0.27 m west per metre south. Approximate position and heading from the reference point and INEGI sheet E14B12. Allow tens of metres for point and map uncertainty. A single 4 m round opening and 6 m solid walls at both ends. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road."
+  },
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The line work in plan shows open map features. The additional Tecajete views trace the OSM centerlines on the terrain. For each foundation, sample the four corners at its base elevation, including corners above the model origin. The count and minimum cover use the lower of the two grids. See reference-rights/open-review.md for the survey, control points and limits of the evidence.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:88321445783ea5db01e53fc250469b7e2895414c0b3c1a8d60f4e359338555eb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.82,
-      "gapP95": -1.18,
-      "gapMax": -1.05,
-      "zeroMin": -3.48,
-      "zeroP50": -2.7,
-      "zeroMax": -1.92,
-      "floatingRimShare": 0
+    "terrain": {
+      "fixtureHash": "sha256:57602addffaca5da98f25d68ed37b819906943e5286ffcce4a508672b2d7dde5",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:b690115cfc7c64aa900b4add1d819a14fdd9d363a277af3967ca200bd97abe39",
+          "camera": {
+            "eye": [
+              0,
+              6003.4,
+              0
+            ],
+            "look": [
+              0,
+              2505.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6bf0677ef9a70c250c63b8dfdbdaf326d23cd830dd99a93cd2426c0fa041007b",
+          "camera": {
+            "eye": [
+              34.75930868843217,
+              2518.6,
+              24.714984513494716
+            ],
+            "look": [
+              0,
+              2505.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:3020300b395ea33dc92737b4f8a332b1c976c69e44e25a552ee4d242493a0a1b",
+          "camera": {
+            "eye": [
+              -34.75930868843217,
+              2518.6,
+              -24.714984513494716
+            ],
+            "look": [
+              0,
+              2505.4,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 2499.4,
-      "groundAtAnchor": 2499.46,
-      "gapP50": -1.21,
-      "gapMax": 1.26,
-      "zeroMin": -2.02,
-      "zeroP50": -0.71,
-      "zeroMax": 0.4,
-      "floatingRimShare": 0.2
+    "detail": {
+      "fixtureHash": "sha256:0c1a86fb945d71d9f113b1860818c0e408479ffb28ce547f718b38628eb5fa41",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:4e31a6f282ade8da093219edd75af1d26f62c8eb5690c8c2ca41cd51e96eddc3",
+          "camera": {
+            "eye": [
+              -24.577410869230143,
+              2510.65,
+              0.8737133197153382
+            ],
+            "look": [
+              0,
+              2505.8360000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:a1f2337edd2dc39f93c8858d671f6ef4495b51844901262047ab54823811f7ca",
+          "camera": {
+            "eye": [
+              7.568964007257756,
+              2516.168,
+              10.330091183374744
+            ],
+            "look": [
+              0,
+              2508.168,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:824d2f3fd433b58cf257da5d337304daa4ed433056c1f0a2c43d2622d678408b",
+          "camera": {
+            "eye": [
+              -13.332575630131329,
+              2505.0826,
+              -0.49236883210477833
+            ],
+            "look": [
+              0,
+              2506.2753000000002,
+              0
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The placement stays a draft. OpenStreetMap has no aqueduct, wall or building of this arcade near the approximate locality, and no other open source at hand gives its line, so the north-south line is only a stand-in and nothing in the record was changed. On the planet terrain the foot lies under the ground all round. On the regional terrain a fifth of the rim stands above the ground, by up to 1.3 m, at the end over the hollow."
+  "checks": {
+    "foundationCorners": 8,
+    "minimumCover": 0.6642723483050759,
+    "features": [],
+    "base": 2503.4,
+    "baseR": 2503.4,
+    "structure": 2503.4,
+    "contacts": [
+      {
+        "maxGap": 0.05593953442939892,
+        "half": -1,
+        "probes": 6,
+        "below": 5,
+        "maxEmbed": 2.775414911239295,
+        "minY": 2499.412353515625
+      },
+      {
+        "maxGap": 0.0872534077579985,
+        "half": 1,
+        "probes": 6,
+        "below": 5,
+        "maxEmbed": 2.888763831401775,
+        "minY": 2499.412353515625
+      }
+    ],
+    "planetGaps": [
+      -3.763493860343715,
+      -2.855898203893048,
+      -0.6642723483050759
+    ],
+    "regionalGaps": [
+      -2.888763831401775,
+      -1.8986953854468993,
+      0.0872534077579985
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-7404-14537",
+      "hash": "sha256:2ea2bc64ef8bfb74e97472a361cfdc76ea6be5f81e2008b088e180b17ad723e4"
+    },
+    {
+      "path": "hd-15-7404-14538",
+      "hash": "sha256:a454bc4f112aff550b0a22211a8ebb8bf6aee5bd78aa433d7d3c1783b26f99d5"
+    },
+    {
+      "path": "hd-15-7405-14537",
+      "hash": "sha256:4183f1a68b8a24e007834e986d20d16a150fc910b35b5ce5a7baa1a5720d046d"
+    },
+    {
+      "path": "hd-15-7405-14538",
+      "hash": "sha256:882de420c74820c09921c51945133668ef596ce6290a745bc4cbf5d9bd6f989a"
+    },
+    {
+      "path": "world-13-1851-3634",
+      "hash": "sha256:710672db4bfbfa80f9ee7bb35449a57928eb81db7f85bc83bb9ce66f9b3fca45"
+    },
+    {
+      "path": "terrarium-14-3702-7268",
+      "hash": "sha256:03a05d7283c6efac5fce4ec20b1940115655c7d2f2c3101d7325be0d2396cf41"
+    },
+    {
+      "path": "terrarium-14-3702-7269",
+      "hash": "sha256:3ce71b5227d949450fb228581d2b8c5496f0b72399b518408f1f1d9261ea2967"
+    }
+  ],
+  "notes": "Published UTM zone 14Q reference point 537061 E, 2197122 N converted assuming WGS84. The Acelotla crossing is near the 537 km easting and 2197 km northing. The local intermittent stream trends east and slightly south. The estimated perpendicular points 0.27 m west per metre south. Approximate position and heading from the reference point and INEGI sheet E14B12. Allow tens of metres for point and map uncertainty. A single 4 m round opening and 6 m solid walls at both ends. Opening sizes, individual piers and end walls are estimates. The channel is 2 m across and falls 0.4 percent south as a generic gravity feed. Heights use the Qualla and Terrarium grids. The aqueduct does not replace any mapped building or road. The plan and both oblique views keep the neighbouring buildings. All 8 foundation corners reach both grids by at least 0.66 m. See the cap and underside views for the grade at the feet."
 }

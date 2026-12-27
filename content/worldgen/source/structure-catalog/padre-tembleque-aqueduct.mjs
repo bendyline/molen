@@ -206,7 +206,8 @@ export function aqueductBuilders(site) {
       const box = site.waterBox;
       const f = facade(box.center, site.axis);
       const h = box.grade + 2.88;
-      fbox(out, 'rubble', f, -2.1, 2.1, box.grade - 0.53, h, -1.9, 1.9, masonry);
+      const foot = box.foundationY ?? box.grade - 0.53;
+      fbox(out, 'rubble', f, -2.1, 2.1, foot, h, -1.9, 1.9, masonry);
       fbox(out, 'ashlar', f, -2.23, 2.23, h - 0.13, h + 0.13, -2.03, 2.03, dressed);
       const roof = [
         f.P(-2.12, h + 0.12, 1.96),

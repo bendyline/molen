@@ -240,13 +240,25 @@ function bank(out, detail, b, low, foot) {
   });
   const inner = dense(b.inner),
     outer = dense(b.outer);
-  const ring = [...inner.slice(0, -1), ...outer.slice().reverse().slice(0, -1)].filter((p, i, all) => Math.hypot(p[0] - all[(i + 1) % all.length][0], p[1] - all[(i + 1) % all.length][1]) > 0.05);
-  const v = ring.map((p) => P(p));
-  const index = earcut(ring.flat());
-  for (let i = 0; i < index.length; i += 3) {
-    const [p, q, r] = [ring[index[i]], ring[index[i + 1]], ring[index[i + 2]]];
-    if (Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) > 0.05) face(out, 'concrete', [v[index[i]], v[index[i + 1]], v[index[i + 2]]], UP, CONCRETE);
-  }
+  // Keep the shallow southern terrace in short panels. A triangle spanning several
+  // bends cuts straight through the sloping surface and disappears into the ground.
+  const panel = (top, toe) => {
+    const strip = [...top, ...toe.slice().reverse()];
+    const ring = strip.filter((p, i) => Math.hypot(p[0] - strip[(i + 1) % strip.length][0], p[1] - strip[(i + 1) % strip.length][1]) > 0.05);
+    const v = ring.map((p) => P(p));
+    const index = earcut(ring.flat());
+    for (let i = 0; i < index.length; i += 3) {
+      const [p, q, r] = [ring[index[i]], ring[index[i + 1]], ring[index[i + 2]]];
+      if (Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) > 0.05) face(out, 'concrete', [v[index[i]], v[index[i + 1]], v[index[i + 2]]], UP, CONCRETE);
+    }
+  };
+  if (b === TERRACE) {
+    // Pair the traced upper and lower corners, leaving the gate notch in one panel.
+    const cuts = [0, 2, 3, 4, 5, 8, 15, 18, 19, 20, 21, 22, 23, 24, 25];
+    for (let i = 1; i < cuts.length; i++) {
+      panel(dense(b.inner.slice(i - 1, i + 1)), dense(b.outer.slice(cuts[i - 1], cuts[i] + 1)));
+    }
+  } else panel(inner.slice(0, -1), outer.slice(1));
   // Down to the ground along the outer edge and round the gates.
   for (let i = 0; i + 1 < outer.length; i++) {
     const [p, q] = [outer[i], outer[i + 1]];
@@ -255,14 +267,15 @@ function bank(out, detail, b, low, foot) {
     const side = b.outer.length > 3 ? orient(outer) : 1;
     face(out, 'concrete', [[p[0], foot, p[1]], [q[0], foot, q[1]], P(q), P(p)], out1.map((x) => x * side), NOTCHY(mid, flatBank) ? PALE : CONCRETE);
   }
-  // Kerb along the top.
+  // Kerb along the top. Carry the inner edge of the separate terrace down to grade.
+  const curbBase = b === TERRACE ? -3 : -1.2;
   for (let i = 0; i + 1 < inner.length; i++) {
     const [p, q] = [P(inner[i]), P(inner[i + 1])];
     const l = Math.hypot(q[0] - p[0], q[2] - p[2]);
     if (l < 0.3) continue;
     const [nx, nz] = [(-(q[2] - p[2]) / l) * 0.25, ((q[0] - p[0]) / l) * 0.25];
     const c = (a, s, y) => [a[0] + nx * s, a[1] + y, a[2] + nz * s];
-    for (const s of [-1, 1]) face(out, 'concrete', [c(p, s, -1.2), c(q, s, -1.2), c(q, s, 0.95), c(p, s, 0.95)], [nx * s, 0, nz * s], PALE);
+    for (const s of [-1, 1]) face(out, 'concrete', [c(p, s, curbBase), c(q, s, curbBase), c(q, s, 0.95), c(p, s, 0.95)], [nx * s, 0, nz * s], PALE);
     face(out, 'concrete', [c(p, -1, 0.95), c(q, -1, 0.95), c(q, 1, 0.95), c(p, 1, 0.95)], UP, PALE);
   }
   // Slab joints running down the slope.

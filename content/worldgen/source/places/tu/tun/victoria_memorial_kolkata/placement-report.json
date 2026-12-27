@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.victoria_memorial_kolkata",
   "inputHash": "sha256:7e88e80d64d58c848c792444083e5e1c95aaf131504ea21c5561bb3f0536b64f",
+  "sourceHash": "sha256:ab5f893159358cc21662f8547549051c052a329786b0b7affcfba9b0394b35a6",
+  "runtimeHash": "sha256:e0ef0575f75d1d3b3353ef0d09982f2e74071855b27070e441d56f1206eedf0b",
   "placementHash": "sha256:9a4c16afbb0e198afd2ff544ef4c92a1dba0d9213233556b9231e6cbe850e3a5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "victoria.memorial.kolkata",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "victoria.memorial.kolkata",
     "title": "Victoria Memorial",
@@ -53,5 +61,220 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped memorial building. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "victoria.memorial.kolkata",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -10.99999,
+    "siteGrades": [
+      {
+        "name": "victoria-memorial-kolkata-terrace",
+        "elevation": 9.2,
+        "gradeHash": "sha256:0fc4483bd7144e8575ca05f1e14cf8dbe139caa49ccf6a7ce3b7b95d9d430185",
+        "basis": "The World's elevation carries humps of up to 6 m under the building and its trees (7.4 to 14.4 m) that the radar measured on the flat Maidan. The photographs show the memorial on one low marble terrace, level with the garden walks on every side. The terrace and the walk round it are set at 9.2 m, close to the ground on the north and east approaches, and run back to the World's own ground over 28 m, ending before the lake to the west."
+      }
+    ],
+    "footprintWays": [
+      "way/36165294"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 328,
+    "graded": {
+      "base": 9.2,
+      "baseR": 9.2,
+      "structure": 9.2,
+      "modelMin": 8,
+      "modelMax": 66,
+      "planetGaps": [
+        -1.2570488184562691,
+        -0.6073797371824412,
+        -0.5908892509132784
+      ],
+      "regionalGaps": [
+        -1.2570488184562691,
+        -0.6073797371824412,
+        -0.5908892509132784
+      ],
+      "baseVertices": 186,
+      "footings": [
+        -1.2570488184562691,
+        -1.2017885126861074,
+        -1.191000453383026
+      ],
+      "highestPoint": [
+        0.0899200439453125,
+        -45.009796142578125
+      ],
+      "mappedParts": 1,
+      "nearby": 4
+    }
+  },
+  "fixtureHash": "sha256:8869755fab13c11c1b95f8ac938498be1041350633cceb82f260046442592eae",
+  "sourceTiles": [
+    {
+      "path": "hd-15-24424-14276",
+      "hash": "sha256:91c5541708ffbffb5910cd23af6e8a80bfc036f416b20c861cdbf0c4f6a3f190"
+    },
+    {
+      "path": "hd-15-24425-14276",
+      "hash": "sha256:193a40760dd0e6fa2161c783b145482848d1b199d5dc8da541cae7c99ae68f34"
+    },
+    {
+      "path": "world-13-6106-3569",
+      "hash": "sha256:cb2b19f895dcbcd2d5db68666c223c37658a9b2c52ae3a0982345927dd0fadc7"
+    },
+    {
+      "path": "terrarium-14-12212-7138",
+      "hash": "sha256:c487751d59e52b5923309cf24f04092ac2f70694f0aee1fafd278276efd404c9"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:1491c88257e126806c7617390bc7442ad16b327ca3055e786c10bd398a8bfa83",
+      "camera": {
+        "eye": [
+          0,
+          1059.2,
+          0
+        ],
+        "look": [
+          0,
+          9.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e842f7bd38e87f3fbc4493a4446f69f4fbad5116d241c63b467dd713dc9376fd",
+      "camera": {
+        "eye": [
+          73,
+          70.2,
+          -159
+        ],
+        "look": [
+          0,
+          32.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:711de130d58981262fe8ab8ae98146db951caf971e67ec1e3291cb8a7d3b6de7",
+      "camera": {
+        "eye": [
+          -73,
+          70.2,
+          159
+        ],
+        "look": [
+          0,
+          32.2,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:8d1592814d8ec1f203be21dc5bea496da761fecce805dd9b2643298e43791ec8",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:016a1f2c9747062228a68eeb27350f34d9c454ea8e8d14b4357608105fbd84cb",
+          "camera": {
+            "eye": [
+              73,
+              70.2,
+              -159
+            ],
+            "look": [
+              0,
+              32.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:71b6fab93ec502b5f1fbf0d7563f45b3e30894a149510dda6fb44575264713a0",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:a53cbce1976c25f2b5f9bcc0d65badbf5e70718709e094640cb3852230f0ecdd",
+          "camera": {
+            "eye": [
+              73,
+              70.2,
+              -159
+            ],
+            "look": [
+              0,
+              32.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:2d879fefe4620c0b3352b564f6ec7465aa28692ea1891631c36e5c962f416cb3",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:b97b90ff56aaf0020bc30339ab39a3c95f5290d2601134e292af301d48fceedb",
+          "camera": {
+            "eye": [
+              73,
+              70.2,
+              -159
+            ],
+            "look": [
+              0,
+              32.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:f5768832828385d8c4e6f219516ec546bfa9726682c6aa4e67aee276407a7caf",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:63e94199b709c4d46952ce74657e5d04af642aa2ab13f9646a156332e8457b74",
+          "camera": {
+            "eye": [
+              73,
+              70.2,
+              -159
+            ],
+            "look": [
+              0,
+              32.2,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The long axis slopes gently south towards the east. The four corners and porticoes fit the mapped building, with the raised apron extending around it. Both ground grids place the lowest vertices about 1.2 m below the garden and leave the two approaches clear. The building sits between the surrounding waters with no footprint crossing them."
 }

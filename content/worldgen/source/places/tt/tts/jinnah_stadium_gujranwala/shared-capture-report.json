@@ -8,7 +8,8 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:74a106bf555e54c700582694bc731bbe959bbb1c689183fb989f21f3734b2bd9",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:53180095becd731e884e16d19c5a590c4ce3c37591b86f7a6cfc97a4f9dd0ffb",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -30,19 +31,19 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6b880c57aee8ac136b9e22be5e0ae9ecd1feba381ab9d90ea77d3e5b428b13fb",
+      "hash": "sha256:f313e62eb51f80e3ac125d3259f4d61d44c5aadcd00756b37996eda09f76455f",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -50,35 +51,56 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054
@@ -86,19 +108,19 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:03e7fb051c489ab65de2431bab0abcbf6239b89f49188bf83631fdf09f60eab3",
+      "hash": "sha256:57a6cc6f405f4dd8e70d5296be1b735415bae7afa29e4e5be254e31f8b2a2a52",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -106,35 +128,56 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054
@@ -142,19 +185,19 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:572651f2057e44e33d56f48ae74403d15124e2da5ae5295a3fdf69a0ea62fd0b",
+      "hash": "sha256:35d9e97981ed36683d3e0a66455efb030c0f261e4db9cb51fad6e3f37a3bbd94",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -162,35 +205,56 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054
@@ -198,19 +262,19 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6d288b03b3cd169e81c5900923e2055faf58f0d7a033fe5a85a58e10bfb69874",
+      "hash": "sha256:c4add2dab5986db350a54d5ced0cdc99a00d9c7f36a8a26004cdba30fbeb5148",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -218,35 +282,56 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054
@@ -254,7 +339,7 @@
     },
     {
       "path": "shots/shared/bowl-from-the-southeast.png",
-      "hash": "sha256:ea036bee3ebca5a87c434c6932e878c268111f46585831faff3f0090f6e2a1b2",
+      "hash": "sha256:1e54225f760ffa19f8cca98dc164236dd2bf05660f2ee438434c059ed59fcfa1",
       "camera": {
         "name": "bowl-from-the-southeast",
         "position": [
@@ -271,12 +356,12 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -284,35 +369,56 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054
@@ -320,7 +426,7 @@
     },
     {
       "path": "shots/shared/stands-from-the-field.png",
-      "hash": "sha256:5087525f6aa5c2e8eab6e73afec338c5208c3f9ee2ecb858edb88fe1f108fb38",
+      "hash": "sha256:5a579d683679f0d83954adbb7d88bf232b907493c3c1cdd4df284c4558d0721e",
       "camera": {
         "name": "stands-from-the-field",
         "position": [
@@ -337,12 +443,12 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -350,35 +456,56 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054
@@ -386,7 +513,7 @@
     },
     {
       "path": "shots/shared/outer-wall-southwest.png",
-      "hash": "sha256:05491d410ddebabb3e00a9610c79f89933916f72a00a6f90e720aba599d5ddbd",
+      "hash": "sha256:d91213709d60818b515011474c5324ac1c3781b9055de5d588d22807aa8a54e0",
       "camera": {
         "name": "outer-wall-southwest",
         "position": [
@@ -403,12 +530,12 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00041629187763
         ],
         "heading": 0,
         "meshes": 5,
@@ -416,35 +543,133 @@
         "bounds": {
           "min": [
             -92.5,
-            -1.4977210303281652,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
             -89.54153569139683
           ],
           "max": [
             92.5,
-            36.39772255620707,
+            262.8977225562071,
             89.54153569139683
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "6e389954-d074-4916-ba54-d5e97297d77a",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "4506a236-2f78-4786-8a48-ec70086ac5b2",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c2f437c3-ec14-49af-98de-898e10522e48",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5ed4538e-4667-42d8-8efe-f2d9ca7b1706"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
         },
         "loads": [
           "molen.worldgen.structure.jinnah_stadium_gujranwala"
         ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 5054
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:aea66f296d777adf58f1ab5c1becebece1a18c7f2c6e12f783ccf57b80e0b0b9",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.jinnah_stadium_gujranwala",
+        "mode": "geographic-flat-terrain",
+        "placementId": "jinnah.stadium.gujranwala",
+        "position": [
+          -128,
+          0,
+          -128.00041629187763
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 5052,
+        "bounds": {
+          "min": [
+            -92.5,
+            225.0022735595703,
+            -89.54153872840106
+          ],
+          "max": [
+            92.5,
+            262.8977355957031,
+            89.54154537804425
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -92.5,
+            225.00227896967183,
+            -89.54153569139683
+          ],
+          "max": [
+            92.5,
+            262.8977225562071,
+            89.54153569139683
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1d9413f9-2156-442b-8f0b-d52144a25ee6",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e48587c3-e3f4-4f87-92dc-97c07f0b53c3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1b6451da-1456-44f4-8421-deeb4b217f05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "249ae5a0-5f07-445d-8434-5f6e16f3e443"
+        },
+        "loads": [
+          "molen.worldgen.structure.jinnah_stadium_gujranwala"
+        ],
+        "selectionBounds": [
+          74.18976810125505,
+          32.162383052920504,
+          74.19248469874495,
+          32.164682740047674
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "jinnah.stadium.gujranwala"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.plaster_lime": 1
         },
         "draws": 6,
         "renderedTriangles": 5054

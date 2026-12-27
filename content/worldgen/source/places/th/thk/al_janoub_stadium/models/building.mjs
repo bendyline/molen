@@ -355,7 +355,7 @@ function skirt(out, detail) {
       band(out, 'shell', edge(m, 1), edge(b, 0), ts, detail === 1 ? rgb('eceee8') : WHITE);
     }
   }
-  if (detail > 1) band(out, 'steel', (t) => [eave(t) + 0.08, eaveY(t) - 0.05], (t) => [eave(t) - 0.55, shellY((eave(t) - 0.55) * Math.cos(t), (eave(t) - 0.55) * Math.sin(t)) + 0.85], ts, GUTTER);
+  if (detail > 0) band(out, 'steel', (t) => [eave(t) + 0.08, eaveY(t) - 0.05], (t) => [eave(t) - 0.55, shellY((eave(t) - 0.55) * Math.cos(t), (eave(t) - 0.55) * Math.sin(t)) + 0.85], ts, GUTTER);
   // Soffit and glass.
   if (detail) band(out, 'steel', (t) => [glazed(t) - 0.2, hem(t) + 0.8], (t) => [eave(t) - lean + 0.1, hem(t)], ts, (i) => (Math.max(hem(ts[i]), hem(ts[i + 1])) > PODIUM - 0.4 ? SOFFIT : null));
   const wall = (y) => (t) => [glazed(t), Math.max(y, 0)];

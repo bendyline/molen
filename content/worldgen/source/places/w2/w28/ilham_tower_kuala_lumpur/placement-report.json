@@ -1,0 +1,332 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ilham_tower_kuala_lumpur",
+  "inputHash": "sha256:e1993dcf5d1724bfb3d0f79efbe8eda72247dac579186dce11a9cfd49a58d1c8",
+  "sourceHash": "sha256:d06dfd51bad36661d30a0312f1b9e21e4d12c753de1d9e455c60cee4403bcc2d",
+  "runtimeHash": "sha256:a98c69a0ff53e08f34f34590ed9282e103c9eca7c1192b4e851eae4672901cef",
+  "placementHash": "sha256:57ba14f3767c3092f4099b1194cf0042952646b9309c2c53d76048785ca1ec69",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "ilham.tower.kuala.lumpur",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "ilham.tower.kuala.lumpur",
+    "title": "Ilham Tower",
+    "asset": "molen.worldgen.structure.ilham_tower_kuala_lumpur",
+    "anchor": [
+      101.71884,
+      3.15888
+    ],
+    "heading": -3.0451188784,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/370519334",
+    "note": "The axis links the midpoints of the chamfered north and south ends in OSM way 370519334. The gallery wing follows way 1416026934 on the east side. Use a common arrival level estimated from open terrain.",
+    "elevation": 45.76,
+    "minLevel": 15,
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "featureIds": [
+        "way/370519334",
+        "way/1416026934"
+      ],
+      "names": [
+        "Ilham Tower"
+      ],
+      "scope": "The tower, its mapped parts and attached gallery podium only."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the old placement datum on the existing street grid with the common arrival level on the revised model. Roads and water influence the level 15 viewer grid, and the lane view also includes the southern OSM service drive. The remaining oblique views omit road geometry. No neighboring buildings are rendered. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:74e5139b44e8c133ad393b9f4d68506782bc750dd810fd10e8b2fdcaac3c79e4",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:50a5995d7ee48391cbe306b07e0ea8ddaecbb1e94aee5d0cf78805ca67742aed",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:ce14eef0f9699f4995edc9b25676fabe90cc118c48400b7b25c2074a361f5e91",
+          "camera": {
+            "eye": [
+              -309,
+              184,
+              450
+            ],
+            "look": [
+              0,
+              173,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:669e0116f5e7d4eb8b7c7a981e8632f007101d25ff1004c46bd0b24e9e17f965",
+          "camera": {
+            "eye": [
+              0,
+              1095.76,
+              0
+            ],
+            "look": [
+              0,
+              45.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2afe4ffd41e89eac3faba47ae581bea9ae1455d1e093e610b093df6206f25f7a",
+          "camera": {
+            "eye": [
+              -309,
+              184,
+              450
+            ],
+            "look": [
+              0,
+              173,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cfcb34651c55d2e5161dcf714e52aa41661ee571d6a78adcb83d376be01fc9d3",
+          "camera": {
+            "eye": [
+              358,
+              189,
+              -374
+            ],
+            "look": [
+              0,
+              173,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:ea1921fba85ef3347f0e5d4fb3451cd2c3412ec74b47c5f7992fe798f2eabc1d",
+          "camera": {
+            "eye": [
+              -45,
+              50,
+              -79
+            ],
+            "look": [
+              -3,
+              52,
+              -14
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:457e0dd30b75e278487c084872f3b04e53f0f73fb9476e0589d845e839fb381a",
+          "camera": {
+            "eye": [
+              -6,
+              52,
+              68
+            ],
+            "look": [
+              4,
+              50,
+              19
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:dd748048055c76720f1bc105ddddd04e6bbe2b575d3909a42178169ccfe584f7",
+          "camera": {
+            "eye": [
+              -86,
+              359,
+              67
+            ],
+            "look": [
+              0,
+              289,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:50d6ec8006c7c897c72f6dffd3ce79cf0e4f6056497bcbba40b45fe18f02bbd9",
+          "camera": {
+            "eye": [
+              96,
+              214,
+              -58
+            ],
+            "look": [
+              8,
+              210,
+              -12
+            ]
+          }
+        },
+        {
+          "path": "gallery.png",
+          "hash": "sha256:4b96be54cef87b8f29d1099fc674751876ff416cd22f8e665057391a83eca737",
+          "camera": {
+            "eye": [
+              82,
+              60,
+              15
+            ],
+            "look": [
+              37,
+              52,
+              3
+            ]
+          }
+        },
+        {
+          "path": "lane.png",
+          "hash": "sha256:439742381bb5825e5bfc58e49ef74e850ae11fd17562ca19272daed181e67884",
+          "camera": {
+            "eye": [
+              -24,
+              63,
+              49
+            ],
+            "look": [
+              4,
+              47,
+              33
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184742608166,
+      35184955188148,
+      35184955188149,
+      35184955188150,
+      35184955188151,
+      35184955188152,
+      35184955188153,
+      35184955188154,
+      35184955188155,
+      35184955188167,
+      35184955188168,
+      35184955188169,
+      35185788115766
+    ],
+    "headingRadians": -3.0451188784,
+    "base": 45.76,
+    "baseR": 45.76,
+    "structure": 45.76,
+    "baseVertices": 1848,
+    "planetGaps": [
+      0.000009188652036584699,
+      0.000009188652036584699,
+      0.000009188652036584699
+    ],
+    "regionalGaps": [
+      0.000009188652036584699,
+      0.000009188652036584699,
+      0.000009188652036584699
+    ],
+    "waterSamples": [
+      48.59303680386324,
+      55.03441714733094,
+      61.16302845260202
+    ],
+    "priorWaterSamples": [
+      48.59303680386324,
+      55.03441714733094,
+      62.25040682595363
+    ],
+    "grades": [
+      {
+        "name": "Petronas Towers and KLCC, Jalan Ampang to the park",
+        "hash": "sha256:61e2477188bab40c0c2da661781465dcd7424f44c35b98939788fa063ad4c3b3"
+      },
+      {
+        "name": "Ilham Tower, arrival level",
+        "hash": "sha256:f876b450494ca815616cb28d9d04e1458ec5e871e33b14ab1bca24b9fa665cff"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6410-4024",
+      "hash": "sha256:d48cd2e7732cb2c78cf4c2c0f3ef1dd0befb7a292ac9937a9f6574d4f9da6e2b"
+    },
+    {
+      "path": "hd-15-25642-16096",
+      "hash": "sha256:c4663ec95bc030d9e8bc121ec7832cff68dc173aacafd917e0b2b34ce8c41d9b"
+    },
+    {
+      "path": "14-12821-8048.png",
+      "hash": "sha256:6e27bd59e2706145718c484ecefd29777953240ff079016bfa9f153d2131e5b6"
+    },
+    {
+      "path": "prior-ilham-terrain.json",
+      "hash": "sha256:8ed3fa3eb00f5bb60907ea38993041bdbce9e644180c22bd713059cd448a44ed"
+    },
+    {
+      "path": "vis-ilham_tower_kuala_lumpur-terrain.json",
+      "hash": "sha256:9c365b8d54d0383e8e36a9e4443608c212a0661e80f2ef682dcfa05e021e1ccd"
+    },
+    {
+      "path": "vis-ilham_tower_kuala_lumpur.json",
+      "hash": "sha256:ad292575f80163032839f7375b3d3066a49dd93235af79e4e5d8a06bac6ab24a"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Aligned the ten-point tower and adjoining gallery to OSM ways 370519334 and 1416026934. The mapped end midpoints set the signed axis. Covered the tower, attached block and eleven parts while retaining all 41 surrounding shapes. The common level of 45.76 m approximates the approach by averaging the two terrain medians around the building. The 1,848 base vertices sit within a millimeter on both grids. The former high southern lobby now meets the service lane. The two drive approaches vary by less than 7 cm along the final 22 m. The lane view omits the short mapped tunnel segments. The existing service pavement stops at those ends. Their combined map IDs include unrelated tunnels in the same tile, so no override was applied. The neighboring swimming pool lies on OSM podium 583099327. A profiled southern blend limits the terrain change beneath the two pool polygons to −1.20 to +0.80 m at 8,650 samples on a 20 cm grid. The surrounding slopes still include urban returns. The pool itself was outside the rendered review."
+}

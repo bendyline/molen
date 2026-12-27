@@ -1,7 +1,7 @@
 # Neue Nationalgalerie
 
-Ludwig Mies van der Rohe’s modern art museum at the Kulturforum in Berlin. The model depicts the pavilion, terrace and lower sculpture court. The 64.8 m square steel roof covers a recessed 50.4 m square glass hall. Eight cruciform columns support the outer roof, leaving the corners free.
+A thin black roof on eight freestanding columns extends beyond the glazed gallery. Broad granite steps lead to the raised podium.
 
-The procedural mesh uses the museum’s published dimensions and restoration documentation. The model includes the measured roof and hall, clear vertical proportions, the two marble service cores and approximate terrace steps and court details. Individual works of art are omitted.
+The plinth steps and interior cores are schematic. The adjoining sculpture court, pool, artwork and planting belong to the surrounding site and are omitted. See the [site controls](site-reference.json) and [open reference register](reference-rights.json). The earlier draft evidence records the superseded trial placement.
 
-The staged placement uses the published OpenStreetMap center and a provisional east-facing orientation. Exact footprint geometry and adjacent streets are needed for site approval. Berlin DGM1 and the retained Terrarium package disagree across the podium and sculpture court.
+Run `node content/worldgen/source/places/u3/u33/neue_nationalgalerie/models/generate.mjs` to regenerate the portable model.

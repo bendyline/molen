@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 6.757708,
-    "latitude": 51.216197
+    "longitude": 6.7577785103,
+    "latitude": 51.2162504971
   },
   "visualBrief": "Three nearby waterfront buildings lean in different directions, with dark brick at the west, polished steel in the center and white plaster at the east.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +X follows the west-to-east site across the three houses. Local -Z faces the harbour and local +Z the inland plaza.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +X follows the quay toward the northeast. Local -Z faces the harbour to the northwest.",
+    "origin": "Centre of the mapped group at quay grade."
   },
   "sourceFacts": {
     "architect": "Frank Gehry",
@@ -36,29 +36,25 @@
       "White plaster"
     ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Convex hulls of the mapped outer wings set the individual wall lines. The middle building uses three lobes fitted to the irregular envelope. Use mapped part heights, with seven storeys at about 3.4 m for the silver centre. The subtle lean and folded roofs follow the three open harbour photographs.",
   "referencePages": [
-    "https://www.visitduesseldorf.de/en/attractions/gehry-bauten-gehry-buildings-c85302baba",
-    "https://www.baukunst-nrw.de/objekte/126-neuer-zollhof-am-medienhafen-gehry-bauten",
-    "https://www.projectadvance.de/files/downloads/1998%20beton%20Der%20neue%20Zollhof.pdf#page=2",
-    "https://architecture-history.org/books/Frank%20Gehry%20by%20Jason%20Miller.pdf#page=106",
-    "https://www.skyscrapercenter.com/complex/5696",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
     "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Neuer_Zollhof_--_2025_--_2547-8.jpg",
-    "https://architect-atlas.com/buildings/neuer-zollhof-dusseldorf/",
-    "https://www.acron.ch/fileadmin/downloads/press-releases/ACRON_Press-release_Purchase_Red_Gehry_Duesseldorf.pdf#page=1",
-    "https://whc.unesco.org/en/list/975/maps/"
+    "https://commons.wikimedia.org/wiki/File:Gehry_photo_office_buildings_river_bank_fa%C3%A7ade_01_D%C3%BCsseldorf_Germany_2005-07-27.jpg",
+    "https://commons.wikimedia.org/wiki/File:D_medienhafen.jpg",
+    "https://www.projectadvance.de/files/downloads/1998%20beton%20Der%20neue%20Zollhof.pdf#page=2"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      6.757708,
-      51.216197
+      6.7577785103,
+      51.2162504971
     ],
-    "heading": 0.139,
+    "heading": 0.529,
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Neuer_Zollhof_--_2025_--_2547-8.jpg",
+    "source": "https://www.openstreetmap.org/way/23442531",
     "sourceDocument": "site-reference.json",
-    "note": "Dietmar Rabich’s named ensemble object point is within roughly 12 m of Architect Atlas. The contractor’s account and completion photographs distinguish the brick, steel and white groups and their connecting passages. The draft rotation faces the harbour from the ensemble point toward the geotagged 2025 panorama, with the building order fixed independently. Verify each individual native footprint and the plaza edge before activation."
+    "note": "The anchor bisects the rotated limits of OSM ways 25548488, 23442531 and 23442540. The quay between the waterfront path and the harbour sets the bearing, with the brick wings toward the southwest and the plaster towers toward the northeast. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -119,16 +115,19 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers all three completed houses with their public gaps and immediate ground slabs. The river and Rhein promenade belong to the surrounding world.",
-    "The source heights differ between the construction and tall building catalogues. The route, tier proportions and placement follow the completion photographs and the construction account. Individual freeform elevations and window counts are approximations."
+    "The model covers the three houses and the gaps between them. The promenade and the harbour are part of the surrounding world.",
+    "The small connector volumes, tilt and twist, grouped steel reflections and window counts are approximate. No surveyed elevation is claimed."
   ],
+  "mediumFiContext": {
+    "scale": 1.6
+  },
   "qaCameras": [
     {
       "name": "harbourfront-ensemble",
       "position": [
-        -16,
-        41,
-        -112
+        -10,
+        24,
+        -140
       ],
       "lookAt": [
         2,
@@ -140,9 +139,9 @@
     {
       "name": "inland-plaza",
       "position": [
-        55,
+        20,
         11,
-        85
+        105
       ],
       "lookAt": [
         2,
@@ -154,9 +153,9 @@
     {
       "name": "polished-steel-casing",
       "position": [
-        -24,
-        4.7,
-        -43
+        -11,
+        5,
+        -35
       ],
       "lookAt": [
         1,
@@ -168,9 +167,9 @@
     {
       "name": "three-roof-profiles",
       "position": [
-        -52,
-        105,
-        72
+        -55,
+        115,
+        91
       ],
       "lookAt": [
         0,
@@ -184,20 +183,20 @@
     "optimize": false
   },
   "size": [
-    135.18479919433594,
-    49.75862121582031,
-    56.163705825805664
+    167.8443374633789,
+    47.79401779174805,
+    60.460609436035156
   ],
   "actualBounds": {
     "min": [
-      -65,
+      -83.14098358154297,
       0,
-      -28.163705825805664
+      -30.10157585144043
     ],
     "max": [
-      70.18479919433594,
-      49.75862121582031,
-      28
+      84.70335388183594,
+      47.79401779174805,
+      30.359033584594727
     ]
   },
   "sharedSurfaces": [
@@ -225,18 +224,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14006,
-    "vertices": 27928,
-    "materials": 7,
-    "bytes": 1177616,
-    "sha256": "sha256:42d59f0623e197133e13a41566b37cf691dac572431e405dc05ceb0d65ba2f9d"
+    "triangles": 13186,
+    "vertices": 26202,
+    "materials": 6,
+    "bytes": 1105200,
+    "sha256": "sha256:6f09ba208bd6f3c08ff470a8331e061af8a34fe3374645611f09fef47640be75"
   }
 }

@@ -1,0 +1,381 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.wat_phnom_main_sanctuary",
+  "inputHash": "sha256:7ab6cfff9305a0226f5133b7c211f0aa718708525e673f2fc98118484cfd0327",
+  "sourceHash": "sha256:c3bec34f5beda3a6cc6f7ab5a6ce2a31015e1c538f8a302a9bef604242278c9c",
+  "runtimeHash": "sha256:063dd1745a8f4f227672f318ae3b522caa8bc8ca3881222b89a683ac90c6e4bf",
+  "placementHash": "sha256:471981d1981d0548fd9d0ffecdee7329f3579fef8a7058a0ac00943201a3d210",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "wat.phnom.main.sanctuary",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "wat.phnom.main.sanctuary",
+    "title": "Wat Phnom main sanctuary",
+    "asset": "molen.worldgen.structure.wat_phnom_main_sanctuary",
+    "anchor": [
+      104.92333553731441,
+      11.576142154320184
+    ],
+    "heading": 1.7234456552522723,
+    "datum": "sea-level",
+    "elevation": 25.4,
+    "status": "preview",
+    "orientation": "fixed",
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/269798573",
+    "bounds": [
+      104.92313,
+      11.57599,
+      104.92357,
+      11.57629
+    ],
+    "mapIdentity": {
+      "osmFeature": "way/269798573",
+      "names": [
+        "Wat Phnom",
+        "Wat Phnom Pagoda",
+        "វត្ដភ្នំ"
+      ]
+    },
+    "note": "The main sanctuary follows the retained hilltop footprint and east approach. The park, western stupa and adjacent shrines retain separate scope.",
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.5279,
+          -12.62619
+        ],
+        [
+          7.86148,
+          -12.62619
+        ],
+        [
+          7.50566,
+          12.77074
+        ],
+        [
+          -7.83924,
+          12.48163
+        ]
+      ],
+      "minimumCoverage": 0.995,
+      "basis": "Exact W269798573 main sanctuary outline. The western stupa, museum, other shrines and hill remain independent."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/269798573",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The main sanctuary follows the retained hilltop footprint and east approach. The park, western stupa and adjacent shrines retain separate scope."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9111cd429a460daf25c9fcaa94d0bb26b1642af0d494639d5e803b089f9ef7cc",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:62f8b632e392f4d5b01c1cb2cfd8d1337713b05bf245529bbadeda88a7d4656e",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:33f7d15f8bfe91b18a42201fe2557e4000fcd54f26e32b1c9f401eae1bb2a79b",
+          "camera": {
+            "eye": [
+              37.10195295578471,
+              48.4,
+              -35.049180972837846
+            ],
+            "look": [
+              0,
+              31.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:cb4a80f1f15347a3d433c2b7c5c2eac0f24cfa964c2f2c7ff3766dafbde59d55",
+          "camera": {
+            "eye": [
+              0,
+              1075.4,
+              0
+            ],
+            "look": [
+              0,
+              25.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:bf8e5d660f15c9760cf6d21def08a0e19c3e3c9fbc00556a69f118b1fc38916c",
+          "camera": {
+            "eye": [
+              37.10195295578471,
+              48.4,
+              -35.049180972837846
+            ],
+            "look": [
+              0,
+              31.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bb38abb3b6eb4130a7ee83bc41a686116ad69887ba82e8bf21765cf3b218c62c",
+          "camera": {
+            "eye": [
+              -32.160094467578844,
+              43.4,
+              34.2888950512612
+            ],
+            "look": [
+              0,
+              31.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:37d12a4f877fb0b1ad8922a263501a7f0a798765caf82792ff506db11feea692",
+          "camera": {
+            "eye": [
+              28.510722047278684,
+              28.4,
+              -5.398030042785726
+            ],
+            "look": [
+              9.883716976411728,
+              30.4,
+              -1.5205718431532942
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:414aa865a2a877cc3b24be3f8e0c311aaf8b71a5baafd628164211e01c77da29",
+          "camera": {
+            "eye": [
+              -19.387290990809728,
+              29.4,
+              25.241492587358376
+            ],
+            "look": [
+              -8.287116541509238,
+              29.4,
+              5.322001449402656
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:68baf1c28f64a12372d2848f69c6786702725ed17572933f79b419a588e85cec",
+          "camera": {
+            "eye": [
+              11.252231634432757,
+              73.4,
+              -5.778173002348645
+            ],
+            "look": [
+              0,
+              29.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:7dcfdcec97986cf95dd3fe69434ec29348fec43a0390e334d7768b4c2db2d8ab",
+          "camera": {
+            "eye": [
+              7.374773434800324,
+              29.4,
+              -24.4051780732156
+            ],
+            "look": [
+              2.8890865003573856,
+              30.4,
+              -7.526830620749527
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184641887405
+    ],
+    "bottomRanges": [
+      [
+        -2.961542634162697,
+        -2.4995347049107295,
+        -1.7123571092529346
+      ],
+      [
+        -2.8385640065882853,
+        -2.5000131130218506,
+        -2.2752014897173467
+      ]
+    ],
+    "controls": [
+      [
+        -2,
+        15.95,
+        -0.001,
+        0
+      ],
+      [
+        0,
+        15.95,
+        0,
+        0
+      ],
+      [
+        2,
+        15.95,
+        0,
+        0
+      ],
+      [
+        0,
+        17.2,
+        0,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -2,
+        15.95,
+        0.058,
+        0.211
+      ],
+      [
+        0,
+        15.95,
+        0.171,
+        0.145
+      ],
+      [
+        2,
+        15.95,
+        0.284,
+        0.08
+      ],
+      [
+        0,
+        17.2,
+        0.182,
+        0.131
+      ]
+    ],
+    "headingRadians": 1.7234456552522723,
+    "base": 25.4,
+    "baseR": 25.4,
+    "structure": 25.399999618530273,
+    "baseVertices": 438,
+    "planetGaps": [
+      -2.961542634162697,
+      -2.335264822546833,
+      0.7973064113411965
+    ],
+    "regionalGaps": [
+      -2.8385640065882853,
+      -2.5000131130218506,
+      0.2348518374528794
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Vattanac Capital Tower — level ground beneath the building",
+        "hash": "sha256:f044d8330d0c7653a7fdb14bc19119c0ad6ac6a49585576650cf4178b9c9cf1e"
+      },
+      {
+        "name": "Wat Phnom — foot of the sanctuary stair",
+        "hash": "sha256:c64ceeb642b06ac9daf178ebeedba522876ed1cf37f4e3947d8f009be7c98db4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6483-3830",
+      "hash": "sha256:4962cd2793334636ae83c3b6ca04e7fae285250786e51b3fa3a8b85c4fca1cf9"
+    },
+    {
+      "path": "hd-15-25934-15322",
+      "hash": "sha256:b13fc288768764929ab5e7341b76df66cd5ed516bb1e67ba409849c9493466c8"
+    },
+    {
+      "path": "hd-15-25934-15323",
+      "hash": "sha256:3e0509466135f9e7066dd35b8706765a487a522bc4ccc868dd2094ca275c8af9"
+    },
+    {
+      "path": "14-12967-7661.png",
+      "hash": "sha256:077b1b62e4e2768f90849c4740267bb657a65dd2e697e419eb5b2e275fce8e40"
+    },
+    {
+      "path": "prior-wat_phnom_main_sanctuary-terrain.json",
+      "hash": "sha256:7efbff856639fb5591d27dd98239f975ef899b9b311d6701266696688d9d2fe2"
+    },
+    {
+      "path": "vis-wat_phnom_main_sanctuary-terrain.json",
+      "hash": "sha256:cb2e7ea03779c57318c3757fe2b4bee50ed67e1347f4d66049a1c9f73f5318cf"
+    },
+    {
+      "path": "vis-wat_phnom_main_sanctuary.json",
+      "hash": "sha256:ab7a4c670df46822a72862e17dd16c3de8c0abe69d002a8426198bf653800af4"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The east stair of the main sanctuary faces the approach to way 269798573. The cutout removes only that hall. The stupa to the west and smaller shrines remain separate. The hill initially rose up to 0.28 m across the foot of the 0.19 m lowest step. A small 25.4 m landing brings the four sampled positions to within 1 mm on both grids. The plinth remains embedded by over 1.7 m at the shallowest deep footing. The blend leaves the hill sloping around the hall. No water or neighboring structure anchors intersect it."
+}

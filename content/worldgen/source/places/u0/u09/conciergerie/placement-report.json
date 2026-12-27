@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.conciergerie",
   "inputHash": "sha256:27a5125232bf0c5cb020f0fd498a9cf41167eee3d458590960c962fcdf0d0b87",
-  "placementHash": "sha256:6bf3d9852507aa49b2af95793378d43d153f734ec301ec7ac40ba2776f017d46",
+  "sourceHash": "sha256:46e263bac81c819eb958613028f0d21c75fb94c340f076b486642afc8be62dd8",
+  "runtimeHash": "sha256:836d0d98b87645a65279e76e16b00d874b6aafa1bfc973877eed2c279ac19f67",
+  "placementHash": "sha256:c914785e883459f84488ce1d5836a610ee2ee756e0d5cbf1d67c21e9cf292ed3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "conciergerie",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "conciergerie",
     "title": "Conciergerie",
@@ -47,8 +55,7 @@
           34
         ]
       ],
-      "minimumCoverage": 0.8,
-      "basis": "The mapped building and all its parts, which the model replaces."
+      "basis": "Clip only the part of the Palais de Justice inside this outline. The north wing on OpenStreetMap way 245531356 extends west of the Conciergerie, so replacing only whole parts would leave the mapped frontage across the turrets. Qualla HD 2026-11-27 at zoom 15, © OpenStreetMap contributors, ODbL 1.0."
     },
     "bounds": [
       2.3444474,
@@ -61,5 +68,185 @@
     "source": "https://www.openstreetmap.org/relation/536982",
     "note": "The origin lies on the axis between the twin towers at the north wall of the great hall; +Z faces the Seine. The elevation data holds roofs, so the site is graded level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:49c7f0b8ff8a36c48a2738a6bede2e14e848ea59b373d026d22bfe2e712b2e7c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:597535c411f2f449e3a8ecd0848a5492f7018e68ecc54ad1f2da10a97f11eb01",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:16804351e25209987fc8da3b162c2e72c466b804d6eb9613eb2f7f1fbeb4d8b7",
+          "camera": {
+            "eye": [
+              18.840874045308073,
+              166.5204,
+              -293.67527840213046
+            ],
+            "look": [
+              0,
+              49.64,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:b22de773a7fecae539dc05bbd2afc5c41306e53775a6052b809d43bdc887e958",
+          "camera": {
+            "eye": [
+              0,
+              839,
+              0
+            ],
+            "look": [
+              0,
+              49.64,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5d9151704344b07c63ba047829421c0511115247daab20700183e6f438629772",
+          "camera": {
+            "eye": [
+              18.840874045308073,
+              166.5204,
+              -293.67527840213046
+            ],
+            "look": [
+              0,
+              49.64,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:54d5abee1531c5c9bbb5def6e92d1746fb6e6aab68796e080f64d1bf1d25e37e",
+          "camera": {
+            "eye": [
+              -18.840874045308073,
+              166.5204,
+              293.67527840213046
+            ],
+            "look": [
+              0,
+              49.64,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:cfc6f15cd074006a1b1f97f1e01b40a79fa889e55a5f1d47a8bb19511812a4e6",
+    "base": 39,
+    "baseR": 39,
+    "structure": 39,
+    "contacts": [
+      {
+        "maxGap": -0.0000045299530029296875,
+        "half": -1,
+        "probes": 129,
+        "below": 129,
+        "maxEmbed": 1.2004423596995366,
+        "minY": 37.79999923706055
+      },
+      {
+        "maxGap": -0.20000529289245605,
+        "half": 1,
+        "probes": 130,
+        "below": 130,
+        "maxEmbed": 1.200005292892456,
+        "minY": 37.79999923706055
+      }
+    ],
+    "planetGaps": [
+      -1.2004488830848459,
+      -1.200005292892456,
+      -0.0000045299530029296875
+    ],
+    "regionalGaps": [
+      -1.2004423596995366,
+      -1.200005292892456,
+      -0.0000045299530029296875
+    ],
+    "grades": [
+      {
+        "name": "Notre-Dame de Paris, parvis",
+        "hash": "sha256:239bddb1fb42d28fe208f801e58788150c7e88cdc3edcc4f1adb2311ed18bd96"
+      },
+      {
+        "name": "Sainte-Chapelle, Paris, chapel and courtyard",
+        "hash": "sha256:169c007d355529de80ddf5b6f27c164a4a35c1f9a94893e7979156c37ed3f845"
+      },
+      {
+        "name": "pont_neuf_paris_island",
+        "hash": "sha256:37d825b05c6047b10f0c5887128231a320c886400a054250a2b95eb3bff6e6b9"
+      },
+      {
+        "name": "pont_neuf_paris_left_bank",
+        "hash": "sha256:01093b3f5ac8cf0ab471925deca6dd5cb53141b9f0e3e6caeb7908afb661229a"
+      },
+      {
+        "name": "pont_neuf_paris_right_bank",
+        "hash": "sha256:09a93b7ec0af7a8743628d7b8273d86414191e5ffa0d00f14275e18ee0b255c0"
+      },
+      {
+        "name": "Conciergerie, Paris, quay front and halls",
+        "hash": "sha256:e1c6705d7129c52231d94bd91a57ae84c5cc4e031e94e21352fcbe56e10fe11a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16597-11273",
+      "hash": "sha256:e165826aed411a44d0555efa5151116d9643d9aadd0f9151978f0bf56ac05f9b"
+    },
+    {
+      "path": "world-13-4149-2818",
+      "hash": "sha256:1ba7ac4e21d82778c0946b99beb68f4d5595004c7c6f887a44abe8d573779a3d"
+    },
+    {
+      "path": "terrarium-14-8298-5636",
+      "hash": "sha256:8834e503720c6c792fb3faebba1526e64a72988a868d7a50fc92600f283dafb0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Conciergerie. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The paired towers face the Seine. Clipping intersecting parts at the existing mask boundary cleared the generic facade over the west end while preserving the remainder of way 245531356. All 259 low probes reach the 39 m grade. Adjoining buildings partly obscure the inland view."
 }

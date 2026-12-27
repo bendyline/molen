@@ -1,0 +1,406 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
+  "inputHash": "sha256:10ff932703a69f8957db4739e8b1cf06f0378876260e1fa3c3ce8d8071a41420",
+  "sourceHash": "sha256:801057efc0611857cfa6f2194f5fa26b93b68b4ee1c325191581942811921966",
+  "runtimeHash": "sha256:2c09fef083ad5dfe460cd473cf963816ecd682c7f57860ecaeea2c481c81c8f3",
+  "placementHash": "sha256:b9deb85d842863260a548c817d60059b2ab50679602d3651464cb40816ccb01a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "national.sports.complex.indoor.stadium.phnom.penh",
+    "title": "National Sports Complex Indoor Stadium",
+    "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
+    "anchor": [
+      104.9110571,
+      11.5583012
+    ],
+    "heading": -1.549841310682628,
+    "elevation": 19.012571269751106,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "minLevel": 14,
+    "status": "preview",
+    "replaceFootprint": true,
+    "bounds": [
+      104.91058105,
+      11.5578213,
+      104.91153629,
+      11.55879027
+    ],
+    "source": "https://www.openstreetmap.org/way/72858196",
+    "mapIdentity": {
+      "featureIds": [
+        "way/72858196"
+      ],
+      "maxDistance": 65
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          48.827,
+          50.768
+        ],
+        [
+          -48.897,
+          50.768
+        ],
+        [
+          -48.818,
+          -50.758
+        ],
+        [
+          48.907,
+          -50.758
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Whole exact W72858196 indoor building. Outdoor W51360738 and separately mapped facilities remain unchanged."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/72858196",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. Whole exact W72858196 indoor building. Outdoor W51360738 and separately mapped facilities remain unchanged."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:5b8db0d8e85c4b414e19a94c4a791706e153f52e2409fc0eeea0d9fe76415180",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:62f8b632e392f4d5b01c1cb2cfd8d1337713b05bf245529bbadeda88a7d4656e",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:4388a81a31fb0aaf11154c623e7a79ad74366714f536f644012335057b02ed9e",
+          "camera": {
+            "eye": [
+              -128.7711235035091,
+              86.0125712697511,
+              107.72185364002979
+            ],
+            "look": [
+              0,
+              35.012571269751106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:6975cbaea540a61b0a7c26f9883a2abc87da5d7c685b5256c00bb294801581c2",
+          "camera": {
+            "eye": [
+              0,
+              1069.012571269751,
+              0
+            ],
+            "look": [
+              0,
+              19.012571269751106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2b2b214a18a58a296254ccacad1ff2c21e5a34cd7e0a987582e6ab4da4369f7d",
+          "camera": {
+            "eye": [
+              -128.7711235035091,
+              86.0125712697511,
+              107.72185364002979
+            ],
+            "look": [
+              0,
+              35.012571269751106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:501b66b0f8227771933684a00549b1894ef957f1fe0e86974b1b6836f9b10e5f",
+          "camera": {
+            "eye": [
+              125.87654956117565,
+              72.0125712697511,
+              -102.66009093397926
+            ],
+            "look": [
+              0,
+              31.012571269751106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:72aa70691b1cc5076a5e7bf8f94b7e90f801a51c9d0a6cb2154e7718235ec7f4",
+          "camera": {
+            "eye": [
+              -102.83071214563765,
+              23.012571269751106,
+              9.15667186378382
+            ],
+            "look": [
+              -37.99165716398876,
+              29.012571269751106,
+              0.796232336658872
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:9e3dacdb06a04872d844a984428a7ab04f26a92f7ab1eeb33779e086d48e0be9",
+          "camera": {
+            "eye": [
+              81.43121978153451,
+              25.012571269751106,
+              -75.72289247573303
+            ],
+            "look": [
+              29.301948626576845,
+              26.012571269751106,
+              -33.621359381878825
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:a4f9aff08c8be03d02ce4186fc759dcacd00885cdc5a8f5cc141b6b378b83593",
+          "camera": {
+            "eye": [
+              14.248368114098662,
+              143.0125712697511,
+              11.704016664595816
+            ],
+            "look": [
+              0,
+              34.012571269751106,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:b5edec4f4e6f37808669364329d50b57b8a9d2fe7411076d81e7409940b1656c",
+          "camera": {
+            "eye": [
+              -51.333038818298775,
+              25.012571269751106,
+              80.09319025784295
+            ],
+            "look": [
+              -27.323341205752673,
+              27.012571269751106,
+              32.5796719651076
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184444947028
+    ],
+    "bottomRanges": [
+      [
+        -5.305679906137243,
+        -4.99998414516449,
+        -4.563417868533179
+      ],
+      [
+        -4.99998414516449,
+        -4.99998414516449,
+        -4.999487291587229
+      ]
+    ],
+    "controls": [
+      [
+        -37.3,
+        50.6,
+        -0.009,
+        0
+      ],
+      [
+        -31.1,
+        50.6,
+        -0.002,
+        0
+      ],
+      [
+        -17.8,
+        50.6,
+        0,
+        0
+      ],
+      [
+        0,
+        50.6,
+        0,
+        0
+      ],
+      [
+        17.8,
+        50.6,
+        0,
+        0
+      ],
+      [
+        31.1,
+        50.6,
+        -0.004,
+        0
+      ],
+      [
+        37.3,
+        50.6,
+        -0.021,
+        0
+      ]
+    ],
+    "priorControls": [
+      [
+        -37.3,
+        50.6,
+        -2.721,
+        -2.932
+      ],
+      [
+        -31.1,
+        50.6,
+        -2.739,
+        -2.995
+      ],
+      [
+        -17.8,
+        50.6,
+        -2.703,
+        -3.045
+      ],
+      [
+        0,
+        50.6,
+        -2.081,
+        -2.787
+      ],
+      [
+        17.8,
+        50.6,
+        -1.472,
+        -1.874
+      ],
+      [
+        31.1,
+        50.6,
+        -1.285,
+        -1.286
+      ],
+      [
+        37.3,
+        50.6,
+        -1.3,
+        -1.15
+      ]
+    ],
+    "headingRadians": -1.549841310682628,
+    "base": 19.012571269751106,
+    "baseR": 19.012571269751106,
+    "structure": 19.012571334838867,
+    "baseVertices": 1040,
+    "planetGaps": [
+      -5.305679906137243,
+      -4.99998414516449,
+      0.2293604412318473
+    ],
+    "regionalGaps": [
+      -4.99998414516449,
+      -4.99998414516449,
+      0.000015854835510253906
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Phnom Penh National Sports Complex Indoor Stadium — stair and grandstand approaches",
+        "hash": "sha256:366c487663c5b116e4a4add47429b0cf4b23dd3c224fc5e1397e0678c31e9007"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6483-3831",
+      "hash": "sha256:8064d6831ca480a0536350d78165d0642b31b8942e5bd9ad4672d3054ac9f994"
+    },
+    {
+      "path": "hd-15-25933-15324",
+      "hash": "sha256:972a05bf561be79f9b4144be3c0df4baee3737a8b3d917a85fc51e90143775f1"
+    },
+    {
+      "path": "14-12966-7662.png",
+      "hash": "sha256:5def04a11e0d72598a436af1f9e1999085f7a385abb6bdaa84a7461cd774b5ab"
+    },
+    {
+      "path": "prior-national_sports_complex_indoor_stadium_phnom_penh-terrain.json",
+      "hash": "sha256:49e7ac18cdb771c62b33576310ce2af08d46f8364cfd49b9195d21d9c1db3c88"
+    },
+    {
+      "path": "vis-national_sports_complex_indoor_stadium_phnom_penh-terrain.json",
+      "hash": "sha256:8e08c61c10c8cf60980a00d4d7a50727d90aa85f6f842477248723c695f93100"
+    },
+    {
+      "path": "vis-national_sports_complex_indoor_stadium_phnom_penh.json",
+      "hash": "sha256:b3d5a0d1911d73a1e720960bede4ff5fa6c1e3ffaf64aa0257f5a9178a0122b2"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The west approach and east spectator bank align with the indoor hall on way 72858196. Only that building is suppressed. The outdoor stadium outline remains separate. The west stair and ramp feet initially stood 1.15 to 3.05 m above the terrain, and the rising ground hid the lower east stand. With the local 19.01 m grade, seven approach controls on both grids agree within 0.021 m. The below-grade supports remain embedded. The surrounding blend includes a service road and the pre-existing steep outer bank. No other structure anchors or water meet the adjustment."
+}

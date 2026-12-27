@@ -1,62 +1,326 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.iqbal_stadium_faisalabad",
-  "inputHash": "sha256:0fd93dbfccf0ff17619b758a5d62b2d77a62b3b9e17cc7ab5474566810a311a9",
+  "inputHash": "sha256:d2125a0bce0a27a2a9acb4352a78615ce6b9d5a9906e30118bd615e4dd069dac",
   "sourceHash": "sha256:ac40a1c4fe16e4923441b8ef3eb258d44b431ce56a7de2ae78c78296dafee047",
   "runtimeHash": "sha256:163e330784470816593520c396d74019d96725517acc7000ab79b12ad473eb3e",
-  "placementHash": "sha256:a76ee198f8b132c51499a59c74d4be8c9e2cc4ba4bb29eea543f5d3216ca230c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:81354644742c67a4b8424e5135cf454bcb9c16c5d09c65d1f06c1d662f45260b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "iqbal.stadium.faisalabad",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "iqbal.stadium.faisalabad",
+    "title": "Iqbal Stadium",
+    "asset": "molen.worldgen.structure.iqbal_stadium_faisalabad",
+    "anchor": [
+      73.0858265,
+      31.433825
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/883351701",
+      "names": [
+        "Iqbal Stadium",
+        "Lyallpur Stadium",
+        "Iqbal Stadium Faisalabad",
+        "اقبال اسٹیڈیم"
+      ],
+      "wikidata": "Q6065833"
+    },
+    "source": "https://www.openstreetmap.org/way/883351701",
+    "note": "The mapped circle of the ground (way 883351701, version 3) gives the place. Sentinel-2 images of 2017 to 2026 show the ring of terraces 4 m southeast of the middle of that circle, with a building in its north end and the pavilion in its south end, so the pitch runs north to south. The open elevation data has false hills and hollows here, from 179 to 188 m on one level ground. Bare-earth data (GEDTM30) gives 183.5 m in the field and 185 m around the ring, so the field is set at 184.5 m. The level grade keeps the playing surface clear on both grids. The ground height is uncertain by about 1 m.",
+    "elevation": 184.5,
+    "bounds": [
+      73.0848362,
+      31.4328762,
+      73.0868168,
+      31.4346692
+    ]
+  },
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Named support ranges where present measure minimum and maximum offsets at selected local elevations on each grid. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "iqbal.stadium.faisalabad",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 184.5,
-    "groundAtAnchor": 183.5,
-    "siteGrades": [],
-    "planM2": 11213,
-    "footprint": {
-      "mappedIdentity": "way/883351701",
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Iqbal Stadium, field and side stands",
+        "elevation": 184.5,
+        "gradeHash": "sha256:3ad1d4ed8d2f7670e7299062cb88e84525038c3ad6987fbe34853a9518bcc875",
+        "basis": "Keep the 184.5 m playing surface between the GEDTM30 estimates of 183.5 m in the field and 185 m around the terraces. Both source grids cut unevenly through the pitch."
+      },
+      {
+        "name": "Iqbal Stadium, diagonal stands",
+        "elevation": 184.5,
+        "gradeHash": "sha256:7e7cc6d8089da029aa213e07b311d9486fad8b66eebab196a6b96f2f998242f0",
+        "basis": "Keep the 184.5 m playing surface between the GEDTM30 estimates of 183.5 m in the field and 185 m around the terraces. Both source grids cut unevenly through the pitch."
+      },
+      {
+        "name": "Iqbal Stadium, end stands",
+        "elevation": 184.5,
+        "gradeHash": "sha256:802dd3dd64a3e2ee96416910cfb0fbf1bcac060af1fd5439a0ce7d45e231a16f",
+        "basis": "Keep the 184.5 m playing surface between the GEDTM30 estimates of 183.5 m in the field and 185 m around the terraces. Both source grids cut unevenly through the pitch."
+      },
+      {
+        "name": "Iqbal Stadium, pavilion",
+        "elevation": 184.5,
+        "gradeHash": "sha256:640f9a8b86d6a512dbd807a90576e546ab19538a901f362c833f717c245baf1d",
+        "basis": "Keep the 184.5 m playing surface between the GEDTM30 estimates of 183.5 m in the field and 185 m around the terraces. Both source grids cut unevenly through the pitch."
+      }
+    ],
+    "footprintWays": [],
+    "footprintRelations": [],
+    "mappedControls": [
+      "way/883351701"
+    ],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 562,
+    "ungraded": {
+      "base": 184.5,
+      "baseR": 184.5,
+      "structure": 184.5,
+      "modelMin": 183.5,
+      "modelMax": 235.89999389648438,
+      "planetGaps": [
+        -2.431190848350525,
+        -0.27412659013634766,
+        5.461274360906145
+      ],
+      "regionalGaps": [
+        -2.6362227951394743,
+        -0.3308441057656637,
+        4.950303080231151
+      ],
+      "baseVertices": 4323,
+      "footings": [
+        -2.431190848350525,
+        -0.5196639750199665,
+        3.9412523916857936
+      ],
+      "highestPoint": [
+        -59.816314697265625,
+        -27.892807006835938
+      ],
+      "mappedParts": 0,
+      "nearby": 301
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.77,
-      "gapP95": 2.13,
-      "gapMax": 4.49,
-      "zeroMin": -1.43,
-      "zeroP50": 0.23,
-      "zeroMax": 4.51,
-      "floatingRimShare": 0.15
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 184.5,
-      "groundAtAnchor": 182.05,
-      "gapP50": -1.29,
-      "gapMax": 3.74,
-      "zeroMin": -1.66,
-      "zeroP50": -0.29,
-      "zeroMax": 4.11,
-      "floatingRimShare": 0.12
+    "graded": {
+      "base": 184.5,
+      "baseR": 184.5,
+      "structure": 184.5,
+      "modelMin": 183.5,
+      "modelMax": 235.89999389648438,
+      "planetGaps": [
+        -1.1286357623123422,
+        -0.30001187324523926,
+        0.05998873710632324
+      ],
+      "regionalGaps": [
+        -1.1334419482936937,
+        -0.30001187324523926,
+        0.05998873710632324
+      ],
+      "baseVertices": 4323,
+      "footings": [
+        -1.1286357623123422,
+        -1.0000088214874268,
+        -0.8350076835167783
+      ],
+      "highestPoint": [
+        0,
+        -72.60000610351562
+      ],
+      "mappedParts": 0,
+      "nearby": 301
     }
   },
-  "notes": "Needs a site grade at 184.5 m, about 1 m uncertain. The model stands on way 883351701 with its middle 4 m southeast of the mapped circle, as the satellite images show; no building or road lies inside. The open terrain is plainly wrong: it varies between 178.8 and 188.0 m on a level field, so parts of the field are covered and others hang free. Bare-earth data gives 183.5 to 185.4 m."
+  "fixtureHash": "sha256:549dbb0431cfbf7cbec509bff904d70b0953da62a4eb82aa0d2186d6219335cb",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23036-13367",
+      "hash": "sha256:5d6bccdee883e10e7c043ea8658bc118ef04dd142b0c33358f77a5ea6d2a15dd"
+    },
+    {
+      "path": "world-13-5759-3341",
+      "hash": "sha256:d806826a3fc59fd5217ee2c3c98c466d7a01067a23928ab06e0d5a12aa341132"
+    },
+    {
+      "path": "terrarium-14-11518-6683",
+      "hash": "sha256:a3aa5f81af814e91e0e94c1eee8dd77e65d227b89372968c8be385572dc1d020"
+    },
+    {
+      "path": "osm-883351701.json",
+      "hash": "sha256:64ec9a2b02bfca903109273385bf769dcdf503321303bc7b73fc47f94ec51e4a"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:cc2c714da767abacb0246e215eb5a1ef502c9e08c74f36ea02902a1233095057",
+      "camera": {
+        "eye": [
+          -150,
+          337.5,
+          190
+        ],
+        "look": [
+          0,
+          195.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:d5fda48694b0f302bdbd942602a6f4eaa4914aa44cfd7370a16864eef07af3c8",
+      "camera": {
+        "eye": [
+          0,
+          1234.5,
+          0
+        ],
+        "look": [
+          0,
+          184.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d522c42a99f40937fc7dbfde29eca95afb27b013396fa846054898a0f312095f",
+      "camera": {
+        "eye": [
+          -150,
+          337.5,
+          190
+        ],
+        "look": [
+          0,
+          195.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e87680c5c854a1f02c4e16a1459a8f454a47b038762df5f5072230f07bd0d788",
+      "camera": {
+        "eye": [
+          150,
+          337.5,
+          -190
+        ],
+        "look": [
+          0,
+          195.5,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:075455fd0b8fe152b57e727f72385f41275ba55d6ed7b3dd8c6aa08a74e688a5",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:2d25780e1577681b508db62b83e41fa7756c51c7f6acb9bee26660e458793008",
+          "camera": {
+            "eye": [
+              -150,
+              337.5,
+              190
+            ],
+            "look": [
+              0,
+              195.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:bec8efe11a08758d723aaca5b7d146edac8277fd7bfffa121aaf8056355abd86",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:b178852722ff2dd72be3073d712499ac58429fab235c2a36bdf9f9435ecf8baa",
+          "camera": {
+            "eye": [
+              -150,
+              337.5,
+              190
+            ],
+            "look": [
+              0,
+              195.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:45ce7c7d9fd5afe35193c6beed723b05aa9280f7f5bacdba896020eb2684fa28",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:d522c42a99f40937fc7dbfde29eca95afb27b013396fa846054898a0f312095f",
+          "camera": {
+            "eye": [
+              -150,
+              337.5,
+              190
+            ],
+            "look": [
+              0,
+              195.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:45ce7c7d9fd5afe35193c6beed723b05aa9280f7f5bacdba896020eb2684fa28",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:d522c42a99f40937fc7dbfde29eca95afb27b013396fa846054898a0f312095f",
+          "camera": {
+            "eye": [
+              -150,
+              337.5,
+              190
+            ],
+            "look": [
+              0,
+              195.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Way 883351701 v3 gives the ring, with the four metre southeast offset and north to south pitch from the Sentinel-2 observations in the bundle. Four strips at 184.5 m clear the eastern half of the field formerly buried in the open terrain. Both grids carry the wall and light bases. The pools to the west and the houses to the east remain clear. Allow about one metre of uncertainty."
 }

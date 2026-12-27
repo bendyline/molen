@@ -15,7 +15,7 @@
     "Low stone public podium on the Marina Bay approach"
   ],
   "sourceFacts": {
-    "heightMeters": 39.49,
+    "heightMeters": 35,
     "heightEstimated": true,
     "theatreMaximumSeats": 1950,
     "concertSeats": 1600,
@@ -24,20 +24,20 @@
   },
   "actualBounds": {
     "min": [
-      -109.75,
+      -96.375,
       0,
-      -76.5999984741211
+      -84.60499572753906
     ],
     "max": [
-      101.75,
-      39.58555221557617,
-      60.2599983215332
+      99.00421142578125,
+      35.032230377197266,
+      90.06543731689453
     ]
   },
   "size": [
-    211.5,
-    39.58555221557617,
-    136.8599967956543
+    195.37921142578125,
+    35.032230377197266,
+    174.6704330444336
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -69,15 +69,19 @@
     }
   ],
   "referencePages": [
-    "https://www.dpa.com.sg/projects/esplanade-theatres-on-the-bay/",
     "https://www.tylin.com/work/projects/esplanade-theatres-bay",
     "https://www.esplanade.com/visit/venues-and-spaces/venues/theatre",
     "https://sleb.sg/Building/BuildingDetail?BuildID=1064",
     "https://assets.egazette.gov.sg/2025/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/108.pdf#page=6",
-    "https://mapcarta.com/26248630",
-    "https://mapcarta.com/W256163011",
-    "https://mapcarta.com/W256163012",
-    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/25837/16266.png"
+    "https://www.openstreetmap.org/way/97582570",
+    "https://www.openstreetmap.org/way/256163011",
+    "https://www.openstreetmap.org/way/256163012",
+    "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "https://commons.wikimedia.org/wiki/File:Esplanade_Theatres_on_the_Bay_Singapore.jpg",
+    "https://commons.wikimedia.org/wiki/File:Esplanade_–_Theatres_on_the_Bay._Singapore_(12943310675).jpg",
+    "https://commons.wikimedia.org/wiki/File:Esplanade_-_Theatres_on_the_Bay,_Singapore.jpg",
+    "https://commons.wikimedia.org/wiki/File:Esplanade_Theatres_on_the_Bay.jpg",
+    "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Esplanade_-_Theatres_on_the_Bay_--_2019_--_4731.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -87,8 +91,8 @@
     ],
     "heading": 1.166,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/26248630",
-    "note": "Separate named Concert Hall and Theatre roof ways give a measured southwest-to-northeast pair axis. +X follows it toward the Theatre and +Z signs the bay-side frontage."
+    "source": "https://www.openstreetmap.org/way/97582570",
+    "note": "The Concert Hall is southwest of the Theatre. Local +X joins their mapped centers. Local +Z faces the bay. The low wing wraps part of a circular terrace. Use an estimated entrance plaza level beside the small mapped fountain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -241,9 +245,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Podium geometry, exact dome profiles and shade count are simplified.",
-    "Main building complex only. Nearby outdoor venues, the adjacent Singtel Waterfront Theatre and all shoreline paving outside the local platform are separate.",
-    "Native shape integration and datum review remain open. Retained native DEM samples differ across the building seats."
+    "The two mapped outlines guide the angled halls. The curves, frame spacing, 10.8 m terrace deck beneath the sloping glass and shade count are simplified.",
+    "The Esplanade Mall wing uses a repeated stone and glass treatment. Nearby outdoor venues, the adjacent Singtel Waterfront Theatre and promenade are separate.",
+    "The common grade estimates the approach level near the small fountain. Exact shore slopes and entrance heights remain approximate."
   ],
   "qaCameras": [
     {
@@ -291,14 +295,14 @@
     {
       "name": "waterfront-podium",
       "position": [
-        -52,
+        -124,
         7,
-        88
+        10
       ],
       "lookAt": [
-        -18,
+        -84,
         12,
-        13
+        -37
       ],
       "fov": 62
     }
@@ -307,10 +311,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 19706,
-    "vertices": 58132,
+    "triangles": 34382,
+    "vertices": 94670,
     "materials": 5,
-    "bytes": 2332468,
-    "sha256": "sha256:006fb2bedc9ea9ba63aa976d28c39c70ab22b8f6bea47d47bba28b8a6f454a97"
+    "bytes": 3823972,
+    "sha256": "sha256:e294e2b157a583d2d37f37de774cf510aa5dc36528587ec5d14ec44288765e3a"
   }
 }

@@ -8,7 +8,8 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:0b19538f0291844bc50163eee3dedfa4a59ac9cb13ce936b5aaf65b90963ec7a",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:7d5cd817f7a0e4ecab5607e068e2aefc2bff069b180e32f3548fd2c95df3f6ff",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_rosette_screen": {
       "path": "materials/metal_rosette_screen.matgraph.json",
@@ -30,47 +31,76 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:0cd54aff5e1d6ff7029b2f87f126a54aa48864a1fe2bdea77706f8a037b1b74e",
+      "hash": "sha256:631fbad3e0694e8a3aaa718b8acb9055eaca094d3f12741cc60bf411a7153a52",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -86,47 +116,76 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:199f975f50990df2389cad0d83d48349883055458cba2d3d5cd9a46d92f6cdd6",
+      "hash": "sha256:fc658ef0e6113d680c459d1db538b7a7e30ef7fb312a7425753ec9f05d3d8c00",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -142,47 +201,76 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:024a9e4e40e941234484ab2e69721472af9691d897db06055ac3b4c4dc43b747",
+      "hash": "sha256:1e4c44e10e60e8170d84de05af5ef3746efdc2674ab349a6302859de062856bc",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -198,47 +286,76 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:78961bc88e300fafd179a0048f0ceec7f35f11934eb9f1776d4b34bce8b437bc",
+      "hash": "sha256:b245524014350b15b3297d66f1fffd970f0349b70435e506817dfc67d54fcc9a",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -254,7 +371,7 @@
     },
     {
       "path": "shots/shared/aerial-from-south-west.png",
-      "hash": "sha256:681ee0df394024339c06002ed19bc3611e7ba54ec28d4b2febecfc29e9751148",
+      "hash": "sha256:dbaa2817f12955883bd5d95b0a237e48221bff4d7c1b7df84d262e71b4d7afe6",
       "camera": {
         "name": "aerial-from-south-west",
         "position": [
@@ -271,40 +388,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -320,7 +466,7 @@
     },
     {
       "path": "shots/shared/street-front-from-south.png",
-      "hash": "sha256:f49f6b3fcb942705dcbdb7fe2d42f34db8adc3a308f22e0eeac5cb1ec7418e17",
+      "hash": "sha256:35cf83978fa8ba40b67cf7e2ae17c27ead7ecf6f5004aba861ea9aecf04fef34",
       "camera": {
         "name": "street-front-from-south",
         "position": [
@@ -337,40 +483,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -386,7 +561,7 @@
     },
     {
       "path": "shots/shared/west-side-and-corner.png",
-      "hash": "sha256:b5e8d374d91988b29dfc2368fb6b2c3deff1994fabe3c33d2f04ff6f3dc33a36",
+      "hash": "sha256:61399e401d131fee039e1aee29e83bfe1b697c0c97e5001ad4fff9fb09304150",
       "camera": {
         "name": "west-side-and-corner",
         "position": [
@@ -403,40 +578,69 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -452,7 +656,7 @@
     },
     {
       "path": "shots/shared/lane-at-north-east-corner.png",
-      "hash": "sha256:a94130e9092ef1784b6bef46044b03ad2c0a89be34482ce5b8320cb6909c7ad7",
+      "hash": "sha256:c8c044c3eb7327d2cbdda10f3b4e2acffc14b9c8fbc39f85a70fd6ddbf9e9744",
       "camera": {
         "name": "lane-at-north-east-corner",
         "position": [
@@ -469,40 +673,154 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.tashkent_city_congress_center",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
         "position": [
+          -128.48496009688824,
           0,
-          0,
-          0
+          -125.27878465410322
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 6746,
         "bounds": {
           "min": [
-            -62.315330504789,
-            -3.7952272722863487,
-            -80.12000274658203
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
           ],
           "max": [
-            60.71533203066791,
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
             20.055226785912446,
-            89.4780502319336
+            89.5073279299025
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "2445c79d-26e6-42fb-a371-9cd0374764ea",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "82344c16-686b-4ad6-87c1-e97e4933fdf5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5c6fc471-371e-4547-8545-59a47158c688",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2be31fa0-5835-49bf-a966-c28513e89b75"
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
         },
         "loads": [
           "molen.worldgen.structure.tashkent_city_congress_center"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_rosette_screen": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 6748
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:abd482b6ca9bbed9d7b665b9320637a4afd264aa6b420d824f1f0338b1b9f642",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.tashkent_city_congress_center",
+        "mode": "geographic-flat-terrain",
+        "placementId": "tashkent.city.congress.center",
+        "position": [
+          -128.48496009688824,
+          0,
+          -125.27878465410322
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 6746,
+        "bounds": {
+          "min": [
+            -67.18786002974957,
+            -3.795227289199829,
+            -84.07521333452314
+          ],
+          "max": [
+            66.2164406599477,
+            20.055227279663086,
+            89.50733289960772
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -67.1878616173873,
+            -3.7952272722863487,
+            -84.07521334867427
+          ],
+          "max": [
+            66.21644579998639,
+            20.055226785912446,
+            89.5073279299025
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_rosette_screen": "6484a326-a3c7-445a-905d-e75c59c2b8f8",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a11a786d-7861-476e-a8fa-9793bd12204a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7cd019bb-68c8-49b6-8418-7f508cba9bc5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b47f4f98-02d5-41f3-b4a8-92812e9d230f"
+        },
+        "loads": [
+          "molen.worldgen.structure.tashkent_city_congress_center"
+        ],
+        "selectionBounds": [
+          69.24744335239848,
+          41.31171570076636,
+          69.25050504760152,
+          41.31401538875604
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "tashkent.city.congress.center",
+            "coordinate": [
+              69.248084,
+              41.312755
+            ],
+            "height": -1
+          }
+        ],
+        "visibleStructures": [
+          "tashkent.city.congress.center"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,

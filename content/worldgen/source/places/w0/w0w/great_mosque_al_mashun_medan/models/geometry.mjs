@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
@@ -21,29 +22,25 @@ export const surfaces = {
 };
 const white = [0.83, 0.8, 0.69],
   stone = [0.68, 0.64, 0.55],
-  charcoal = [0.175, 0.17, 0.195],
+  charcoal = [0.065, 0.062, 0.077],
   light = [0.75, 0.72, 0.63];
-const green = [0.2, 0.34, 0.237],
-  recess = [0.155, 0.185, 0.163],
+const green = [0.207, 0.31, 0.274],
+  recess = [0.043, 0.046, 0.04],
   gilt = [0.65, 0.55, 0.31];
 
-function turn(out, quarter) {
-  const p = ([x, y, z]) =>
-    quarter === 0
-      ? [x, y, z]
-      : quarter === 1
-        ? [z, y, -x]
-        : quarter === 2
-          ? [-x, y, -z]
-          : [-z, y, x];
+function frame(out, heading, x = 0, z = 0) {
+  const c = Math.cos(heading),
+    s = Math.sin(heading);
+  const rotate = ([u, y, v]) => [u * c + v * s, y, v * c - u * s];
+  const map = ([u, y, v]) => [x + u * c + v * s, y, z + v * c - u * s];
+  const method = (name) => (slot, ref, points, n, uv, tint) =>
+    out[name](slot, ref, points.map(map), rotate(n), uv, tint);
   return {
-    addQuad: (slot, ref, points, n, uv, color) =>
-      out.addQuad(slot, ref, points.map(p), p(n), uv, color),
-    addTriangle: (slot, ref, points, n, uv, color) =>
-      out.addTriangle(slot, ref, points.map(p), p(n), uv, color),
+    addQuad: method('addQuad'),
+    addTriangle: method('addTriangle'),
+    addConvexPolygon: method('addConvexPolygon'),
   };
 }
-
 function dome(out, x, z, y, rise, radius, detail) {
   const sides = detail > 1 ? 24 : 8;
   const layers = [
@@ -102,56 +99,67 @@ function horseshoe(out, center, y0, y1, width, depth, detail) {
   }
 }
 
-function mosque(out, detail) {
-  const oct = Array.from({ length: 8 }, (_, i) => {
-    const a = (Math.PI * (i + 0.5)) / 4;
-    return [14.66 * Math.cos(a), 14.66 * Math.sin(a)];
-  });
-  prism(out, 'footing', oct, 0, 0.71, stone);
-  prism(out, 'wall', oct, 0.71, 9.73, white);
-  prism(
-    out,
-    'trim',
-    oct.map(([x, z]) => [x * 1.035, z * 1.035]),
-    9.64,
-    10.03,
-    green,
-  );
-  prism(
-    out,
-    'wall',
-    oct.map(([x, z]) => [x * 0.76, z * 0.76]),
-    10.03,
-    11.57,
-    light,
-  );
-  dome(out, 0, 0, 11.57, 9.2, 8.05, detail);
+// Opposite entrance towers of way 60840262 give the center and the diagonals
+// of the prayer hall. The map point lies southwest of the center.
+function mosque(output, detail) {
+  const out = frame(output, 0, 4.12, 4.43);
+  const oct = (r) =>
+    Array.from({ length: 8 }, (_, i) => {
+      const a = ((i + 0.5) * Math.PI) / 4;
+      return [r * Math.cos(a), r * Math.sin(a)];
+    });
+  prism(out, 'footing', oct(16.3), 0, 1.32, stone);
+  prism(out, 'wall', oct(16.05), 1.29, 10.05, white);
+  prism(out, 'trim', oct(16.35), 9.85, 10.37, green);
+  prism(out, 'wall', oct(12.7), 10.3, 12.95, light);
+  dome(out, 0, 0, 12.91, 9.2, 10.6, detail);
   for (let side = 0; side < 4; side++) {
-    const wing = turn(out, side);
-    box(wing, 'footing', [-5.92, 0, 12.9], [5.92, 0.58, 20.31], stone);
-    box(wing, 'wall', [-5.42, 0.58, 12.7], [5.42, 8.16, 19.5], white);
-    box(wing, 'trim', [-5.65, 7.65, 12.94], [5.65, 8.33, 19.74], green);
-    horseshoe(wing, 0, 1.02, 6.8, 2.12, 19.512, detail);
-    for (const x of [-4.08, 4.08]) {
-      horseshoe(wing, x, 2.23, 5.27, 0.66, 19.519, detail);
-      box(wing, 'wall', [x - 0.11, 0.56, 19.52], [x + 0.11, 7.62, 19.83], light);
+    const wing = frame(out, (side * Math.PI) / 2);
+    const shape = [
+      [-5.28, 13.9],
+      [5.28, 13.9],
+      [5.28, 21.37],
+      [2.95, 23.54],
+      [-2.95, 23.54],
+      [-5.28, 21.37],
+    ];
+    prism(wing, 'wall', shape, 0, 14.06, white);
+    dome(wing, 0, 19.04, 14.0, 4.95, 4.77, detail);
+    if (!detail) continue;
+    const scaled = (k) => shape.map(([x, z]) => [x * k, 19 + (z - 19) * k]);
+    prism(wing, 'footing', scaled(1.03), 0, 1.23, stone);
+    prism(wing, 'trim', scaled(1.04), 13.43, 13.72, light);
+    horseshoe(wing, 0, 1.26, 8.28, 1.66, 23.57, detail);
+    box(wing, 'trim', [-2, 9.74, 23.555], [2, 11.81, 23.61], green);
+    for (const x of [-2.46, 2.46])
+      box(wing, 'wall', [x - 0.14, 1.18, 23.51], [x + 0.14, 13.6, 23.71], light);
+    for (let i = 0; i < (detail > 1 ? 7 : 3); i++) {
+      const t = i / (detail > 1 ? 7 : 3);
+      box(
+        wing,
+        'footing',
+        [-1.85, 0, 23.49],
+        [1.85, 1.29 * (t + 1 / (detail > 1 ? 7 : 3)), 26.28 - 2.65 * t],
+        stone,
+      );
     }
-    if (detail) {
-      for (const x of [-5.12, -2.81, 2.81, 5.12])
-        box(wing, 'trim', [x - 0.14, 0.91, 19.54], [x + 0.14, 7.28, 19.66], green);
-      for (let i = 0; i < 4; i++)
-        box(
-          wing,
-          'footing',
-          [-2.8 + i * 0.1, 0, 19.52],
-          [2.8 - i * 0.1, 0.16 + i * 0.15, 21.54 - i * 0.46],
-          stone,
-        );
+    const sideWall = frame(out, ((side + 0.5) * Math.PI) / 2);
+    for (let i = -3; i <= 3; i++) {
+      const x = i * 1.64;
+      horseshoe(sideWall, x, 2.51, 7.56, 0.62, 14.875, detail);
+      if (detail > 1) {
+        box(sideWall, 'trim', [x - 0.72, 7.95, 14.813], [x + 0.72, 9.29, 14.91], green);
+        box(sideWall, 'wall', [x - 0.83, 2.29, 14.82], [x - 0.73, 7.81, 14.97], light);
+      }
     }
-    const a = side * Math.PI * 0.5,
-      dx = 15.68 * Math.sin(a),
-      dz = 15.68 * Math.cos(a);
-    dome(out, dx, dz, 8.17, 4.89, 3.54, detail);
+    if (detail > 1) {
+      for (const x of [-5.28, 5.28])
+        for (const z of [15.2, 17.7, 20.2]) {
+          box(wing, 'trim', [x - 0.05, 3.11, z - 0.74], [x + 0.05, 9.74, z + 0.74], green);
+        }
+      for (let i = -3; i <= 3; i++)
+        box(wing, 'wall', [i * 0.79 - 0.14, 14.03, 23.21], [i * 0.79 + 0.14, 14.84, 23.57], light);
+    }
   }
   const tx = 25.1,
     tz = 10.12;
@@ -172,6 +180,6 @@ function mosque(out, detail) {
   dome(out, tx, tz, 24.08, 3.24, 1.05, detail);
 }
 
-export const buildSkyline = (out) => mosque(out, 0);
-export const buildDistrict = (out) => mosque(out, 1);
-export const buildMaster = (out) => mosque(out, 2);
+export const buildSkyline = outward((out) => mosque(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => mosque(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => mosque(out, 2), { maxTriangles: 16000 });

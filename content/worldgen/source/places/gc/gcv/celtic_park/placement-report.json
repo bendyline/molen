@@ -4,7 +4,7 @@
   "inputHash": "sha256:fd840bfa21a474443df6ecb0b89985a820409f68348ce17bb5363b5a30d68189",
   "sourceHash": "sha256:02a257075ef56eda22f427c87935ef0986b49e2e701d51780af3652f39b53ada",
   "runtimeHash": "sha256:33964c4985f21fa5dbd94d4d81aaf2be4891f89e7e7129f80addf4e2fa9ce39f",
-  "placementHash": "sha256:c7510a7989f01b14de558857982da9022a9eca1278c4b8dc5bd526fdecb8e7da",
+  "placementHash": "sha256:38b139514e815da55b8822df050f5e5b6a9a9813081a23291b4ed29443a5c51e",
   "reviewedOn": "2026-12-26",
   "reviewedBy": "Codex",
   "status": "passed",
@@ -259,15 +259,15 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -4.2073354,
-      55.8486943,
-      -4.2034946,
-      55.8507956
+      -4.207401094,
+      55.848672392,
+      -4.20348237,
+      55.850819359
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/193158442",
-    "note": "The origin is the middle of the pitch and +X runs along it to the Jock Stein Stand. The model replaces all the mapped stands and corners. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The origin is the middle of the pitch and +X runs along it to the Jock Stein Stand. The model replaces all the mapped stands and corners. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Selection bounds include the outermost vertices at all four detail levels with a 2 m margin. The building mask is unchanged."
   },
   "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
   "capture": {
@@ -276,7 +276,7 @@
       "inspectedFrames": [
         {
           "path": "shots/shared/placement.png",
-          "hash": "sha256:1cc0ee6b015b2754fde5f6a8aa94f23ccd1efc774cc3b958ee20924b3aa5e7fd",
+          "hash": "sha256:a1cc9926552504cb6bbf57b6438e8019b2d88eaeddf8609b7ed8ff5b9451fc01",
           "camera": {
             "name": "placement",
             "placement": true

@@ -1,9 +1,5 @@
 # Kyiv Polytechnic Institute Main Building geometry review
 
-The historic brick frontage is divided into a central block and twin hipped tower masses with lower connecting bays. Pale arched trim, horizontal string courses and the varied roofline follow photographs of public-facing Building No. 1.
+The main block, twin turrets, north ranges and rear projections follow the OSM exterior and courtyard. The photographs guide the proportions of the hipped roofs, gables, window bays and spires. The raised base carries through the lower ground at the east end.
 
-The silhouette and front tower spacing read at skyline distance. Street and close-up frames resolved the arches, warm brick and pale lintels, while the district reverse frame showed the simplified, continuous rear envelope.
-
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:68ff1b87bd6c0ec3af29c2ca990db9f1ad64709c376a7c2fa76375fb4f31ea65`.
-
-The proposed placement remains a draft. Locate the actual midpoint and full historic building footprint from a survey of the university's Building No. 1. The campus map and documented eastern photo viewpoint locate the building approximately. Verify the azimuth, rear wing boundaries and grounds across the approaches in the native Earth view.
+The mean of the two octagonal tower centres sets the origin. The long wall of relation 189398 and the park path establish the axis. The central gate and paired projecting gables open north-northeast. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.

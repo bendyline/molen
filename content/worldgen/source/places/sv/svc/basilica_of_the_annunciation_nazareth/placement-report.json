@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.basilica_of_the_annunciation_nazareth",
   "inputHash": "sha256:ccecc0b97b0be6ecf768e9d1f9d8dbe1ae519392d3bc9ada28a331bdaec80974",
+  "sourceHash": "sha256:0778160383b6b410544336f7022020f0d4b88ca6360b0545b4a5925a57ca5ec0",
+  "runtimeHash": "sha256:c2353c1c91683784fc74f3b5bdc38d3d864c366d1e81ee36ae51375cb0a8ab2f",
   "placementHash": "sha256:5fd63cd27cce40bf51af1555221e179795f91443344a79534b8f2350bfe5c63a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "basilica.of.the.annunciation.nazareth",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "basilica.of.the.annunciation.nazareth",
     "title": "Basilica of the Annunciation, Nazareth",
@@ -241,5 +249,223 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The origin lies under the dome, +Z runs west out of the main front. Y = 0 is the lower court at 345.5 m; the terrace on the north is 6.5 m higher. Both are shaped by an elevation grid in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "basilica.of.the.annunciation.nazareth",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -104.10001,
+    "siteGrades": [
+      {
+        "name": "basilica-annunciation-nazareth",
+        "elevation": 345.5,
+        "gradeHash": "sha256:d17702f26f1c0a76191bbf48aecec75b4d53d168a8214de02222e2c4cfb928ed",
+        "basis": "The hill falls evenly through the site in the elevation model, from 355 m north of the church to 344 m south of it. In fact the church stands between two level courts: the terrace on the north at 352 m and the lower court on the west and south at 345.5 m, 6.5 m apart by photographs."
+      }
+    ],
+    "footprintWays": [
+      "way/97417380",
+      "way/741068388",
+      "way/741068387",
+      "way/470192465"
+    ],
+    "footprintRelations": [],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 308,
+    "graded": {
+      "base": 345.5,
+      "baseR": 345.5,
+      "structure": 345.5,
+      "modelMin": 339.5,
+      "modelMax": 402.5,
+      "planetGaps": [
+        -12.356893958280807,
+        -0.8000397682189941,
+        0.01993703842163086
+      ],
+      "regionalGaps": [
+        -12.356893958280807,
+        -0.8000397682189941,
+        0.01993703842163086
+      ],
+      "baseVertices": 703,
+      "footings": [
+        -12.356893958280807,
+        -6.000051975250244,
+        -6.000051975250244
+      ],
+      "highestPoint": [
+        -35.085044860839844,
+        -15.3988037109375
+      ],
+      "mappedParts": 4,
+      "nearby": 133
+    }
+  },
+  "fixtureHash": "sha256:8869755fab13c11c1b95f8ac938498be1041350633cceb82f260046442592eae",
+  "sourceTiles": [
+    {
+      "path": "hd-15-19596-13231",
+      "hash": "sha256:6af4391e43e1d552a0e667201398d52eb005e9f1f875e07a32aa348b5e41e652"
+    },
+    {
+      "path": "hd-15-19597-13231",
+      "hash": "sha256:ed78a80901ce395847100273881346dd2e0f51daa5b461949980f401d19d0e99"
+    },
+    {
+      "path": "world-13-4899-3307",
+      "hash": "sha256:015701e0a7d5736f0e01d0b0431bb96bd3c2301b56e3c21cbc1fa1bcbb3eb6d5"
+    },
+    {
+      "path": "terrarium-14-9798-6615",
+      "hash": "sha256:74a51116a4db8a54c6b60628e8316d3cde6d5676e0b14f930861bf5b761e6795"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:2dcc9f72fa46577f84b28a29049be1c5eb7bf78d120797092aea617a61264693",
+      "camera": {
+        "eye": [
+          0,
+          1395.5,
+          0
+        ],
+        "look": [
+          0,
+          345.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:b341d9adedebc4ce9466dade89d04ca8d4ef76bd9f1030b835e783b814dea620",
+      "camera": {
+        "eye": [
+          -110,
+          404.5,
+          92
+        ],
+        "look": [
+          0,
+          366.5,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:d2ba3f6061746c3d6592c89a0561027528a2b2d70c11e55b11881730517b9475",
+      "camera": {
+        "eye": [
+          110,
+          404.5,
+          -92
+        ],
+        "look": [
+          0,
+          366.5,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:07e434181b850aae395bf1f6958863369326e9a49e0a5abaaaae62aa42fceb4a",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:7363106c5c511fb921a735bf3cec5693c30b3ad8aecbeaa5f57144ca2a4b0b7e",
+          "camera": {
+            "eye": [
+              -110,
+              404.5,
+              92
+            ],
+            "look": [
+              0,
+              366.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:70a32b1b84b8aad4c213e8184c672270a4aa98b8bdcf37ae382a150e3e9b6f87",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:806b8ca35fde912f4ed95861c65341ec899a6b3d6b5501deccddb3ae81392c4e",
+          "camera": {
+            "eye": [
+              -110,
+              404.5,
+              92
+            ],
+            "look": [
+              0,
+              366.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:89563e452f580ec1c3b0e68adeb330b6520ff34daa492d42f815108034fe5d73",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:b665c70e7f1bc7e92228917c98138bc31869bb543b9bdccc6b238adbd1d82ec9",
+          "camera": {
+            "eye": [
+              -110,
+              404.5,
+              92
+            ],
+            "look": [
+              0,
+              366.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:88f77cfc8e59e20d1ca172eb2dcce8d33fe115d79fed152f2956fd2971426aad",
+      "fixtureHash": "sha256:31c36643a48835b369438a6e80a4651b54667e962390829d943668d1029fb01b",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:1a8ccd2f70adb61d66aed5075b5f5b09f7340bc88401e5f43ce72ac9afd32500",
+          "camera": {
+            "eye": [
+              -110,
+              404.5,
+              92
+            ],
+            "look": [
+              0,
+              366.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The dome lies over the eastern half of the nave. The gable opens west and the covered walk reaches the higher northern court. The existing grid follows the 6.5 m rise without swallowing the west doorways or exposing the foundations. The southern arcade and the neighbouring blocks remain distinct in plan."
 }

@@ -1,0 +1,286 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.maimun_palace_medan",
+  "inputHash": "sha256:bd721c395ca021cb309c94518f761af6f63229ae158514971125354374554ac4",
+  "sourceHash": "sha256:d2f550da1aaf5838209476c5d3a7e0cba8fb3d50d7f38b99321247f2a315b8ac",
+  "runtimeHash": "sha256:3589f77c3ac22e8806ab4bc4469880b8c7723b28950788221fa629b279dd475e",
+  "placementHash": "sha256:f5c54b01ecf3b34232188ab3068a37e74e358882267f01064a88b93ebd9e122d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "maimun.palace.medan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "maimun.palace.medan",
+    "title": "Maimun Palace",
+    "asset": "molen.worldgen.structure.maimun_palace_medan",
+    "anchor": [
+      98.68383,
+      3.57524
+    ],
+    "heading": 1.7758,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/289494045",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q1674833",
+      "featureIds": [
+        "way/289494045"
+      ],
+      "names": [
+        "Maimun Palace"
+      ],
+      "scope": "Fit the raised central stairs to the east forecourt of the historic palace way. The footprint follows the 74 m mapped frontage and published 75.5 m width. No HD duplicate is present."
+    },
+    "note": "Fit the raised central stairs to the east forecourt of the historic palace way. The footprint follows the 74 m mapped frontage and published 75.5 m width. No HD duplicate is present.",
+    "elevation": 27.8,
+    "minLevel": 15
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the unmodified terrain with the new grade on the same revised model. The lowest and highest runtime vertices have small symmetric rounding offsets from mesh quantization. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/289494045",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "OSM way nodes and named feature tags from the public API. Fit the raised central stairs to the east forecourt of the historic palace way. The footprint follows the 74 m mapped frontage and published 75.5 m width. No HD duplicate is present."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d253d589fc06b97e3e78778d2961e0c7105b787b6af90d8d2cc6f4891eed9299",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:a40218787cc157b00644597f9fb5d671c5d84066c699ded13990be977c785240",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:32fe0bef132ec5b0c5dfe604d5bc210a8d42cf29cd1bfd132a918d3a2f86d2bb",
+          "camera": {
+            "eye": [
+              76.3083174498851,
+              69.2114554643631,
+              -75.10686179016909
+            ],
+            "look": [
+              0,
+              36.2114554643631,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:b79d8e8cdb95784a39f9ded354cca304ade0c9211c5c5791b28368f040a7ff2c",
+          "camera": {
+            "eye": [
+              0,
+              1077.8,
+              0
+            ],
+            "look": [
+              0,
+              27.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7903ab81255adcd6dacaed66db5919e9ab9d40655283bcc746f075ffae73fd7e",
+          "camera": {
+            "eye": [
+              76.3083174498851,
+              70.8,
+              -75.10686179016909
+            ],
+            "look": [
+              0,
+              37.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:c894672a377e1e9506c999d2f3e5480084f3624cea84d7b3a6bd8c5c57cb0cdd",
+          "camera": {
+            "eye": [
+              -76.3083174498851,
+              59.8,
+              75.10686179016909
+            ],
+            "look": [
+              0,
+              37.8,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:4bdce40b2568627d0ac5835765451b5aa85b1aab474f7bf0b9043517f7ecdb8f",
+          "camera": {
+            "eye": [
+              45.97703758393449,
+              30.8,
+              -14.666697481214907
+            ],
+            "look": [
+              11.341581328837215,
+              33.8,
+              -4.400969547880454
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:60205f64b7c37d5ca467fc381bd347545676ff462b593cc97fb1bf7835bb5460",
+          "camera": {
+            "eye": [
+              -29.836948229986216,
+              31.8,
+              48.08072919914092
+            ],
+            "look": [
+              -9.955379579677826,
+              31.8,
+              6.155519265223183
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:a7781ac045e489d4c6d0468df5b847bc0cf7db5136d37b2b8ca14590bf883160",
+          "camera": {
+            "eye": [
+              -0.19396772103539117,
+              92.8,
+              -25.494359700200285
+            ],
+            "look": [
+              1.5509789611475198,
+              36.8,
+              -2.365261985928358
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:7470c0ce0896cf7ddc57259d32786f6f3b89c27bfdd1f88b0c6d66806e3e673e",
+          "camera": {
+            "eye": [
+              20.046345862296523,
+              32.8,
+              -46.045021637188825
+            ],
+            "look": [
+              13.057337501972865,
+              35.8,
+              -10.8860432370799
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [],
+    "headingRadians": 1.7758,
+    "base": 27.8,
+    "baseR": 27.8,
+    "structure": 27.801843127237483,
+    "baseVertices": 158,
+    "planetGaps": [
+      0.0018493738042550945,
+      0.0018493738042550945,
+      0.0018493738042550945
+    ],
+    "regionalGaps": [
+      0.0018493738042550945,
+      0.0018493738042550945,
+      0.0018493738042550945
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Maimun Palace, Medan",
+        "hash": "sha256:2f4c55e6a10e2668b3e1edf770b3494f21ae43df7fd2c8d96d5981cfee15b2fa"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6341-4014",
+      "hash": "sha256:bea3ba3ac2815164b3dcc3a50adf9e56569fa7ec31dc2bcfef526733d4709fc2"
+    },
+    {
+      "path": "hd-15-25366-16058",
+      "hash": "sha256:887a473a9b77321b29d06df6c6dff80b428d366ec66582b4e7b265927ebf56ab"
+    },
+    {
+      "path": "14-12683-8029.png",
+      "hash": "sha256:9fe9b14f7141df872052d2d496e8b1cbda3a56fd5d7b40ff4a9f93a184481c77"
+    },
+    {
+      "path": "osm7-289494045.json",
+      "hash": "sha256:027c6729924cad6e5f9afa637372d99d709cf9189e511014bbe32e1a32c03851"
+    },
+    {
+      "path": "prior-maimun_palace_medan-terrain.json",
+      "hash": "sha256:ce6ca56483efba65b0706ee041854f0892a1458f5b6df1f9eeb803e68147a901"
+    },
+    {
+      "path": "vis-maimun_palace_medan-terrain.json",
+      "hash": "sha256:db42995e8b11e74bece9f22264d7c1976a6b075390c0c693de312cadc8f8e91e"
+    },
+    {
+      "path": "vis-maimun_palace_medan.json",
+      "hash": "sha256:3d5a65b4c8412f095d70ca71ac5e68049d8e552dc73d24e4b11d92913bcc892e"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "OSM way 289494045 is tagged as a castle and museum and has no matching extruded building on this tile. The magenta plan traces its raw OSM nodes. Aligning the long wings gives 1.7758 radians, with the central stair projecting into the east forecourt. The northern rear return steps in about 2 m to preserve the small outbuilding where the two map features overlap. No HD buildings were removed. The 27.8 m grade meets the steps and gallery foundations on both grids within 1.9 mm. No other catalog anchor falls within 200 m. No mapped water was present in the sampled square."
+}

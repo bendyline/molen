@@ -2,4 +2,6 @@
 
 Pale multi-storey masonry corner block with a curved street entrance, gridded tall windows, arched top and ground floors, strong continuous cornices and a gabled crown.
 
-Local +Z shows the principal wrapped street frontage and the +X end is the rounded street corner. The building point uses the named commercial way; the exact street bearing and occupied ring remain provisional. Pending native viewer footprint, terrain contact and overlap review.
+The rounded northeast end of way 289694858 matches the pediment at the street corner. Preserve the neighboring shops.
+
+See [the geometry review](geometry-review.md) for the visual comparison and limitations. The evidence records are [qa.json](qa.json) and [placement-report.json](placement-report.json).

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kiyomizu_dera",
-  "inputHash": "sha256:df077c795285bfbaf6b4b0658d4bbef1577bab97def78824d1f5242f0ff49527",
+  "inputHash": "sha256:724a9e5bdefa385befef7b1aa9c51bf951c42f5a1f2fccb7cdba22c9e7b2872f",
+  "sourceHash": "sha256:0b70591fd0dd44ac2cd91526cb1dfc8e293719fbda0fb93b780f9b42d29eeb43",
+  "runtimeHash": "sha256:3b1854ea95411b488983e26e70a5a129fd504501e486538f7d121db7b4ed1dcc",
   "placementHash": "sha256:096e6756d8ca4f22757da93d5301fecaea43663b5eff9c43c19fd51eca19751d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kiyomizu.dera",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kiyomizu.dera",
     "title": "Kiyomizu-dera, Kyoto",
@@ -444,5 +452,229 @@
     "source": "https://www.openstreetmap.org/way/102164590",
     "note": "Fifteen mapped buildings of one precinct on a slope: Y = 0 is the terrace behind the main hall and every building stands at its own height, from 11 m below at the Nio-mon to 1 m above at Okuno-in. The posts of the stage and the terrace wall run on below the graded ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d9aa11905ef5e9e6f7641dd62f230e54e2361d98decb18c5baafd9b39800f277",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2a93ab23d469bd66e3eb665ced9ab7e41cf92b9968658160c87778dfd3849cde",
+          "camera": {
+            "eye": [
+              0,
+              3615.4,
+              0
+            ],
+            "look": [
+              0,
+              134.20000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7968b782b0c5d7a4ce300eba8635d8db8d658d60e47d2b2df3e203d40ccb6eac",
+          "camera": {
+            "eye": [
+              276.48190736712223,
+              340.718,
+              440.3670423665219
+            ],
+            "look": [
+              0,
+              134.20000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:472b33b6ee4f783e58398cbd973a998a56e943e661299ef2b91ebde38fc65b88",
+          "camera": {
+            "eye": [
+              -276.48190736712223,
+              340.718,
+              -440.3670423665219
+            ],
+            "look": [
+              0,
+              134.20000000000002,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:dd67c59f96f62dfce73d7ec020c4dbae707a330fe12e5ed1fe68d3d7ddc4d8e1",
+          "camera": {
+            "eye": [
+              61.37278083049244,
+              125.4,
+              52.73880708863578
+            ],
+            "look": [
+              2.947243118914306,
+              117.4,
+              5.595869726683447
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:ac13cc3770545cd593af15132b06aebfe11400784c307a44a04340966f302065",
+          "camera": {
+            "eye": [
+              15.333448616861858,
+              104.4,
+              56.25731377797964
+            ],
+            "look": [
+              3.5964150449262,
+              114.4,
+              9.542840186476376
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:11bf97f1fa6697962490b3d052cf82e7278096c74a457120669047e156cf0cf9",
+          "camera": {
+            "eye": [
+              -184.65068406936953,
+              111.4,
+              -62.865927756725924
+            ],
+            "look": [
+              -119.44128685686556,
+              119.4,
+              -36.09402989381974
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:4b59aef28a5c6b709969789d1376e5f50f6afb12d5f6226a09e60e183e55362f",
+          "camera": {
+            "eye": [
+              -51.21975508104917,
+              160.4,
+              119.9021963495137
+            ],
+            "look": [
+              -47.64927730272993,
+              111.4,
+              -12.431668131330838
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:b550100dca984b598b69d51b81316858c2da2843a60ab392cd96bc98dd032f9d",
+    "features": [
+      "way 102164590",
+      "way 102164608",
+      "way 102164575",
+      "way 102164638",
+      "way 102164586",
+      "way 102164632",
+      "way 102164640",
+      "way 102164595",
+      "way 102164617",
+      "way 102164614",
+      "way 102164570",
+      "way 102164574",
+      "way 102164636",
+      "way 102164641",
+      "way 340294693",
+      "way 102164583",
+      "way 102164588",
+      "way 102164635"
+    ],
+    "base": 115.4,
+    "baseR": 115.4,
+    "structure": 115.4,
+    "contacts": [
+      {
+        "maxGap": 14.430366191791109,
+        "half": -1,
+        "probes": 3538,
+        "below": 566,
+        "maxEmbed": 7.507228758850033,
+        "minY": 99.3819808959961
+      },
+      {
+        "maxGap": 14.418766870590389,
+        "half": 1,
+        "probes": 731,
+        "below": 637,
+        "maxEmbed": 9.414349650759505,
+        "minY": 97.76428985595703
+      }
+    ],
+    "planetGaps": [
+      -9.414349650759505,
+      2.0042684377553996,
+      14.430366191791109
+    ],
+    "regionalGaps": [
+      -9.414349650759505,
+      2.0042684377553996,
+      14.430366191791109
+    ],
+    "grades": [
+      {
+        "name": "Kiyomizu-dera, Kyoto",
+        "hash": "sha256:67b580d55f978d4f5cdabfd1ee5fdbba6b30c3706af480eb0084763cbb6c19eb"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28743-12979",
+      "hash": "sha256:033ea716bd3d158281595589de34daa259c7e2d1f8449b0b14d04a0b5342785c"
+    },
+    {
+      "path": "hd-15-28743-12980",
+      "hash": "sha256:c66e2e0d4e70b0af666d8ede45d987aa593af5cd7bc9240a8949d283ce2ad164"
+    },
+    {
+      "path": "world-13-7185-3244",
+      "hash": "sha256:3da4b763d24b28b79dc643be8a9a660329255e712183a269f6abd049ba6d6f46"
+    },
+    {
+      "path": "world-13-7185-3245",
+      "hash": "sha256:c062c3817f41ad1840c3b0e8e4698645324011f7285bbc5fac9bf0e0a23bb846"
+    },
+    {
+      "path": "terrarium-14-14371-6489",
+      "hash": "sha256:6556e11cb56eb6689889bc41122bc8af0ba5423f7273bffaef47d21db638cb02"
+    },
+    {
+      "path": "terrarium-14-14371-6490",
+      "hash": "sha256:0d70de89f3fda14922e1ea9db6436cb3a7b2bfff9a54d6c89ab28683f754f059"
+    }
+  ],
+  "notes": "The main terrace and lower approach descend westwards along the mapped precinct. The GSI-derived slope falls beneath the stage. The 14 m gap measured at the lip is an elevated platform over a timber lattice. The supporting posts descend into the hillside. In the standalone view the 513 sample grid includes the local 5 m survey correction."
 }

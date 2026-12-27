@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
@@ -22,20 +23,34 @@ const chalk = [0.81, 0.79, 0.72],
   light = [0.88, 0.84, 0.75],
   grey = [0.55, 0.55, 0.51],
   stone = [0.67, 0.66, 0.6];
-const dark = [0.185, 0.26, 0.274],
+const dark = [0.063, 0.071, 0.063],
   bronze = [0.437, 0.386, 0.26],
   roof = [0.39, 0.39, 0.36];
 
-function outline(steps) {
-  const plan = [
-    [-21, -17],
-    [22, -17],
+// Way 289694858, inset from the contiguous shop row by about half a meter.
+const outline = [
+  [-11.97, -15.72],
+  [18.78, -16.31],
+  [15.11, 8.11],
+  [13.68, 11.79],
+  [11.24, 14.32],
+  [7.77, 16.03],
+  [-11.97, 19.92],
+];
+
+// The upper pediment and balcony follow the rounded northeast corner.
+function cornerFrame(out) {
+  const c = Math.cos(0.8),
+    s = Math.sin(0.8);
+  const point = ([x, y, z]) => [
+    12.48 + c * (x - 2.1) * 0.61 + s * (z - 15.91),
+    y,
+    13.12 - s * (x - 2.1) * 0.61 + c * (z - 15.91),
   ];
-  for (let i = 0; i <= steps; i++) {
-    const a = (i * Math.PI) / (2 * steps);
-    plan.push([11.5 + 10.5 * Math.cos(a), 5.5 + 10.5 * Math.sin(a)]);
-  }
-  return [...plan, [-21, 16]];
+  const normal = ([x, y, z]) => [c * x + s * z, y, c * z - s * x];
+  const map = (method) => (slot, ref, pts, n, uv, tint) =>
+    out[method](slot, ref, pts.map(point), normal(n), uv, tint);
+  return { addQuad: map('addQuad'), addTriangle: map('addTriangle') };
 }
 
 function emit(out, slot, p, n, color) {
@@ -112,12 +127,12 @@ function bay(out, at, t, y0, y1, width, arch, detail, n) {
 }
 
 function store(out, detail) {
-  const plan = outline(detail > 1 ? 14 : detail ? 9 : 6);
+  const plan = outline;
   const grow = (gain) => plan.map(([x, z]) => [x * gain, z * gain]);
-  prism(out, 'base', grow(1.026), 0, 0.83, grey);
+  prism(out, 'base', grow(1.011), 0, 0.83, grey);
   prism(out, 'wall', plan, 0.83, 24.01, chalk);
-  for (const y of [5.69, 10.27, 14.55, 19.06, 23.7]) {
-    prism(out, 'cornice', grow(y > 20 ? 1.04 : 1.014), y, y + (y > 20 ? 0.78 : 0.22), light);
+  for (const y of [5.69, 11.36, 17.51, 23.7]) {
+    prism(out, 'cornice', grow(y > 20 ? 1.016 : 1.014), y, y + (y > 20 ? 0.78 : 0.22), light);
   }
   prism(out, 'roof', grow(0.931), 24.43, 24.92, roof);
   for (let side = 0; side < plan.length; side++) {
@@ -128,24 +143,16 @@ function store(out, detail) {
       uz = (c - z) / length,
       n = [uz, 0, -ux];
     const at = (t, y, o) => [x + ux * t + n[0] * o, y, z + uz * t + n[2] * o];
-    const subdivisions = Math.max(1, Math.round(length / (detail > 1 ? 3.22 : detail ? 4.9 : 6.8)));
+    const subdivisions = Math.max(1, Math.round(length / (detail > 1 ? 3.22 : detail ? 4.0 : 6.8)));
     for (let i = 0; i < subdivisions; i++) {
       const t = (length * (i + 0.5)) / subdivisions,
         width = Math.min((length / subdivisions) * 0.32, 0.87);
-      const floors = detail
-        ? [
-            [1.02, 4.55],
-            [6.7, 9.68],
-            [11.08, 13.99],
-            [15.43, 18.43],
-            [19.83, 22.77],
-          ]
-        : [
-            [1.62, 4.43],
-            [8.1, 10.0],
-            [16, 18.4],
-            [20.05, 22.62],
-          ];
+      const floors = [
+        [1.02, 4.51],
+        [6.59, 10.61],
+        [12.44, 16.77],
+        [18.51, 22.75],
+      ];
       for (const [index, [y0, y1]] of floors.entries())
         bay(
           out,
@@ -175,9 +182,24 @@ function store(out, detail) {
       }
     }
   }
-  const faceZ = 15.91;
+  pediment(cornerFrame(out), detail);
+}
+
+function pediment(out, detail) {
+  const faceZ = 16.15;
+  if (detail) {
+    for (const x of [-4.51, 8.72])
+      box(out, 'cornice', [x - 0.29, 5.61, 15.07], [x + 0.29, 25.98, 16.18], stone);
+    box(out, 'cornice', [-4.92, 17.12, 15.11], [9.13, 17.55, 17.18], light);
+    box(out, 'cornice', [-4.83, 18.22, 16.87], [9.04, 18.35, 17.16], light);
+    for (let i = 0; i <= 20; i++) {
+      const x = -4.73 + i * 0.679;
+      box(out, 'wall', [x - 0.084, 17.53, 16.92], [x + 0.084, 18.25, 17.09], light);
+    }
+  }
   box(out, 'wall', [-5.35, 23.61, 11.93], [9.55, 26.16, faceZ], chalk);
   box(out, 'cornice', [-5.53, 25.93, 11.77], [9.73, 26.38, faceZ + 0.12], light);
+  bay(out, (x, y, o) => [x, y, o + faceZ], 2.1, 24.56, 25.94, 1.8, true, detail, [0, 0, 1]);
   const vertices = [
     [-5.5, 26.31, faceZ + 0.09],
     [9.7, 26.31, faceZ + 0.09],
@@ -225,6 +247,6 @@ function store(out, detail) {
   );
 }
 
-export const buildSkyline = (out) => store(out, 0);
-export const buildDistrict = (out) => store(out, 1);
-export const buildMaster = (out) => store(out, 2);
+export const buildSkyline = outward((out) => store(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => store(out, 2), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => store(out, 2), { maxTriangles: 16000 });

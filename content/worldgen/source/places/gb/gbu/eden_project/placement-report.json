@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.eden_project",
-  "inputHash": "sha256:8da13a367778c9115f96e4724c5df1cc2401bfc5da3cf98b48d0768bbb132640",
-  "placementHash": "sha256:c0f510664c964e3b22f5c751d9819168c07d0669ceea9396c78dbb7d4dd6831f",
+  "inputHash": "sha256:b73bcf802171e2a020f735227262b74c57ce6cb02e598e7ac03c4b05a09ad3d4",
+  "sourceHash": "sha256:3b1443e98c06c4d15a96f338a95f41c54deb16c45e30a2c6fb2c4c311f7647e0",
+  "runtimeHash": "sha256:229727e841ed105a2b62eefe85961beeb445c0323fe1a9e83c50f0a7de93f90f",
+  "placementHash": "sha256:9e16b1782149557b1b86570bb6231bc80dcac7a0a5c5cd714f8caa6bc673da5d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "eden.project",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "eden.project",
     "title": "Eden Project",
@@ -1325,15 +1333,295 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -4.7464076,
+      -4.746682743,
       50.3602559,
-      -4.7411833,
-      50.3631381
+      -4.741179561,
+      50.363309829
     ],
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/8282946",
-    "note": "Origin in the pit in front of the Link, +X east, +Z south. The sphere of each dome comes from its mapped outline at the height of the ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin in the pit in front of the Link, +X east, +Z south. The sphere of each dome comes from its mapped outline at the height of the ground. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Selection bounds include the outermost vertices at all four detail levels with a 2 m margin. The building mask is unchanged."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:d63c5948a8d3bc705d612c1935c67f539210a24dd44a1f9eff271d891d190fd1",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:320b51abd627717f5e7337ea36b28d2135e6419e27c1738f0be10eee9c318430",
+          "camera": {
+            "eye": [
+              0,
+              3545,
+              0
+            ],
+            "look": [
+              0,
+              75.36,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:de9f955893008de94e374a0b48aaa1ffdb7b4a1e7fd37372ea571c3ed4798ec7",
+          "camera": {
+            "eye": [
+              325.1556,
+              408.8646,
+              774.1800000000001
+            ],
+            "look": [
+              0,
+              75.36,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4fc8abdfa82ff7c9966ec640e30b5012fea4c42f661a172affd5486e6756801d",
+          "camera": {
+            "eye": [
+              -325.1556,
+              408.8646,
+              -774.1800000000001
+            ],
+            "look": [
+              0,
+              75.36,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:5e3f604bec9987968f374943168105bfb8b55869e315fe847c1bf6ca4e2d50fa",
+          "camera": {
+            "eye": [
+              -30,
+              120,
+              300
+            ],
+            "look": [
+              30,
+              60,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:4e228c3579c47fbb948261099cb366cd9c949a3a6529b3e4f33fa9850672efb7",
+          "camera": {
+            "eye": [
+              -20,
+              67,
+              90
+            ],
+            "look": [
+              -40,
+              70,
+              -60
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:ad926ee99f8ddf483c3a98e9895f06fe3b1aee0b90d29bc9b514dc2cf1998766",
+          "camera": {
+            "eye": [
+              60,
+              59,
+              170
+            ],
+            "look": [
+              135,
+              59,
+              80
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:6315345e4b76142f4b07a9f51dc94b2707a030d3d96e8726de217755d822c633",
+          "camera": {
+            "eye": [
+              -30,
+              59,
+              50
+            ],
+            "look": [
+              40,
+              50,
+              10
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:21e6f3e2b863b0cfd0e79b764c56ebd9918781d9724e1addcf330e205c93e6d4",
+          "camera": {
+            "eye": [
+              205,
+              71,
+              225
+            ],
+            "look": [
+              219,
+              55,
+              157
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:4112cb29085d089cee67b5e23dd952fde6fa84b84a7a942a22ca37a95ed889af",
+    "features": [
+      "way 8282946",
+      "way 58294796",
+      "way 58893417",
+      "way 974609289",
+      "way 58294766",
+      "way 58294789"
+    ],
+    "base": 45,
+    "baseR": 45,
+    "structure": 45,
+    "contacts": [
+      {
+        "maxGap": -0.7648468964862332,
+        "half": -1,
+        "probes": 648,
+        "below": 648,
+        "maxEmbed": 55.8057303449541,
+        "minY": 40.98915481567383
+      },
+      {
+        "maxGap": -0.49855248108337946,
+        "half": 1,
+        "probes": 1890,
+        "below": 1890,
+        "maxEmbed": 45.47617875309356,
+        "minY": 40.98328399658203
+      }
+    ],
+    "planetGaps": [
+      -55.8057303449541,
+      -5.899971961975098,
+      -0.2951759519055486
+    ],
+    "regionalGaps": [
+      -61.49332422102975,
+      -5.899971961975098,
+      -0.2876524540072296
+    ],
+    "grades": [
+      {
+        "name": "Eden Project, floor of the pit",
+        "hash": "sha256:1cde58d1282bb44e2835f0431b9cf425d43226fbe90f9471b10340cd5a7e3120"
+      },
+      {
+        "name": "Eden Project, front of the Mediterranean Biome",
+        "hash": "sha256:a430fb324e43d466f9720c72a0b83b3fcabdc9419fc8b9ced8e9fb099591459e"
+      },
+      {
+        "name": "Eden Project, west slope",
+        "hash": "sha256:6af6de4888a6ea598d16fbf0d73eb732dcd43b1398f323baebfc97ef270f159d"
+      },
+      {
+        "name": "Eden Project, the Core",
+        "hash": "sha256:76dc14632eba90b7828422b44e560bc84e6066799045e39ff13e1b74ff458880"
+      },
+      {
+        "name": "Eden Project, Rainforest Biome at the Link",
+        "hash": "sha256:752d5c4af8a38f0c4407536c9ee0efa3f8049855e609f9015d634666b50d8437"
+      },
+      {
+        "name": "Eden Project, Mediterranean Biome at the Link",
+        "hash": "sha256:8fc4b31d9e8ee68c51930983f7f240670cf249ebdb69f8fcef3489d34369eb4b"
+      },
+      {
+        "name": "Eden Project, west foot of the stage",
+        "hash": "sha256:fd89fb84f85b7bd427dd7477f9faeeb372d1166b94105e334aebeff1ae1d1898"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-15951-11061",
+      "hash": "sha256:7fc67915728cf32baa0986fe847a48716510df097997569fb12ab084910d457b"
+    },
+    {
+      "path": "hd-15-15951-11062",
+      "hash": "sha256:b9caa38ba09eb8efe5257ce02c4d995dc9ddff30fe4c5d5b5e59eefabb95f1f3"
+    },
+    {
+      "path": "hd-15-15952-11061",
+      "hash": "sha256:19853101fe545fdc5b2786a39fa1a4dd113a0fa7c38c491997d26b3e5fa39dbf"
+    },
+    {
+      "path": "hd-15-15952-11062",
+      "hash": "sha256:c333298a2ac8b6882708ae092c26d1eb976610815c0dfde66260a1e0d4ba7448"
+    },
+    {
+      "path": "world-13-3987-2765",
+      "hash": "sha256:e3076f32df0eeaeadb50e24e464387fedb342570c3a18741f490868b9a95a848"
+    },
+    {
+      "path": "world-13-3988-2765",
+      "hash": "sha256:6c90c629a1adbab43d24335e2efa0a65729550375522366230b1a6d4a8c59916"
+    },
+    {
+      "path": "terrarium-14-7975-5530",
+      "hash": "sha256:ff7d92f340c73f12bf7814daece44046df7044eee5dc61bfe174cafebbc6fe87"
+    },
+    {
+      "path": "terrarium-14-7976-5530",
+      "hash": "sha256:bf4ad2dac1b09b327da4ec8c3fb6c50e0cd29c93a22e396410f7b4570002633e"
+    },
+    {
+      "path": "terrarium-14-7975-5531",
+      "hash": "sha256:e7465a126d18938fd2f9d54e1db3a53b4e767adb01230eb9e71b12ff54c77bd7"
+    },
+    {
+      "path": "terrarium-14-7976-5531",
+      "hash": "sha256:361c8d52e3360457409dc1fea2c6ab57a4086ea621970c40cc85a5c780157d82"
+    },
+    {
+      "path": "eden_project-sea.json",
+      "hash": "sha256:1be3fd4aaaffe617e43d1050d6010d022cad6ab32d13518d7efdb0a32100a5d1"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The Link lies between the mapped clusters in the pit. Three small adjustments extend the estimated floor under the low ends of the two biomes and the west stage foot. All 2,538 low points now meet both grids. The slopes beyond the footprints and the small pool remain approximate. The previous west and north bounds clipped the dome edges during tile selection. The revised tile contains all 56,063 triangles."
 }

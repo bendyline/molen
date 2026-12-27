@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.osaka_castle",
   "inputHash": "sha256:bb99f51f6e9c9825ef7f5c72481afa53d46a30ea33d26dcecaeebcde5bb203e4",
-  "placementHash": "sha256:760da6e13b7fde0056c02c53905011a6f57a60a2fbf76e754838668771cb7c0c",
+  "sourceHash": "sha256:39621f444d5bde3286a6f7e09ef50f08ddf8b6069c2716932a346e38a47f2592",
+  "runtimeHash": "sha256:d16c7cdbcaf804230e12783bcccfb3a899768234e263002b706fb0a8e433b7bb",
+  "placementHash": "sha256:1790d359be774fbf4c64f6e5d4a844deaa6efd3a33f90561f4bff95cbe0b5309",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "osaka.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "osaka.castle",
     "title": "Osaka Castle",
@@ -59,15 +67,228 @@
       "basis": "The mapped keep with its storeys, and the base of the small keep with its walls, terrace and well house."
     },
     "bounds": [
-      135.525612,
-      34.6869218,
-      135.5260961,
-      34.687591
+      135.52558563,
+      34.6869192,
+      135.52612237,
+      34.687613
     ],
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/34619038",
     "note": "The origin is on the axis of the keep; +Z faces the entrance front, 5.2 degrees off south. The bailey is graded level at 35 m in terrain/site-grades.json, where the elevation data holds the keep as a hill of up to 57 m. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. The Osaka ramp checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/japan-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:43aab11bb34f69337e9d784e57c6cb5ccbfd1b0559e8d8e35de68e27571132ed",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:974aa5f95ff9e332d0e28100faf3dd9036d1e9e6f21482bef3490b427e405ad4",
+          "camera": {
+            "eye": [
+              0,
+              3535,
+              0
+            ],
+            "look": [
+              0,
+              41.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:987fb6aa20342b7d60d311811d10e449dbd9bff474f2a3a38e1f0dbf8107855e",
+          "camera": {
+            "eye": [
+              53.47068356557328,
+              111.704,
+              168.7406469557063
+            ],
+            "look": [
+              0,
+              41.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:463d48b9fd502cd5b0f88c66dcea3157ff230c82002731786591a6261a49c5c6",
+          "camera": {
+            "eye": [
+              -53.47068356557328,
+              111.704,
+              -168.7406469557063
+            ],
+            "look": [
+              0,
+              41.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:003e0083bdc4f7a91f89b105cf308689b16c6c099068cf57ecfde4d0ef7d8ef1",
+          "camera": {
+            "eye": [
+              -15.491714714762765,
+              38,
+              104.02406824959502
+            ],
+            "look": [
+              0,
+              60,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:d09d70dd8e85047537e32f9de4232d9ee722fb5e0f78e25e391c042577fc20ee",
+          "camera": {
+            "eye": [
+              55.40056122322384,
+              47,
+              75.3311211661676
+            ],
+            "look": [
+              0,
+              63,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:d4a521c1738b3181a92f722fc5e0c5090b439e58b9ec580ad18c503324c8aebd",
+          "camera": {
+            "eye": [
+              22.448961184874932,
+              81,
+              40.20005151389707
+            ],
+            "look": [
+              0,
+              78,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:330f77f375c6423b1f241759ac4cdd5918ce294ec6919b7957f89f3592e90b4b",
+          "camera": {
+            "eye": [
+              -53.408792404040035,
+              95,
+              -75.14985624698262
+            ],
+            "look": [
+              0,
+              63,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:d4682d40f9853b1c11b24d582a9ba5d076e6d5033fc5398c4d4fc6c9d426a110",
+    "features": [
+      "way 34619038",
+      "way 303446384",
+      "way 303446390",
+      "way 303446394",
+      "way 487961602",
+      "way 518143058",
+      "way 518143060",
+      "way 1223142998",
+      "way 1223142999",
+      "way 1223143000",
+      "way 1223143001"
+    ],
+    "base": 35,
+    "baseR": 35,
+    "structure": 35,
+    "contacts": [
+      {
+        "maxGap": -0.2500113248825073,
+        "half": -1,
+        "probes": 33,
+        "below": 33,
+        "maxEmbed": 1.5000113248825073,
+        "minY": 33.5
+      },
+      {
+        "maxGap": -0.2500113248825073,
+        "half": 1,
+        "probes": 94,
+        "below": 94,
+        "maxEmbed": 1.5000113248825073,
+        "minY": 33.5
+      }
+    ],
+    "planetGaps": [
+      -1.5000113248825073,
+      -1.5000113248825073,
+      -0.2500113248825073
+    ],
+    "regionalGaps": [
+      -1.5000113248825073,
+      -1.5000113248825073,
+      -0.2500113248825073
+    ],
+    "grades": [
+      {
+        "name": "Osaka Castle, inner bailey round the main keep",
+        "hash": "sha256:76097042d681114f51284fa8cfcb7594551109ef581c5fc542243f148383e68e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-28719-13013",
+      "hash": "sha256:2771dd381a1891641b5ad56272b2d472573eae1cfe45153d3e49e0df8abbac3e"
+    },
+    {
+      "path": "hd-15-28719-13014",
+      "hash": "sha256:560a60b86aed8f99cf9b3bc70c294c84442f4c9744eb5a77799e527a986ad073"
+    },
+    {
+      "path": "world-13-7179-3253",
+      "hash": "sha256:9088e8237045318d8120673d1477720b0f6520bb7e11c78980ab505ca47bf846"
+    },
+    {
+      "path": "terrarium-14-14359-6506",
+      "hash": "sha256:9901ee40e5ddb0a59caaaa1987cbe2c37cb14c026a54b77621a50b7885b5cae4"
+    },
+    {
+      "path": "terrarium-14-14359-6507",
+      "hash": "sha256:d7b646c2b2155349def33f4ffcd895bcc79c11bd6242c9cb32421b90b8273d90"
+    }
+  ],
+  "notes": "The keep faces about five degrees west of south. The revised bounds include roof and base projections at every detail level. The mask is unchanged. All 127 low probes reach the 35 m grade."
 }

@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 30.4924786,
-    "latitude": 50.4477798
+    "longitude": 30.4925097898,
+    "latitude": 50.4477659024
   },
   "sourceFacts": {
     "completed": 1960,
@@ -17,25 +17,23 @@
   "visualBrief": "Low shingled metal dome with tall lantern. Circular main rooms and lower rear blocks. Neoclassical white column row and pink granite base.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Draft arrival faces approximately west toward Halytska Square.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z faces south-southwest into Halytska Square.",
+    "origin": "Use the base of the lantern axis with a 2.35 m offset below centre terrain to meet the lower approach. The two service wings step into rising ground at the rear."
   },
   "referencePages": [
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+    "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_%D0%9A%D0%B8%D1%97%D0%B2_%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%B3%D0%B8_%D0%BF%D0%BB.%2C_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kyiv_Circus_building.jpg",
     "https://guide.kyivcity.gov.ua/en/places/derzhavnyy-tsyrk",
-    "https://www.circus.kyiv.ua/ua/history/pid/16",
-    "https://commons.wikimedia.org/wiki/Category:National_Circus_of_Ukraine",
-    "https://whc.unesco.org/en/list/527/maps/",
-    "https://whc.unesco.org/en/decisions/7977",
-    "https://travels.in.ua/en-US/object/3052/national-circus-of-ukraine",
-    "https://whc.unesco.org/en/list/527/maps/"
+    "https://www.circus.kyiv.ua/ua/history/pid/16"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "The 60 m drum, shallow metal dome, column arc and paired angled wings follow the mapped plan. The two open views guide the setback of the doors, the warm granite steps, stone piers and the lantern cap.",
   "limitations": [
-    "The modeled dimensions are proportioned from the documented outer volumes and published images. Native footprint and plaza slopes need exact survey."
+    "The exact rib pattern of the dome, wing windows and stair spacing are estimates. No signage, banners or street furniture are included."
   ],
   "qaCameras": [
     {
-      "name": "arrival and dome",
+      "name": "arrival-and-dome",
       "position": [
         74,
         55,
@@ -49,7 +47,7 @@
       "fov": 43
     },
     {
-      "name": "rear and circular volume",
+      "name": "rear-and-circular-volume",
       "position": [
         -72,
         58,
@@ -63,7 +61,7 @@
       "fov": 43
     },
     {
-      "name": "portico and granite base",
+      "name": "portico-and-granite-base",
       "position": [
         24,
         11,
@@ -123,20 +121,20 @@
     }
   },
   "size": [
-    63.599998474121094,
-    40.20000076293945,
-    60.8799991607666
+    114.23999786376953,
+    41.03483045101166,
+    87
   ],
   "actualBounds": {
     "min": [
-      -31.799999237060547,
-      0,
-      -29.989999771118164
+      -57.119998931884766,
+      -0.8999999761581421,
+      -51
     ],
     "max": [
-      31.799999237060547,
-      40.20000076293945,
-      30.889999389648438
+      57.119998931884766,
+      40.134830474853516,
+      36
     ]
   },
   "sharedSurfaces": [
@@ -162,10 +160,25 @@
     }
   ],
   "mesh": {
-    "triangles": 1912,
-    "vertices": 3516,
+    "triangles": 3342,
+    "vertices": 5828,
     "materials": 5,
-    "bytes": 152784,
-    "sha256": "sha256:a8ff80122fc7b728975f88671b8e0d5a4d94fbbbc46ef7c1b4e9e6418ad46893"
+    "bytes": 253164,
+    "sha256": "sha256:be9444afb37fdc3a43bb7f129b51d1d5b596d77e5787d6c7c8acbae4c4819f78"
+  },
+  "mediumFiContext": {
+    "scale": 1.25
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      30.4925097898,
+      50.4477659024
+    ],
+    "heading": -0.231,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/7390464",
+    "sourceDocument": "site-reference.json",
+    "note": "The mean of the lantern polygon sets the centre. The repeated column line and transverse roof of way 845191200 put the front on the square. The rear wings follow the diagonal sides of relation 7390464. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   }
 }

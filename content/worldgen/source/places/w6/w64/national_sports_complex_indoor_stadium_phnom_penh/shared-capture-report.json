@@ -8,6 +8,8 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:b9deb85d842863260a548c817d60059b2ab50679602d3651464cb40816ccb01a",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_boardformed": {
@@ -42,61 +44,83 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:e6fba9b1df1f538b9c13bae2d128bbc55cc2f926266e8d490ae1a9fc1cc823dc",
+      "hash": "sha256:ab1f677ca29e95786bcedac39c33dceeaef4644a2bcc417a315855f2fa6e8daa",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -104,61 +128,83 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:99ce52897a45587677e21fd01e4cd33df0b37e869fdc49b8c6b14439354a2b77",
+      "hash": "sha256:093be92490ac3dc92e775840c367f3f150b1b2cb5b5572c5a94b5fd489645ff7",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -166,61 +212,83 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:4b9ae0f3f681fef7a425e83d1c7a77145f8feb17796d0ec16845c470e1818f89",
+      "hash": "sha256:94c3c351ceafd305ca1a48d8aedba7a6837ff76cbee1713ddf61672bc708b508",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -228,61 +296,83 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6f8952d36d5620748924946f48be1bcb44d7950195abcc0cebb491ad64c004b3",
+      "hash": "sha256:3704a56a6a4fce3b095d975cf8dc79e28b80ba08f4df9d6002e1d8baebcf1db5",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -290,7 +380,7 @@
     },
     {
       "path": "shots/shared/west-approach.png",
-      "hash": "sha256:811c83fa14dac9c26f19944ccfde3ac3bcc876d6818a5db0fcd63193826ce58c",
+      "hash": "sha256:f27e42951dedc58f365e0ed8a86cd87b9cc8d5c86f3688eb76ad402b8abd5bcc",
       "camera": {
         "name": "west-approach",
         "position": [
@@ -307,54 +397,76 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -362,7 +474,7 @@
     },
     {
       "path": "shots/shared/four-umbrellas.png",
-      "hash": "sha256:e7ebf29ec5c3ceb5f4145d443a2cc3a199d141d5c5190fb4a94137297e98ad35",
+      "hash": "sha256:e22a911b0aa605e41234fb3680406b3d2febf9684d9c45eccd84539927e0c482",
       "camera": {
         "name": "four-umbrellas",
         "position": [
@@ -379,54 +491,76 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -434,7 +568,7 @@
     },
     {
       "path": "shots/shared/grandstand-from-the-bowl.png",
-      "hash": "sha256:17903e7991ca1f7b5c5933c0c5abb5fb17c5f739c068eccb02d6ae2124a24f69",
+      "hash": "sha256:7dd623f93a53e9ade4bb1d20b3a4ac443fb38f1b27e896cf7db74e100ffc7a6d",
       "camera": {
         "name": "grandstand-from-the-bowl",
         "position": [
@@ -451,54 +585,76 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427
@@ -506,7 +662,7 @@
     },
     {
       "path": "shots/shared/north-side-with-the-raked-frames.png",
-      "hash": "sha256:af8633a67eff62c50b58af715837a45a29d1e247aa3a00f36192b447358bcb95",
+      "hash": "sha256:7ab46ded0eef7ebeb27d835432520df25e557813560fc723029b038f2cead244",
       "camera": {
         "name": "north-side-with-the-raked-frames",
         "position": [
@@ -523,54 +679,160 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
         "position": [
+          -63.828772535547614,
           0,
-          0,
-          0
+          -64.51044650212862
         ],
         "heading": 0,
         "meshes": 8,
         "triangles": 14425,
         "bounds": {
           "min": [
-            -53.099998474121094,
-            -5,
-            -51.20000076293945
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
           ],
           "max": [
-            53.099998474121094,
-            35.20000076293945,
-            50.650001525878906
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "bd493925-6c8e-4403-922a-66ff424767c5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "d5c4f3d3-3082-437f-a104-0a4161a3a5aa",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5f224267-3fb4-49f1-8a99-b27994eec067",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a73a52ad-006a-4829-a6f6-a7d08a68a0a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "ad47ca16-3d45-4ba3-9168-f4be53d2bd00",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "f8301306-12bb-41ce-8a89-9f4bbbcd5ee3",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "30f483c0-46fc-459b-9d07-e1ebb72a6c35"
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
         },
         "loads": [
           "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
         ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 14427
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:5b8db0d8e85c4b414e19a94c4a791706e153f52e2409fc0eeea0d9fe76415180",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
+        "mode": "geographic-flat-terrain",
+        "placementId": "national.sports.complex.indoor.stadium.phnom.penh",
+        "position": [
+          -63.828772535547614,
+          0,
+          -64.51044650212862
+        ],
+        "heading": 0,
+        "meshes": 8,
+        "triangles": 14425,
+        "bounds": {
+          "min": [
+            -51.418769827112556,
+            14.012571334838867,
+            -53.599605513969436
+          ],
+          "max": [
+            51.7613916490227,
+            54.21257019042969,
+            52.5854549871292
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.41877004918699,
+            14.012571269751106,
+            -53.59960542494402
+          ],
+          "max": [
+            51.76138785510278,
+            54.21257203269056,
+            52.58545687782427
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3e43b1e5-798d-4c75-b2c2-7fef41db133d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "2bfbb5dd-7f5e-45e8-82f4-ca646534583c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "03ed70b6-fc65-4cbf-bbfc-19875e77ebb9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4df15c64-45e3-4d01-9571-fef53f3bde69",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "0e1cc38d-b614-497b-aacb-b7d4453eaebc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "1620c5c0-e6cd-4123-9e0e-c88c2508fe54",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62ad7828-0cce-4af4-871a-cbfcb07badd1"
+        },
+        "loads": [
+          "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh"
+        ],
+        "selectionBounds": [
+          104.91047184825416,
+          11.557730863056578,
+          104.91164549174582,
+          11.558880706601421
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "national.sports.complex.indoor.stadium.phnom.penh"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.thatch": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 9,
         "renderedTriangles": 14427

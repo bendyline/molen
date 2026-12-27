@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.chateau_de_villandry",
   "inputHash": "sha256:604f508554c3e9bb6d0881fa6275792d5476e3eaf95db87fab12e551ed04ecba",
+  "sourceHash": "sha256:f9ffac945d75e8f9f59f05a103a86af4d2b8b37c30a9aa8c43c4d4d80a78f162",
+  "runtimeHash": "sha256:cb9f6a629ade6ce595119ae406b0f4397661b59bb266d83f2aa07f0e2e3636a5",
   "placementHash": "sha256:689a812e7c5f06573c513534e86ad402e9aede7da4d31852e04a4a0d79fc9d37",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chateau.de.villandry",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "chateau.de.villandry",
     "title": "Château de Villandry",
@@ -132,5 +140,227 @@
     "source": "https://www.openstreetmap.org/way/75445880",
     "note": "Y = 0 is the moat (46.1 m NGF), set at 47.0 m in the World; walls run 3 m below it. The gardens, moat bed, yards and hill are graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 2 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:9b8fb6443d36455f72fd9d37e5c83ceb1d3be5b4b73f558e5702ec63ddcb7f4b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:3ff49208960de69f2abdddb124d416869d3fb412989fb00ed5f1f6046033e5c5",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:22c348cdbb8467f6e577f77bcbf0af58e73ca4a854e5205c5fbda01c5453398a",
+          "camera": {
+            "eye": [
+              509.40087925151687,
+              336.07820000000004,
+              430.74523418468794
+            ],
+            "look": [
+              0,
+              71.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:8c30aa6f306b4046963999ea6af434ad95e919a4f8c810bfc66be5467ecf383e",
+          "camera": {
+            "eye": [
+              0,
+              847,
+              0
+            ],
+            "look": [
+              0,
+              71.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:bdd95ea53e6cfcf8e5075193401f4a9b49e5e13ee356fcec5641ae84a5566a68",
+          "camera": {
+            "eye": [
+              509.40087925151687,
+              336.07820000000004,
+              430.74523418468794
+            ],
+            "look": [
+              0,
+              71.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:6e05d5d441d0409d9de86713f4b51e1dc7fb2205f7934560026918e746ff97c3",
+          "camera": {
+            "eye": [
+              -509.40087925151687,
+              336.07820000000004,
+              -430.74523418468794
+            ],
+            "look": [
+              0,
+              71.12,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:a78abcb43490363ae110794fb92b57638006769fd6e279a350526be63258daed",
+    "waterHash": "sha256:92e283d986a24ffda178e7f2ba2c931386a4d74b9c2420596c484ba4a68ea0c0",
+    "waterLevels": [
+      [
+        26771253,
+        47
+      ]
+    ],
+    "automaticLevels": [
+      [
+        26771253,
+        43.68047060973131
+      ]
+    ],
+    "supportBasis": "150 sampled lows reach both terrain grids directly. The six corner points of the middle range start on the water datum between its flanking wings. They are above the DEM but intersect the court, garden and outer walls extending to model heights −1.2 or −3 m. The staircase skirts at −0.3 m sit inside the raised parterres.",
+    "base": 47,
+    "baseR": 47,
+    "structure": 47,
+    "contacts": [
+      {
+        "maxGap": 0.500017523765564,
+        "half": -1,
+        "probes": 135,
+        "below": 81,
+        "maxEmbed": 6.599790488575081,
+        "minY": 44
+      },
+      {
+        "maxGap": 0.500017523765564,
+        "half": 1,
+        "probes": 73,
+        "below": 69,
+        "maxEmbed": 19.429341108276276,
+        "minY": 44
+      }
+    ],
+    "planetGaps": [
+      -19.451588804312905,
+      -0.6999832391738892,
+      0.5400184392929077
+    ],
+    "regionalGaps": [
+      -19.429341108276276,
+      -0.6999832391738892,
+      0.5400184392929077
+    ],
+    "grades": [
+      {
+        "name": "villandry-stables",
+        "hash": "sha256:c209c3af395307c38ed8ba107dc6aee99ed4f9101f239ff16a5f4ac89579d914"
+      },
+      {
+        "name": "villandry-offices",
+        "hash": "sha256:96733ac7fd5356a3cb4c304aa5fc628c9f220f75228bd4bcb9ad648d713e4ef2"
+      },
+      {
+        "name": "villandry-west-walk",
+        "hash": "sha256:d3e687e111435f42f957e13ad760ce700bbb8d45465b9b61f3844b9e8f7d96d8"
+      },
+      {
+        "name": "villandry-south-terrace",
+        "hash": "sha256:20ff72cf549c50e50d954a49f0b9669b4ed3e34394534700c21148233105b394"
+      },
+      {
+        "name": "villandry-hill",
+        "hash": "sha256:28be6cadb6b0c4b5d7ed2974d5cfdaf8f9bd4522271c709112b8a5f86fdb7f0f"
+      },
+      {
+        "name": "villandry-forecourt-moat",
+        "hash": "sha256:e52f8baffcb4419f09d3a216e93b92db53033746ee694792c36bf4f22a08aec9"
+      },
+      {
+        "name": "villandry-north-moat",
+        "hash": "sha256:8a6da89c758255438360a9533bb9f0c8cdfe3d3fc5d36e4dc7140043daef7242"
+      },
+      {
+        "name": "villandry-gardens",
+        "hash": "sha256:7dd177a2bd21b91bb28a63cd94f34d218a93addb55084750b26bf5ef7e96671d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16430-11479",
+      "hash": "sha256:bd2351513d27da70b38b622b0115cfaea0c38b91a46fb52683cc25fb061f803f"
+    },
+    {
+      "path": "hd-15-16430-11480",
+      "hash": "sha256:e4b9c0c8bb3f3e873568a8e1d798a5921d0ad9585b36cfce245c441e8d1b5289"
+    },
+    {
+      "path": "hd-15-16431-11479",
+      "hash": "sha256:7093eb77a989c037f9e5b4f4c9706d3eadaf2a33e227bf5f9a91c278c236a93e"
+    },
+    {
+      "path": "hd-15-16431-11480",
+      "hash": "sha256:2e876e440c4ca0cc9caf71c7b282e06fe759eca307f1c7a2130f3e3a00a0f1d8"
+    },
+    {
+      "path": "world-13-4107-2869",
+      "hash": "sha256:6eee16f6ca0d126a527207ab5a9adc7fd95fcd583e8e65c4fab51757c9129a41"
+    },
+    {
+      "path": "world-13-4107-2870",
+      "hash": "sha256:0cc8e8b91f9f5b8e4391667fbd9d08233f038670047e55e7cba03cbb31180ce4"
+    },
+    {
+      "path": "terrarium-14-8215-5739",
+      "hash": "sha256:8137b28b4d5a7babebf109f290c45b69338e16be438e2d090f5ebbfa5c225bb7"
+    },
+    {
+      "path": "terrarium-14-8215-5740",
+      "hash": "sha256:40386a81f036d833068913790d4a1815006ee86e34c2a7098eb1eb0a8d581f46"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Zoom 15 outlines, building parts and paths for the placement of Château de Villandry. See the placement source for the mapped identity.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The wings face the Loire plain. The garden axes, forecourt bridge and canal follow the map. At the automatic 43.68 m stage the moat lay below its 46.5 m graded bed. Setting feature 26771253 to 47 m brings the surface just under the model’s 47.04 m pool. The graded terraces carry the rising hedge boundary. All main foundation walls extend through grade."
 }

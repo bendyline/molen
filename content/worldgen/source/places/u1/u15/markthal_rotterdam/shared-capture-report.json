@@ -1,13 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.markthal_rotterdam",
-  "inputHash": "sha256:bd56cdb1ad94f76b368513ef90c41049e3294ea11efa4e4db68721ab543147f2",
+  "inputHash": "sha256:9c478a77b792c4bc51d421b9142763aa65b10cc19389a688e797625afc661aec",
   "sourceHash": "sha256:4629c8377bebc7a13370f303a41778054a9c40614ef5a370646297024761d68d",
   "runtimeHash": "sha256:621a75fa8009d7b330dff2706ca698a3096ad22c3cc71f7fc4ea530a718fd859",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:50856a4c720e544858a6c776d2c283351249971cf143f25b66a5b1778c280ad2",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
@@ -26,53 +28,85 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:26fbfca499dc26b13592b5434d1c339b65c4a4c39789dc48aeba7573d43666d6",
+      "hash": "sha256:47117490b0b23ea80dbf5f9bc396f736ebb7e629dc6737ffc4dceceb3ba501fd",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -80,53 +114,85 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:65fbda453faee0d5a6803ed8cd7e70fe08cac819d37279689522c0def9791773",
+      "hash": "sha256:8df9c22d8fd5d825593c0edf4972738c793044e1d0bfe066fb0a646c4a49e944",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -134,53 +200,85 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:aa83d5b99a052d2706145d1fe3fca1d6a945d58ce6a1e335cf6116a2c2d44d4e",
+      "hash": "sha256:f91d3e64ef96f040495bdbbec319fe97b4d3544a242b6be8111536391da3f0c9",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -188,53 +286,85 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:a2e45984457f7bd42ee795f470523c042912a97b365efe824b709f83b06b3c45",
+      "hash": "sha256:4a6ef20aa03646eefbac3ae8c72fbd8660785b6c1b6831581971fa4edad146c3",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -242,7 +372,7 @@
     },
     {
       "path": "shots/shared/binnenrotte-front-and-north-side.png",
-      "hash": "sha256:5e177c3e52f4d0724131c9058d205c2baf02a37618d58e220fb03236b7784f24",
+      "hash": "sha256:5717393b5aa4940a9ee05b6177d40b367357329e9dcb6f5ba452e6bcab529fe7",
       "camera": {
         "name": "binnenrotte-front-and-north-side",
         "position": [
@@ -259,46 +389,78 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -306,7 +468,7 @@
     },
     {
       "path": "shots/shared/grotemarkt-long-side.png",
-      "hash": "sha256:ac84184ffa0b189c8bd928fb2a1b9e4f82db99e3a781f3ae57a0cc3992eacc24",
+      "hash": "sha256:a685ba645448ef1af00bb88dbf56ebbec8127a9f1ce3e44c1ebd4e788d2e5ad1",
       "camera": {
         "name": "grotemarkt-long-side",
         "position": [
@@ -323,46 +485,78 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -370,7 +564,7 @@
     },
     {
       "path": "shots/shared/glass-front-at-eye-level.png",
-      "hash": "sha256:c3303a8502dd3dae472307f102576366cbb117c889116dc10364c88030a6dd58",
+      "hash": "sha256:b6aa50117dc791580e4a5a81201af0beecb24bb1950881a5a8c9983770870a3b",
       "camera": {
         "name": "glass-front-at-eye-level",
         "position": [
@@ -387,46 +581,78 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542
@@ -434,7 +660,7 @@
     },
     {
       "path": "shots/shared/roof-from-the-church-tower.png",
-      "hash": "sha256:873055910336597beaa71f9d761707c4542693f507075df58a33405f237b2eab",
+      "hash": "sha256:4515403fe0154d923520dec5687aab1028c2f25face2e611333a40f47996a639",
       "camera": {
         "name": "roof-from-the-church-tower",
         "position": [
@@ -451,46 +677,164 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.markthal_rotterdam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
         "position": [
+          -128,
           0,
-          0,
-          0
+          -128.00027426471934
         ],
         "heading": 0,
         "meshes": 7,
         "triangles": 7480,
         "bounds": {
           "min": [
-            -35.24131685585783,
-            -1.4027654924150994,
-            -59.900001525878906
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
           ],
           "max": [
-            35.24131685585783,
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
             40.00276551625696,
-            59.900001525878906
+            50.83223388435455
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8446e0ab-066d-4aca-8858-ba731167cbec",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1e56e86b-6f9a-4993-b888-8638d6bbd5fb",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6054fc6e-a26e-471a-a0c1-50ddcc5afa0f"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
         },
         "loads": [
           "molen.worldgen.structure.markthal_rotterdam"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 7542
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:ecebbd9b439064d63c39deb2bfc1c6878149d398d9754cf4ce948b897fa7b998",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.markthal_rotterdam",
+        "mode": "geographic-flat-terrain",
+        "placementId": "rotterdam.markthal",
+        "position": [
+          -128,
+          0,
+          -128.00027426471934
+        ],
+        "heading": 0,
+        "meshes": 7,
+        "triangles": 7480,
+        "bounds": {
+          "min": [
+            -66.81267929077148,
+            -1.4027656316757202,
+            -50.832229220774025
+          ],
+          "max": [
+            66.81268310546875,
+            40.00276565551758,
+            50.8322300077416
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -66.81267975750545,
+            -1.4027654924150994,
+            -50.83223388435455
+          ],
+          "max": [
+            66.81267975750545,
+            40.00276551625696,
+            50.83223388435455
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c0214f8f-2c0f-4e58-ac4a-d6e5b4c0d145",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "061794b5-8053-4ef3-af1b-ffbbac178108",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "88cb4a1a-76ec-44e3-983b-130d70466ee5"
+        },
+        "loads": [
+          "molen.worldgen.structure.markthal_rotterdam"
+        ],
+        "selectionBounds": [
+          4.485092537165063,
+          51.918958062574696,
+          4.488821197234936,
+          51.921257749702015
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "rotterdam.markthal",
+            "coordinate": [
+              4.4869568672,
+              51.9201079184
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "rotterdam.markthal"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
         "renderedTriangles": 7542

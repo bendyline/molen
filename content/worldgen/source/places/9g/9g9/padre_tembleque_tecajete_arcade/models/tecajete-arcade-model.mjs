@@ -1,9 +1,12 @@
+import { outwardLevels } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { facade, quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { aqueductBuilders, surfaces } from '../../../../../structure-catalog/padre-tembleque-aqueduct.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 
 export { surfaces };
-export const { buildDistrict, buildStreet, buildCloseup, buildMaster } = aqueductBuilders(site);
+export const { buildDistrict, buildStreet, buildCloseup, buildMaster } = outwardLevels(aqueductBuilders(site), {
+  grade: Math.min(...site.pierBases),
+});
 
 const masonry = rgb('a59177');
 const shade = rgb('8f8476');
@@ -12,7 +15,7 @@ const dressed = rgb('b8a591');
 /**
  * From afar, inside 1,000 triangles for 55 bays: straight-sided arches of three pieces, the sides of
  * the piers and the crown of each arch. The shared skyline level leaves the last two out, and one saw
- * through the piers. The haunches have no underside; the stone is two-sided there (spec.json).
+ * through the piers. The skyline uses two-sided stone at the haunches and the thin cap (spec.json).
  */
 export function buildSkyline(out) {
   const { P } = facade(site.north, site.axis);

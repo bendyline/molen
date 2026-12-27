@@ -4,7 +4,7 @@
   "inputHash": "sha256:a26d7c68c6f04f802328fecf380599105cb191aca55d46ba50bada3c35578483",
   "sourceHash": "sha256:b75dbf16dcafed684c6e44cffa7c1f587a36e19b614b93db61216b19b3994e1c",
   "runtimeHash": "sha256:4771c738d12e8784f2a556467ac12c60043e0110c7c379b30951e10c701e4abb",
-  "placementHash": "sha256:f166c6ed21efc7c4326e9e7e1203210a0af9a8d6efed24b3d85bd46f39dd4756",
+  "placementHash": "sha256:0a20bf6b637794cd103cd5c47be360649440b11566561df23cb5a4b6c9efcc7e",
   "reviewedOn": "2026-12-26",
   "reviewedBy": "Codex",
   "status": "passed",
@@ -271,15 +271,15 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -0.3434142,
-      51.4544447,
-      -0.3391512,
-      51.4572962
+      -0.343538762,
+      51.45443844,
+      -0.339139428,
+      51.457322227
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/1949061",
-    "note": "The origin is the middle of the pitch and +X runs along it to the North Stand. The model replaces the mapped bowl and the south buildings; the brick clubhouse and the store north of the ground stay. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The origin is the middle of the pitch and +X runs along it to the North Stand. The model replaces the mapped bowl and the south buildings; the brick clubhouse and the store north of the ground stay. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Selection bounds include the outermost vertices at all four detail levels with a 2 m margin. The building mask is unchanged."
   },
   "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
   "capture": {
@@ -288,7 +288,7 @@
       "inspectedFrames": [
         {
           "path": "shots/shared/placement.png",
-          "hash": "sha256:f70178e51f40f59565f5aeb7e9080d99fb67c9f05ae6df7058c36e53e0793eb0",
+          "hash": "sha256:c151def6601e3784d5dea79af6f7e5dc9ba0f175000c87fabea0eb20fb537d53",
           "camera": {
             "name": "placement",
             "placement": true
@@ -317,7 +317,7 @@
         },
         {
           "path": "south.png",
-          "hash": "sha256:eb619db3f864ce8af1ec1e513674799c76bd05e91da32ebc952aaf7a3acd86dd",
+          "hash": "sha256:8fe6f7fdcc2d55a533e9fdc19a1983c78518a7c9e25ff7ef8fa63f3ef1944e08",
           "camera": {
             "eye": [
               298.68116001366747,
@@ -333,7 +333,7 @@
         },
         {
           "path": "north.png",
-          "hash": "sha256:ac4aae7bb6f9be7df5803b3ed4a29cc969fc55aa292132993b004e258f7f0852",
+          "hash": "sha256:997c3ab56224c9a7bc4956fdfdb23e408a7b1e02da06e95a75eb5dc970ecb327",
           "camera": {
             "eye": [
               -298.68116001366747,
@@ -354,7 +354,7 @@
       "inspectedFrames": [
         {
           "path": "0.png",
-          "hash": "sha256:fda407884b3fafab8aaa56e949ebe45026ccc890b2015235a17332e167476a65",
+          "hash": "sha256:9fab809a5d582dc50b18e3138a0ebad9569b3eed5d92f2da54be8fbff4b55180",
           "camera": {
             "eye": [
               74.96715664054338,
@@ -370,7 +370,7 @@
         },
         {
           "path": "1.png",
-          "hash": "sha256:5ca79241614a0e65ba68f2ca867ed9c63586142ed8c068db7c3afd3668d13335",
+          "hash": "sha256:9addf22d4e562feddbc4b3d7f4cb4d76540fa08575dbf95437a800013bb8bf7c",
           "camera": {
             "eye": [
               -47.12120282346163,

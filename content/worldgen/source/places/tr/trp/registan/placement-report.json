@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.registan",
   "inputHash": "sha256:965f2ea65a94c74b4be5479bfe890b6df50bb4eec358d44df079d4d60d781d3f",
+  "sourceHash": "sha256:c4dc4d557356704f7b1595fc49dd265511bdfd48f5935852d075ce8c29ad9b0d",
+  "runtimeHash": "sha256:53946c6a6a304db285841d88af6c7106777f5b41c71dd1ad1bcac86e2b9b5c93",
   "placementHash": "sha256:a26301ad593b6221d4a73805c9942873ab6dd766ba6ee30453dafcc79b708ea8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "registan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "registan",
     "title": "Registan",
@@ -96,5 +104,278 @@
     "source": "https://www.openstreetmap.org/#map=18/39.65479/66.97573",
     "note": "The frame is turned 11.2 degrees with the square: +X toward Sher-Dor, +Z toward the open south side. The origin is near the middle of the square. Y = 0 is the ground under the brick paving at 718 m, graded level in terrain/site-grades.json; the terrace of Sher-Dor and Tilla-Kari is 1.5 m higher. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model ground reference. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "registan",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 11.20001,
+    "siteGrades": [
+      {
+        "name": "Gur-e-Amir",
+        "elevation": 716.3,
+        "gradeHash": "sha256:e5b1f93c91ac7a8e785823deb3b84eef5533ce1b30807fc4dd53a0bb3f5ad4f2",
+        "basis": "Level site: photographs show tomb, court, entrance portal and the street before it on one level, where the elevation data falls from 722 m behind the tomb to 712 m at the portal. 716.3 m is the middle of the ring 15-50 m outside (quartiles 715.6 and 719.8 m) weighted to the street front."
+      },
+      {
+        "name": "west",
+        "elevation": 718,
+        "gradeHash": "sha256:f63851f06f2753dfc3e6996178f041284aa80fcdd4b64c2b24143e2724e72e19",
+        "basis": "The square and the madrasas stand on one level; the terrain model wanders 713-727 m there."
+      },
+      {
+        "name": "square",
+        "elevation": 718,
+        "gradeHash": "sha256:fefe29f4eccefac89a5ad02f24096a5a2af8d386fbae42ed22f4a2771fa073e7",
+        "basis": "The square and the madrasas stand on one level; the terrain model wanders 713-727 m there."
+      },
+      {
+        "name": "east",
+        "elevation": 718,
+        "gradeHash": "sha256:6b868e130c0bdb8bcaa8f9858f068ac47c7c04eb1e3bc684d6b2e2e6b066d4f6",
+        "basis": "The square and the madrasas stand on one level; the terrain model wanders 713-727 m there."
+      }
+    ],
+    "footprintWays": [
+      "way/1296464127",
+      "way/1297399178",
+      "way/1296455133",
+      "way/1296455135",
+      "way/1296455136",
+      "way/1297399177",
+      "way/1296455140",
+      "way/1296455138",
+      "way/1296455137",
+      "way/1296464144",
+      "way/1296476634",
+      "way/1296464139",
+      "way/1297399179",
+      "way/1296476628",
+      "way/1296464138",
+      "way/1296455139",
+      "way/1297399180",
+      "way/1296464137",
+      "way/1296476629",
+      "way/1296476633",
+      "way/1296476621",
+      "way/1296476620",
+      "way/1296476622",
+      "way/1296476619",
+      "way/1296464141",
+      "way/1296464140",
+      "way/1296476618"
+    ],
+    "footprintRelations": [
+      "relation/17770961",
+      "relation/17770960",
+      "relation/2437665",
+      "relation/17141740",
+      "relation/19074575",
+      "relation/2437664",
+      "relation/17771378",
+      "relation/2437666",
+      "relation/17771198"
+    ],
+    "mappedControls": [],
+    "publishedOutlineIds": [],
+    "siteWidthMeters": 395,
+    "graded": {
+      "base": 718,
+      "baseR": 718,
+      "structure": 718,
+      "modelMin": 716.7999877929688,
+      "modelMax": 753.9000244140625,
+      "planetGaps": [
+        -1.2000367641448975,
+        -1.1000001430511475,
+        -0.8200318813323975
+      ],
+      "regionalGaps": [
+        -1.2000367641448975,
+        -1.1000001430511475,
+        -0.8200318813323975
+      ],
+      "baseVertices": 1122,
+      "footings": [
+        -1.2000367641448975,
+        -1.2000367641448975,
+        -1.1998861138074517
+      ],
+      "highestPoint": [
+        -13.925079345703125,
+        -40.4659423828125
+      ],
+      "mappedParts": 36,
+      "nearby": 138
+    }
+  },
+  "fixtureHash": "sha256:549dbb0431cfbf7cbec509bff904d70b0953da62a4eb82aa0d2186d6219335cb",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22480-12445",
+      "hash": "sha256:64cfd56a438b91477292a2f27a03122e93fe1993e5c027d0450063c2798e9de4"
+    },
+    {
+      "path": "hd-15-22480-12446",
+      "hash": "sha256:04cebe48fe2031c1da8ac6fc1399dfb1d513faa3b8328b6c41740c862c52956d"
+    },
+    {
+      "path": "world-13-5620-3111",
+      "hash": "sha256:b2020efce26d752a2895d57e08a4e08b44e318b840912afcd5d2b05fbf497dd6"
+    },
+    {
+      "path": "terrarium-14-11240-6222",
+      "hash": "sha256:05ce04f493444d718b0746e601d156d71b7464c866911e6dcc923eb51decfa1b"
+    },
+    {
+      "path": "terrarium-14-11240-6223",
+      "hash": "sha256:c2e9dff1543b10e33cb36abb7e0164c1a0ffd9bf94be077fdb2348ac7889b8cb"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:a3f2a7a80ffefc2324a95dae76e3799f7e504e97d412c44ed8561fcf61917400",
+      "camera": {
+        "eye": [
+          0,
+          1768,
+          0
+        ],
+        "look": [
+          0,
+          718,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:6aa70c23de842576f342d5724863c10aab6bbc7d4bb9e504d6109fa7e7114dd2",
+      "camera": {
+        "eye": [
+          -64,
+          828,
+          227
+        ],
+        "look": [
+          0,
+          731,
+          -34
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:21547ebb33e6dee089f20e2f8291186e15ceeb4eef82ec2bf9caeff442854014",
+      "camera": {
+        "eye": [
+          64,
+          828,
+          -227
+        ],
+        "look": [
+          0,
+          731,
+          -34
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:c50444b46abbf22146b79e8af09db6879d727299aae0728a89391ec27fa6d7cb",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:791abee8e4f01fb807a3dbc37a654764a3e0c743a6c40c1c80cb27c1345b364f",
+          "camera": {
+            "eye": [
+              -64,
+              828,
+              227
+            ],
+            "look": [
+              0,
+              731,
+              -34
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:4cc64061ea70f07584bb6bc85c85ca8408ed0db4d6d83fcf43c24e87e0249ecd",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:4181d9569df01e5a218cb06de62cd5e3f90cf792f43b83a3e66adb6e2e8b670c",
+          "camera": {
+            "eye": [
+              -64,
+              828,
+              227
+            ],
+            "look": [
+              0,
+              731,
+              -34
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:c4bef96f23c579a8129e58a51241c414178db2483c2227932699339ded9605e8",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:21b89f6a61a9ccfe0f441788a110ba7fdf3b513c803ffe49698531b27b3db6ef",
+          "camera": {
+            "eye": [
+              -64,
+              828,
+              227
+            ],
+            "look": [
+              0,
+              731,
+              -34
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:81da8a7ef86050149966b2e6f2c92eda1ae0c5e1c0d509e4d684ec0310f54b50",
+      "fixtureHash": "sha256:a54ade6074d1fefbfc707b6cc36e1ef04bceaf96d6efa6d2c752ecfee4a7a266",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:6aa70c23de842576f342d5724863c10aab6bbc7d4bb9e504d6109fa7e7114dd2",
+          "camera": {
+            "eye": [
+              -64,
+              828,
+              227
+            ],
+            "look": [
+              0,
+              731,
+              -34
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The west, east and northern courtyard blocks follow the mapped outlines around the square turned 11.2 degrees. The north portal uses the documented 3 m east correction. Existing local grades leave the square and the raised Sher-Dor terrace clear. The entrance remains open to the south and the separate northeastern building stays visible."
 }

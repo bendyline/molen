@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tate_britain",
-  "inputHash": "sha256:aa3da079654d445b2d38d83068b5b9e8c959e830ef88da2dd5d2d181231e25fb",
+  "inputHash": "sha256:56b2756df32a14681bf47b7ddb84671e9e37ad26efcb15e844f65e64bcc77ab8",
+  "sourceHash": "sha256:a6c328c1713ca96b4ffb449ffddf3e831d714d7a61b04c64bbd8345342669364",
+  "runtimeHash": "sha256:45f8d188fca76244398462cf095fa7657150328a5aa30fa0aee76e925e03b85b",
   "placementHash": "sha256:213a1a6d0c27094f9fd697223e6ff2f65c18ff109fa7e4d168eea65386e9103d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tate.britain",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tate.britain",
     "title": "Tate Britain, London",
@@ -125,5 +133,224 @@
     "source": "https://www.openstreetmap.org/way/24553580",
     "note": "+Z is the front on Millbank, looking south-east to the Thames; -X is Atterbury Street. The model stands for way 24553580 with the Clore Gallery; its front steps reach 15 m into the garden. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:2ae4bb10a35c5adc93be07b0d80e6e7beccdd7175c4eb4ee2f76d9e1409a2fc6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:ef51e9621a4df52dbc9ea313fd855949fa37209e0dac2582826042437779cc86",
+          "camera": {
+            "eye": [
+              0,
+              3503.9,
+              0
+            ],
+            "look": [
+              0,
+              20.54,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e10fa68fefa6f75ec85f448edce2b652bfe818bf4ce409ea22099c63e288bbc8",
+          "camera": {
+            "eye": [
+              458.9795183482068,
+              203.3304,
+              33.847252535590854
+            ],
+            "look": [
+              0,
+              20.54,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:cdfc0277f92fba66254c19ba0186c970a4cfcb7aa603977f561f2c55df5b147d",
+          "camera": {
+            "eye": [
+              -458.9795183482068,
+              203.3304,
+              -33.847252535590854
+            ],
+            "look": [
+              0,
+              20.54,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:cce5cf8b40335c1e4c7b16baca421d1d0b76542d9b5b3de869ae285a69e62800",
+          "camera": {
+            "eye": [
+              26.526484678208817,
+              7.9,
+              40.45176894298633
+            ],
+            "look": [
+              -4.438056213693088,
+              16.9,
+              -4.5059579496595585
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:14c02d06ad11a8d9beb295db25fc1478462721066a48558d85d8f2719ab03173",
+          "camera": {
+            "eye": [
+              -5.117073573357803,
+              15.9,
+              84.93418368386689
+            ],
+            "look": [
+              -27.740024253586498,
+              12.9,
+              1.5783074511744672
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:e377aa5a57cf1763a096c95e93b6b33368731337f002e8250f77033baade6813",
+          "camera": {
+            "eye": [
+              46.70578868373653,
+              8.9,
+              -25.58455204669702
+            ],
+            "look": [
+              10.361258946629746,
+              9.9,
+              -68.79421714825226
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:cd208ab668428900e02cc96fbf8fccab54294989e9b91128fd9939c5a6b63c8b",
+          "camera": {
+            "eye": [
+              102.45744413477541,
+              81.9,
+              -64.51722360245654
+            ],
+            "look": [
+              -50.702483613647544,
+              7.9,
+              -37.05749796475474
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:5feb9ae2251fe59b48025ecd1145c5ab1631793909cfc1b6f77f8b4b02361fd3",
+    "features": [
+      "way 24553580",
+      "way 89591536",
+      "way 89591541",
+      "way 111633682",
+      "way 112530394",
+      "way 112530395",
+      "way 112544445",
+      "way 112544451",
+      "way 112544460",
+      "way 112544468",
+      "way 112916775",
+      "way 112916777",
+      "way 112916780",
+      "way 112916784",
+      "way 112916785",
+      "way 112918185",
+      "way 1185851025",
+      "way 1185851026"
+    ],
+    "base": 3.9,
+    "baseR": 3.9,
+    "structure": 3.9,
+    "contacts": [
+      {
+        "maxGap": -0.9910269256766924,
+        "half": -1,
+        "probes": 132,
+        "below": 132,
+        "maxEmbed": 2.6830233796206358,
+        "minY": 1.4999998807907104
+      },
+      {
+        "maxGap": -0.26365173263423003,
+        "half": 1,
+        "probes": 139,
+        "below": 139,
+        "maxEmbed": 2.7738071838663245,
+        "minY": 1.4999998807907104
+      }
+    ],
+    "planetGaps": [
+      -2.7738071838663245,
+      -2.3910807371139526,
+      0.404452221364636
+    ],
+    "regionalGaps": [
+      -3.015509005259787,
+      -2.4715330807803184,
+      1.037779761253205
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16372-10898",
+      "hash": "sha256:435a7c52737c09e341b9f52461bc26421cd1d6a62080c9b7fecd17983623116e"
+    },
+    {
+      "path": "world-13-4093-2724",
+      "hash": "sha256:f18acf9878e9320a0443b41a75c3d224a087007d286c1251e0d8376e541c1c5f"
+    },
+    {
+      "path": "terrarium-14-8186-5449",
+      "hash": "sha256:4e71b421e3eebdd9e044456dd220ce2ae4d85c372432dc06b90643d3de4b1327"
+    },
+    {
+      "path": "tate_britain-sea.json",
+      "hash": "sha256:cf5e96139b3d212bfe4064a46edcacc7ec7a5d2093b8e02cb62675a9ee4bea1a"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The stair and portico face across Millbank to the Thames, clear of the mapped water. The long rear galleries and coloured side building fit inside the block. All 271 low points meet both terrain surfaces."
 }

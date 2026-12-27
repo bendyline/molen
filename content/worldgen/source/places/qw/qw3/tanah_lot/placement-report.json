@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tanah_lot",
   "inputHash": "sha256:99a5f7d7d70ffae0bc783f3303def2b179a0863171f99a7a3b3689bdfcf54310",
+  "sourceHash": "sha256:0c004aa996934b1b8323bad272483106ef9cb439aef7a4fcee351b9d04593532",
+  "runtimeHash": "sha256:acdd1754466d126d71284ac98bf9e0f5e6b406a396d9728bd22e58c01e21066c",
   "placementHash": "sha256:b9e41cbaad5fc740ffe7f970454d6d61d7a0f669c7094737f780d9582c73f8ba",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tanah.lot",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tanah.lot",
     "title": "Tanah Lot",
@@ -97,5 +105,238 @@
     "source": "https://www.openstreetmap.org/way/30905191",
     "note": "The whole islet, from below the water; Y = 0 is the sea. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges cover all vertices up to 8 cm above the model origin, including buried footings. Bottom ranges restrict this to the lowest point per meter cell within 12 cm of the deepest footing. Controls record local x and z and the two ground heights relative to the building datum.",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/30905191",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Retained OSM reference and local placement outline. The whole islet, from below the water; Y = 0 is the sea. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:875edd61ffd24ab17bcd29476d7ab774b53bb4a2ff2f4d863a3871e124fd97db",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e4b7859fd5249405b7a6946e00481417c65402a0fa340efc5b8125a5ec5a9d9e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:ada638ad013a7be9eedb1d250e30d40eed9de6e288f2186813aa67be6f3e4c75",
+          "camera": {
+            "eye": [
+              0,
+              1050,
+              0
+            ],
+            "look": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:75fc7d1f6c12e630e9160fa157016c08bd41a7328ba8a77b7bb309d6ab733bc8",
+          "camera": {
+            "eye": [
+              43,
+              24,
+              97
+            ],
+            "look": [
+              -7,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:08ae9df5e268ed00545dd118a26557f1cc7ef6f19fdda8f24413b30a32420a35",
+          "camera": {
+            "eye": [
+              -66,
+              22,
+              -61
+            ],
+            "look": [
+              -7,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:589899197e03e560c74f82a8442fb722e548c98503cc96a24f28fd0ce270810b",
+          "camera": {
+            "eye": [
+              13,
+              4,
+              45
+            ],
+            "look": [
+              3,
+              7,
+              11
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:ea837a652641f2a117fb6d49a463b868ebf824890a4799c531e0a54e22553af1",
+          "camera": {
+            "eye": [
+              -16,
+              3,
+              -39
+            ],
+            "look": [
+              -1,
+              5,
+              -7
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:1f1dea75a61c0927e2ebc0e0c68a8947a05ec38689fd3d5c69d25de8e7517d14",
+          "camera": {
+            "eye": [
+              3,
+              65,
+              36
+            ],
+            "look": [
+              -4,
+              6,
+              -2
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:dee09d50934520e7d9b5070d1ec4b3482a91f559b49e2623f8a436698376e7c1",
+          "camera": {
+            "eye": [
+              -79,
+              7,
+              15
+            ],
+            "look": [
+              -42,
+              4,
+              9
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184852124454,
+      35184852124455
+    ],
+    "bottomRanges": [
+      [
+        -3.812186855631694,
+        -3.692515504264975,
+        -3.59432315826416
+      ],
+      [
+        -3.70499324798584,
+        -3.626124814345985,
+        -3.5899131298065186
+      ]
+    ],
+    "headingRadians": 0,
+    "base": 0,
+    "baseR": 0,
+    "structure": 0,
+    "baseVertices": 1419,
+    "planetGaps": [
+      -5.833481774447591,
+      -0.1867232322692871,
+      0.47981077432632446
+    ],
+    "regionalGaps": [
+      -5.706921580585799,
+      -0.12759082214176942,
+      0.47981077432632446
+    ],
+    "waterSamples": [
+      6.013902401789892,
+      9.658699338757856,
+      12.085573808503568
+    ],
+    "grades": [
+      {
+        "name": "tanah-lot-rock",
+        "hash": "sha256:68461e6be82f24502ab71810de89b4960bbeca2853a4f0235c16f6ec086c1a0d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-6714-4292",
+      "hash": "sha256:7485c6058221fdbc18df3a91b377668f7195df4459d9c201853d4474c7ee12a6"
+    },
+    {
+      "path": "hd-15-26859-17171",
+      "hash": "sha256:9cd55ea7e85a46b25c3c5b56f785ff4b48d026b38b34d36ea5d35fba9fe6efe1"
+    },
+    {
+      "path": "14-13429-8585.png",
+      "hash": "sha256:dcb57973448c4689e284db5e2e6f88f799fd681e1825a0a7917489370ec68d60"
+    },
+    {
+      "path": "vis-tanah_lot-terrain.json",
+      "hash": "sha256:54c5d66e60e2bd86b0ddb43e4a19921684b61044de05e6ee86c0f7337a5447b0"
+    },
+    {
+      "path": "vis-tanah_lot.json",
+      "hash": "sha256:f190beb6f929235249a04631d07028c0fd2844cbac8a864db8220faf807c4295"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "The north-up overlay places the two mapped roofs on the islet of way 30905191, with the detached ledge northwest across open water. The mask takes both roofs and leaves the mainland. The islet carries its own rock below the 0 m sea plane. Both terrain grids are below sea level under its center and the rock footings extend more than 3.5 m below them. The open water outline and island hole were staged at mean sea level. Tide and surf are outside this check."
 }

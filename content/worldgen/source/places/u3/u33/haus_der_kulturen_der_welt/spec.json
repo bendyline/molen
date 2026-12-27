@@ -6,14 +6,14 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 13.36485,
+    "longitude": 13.3648367135,
     "latitude": 52.51874
   },
-  "visualBrief": "Doubly curved saddle roof over the congress hall. Raised concrete podium above the riverbank. South forecourt and reflection basin.",
+  "visualBrief": "A pale saddle roof overhangs a warm curved hall on a low, glazed podium. The offset two-flight stair faces south toward the reflecting pool.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The reflecting pool and John-Foster-Dulles-Allee forecourt to the south",
-    "origin": "Published reference point with local grade at zero"
+    "front": "Local +Z points south across the reflecting pool. The long axis of the shell runs east to west.",
+    "origin": "The centre of the hall sits over the midpoint of the 90 m wide southern frontage. Lift the model 0.55 m from the centre sample for the south stair landing. Extend the riverfront foundation through both downhill surfaces."
   },
   "sourceFacts": {
     "roofLengthMeters": 92,
@@ -22,14 +22,14 @@
     "reconstructionCompleted": 1987
   },
   "referencePages": [
-    "https://www.hkw.de/en/the-house/the-building/the-building",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+    "https://commons.wikimedia.org/wiki/File:Berlin_Kongresshalle_BW_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Haus_der_Kulturen_der_Welt%2C_Blaue_Stunde%2C_Berlin%2C_160521%2C_ako.jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_-_Kongresshalle_-_Haus_der_Kulturen_der_Welt_-_2013.jpg",
     "https://www.grassl-ing.de/project/kongresshalle_22.html",
-    "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09050270",
-    "https://www.berlin.de/landesdenkmalamt/denkmale/highlight-denkmale-der-alliierten/usa/mitte/kongresshalle-647648.php",
-    "https://mapcarta.com/de/26233816",
-    "https://whc.unesco.org/en/statesparties/de/"
+    "https://www.hkw.de/en/the-house/the-building/the-building"
   ],
-  "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
+  "geometrySource": "The shell uses the published length, width and bearing span. The wall beneath it follows the circular OSM outline and the warm cladding observed from the pool. The southern stair and intermediate landing follow the two mapped flights and project over the forecourt lane.",
   "fidelityTarget": "medium-fi",
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -79,25 +79,17 @@
             ],
             "roughness": 0.22,
             "metallic": 0.03
-          },
-          "water": {
-            "localRef": "palette:#fefefe",
-            "name": "basin-water",
-            "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.11
           }
         }
       }
     }
   },
   "limitations": [
-    "Shell apex, terrace detailing and forecourt basin dimensions are approximations unless explicitly dimensioned in the engineering source.",
-    "The model depicts the present outer hall and public approach. Sculpture, interiors, park and river landing are omitted."
+    "The wall curve, slopes of the side approaches and cladding joints are estimates. The pool and river belong to the terrain layers. Freestanding art and signage are omitted."
   ],
   "qaCameras": [
     {
-      "name": "public entrance and reflecting basin",
+      "name": "south-stair-and-entrance",
       "position": [
         78,
         42,
@@ -111,7 +103,7 @@
       "fov": 48
     },
     {
-      "name": "Spree side and saddle",
+      "name": "spree-side-and-saddle",
       "position": [
         -104,
         71,
@@ -125,7 +117,7 @@
       "fov": 49
     },
     {
-      "name": "arched roof supports",
+      "name": "arched-roof-supports",
       "position": [
         125,
         35,
@@ -140,20 +132,20 @@
     }
   ],
   "size": [
-    93.16427612304688,
-    26.663549423217773,
-    124.10499954223633
+    158,
+    32.26354932785034,
+    122.03275299072266
   ],
   "actualBounds": {
     "min": [
-      -46.58213806152344,
-      0,
-      -43.10499954223633
+      -78,
+      -5.599999904632568,
+      -61.0099983215332
     ],
     "max": [
-      46.58213806152344,
+      80,
       26.663549423217773,
-      81
+      61.02275466918945
     ]
   },
   "sharedSurfaces": [
@@ -179,10 +171,25 @@
     }
   ],
   "mesh": {
-    "triangles": 5136,
-    "vertices": 11856,
-    "materials": 6,
-    "bytes": 492064,
-    "sha256": "sha256:a750a7c9db850068b9a7978570fe7303b2d96c218b160ad1ba900054275f92e4"
+    "triangles": 6128,
+    "vertices": 15100,
+    "materials": 5,
+    "bytes": 620404,
+    "sha256": "sha256:411e4f3eaa65e97734a444397e2492a7332923e439495c60361f62820b0428cb"
+  },
+  "mediumFiContext": {
+    "scale": 1.6
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      13.3648367135,
+      52.51874
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1065864180",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM way 1065864180 gives the 90 m podium width and two narrow side approaches. The stair runs from the terrace across the forecourt to the dry notch in the pool. The Spree lies north of the podium. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26."
   }
 }

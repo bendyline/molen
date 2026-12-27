@@ -1,0 +1,257 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.merkur_spiel_arena",
+  "inputHash": "sha256:785bb7a0e0833355c403bf6ff6977d2e929c57d7f17ffed60be9a15192067e3c",
+  "sourceHash": "sha256:b27a3dda13c80a2e997eb0e9b915a8d8cf04303dc49dcec5c66277527e602e92",
+  "runtimeHash": "sha256:04fa3c840db37bb085132ae1a523745d2d4e2ed91e94caa57bda38fb2d905312",
+  "placementHash": "sha256:c9baa8ef054159cbd604a3ebce50a8373e684e684268d1cb6d474f33d30d25ef",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "merkur.spiel.arena",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "merkur.spiel.arena",
+    "title": "Merkur Spiel-Arena",
+    "asset": "molen.worldgen.structure.merkur_spiel_arena",
+    "anchor": [
+      6.7331519858,
+      51.2616286881
+    ],
+    "heading": 0.684,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/relation/15913422",
+    "note": "The anchor bisects the rectangular limits of OSM relation 15913422. Its long axis points southeast toward the transit connection. Ways 1176968491 and 1176968492 align beside the pitch. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.",
+    "elevation": -0.06,
+    "minLevel": 12,
+    "replaceFootprint": false,
+    "bounds": [
+      6.7307546224,
+      51.2601285015,
+      6.7355493493,
+      51.2631288746
+    ],
+    "terrainReference": {
+      "anchor": [
+        6.7331519858,
+        51.2616286881
+      ],
+      "modelHeight": 0,
+      "basis": "Centre of the football pitch, on the same graded surface as the south entrance steps."
+    },
+    "mapIdentity": {
+      "names": [
+        "Merkur Spiel-Arena",
+        "MERKUR SPIEL-ARENA",
+        "Düsseldorf Arena"
+      ],
+      "maxDistance": 94
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -101.2,
+          -122.6
+        ],
+        [
+          101.2,
+          -122.6
+        ],
+        [
+          101.2,
+          122.6
+        ],
+        [
+          -101.2,
+          122.6
+        ]
+      ],
+      "minimumCoverage": 0.93,
+      "basis": "The OSM stadium relation and both roof panels lie within the rectangular extent. Keep the attached transit building and the adjacent station canopy."
+    }
+  },
+  "method": "Compared the shared placement view with a north-up plan of the Qualla HD building and road outlines and two oblique views of the graded site. Checked grade against Qualla World zoom 13 and Terrarium zoom 14. Grouped vertices in 0.2 m cells, sampled the lowest vertices within 1 mm of or below model zero across both halves, and compared them with the local grade. The below counts are the points reaching both grids. Offsets for all vertices up to 0.08 m above the origin are minimum, median and maximum. These are local approximations without final road grading or planting.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c9f4dc0f8022581f86660d61051739890737675edcfac19b8dd2244bf9c977e6",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e54038cc608dd68dd16b7c8c3578d5abc2799c7a2705985e29f6bb126fd5e954",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:c23fdda8728a869bcceb31adfd7f6dfc913ac31692101c99feab5ef1c445c4f3",
+          "camera": {
+            "eye": [
+              519.4366430017059,
+              294.1694204639042,
+              276.5066926456576
+            ],
+            "look": [
+              0,
+              60.4525604639042,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:aa3d4dc7762f3cc862a4db892e138f69d8ee3140509a8763fd5079acd140bb16",
+          "camera": {
+            "eye": [
+              0,
+              837.7400140190125,
+              0
+            ],
+            "look": [
+              0,
+              59.01601401901245,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:214b4ad4b95763acea579c0e27bbdbfdc953358e1ac8329635ede80eda905958",
+          "camera": {
+            "eye": [
+              519.4366430017059,
+              292.73287401901246,
+              276.5066926456576
+            ],
+            "look": [
+              0,
+              59.01601401901245,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5fb0c7c0dcd2d9fee0854265d731c366466f254abad40d20f067b5e9851b4b6b",
+          "camera": {
+            "eye": [
+              -519.4366430017059,
+              292.73287401901246,
+              -276.5066926456576
+            ],
+            "look": [
+              0,
+              59.01601401901245,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "siteReferenceHash": "sha256:f9e5e5e0cf0f62a77ade3564f2509a8e8f0c12be1fdc532a154c5dc420e2abeb",
+    "base": 37.74001401901245,
+    "baseR": 37.74001401901245,
+    "structure": 37.74001401901245,
+    "contacts": [
+      {
+        "maxGap": -0.06000089645385742,
+        "half": -1,
+        "probes": 26,
+        "below": 26,
+        "maxEmbed": 0.06000089645385742,
+        "minY": 37.740013122558594
+      },
+      {
+        "maxGap": -0.06000089645385742,
+        "half": 1,
+        "probes": 6,
+        "below": 6,
+        "maxEmbed": 0.06000089645385742,
+        "minY": 37.740013122558594
+      }
+    ],
+    "planetGaps": [
+      -0.06000089645385742,
+      -0.06000089645385742,
+      -0.06000089645385742
+    ],
+    "regionalGaps": [
+      -0.06000089645385742,
+      -0.06000089645385742,
+      -0.06000089645385742
+    ],
+    "grades": [
+      {
+        "name": "Merkur Spiel-Arena, Düsseldorf",
+        "hash": "sha256:0ce1dc0a9d5b2cd2b70f572c65d2dd6d42b138766d29e9471445b32b7013b5ae"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16996-10931",
+      "hash": "sha256:a0454bd0bbefb9d9b238fb3baefe79a7908ac8130cb4276b594475033ce1e8a5"
+    },
+    {
+      "path": "hd-15-16996-10932",
+      "hash": "sha256:8c48bbcc297424c1bfbf308811117473e26eb4d5a3b35b8311fa5bef914f6167"
+    },
+    {
+      "path": "hd-15-16997-10931",
+      "hash": "sha256:7b8e20a62dec7df529fa9adb3271fd7c05013993b28b69b3e42f3be36ba782b6"
+    },
+    {
+      "path": "hd-15-16997-10932",
+      "hash": "sha256:3230ba3441b12042c1ac28dc24dd7cc03d57f787967e9f563748b5f719c8f219"
+    },
+    {
+      "path": "world-13-4249-2732",
+      "hash": "sha256:d648a38e6b21acfb60887ff7ef2cbbd561faa30a008d59d7b0fa665ea86848d9"
+    },
+    {
+      "path": "world-13-4249-2733",
+      "hash": "sha256:74a8319e7c44b4c0f613a177bd0fbb5416d3d56f7f775dddfb065b2145468b64"
+    },
+    {
+      "path": "terrarium-14-8498-5465",
+      "hash": "sha256:5a53a2d00a9cc146eece547807c3e6a617c616d0cea432656f8692d9fe3703a2"
+    },
+    {
+      "path": "terrarium-14-8498-5466",
+      "hash": "sha256:a11a9094897ac36aa0777fb5c56168c7d29bd8a0f16de662868e5e13a5e3b926"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "OSM relation 15913422 at z15 in Qualla HD 2026-11-27 measures 201.9 by 244.6 m. Roof panels flank the central opening. The mapped station on way 198305304 extends under the approach end of the roof.",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+      "used": "Planet terrain",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "readOn": "2026-12-26"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+      "used": "Regional terrain",
+      "readOn": "2026-12-26"
+    }
+  ],
+  "notes": "The plan puts the long axis in the centre of the mapped stadium and aligns the two carriers with the roof panels. The southeast station extends into the envelope as mapped, clear of the revised steps and hotel. Its adjoining canopy and neighbouring halls remain visible. All 32 slab and step probes sit 6 cm below the 37.8 m graded surface on both grids. The station and hotel junction is approximate."
+}

@@ -746,7 +746,8 @@ function vajra(out, d) {
 const COURT = [[-26.5, -19.5], [9, -18.6], [11.5, -17.2], [19.6, -17.4], [19.6, 22.8], [10.4, 25.6], [7, 27.2], [-3, 28.4], [-7, 26.6], [-12, 22.5], [-17.5, 20.5], [-22, 12.5], [-26.5, 6]];
 const STAIR = [19.6, -4.9],
   ANGLE = 10.9,
-  HALF = 2.35,
+  // Leave the southern kerb clear of the small building beside the upper flight.
+  HALF = 1.35,
   RUN = 24.2,
   FALL = 13.7;
 const DOWN = [Math.cos(rad(ANGLE)), -Math.sin(rad(ANGLE))];
@@ -783,7 +784,8 @@ function court(out, d) {
     for (const [a, b] of [[[7, 27.2], [10.4, 25.6]], [[10.4, 25.6], [19.6, 22.8]], [[19.6, 22.8], [19.6, STAIR[1] + gap + 0.5]], [[19.6, STAIR[1] - gap], [19.6, -17.4]]]) zigzag(out, a, b, -1.2, F0 + 0.95, d);
   }
   const F = SF(),
-    n = pick(d, 3, 7, 24, 66),
+    // Keep each riser shallower than the clearance to the graded slope.
+    n = pick(d, 3, 44, 44, 66),
     w = HALF * 2;
   const Y = (k) => F0 - (FALL * k) / n,
     D = (k) => (RUN * k) / n;
@@ -801,7 +803,7 @@ function court(out, d) {
   for (const [a, b] of [[-0.4, 0.02], [w - 0.02, w + 0.4]]) {
     const p = (u, y, e) => F.P(u, F0 - (FALL * e) / RUN + y, e),
       hi = 0.32,
-      lo = -1.5;
+      lo = -2.25;
     quad4(out, 'pave', p(a, hi, RUN + 0.2), p(b, hi, RUN + 0.2), p(b, hi, 0), p(a, hi, 0), FLOOR);
     quad4(out, 'pave', p(a, lo, 0), p(a, lo, RUN + 0.2), p(a, hi, RUN + 0.2), p(a, hi, 0), STEP);
     quad4(out, 'pave', p(b, lo, RUN + 0.2), p(b, lo, 0), p(b, hi, 0), p(b, hi, RUN + 0.2), STEP);
