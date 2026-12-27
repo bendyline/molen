@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fox_theatre",
+  "kind": "static-structure",
+  "title": "Fox Theatre (Atlanta)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fox_theatre",
+        "output": "assets/places/dn/dn5/fox_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:271f7864998e1ec4f1404bdfb6b09f7396e72d6a16af45092614f2deb7435123"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fox_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

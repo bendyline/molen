@@ -1,0 +1,305 @@
+{
+  "id": "old_post_office_washington_d_c",
+  "planId": "old_post_office_washington_d_c",
+  "title": "Old Post Office (Washington, D.C.)",
+  "assetId": "molen.worldgen.structure.old_post_office_washington_d_c",
+  "wikidataId": "Q1141542",
+  "category": "government building",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0276,
+    "latitude": 38.8943
+  },
+  "visualBrief": "The Old Post Office on Pennsylvania Avenue, 1892-1899, by Willoughby J. Edbrooke: a Romanesque Revival castle of grey granite round a glazed court, with four corner blocks held by round turrets with stepped stone cones, tiers of arches, a bracketed cornice, steep slate roofs with gabled stone dormers, three broad entrance arches, and a clock tower 96 m high in the middle of the front with an open belfry, four pinnacled turrets and a slate pyramid.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/old_post_office_washington_d_c/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Old_Post_Office_(Washington,_D.C.)",
+    "https://commons.wikimedia.org/wiki/File:Waldorf_Astoria_Washington_DC_-_Old_Post_Office_(53840296568).jpg",
+    "https://commons.wikimedia.org/wiki/File:Richardsonian_Romanesque_-_Washington,_D.C._-_Old_Post_Office_and_Clock_Tower_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:USA-Old_Post_Office_Pavilion0.JPG",
+    "https://commons.wikimedia.org/wiki/File:Old_Post_Office_Pavilion.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "63 m wide on Pennsylvania Avenue and 96 m deep",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the levelled ground at 3.3 m: eaves 38.3 m, flat roofs 47.8 m, ridges of the corner blocks 51 m, glass roof of the court 50 to 59 m, tower ledge 74 m, tower parapet 78.3 m, finial about 96 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Clock tower 315 ft (96 m) high",
+      "source": "https://en.wikipedia.org/wiki/Old_Post_Office_(Washington,_D.C.)"
+    },
+    {
+      "fact": "Front of a corner block: two bays of 5.4 m between turrets; belt over the lower storeys 14 m, string under the top storeys 28.7 m, great arches springing at 25.3 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Waldorf_Astoria_Washington_DC_-_Old_Post_Office_(53840296568).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.3,
+    "anchor": [
+      -77.0276,
+      38.8943
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0279809,
+      38.8936206,
+      -77.0271787,
+      38.8945969
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -33,
+          -33
+        ],
+        [
+          36.5,
+          -33
+        ],
+        [
+          36.5,
+          75.5
+        ],
+        [
+          -33,
+          75.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south; the front looks north to Pennsylvania Avenue. The anchor is near the tower. Y = 0 is the levelled ground at 3.3 m, between the pavement in front and the lower street behind."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/old_post_office_washington_d_c/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 2.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -16,
+        4,
+        -88
+      ],
+      "lookAt": [
+        1,
+        34,
+        -14
+      ],
+      "fov": 62
+    },
+    {
+      "name": "northwest-corner",
+      "position": [
+        -72,
+        14,
+        -72
+      ],
+      "lookAt": [
+        0,
+        32,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entrance",
+      "position": [
+        8,
+        3,
+        -52
+      ],
+      "lookAt": [
+        1,
+        8,
+        -24
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above",
+      "position": [
+        62,
+        82,
+        104
+      ],
+      "lookAt": [
+        2,
+        32,
+        18
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The long sides and the back repeat the bays of the front; their ground floors and the arched blocks in the side courts are read from one old postcard and the laser survey.",
+    "Capitals, carved bands, the lettering on the tower and the rusticated stonework are plain shapes.",
+    "The statue of Franklin in front, flags, signs, canopies and the glazed annex behind are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.399999618530273,
+      -1.5,
+      -28.399999618530273
+    ],
+    "max": [
+      33.79999923706055,
+      96.5,
+      72.80000305175781
+    ]
+  },
+  "size": [
+    64.19999885559082,
+    98,
+    101.20000267028809
+  ],
+  "mesh": {
+    "triangles": 61763,
+    "vertices": 121353,
+    "materials": 4,
+    "bytes": 5112660,
+    "sha256": "sha256:c4684b53e74d951b2ad9b438a4f9e40efb9c82dae860c6f2e4e925a4655c82df"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

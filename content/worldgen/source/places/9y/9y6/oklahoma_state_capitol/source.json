@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oklahoma_state_capitol",
+  "kind": "static-structure",
+  "title": "Oklahoma State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oklahoma_state_capitol",
+        "output": "assets/places/9y/9y6/oklahoma_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69f3abfbfacb7b73c1531512e1179dc385e1bd7f2971d62b8a8998b1965841d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oklahoma_state_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

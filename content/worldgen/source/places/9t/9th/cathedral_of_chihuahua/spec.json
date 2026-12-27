@@ -1,0 +1,376 @@
+{
+  "id": "cathedral_of_chihuahua",
+  "planId": "cathedral_of_chihuahua",
+  "title": "Cathedral of Chihuahua",
+  "assetId": "molen.worldgen.structure.cathedral_of_chihuahua",
+  "wikidataId": "Q10663658",
+  "category": "cathedral",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -106.077336,
+    "latitude": 28.635904
+  },
+  "visualBrief": "The baroque Metropolitan Cathedral of Chihuahua (1725-1760) on the Plaza de Armas: a carved front of rose-coloured quarry stone with two tiers of six columns, saints in niches, an octagonal window and a gable with a clock under an openwork arch, between plain walls that carry two open bell towers of three stages with white caps; behind it the nave between lower aisles with balustrades, a carved portal on each side, the white dome with stone ribs, and the chapel of the Christ of Mapimi with its bell arch.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9t/9th/cathedral_of_chihuahua/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/copyright",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Chihuahua_-_2013_-_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_Chih-009.JPG",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Chihuahua_-_18.JPG",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Chihuahua_-_20.JPG",
+    "https://commons.wikimedia.org/wiki/File:South_doors.jpg",
+    "https://en.wikipedia.org/wiki/Cathedral_of_Chihuahua",
+    "https://www.openstreetmap.org/way/139840648"
+  ],
+  "dimensions": [
+    {
+      "fact": "Front 25.7 m wide, church 57 m long, 40 m across chapel and sacristy; height 40 m",
+      "source": "https://www.openstreetmap.org/way/139840648"
+    },
+    {
+      "fact": "Tower wall 17.8 m, belfry stages to 25.6, 32 and 36 m, cross 40.4 m; portal columns, window and clock read from a frontal photograph fitted to the mapped width",
+      "source": "https://commons.wikimedia.org/wiki/File:Catedral_de_Chihuahua_-_2013_-_03.JPG"
+    },
+    {
+      "fact": "Built 1725 to 1760, towers by 1758",
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_Chihuahua"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1431,
+    "anchor": [
+      -106.077336,
+      28.635904
+    ],
+    "heading": 2.295632,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving round the church, taken at 1,431 m; the terrain model carries the roofs of the church and its neighbours.",
+    "bounds": [
+      -106.0777863,
+      28.6355072,
+      -106.0767042,
+      28.6364422
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -31.8,
+          -30.6
+        ],
+        [
+          31.8,
+          -30.6
+        ],
+        [
+          31.8,
+          54.3
+        ],
+        [
+          -31.8,
+          54.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/139840648",
+    "notes": "Origin 28.635904 N, 106.077336 W on the axis of the church, +Z 41.5 degrees east of north out of the front to the Plaza de Armas. Replaces the mapped cathedral."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9t/9th/cathedral_of_chihuahua/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "lime": {
+        "slot": "roof",
+        "graph": "stucco",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      },
+      "leaf": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.95
+      },
+      "paving": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "lime": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "lime": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "lime": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-front",
+      "position": [
+        3,
+        6,
+        82
+      ],
+      "lookAt": [
+        0,
+        17,
+        28
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front-close",
+      "position": [
+        -4,
+        3,
+        47
+      ],
+      "lookAt": [
+        0,
+        11,
+        28
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-east-side",
+      "position": [
+        -31,
+        4,
+        22
+      ],
+      "lookAt": [
+        -12,
+        9,
+        -2
+      ],
+      "fov": 64
+    },
+    {
+      "name": "north-west-corner",
+      "position": [
+        36,
+        5,
+        62
+      ],
+      "lookAt": [
+        2,
+        16,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "dome-from-above",
+      "position": [
+        -34,
+        36,
+        16
+      ],
+      "lookAt": [
+        0,
+        18,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "belfries",
+      "position": [
+        17,
+        30,
+        58
+      ],
+      "lookAt": [
+        0,
+        27,
+        22
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are read from photographs scaled by the mapped width of the front, about 3 percent either way; no survey was found.",
+    "The rear wall, the sacristy and the roofs behind the parapets are estimated; the interior is not modelled.",
+    "The foliage of the carving is a simplified raised pattern and the saints are plain robed figures.",
+    "The Plaza de Armas with its bandstand is left to the map; the paving, trees, fences and the founder's statue before the church are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.062747955322266,
+      -0.10000000149011612,
+      -30.799999237060547
+    ],
+    "max": [
+      32.8682746887207,
+      40.400001525878906,
+      54.5
+    ]
+  },
+  "size": [
+    65.93102264404297,
+    40.50000152736902,
+    85.29999923706055
+  ],
+  "mesh": {
+    "triangles": 55436,
+    "vertices": 112106,
+    "materials": 6,
+    "bytes": 4704672,
+    "sha256": "sha256:f93268e3568ebc51c7bc07b1f925c6fa913fd7a1fb68c356de04bcdbcb561902"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

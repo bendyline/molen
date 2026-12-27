@@ -1,0 +1,300 @@
+{
+  "id": "palacio_de_los_lopez",
+  "planId": "palacio_de_los_lopez",
+  "title": "Palacio de los López",
+  "assetId": "molen.worldgen.structure.palacio_de_los_lopez",
+  "wikidataId": "Q3298842",
+  "category": "presidential palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -57.6373123,
+    "latitude": -25.2773371
+  },
+  "visualBrief": "Palacio de los López in Asunción, the seat of Paraguay's government (begun 1857 for Francisco Solano López under Francisco Wisner and Alonso Taylor, finished in the 1890s): two storeys on three sides of a garden court, with five open loggia arches over five glazed ones at either side of a pillared porch, a balcony and a pediment; wings that end in canted bays with green shutters under curved gables; a square tower over the centre with three arched windows a side, a balustrade, four piers with dark spires and the flag. The side towards the bay has thirteen open arches over thirteen fan-lit windows on a basement storey, a double stair, a terrace with a balustrade and broad steps down to the lawn. Pink walls and ochre columns, as painted today.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6e/6ex/palacio_de_los_lopez/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Gran_Palacio_Nacional_de_Paraguay.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_Lopez_from_above.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_los_López_Asunción_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:00_3819_Asunción_-_Paraguay_(Südamerika).jpg",
+    "https://commons.wikimedia.org/wiki/File:PY_Asuncion_0610_004_(17071619360).jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_los_López_en_Asunción.jpg",
+    "https://commons.wikimedia.org/wiki/File:Contrafrente,_Casa_de_Gobierno,_Asunción,_Paraguay_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Asunción_Governor's_Palace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_los_Lopez,_Asunción_PAR.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/957263953"
+  ],
+  "dimensions": [
+    {
+      "fact": "House 62.8 m by 41 m without its bays; wings 11 m wide; porch 11.4 m wide and 9.6 m deep",
+      "source": "https://www.openstreetmap.org/way/957263953"
+    },
+    {
+      "fact": "Thirteen arches on the bay side 3 m apart; floor of the ground storey 2.8 m above the terrace, main cornice 10.5 m and top of the balustrade 11.4 m above that floor: scaled by the front's width from a photograph taken square on",
+      "source": "https://commons.wikimedia.org/wiki/File:Gran_Palacio_Nacional_de_Paraguay.jpg"
+    },
+    {
+      "fact": "Tower about 10.2 m square, its cornice 23 m and the tips of its spires 29 m above that floor, allowing for its greater distance from the camera",
+      "source": "https://commons.wikimedia.org/wiki/File:Gran_Palacio_Nacional_de_Paraguay.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 73.5,
+    "anchor": [
+      -57.6373123,
+      -25.2773371
+    ],
+    "heading": -0.493928,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -57.6377273,
+      -25.2776779,
+      -57.6368455,
+      -25.2769092
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -34.2,
+          24.6
+        ],
+        [
+          34.2,
+          24.6
+        ],
+        [
+          34.2,
+          -35.6
+        ],
+        [
+          -34.2,
+          -35.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/957263953",
+    "notes": "Y = 0 is the garden court, at 73.5 m; the basement shows on the bay side, where the ground lies about 3 m lower."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6e/6ex/palacio_de_los_lopez/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "court",
+      "position": [
+        5,
+        4,
+        62
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -30,
+        42,
+        75
+      ],
+      "lookAt": [
+        0,
+        6,
+        -4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "bay-side",
+      "position": [
+        26,
+        4,
+        -78
+      ],
+      "lookAt": [
+        0,
+        7,
+        -14
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rio-apa-side",
+      "position": [
+        -72,
+        10,
+        -46
+      ],
+      "lookAt": [
+        -8,
+        8,
+        -6
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs; the long sides towards Calle Río Apa and Calle Río Aquidabán are taken to have the windows of the court sides, ten bays each.",
+    "The bronze figure and busts by the stairs, the tall separate flagpole in the round flower bed, lamps, guard posts and roof machinery are left out.",
+    "The depth of the terrace is estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.97999954223633,
+      -6.5,
+      -35.099998474121094
+    ],
+    "max": [
+      32.97999954223633,
+      33.599998474121094,
+      21.899999618530273
+    ]
+  },
+  "size": [
+    65.95999908447266,
+    40.099998474121094,
+    56.99999809265137
+  ],
+  "mesh": {
+    "triangles": 54566,
+    "vertices": 107634,
+    "materials": 4,
+    "bytes": 4532332,
+    "sha256": "sha256:8efd40a43db99dbd1955e55f0d2e315526795f16fce441aac20b12062c85e522"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

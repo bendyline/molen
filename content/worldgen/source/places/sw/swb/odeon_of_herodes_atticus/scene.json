@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Odeon of Herodes Atticus",
+  "seed": "odeon_of_herodes_atticus",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      52,
+      48,
+      -62
+    ],
+    "lookAt": [
+      -4,
+      6,
+      2
+    ],
+    "fov": 45
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.odeon_of_herodes_atticus",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.5,
+              0.85,
+              0.6
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

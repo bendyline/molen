@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mar_a_lago",
+  "kind": "static-structure",
+  "title": "Mar-a-Lago",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mar_a_lago",
+        "output": "assets/places/dh/dhx/mar_a_lago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ad8e1f401f8091219caa4a6ba70afed86926bb48031281f6d494766b99686c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mar_a_lago",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

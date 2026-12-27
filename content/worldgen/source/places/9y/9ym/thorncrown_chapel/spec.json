@@ -1,0 +1,347 @@
+{
+  "id": "thorncrown_chapel",
+  "planId": "thorncrown_chapel",
+  "title": "Thorncrown Chapel",
+  "assetId": "molen.worldgen.structure.thorncrown_chapel",
+  "wikidataId": "Q1136273",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -93.7714668,
+    "latitude": 36.4173785
+  },
+  "visualBrief": "E. Fay Jones's chapel of 1980 in the woods outside Eureka Springs. A steep gable roof on slender grey-stained pine posts stands over low fieldstone walls; crossing braces between the posts make a lattice that runs the length of the nave, and free lattice frames hang under the deep overhang at both ends. A skylight opens the ridge, rafter tails show along the eaves, and oak doors with a gabled head stand one bay behind the front posts. No piece was larger than two people could carry through the woods.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9ym/thorncrown_chapel/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Thorncrown_Chapel_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Thorncrown_Chapel_interior.jpg",
+    "https://commons.wikimedia.org/wiki/File:09-02-06-ThorncrownChapel1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Thorncrown_Chapel_timber_lattice_roof_structure.jpg",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ar_m_3609334_se_15_030_20231006_20240104",
+    "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "https://www.openstreetmap.org/way/875497975",
+    "https://en.wikipedia.org/wiki/Thorncrown_Chapel"
+  ],
+  "dimensions": [
+    {
+      "fact": "48 ft (14.6 m) high, 24 ft (7.3 m) wide and 60 ft (18.3 m) long, with 425 windows",
+      "source": "https://en.wikipedia.org/wiki/Thorncrown_Chapel"
+    },
+    {
+      "fact": "Roof 25.5 m by 12.5 m in the map; the entrance end is the southwest one, where the footpath arrives",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Eaves about 9.4 m over the floor, roof pitch about 35 degrees, braces rising at 33 degrees and crossing at 5.8 to 6.2 m, uprights ending at 3.1 m, stone walls 0.74 m high, doors 1.5 m wide and 2.85 m high: from a camera fitted to the front photograph with the published width and the mapped roof",
+      "source": "https://commons.wikimedia.org/wiki/File:Thorncrown_Chapel_2017.jpg"
+    },
+    {
+      "fact": "Skylight about 12 m long and 1.4 m wide on each side of the ridge",
+      "source": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ar_m_3609334_se_15_030_20231006_20240104"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 393.4,
+    "anchor": [
+      -93.7714668,
+      36.4173785
+    ],
+    "heading": -0.898845,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The pad under the roof is graded level at 393.4 m, the height of the bare ground along its axis; the walls and floor run 1.6 to 1.8 m below it.",
+    "bounds": [
+      -93.7716506,
+      36.4172397,
+      -93.771283,
+      36.4175173
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.1,
+          -14.6
+        ],
+        [
+          8.1,
+          -14.6
+        ],
+        [
+          8.1,
+          14.6
+        ],
+        [
+          -8.1,
+          14.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/875497975 (building 35185247586807 in the zoom-15 tiles)",
+    "notes": "Origin at the middle of the mapped roof; +Z faces southwest, where the footpath meets the doors."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9ym/thorncrown_chapel/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "shingle": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.92
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "flag": {
+        "slot": "foundation",
+        "graph": "stone",
+        "roughness": 0.9
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "flag": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "flag": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "flag": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.9
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "entrance",
+      "position": [
+        0.2,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        8.2,
+        9
+      ],
+      "fov": 62
+    },
+    {
+      "name": "uphill-side",
+      "position": [
+        24,
+        7,
+        16
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-corner",
+      "position": [
+        -17,
+        5,
+        -24
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "nave",
+      "position": [
+        0,
+        2,
+        6.6
+      ],
+      "lookAt": [
+        0,
+        5,
+        -6
+      ],
+      "fov": 70
+    },
+    {
+      "name": "from-above",
+      "position": [
+        26,
+        34,
+        22
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The glass is left out: the panes are clear, and window glass in the World is opaque and would hide the lattice and the trees behind it.",
+    "The rear end is drawn like the front one, without doors; no open photograph shows it from outside.",
+    "Heights are from one photograph and good to about 0.5 m; the published height is probably taken from the lower ground beside the walls.",
+    "The hollow steel joints of the braces, the ferns and the furniture of the raised end are simplified or left out.",
+    "The worship center of 1989 to the southwest is a separate building and is left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.900000095367432,
+      -1.7999999523162842,
+      -12.75
+    ],
+    "max": [
+      6.53000020980835,
+      14.119999885559082,
+      15.899999618530273
+    ]
+  },
+  "size": [
+    13.430000305175781,
+    15.919999837875366,
+    28.649999618530273
+  ],
+  "mesh": {
+    "triangles": 6084,
+    "vertices": 12180,
+    "materials": 5,
+    "bytes": 514712,
+    "sha256": "sha256:9d4491ed6ae27e6e510b6d240321cd881d71d82121cb418330a297f4d8bd3303"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

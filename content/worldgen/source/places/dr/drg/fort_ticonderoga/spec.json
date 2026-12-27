@@ -1,0 +1,424 @@
+{
+  "id": "fort_ticonderoga",
+  "planId": "fort_ticonderoga",
+  "title": "Fort Ticonderoga",
+  "assetId": "molen.worldgen.structure.fort_ticonderoga",
+  "wikidataId": "Q1438776",
+  "category": "fortification",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.38765,
+    "latitude": 43.84177
+  },
+  "visualBrief": "The star fort the French built as Carillon from 1755 between Lake Champlain and Lake George, taken by Ethan Allen in 1775 and rebuilt from its ruins since 1909. A square of grey rubble-stone ramparts with a pointed bastion at each corner and paved gun platforms lined with cannon; two detached demilunes to the west and north reached by timber bridges; round the sunken place d'armes the long south and west barracks, red roofs cut up by stone party walls, tall chimneys and stone wall dormers, and the King's Warehouse of 2008 with a hipped shingle roof and dark red shutters; a zigzag battery wall and flagstaff over the slope to the lake.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/drg/fort_ticonderoga/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Fort_Carillon_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Ticonderoga,_inside_the_first_wall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Ticonderoga_interior_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Ticonderoga_interior_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Ticonderoga_barracks,_canon.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fort_Ticonderoga_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_ticonderoga_drawbridge_to_demilune.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fort_Ticonderoga_viewed_from_Mt._Defiance_(1).jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Walls about 97 m west to east and 77 m south to north over the bastions, curtains about 45 and 33 m, demilunes 31 x 34 m and 41 x 32 m",
+      "source": "footprint.json (OpenStreetMap relation 15965754)"
+    },
+    {
+      "fact": "South barracks 44.2 x 8.2 m, west barracks 32 m long, King's Warehouse about 25 x 8.5 m",
+      "source": "footprint.json (OpenStreetMap ways 122318061, 122318060 and 122318054)"
+    },
+    {
+      "fact": "Gun platform about 3.5 m over the place d'armes, parapet 1.15 m, barracks eaves 2.8 m over the platform",
+      "source": "Commons, Fort Ticonderoga, inside the first wall.jpg and Fort Ticonderoga interior (1).jpg, scaled from people, doors and storeys"
+    },
+    {
+      "fact": "Battery wall and covered way",
+      "source": "Commons, Fort Carillon 1.jpg, an air photograph fitted to 14 mapped corners (within 3 m)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 58.1,
+    "anchor": [
+      -73.38765,
+      43.84177
+    ],
+    "heading": 2.900093,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -73.3885959,
+      43.8412106,
+      -73.3868366,
+      43.8423241
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          10.5,
+          -35.5
+        ],
+        [
+          10.5,
+          -44
+        ],
+        [
+          41.5,
+          -50.5
+        ],
+        [
+          38.5,
+          -29
+        ],
+        [
+          47,
+          -32
+        ],
+        [
+          76,
+          -9
+        ],
+        [
+          42,
+          9
+        ],
+        [
+          36.5,
+          8
+        ],
+        [
+          39.5,
+          30
+        ],
+        [
+          14,
+          33
+        ],
+        [
+          -4.4,
+          64.5
+        ],
+        [
+          -32,
+          33
+        ],
+        [
+          -31,
+          25
+        ],
+        [
+          -59.5,
+          31.5
+        ],
+        [
+          -56.5,
+          9
+        ],
+        [
+          -49,
+          8
+        ],
+        [
+          -53,
+          -25.5
+        ],
+        [
+          -57.5,
+          -25.5
+        ],
+        [
+          -61,
+          -49
+        ],
+        [
+          -33,
+          -42.7
+        ],
+        [
+          -32,
+          -35.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/15965754",
+    "notes": "The anchor lies in the place d'armes, +X runs west along the south barracks and +Z faces north. The mapped ramparts and the three buildings inside them are replaced together; the log house to the west stays. The court and the path behind the battery are levelled, and the walls go four metres below the court's floor on the falling ground."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/drg/fort_ticonderoga/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone",
+        "roughness": 0.95
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.9
+      },
+      "shingle": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.93
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-gate",
+      "position": [
+        40,
+        12,
+        -100
+      ],
+      "lookAt": [
+        -6,
+        4,
+        -20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "court",
+      "position": [
+        -2,
+        13,
+        40
+      ],
+      "lookAt": [
+        -6,
+        3,
+        -16
+      ],
+      "fov": 60
+    },
+    {
+      "name": "northwest-air",
+      "position": [
+        95,
+        48,
+        70
+      ],
+      "lookAt": [
+        4,
+        0,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "southeast-air",
+      "position": [
+        -90,
+        55,
+        -95
+      ],
+      "lookAt": [
+        -4,
+        0,
+        -2
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from people and doors in photographs; no measured section was found, so the ramparts may be out by half a metre.",
+    "Windows and doors follow the pattern of the photographs, not a count of every bay; the guns are evenly spaced, about fifty of the larger number there.",
+    "The battery wall and the covered way are not mapped and were placed from one air photograph. The palisade, the glacis and the east side's lower walls are left out, and the ditch is no deeper than the World's ground."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -58.74545669555664,
+      -6.5,
+      -73.87136840820312
+    ],
+    "max": [
+      91.18154907226562,
+      17.5,
+      85.0355453491211
+    ]
+  },
+  "size": [
+    149.92700576782227,
+    24,
+    158.90691375732422
+  ],
+  "mesh": {
+    "triangles": 22333,
+    "vertices": 41851,
+    "materials": 6,
+    "bytes": 1778304,
+    "sha256": "sha256:a91e6083c48aa454369a2092771084cd4e7aafe3fe55f6d93507d24bea464af1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

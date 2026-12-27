@@ -1,0 +1,301 @@
+{
+  "id": "wilshire_grand_center",
+  "planId": "wilshire_grand_center",
+  "title": "Wilshire Grand Center",
+  "assetId": "molen.worldgen.structure.wilshire_grand_center",
+  "wikidataId": "Q2582539",
+  "category": "skyscraper",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -118.260359,
+    "latitude": 34.050019
+  },
+  "visualBrief": "The tallest building in California (AC Martin, 2017): a tower whose long side toward Seventh Street is one bowed sheet of pale blue glass, whose narrow ends lean in and are banded with light metal on either side of a projecting spine, with a sail of teal glass for a crown and a white spire on its end over Figueroa Street. Beside it a low block with ballrooms and a pool on the roof, and a raised plaza at the corner.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q5/wilshire_grand_center/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/copyright",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3411862_se_11_060_20240506",
+    "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_403.jpg",
+    "https://commons.wikimedia.org/wiki/File:48_California_Willshire_Grand.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_Center,_Los_Angeles_(July_2022)_from_Aven.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inter-Continental_Los_angeles_(35966531210).jpg",
+    "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_office_tower_June_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wilshire_Grand2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wilshire_Grand.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_-_February_2024_-_Sarah_Stierch_01.jpg",
+    "https://en.wikipedia.org/wiki/Wilshire_Grand_Center"
+  ],
+  "dimensions": [
+    {
+      "fact": "335.3 m to the tip of the spire, 73 storeys, opened 23 June 2017",
+      "source": "https://en.wikipedia.org/wiki/Wilshire_Grand_Center"
+    },
+    {
+      "fact": "The main deck is 242.7 m over the lowest ground of the survey; the tower is 34 m wide and shrinks from about 75 m long at the podium's roof to about 54 m at the deck",
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json"
+    },
+    {
+      "fact": "The low block's roof is at 34.4 m, the terrace with the pool at 27.8 m",
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 88,
+    "anchor": [
+      -118.260359,
+      34.050019
+    ],
+    "heading": 0.919789,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 88.0 m, the World's ground on the plaza; it falls to 85 m at Seventh and Figueroa Streets and climbs to 94 m on Francisco Street and Wilshire Boulevard. The plaza stands 1.6 m over Y = 0 with steps to the corner; walls go down 3 m. Not graded.",
+    "bounds": [
+      -118.2612887,
+      34.0495568,
+      -118.2594327,
+      34.0507617
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -57.5,
+          -64
+        ],
+        [
+          55,
+          -64
+        ],
+        [
+          55,
+          65.5
+        ],
+        [
+          30,
+          65.5
+        ],
+        [
+          16,
+          59.8
+        ],
+        [
+          -4,
+          59.8
+        ],
+        [
+          -14,
+          58
+        ],
+        [
+          -28,
+          48
+        ],
+        [
+          -34,
+          37
+        ],
+        [
+          -35,
+          15
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Origin in the middle of the ground covered, +Z south-east over Figueroa Street, +X to Wilshire Boulevard (heading 52.7 degrees)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9q/9q5/wilshire_grand_center/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "panel": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      },
+      "paint": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 1.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "seventh-and-figueroa",
+      "position": [
+        -75,
+        3,
+        130
+      ],
+      "lookAt": [
+        10,
+        95,
+        15
+      ],
+      "fov": 70
+    },
+    {
+      "name": "from-the-freeway",
+      "position": [
+        -330,
+        60,
+        110
+      ],
+      "lookAt": [
+        5,
+        130,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "crown",
+      "position": [
+        -120,
+        290,
+        150
+      ],
+      "lookAt": [
+        28,
+        245,
+        25
+      ],
+      "fov": 45
+    },
+    {
+      "name": "plaza",
+      "position": [
+        -45,
+        14,
+        95
+      ],
+      "lookAt": [
+        0,
+        14,
+        15
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "The round sign on the crown is a disc in red and blue instead of the airline's mark; the pictures shown on the glass are left out.",
+    "The flat north-eastern face has no photograph with an open licence from near by; it repeats the lines of the other long face.",
+    "The heights of the crown (274 m) are scaled from two photographs between the surveyed deck and the published tip.",
+    "The low block's foot on Wilshire Boulevard and the net canopy's curve are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -55.86591339111328,
+      -3,
+      -62.29999923706055
+    ],
+    "max": [
+      54,
+      332.6300048828125,
+      64
+    ]
+  },
+  "size": [
+    109.86591339111328,
+    335.6300048828125,
+    126.29999923706055
+  ],
+  "mesh": {
+    "triangles": 12470,
+    "vertices": 25392,
+    "materials": 3,
+    "bytes": 1065956,
+    "sha256": "sha256:4037d195fec5b3b41168d416c0f0cbb5332db3214e266171babc891e254d01aa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

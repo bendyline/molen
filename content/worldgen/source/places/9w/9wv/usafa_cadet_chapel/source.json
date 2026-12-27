@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.usafa_cadet_chapel",
+  "kind": "static-structure",
+  "title": "United States Air Force Academy Cadet Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.usafa_cadet_chapel",
+        "output": "assets/places/9w/9wv/usafa_cadet_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee6bed66851b69c7eb9ad884f3472b546560c673ab52e2e1a8f289b0e6fa6d09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "usafa_cadet_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

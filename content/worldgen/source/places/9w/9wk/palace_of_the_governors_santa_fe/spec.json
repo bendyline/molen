@@ -1,0 +1,308 @@
+{
+  "id": "palace_of_the_governors_santa_fe",
+  "planId": "palace_of_the_governors_santa_fe",
+  "title": "Palace of the Governors",
+  "assetId": "molen.worldgen.structure.palace_of_the_governors_santa_fe",
+  "wikidataId": "Q2442235",
+  "category": "palace",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.9382296,
+    "latitude": 35.687763
+  },
+  "visualBrief": "The long, low adobe government house on the north side of the Santa Fe Plaza, begun by the Spanish in 1610 and restored to its present look in 1909-1913: one storey behind a portal of sixteen rough wooden posts with carved brackets, vigas and water spouts, blunt adobe pavilions with an open window at both ends, whitewashed walls with green-framed windows in the portal's shade, and a courtyard between its wings behind.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9w/9wk/palace_of_the_governors_santa_fe/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Santa_Fe_2_(15528352405).jpg",
+    "https://commons.wikimedia.org/wiki/File:Palace_of_the_Governors_pano.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palace_of_the_Governors_Santa_Fe.JPG",
+    "https://commons.wikimedia.org/wiki/File:Santa_Fe_Palace_of_the_Governors.JPG",
+    "https://commons.wikimedia.org/wiki/File:Palace_of_the_Governors_(4101684497).jpg",
+    "https://commons.wikimedia.org/wiki/File:Palace_of_the_Governors_-_7.26.2025.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip"
+  ],
+  "dimensions": [
+    {
+      "fact": "Front 77.9 m long, main building and portal 19.2 m deep, 40 m deep with the courtyard",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Sixteen posts 4.07 m apart, 3.3 m to their brackets; parapet over the portal 5.1 to 5.2 m, pavilions 5.5 m; pavilion window 3.3 m wide from 1.2 to 2.9 m",
+      "source": "Solved from photographs on the mapped plan"
+    },
+    {
+      "fact": "Low metal gable roof with its ridge along the middle, white flat roofs over the portal and the back range",
+      "source": "NAIP orthophoto"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 2131.9,
+    "anchor": [
+      -105.9382296,
+      35.687763
+    ],
+    "heading": -0.286234,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -105.9386767,
+      35.6876307,
+      -105.9376494,
+      35.6882096
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -41.2,
+          3.2
+        ],
+        [
+          41.2,
+          3.2
+        ],
+        [
+          41.4,
+          -18
+        ],
+        [
+          43,
+          -39.7
+        ],
+        [
+          10,
+          -40.2
+        ],
+        [
+          -40.2,
+          -39.9
+        ],
+        [
+          -41.4,
+          -31
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (buildings 35184682922170 and 35185138456710 in the zoom-15 tiles)",
+    "notes": "+Z looks south-southwest out of the portal to the Plaza, +X runs along the front to Washington Avenue. The outline takes in the courtyard and stops at the history museum behind it. The ground is levelled at 2131.6 m, 0.3 m below the portal's floor."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9w/9wk/palace_of_the_governors_santa_fe/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.95
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -46,
+        2.2,
+        22
+      ],
+      "lookAt": [
+        -12,
+        3,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "portal",
+      "position": [
+        14,
+        1.9,
+        13
+      ],
+      "lookAt": [
+        0,
+        3,
+        -1
+      ],
+      "fov": 56
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -52,
+        34,
+        -78
+      ],
+      "lookAt": [
+        0,
+        1,
+        -16
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east",
+      "position": [
+        52,
+        3,
+        16
+      ],
+      "lookAt": [
+        20,
+        3,
+        -2
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The courtyard's walls, the back range and the side wings' windows are plain guesses in the same style; no open photograph shows them.",
+    "The street falls about 1.5 m along the front in the World; the model stands on one level.",
+    "The vendors and the courtyard's trees are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -39.70000076293945,
+      -1.2999999523162842,
+      -38.22999954223633
+    ],
+    "max": [
+      41.029998779296875,
+      9.800000190734863,
+      2.799999952316284
+    ]
+  },
+  "size": [
+    80.72999954223633,
+    11.100000143051147,
+    41.02999949455261
+  ],
+  "mesh": {
+    "triangles": 10413,
+    "vertices": 20149,
+    "materials": 4,
+    "bytes": 853028,
+    "sha256": "sha256:7bbbab7700ac4dbe8c3dffb7197c925200a6384d9adc435ab1effd77aa0597ce"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

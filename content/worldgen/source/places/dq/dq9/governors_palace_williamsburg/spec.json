@@ -1,0 +1,401 @@
+{
+  "id": "governors_palace_williamsburg",
+  "planId": "governors_palace_williamsburg",
+  "title": "Governor's Palace",
+  "assetId": "molen.worldgen.structure.governors_palace_williamsburg",
+  "wikidataId": "Q378819",
+  "category": "historic house museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.7021553,
+    "latitude": 37.2740784
+  },
+  "visualBrief": "The residence of Virginia's royal governors in Williamsburg, begun in 1706, burned in 1781 while it served as a hospital, and rebuilt on its old foundations in 1931 to 1934. A tall brick house of five bays with an iron balcony, a steep slate roof with dormers, a balustraded deck between two great chimneys and a six-sided cupola; behind it the gabled ballroom wing of the 1750s; in front two brick outbuildings gable end to the green and a forecourt wall that curves in to a white iron gate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dq9/governors_palace_williamsburg/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_Governor's_Palace_Main_Building.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Governor's_Palace_--_Williamsburg_(VA)_September_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Governors_Palace_-_ballroom_wing_-_Colonial_Williamsburg_(6544538783).jpg",
+    "https://commons.wikimedia.org/wiki/File:Backpalace_Williamsburg_Virginia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_-_Governor's_Palace_exterior,_2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:66000925_governors01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Governor's_Palace_Gate_1.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Governor%27s_Palace_(Williamsburg,_Virginia)"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: main house 18.8 m by 17.3 m, ballroom wing 10 m by 23 m, outbuildings about 6.3 m by 18 m, forecourt wall and gate (OpenStreetMap way 296923435 and its neighbors)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Heights scaled from two square-on photographs against the mapped width: eaves 9.4 m, deck 15.4 m, chimneys 20.3 m, cupola 24.9 m to its ball and 28 m to the vane, ballroom ridge 9 m, outbuilding ridges 8.2 m",
+      "source": "reference-observations.json"
+    },
+    {
+      "fact": "Built from 1706, ballroom wing added in 1751 to 1752, burned on December 22, 1781, reconstruction opened on April 23, 1934",
+      "source": "https://en.wikipedia.org/wiki/Governor%27s_Palace_(Williamsburg,_Virginia)"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 23.8,
+    "anchor": [
+      -76.7021553,
+      37.2740784
+    ],
+    "heading": 0.047124,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -76.7024226,
+      37.2738206,
+      -76.701869,
+      37.2743786
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          5.81,
+          -33.12
+        ],
+        [
+          5.81,
+          -9.89
+        ],
+        [
+          10.62,
+          -9.87
+        ],
+        [
+          10.6,
+          9.85
+        ],
+        [
+          -10.62,
+          9.87
+        ],
+        [
+          -10.61,
+          2.16
+        ],
+        [
+          -10.6,
+          -9.85
+        ],
+        [
+          -6.5,
+          -9.86
+        ],
+        [
+          -6.5,
+          -33.09
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            5.81,
+            -33.12
+          ],
+          [
+            5.81,
+            -9.89
+          ],
+          [
+            10.62,
+            -9.87
+          ],
+          [
+            10.6,
+            9.85
+          ],
+          [
+            -10.62,
+            9.87
+          ],
+          [
+            -10.61,
+            2.16
+          ],
+          [
+            -10.6,
+            -9.85
+          ],
+          [
+            -6.5,
+            -9.86
+          ],
+          [
+            -6.5,
+            -33.09
+          ]
+        ],
+        [
+          [
+            24.08,
+            27.72
+          ],
+          [
+            13.77,
+            27.62
+          ],
+          [
+            13.71,
+            7.11
+          ],
+          [
+            24.04,
+            7.08
+          ]
+        ],
+        [
+          [
+            -13.3,
+            27.54
+          ],
+          [
+            -24.07,
+            27.55
+          ],
+          [
+            -24.04,
+            7.03
+          ],
+          [
+            -13.3,
+            7.03
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/296923435",
+    "notes": "The anchor lies in the middle of the main house; +Z runs south to Palace Green. The model replaces the mapped house and its two flanking buildings; the other outbuildings stay as mapped."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dq9/governors_palace_williamsburg/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.8
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        3,
+        3,
+        62
+      ],
+      "lookAt": [
+        0,
+        10,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-southwest",
+      "position": [
+        -46,
+        11,
+        50
+      ],
+      "lookAt": [
+        0,
+        7,
+        6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "ballroom-wing",
+      "position": [
+        24,
+        4,
+        -52
+      ],
+      "lookAt": [
+        0,
+        7,
+        -14
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gate-close",
+      "position": [
+        4,
+        2.2,
+        44
+      ],
+      "lookAt": [
+        0,
+        6,
+        14
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Heights come from photographs, good to about 0.4 m.",
+    "The carved lion and unicorn on the gate piers are left out, and a plain gilded shield stands for the carved royal arms in the garden gable.",
+    "The scrollwork of the gate and the balcony railing are simplified.",
+    "The gardens, the entry lodges, the kitchen yard and the long walls round the grounds are not part of the model.",
+    "The two outbuildings are drawn alike, narrower than their mapped outlines as the orthophoto shows them."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -28.3892822265625,
+      -1.7999999523162842,
+      -34.68333435058594
+    ],
+    "max": [
+      28.3892822265625,
+      28,
+      31.940000534057617
+    ]
+  },
+  "size": [
+    56.778564453125,
+    29.799999952316284,
+    66.62333488464355
+  ],
+  "mesh": {
+    "triangles": 24946,
+    "vertices": 49564,
+    "materials": 4,
+    "bytes": 2086412,
+    "sha256": "sha256:9cf179d0eae4710e12de1b62e1545ecc37adb8c286fe5f4fec46336a07a1bc89"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

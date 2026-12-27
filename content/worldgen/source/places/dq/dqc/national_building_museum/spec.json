@@ -1,0 +1,302 @@
+{
+  "id": "national_building_museum",
+  "planId": "national_building_museum",
+  "title": "National Building Museum",
+  "assetId": "molen.worldgen.structure.national_building_museum",
+  "wikidataId": "Q624008",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0177,
+    "latitude": 38.8977
+  },
+  "visualBrief": "The Pension Building of 1882-1887 by Montgomery C. Meigs: a red-brick palace of three storeys after the Palazzo Farnese, with 27 by 13 windows under pointed and curved pediments, a buff terracotta frieze of soldiers all round above the ground floor, an arched doorway in the middle of each front, and above the roof the brick walls, big arched windows, gables, glazed monitors and one tall chimney of its great covered court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_building_museum/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/National_Building_Museum",
+    "https://commons.wikimedia.org/wiki/File:National_Building_Museum_-_November_2023_-_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inauguration_Hall_Waschington_DC_USA.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nat_Bldg_Museum_-_Exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Building_Museum_-_1.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "122 m long and 61 m wide (400 by 200 ft)",
+      "source": "https://en.wikipedia.org/wiki/National_Building_Museum"
+    },
+    {
+      "fact": "Over the ground at 12.9 m: eaves 23.1 m, court walls from 24.4 m, wing eaves 29 m, wing ridge 36.6 m, monitors 39.4 m, middle eaves 37.4 m, middle ridge 46.1 m",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "27 bays of 4.3 m, the middle one 5 m from its neighbours; frieze 6 to 7.1 m up; windows 7.7 to 10.4 m and 14.9 to 17.6 m; seven arches 3.7 m wide in the middle of the court wall under eleven lights in the gable",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Building_Museum_-_November_2023_-_2.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 12.9,
+    "anchor": [
+      -77.0177,
+      38.8977
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0182944,
+      38.897448,
+      -77.0168112,
+      38.8980689
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -51.5,
+          -41
+        ],
+        [
+          77,
+          -41
+        ],
+        [
+          77,
+          28
+        ],
+        [
+          -51.5,
+          28
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south; the front looks south to F Street and Judiciary Square. Y = 0 is the levelled ground at 12.9 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_building_museum/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        6,
+        108
+      ],
+      "lookAt": [
+        12,
+        18,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "southwest-corner",
+      "position": [
+        -92,
+        16,
+        66
+      ],
+      "lookAt": [
+        4,
+        15,
+        -4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "doorway",
+      "position": [
+        20,
+        4,
+        52
+      ],
+      "lookAt": [
+        13,
+        9,
+        24
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above",
+      "position": [
+        90,
+        70,
+        70
+      ],
+      "lookAt": [
+        14,
+        20,
+        -6
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "No picture in the sources shows the two ends or the back: they repeat the front, and the end gables of the court are a guess from its front.",
+    "The frieze is a row of plain raised shapes; keystones, spandrel figures and the ornament of the cornice are simplified.",
+    "The laser survey of 2014 shows three tall objects on the south wall of the court; only the west chimney stands in the photographs of 2023, so only it is drawn.",
+    "Fences, planting, signs and the Metro entrance in front are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -50.29999923706055,
+      -1.5,
+      -39.45000076293945
+    ],
+    "max": [
+      75.19999694824219,
+      46.305885314941406,
+      25.049999237060547
+    ]
+  },
+  "size": [
+    125.49999618530273,
+    47.805885314941406,
+    64.5
+  ],
+  "mesh": {
+    "triangles": 48423,
+    "vertices": 95039,
+    "materials": 4,
+    "bytes": 4005292,
+    "sha256": "sha256:b9a2269dacf6ce74f3c0814324f4972db2146902946e1420d947b9fdafe366b8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

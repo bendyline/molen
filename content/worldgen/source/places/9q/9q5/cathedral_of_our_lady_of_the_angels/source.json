@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_our_lady_of_the_angels",
+  "kind": "static-structure",
+  "title": "Cathedral of Our Lady of the Angels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_our_lady_of_the_angels",
+        "output": "assets/places/9q/9q5/cathedral_of_our_lady_of_the_angels/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61d9b182a181b742d996078a28f7414aee27df03b4c29c64dcba6e0ea53594a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_our_lady_of_the_angels",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

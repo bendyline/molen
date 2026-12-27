@@ -1,0 +1,280 @@
+{
+  "id": "claudio_santoro_national_theater",
+  "planId": "claudio_santoro_national_theater",
+  "title": "Cláudio Santoro National Theater",
+  "assetId": "molen.worldgen.structure.claudio_santoro_national_theater",
+  "wikidataId": "Q3462810",
+  "category": "theatre",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -47.8804504,
+    "latitude": -15.792053
+  },
+  "visualBrief": "The Cláudio Santoro National Theatre in Brasília (Oscar Niemeyer, 1960-1981): a truncated pyramid on a slanting plan, its long west slope and short east slope of dark glass between concrete ribs, its north and south slopes covered by Athos Bulcão's relief of concrete blocks between the deep smooth flanks of the outer ribs, a tilted roof slab over the rooms on the flat top, the entrance bridge from the street and the small side door with its ramp.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6v/6vj/claudio_santoro_national_theater/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Brasília_-_Teatro_nacional.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_Cláudio_Santoro_-_Brasilia_-_DSC00304.JPG",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_Claudio_Santoro_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Webysther_20180212143333_-_Teatro_Nacional.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_Cláudio_Santoro_-_Brasília_-_20150607115904.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_Cláudio_Santoro_-_Brasilia_-_DSC00324.JPG",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/190186231",
+    "https://commons.wikimedia.org/wiki/File:Bras%C3%ADlia_-_Teatro_nacional.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_Cl%C3%A1udio_Santoro_-_Brasilia_-_DSC00304.JPG"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan of the pyramid: west foot 101 m, east foot 46 m, north side 139 m, south side 138 m, flat top 25-40 m by 37 m; height with the roof slab 27.4 m (GDF building data)",
+      "source": "https://www.openstreetmap.org/way/190186231"
+    },
+    {
+      "fact": "Twelve bays between thirteen ribs on the west slope, the entrance in the seventh from the north",
+      "source": "https://commons.wikimedia.org/wiki/File:Bras%C3%ADlia_-_Teatro_nacional.jpg"
+    },
+    {
+      "fact": "Eight bays on the east slope; relief set about 3 m below the edge of the outer ribs; ramp in the south wall",
+      "source": "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_-_panoramio.jpg"
+    },
+    {
+      "fact": "Top of the relief about 25 m over the lawn, scaled against the mapped top edge of 37.6 m from a square-on photograph of the north side",
+      "source": "https://commons.wikimedia.org/wiki/File:Teatro_Nacional_Cl%C3%A1udio_Santoro_-_Brasilia_-_DSC00304.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1091,
+    "anchor": [
+      -47.8804504,
+      -15.792053
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -47.8812019,
+      -15.7926064,
+      -47.8797073,
+      -15.7914906
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -47.6,
+          -62.5
+        ],
+        [
+          79.6,
+          11.2
+        ],
+        [
+          63.2,
+          61.5
+        ],
+        [
+          -80.5,
+          43
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/190186231",
+    "notes": "Y = 0 is the ground at the foot of the slopes, graded level at 1091 m; the outline follows the mapped pyramid."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6v/6vj/claudio_santoro_national_theater/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west",
+      "position": [
+        -190,
+        60,
+        10
+      ],
+      "lookAt": [
+        -20,
+        8,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "south",
+      "position": [
+        20,
+        14,
+        190
+      ],
+      "lookAt": [
+        0,
+        10,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-east",
+      "position": [
+        120,
+        22,
+        -120
+      ],
+      "lookAt": [
+        15,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -90,
+        140,
+        140
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The number, sizes and places of Athos Bulcão's blocks follow a repeating pattern, not his layout.",
+    "The driveway below the entrance bridge is not sunk: the bridge falls gently to the street, which in reality lies above the garden.",
+    "Rooms under the lawn north of the building, sunken patios, planting and rocks are left out.",
+    "The elevation data draws a false ridge up to 20 m high over the flat lawn and avenue south-east of the building; it is graded away."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -84.72784423828125,
+      -4.599999904632568,
+      -60.2653923034668
+    ],
+    "max": [
+      76.78888702392578,
+      28.100000381469727,
+      65.09727478027344
+    ]
+  },
+  "size": [
+    161.51673126220703,
+    32.700000286102295,
+    125.36266708374023
+  ],
+  "mesh": {
+    "triangles": 25098,
+    "vertices": 50196,
+    "materials": 3,
+    "bytes": 2110500,
+    "sha256": "sha256:f88fc32beb12c1ef6473715972313f51cede1d448e952f62ede8f520f1ecb0ea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

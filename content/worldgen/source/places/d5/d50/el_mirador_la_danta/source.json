@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_mirador_la_danta",
+  "kind": "static-structure",
+  "title": "El Mirador",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_mirador_la_danta",
+        "output": "assets/places/d5/d50/el_mirador_la_danta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d4b41215b76e25f2d3e6a82aba2cefbe90aa4b953c7e7c7f6d98961a98d0552"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_mirador_la_danta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

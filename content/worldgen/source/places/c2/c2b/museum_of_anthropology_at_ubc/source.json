@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_anthropology_at_ubc",
+  "kind": "static-structure",
+  "title": "Museum of Anthropology at UBC",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_anthropology_at_ubc",
+        "output": "assets/places/c2/c2b/museum_of_anthropology_at_ubc/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fd8ac14ce96aadd00ff1a236c990f2e32acc1edc1f15d24278b7d1b800ececb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_anthropology_at_ubc",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

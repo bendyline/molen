@@ -1,0 +1,325 @@
+{
+  "id": "war_memorial_opera_house",
+  "planId": "war_memorial_opera_house",
+  "title": "War Memorial Opera House",
+  "assetId": "molen.worldgen.structure.war_memorial_opera_house",
+  "wikidataId": "Q2915772",
+  "category": "civic",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.4209338,
+    "latitude": 37.7785699
+  },
+  "visualBrief": "Arthur Brown Jr.'s opera house of 1932 on Van Ness Avenue: a granite block with a loggia behind eight pairs of Doric columns over seven arched doors, corner pavilions joined to the front by hollow curves, nine tall arches on each side, lead mansard roofs behind a carved parapet, the stage house, and the memorial court beside it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q8/war_memorial_opera_house/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/War_Memorial_Opera_House",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanFrancisco_1_B23/",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20220518",
+    "https://commons.wikimedia.org/wiki/File:OPERA_HOUSE,_CORNER_VIEW_-_War_Memorial_Opera_House,_Van_Ness_Avenue,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,71-B-1.tif",
+    "https://commons.wikimedia.org/wiki/File:War_Memorial_Opera_House_(San_Francisco).JPG",
+    "https://commons.wikimedia.org/wiki/File:War_Memorial_Opera_House_side.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Francisco_Opera_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:War_Memorial_Opera_House,_San_Francisco_-_main_entrances_and_stairs_(east_side_at_Van_Ness_Avenue).jpg",
+    "https://www.openstreetmap.org/copyright"
+  ],
+  "dimensions": [
+    {
+      "fact": "Architects Arthur Brown Jr. and G. Albert Lansburgh, opened 1932; one of a pair with the Veterans Building; the back was lengthened from 1979 to 1981.",
+      "source": "https://en.wikipedia.org/wiki/War_Memorial_Opera_House"
+    },
+    {
+      "fact": "Cornice 19.2 m over the front terrace's foot, parapet 23.1 m, mansards to 28.3 m, flat roof 29.4 m, walls of the stage house 40.4 m, its mansard to 45.1 m and skylights to 46.8 m.",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanFrancisco_1_B23/"
+    },
+    {
+      "fact": "Plan: front 48.8 m wide, pavilions out to 73.6 m, flanks 56 m apart, stage house 43.2 by 24.5 m, 104 m from front to back.",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanFrancisco_1_B23/"
+    },
+    {
+      "fact": "Seven bays between eight pairs of columns, balustrades before the loggia, arched doors with lanterns between them, stepped corners, hollow curves and the pavilion's niche; the attic with pairs of small windows; seamed metal mansards with dark curbs.",
+      "source": "https://commons.wikimedia.org/wiki/File:OPERA_HOUSE,_CORNER_VIEW_-_War_Memorial_Opera_House,_Van_Ness_Avenue,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,71-B-1.tif"
+    },
+    {
+      "fact": "Nine arches 3.4 m wide on the flank with balustrades and swags under them, the long marquee over the carriage drive, the pavilion with a niche between paired pilasters.",
+      "source": "https://commons.wikimedia.org/wiki/File:War_Memorial_Opera_House_side.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 20.3,
+    "anchor": [
+      -122.4209338,
+      37.7785699
+    ],
+    "heading": 1.733112,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 20.3 m above sea level in the World, half a metre under the floor of the front terrace; the World's ground runs from 18.9 m on Grove Street to 20.6 m at the court, and the walls go to 3 m below Y = 0.",
+    "bounds": [
+      -122.4216643,
+      37.7781332,
+      -122.4201844,
+      37.7792826
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -40.4,
+          -53.6
+        ],
+        [
+          70.4,
+          -53.6
+        ],
+        [
+          70.4,
+          60.2
+        ],
+        [
+          -40.4,
+          60.2
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/32865161",
+    "notes": "The outline takes the mapped building out. The model carries the memorial court and the corner gardens as low kerbed beds, so that the box round it keeps invented street houses off the ground between the opera house and the Veterans Building; the World draws the drive round the court itself."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9q/9q8/war_memorial_opera_house/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.18
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        10,
+        2.5,
+        112
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "corner",
+      "position": [
+        -74,
+        2.5,
+        92
+      ],
+      "lookAt": [
+        -12,
+        14,
+        20
+      ],
+      "fov": 42
+    },
+    {
+      "name": "loggia",
+      "position": [
+        18,
+        2.3,
+        74
+      ],
+      "lookAt": [
+        4,
+        11,
+        48
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-above",
+      "position": [
+        86,
+        68,
+        96
+      ],
+      "lookAt": [
+        8,
+        14,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "court",
+      "position": [
+        62,
+        2.4,
+        40
+      ],
+      "lookAt": [
+        14,
+        13,
+        4
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "The windows of the back wing and the wall towards the court behind the pavilion are guessed; the court side is drawn like the Grove Street side without its marquee.",
+    "The carved scroll of the parapet is a row of discs; swags, keystones and the inscriptions are left out.",
+    "The stone memorial of 2014 in the court is left out as a work in copyright: only its round paving is drawn. The lawn really lies half a metre lower than the paths."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -40,
+      -3,
+      -52.900001525878906
+    ],
+    "max": [
+      69.54000091552734,
+      46.79999923706055,
+      59.900001525878906
+    ]
+  },
+  "size": [
+    109.54000091552734,
+    49.79999923706055,
+    112.80000305175781
+  ],
+  "mesh": {
+    "triangles": 32978,
+    "vertices": 62674,
+    "materials": 4,
+    "bytes": 2654792,
+    "sha256": "sha256:9f6e1c5620108884535c88bd1e0939ed0b8fe16542a1d25b4b9275e0e9219dae"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

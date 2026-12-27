@@ -1,0 +1,331 @@
+{
+  "id": "pachacamac_acllahuasi",
+  "planId": "pachacamac_acllahuasi",
+  "title": "Acllahuasi (Mamacona), Pachacamac",
+  "assetId": "molen.worldgen.structure.pachacamac_acllahuasi",
+  "wikidataId": "Q430563",
+  "category": "archaeological site",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.9056098,
+    "latitude": -12.2566952
+  },
+  "visualBrief": "The Acllahuasi or Mamacona at the sanctuary of Pachacamac, south of Lima: the Inca house of the chosen women (about 1470-1533), dug out and rebuilt in adobe from 1938 on. A terrace with a dark adobe front carries two wings of two storeys round a sunken court, with rows of tall trapezoid openings and the upper storey set back; the broken end of the west wing stands behind props; low houses with small windows, a long platform of rubble stone, the stone-lined baths and rows of modern cane shades stand south of it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6m/6mc/pachacamac_acllahuasi/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:ACLLAWASI_PACHACAMAC_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Acllawasi_II.jpg",
+    "https://commons.wikimedia.org/wiki/File:Acllawasi_ángulo_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Casa_de_las_Mamaconas.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachacámac.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/461138175",
+    "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachac%C3%A1mac.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Pachac%C3%A1mac"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: the terrace wall 115 m along its front, the platform 60 m long, the baths and the retaining walls, as mapped",
+      "source": "https://www.openstreetmap.org/way/461138175"
+    },
+    {
+      "fact": "Plan of the court and its wings: after Max Uhle's plan of 1903, fitted to the mapped walls",
+      "source": "https://commons.wikimedia.org/wiki/File:Mapa_de_Pachac%C3%A1mac.jpg"
+    },
+    {
+      "fact": "Heights: terrace about 4 m over the garden, two storeys of 3.5 m, estimated from photographs with people and posts beside the walls",
+      "source": "https://commons.wikimedia.org/wiki/Category:Pachac%C3%A1mac"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 9.5,
+    "anchor": [
+      -76.9056098,
+      -12.2566952
+    ],
+    "heading": 0.481711,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -76.9061311,
+      -12.2570267,
+      -76.905126,
+      -12.2562755
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -47,
+          -32.5
+        ],
+        [
+          38.5,
+          -32.5
+        ],
+        [
+          38.5,
+          1.8
+        ],
+        [
+          50.5,
+          1.8
+        ],
+        [
+          50.5,
+          17
+        ],
+        [
+          -47,
+          17
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/461138175",
+    "notes": "Y = 0 is the level garden in front of the terrace at 9.5 m; the slope around is shaped by the grade pachacamac-acllahuasi-terrace."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6m/6mc/pachacamac_acllahuasi/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_rammed",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "sand": {
+        "slot": "roof",
+        "graph": "stucco",
+        "roughness": 0.98
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.98
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.98
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "stucco",
+            "roughness": 0.98
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-lookout",
+      "position": [
+        95,
+        32,
+        150
+      ],
+      "lookAt": [
+        5,
+        5,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "court",
+      "position": [
+        42,
+        16,
+        40
+      ],
+      "lookAt": [
+        0,
+        6,
+        -15
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west",
+      "position": [
+        -85,
+        16,
+        55
+      ],
+      "lookAt": [
+        -15,
+        6,
+        -8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "baths",
+      "position": [
+        80,
+        14,
+        112
+      ],
+      "lookAt": [
+        66,
+        1,
+        60
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -40,
+        90,
+        130
+      ],
+      "lookAt": [
+        0,
+        2,
+        15
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Depths of the wings and the rooms behind the openings are estimated; the openings do not lead inside.",
+    "The number of openings is counted from photographs taken at an angle (12 and 5 in the lower rows).",
+    "The elevation data draws building and hillside as one slope; the ground is shaped by a grade after the photographs, not surveyed.",
+    "The main record of the site (Pachacamac) is shared with the Temple of the Sun, a model of its own."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -71.5999984741211,
+      -1.5,
+      -35.53350830078125
+    ],
+    "max": [
+      97.98043060302734,
+      11.399999618530273,
+      88
+    ]
+  },
+  "size": [
+    169.58042907714844,
+    12.899999618530273,
+    123.53350830078125
+  ],
+  "mesh": {
+    "triangles": 5825,
+    "vertices": 11765,
+    "materials": 4,
+    "bytes": 496300,
+    "sha256": "sha256:25a918ffb96da95ea951504e58b41b5c473d66d6726201b4fe7650125a334666"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

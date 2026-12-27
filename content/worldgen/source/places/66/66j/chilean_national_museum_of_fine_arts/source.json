@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chilean_national_museum_of_fine_arts",
+  "kind": "static-structure",
+  "title": "National Museum of Fine Arts, Santiago de Chile",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chilean_national_museum_of_fine_arts",
+        "output": "assets/places/66/66j/chilean_national_museum_of_fine_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35820a40e8557e7108cf353c070bd231d994e1ded66570ff8ccad5c2f0c5e5eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chilean_national_museum_of_fine_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

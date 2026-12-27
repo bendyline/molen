@@ -1,0 +1,275 @@
+{
+  "id": "obelisco_de_buenos_aires",
+  "planId": "obelisco_de_buenos_aires",
+  "title": "Obelisco de Buenos Aires",
+  "assetId": "molen.worldgen.structure.obelisco_de_buenos_aires",
+  "wikidataId": "Q831389",
+  "category": "obelisk",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.3816293,
+    "latitude": -34.6037091
+  },
+  "visualBrief": "The Obelisco de Buenos Aires (Alberto Prebisch, 1936): a white shaft 67.5 m high on its island in Avenida 9 de Julio, 6.8 m wide at the foot and 3.5 m under the point, plastered with a block pattern, with inscriptions on its four faces, four small windows in the point, a lightning rod and a railing round the foot.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/69/69y/obelisco_de_buenos_aires/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_at_sunset.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parte_superior_del_Obelisco_de_Buenos_Aires.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Obelisco_(fachada_oeste)_-_20061212a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Obelisco_(fachada_este)_-_20061212a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Obelisco_(fachada_norte)_-_20061212a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Obelisco_(fachada_sur)_-_20061212a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Argentina_2015-11-09_(22873331143).jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Obelisco_de_Buenos_Aires_2019.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://es.wikipedia.org/wiki/Obelisco_de_Buenos_Aires",
+    "https://www.openstreetmap.org/way/1332861812"
+  ],
+  "dimensions": [
+    {
+      "fact": "Height 67.5 m, point from 63 m, foot 6.8 m wide, 3.5 m under the point",
+      "source": "https://es.wikipedia.org/wiki/Obelisco_de_Buenos_Aires"
+    },
+    {
+      "fact": "Plan of the shaft and railing 10.5 m by 11 m",
+      "source": "https://www.openstreetmap.org/way/1332861812"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 27.5,
+    "anchor": [
+      -58.3816293,
+      -34.6037091
+    ],
+    "heading": 0,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -58.3817341,
+      -34.6037802,
+      -58.3815245,
+      -34.603638
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.6,
+          -7.9
+        ],
+        [
+          9.6,
+          -7.9
+        ],
+        [
+          9.6,
+          7.9
+        ],
+        [
+          -9.6,
+          7.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/1332861812",
+    "notes": "Y = 0 is the avenue, graded level at 27.5 m (the retained elevation data rises 8 m across it)."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/69/69y/obelisco_de_buenos_aires/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-south-east",
+      "position": [
+        70,
+        20,
+        80
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "foot",
+      "position": [
+        14,
+        6,
+        -16
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "point",
+      "position": [
+        9,
+        68,
+        9
+      ],
+      "lookAt": [
+        0,
+        63.5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -60,
+        95,
+        55
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The block pattern is regular where the real one varies a little; the island is held to the gap between the two arms of Avenida Corrientes.",
+    "The hedge letters, flagpoles and lamps on the round lawns to the north and south are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.600000381469727,
+      -1.2000000476837158,
+      -6.900000095367432
+    ],
+    "max": [
+      8.600000381469727,
+      69.0999984741211,
+      6.900000095367432
+    ]
+  },
+  "size": [
+    17.200000762939453,
+    70.29999852180481,
+    13.800000190734863
+  ],
+  "mesh": {
+    "triangles": 7585,
+    "vertices": 15225,
+    "materials": 3,
+    "bytes": 641472,
+    "sha256": "sha256:8ad41af2ca6c3cb3e1ac7674f199759ac79f472157f781ea96e709de7b468061"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

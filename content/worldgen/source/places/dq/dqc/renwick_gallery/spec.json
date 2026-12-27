@@ -1,0 +1,339 @@
+{
+  "id": "renwick_gallery",
+  "planId": "renwick_gallery",
+  "title": "Renwick Gallery",
+  "assetId": "molen.worldgen.structure.renwick_gallery",
+  "wikidataId": "Q876537",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.039032,
+    "latitude": 38.89914
+  },
+  "visualBrief": "James Renwick's brick and brownstone gallery on Pennsylvania Avenue, begun in 1859 as the Corcoran Gallery of Art: a small French palace with paired columns, garlands and round-headed windows, a tall convex slate mansard behind the middle pediment, corner pavilions with curved pediments, iron cresting on every roof and white statues in two niches on 17th Street.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/renwick_gallery/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://en.wikipedia.org/wiki/Renwick_Gallery",
+    "https://commons.wikimedia.org/wiki/File:Renwick_Gallery_DC.JPG",
+    "https://commons.wikimedia.org/wiki/File:Renwick_Gallery_(53844977480).jpg",
+    "https://commons.wikimedia.org/wiki/File:Renwick_Gallery-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:CorcoranGalleryofArt_1884-88.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "31.8 m wide on Pennsylvania Avenue and 37 m deep",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Over the ground at 17.4 m: main cornice 16.5 m, slate ridge 19.5 m, rear gallery roof 21.5 m, corner pavilions 22.2 m, middle mansard 25.8 m, without the cresting",
+      "source": "https://registry.opendata.aws/usgs-lidar/"
+    },
+    {
+      "fact": "Front: corner pavilions 6.8 m wide, single bays between, columned middle 9.6 m wide; door 2.5 m wide; ledge between the floors 8.8 m up; columns 9.6 to 14.95 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Renwick_Gallery_DC.JPG"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 17.4,
+    "anchor": [
+      -77.039032,
+      38.89914
+    ],
+    "heading": 0,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0392859,
+      38.8989276,
+      -77.0388796,
+      38.899311
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -22,
+          -19
+        ],
+        [
+          12.7,
+          -19
+        ],
+        [
+          12.7,
+          5
+        ],
+        [
+          13.2,
+          22
+        ],
+        [
+          4,
+          23.6
+        ],
+        [
+          -13,
+          23.6
+        ],
+        [
+          -22,
+          22
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "+X runs east, +Z south toward Pennsylvania Avenue; the anchor is near the middle of the block. Y = 0 is the pavement of Pennsylvania Avenue at 17.4 m."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/renwick_gallery/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.75
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.75
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -4,
+        3,
+        62
+      ],
+      "lookAt": [
+        -4,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southwest-corner",
+      "position": [
+        -40,
+        8,
+        48
+      ],
+      "lookAt": [
+        -6,
+        11,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "seventeenth-street",
+      "position": [
+        -48,
+        16,
+        -12
+      ],
+      "lookAt": [
+        -8,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-above",
+      "position": [
+        24,
+        42,
+        48
+      ],
+      "lookAt": [
+        -3,
+        10,
+        2
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Ornament is simplified: capitals, garlands, carved keystones, the lunette and the bronze relief in the pediment are plain shapes.",
+    "The number and spacing of the bays on 17th Street are read from two oblique photographs (trees hide part of it), within about 0.5 m.",
+    "The back and the side toward Blair House are plain brick: they are hidden by neighbours and no picture shows them.",
+    "Exhibition banners, railings, ramp and signs at the pavement are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.649999618530273,
+      -1.5,
+      -18.149999618530273
+    ],
+    "max": [
+      13.050000190734863,
+      28.100000381469727,
+      23.200000762939453
+    ]
+  },
+  "size": [
+    34.69999980926514,
+    29.600000381469727,
+    41.35000038146973
+  ],
+  "mesh": {
+    "triangles": 15171,
+    "vertices": 29709,
+    "materials": 5,
+    "bytes": 1254800,
+    "sha256": "sha256:e19382a4db0ed5fd41ab30eadeb52bc8200d92e6c1d55eb3b324f59005895948"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

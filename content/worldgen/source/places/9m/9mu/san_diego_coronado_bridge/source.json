@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_diego_coronado_bridge",
+  "kind": "static-structure",
+  "title": "San Diego-Coronado Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_diego_coronado_bridge",
+        "output": "assets/places/9m/9mu/san_diego_coronado_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:afdbcb50c79c22aba7f7e1c4ecc243a8dab4fa0d30d31ea4875960febd0fe1af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_diego_coronado_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

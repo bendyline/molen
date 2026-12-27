@@ -1,0 +1,315 @@
+{
+  "id": "carew_tower",
+  "planId": "carew_tower",
+  "title": "Carew Tower",
+  "assetId": "molen.worldgen.structure.carew_tower",
+  "wikidataId": "Q152129",
+  "category": "skyscraper",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.513269,
+    "latitude": 39.100767
+  },
+  "visualBrief": "Carew Tower in Cincinnati (Walter W. Ahlschlager with Delano & Aldrich, 1930-1931): a 49-storey office tower in buff brick with brown upright stripes, stepping up through two pairs of wings and back again near its top, with a sheer west wall and a flagpole; beside it the slab of the Netherland Plaza Hotel between two short wings; both on a five-storey limestone base over black granite shops, with the hotel's tall gilt windows and octagons, the arcade's bronze door, an eagle over the parapet and the gilt corner clock.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dng/carew_tower/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Carew_Tower_from_Fountain_Square,_Cincinnati,_OH_(27226901857).jpg",
+    "https://commons.wikimedia.org/wiki/File:Carew_Tower,_Cincinnati,_OH_(46497021764).jpg",
+    "https://commons.wikimedia.org/wiki/File:Netherland_Plaza_Hotel,_Cincinnati,_OH_(46497024004)_(cropped).jpg",
+    "https://commons.wikimedia.org/wiki/File:Carew_Tower_and_Union_Central_Tower,_Cincinnati,_OH_(46777811591).jpg",
+    "https://commons.wikimedia.org/wiki/File:Downtown_Cincinnati,_Ohio_11_2016-08-22.jpg",
+    "https://commons.wikimedia.org/wiki/File:CarewTowerCornerDetail.jpg",
+    "https://commons.wikimedia.org/wiki/File:CarewTowerFacesDetail.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carew_Tower_2007.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fountain_Square_View_2.jpg",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/OH_StatewideP3_6_B21/",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Carew_Tower"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the pavement at the anchor (166.96 m): base roof 23.2 m, tower wings 57.9 m and 76.1 m, shoulders 141.2 m, setbacks 155.3, 161.9, 166.4 and 168.5 m, roof 170.8 m, penthouse 175.4 m",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/OH_StatewideP3_6_B21/"
+    },
+    {
+      "fact": "Hotel: wings 50.9 and 54.4 m, slab 90.1 m at its corners and 100.4 m, crown 107.9 m",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/OH_StatewideP3_6_B21/"
+    },
+    {
+      "fact": "Plan: block front on Fifth Street 122 m, depth 62 m; tower shaft 18.8 by 42 m; hotel slab 62 by 18 m",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/OH_StatewideP3_6_B21/"
+    },
+    {
+      "fact": "574 ft to the roof, 623 ft to the top of the flagpole, 49 storeys, built 1930-1931",
+      "source": "https://en.wikipedia.org/wiki/Carew_Tower"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 166.96,
+    "anchor": [
+      -84.513269,
+      39.100767
+    ],
+    "heading": 0.195477,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -84.5144918,
+      39.1003172,
+      -84.5129154,
+      39.1011123
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -100.8,
+          -34.8
+        ],
+        [
+          21.8,
+          -34.8
+        ],
+        [
+          25,
+          -31.6
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          -100.8,
+          31
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the mapped tower, hotel and their parts. Stands on its slope: Y = 0 is the pavement at the anchor."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dn/dng/carew_tower/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "dark": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.45
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "dark": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "dark": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "dark": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-east",
+      "position": [
+        150,
+        60,
+        -150
+      ],
+      "lookAt": [
+        -15,
+        75,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "hotel-front",
+      "position": [
+        -70,
+        14,
+        -85
+      ],
+      "lookAt": [
+        -52,
+        16,
+        -30
+      ],
+      "fov": 55
+    },
+    {
+      "name": "vine-street",
+      "position": [
+        62,
+        8,
+        -10
+      ],
+      "lookAt": [
+        20,
+        14,
+        -4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -190,
+        90,
+        -150
+      ],
+      "lookAt": [
+        -35,
+        70,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The walls towards the southern neighbours are plain; the shops' signs, flags and the glazed footbridges over the streets are left out.",
+    "Window rows are set out at one storey height for the whole building; the carved frieze is a row of simple rings and the eagle a plain figure.",
+    "The arcade, the hotel's halls and the observation deck are not modelled inside."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -101.94999694824219,
+      -2.5,
+      -37.150001525878906
+    ],
+    "max": [
+      25.649999618530273,
+      190,
+      29.399999618530273
+    ]
+  },
+  "size": [
+    127.59999656677246,
+    192.5,
+    66.55000114440918
+  ],
+  "mesh": {
+    "triangles": 30482,
+    "vertices": 60936,
+    "materials": 4,
+    "bytes": 2562248,
+    "sha256": "sha256:a44970fe7a3576859060ef6d9db57626a03975e439437144586abecfd3bc924e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

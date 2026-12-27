@@ -1,0 +1,353 @@
+{
+  "id": "price_tower",
+  "planId": "price_tower",
+  "title": "Price Tower",
+  "assetId": "molen.worldgen.structure.price_tower",
+  "wikidataId": "Q4260261",
+  "category": "skyscraper",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.976436,
+    "latitude": 36.747811
+  },
+  "visualBrief": "Frank Lloyd Wright's only realised skyscraper, built in Bartlesville from 1952 to 1956 for the pipeline maker Harold C. Price: nineteen storeys hung from four concrete fins that cross at the middle, like branches from a trunk. Three quarters of the plan are shaded by horizontal copper louvres, the turned south-west quarter by upright ones; green copper panels alternate with cream stucco, an open stair climbs the east corner, and a copper spire rises from the north fin above a two-storey wing with car ports.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9ye/price_tower/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Price_Tower,_510_South_Dewey_Avenue,_Bartlesville,_OK_-_HABS_drawings",
+    "https://commons.wikimedia.org/wiki/File:Price_Tower,_Dewey_Avenue,_Bartlesville,_OK.jpg",
+    "https://commons.wikimedia.org/wiki/File:Price_Tower_-_Bartlesville.jpg",
+    "https://commons.wikimedia.org/wiki/File:Price_Tower_(5630175602).jpg",
+    "https://commons.wikimedia.org/wiki/File:Price_Tower.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://commons.wikimedia.org/wiki/File:East_Elevation_-_Price_Tower,_510_South_Dewey_Avenue,_Bartlesville,_Washington_County,_OK_HABS_OK-67_(sheet_12_of_17).png",
+    "https://en.wikipedia.org/wiki/Price_Tower"
+  ],
+  "dimensions": [
+    {
+      "fact": "Tower 62 ft (18.9 m) across, fins and quadrants, two-storey wing 120 ft long, car ports: measured HABS plans, sheets 4, 5, 7 and 9",
+      "source": "https://commons.wikimedia.org/wiki/Category:Price_Tower,_510_South_Dewey_Avenue,_Bartlesville,_OK_-_HABS_drawings"
+    },
+    {
+      "fact": "Storeys of 9 ft (2.743 m), sills of the third floor at 24 ft 7.5 in, wing 21 ft 8 in (6.6 m), fins 57 m, copper crown 58.2 m, spire 65.8 m: HABS elevations, sheets 10 to 15",
+      "source": "https://commons.wikimedia.org/wiki/File:East_Elevation_-_Price_Tower,_510_South_Dewey_Avenue,_Bartlesville,_Washington_County,_OK_HABS_OK-67_(sheet_12_of_17).png"
+    },
+    {
+      "fact": "Nineteen storeys, 221 ft with the spire, 1952 to 1956",
+      "source": "https://en.wikipedia.org/wiki/Price_Tower"
+    },
+    {
+      "fact": "Plan placed on the mapped outlines (wing's east wall, both car ports) to 0.3 m",
+      "source": "footprint.json"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 213.85,
+    "anchor": [
+      -95.976436,
+      36.747811
+    ],
+    "heading": -0.172788,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -95.9765635,
+      36.7476046,
+      -95.9759934,
+      36.7480968
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.7,
+          -30.2
+        ],
+        [
+          31.3,
+          -30.2
+        ],
+        [
+          31.3,
+          -26.2
+        ],
+        [
+          35.5,
+          -26.2
+        ],
+        [
+          35.5,
+          -14.8
+        ],
+        [
+          31.3,
+          -14.8
+        ],
+        [
+          31.3,
+          1.8
+        ],
+        [
+          30.3,
+          1.8
+        ],
+        [
+          30.3,
+          18
+        ],
+        [
+          -1.8,
+          18
+        ],
+        [
+          -1.8,
+          10
+        ],
+        [
+          -9.8,
+          10
+        ],
+        [
+          -10.8,
+          -5.5
+        ],
+        [
+          -3.5,
+          -13
+        ],
+        [
+          -3.5,
+          -21.6
+        ],
+        [
+          -11.7,
+          -21.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/ (buildings 35184455076732, 35185734999342, 35185734999405 and 35185734999406 in the zoom-15 tiles)",
+    "notes": "+X runs along Sixth Street to the east; the plot is levelled at 213.85 m. The cutout also takes a small mapped block on the south plaza (6210968182482229) that no picture shows."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9ye/price_tower/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.9
+      },
+      "copper": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.75
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-west",
+      "position": [
+        -58,
+        6,
+        -62
+      ],
+      "lookAt": [
+        2,
+        26,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "south-west",
+      "position": [
+        -34,
+        2,
+        40
+      ],
+      "lookAt": [
+        -2,
+        26,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "east",
+      "position": [
+        78,
+        22,
+        40
+      ],
+      "lookAt": [
+        6,
+        24,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "crown",
+      "position": [
+        -34,
+        70,
+        -40
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 36
+    }
+  ],
+  "limitations": [
+    "The embossed pattern of the copper panels is left out, and the louvres are fewer in the lower levels of detail.",
+    "The lobby screens and lift shafts behind them are simplified; the utility yard on the east and the plaza's sculpture are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.399999618530273,
+      -1.399999976158142,
+      -28.600000381469727
+    ],
+    "max": [
+      33.20000076293945,
+      65.80000305175781,
+      16.600000381469727
+    ]
+  },
+  "size": [
+    43.60000038146973,
+    67.20000302791595,
+    45.20000076293945
+  ],
+  "mesh": {
+    "triangles": 10033,
+    "vertices": 20611,
+    "materials": 4,
+    "bytes": 865164,
+    "sha256": "sha256:b8cc8de227e256280b1345d959b7048c1fa16e10a93f78199ed83f4d23860a5d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

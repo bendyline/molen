@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nelson_atkins_museum_of_art",
+  "kind": "static-structure",
+  "title": "Nelson-Atkins Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nelson_atkins_museum_of_art",
+        "output": "assets/places/9y/9yu/nelson_atkins_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f7afc516e268b27ffa32072b3c0c690a15c8c2344b4b8099601edecac5d212e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nelson_atkins_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

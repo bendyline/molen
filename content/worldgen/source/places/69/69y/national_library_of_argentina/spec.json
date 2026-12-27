@@ -1,0 +1,385 @@
+{
+  "id": "national_library_of_argentina",
+  "planId": "national_library_of_argentina",
+  "title": "National Library of Argentina",
+  "assetId": "molen.worldgen.structure.national_library_of_argentina",
+  "wikidataId": "Q1319177",
+  "category": "brutalist library",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.3979663,
+    "latitude": -34.5843925
+  },
+  "visualBrief": "The Mariano Moreno National Library in Buenos Aires (Clorindo Testa, Francisco Bullrich and Alicia Cazzaniga; designed 1961, built 1971-1992): a concrete slab 71 m by 41 m held about 17 m up on four hollow legs. Ribs carry it out from the legs; above them come a stained parapet, a ribbon window, a wall with yellow pipes at its ends, a scalloped brim, the glazed storey of the reading rooms with white mullions and scattered blinds, a red sloping roof, four concrete tanks and yellow ducts. The auditorium, a glazed balcony on white hangers and floors of offices hang between the legs; the terrace runs through underneath, with the blue dome of the underground hall and a ramp at its north-east end.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/69/69y/national_library_of_argentina/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Vista_aérea_de_la_Biblioteca_Nacional_de_la_República_Argentina_Mariano_Moreno_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vista_aérea_de_la_Biblioteca_Nacional_de_la_República_Argentina_Mariano_Moreno_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vista_aérea_de_la_Biblioteca_Nacional_de_la_República_Argentina_Mariano_Moreno_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vista_aérea_de_la_Biblioteca_Nacional_de_la_República_Argentina_Mariano_Moreno_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vista_aérea_de_la_Biblioteca_Nacional_Argentina.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_de_la_República_Argentina_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_de_la_República_Argentina,_Buenos_Aires,_Argentina-21Feb2011.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_BA.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_nacional_detalle.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/18514760"
+  ],
+  "dimensions": [
+    {
+      "fact": "Slab 70.8 m by 41 m; legs, terrace walls, pavilion and shaft in place",
+      "source": "https://www.openstreetmap.org/way/18514760"
+    },
+    {
+      "fact": "Storeys of the slab (18 m from its lower edge to the roof's edge) and its height above the terrace: scaled by its width from a frontal photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_de_la_República_Argentina,_Buenos_Aires,_Argentina-21Feb2011.jpg"
+    },
+    {
+      "fact": "Legs, balcony, ribs and 22 window bays: read from a frontal photograph of the side on Calle Agüero",
+      "source": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_de_la_República_Argentina_01.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 25,
+    "anchor": [
+      -58.3979663,
+      -34.5843925
+    ],
+    "heading": 0.7662,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -58.3988043,
+      -34.5848862,
+      -58.3972498,
+      -34.583877
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -40,
+          30.8
+        ],
+        [
+          -46.5,
+          31.4
+        ],
+        [
+          -46.5,
+          28
+        ],
+        [
+          -40,
+          27.8
+        ],
+        [
+          -40,
+          -3
+        ],
+        [
+          -53.5,
+          -3
+        ],
+        [
+          -53.5,
+          -22
+        ],
+        [
+          -50.2,
+          -22
+        ],
+        [
+          -50.2,
+          -58.6
+        ],
+        [
+          -10.5,
+          -58.6
+        ],
+        [
+          -10.5,
+          -29
+        ],
+        [
+          18,
+          -29
+        ],
+        [
+          18,
+          -54
+        ],
+        [
+          26.5,
+          -54
+        ],
+        [
+          26.5,
+          -29
+        ],
+        [
+          42,
+          -29
+        ],
+        [
+          42,
+          -14.5
+        ],
+        [
+          61.5,
+          -14.5
+        ],
+        [
+          61.5,
+          30.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/18514760",
+    "notes": "Y = 0 is the terrace, at 25 m; the streets round it are graded two to four metres lower."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/69/69y/national_library_of_argentina/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "calle-aguero",
+      "position": [
+        14,
+        3,
+        95
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "auditorium-end",
+      "position": [
+        105,
+        14,
+        -28
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-west-end",
+      "position": [
+        -110,
+        12,
+        22
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        85,
+        70,
+        -85
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are scaled from photographs.",
+    "The inside between the legs is reduced to dark floors.",
+    "The garden terrace to the north-west and the hall under the north-east plaza are simple platforms; banners, furniture and most planting are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -52.060001373291016,
+      -7,
+      -57.099998474121094
+    ],
+    "max": [
+      62.5,
+      48,
+      31.200000762939453
+    ]
+  },
+  "size": [
+    114.56000137329102,
+    55,
+    88.29999923706055
+  ],
+  "mesh": {
+    "triangles": 6770,
+    "vertices": 13170,
+    "materials": 5,
+    "bytes": 558500,
+    "sha256": "sha256:a01b53021b349568895e8824ad14fac696b17cc76c98a2cc93ac264605126773"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

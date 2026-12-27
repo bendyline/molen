@@ -1,0 +1,424 @@
+{
+  "id": "west_virginia_state_capitol",
+  "planId": "west_virginia_state_capitol",
+  "title": "West Virginia State Capitol",
+  "assetId": "molen.worldgen.structure.west_virginia_state_capitol",
+  "wikidataId": "Q2920261",
+  "category": "government",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.612278,
+    "latitude": 38.3363065
+  },
+  "visualBrief": "Cass Gilbert's limestone capitol of 1924-1932 on the Kanawha River in Charleston. Two long wings of three storeys with flat pilasters end in pavilions with two-column loggias, skylights and flagstaffs. In the middle stand a square block with urns on its corners and, to the river and to the north, an eight-column portico under a gilded roof at the head of a grand stair. Above rise an octagonal base, a drum with a garland band and a ring of twenty-eight columns, an attic of fourteen niches, and the dome: lead-blue panels with gilded trophies between pairs of gilded ribs, a colonnaded lantern, a tall shaft and an eagle with lifted wings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dnv/west_virginia_state_capitol/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:West_Virginia_State_Capitol_building.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_West_Virginia_State_Capitol_Building_in_Charleston,_WV.jpg",
+    "https://commons.wikimedia.org/wiki/File:WEST_VIRGINIA_STATE_CAPITOL_COMPLEX_-_West_Virginia_Capitol,_1800_Washington_Street,_East,_Charleston,_Kanawha_County,_WV_HABS_WVA,20-CHAR,8-1.tif",
+    "https://commons.wikimedia.org/wiki/File:The_West_Virginia_State_Capitol_building_-_Dome.jpg",
+    "https://commons.wikimedia.org/wiki/File:West_Virginia_State_Capitol,_Charleston,_WV,_US_(37).jpg",
+    "https://commons.wikimedia.org/wiki/File:General_%22Stonewall%22_Jackson.jpg",
+    "https://en.wikipedia.org/wiki/West_Virginia_State_Capitol"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outline of the building and of its parts: 170.5 m long, 58.5 m over the porticoes, wings 35 m and pavilions 39 m deep at the eaves, height 89 m (35184485147007 and nine parts)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Dome 292 ft (89 m) high, taller than that of the United States Capitol; built 1924-1932; Indiana limestone; architect Cass Gilbert; dome gilded in 23.5-karat leaf",
+      "source": "https://en.wikipedia.org/wiki/West_Virginia_State_Capitol"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 185.4,
+    "anchor": [
+      -81.612278,
+      38.3363065
+    ],
+    "heading": -0.349066,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -81.613259,
+      38.3358645,
+      -81.6112927,
+      38.3367485
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -86.5,
+          -12.8
+        ],
+        [
+          -82,
+          -12.8
+        ],
+        [
+          -82,
+          -20
+        ],
+        [
+          -79,
+          -21.2
+        ],
+        [
+          -20,
+          -21.2
+        ],
+        [
+          -15.6,
+          -22
+        ],
+        [
+          -15.6,
+          -46.6
+        ],
+        [
+          15.6,
+          -46.6
+        ],
+        [
+          15.6,
+          -22
+        ],
+        [
+          20,
+          -21.2
+        ],
+        [
+          79,
+          -21.2
+        ],
+        [
+          82,
+          -20
+        ],
+        [
+          82,
+          -12.8
+        ],
+        [
+          86.9,
+          -12.8
+        ],
+        [
+          86.9,
+          12.8
+        ],
+        [
+          82,
+          12.8
+        ],
+        [
+          82,
+          20
+        ],
+        [
+          79,
+          21.2
+        ],
+        [
+          20,
+          21.2
+        ],
+        [
+          15.6,
+          22
+        ],
+        [
+          15.6,
+          46.6
+        ],
+        [
+          -15.6,
+          46.6
+        ],
+        [
+          -15.6,
+          22
+        ],
+        [
+          -20,
+          21.2
+        ],
+        [
+          -79,
+          21.2
+        ],
+        [
+          -82,
+          20
+        ],
+        [
+          -82,
+          12.8
+        ],
+        [
+          -86.5,
+          12.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=18/38.33631/-81.61228",
+    "notes": "The dome's axis stands at the anchor and the heading follows the mapped wings; the river front looks south-south-west. The ground is nearly level (185.2-185.8 m), so nothing is graded. The outline takes in both grand stairs, which the map does not carry."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dn/dnv/west_virginia_state_capitol/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.36,
+        "metallic": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.36,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.36,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.36,
+            "metallic": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "river-front",
+      "position": [
+        30,
+        45,
+        190
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "dome",
+      "position": [
+        45,
+        80,
+        75
+      ],
+      "lookAt": [
+        0,
+        58,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "southeast",
+      "position": [
+        165,
+        60,
+        120
+      ],
+      "lookAt": [
+        25,
+        20,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "portico-stair",
+      "position": [
+        -32,
+        14,
+        75
+      ],
+      "lookAt": [
+        0,
+        15,
+        20
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Levels are read from two photographs scaled to the published 89 m and agree within about 0.8 m; storey and bay sizes within about 0.2 m.",
+    "Both long fronts and both ends are drawn alike; the ends take the loggia of the fronts, seen only in part in the photographs.",
+    "Gilded trophies, garlands, palmettes, wreaths and capitals are plain shapes in the right places. The figure heads over the ground floor, the inscription and rooftop plant are left out.",
+    "The curved balustraded forecourt, fountains and the statues of the grounds are not drawn; the state's flags are left off their staffs.",
+    "Colors are estimated from photographs: pale grey limestone, blue-grey lead panels, bright gold leaf."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -85.4000015258789,
+      -1.600000023841858,
+      -45.5
+    ],
+    "max": [
+      85.4000015258789,
+      89,
+      45.5
+    ]
+  },
+  "size": [
+    170.8000030517578,
+    90.60000002384186,
+    91
+  ],
+  "mesh": {
+    "triangles": 46434,
+    "vertices": 92322,
+    "materials": 5,
+    "bytes": 3884080,
+    "sha256": "sha256:0e7684462a757ecf18c35375c99d19f44b094fe70719525e553176466e9dfe37"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

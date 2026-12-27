@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.claudio_santoro_national_theater",
+  "kind": "static-structure",
+  "title": "Cláudio Santoro National Theater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.claudio_santoro_national_theater",
+        "output": "assets/places/6v/6vj/claudio_santoro_national_theater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f88fc32beb12c1ef6473715972313f51cede1d448e952f62ede8f520f1ecb0ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "claudio_santoro_national_theater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

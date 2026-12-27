@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.governors_palace_williamsburg",
+  "kind": "static-structure",
+  "title": "Governor's Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.governors_palace_williamsburg",
+        "output": "assets/places/dq/dq9/governors_palace_williamsburg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9cf179d0eae4710e12de1b62e1545ecc37adb8c286fe5f4fec46336a07a1bc89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "governors_palace_williamsburg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

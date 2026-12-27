@@ -1,0 +1,346 @@
+{
+  "id": "legion_of_honor",
+  "planId": "legion_of_honor",
+  "title": "Legion of Honor",
+  "assetId": "molen.worldgen.structure.legion_of_honor",
+  "wikidataId": "Q2468251",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.500842,
+    "latitude": 37.784466
+  },
+  "visualBrief": "The Legion of Honor in Lincoln Park, San Francisco (George Applegarth, 1924), after the Palais de la Légion d'honneur in Paris: two long blind wings of pale stone round a court with Ionic colonnades on every side, a triumphal arch between double colonnades in front, a Corinthian portico under HONNEUR ET PATRIE, Rodin's Thinker and a glass pyramid in the court, a green copper roof and a domed rotunda at the back.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q8/legion_of_honor/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:SF_Legion_of_Honor_courtyard.jpg",
+    "https://commons.wikimedia.org/wiki/File:Legion_of_Honor,_San_Francisco.jpg",
+    "https://commons.wikimedia.org/wiki/File:P1060424_(3455975087).jpg",
+    "https://commons.wikimedia.org/wiki/File:California_Palace_of_the_Legion_of_Honor_26_2015-01-03.JPG",
+    "https://commons.wikimedia.org/wiki/File:California_Palace_of_the_Legion_of_Honor_117_2015-01-03.JPG",
+    "https://commons.wikimedia.org/wiki/File:California_Palace_of_the_Legion_of_Honor,_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Legion_of_Honor_-_Joy_of_Museums_1.jpg",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+    "https://www.openstreetmap.org/copyright"
+  ],
+  "dimensions": [
+    {
+      "fact": "Metres above sea level: court 116.7, balustrades of the colonnades 123.1, wings and their parapets 127.9, arch 127.2, portico 128.0, ridge of the copper roof 131.7, dome 134.1; 87 by 60 m",
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/"
+    },
+    {
+      "fact": "Eight pairs of columns on each side of the arch, niche, panels and relief of the wings, laurel in the spandrels",
+      "source": "https://commons.wikimedia.org/wiki/File:Legion_of_Honor,_San_Francisco.jpg"
+    },
+    {
+      "fact": "Glass pyramid, statue and paving of the court, skylights and roofs in plan",
+      "source": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 116.7,
+    "anchor": [
+      -122.500842,
+      37.784466
+    ],
+    "heading": 0.715585,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is 116.7 m, the level of the court in the survey of 2023. The map's ground round the building falls from 116.5 m in front to 112.8 m at the back; the walls go down to 110.4 m.",
+    "bounds": [
+      -122.5013431,
+      37.7840769,
+      -122.5000958,
+      37.7850393
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -30.6,
+          -32
+        ],
+        [
+          60.3,
+          -32
+        ],
+        [
+          60.3,
+          30.7
+        ],
+        [
+          -30.6,
+          30.7
+        ],
+        [
+          -30.6,
+          8
+        ],
+        [
+          -35.5,
+          5
+        ],
+        [
+          -37.4,
+          -0.8
+        ],
+        [
+          -35.5,
+          -6.6
+        ],
+        [
+          -30.6,
+          -9.6
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          10.5,
+          -18.4
+        ],
+        [
+          57.4,
+          -18.4
+        ],
+        [
+          57.4,
+          16.6
+        ],
+        [
+          10.5,
+          16.6
+        ]
+      ],
+      "basis": "The court is paved at 117.05 m; the map's ground lies between 115 and 116.8 m there."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Replaces the museum and the open court inside it."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9q/9q8/legion_of_honor/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        125,
+        14,
+        -0.75
+      ],
+      "lookAt": [
+        40,
+        6,
+        -0.75
+      ],
+      "fov": 42
+    },
+    {
+      "name": "court-from-above",
+      "position": [
+        95,
+        42,
+        45
+      ],
+      "lookAt": [
+        25,
+        4,
+        -2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rotunda",
+      "position": [
+        -75,
+        8,
+        -32
+      ],
+      "lookAt": [
+        -24,
+        7,
+        -1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "in-the-court",
+      "position": [
+        50.5,
+        3.2,
+        6
+      ],
+      "lookAt": [
+        18,
+        5.5,
+        -1.5
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The Holocaust memorial by George Segal, the red steel sculpture in the parking circle and other later works outside are left out, because they are in copyright; so are the two riders and the lions of the forecourt, which the map's ground round the building does not carry.",
+    "The reliefs over the niches and the busts at the back are drawn as simple figures; the statues on the rotunda are too.",
+    "The terrace walls and lawns round the building are not part of the model.",
+    "The event tent that stood in the court during the survey of 2023 is not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.70000076293945,
+      -6.300000190734863,
+      -30.850000381469727
+    ],
+    "max": [
+      59.599998474121094,
+      18.899999618530273,
+      29.450000762939453
+    ]
+  },
+  "size": [
+    95.29999923706055,
+    25.199999809265137,
+    60.30000114440918
+  ],
+  "mesh": {
+    "triangles": 37716,
+    "vertices": 73174,
+    "materials": 4,
+    "bytes": 3089672,
+    "sha256": "sha256:1763b813d8b4527920ed5bb3e1b07581f78d26d475849e8cd756a046afdd33d1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

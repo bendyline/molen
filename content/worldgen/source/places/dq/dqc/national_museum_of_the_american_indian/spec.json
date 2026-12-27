@@ -1,0 +1,338 @@
+{
+  "id": "national_museum_of_the_american_indian",
+  "planId": "national_museum_of_the_american_indian",
+  "title": "National Museum of the American Indian",
+  "assetId": "molen.worldgen.structure.national_museum_of_the_american_indian",
+  "wikidataId": "Q1075141",
+  "category": "museum",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0164143,
+    "latitude": 38.8882406
+  },
+  "visualBrief": "Douglas Cardinal's Smithsonian museum of 2004 on the National Mall: a wind-carved cliff of golden Kasota limestone whose undulating walls, 36 m high, are cut by lens-shaped window bands under stone brows. At the east end, facing the Capitol, a great lobe of roof floats over three curving balconies and the curtain wall of the entrance, held by rounded stone shafts. The stepped pale dome of the Potomac atrium with its small skylight rises beside it, and curving parapets and solar arrays cover the flat roof behind.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_the_american_indian/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_the_American_Indian.jpg",
+    "https://commons.wikimedia.org/wiki/File:AmericanIndianMuseumDomeview.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_the_American_Indian_-_Washington_-_2012_(1).JPG",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_the_American_Indian_(21_September_2023)_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_the_American_Indian_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exotic_Styles_(Organic)_-_Washington,_DC_-_National_Museum_of_the_American_Indian_(1).jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/National_Museum_of_the_American_Indian"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and heights of the mapped building and its parts: main block 36 m, dome 36 to 42 m and 31 m across, lobe of roof 24 to 30 m, spine walls 32 and 34 m, two roof structures to 39 m (OpenStreetMap relation 6364250)",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Balcony and glass levels of the east end (4.4, 6.6, 8.8, 12.2, 17, 20.6 and 24 m), window positions and the twelve steps of the dome are read from the photographs, scaled between the mapped levels; roof layout from the orthophoto",
+      "source": "reference-observations.json"
+    },
+    {
+      "fact": "Opened in 2004, curvilinear building clad in golden Kasota limestone, five storeys, facing east",
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_the_American_Indian"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3.4,
+    "anchor": [
+      -77.0164143,
+      38.8882406
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -77.0172602,
+      38.8878374,
+      -77.0158643,
+      38.8885223
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -73.3,
+          44.25
+        ],
+        [
+          -73.3,
+          -20.16
+        ],
+        [
+          -68.52,
+          -31.31
+        ],
+        [
+          -49.99,
+          -30.8
+        ],
+        [
+          -20.02,
+          -30.8
+        ],
+        [
+          -8.01,
+          -31.3
+        ],
+        [
+          22.18,
+          -30.6
+        ],
+        [
+          34.5,
+          -25.16
+        ],
+        [
+          41.68,
+          -16.43
+        ],
+        [
+          46.78,
+          -5.21
+        ],
+        [
+          47.66,
+          3.31
+        ],
+        [
+          31.22,
+          10.28
+        ],
+        [
+          16.39,
+          12.35
+        ],
+        [
+          10.39,
+          18.75
+        ],
+        [
+          -6.73,
+          21.27
+        ],
+        [
+          -17.67,
+          27.53
+        ],
+        [
+          -35.72,
+          33.75
+        ],
+        [
+          -49.71,
+          39.24
+        ],
+        [
+          -63.87,
+          44.81
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/relation/6364250",
+    "notes": "The dome's centre stands at the anchor; +X runs east to the Capitol. The model replaces the mapped museum and all its parts. The ground varies little (2.9 to 4 m) and the mapped water touches the north wall, so the site is not leveled; the walls go 1.2 m into the ground."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_the_american_indian/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-entrance",
+      "position": [
+        95,
+        14,
+        45
+      ],
+      "lookAt": [
+        25,
+        14,
+        -2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northeast-roofs",
+      "position": [
+        95,
+        70,
+        -75
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-wall",
+      "position": [
+        -70,
+        16,
+        -95
+      ],
+      "lookAt": [
+        -20,
+        16,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southwest",
+      "position": [
+        -120,
+        20,
+        85
+      ],
+      "lookAt": [
+        -45,
+        16,
+        20
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The windows of the long walls are placed from photographs that show them at a slant; their places are good to a few metres.",
+    "The rough-cut stone is drawn as smooth curved walls in courses of slightly different color.",
+    "The wedge-shaped recess beside the southeast shafts is simplified, and the water, boulders, wetland and plaza are left to the map.",
+    "The National Native American Veterans Memorial in the grounds is not drawn (a recent sculpture)."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -71.12745666503906,
+      -1.2000000476837158,
+      -28.525434494018555
+    ],
+    "max": [
+      44.70238494873047,
+      42.29643630981445,
+      41.70000076293945
+    ]
+  },
+  "size": [
+    115.82984161376953,
+    43.49643635749817,
+    70.22543525695801
+  ],
+  "mesh": {
+    "triangles": 28399,
+    "vertices": 57521,
+    "materials": 3,
+    "bytes": 2413928,
+    "sha256": "sha256:c6640fc04687d3700aca28d2f14505b8f0c5ee96c6d9aa766d73d89c6ca79ff5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

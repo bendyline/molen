@@ -1,0 +1,367 @@
+{
+  "id": "gare_du_palais_quebec",
+  "planId": "gare_du_palais_quebec",
+  "title": "Gare du Palais",
+  "assetId": "molen.worldgen.structure.gare_du_palais_quebec",
+  "wikidataId": "Q276785",
+  "category": "railway station",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.214125,
+    "latitude": 46.817618
+  },
+  "visualBrief": "The Canadian Pacific's château-style station in Quebec City (Harry Edward Prindle, 1913-1916): brown brick with grey stone trim under steep weathered copper roofs. A central pavilion with a seven-light great window, two round turrets with flared cones, a stone clock gable and a curved iron canopy stands between two-storey blocks with stone dormers; the concourse wing runs back to the north and the lower restaurant wing to the west.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f2/f2m/gare_du_palais_quebec/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Gare_du_Palais_de_Quebec_26.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_du_Palais_de_Quebec_27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_du_Palais_at_dawn.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_du_Palais,_Quebec_city,_Quebec,_Canada_2340_24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_du_Palais_de_Quebec_40.jpg",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Gare_du_Palais"
+  ],
+  "dimensions": [
+    {
+      "fact": "Front 44 m wide; eaves at 7.3 m, flat of the front roof at 14.4 m, ridge of the pavilion at 25.2 m, restaurant wing 12 m with a point of 13.2 m; both wings lie 30 degrees off the front",
+      "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+    },
+    {
+      "fact": "Storeys, windows, turrets (4.5 m across), clock gable, canopy and dormers, scaled from a photograph square to the front (43 pixels to a metre)",
+      "source": "https://commons.wikimedia.org/wiki/File:Gare_du_Palais_de_Quebec_26.jpg"
+    },
+    {
+      "fact": "Opened 1916, architect Harry Edward Prindle, Canadian Pacific Railway",
+      "source": "https://en.wikipedia.org/wiki/Gare_du_Palais"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 6.9,
+    "anchor": [
+      -71.214125,
+      46.817618
+    ],
+    "heading": 0.395666,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -71.2147276,
+      46.8172062,
+      -71.2135142,
+      46.8180655
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          28,
+          -42.2
+        ],
+        [
+          51,
+          -29
+        ],
+        [
+          30.5,
+          10.6
+        ],
+        [
+          34.3,
+          10.6
+        ],
+        [
+          34.3,
+          38.6
+        ],
+        [
+          -13.6,
+          39
+        ],
+        [
+          -24.4,
+          39.4
+        ],
+        [
+          -28.8,
+          33
+        ],
+        [
+          -31.8,
+          25.5
+        ],
+        [
+          -37.2,
+          17.6
+        ],
+        [
+          -44.6,
+          10.4
+        ],
+        [
+          -50,
+          0.6
+        ],
+        [
+          -38.7,
+          -19
+        ],
+        [
+          1.9,
+          4.3
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the mapped station; the modern Gare du Palais block to the north and the green-roofed building to the east stay. The World holds the ground at 6.9 m before the doors and 6.0 m at the end of the concourse; foundations go 2.6 m down."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f2/f2m/gare_du_palais_quebec/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        14,
+        7,
+        95
+      ],
+      "lookAt": [
+        10,
+        10,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-corner",
+      "position": [
+        85,
+        22,
+        60
+      ],
+      "lookAt": [
+        20,
+        8,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "restaurant-wing",
+      "position": [
+        -45,
+        14,
+        70
+      ],
+      "lookAt": [
+        -12,
+        6,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-above-the-north",
+      "position": [
+        -10,
+        75,
+        -95
+      ],
+      "lookAt": [
+        5,
+        5,
+        5
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The backs of the wings, the yard between them and the north end of the concourse are plain rows of windows like the photographed sides; no open photograph shows them.",
+    "The restaurant's canvas terrace roof, the bicycle stands, signs and cars are left out. The modern block to the north and its glass link are other buildings and stay as mapped.",
+    "Carving on the gables and the arms over the clock are simple blocks."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -48.610198974609375,
+      -2.5999999046325684,
+      -39.88151550292969
+    ],
+    "max": [
+      49.32909393310547,
+      26.950000762939453,
+      40.1583137512207
+    ]
+  },
+  "size": [
+    97.93929290771484,
+    29.55000066757202,
+    80.03982925415039
+  ],
+  "mesh": {
+    "triangles": 16363,
+    "vertices": 33879,
+    "materials": 5,
+    "bytes": 1419272,
+    "sha256": "sha256:b2d3a11051ece1967f0f0b0b428bb8235c2bec29aeb864f721b7265d19b64023"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "id": "theatro_municipal_de_sao_paulo",
+  "planId": "theatro_municipal_de_sao_paulo",
+  "title": "Theatro Municipal, São Paulo",
+  "assetId": "molen.worldgen.structure.theatro_municipal_de_sao_paulo",
+  "wikidataId": "Q2297627",
+  "category": "theatre",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -46.638634829,
+    "latitude": -23.545273602
+  },
+  "visualBrief": "The Theatro Municipal of São Paulo by Ramos de Azevedo, Domiziano Rossi and Cláudio Rossi (1911): a stair between lamps, a front with banded columns, atlantes and three great arched windows between two pavilions with porphyry columns, broken gables and bronze groups; carriage porches with terraces at both sides, open loggias in the flanks, the round auditorium under a ribbed cone with a copper edge and lantern, and the gabled stage house with lyres and masks.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6g/6gy/theatro_municipal_de_sao_paulo/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_São_Paulo_8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_São_Paulo_-_São_Paulo_-_20240930181451.jpg",
+    "https://commons.wikimedia.org/wiki/File:Theatro_Municipal_de_São_Paulo_(16-06-2024).jpg",
+    "https://commons.wikimedia.org/wiki/File:Passando_por_detrás.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_São_Paulo_2.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/46927931",
+    "https://www.openstreetmap.org/way/421318690",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_-_S%C3%A3o_Paulo_-_20240930181451.jpg"
+  ],
+  "dimensions": [
+    {
+      "fact": "Outline, 88 m long and 44 m wide, 55 m across the carriage porches",
+      "source": "https://www.openstreetmap.org/way/46927931"
+    },
+    {
+      "fact": "Stage house 31 by 25 m, its eaves at 29.8 m",
+      "source": "https://www.openstreetmap.org/way/421318690"
+    },
+    {
+      "fact": "Heights: stair 2.5 m, first floor 9.9 m, main cornice 21.4 m, balustrades 23.3 m, bronze groups to 31 m: measured on the frontal photograph against the mapped width",
+      "source": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_8.jpg"
+    },
+    {
+      "fact": "Auditorium, cone and lantern to 41 m, lyres to 45 m, spike 46.5 m: from two photographs whose cameras were solved from the mapped corners",
+      "source": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_-_S%C3%A3o_Paulo_-_20240930181451.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 768.15,
+    "anchor": [
+      -46.638634829,
+      -23.545273602
+    ],
+    "heading": 5.654867,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -46.6390958,
+      -23.5457238,
+      -46.638196,
+      -23.5448269
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -22.8,
+          -44.8
+        ],
+        [
+          22.8,
+          -44.8
+        ],
+        [
+          22.8,
+          32.4
+        ],
+        [
+          28,
+          32.4
+        ],
+        [
+          28,
+          41.5
+        ],
+        [
+          18,
+          41.5
+        ],
+        [
+          18,
+          45
+        ],
+        [
+          -18,
+          45
+        ],
+        [
+          -18,
+          41.5
+        ],
+        [
+          -28,
+          41.5
+        ],
+        [
+          -28,
+          32.4
+        ],
+        [
+          -22.8,
+          32.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/46927931",
+    "notes": "Y = 0 is the pavement at 768.15 m; the grade theatro-municipal-de-sao-paulo-esplanade levels the ground round the house."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6g/6gy/theatro_municipal_de_sao_paulo/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.92
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.62
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      },
+      "plain": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.6
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "plain": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "plain": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "plain": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        9,
+        125
+      ],
+      "lookAt": [
+        0,
+        13,
+        40
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front-corner",
+      "position": [
+        62,
+        30,
+        100
+      ],
+      "lookAt": [
+        4,
+        12,
+        28
+      ],
+      "fov": 48
+    },
+    {
+      "name": "flank",
+      "position": [
+        -92,
+        24,
+        12
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "back",
+      "position": [
+        -48,
+        20,
+        -102
+      ],
+      "lookAt": [
+        0,
+        14,
+        -32
+      ],
+      "fov": 48
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        72,
+        82,
+        78
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "pavilion",
+      "position": [
+        24,
+        12,
+        78
+      ],
+      "lookAt": [
+        9,
+        14,
+        42
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights are good to about 1 m: the two methods differ by 5 percent.",
+    "Statues, atlantes, masks, wreaths and carved ornament are simplified; all belong to the building of 1911.",
+    "The eastern flank is drawn like the western one, as far as photographs from the garden show it.",
+    "The ground is levelled by a grade: the elevation data (30 m) runs the slope of the valley through the house."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.59000015258789,
+      -2.059999942779541,
+      -45.04999923706055
+    ],
+    "max": [
+      27.59000015258789,
+      46.5,
+      52.75
+    ]
+  },
+  "size": [
+    55.18000030517578,
+    48.55999994277954,
+    97.79999923706055
+  ],
+  "mesh": {
+    "triangles": 61667,
+    "vertices": 120897,
+    "materials": 5,
+    "bytes": 5095468,
+    "sha256": "sha256:a3b8f8a1e9c115d3298b7b1cbc2710fc06230fef24045b5c74622a5a5be8a20b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

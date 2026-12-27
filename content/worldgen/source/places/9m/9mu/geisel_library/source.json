@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.geisel_library",
+  "kind": "static-structure",
+  "title": "Geisel Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.geisel_library",
+        "output": "assets/places/9m/9mu/geisel_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1feed4b35a7ff8a08a5c2aa7df882dfeb55551a3147dea10c69a59213a300c7d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geisel_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

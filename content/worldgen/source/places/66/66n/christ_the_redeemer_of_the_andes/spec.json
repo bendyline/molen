@@ -1,0 +1,274 @@
+{
+  "id": "christ_the_redeemer_of_the_andes",
+  "planId": "christ_the_redeemer_of_the_andes",
+  "title": "Christ the Redeemer of the Andes",
+  "assetId": "molen.worldgen.structure.christ_the_redeemer_of_the_andes",
+  "wikidataId": "Q69992",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.0707538,
+    "latitude": -32.8252965
+  },
+  "visualBrief": "Christ the Redeemer of the Andes, by Mateo Alonso (1904), on the pass of Uspallata at 3,832 m where Argentina meets Chile: a dark bronze Christ in a tunic and a cloak drawn up across his front, standing on half a globe, his right hand raised in blessing, his left round a tall plain cross of 7 m; below him a whitewashed pedestal of a square block with a kerb, a steep pyramid and an octagonal shaft, a bronze relief like an open book with two women embracing, bronze tablets on the front and both sides, and the flags of Argentina and Chile on poles to the left and right.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/66/66n/christ_the_redeemer_of_the_andes/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:El_Hermoso_Cristo_Redentor.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cristo_Redentor_-_panoramio_-_Antonio_Gritta.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monumento_al_Cristo_Redentor_de_los_Andes_rw.JPG",
+    "https://commons.wikimedia.org/wiki/File:Monumento_al_Cristo_redentor.JPG",
+    "https://commons.wikimedia.org/wiki/File:Monumento_al_Cristo_Redentor_de_Los_Andes,_Mendoza.JPG",
+    "https://commons.wikimedia.org/wiki/File:Monumento_Cristo_Redentor_y_edificaciones.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/1377591094",
+    "https://es.wikipedia.org/wiki/Cristo_Redentor_de_los_Andes"
+  ],
+  "dimensions": [
+    {
+      "fact": "Pedestal square of about 6.9 m with its kerb, front to the north-west (bearing 305 degrees)",
+      "source": "https://www.openstreetmap.org/way/1377591094"
+    },
+    {
+      "fact": "Cross 7 m high, figure of about 6 m, pedestal about 6 m",
+      "source": "https://es.wikipedia.org/wiki/Cristo_Redentor_de_los_Andes"
+    },
+    {
+      "fact": "Block 6 m wide and 2.6 m high, shaft 2.9 m across to 6.6 m, globe 2.2 m across, head at 12.2 m, cross to 14.1 m: measured on photographs of the front and the side against the cross and people",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Hermoso_Cristo_Redentor.jpg"
+    },
+    {
+      "fact": "Flagpoles about 6 and 7 m high, 8 to 9 m to each side, measured on the same photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Hermoso_Cristo_Redentor.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 3833.5,
+    "anchor": [
+      -70.0707538,
+      -32.8252965
+    ],
+    "heading": 4.10676,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/1377591094",
+    "notes": "Y = 0 is the forecourt at 3,833.5 m; the grade christ-the-redeemer-of-the-andes-terrace levels it. +Z is the front, north-west along the border."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/66/66n/christ_the_redeemer_of_the_andes/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.95
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.55
+      },
+      "cloth": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.55
+          },
+          "cloth": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.55
+          },
+          "cloth": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.04
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.55
+          },
+          "cloth": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.01
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -3,
+        1.7,
+        19
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "left-side",
+      "position": [
+        -13,
+        3,
+        9
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "close",
+      "position": [
+        -2.5,
+        8.5,
+        7
+      ],
+      "lookAt": [
+        0,
+        10.6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "behind",
+      "position": [
+        9,
+        6,
+        -16
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "relief",
+      "position": [
+        0.6,
+        3,
+        6.5
+      ],
+      "lookAt": [
+        0,
+        3.1,
+        2.4
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "The back of the pedestal and of the figure is drawn after its sides; no photograph of it was found.",
+    "The tablets carry bars in place of their texts; smaller tablets on the sides are left out.",
+    "The ground is levelled at 3,833.5 m, where the World's data has the forecourt; the pass itself is signed 3,832 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.350000381469727,
+      -1.399999976158142,
+      -3.4000000953674316
+    ],
+    "max": [
+      10.390000343322754,
+      14.100000381469727,
+      3.5199999809265137
+    ]
+  },
+  "size": [
+    19.74000072479248,
+    15.500000357627869,
+    6.920000076293945
+  ],
+  "mesh": {
+    "triangles": 39037,
+    "vertices": 111793,
+    "materials": 3,
+    "bytes": 4495444,
+    "sha256": "sha256:94da94ba2eb58c656fff45d104c896a211b44a7afa689266a1b180a7d2d9b5dc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

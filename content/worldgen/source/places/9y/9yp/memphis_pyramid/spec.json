@@ -1,0 +1,365 @@
+{
+  "id": "memphis_pyramid",
+  "planId": "memphis_pyramid",
+  "title": "Memphis Pyramid",
+  "assetId": "molen.worldgen.structure.memphis_pyramid",
+  "wikidataId": "Q2226897",
+  "category": "arena",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.0519033,
+    "latitude": 35.1559779
+  },
+  "visualBrief": "A steel-clad pyramid at the angle of the Great Pyramid of Giza, 321 feet high, opened in 1991 as a 20,000-seat arena beside the Mississippi and reopened in 2015 as an outdoor store with a hotel. Bright horizontal seams cross the silver-grey brushed stainless steel, a glass peak with a white grid holds an observation floor with two curved decks beneath it, and broad tracks climb two of the hips. The base is tan concrete with sloped bastions at the four corners, and a log-built lodge with green roofs leads in from the south.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9yp/memphis_pyramid/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Memphis_Pyramid_(Great_American_Pyramid)_-_Memphis,_TN.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bass_Pro_Shops_Pyramid_observation_deck.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pyramid_Arena_from_Main_Street_2010-10-02_Downtown_Memphis_TN_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Memphis_Pyramid_HDR.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://en.wikipedia.org/wiki/Memphis_Pyramid"
+  ],
+  "dimensions": [
+    {
+      "fact": "321 ft (98 m) high",
+      "source": "https://en.wikipedia.org/wiki/Memphis_Pyramid"
+    },
+    {
+      "fact": "Mapped plan of the pyramid and its base 140 by 140 m; steel faces 136 m wide at the foot, corner bastions to 172 m, read from the orthophoto",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "Built 1989-1991 as an arena; store, hotel and observation deck since 2015",
+      "source": "https://en.wikipedia.org/wiki/Memphis_Pyramid"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 70.2,
+    "anchor": [
+      -90.0519033,
+      35.1559779
+    ],
+    "heading": -0.315381,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -90.053131,
+      35.1549723,
+      -90.050686,
+      35.1569863
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -88.5,
+          -89
+        ],
+        [
+          87.5,
+          -89
+        ],
+        [
+          87.5,
+          89
+        ],
+        [
+          30,
+          89
+        ],
+        [
+          30,
+          83.5
+        ],
+        [
+          10.8,
+          83.5
+        ],
+        [
+          10.8,
+          105.4
+        ],
+        [
+          -14.6,
+          105.4
+        ],
+        [
+          -14.6,
+          95
+        ],
+        [
+          -14.6,
+          83.5
+        ],
+        [
+          -31,
+          83.5
+        ],
+        [
+          -31,
+          89
+        ],
+        [
+          -88.5,
+          89
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "surfacePassageIds": [
+      35184975593720,
+      35185051344204
+    ],
+    "source": "https://www.openstreetmap.org/ (buildings 35184490735933, 35185051344206 and 35185051344205 in the zoom-15 tiles)",
+    "notes": "The peak stands at the anchor; +Z is the south front. The site is graded level at the entrance court; the base stands across the edge of two terrain cells, 9yp and 9yr."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9yp/memphis_pyramid/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.12
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.92
+      },
+      "green": {
+        "slot": "foundation",
+        "graph": "metal_standing_seam",
+        "roughness": 0.65
+      },
+      "wood": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "green": {
+            "slot": "foundation",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65
+          },
+          "wood": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "green": {
+            "slot": "foundation",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65
+          },
+          "wood": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "green": {
+            "slot": "foundation",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65
+          },
+          "wood": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-aerial",
+      "position": [
+        70,
+        55,
+        230
+      ],
+      "lookAt": [
+        0,
+        38,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entrance",
+      "position": [
+        -26,
+        4,
+        142
+      ],
+      "lookAt": [
+        0,
+        18,
+        60
+      ],
+      "fov": 54
+    },
+    {
+      "name": "river-side",
+      "position": [
+        -210,
+        24,
+        -70
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "peak",
+      "position": [
+        -52,
+        96,
+        60
+      ],
+      "lookAt": [
+        0,
+        82,
+        0
+      ],
+      "fov": 36
+    }
+  ],
+  "limitations": [
+    "Heights of the base, the terraces and the lodge are scaled from one aerial photograph, to about 1 m.",
+    "The signs are reduced to a plain oval and a plain fish without lettering; the second sign below is left out.",
+    "The north front is simplified: it is in shadow in the orthophoto and in none of the photographs read.",
+    "Service yards, chillers, planting and the parking loop are left to the World."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -90.12236785888672,
+      -3.5,
+      -90.12236785888672
+    ],
+    "max": [
+      90.12236785888672,
+      97.80000305175781,
+      103.19999694824219
+    ]
+  },
+  "size": [
+    180.24473571777344,
+    101.30000305175781,
+    193.3223648071289
+  ],
+  "mesh": {
+    "triangles": 6296,
+    "vertices": 12562,
+    "materials": 5,
+    "bytes": 530952,
+    "sha256": "sha256:08ba7c524897c7c92d9d8177a4e70b8ef925e71e301cb8b79d3490864bb83983"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

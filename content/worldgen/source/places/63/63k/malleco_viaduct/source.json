@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.malleco_viaduct",
+  "kind": "static-structure",
+  "title": "Malleco Viaduct, Collipulli",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.malleco_viaduct",
+        "output": "assets/places/63/63k/malleco_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33b84b87805e9611b6eab452c61224063220ae3c16acc8f7d99041f8e6caa97c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "malleco_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

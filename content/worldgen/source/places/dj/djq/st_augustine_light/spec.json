@@ -1,0 +1,383 @@
+{
+  "id": "st_augustine_light",
+  "planId": "st_augustine_light",
+  "title": "St. Augustine Light",
+  "assetId": "molen.worldgen.structure.st_augustine_light",
+  "wikidataId": "Q7587188",
+  "category": "lighthouse",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.288537,
+    "latitude": 29.885447
+  },
+  "visualBrief": "The lighthouse of 1874 on Anastasia Island: a tapering brick tower with two black and two white bands climbing to the right, an octagonal foot, hooded windows, a black iron watch room under a bracketed gallery and a red lantern; the white oil house with its red cross-gabled roof at its foot; across the yard the brick keepers' double house of 1876 with verandas on two floors, flights of steps, four arched chimneys and a brick summer kitchen on each side; pierced brick garden walls.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dj/djq/st_augustine_light/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:St._Augustine_Lighthouse_3.JPG",
+    "https://commons.wikimedia.org/wiki/File:St._Augustine_Lighthouse_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Augustine_light.jpg",
+    "https://commons.wikimedia.org/wiki/File:St_Augustine_Lighthouse_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Aug_Lighthouse_Keeper_front01.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Aug_Lighthouse_Keeper_side01.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Aug_Lighthouse_Keeper_back01.jpg",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://www.openstreetmap.org/",
+    "https://en.wikipedia.org/wiki/St._Augustine_Light"
+  ],
+  "dimensions": [
+    {
+      "fact": "Heights over the yard: gallery 42.9 m, lantern roof 48.7 m, vent ball 49.8 m; gallery radius 4.2 m, octagonal foot 3.3 m high on a radius of 5.2 m; oil house eaves 4.1 m, ridge 5.7 m; keepers' house eaves 7.5 m, ridge 10.4 m, chimneys 12.5 m; kitchens 4.1/5.1 m; garden walls 1.2 m; yard 4.2-4.3 m over the sea; all plans",
+      "source": "USGS 3DEP airborne laser survey FL_Peninsular_FDEM_StJohns_2018 (https://registry.opendata.aws/usgs-lidar/), gridded at 0.5 m"
+    },
+    {
+      "fact": "Tower 165 ft (50 m), first lit 1874; keepers' house 1876",
+      "source": "https://en.wikipedia.org/wiki/St._Augustine_Light"
+    },
+    {
+      "fact": "Bands: two black and two white, 19.6 m to a full turn, a black band centered at 19.4 m on the side of the keepers' house",
+      "source": "https://commons.wikimedia.org/wiki/File:St._Augustine_Lighthouse_1.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.2,
+    "anchor": [
+      -81.288537,
+      29.885447
+    ],
+    "heading": 0.125664,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -81.288607,
+      29.8853244,
+      -81.2880363,
+      29.8856412
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -6,
+          -6.4
+        ],
+        [
+          14.8,
+          -6.4
+        ],
+        [
+          14.8,
+          6.8
+        ],
+        [
+          -6,
+          6.8
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -6,
+            -6.4
+          ],
+          [
+            14.8,
+            -6.4
+          ],
+          [
+            14.8,
+            6.8
+          ],
+          [
+            -6,
+            6.8
+          ]
+        ],
+        [
+          [
+            25.9,
+            -17
+          ],
+          [
+            37.6,
+            -17
+          ],
+          [
+            37.6,
+            -10
+          ],
+          [
+            47.4,
+            -10
+          ],
+          [
+            47.4,
+            10.4
+          ],
+          [
+            37.6,
+            10.4
+          ],
+          [
+            37.6,
+            17
+          ],
+          [
+            25.9,
+            17
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/323078496",
+    "notes": "The anchor lies in the tower; +X runs to the keepers' house. The model follows the laser survey, which puts the houses 2-3 m east of the mapped outlines."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dj/djq/st_augustine_light/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "brick": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "walk",
+      "position": [
+        62,
+        18,
+        26
+      ],
+      "lookAt": [
+        12,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "gallery",
+      "position": [
+        24,
+        46,
+        16
+      ],
+      "lookAt": [
+        1.1,
+        44,
+        0.3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "keepers-house",
+      "position": [
+        12,
+        6,
+        -14
+      ],
+      "lookAt": [
+        36,
+        5,
+        1
+      ],
+      "fov": 45
+    },
+    {
+      "name": "oil-house",
+      "position": [
+        26,
+        3,
+        6
+      ],
+      "lookAt": [
+        8,
+        8,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The Fresnel lens is a pale glazing without its prisms.",
+    "The brick walk, the tents, the basement entrance, the lawn and the visitor center are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.918198108673096,
+      -1.2000000476837158,
+      -15.399999618530273
+    ],
+    "max": [
+      46,
+      50.599998474121094,
+      15.600000381469727
+    ]
+  },
+  "size": [
+    50.918198108673096,
+    51.79999852180481,
+    31
+  ],
+  "mesh": {
+    "triangles": 12499,
+    "vertices": 25265,
+    "materials": 5,
+    "bytes": 1062768,
+    "sha256": "sha256:3d672bd006c51786d6dfb022be397dc115a55189ced84e78bf1e660ac1ef39a9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

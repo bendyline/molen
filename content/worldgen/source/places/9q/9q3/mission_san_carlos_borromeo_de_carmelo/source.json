@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mission_san_carlos_borromeo_de_carmelo",
+  "kind": "static-structure",
+  "title": "Mission San Carlos Borromeo de Carmelo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mission_san_carlos_borromeo_de_carmelo",
+        "output": "assets/places/9q/9q3/mission_san_carlos_borromeo_de_carmelo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a72bf65f502500b743488dc320bb13a75baee890cd17047267e6f18c0eea0d18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mission_san_carlos_borromeo_de_carmelo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

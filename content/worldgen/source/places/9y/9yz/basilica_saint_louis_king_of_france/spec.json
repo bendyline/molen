@@ -1,0 +1,355 @@
+{
+  "id": "basilica_saint_louis_king_of_france",
+  "planId": "basilica_saint_louis_king_of_france",
+  "title": "Basilica of Saint Louis, King of France",
+  "assetId": "molen.worldgen.structure.basilica_saint_louis_king_of_france",
+  "wikidataId": "Q2942378",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.18731,
+    "latitude": 38.624035
+  },
+  "visualBrief": "St. Louis's Old Cathedral of 1834: a Greek Revival front of buff freestone with four Doric columns, a lettered entablature and pediment, a square tower with clocks and green louvres, a dark eight-sided spire with a gilt ball and cross, a nave of rough gray limestone with tall round-headed windows, and the low museum wing round a court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9yz/basilica_saint_louis_king_of_france/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025c.jpg",
+    "https://commons.wikimedia.org/wiki/File:South_P7100111.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wouth_P7100112.jpg",
+    "https://commons.wikimedia.org/wiki/File:Archviewofoldbasilica366.JPG",
+    "https://commons.wikimedia.org/wiki/File:(_1845_)_Old_St._Louis_Cathedral_(51152567954).jpg",
+    "https://en.wikipedia.org/wiki/Basilica_of_St._Louis,_King_of_France"
+  ],
+  "dimensions": [
+    {
+      "fact": "134 ft long and 84 ft wide (41 by 26 m); the map's outline measures 41.2 by 25.3 m without the portico",
+      "source": "https://en.wikipedia.org/wiki/Basilica_of_St._Louis,_King_of_France"
+    },
+    {
+      "fact": "Attic 14 m, tower eave 24.5 m, ball 32.5 m, cross 34.9 m above the pavement: scaled from the 25.3 m front over three frontal photographs. The published 95 ft (29 m) maximum does not fit them, so the photographs were followed (about 1.5 m)",
+      "source": "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025a.jpg"
+    },
+    {
+      "fact": "Museum wing 3.66 m high",
+      "source": "https://www.openstreetmap.org/"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 136.45,
+    "anchor": [
+      -90.18731,
+      38.624035
+    ],
+    "heading": -0.296706,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the pavement before the portico, 136.45 m in USGS 3DEP. Two entries in the terrain's site grades give the forecourt and lawn, and the depressed expressway to the west, their surveyed heights; the walls go to -5 m, because the ground at the museum wing's west corner falls toward the expressway.",
+    "bounds": [
+      -90.1875226,
+      38.6238097,
+      -90.1868641,
+      38.6243736
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.2,
+          -34.4
+        ],
+        [
+          30.1,
+          -34.2
+        ],
+        [
+          29.3,
+          15.8
+        ],
+        [
+          15.9,
+          15.9
+        ],
+        [
+          15.9,
+          19.4
+        ],
+        [
+          10.4,
+          19.4
+        ],
+        [
+          10.4,
+          23
+        ],
+        [
+          -8,
+          23
+        ],
+        [
+          -8,
+          19.4
+        ],
+        [
+          -13.4,
+          19.4
+        ],
+        [
+          -13.4,
+          -20.1
+        ],
+        [
+          -16.2,
+          -20.1
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/",
+    "notes": "Origin inside the nave, +Z the portico on Walnut Street, +X toward the Arch grounds. The outline runs 1.5 m or more outside the mapped church and museum wing."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9y/9yz/basilica_saint_louis_king_of_france/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.6
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.6
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "the-front",
+      "position": [
+        1,
+        5,
+        56
+      ],
+      "lookAt": [
+        1.2,
+        14,
+        14
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-the-south-west",
+      "position": [
+        -38,
+        9,
+        48
+      ],
+      "lookAt": [
+        0,
+        13,
+        6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-the-arch",
+      "position": [
+        70,
+        45,
+        -40
+      ],
+      "lookAt": [
+        2,
+        8,
+        -4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "the-portico",
+      "position": [
+        -9,
+        3.2,
+        33
+      ],
+      "lookAt": [
+        2,
+        8,
+        17
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The museum wing's walls are plain and its entrance is left out; its court is empty.",
+    "Plaques are blank plates; the side inscriptions on the front are left out.",
+    "Nave eave (11 m) and ridge (15.2 m) are estimated from oblique photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.430000305175781,
+      -5,
+      -32.79999923706055
+    ],
+    "max": [
+      28.200000762939453,
+      34.900001525878906,
+      21.200000762939453
+    ]
+  },
+  "size": [
+    42.630001068115234,
+    39.900001525878906,
+    54
+  ],
+  "mesh": {
+    "triangles": 6418,
+    "vertices": 12770,
+    "materials": 5,
+    "bytes": 539936,
+    "sha256": "sha256:15f96e5eaae39e3e19dbee918b00aeedab7864f641f8adf9c521fac2209d8eaf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

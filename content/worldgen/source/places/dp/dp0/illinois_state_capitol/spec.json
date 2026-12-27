@@ -1,0 +1,371 @@
+{
+  "id": "illinois_state_capitol",
+  "planId": "illinois_state_capitol",
+  "title": "Illinois State Capitol",
+  "assetId": "molen.worldgen.structure.illinois_state_capitol",
+  "wikidataId": "Q1658839",
+  "category": "government",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.6549274,
+    "latitude": 39.798413
+  },
+  "visualBrief": "The sixth capitol of Illinois in Springfield (Cochrane & Garnsey with Alfred Piquenard, 1868-1888): a cross of pale limestone with four pavilions, taller than the United States Capitol. Silver mansards crown the north and south pavilions, a portico of tall Corinthian columns stands between two domed belfries on the east front, and over the crossing rise a battered base, four columned porches, a round drum and a tall zinc dome with 24 ribs, a lantern and a flagstaff.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dp0/illinois_state_capitol/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Illinois_State_Capitol_pano.jpg",
+    "https://commons.wikimedia.org/wiki/File:Illinois_State_Capitol_(7167050199).jpg",
+    "https://commons.wikimedia.org/wiki/File:6T4A9446-HDR-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Illinois_State_Capitol_from_south.jpg",
+    "https://commons.wikimedia.org/wiki/File:IllinoisCapitol2018.jpg",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_WestCentral_2017_LAS_2019/",
+    "https://www.openstreetmap.org/copyright",
+    "https://en.wikipedia.org/wiki/Illinois_State_Capitol"
+  ],
+  "dimensions": [
+    {
+      "fact": "Over the lawn: eaves 26.4 m, wing ridges 31.4 m, mansards 36 m, belfry domes 39.7 m, porch cornice 56.2 m, drum cornice 68.7 m, attic 73 m, dome 88.3 m, lantern dome 102.7 m, ball 106.6 m, top of the staff 116.9 m",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_WestCentral_2017_LAS_2019/"
+    },
+    {
+      "fact": "Plan: 121 m north to south, 92 m east to west over the porticoes; dome 24 m across at its foot",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_IL_WestCentral_2017_LAS_2019/"
+    },
+    {
+      "fact": "Eight columns to a front, paired at the corners; five arched windows on the long links, three on the short ones",
+      "source": "https://commons.wikimedia.org/wiki/File:Illinois_State_Capitol_pano.jpg"
+    },
+    {
+      "fact": "Built 1868-1888; 361 ft to the top of the dome by the state's own figure",
+      "source": "https://en.wikipedia.org/wiki/Illinois_State_Capitol"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 180.4,
+    "anchor": [
+      -89.6549274,
+      39.798413
+    ],
+    "heading": -0.019199,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -89.6555113,
+      39.7978709,
+      -89.6543645,
+      39.7990171
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -49.5,
+          -23.5
+        ],
+        [
+          -22.5,
+          -23.5
+        ],
+        [
+          -22.5,
+          -61.5
+        ],
+        [
+          -18,
+          -61.5
+        ],
+        [
+          -18,
+          -66.8
+        ],
+        [
+          18,
+          -66.8
+        ],
+        [
+          18,
+          -61.5
+        ],
+        [
+          24,
+          -61.5
+        ],
+        [
+          24,
+          -23.5
+        ],
+        [
+          41,
+          -23.5
+        ],
+        [
+          41,
+          -18.5
+        ],
+        [
+          47.8,
+          -18.5
+        ],
+        [
+          47.8,
+          18.5
+        ],
+        [
+          41,
+          18.5
+        ],
+        [
+          41,
+          23.5
+        ],
+        [
+          24,
+          23.5
+        ],
+        [
+          24,
+          59.8
+        ],
+        [
+          -22.5,
+          59.8
+        ],
+        [
+          -22.5,
+          23.5
+        ],
+        [
+          -49.5,
+          23.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/copyright",
+    "notes": "Replaces the mapped capitol and its seven parts."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dp/dp0/illinois_state_capitol/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-front",
+      "position": [
+        120,
+        8,
+        -60
+      ],
+      "lookAt": [
+        10,
+        40,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-west",
+      "position": [
+        -105,
+        14,
+        105
+      ],
+      "lookAt": [
+        -5,
+        38,
+        8
+      ],
+      "fov": 60
+    },
+    {
+      "name": "dome",
+      "position": [
+        52,
+        64,
+        58
+      ],
+      "lookAt": [
+        0,
+        72,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "portico",
+      "position": [
+        78,
+        3,
+        22
+      ],
+      "lookAt": [
+        36,
+        16,
+        -4
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "The carving of the pediments, capitals and hoods is reduced to plain blocks; the statues in the grounds are left out.",
+    "The lidar puts the ball 106.6 m and the staff 116.9 m over the lawn, less than the 361 and 405 ft usually given, which count from a lower ground floor or a longer staff; the model follows the lidar.",
+    "Entrance steps are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -49,
+      -1.2000000476837158,
+      -66.0999984741211
+    ],
+    "max": [
+      46.599998474121094,
+      116.9000015258789,
+      58.599998474121094
+    ]
+  },
+  "size": [
+    95.5999984741211,
+    118.10000157356262,
+    124.69999694824219
+  ],
+  "mesh": {
+    "triangles": 60364,
+    "vertices": 118670,
+    "materials": 4,
+    "bytes": 4999316,
+    "sha256": "sha256:057e6d643ad87ab6a5b92fbeb385b96ac9b718a19ff60df9d7bcca054091ecb6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castillo_san_felipe_de_barajas",
+  "kind": "static-structure",
+  "title": "Castillo San Felipe de Barajas, Cartagena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castillo_san_felipe_de_barajas",
+        "output": "assets/places/d3/d3f/castillo_san_felipe_de_barajas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d94c3fd408d3e01bcca2905fe9f4b19b65af79ecd3967859c90aa7c8260f6a89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castillo_san_felipe_de_barajas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

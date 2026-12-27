@@ -1,0 +1,66 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/9vr.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/9vr.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --map=https://qualla.com/_data/tiles/hd/20261127/g3/9vr.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/9vr.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --center=-90.77596172,30.00423532 --radius=120 --features=35184833486971 --anchor=-90.77596172,30.00423532 --heading=edge:35184833486971"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    -90.7759617,
+    30.0042353
+  ],
+  "heading": -2.964519,
+  "headingBasis": "longest mapped edge of feature 35184833486971",
+  "groundAtAnchor": 5.87,
+  "groundRelative": {
+    "min": -0.04,
+    "max": 0.03
+  },
+  "features": [
+    {
+      "id": "35184833486971",
+      "kind": "building",
+      "height": 8,
+      "pieces": [
+        {
+          "tile": "15/8121/13518",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              12.5,
+              -11.89
+            ],
+            [
+              12.43,
+              12
+            ],
+            [
+              -12.48,
+              11.74
+            ],
+            [
+              -12.45,
+              -11.89
+            ],
+            [
+              12.5,
+              -11.89
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -0.04,
+            -0.01,
+            0.03,
+            0,
+            -0.04
+          ]
+        }
+      ]
+    }
+  ]
+}

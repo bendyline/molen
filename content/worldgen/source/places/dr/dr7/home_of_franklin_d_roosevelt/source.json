@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.home_of_franklin_d_roosevelt",
+  "kind": "static-structure",
+  "title": "Home of Franklin D. Roosevelt National Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.home_of_franklin_d_roosevelt",
+        "output": "assets/places/dr/dr7/home_of_franklin_d_roosevelt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d52c2cb6b5f9c97a68cd243fb7dfe94b051090a8fe18bf44209ab2866a12ce91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "home_of_franklin_d_roosevelt",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

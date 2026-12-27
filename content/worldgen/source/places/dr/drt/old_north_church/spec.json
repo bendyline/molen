@@ -1,0 +1,339 @@
+{
+  "id": "old_north_church",
+  "planId": "old_north_church",
+  "title": "Old North Church",
+  "assetId": "molen.worldgen.structure.old_north_church",
+  "wikidataId": "Q1321240",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.054448,
+    "latitude": 42.3663145
+  },
+  "visualBrief": "Boston's oldest church building, 1723. A plain red-brick box of five bays with two tiers of round-headed sash windows, white cornices and a slate gable roof; a rounded apse with one tall window at the back; and, on Salem Street, a square brick tower stepping in at each string course, with red doors under a fanlight, a tall window, the great Revere tablet and louvred arches. The white wooden steeple of 1955 stands on it: dentilled cornice, balustrade with four corner obelisks, belfry with paired louvres, the small window stage, and the eight-sided spire with its gilt banner weathervane at 53 m.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/drt/old_north_church/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Old_North_Church_at_a_Distance.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_North_Church,_Boston_(2025).jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_North_Church_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Boston_Torre_Old_North_Church_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Boston_Torre_Old_North_Church_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:1941_OldNorth_Boston_HABS_MA500.jpg",
+    "https://commons.wikimedia.org/wiki/File:Paul_Revere_church_interior,_Boston,_Mass._2.jpg",
+    "https://en.wikipedia.org/wiki/Old_North_Church"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan: nave 20.8 x 15.1 m, tower 6.9 m square standing 5.4 m proud of the front, rounded apse 2.8 m deep; mapped heights 53 m over all, 29 m to the top of the corner obelisks on the tower",
+      "source": "footprint.json (OpenStreetMap features 35184612471790, 35184612471776, 35184612484418, 35184401739424)"
+    },
+    {
+      "fact": "Steeple 175 ft (53 m) high; built 1723; the present steeple dates from 1955 after the storm of 1954",
+      "source": "https://en.wikipedia.org/wiki/Old_North_Church"
+    },
+    {
+      "fact": "Heights of string courses (3.9, 9.9, 17.1 m), brickwork (22.6 m), belfry (27.2-31.4 m), window stage (32.2-35.2 m), spire (36-48.6 m) and every opening of the tower",
+      "source": "Commons, Old North Church at a Distance.jpg, scaled by the mapped tower width of 6.9 m; the total comes to 52.5 m, against 53 m published"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 10,
+    "anchor": [
+      -71.054448,
+      42.3663145
+    ],
+    "heading": -2.105752,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      -71.0546616,
+      42.3661909,
+      -71.0542696,
+      42.3664408
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.2,
+          -11.6
+        ],
+        [
+          -4.8,
+          -12
+        ],
+        [
+          -3.6,
+          -14
+        ],
+        [
+          -0.5,
+          -14.9
+        ],
+        [
+          2.2,
+          -14.2
+        ],
+        [
+          4.4,
+          -12
+        ],
+        [
+          8.85,
+          -12
+        ],
+        [
+          8.85,
+          12
+        ],
+        [
+          5.1,
+          12
+        ],
+        [
+          5.1,
+          17.4
+        ],
+        [
+          -5.1,
+          17.4
+        ],
+        [
+          -5.1,
+          12
+        ],
+        [
+          -9.2,
+          12
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/29650592",
+    "notes": "The middle of the nave stands at the anchor; +Z runs out through the tower to Salem Street. Plan from the mapped parts (footprint.json). The site keeps its slope: the floor stands at street level at the tower and the foundations run down to the garden behind."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/dr/drt/old_north_church/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "white": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "salem-street-front",
+      "position": [
+        14,
+        14,
+        62
+      ],
+      "lookAt": [
+        0,
+        23,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southwest-oblique",
+      "position": [
+        48,
+        34,
+        48
+      ],
+      "lookAt": [
+        0,
+        20,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "back-and-apse",
+      "position": [
+        -26,
+        20,
+        -46
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "steeple-close",
+      "position": [
+        14,
+        34,
+        34
+      ],
+      "lookAt": [
+        0,
+        33,
+        12.35
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The number of bays along each flank (five) and the position of the side windows are estimated: no open square-on photograph of the sides was found.",
+    "Heights are read from one photograph and agree with the published total within 0.5 m; the ridge (16.6 m) is taken from the roof pitch in the 1941 HABS photograph.",
+    "The ground falls about 1.3 m from the street to the apse; the walls run down 2.2 m instead of a graded site. The garden walls, iron fence, courtyards and the Clough House beside the church are left to the map.",
+    "Glazing bars are fewer and wider than the real ones; lettering on the tablet is drawn as lines."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.149999618530273,
+      -2.200000047683716,
+      -13.45199966430664
+    ],
+    "max": [
+      8.149999618530273,
+      53.189998626708984,
+      17.100000381469727
+    ]
+  },
+  "size": [
+    16.299999237060547,
+    55.3899986743927,
+    30.552000045776367
+  ],
+  "mesh": {
+    "triangles": 14518,
+    "vertices": 28752,
+    "materials": 4,
+    "bytes": 1212060,
+    "sha256": "sha256:0b110c0f89b6010ddc95c96bbe4fc39f8fb5ddc6b82124fbba6b2dd4b6017084"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

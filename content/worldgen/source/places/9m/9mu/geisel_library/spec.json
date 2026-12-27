@@ -1,0 +1,350 @@
+{
+  "id": "geisel_library",
+  "planId": "geisel_library",
+  "title": "Geisel Library",
+  "assetId": "molen.worldgen.structure.geisel_library",
+  "wikidataId": "Q962291",
+  "category": "library",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -117.2375793,
+    "latitude": 32.8811377
+  },
+  "visualBrief": "William Pereira's library of 1970 at the University of California San Diego: five glazed floors, the middle one the widest, held in the air by sixteen bent concrete piers over an open terrace, with thin flared roof edges and corners that step in.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9m/9mu/geisel_library/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/Geisel_Library",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoQL2_2014/",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3211707_sw_11_060_20240506",
+    "https://commons.wikimedia.org/wiki/File:UC_San_Diego_Geisel_Library.jpg",
+    "https://commons.wikimedia.org/wiki/File:Geisel_Library_-_DSC07081.JPG",
+    "https://commons.wikimedia.org/wiki/File:Geisel_Library_1_2013-08-08.jpg",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/159385495"
+  ],
+  "dimensions": [
+    {
+      "fact": "Architect William L. Pereira, opened 1970; eight storeys, 110 ft; the tower rises over a forum terrace with two library floors below.",
+      "source": "https://en.wikipedia.org/wiki/Geisel_Library"
+    },
+    {
+      "fact": "Roofs at 21.4, 25.5 and 29.6 m over the terrace and the plant on top at 31.8 m; the roof edges 0.6 m lower than their flat parts; terrace at 118.4 m above sea level.",
+      "source": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoQL2_2014/"
+    },
+    {
+      "fact": "Plan of the floors: 64.8, 51 and 37.2 m across with a straight bay of 26.4 m on every side; the building parts of the map.",
+      "source": "https://www.openstreetmap.org/way/159385495"
+    },
+    {
+      "fact": "Four piers on each side 6.9 m apart and 0.9 m thick, 18 panes to a bay, glass 2.9 m high, slab edges of 1 m; the two lower floors as wide as the two upper ones; scaled from the front by the measured roof widths.",
+      "source": "https://commons.wikimedia.org/wiki/File:Geisel_Library_-_DSC07081.JPG"
+    },
+    {
+      "fact": "The posts 2.7 to 3.1 m deep, the bend 6 m up and the arms' slope of 35 degrees, scaled from the corner view by the measured roofs.",
+      "source": "https://commons.wikimedia.org/wiki/File:UC_San_Diego_Geisel_Library.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 118.05,
+    "anchor": [
+      -117.2375793,
+      32.8811377
+    ],
+    "heading": 0,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The terrace lies at 118.4 m in the lidar; the World's elevation is only 110 to 114 m there and 117 to 120 m on the east, south and west around it, so the ground is levelled at 118.05 m, 0.35 m under the terrace.",
+    "bounds": [
+      -117.2380018,
+      32.88083,
+      -117.2371589,
+      32.8814841
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.5,
+          -38.5
+        ],
+        [
+          18.9,
+          -38.5
+        ],
+        [
+          18.9,
+          -34
+        ],
+        [
+          34.5,
+          -34
+        ],
+        [
+          34.5,
+          -18.9
+        ],
+        [
+          39.3,
+          -18.9
+        ],
+        [
+          39.3,
+          31.5
+        ],
+        [
+          16,
+          31.5
+        ],
+        [
+          16,
+          34.2
+        ],
+        [
+          -15,
+          34.2
+        ],
+        [
+          -15,
+          31.5
+        ],
+        [
+          -39.5,
+          31.5
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/159385495",
+    "notes": "The outline takes the mapped tower and its parts out and holds the terrace."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/9m/9mu/geisel_library/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.16
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.16
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "corner",
+      "position": [
+        62,
+        2.5,
+        62
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "side",
+      "position": [
+        2,
+        3,
+        96
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "under-the-arms",
+      "position": [
+        34,
+        2,
+        42
+      ],
+      "lookAt": [
+        8,
+        14,
+        8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -62,
+        58,
+        66
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "terrace",
+      "position": [
+        -30,
+        2,
+        27
+      ],
+      "lookAt": [
+        -4,
+        8,
+        4
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "The core's plan at the terrace, its doors and the ribs under the slabs are read from two photographs; the ribs in the stepped corners are left out.",
+    "The underground wings of 1993 with their planted roofs and light wells, the bridges to the terrace, railings and planters stay out; the snake path and the bronze figures nearby are not drawn."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.20000076293945,
+      -6,
+      -37.20000076293945
+    ],
+    "max": [
+      37.79999923706055,
+      32.099998474121094,
+      32.95000076293945
+    ]
+  },
+  "size": [
+    76,
+    38.099998474121094,
+    70.1500015258789
+  ],
+  "mesh": {
+    "triangles": 12174,
+    "vertices": 24680,
+    "materials": 4,
+    "bytes": 1037260,
+    "sha256": "sha256:1feed4b35a7ff8a08a5c2aa7df882dfeb55551a3147dea10c69a59213a300c7d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

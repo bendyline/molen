@@ -1,0 +1,339 @@
+{
+  "id": "malleco_viaduct",
+  "planId": "malleco_viaduct",
+  "title": "Malleco Viaduct, Collipulli",
+  "assetId": "molen.worldgen.structure.malleco_viaduct",
+  "wikidataId": "Q3085334",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -72.4386214,
+    "latitude": -37.9630755
+  },
+  "visualBrief": "The Malleco Viaduct at Collipulli, Chile (Victorino Aurelio Lastarria, made by Schneider and Co. of Le Creusot, opened 1890): a single-track railway bridge of yellow-painted steel lattice girders in five spans of 69.5 m, about 80 m over the Malleco river, on four slender lattice towers up to 75.7 m high standing on masonry blocks, strengthened in the 1920s with long triangular brackets under the girders at every tower and a small lattice tower in each end span; masonry approaches with blind arches at both ends, and lattice frames over the towers that carry the contact wire.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/63/63k/malleco_viaduct/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Estudio_de_los_Ferrocarriles_de_Chile_Viaducto_del_malleco.png",
+    "https://commons.wikimedia.org/wiki/File:Puente_Malleco.jpg",
+    "https://commons.wikimedia.org/wiki/File:Viaducto_del_Malleco_(Puente_Ferroviario).jpg",
+    "https://commons.wikimedia.org/wiki/File:Viaducto_del_Malleco,_vista_norponiente_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Viaducto_del_Malleco,_estribo_norte.JPG",
+    "https://commons.wikimedia.org/wiki/File:Viaducto_del_Malleco,_mampostería.JPG",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/85651966"
+  ],
+  "dimensions": [
+    {
+      "fact": "Five spans of 69.5 m, 347.5 m between the abutments; girders 7 m deep, 4.5 m apart; tower heights 43.7, 67.7, 75.7 and 43.7 m; rails at 237.3 m over tower feet at 186, 162, 154 and 186 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Estudio_de_los_Ferrocarriles_de_Chile_Viaducto_del_malleco.png"
+    },
+    {
+      "fact": "Mapped railway bridge 416.6 m long with the masonry approaches, bearing 73.76 degrees",
+      "source": "https://www.openstreetmap.org/way/85651966"
+    },
+    {
+      "fact": "Places of the towers: six piers mapped on the bridge at -156, -110, -48, 20, 90 and 138 m from the middle of the mapped bridge, so the steelwork's middle lies 12.5 m south of it",
+      "source": "https://www.openstreetmap.org/way/85651966"
+    },
+    {
+      "fact": "Brackets of seven panels to each side of a tower and a small tower in each end span, about 41 m from the main tower: read off photographs against the panels of the girders (22 to a span)",
+      "source": "https://commons.wikimedia.org/wiki/File:Puente_Malleco.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 157,
+    "anchor": [
+      -72.4386214,
+      -37.9630755
+    ],
+    "heading": 1.287355,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/85651966",
+    "notes": "Y = 0 lies at 157 m, 3 m over the bed of the river, rails at Y = 83 (240 m). The bridge replaces the mapped railway bridge way 85651966; grades malleco-viaduct-gorge, -river-below and the two banks shape the ground.",
+    "bounds": [
+      -72.4393944,
+      -37.9648998,
+      -72.4378484,
+      -37.9612512
+    ],
+    "replaceRoads": {
+      "length": 416.5,
+      "width": 6.8,
+      "outline": [
+        [
+          -208.25,
+          -3.4
+        ],
+        [
+          208.25,
+          -3.4
+        ],
+        [
+          208.25,
+          3.4
+        ],
+        [
+          -208.25,
+          3.4
+        ]
+      ],
+      "deckHeights": [
+        82.8,
+        82.8
+      ],
+      "deckEndpoints": [
+        [
+          -208.25,
+          0
+        ],
+        [
+          208.25,
+          0
+        ]
+      ],
+      "deckProfile": [
+        [
+          -208.25,
+          82.8,
+          0
+        ],
+        [
+          0,
+          82.8,
+          0
+        ],
+        [
+          208.25,
+          82.8,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184457740798,
+        85651966
+      ]
+    }
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/63/63k/malleco_viaduct/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "timber": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-motorway",
+      "position": [
+        -60,
+        95,
+        150
+      ],
+      "lookAt": [
+        10,
+        55,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "bridge-end",
+      "position": [
+        -235,
+        95,
+        45
+      ],
+      "lookAt": [
+        -150,
+        70,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "under",
+      "position": [
+        10,
+        8,
+        60
+      ],
+      "lookAt": [
+        36,
+        60,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "side",
+      "position": [
+        0,
+        60,
+        330
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "towers",
+      "position": [
+        70,
+        60,
+        75
+      ],
+      "lookAt": [
+        35,
+        55,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The rails are set at 240 m, where the World's ground carries the railway at both ends; the published drawing gives 237.3 m over another datum.",
+    "The number of rings in the towers and the size of the bars follow photographs, not workshop drawings; the lattice is slightly heavier than the real bars so that it holds from afar.",
+    "The masonry approaches fill what the mapped bridge leaves beside the steelwork: 22 m in the south with one blind arch, 47 m in the north with three; the number of arches is an estimate.",
+    "The feet of the two small towers and the depth of the masonry in the ground are estimated.",
+    "The gorge is shaped by a grade after the line of the ground on the drawing: the 30 m elevation data carries this bridge and the motorway viaduct as ridges. The river's bed is level at 153.8 m from 270 m above to 500 m below the viaduct."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -208.27999877929688,
+      -14.300000190734863,
+      -8.544400215148926
+    ],
+    "max": [
+      208.27999877929688,
+      90.04499816894531,
+      8.544400215148926
+    ]
+  },
+  "size": [
+    416.55999755859375,
+    104.34499835968018,
+    17.08880043029785
+  ],
+  "mesh": {
+    "triangles": 31932,
+    "vertices": 63648,
+    "materials": 3,
+    "bytes": 2676960,
+    "sha256": "sha256:33b84b87805e9611b6eab452c61224063220ae3c16acc8f7d99041f8e6caa97c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}
