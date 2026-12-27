@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.plains_art_museum",
+  "kind": "static-structure",
+  "title": "Plains Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.plains_art_museum",
+        "output": "assets/places/cb/cb7/plains_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9c251bae93a57eeae2904edf58cdabc0b2978c2bfadcb3ae7c90c165fc061832"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plains_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

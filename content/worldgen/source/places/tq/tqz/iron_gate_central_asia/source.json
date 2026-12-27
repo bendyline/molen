@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iron_gate_central_asia",
+  "kind": "static-structure",
+  "title": "Iron Gate (Central Asia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iron_gate_central_asia",
+        "output": "assets/places/tq/tqz/iron_gate_central_asia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8daee39b96f8d0abe127addd9deb2b8016376c43d70d22345dbf5b5703bbc6d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iron_gate_central_asia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.matkiv_synaxis_church",
+  "kind": "static-structure",
+  "title": "Church of the Synaxis of the Blessed Virgin Mary, Matkiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.matkiv_synaxis_church",
+        "output": "assets/places/u8/u88/matkiv_synaxis_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:603c82ec0d650067bbefec7ae8b255e9427b088636fac35e784568b21e5aad04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "matkiv_synaxis_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

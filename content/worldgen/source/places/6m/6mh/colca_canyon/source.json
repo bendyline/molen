@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.colca_canyon",
+  "kind": "static-structure",
+  "title": "Colca Canyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.colca_canyon",
+        "output": "assets/places/6m/6mh/colca_canyon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bcb23926dd4b1be28a72dc111e05db3a45a18c8fdb4fda29d0a75a29f7279d7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "colca_canyon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

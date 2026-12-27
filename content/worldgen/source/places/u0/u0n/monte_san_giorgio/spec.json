@@ -1,0 +1,226 @@
+{
+  "id": "monte_san_giorgio",
+  "title": "Monte San Giorgio",
+  "assetId": "molen.worldgen.structure.monte_san_giorgio",
+  "quallaRank": 85,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.95,
+    "latitude": 45.916667
+  },
+  "visualBrief": "The wooded pyramid above the two southern arms of Lake Lugano, with a broad southwestern ridge, steep shaded gullies and narrow alluvial margins.",
+  "referencePages": [
+    "https://qualla.com/a/monte-san-giorgio-wp",
+    "https://qualla.com/monte-san-giorgio/",
+    "https://en.wikipedia.org/wiki/Lake_Lugano",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2149/1458.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2150/1458.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8599/5834.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "lake": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.29,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u0/u0n/monte_san_giorgio/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The model uses the story location on the high slope. The strongest summit sample lies 72 m west and 410 m south of it. A local 27 m correction recovers the published height.",
+    "The lake follows low, nearly level DEM cells. Woodland colour, exposed rock and relief between samples are estimates. The surrounding towns and fossil beds below ground are outside this landform model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2610,
+      -630,
+      -2460
+    ],
+    "max": [
+      2610,
+      223,
+      2460
+    ]
+  },
+  "size": [
+    5220,
+    853,
+    4920
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186408,
+    "sha256": "sha256:85a2ff163c46bd7e60c6e8427731be5105102101f2c30ffce861cdd79029b76e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3137.691435270747,
+        2719.7000000000003,
+        5117.704705923212
+      ],
+      "lookAt": [
+        0,
+        -203.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        646.2017392715894,
+        1101.5,
+        6440.462961011605
+      ],
+      "lookAt": [
+        0,
+        -203.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1085.9336504036976,
+        7208.9,
+        1054.674616609739
+      ],
+      "lookAt": [
+        0,
+        -203.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -630,
+    "scale": 25,
+    "focus": {
+      "center": [
+        0,
+        -203.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

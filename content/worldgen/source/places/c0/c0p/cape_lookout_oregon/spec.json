@@ -1,0 +1,232 @@
+{
+  "id": "cape_lookout_oregon",
+  "title": "Cape Lookout, Oregon",
+  "assetId": "molen.worldgen.structure.cape_lookout_oregon",
+  "quallaRank": 52,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.989,
+    "latitude": 45.339
+  },
+  "visualBrief": "Oregon’s westward-projecting basalt headland. Dark, steep rock faces support a tapering forested ridge above the Pacific.",
+  "referencePages": [
+    "https://qualla.com/a/cape-lookout-oregon-wp",
+    "https://qualla.com/cape-lookout-oregon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1273/2935.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1274/2935.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1275/2935.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1273/2936.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1274/2936.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1275/2936.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2549/5871.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "canopy": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "strand": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0p/cape_lookout_oregon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "strand": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "strand": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "strand": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A 4.7 km east–west patch includes the whole outer cape and the start of its connection to the mainland. The sea-level anchor lies slightly east of the story location.",
+    "Coastal ledges, rock joints and Sitka spruce canopy cover are interpreted. Below-zero seabed data are clamped to a shallow submerged apron."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2350,
+      -10,
+      -1190
+    ],
+    "max": [
+      2350,
+      374.83233642578125,
+      1190
+    ]
+  },
+  "size": [
+    4700,
+    384.83233642578125,
+    2380
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186424,
+    "sha256": "sha256:4e9ce0dfbdfdd17dce0e6515c1565546a05080e828e45f04fd1a95db3a9b1f31"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2825.124472370213,
+        2814.416168212891,
+        4607.895041731627
+      ],
+      "lookAt": [
+        0,
+        182.41616821289062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        581.8291522177146,
+        1357.4161682128906,
+        5798.884275240334
+      ],
+      "lookAt": [
+        0,
+        182.41616821289062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        977.7563518960494,
+        6856.416168212891,
+        949.6112448401863
+      ],
+      "lookAt": [
+        0,
+        182.41616821289062,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 22,
+    "focus": {
+      "center": [
+        0,
+        182.41616821289062,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

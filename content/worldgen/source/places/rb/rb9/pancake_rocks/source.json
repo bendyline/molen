@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pancake_rocks",
+  "kind": "static-structure",
+  "title": "Pancake Rocks and Blowholes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pancake_rocks",
+        "output": "assets/places/rb/rb9/pancake_rocks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32bbde7e7dfe8ff9202be7c94eee1b0a9e82f5da9bfa53e7aaf7342d4abe1f00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pancake_rocks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

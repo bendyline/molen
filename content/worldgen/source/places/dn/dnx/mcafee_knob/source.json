@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mcafee_knob",
+  "kind": "static-structure",
+  "title": "McAfee Knob",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mcafee_knob",
+        "output": "assets/places/dn/dnx/mcafee_knob/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c6b23af9e9363cd3478b20844cdaeda65c704ad8f34d98345638422da8a593f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mcafee_knob",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

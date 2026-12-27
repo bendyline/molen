@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anghelu_ruju_domus_de_janas",
+  "kind": "static-structure",
+  "title": "Domus de Janas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anghelu_ruju_domus_de_janas",
+        "output": "assets/places/sp/spj/anghelu_ruju_domus_de_janas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63a405aae813487c45702efc5c1fbaccf5c80dc7f2d8733cfc54de5215ae7e0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anghelu_ruju_domus_de_janas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

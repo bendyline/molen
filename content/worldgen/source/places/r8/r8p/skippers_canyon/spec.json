@@ -1,0 +1,257 @@
+{
+  "id": "skippers_canyon",
+  "title": "Skippers Canyon",
+  "assetId": "molen.worldgen.structure.skippers_canyon",
+  "quallaRank": 62,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 168.678,
+    "latitude": -44.862
+  },
+  "visualBrief": "A narrow reach of the Shotover between Otago’s deeply incised schist ridges. Channel banks wind through tawny slopes and dark exposed bluffs.",
+  "referencePages": [
+    "https://qualla.com/a/skippers-canyon-wp",
+    "https://qualla.com/skippers-canyon/",
+    "https://en.wikipedia.org/wiki/Skippers_Canyon",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7933/5240.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7934/5240.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7933/5241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7934/5241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15868/10481.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "schist": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "tussock": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.24,
+        "metallic": 0
+      },
+      "shingle": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r8/r8p/skippers_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "schist": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tussock": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "shingle": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "schist": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tussock": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "shingle": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "schist": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tussock": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "shingle": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Anchor moved east and north from the broad story pin to the main river trough identified in the DEM. The 3.6 km reach covers only part of the longer gorge.",
+    "The channel follows low DEM samples with a roughly 36 m water width. Water grade, exposed rock and tussock are interpreted. The winding road and bridge are outside this landform model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1350,
+      -109,
+      -1800
+    ],
+    "max": [
+      1350,
+      487,
+      1800
+    ]
+  },
+  "size": [
+    2700,
+    596,
+    3600
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186876,
+    "sha256": "sha256:05d7e66dea666b95794d1004b127fb00ab64de9bd6865cd1c8c1eede3450c4d2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2163.925127772929,
+        2205,
+        3529.451521326353
+      ],
+      "lookAt": [
+        0,
+        189,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        445.656371911441,
+        1089,
+        4441.698593801107
+      ],
+      "lookAt": [
+        0,
+        189,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        748.9197588991017,
+        5301,
+        727.3618045584406
+      ],
+      "lookAt": [
+        0,
+        189,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -109,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        189,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

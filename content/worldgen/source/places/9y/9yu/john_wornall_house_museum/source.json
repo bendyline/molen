@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.john_wornall_house_museum",
+  "kind": "static-structure",
+  "title": "John Wornall House Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.john_wornall_house_museum",
+        "output": "assets/places/9y/9yu/john_wornall_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9bfdf96282246e64369fc0b3fa1b408f15b1f0c15f89475de3c5299640cda29c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "john_wornall_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

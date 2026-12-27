@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.esrefoglu_mosque",
+  "kind": "static-structure",
+  "title": "Eşrefoğlu Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.esrefoglu_mosque",
+        "output": "assets/places/sw/sww/esrefoglu_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1749fa71f590485bc5492cfc8ce522eeff4936c032f4caec4542bab4d2c879de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "esrefoglu_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

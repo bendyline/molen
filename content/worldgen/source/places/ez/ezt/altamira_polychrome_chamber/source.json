@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.altamira_polychrome_chamber",
+  "kind": "static-structure",
+  "title": "Cave of Altamira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.altamira_polychrome_chamber",
+        "output": "assets/places/ez/ezt/altamira_polychrome_chamber/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fbfc6ac9f7ab0c3e0184c420760ac6afec877e5c451ac23159479318ef711ee0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "altamira_polychrome_chamber",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

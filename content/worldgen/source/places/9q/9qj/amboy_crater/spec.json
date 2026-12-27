@@ -1,0 +1,231 @@
+{
+  "id": "amboy_crater",
+  "title": "Amboy Crater",
+  "assetId": "molen.worldgen.structure.amboy_crater",
+  "quallaRank": 37,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.791,
+    "latitude": 34.544
+  },
+  "visualBrief": "The breached cinder cone near Amboy with its low solidified lava floor, rust-coloured scoria crest, black lava apron and pale Mojave sand.",
+  "referencePages": [
+    "https://qualla.com/a/amboy-crater-wp",
+    "https://qualla.com/a/amboy-crater-volcano-wk",
+    "https://qualla.com/amboy-crater/",
+    "https://en.wikipedia.org/wiki/Amboy_Crater",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5843/13029.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5844/13029.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5845/13029.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5843/13030.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5844/13030.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5845/13030.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2922/6514.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "cinder": {
+        "slot": "roof",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sand": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qj/amboy_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cinder": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sand": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cinder": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sand": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "cinder": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sand": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The centre is the story pin on the south rim. The actual bowl is just north of the anchor. The 1.35 km square samples only the immediate lava field.",
+    "Low cooled lava ridges and areas of desert sand are visual estimates. The breach and asymmetrical rim elevations follow terrain observations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -675,
+      -97,
+      -675
+    ],
+    "max": [
+      675,
+      4.333027362823486,
+      675
+    ]
+  },
+  "size": [
+    1350,
+    101.33302736282349,
+    1350
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186420,
+    "sha256": "sha256:231f3ee1d0ff40f1f7dada00c7814f84005429ecc27fdabd00edcdaf21d19ba1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        414.1005554594103,
+        1060.6665136814117,
+        1496.254316608045
+      ],
+      "lookAt": [
+        0,
+        -46.33348631858826,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -299.69550591482965,
+        291.16651368141174,
+        1646.9543417273153
+      ],
+      "lookAt": [
+        0,
+        -46.33348631858826,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        194.52857396582294,
+        1870.6665136814117,
+        339.75120884379993
+      ],
+      "lookAt": [
+        0,
+        -46.33348631858826,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -97,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -46.33348631858826,
+        0
+      ]
+    },
+    "cameraYaw": -0.18
+  }
+}

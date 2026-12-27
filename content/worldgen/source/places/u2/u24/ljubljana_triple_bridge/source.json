@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ljubljana_triple_bridge",
+  "kind": "static-structure",
+  "title": "Triple Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ljubljana_triple_bridge",
+        "output": "assets/places/u2/u24/ljubljana_triple_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0d4bd72ee83b09839ba41c0de6007246314c6560496a731736dedd14c8f842d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ljubljana_triple_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

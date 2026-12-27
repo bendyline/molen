@@ -1,0 +1,258 @@
+{
+  "id": "lake_batur",
+  "title": "Lake Batur",
+  "assetId": "molen.worldgen.structure.lake_batur",
+  "quallaRank": 96,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.399,
+    "latitude": -8.253
+  },
+  "visualBrief": "Dark blue-green Lake Batur following the southeast side of the nested caldera. The central volcanic cone and rough black lava field face the higher eastern rim.",
+  "referencePages": [
+    "https://qualla.com/a/lake-batur-wp",
+    "https://qualla.com/lake-batur/",
+    "https://en.wikipedia.org/wiki/Lake_Batur",
+    "https://en.wikipedia.org/wiki/Mount_Batur",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3360/2141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3361/2141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3360/2142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3361/2142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13443/8568.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "lake": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.21,
+        "metallic": 0
+      },
+      "cinder": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qw/qwd/lake_batur/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.21,
+            "metallic": 0
+          },
+          "cinder": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.21,
+            "metallic": 0
+          },
+          "cinder": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.21,
+            "metallic": 0
+          },
+          "cinder": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The patch is centred west of the story pin to include Mount Batur. The cone is restored from the 1,690 m DEM peak to 1,717 m. Outer slopes continue beyond the model.",
+    "Lake cells follow the low shelf in the DEM, adjusted to the published water level. Lava boundaries, oxidation tones and tropical vegetation are inferred."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4850,
+      -453,
+      -4200
+    ],
+    "max": [
+      4850,
+      1087.8177490234375,
+      4200
+    ]
+  },
+  "size": [
+    9700,
+    1540.8177490234375,
+    8400
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186884,
+    "sha256": "sha256:9e7b0c9453e19a19a94861bdced44052089cfa3f3d173e92fbe51e2fefaf3327"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5830.576038721503,
+        5749.40887451172,
+        9509.911043573786
+      ],
+      "lookAt": [
+        0,
+        317.40887451171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1200.7963354280494,
+        2742.4088745117188,
+        11967.910099964094
+      ],
+      "lookAt": [
+        0,
+        317.40887451171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2017.9226837003573,
+        14091.408874511719,
+        1959.835973393576
+      ],
+      "lookAt": [
+        0,
+        317.40887451171875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -453,
+    "scale": 46,
+    "focus": {
+      "center": [
+        0,
+        317.40887451171875,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

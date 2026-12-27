@@ -55,6 +55,12 @@ bundle.
    `node packages/worldgen/scripts/generate-lighthouse-models.mjs --ids=roter_sand`.
 3. For a new bundle, regenerate `index-structure-sources.mjs`, then import with
    `node packages/worldgen/scripts/import-and-register-structures.mjs --ids=roter_sand`.
+   After editing a placement or terrain, run
+   `node packages/worldgen-earth/scripts/build-placement-catalogs.mjs` before capturing.
+   It checks the shared terrain files and validates the placements. For a bridge, keep each
+   numeric OSM way ID together with its Protomaps ID (`way + 2 ** 45`) in the same deck's
+   `bridgeFeatureIds` or `approachFeatureIds`. Update the recipe too if it supplies those IDs.
+   For terrain formatting alone, run `pnpm exec biome check content/earth/terrain`.
 4. Capture portable and viewer/shared-material views, inspect the actual images, and record
    QA bound to the model's `inputHash` (the readiness ledger lists it per model). Check walls,
    roofs and distinctive accents against the daylight references at the same time. For older

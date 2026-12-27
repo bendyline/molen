@@ -1,0 +1,166 @@
+{
+  "id": "luray_caverns",
+  "title": "Luray Caverns",
+  "assetId": "molen.worldgen.structure.luray_caverns",
+  "quallaRank": 33,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.48356554,
+    "latitude": 38.66328135
+  },
+  "visualBrief": "Open-sided cave section framing the Great Stalacpipe Organ, pendant limestone and a fluted floor.",
+  "referencePages": [
+    "https://qualla.com/a/luray-caverns-organ-wk",
+    "https://qualla.com/a/luray-caverns-wp",
+    "https://qualla.com/a/luray-caverns-organ-wk",
+    "https://www.openstreetmap.org/node/8993636471",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4620/6281.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dqb/luray_caverns/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The cutaway illustrates a chamber at the surface so the organ can be seen. It does not locate the console underground. Curved rows, pendants and organ console dimensions are estimated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.4151668548584,
+      -1.7999999523162842,
+      -12.917229652404785
+    ],
+    "max": [
+      18.89215660095215,
+      12.100000381469727,
+      11.008711814880371
+    ]
+  },
+  "size": [
+    37.30732345581055,
+    13.90000033378601,
+    23.925941467285156
+  ],
+  "mesh": {
+    "triangles": 30412,
+    "vertices": 90336,
+    "materials": 1,
+    "bytes": 3618584,
+    "sha256": "sha256:a90bd9ebc66d01fc66deaa7a0b18f5947f3895ccbb4ed4d2e2dcc08f4602b878"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        10.852971335027034,
+        27.534394288063048,
+        40.61539956591629
+      ],
+      "lookAt": [
+        0.238494873046875,
+        5.150000214576721,
+        -0.954258918762207
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -8.952163148006882,
+        14.476831078529358,
+        44.38468050765093
+      ],
+      "lookAt": [
+        0.238494873046875,
+        5.150000214576721,
+        -0.954258918762207
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.425459129135,
+        58.12639952182769,
+        8.540415464968467
+      ],
+      "lookAt": [
+        0.238494873046875,
+        5.150000214576721,
+        -0.954258918762207
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.7999999523162842,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.238494873046875,
+        5.150000214576721,
+        -0.954258918762207
+      ]
+    },
+    "cameraYaw": -0.2
+  }
+}

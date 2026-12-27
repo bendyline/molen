@@ -1,0 +1,282 @@
+{
+  "id": "stavanger_cathedral",
+  "title": "Stavanger Cathedral",
+  "assetId": "molen.worldgen.structure.stavanger_cathedral",
+  "quallaRank": 45,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 5.7333885,
+    "latitude": 58.9695984
+  },
+  "visualBrief": "Pale masonry basilica with a low Romanesque nave, a narrowed Gothic choir and two tall copper-roofed towers flanking the great east window.",
+  "referencePages": [
+    "https://qualla.com/a/stavanger-cathedral-wp",
+    "https://qualla.com/stavanger-cathedral/",
+    "https://www.openstreetmap.org/way/31763779",
+    "https://www.openstreetmap.org/way/914603781",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8452/4850.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.49,
+        "metallic": 0.36
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.26,
+        "metallic": 0
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u4/u4k/stavanger_cathedral/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.49,
+            "metallic": 0.36
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.49,
+            "metallic": 0.36
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.49,
+            "metallic": 0.36
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.26,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The tower and nave envelopes follow mapped heights. Roof pitches and patina, buttress spacing and stylized tracery are estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.459999084472656,
+      0,
+      -11.460000038146973
+    ],
+    "max": [
+      33.52000045776367,
+      26.299999237060547,
+      11.369999885559082
+    ]
+  },
+  "size": [
+    65.97999954223633,
+    26.299999237060547,
+    22.829999923706055
+  ],
+  "mesh": {
+    "triangles": 7308,
+    "vertices": 14050,
+    "materials": 5,
+    "bytes": 596856,
+    "sha256": "sha256:6b23d1e649ac1fb4a20fa60d3f79b1219f46ae90849df67ae4e47f3fedf4339c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        40.18993928105983,
+        50.09879936218262,
+        64.6420026352222
+      ],
+      "lookAt": [
+        0.5300006866455078,
+        13.149999618530273,
+        -0.04500007629394531
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        8.697891579620947,
+        29.644999504089355,
+        81.3614641419696
+      ],
+      "lookAt": [
+        0.5300006866455078,
+        13.149999618530273,
+        -0.04500007629394531
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        14.256035505905084,
+        106.84159896850585,
+        13.28592534920775
+      ],
+      "lookAt": [
+        0.5300006866455078,
+        13.149999618530273,
+        -0.04500007629394531
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.5300006866455078,
+        13.149999618530273,
+        -0.04500007629394531
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shulgan_tash_portal",
+  "kind": "static-structure",
+  "title": "Shulgan-Tash Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shulgan_tash_portal",
+        "output": "assets/places/v3/v32/shulgan_tash_portal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33d9b8b1556e7500334a5ca3b2cfe433d2614ac629910a628dd0e3c5d8ebcf72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shulgan_tash_portal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

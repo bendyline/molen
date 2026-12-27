@@ -1,0 +1,257 @@
+{
+  "id": "budj_bim",
+  "title": "Budj Bim",
+  "assetId": "molen.worldgen.structure.budj_bim",
+  "quallaRank": 95,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.922,
+    "latitude": -38.062
+  },
+  "visualBrief": "The low scoria hill east of Lake Surprise and the elongated chain of overlapping volcanic basins. Pale open grassland contrasts with darker woodland and exposed basalt.",
+  "referencePages": [
+    "https://qualla.com/a/budj-bim-wp",
+    "https://qualla.com/budj-bim/",
+    "https://en.wikipedia.org/wiki/Budj_Bim",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14650/10067.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14651/10067.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14650/10068.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14651/10068.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14651/10067.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "woodland": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "lake": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.27,
+        "metallic": 0
+      },
+      "scoria": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r1/r1h/budj_bim/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woodland": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          },
+          "scoria": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woodland": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          },
+          "scoria": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woodland": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lake": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          },
+          "scoria": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The summit and three depressions lie northeast of the broad site pin. The 173 m DEM maximum receives a local 5 m correction.",
+    "The lake surface is estimated at 96 m from the basin margins. Its edges and woodland cover are approximate. This summit model excludes the extensive aquaculture works of the wider cultural landscape."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -620,
+      -30,
+      -630
+    ],
+    "max": [
+      620,
+      80,
+      630
+    ]
+  },
+  "size": [
+    1240,
+    110,
+    1260
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186864,
+    "sha256": "sha256:b90bd9566636a51624c32b20ed5858de9eee4a730d311976bdf5b313e2def6e1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        757.3737947205252,
+        730.6,
+        1235.3080324642235
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        155.97973016900434,
+        340,
+        1554.5945078303873
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        262.1219156146856,
+        1814.1999999999998,
+        254.5766315954542
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -30,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        25,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

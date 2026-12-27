@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ilulissat_icefjord",
+  "kind": "static-structure",
+  "title": "Ilulissat Icefjord",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ilulissat_icefjord",
+        "output": "assets/places/fu/fuk/ilulissat_icefjord/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7899019d0ff85c3d86a3d13ce5ebbcbc6e64d818bd313eee139e8f769dcf7f06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ilulissat_icefjord",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

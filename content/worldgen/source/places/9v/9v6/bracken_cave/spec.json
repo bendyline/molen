@@ -1,0 +1,166 @@
+{
+  "id": "bracken_cave",
+  "title": "Bracken Cave",
+  "assetId": "molen.worldgen.structure.bracken_cave",
+  "quallaRank": 27,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.35253362,
+    "latitude": 29.68705119
+  },
+  "visualBrief": "A funnel of fractured limestone opens below a broken cedar rim. A thin rising spiral of bats marks the dusk flight.",
+  "referencePages": [
+    "https://qualla.com/a/bracken-cave-wp",
+    "https://qualla.com/a/bracken-bat-cave-wk",
+    "https://qualla.com/a/bracken-cave-wp",
+    "https://www.openstreetmap.org/node/5703795443",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3715/6776.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9v/9v6/bracken_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A symbolic entrance only. Use a 30 m elliptical opening and an asymmetric rear overhang. The flight path and bat count are illustrative. No passage survey or visitor route is implied."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.952072143554688,
+      -6,
+      -17.74770164489746
+    ],
+    "max": [
+      24.801563262939453,
+      26.207374572753906,
+      16.384170532226562
+    ]
+  },
+  "size": [
+    48.75363540649414,
+    32.207374572753906,
+    34.13187217712402
+  ],
+  "mesh": {
+    "triangles": 10232,
+    "vertices": 30696,
+    "materials": 1,
+    "bytes": 1229364,
+    "sha256": "sha256:b1dd803133afd1fa4768bba910097c1928688d84d411f7c63deed3cc485ae55c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6.022073855764077,
+        50.56920467376709,
+        55.10481529085864
+      ],
+      "lookAt": [
+        0.4247455596923828,
+        10.103687286376953,
+        -0.6817655563354492
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -20.304972651405553,
+        22.29209613800049,
+        56.10754953734788
+      ],
+      "lookAt": [
+        0.4247455596923828,
+        10.103687286376953,
+        -0.6817655563354492
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.272824818739481,
+        79.33384956359863,
+        12.599606522025972
+      ],
+      "lookAt": [
+        0.4247455596923828,
+        10.103687286376953,
+        -0.6817655563354492
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.4247455596923828,
+        10.103687286376953,
+        -0.6817655563354492
+      ]
+    },
+    "cameraYaw": -0.35
+  }
+}

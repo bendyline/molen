@@ -1,0 +1,195 @@
+{
+  "id": "plymouth_rock",
+  "title": "Plymouth Rock",
+  "assetId": "molen.worldgen.structure.plymouth_rock",
+  "quallaRank": 32,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.66208456,
+    "latitude": 41.95808559
+  },
+  "visualBrief": "Plymouth Rock beneath its waterfront granite canopy with grilles and a carved date.",
+  "referencePages": [
+    "https://qualla.com/a/plymouth-rock-pilgrims-wk",
+    "https://qualla.com/a/plymouth-rock-myth-wk",
+    "https://qualla.com/a/plymouth-rock-pilgrims-wk",
+    "https://www.openstreetmap.org/node/4723616343",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4976/6084.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "wood_painted_shingle",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/drm/plymouth_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Use a rectangular colonnade with paired end ranks. Fluting, rails, boulder and date are stylized."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.8499999046325684,
+      -1.5,
+      -6.335000038146973
+    ],
+    "max": [
+      3.8499999046325684,
+      6.659999847412109,
+      6.335000038146973
+    ]
+  },
+  "size": [
+    7.699999809265137,
+    8.15999984741211,
+    12.670000076293945
+  ],
+  "mesh": {
+    "triangles": 8424,
+    "vertices": 18700,
+    "materials": 2,
+    "bytes": 776284,
+    "sha256": "sha256:e127b869f3dc091a626b8f59a93e8251dd6c2ea68437ca6ec386c73f4c9d7e89"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_shingle",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7.615814314993721,
+        9.675199966430664,
+        12.421708623466854
+      ],
+      "lookAt": [
+        0,
+        2.5799999237060547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.568462851699678,
+        5.747499942779541,
+        15.63231153398187
+      ],
+      "lookAt": [
+        0,
+        2.5799999237060547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.635781500663795,
+        20.571400032043456,
+        2.5599094775690956
+      ],
+      "lookAt": [
+        0,
+        2.5799999237060547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.5,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.5799999237060547,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

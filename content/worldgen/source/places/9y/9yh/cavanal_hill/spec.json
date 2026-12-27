@@ -1,0 +1,225 @@
+{
+  "id": "cavanal_hill",
+  "title": "Cavanal Hill",
+  "assetId": "molen.worldgen.structure.cavanal_hill",
+  "quallaRank": 116,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -94.679444,
+    "latitude": 35.070833
+  },
+  "visualBrief": "Above Poteau, the dark wooded table of Cavanal rises to a broad western shoulder and gives way to a steeper eastern face cut by branching draws.",
+  "referencePages": [
+    "https://qualla.com/a/cavanal-hill-wp",
+    "https://qualla.com/cavanal-hill/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/970/1621.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/971/1621.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3883/6485.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "woods": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "grass": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9yh/cavanal_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woods": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woods": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "woods": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain at the story anchor already reaches the published 2,385 ft summit, so actual elevation is retained rather than using the 1,999 ft promotional figure.",
+    "Forest openings, exposed sandstone ledges and local erosion are approximate. The model is confined to the hill and excludes roads and communications equipment."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3200,
+      -599,
+      -2800
+    ],
+    "max": [
+      3200,
+      0,
+      2800
+    ]
+  },
+  "size": [
+    6400,
+    599,
+    5600
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186416,
+    "sha256": "sha256:97e84751bafc7e23cc6cc48302856cca44bd56f920be5d573541748f8d4500f6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3846.978004929652,
+        3284.5000000000005,
+        6274.580482357961
+      ],
+      "lookAt": [
+        0,
+        -299.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        792.2779945092285,
+        1300.5,
+        7896.353055646412
+      ],
+      "lookAt": [
+        0,
+        -299.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1331.4129047095141,
+        8788.5,
+        1293.0876525483388
+      ],
+      "lookAt": [
+        0,
+        -299.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -599,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -299.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

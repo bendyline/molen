@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chester_cathedral",
+  "kind": "static-structure",
+  "title": "Chester Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chester_cathedral",
+        "output": "assets/places/gc/gcm/chester_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0830f9425642dcffcb0afa82179190ac7aa731ee582fd70b981a966baf8291fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chester_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

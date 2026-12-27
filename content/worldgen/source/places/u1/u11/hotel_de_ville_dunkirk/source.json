@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_de_ville_dunkirk",
+  "kind": "static-structure",
+  "title": "Hôtel de Ville, Dunkirk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_de_ville_dunkirk",
+        "output": "assets/places/u1/u11/hotel_de_ville_dunkirk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed9ae290170e07f9c54c2b8dde979df38a11b8716551a1ff1746f4c3e695170e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_de_ville_dunkirk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

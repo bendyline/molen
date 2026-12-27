@@ -1,0 +1,228 @@
+{
+  "id": "milford_sound",
+  "title": "Milford Sound / Piopiotahi",
+  "assetId": "molen.worldgen.structure.milford_sound",
+  "quallaRank": 64,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 167.868,
+    "latitude": -44.618
+  },
+  "visualBrief": "A glacially carved reach of Milford Sound between the steep south wall of Mitre Peak and the deeply cut opposite shore. The forested lower walls give way to bare rock and exposed alpine ridges.",
+  "referencePages": [
+    "https://qualla.com/a/milford-sound-wk",
+    "https://qualla.com/milford-sound/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3957/2616.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3958/2616.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15831/10465.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "scree": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r8/r8p/milford_sound/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scree": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scree": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "scree": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A 6.1 × 5.9 km reach centred on the main waterway. The DEM high point on the western ridge guides the summit correction to 1,692 m. This is a local depiction of the larger fiord.",
+    "Fine gullies and vegetation are interpreted from slope and elevation. The underwater apron is a shallow closure and does not represent surveyed bathymetry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3050,
+      -14,
+      -2950
+    ],
+    "max": [
+      3050,
+      1692,
+      2950
+    ]
+  },
+  "size": [
+    6100,
+    1706,
+    5900
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186404,
+    "sha256": "sha256:dba1a6f60bb056e7dfce9809d475db3ae759f373752824a5c3afedc0ddb01149"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3666.650910948574,
+        4255,
+        5980.459522247432
+      ],
+      "lookAt": [
+        0,
+        839,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        755.1399635166084,
+        2364,
+        7526.211506162987
+      ],
+      "lookAt": [
+        0,
+        839,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1269.0029248012556,
+        9501,
+        1232.4741688351355
+      ],
+      "lookAt": [
+        0,
+        839,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 29,
+    "focus": {
+      "center": [
+        0,
+        839,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

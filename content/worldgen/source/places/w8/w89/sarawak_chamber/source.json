@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sarawak_chamber",
+  "kind": "static-structure",
+  "title": "Sarawak Chamber",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sarawak_chamber",
+        "output": "assets/places/w8/w89/sarawak_chamber/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9aa3f8cfe0ad08d16ce491433c72c1d4fa68e3c05417970f78a2415e95ce75ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sarawak_chamber",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

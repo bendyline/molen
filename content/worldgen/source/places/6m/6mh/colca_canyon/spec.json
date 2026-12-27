@@ -1,0 +1,256 @@
+{
+  "id": "colca_canyon",
+  "title": "Colca Canyon",
+  "assetId": "molen.worldgen.structure.colca_canyon",
+  "quallaRank": 53,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -72.0559,
+    "latitude": -15.5972
+  },
+  "visualBrief": "A twisting reach of the Río Colca enclosed by high desert slopes. The river descends to the west between deeply incised rock walls and narrow vegetated shelves.",
+  "referencePages": [
+    "https://qualla.com/a/colca-canyon-wk",
+    "https://qualla.com/colca-canyon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1227/2227.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1228/2227.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1227/2228.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1228/2228.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4912/8910.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "alluvium": {
+        "slot": "roof",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.3,
+        "metallic": 0
+      },
+      "vegetation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6m/6mh/colca_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "alluvium": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.3,
+            "metallic": 0
+          },
+          "vegetation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "alluvium": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.3,
+            "metallic": 0
+          },
+          "vegetation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "alluvium": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.3,
+            "metallic": 0
+          },
+          "vegetation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A 6.2 km section centred on the Qualla story location. Relief is local to this reach. The maximum depth of the full canyon is not represented.",
+    "Low DEM cross sections guide the meander. Bank spacing of roughly 46 m, the westward river profile and distribution of green terraces are visual estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3100,
+      -271,
+      -3100
+    ],
+    "max": [
+      3100,
+      1611,
+      3100
+    ]
+  },
+  "size": [
+    6200,
+    1882,
+    6200
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 4,
+    "bytes": 5186888,
+    "sha256": "sha256:bcb23926dd4b1be28a72dc111e05db3a45a18c8fdb4fda29d0a75a29f7279d7b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3726.7599422756,
+        4142,
+        6078.499842284275
+      ],
+      "lookAt": [
+        0,
+        670,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        767.5193071808151,
+        2220,
+        7649.592022657462
+      ],
+      "lookAt": [
+        0,
+        670,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1289.8062514373419,
+        9474,
+        1252.6786634062032
+      ],
+      "lookAt": [
+        0,
+        670,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -271,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        670,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "id": "ilulissat_icefjord",
+  "title": "Ilulissat Icefjord",
+  "assetId": "molen.worldgen.structure.ilulissat_icefjord",
+  "quallaRank": 89,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -50.323,
+    "latitude": 69.148
+  },
+  "visualBrief": "A reach of the ice-filled fjord west of the glacier, with irregular ice rafts on blue leads between the rocky Greenland shores.",
+  "referencePages": [
+    "https://qualla.com/a/ilulissat-icefjord-wp",
+    "https://qualla.com/ilulissat-icefjord/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/737/471.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/738/471.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/737/472.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/738/472.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/737/473.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/738/473.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5901/3777.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "ice": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.69,
+        "metallic": 0
+      },
+      "sea": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.27,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/fu/fuk/ilulissat_icefjord/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "ice": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.69,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "ice": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.69,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "ice": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.69,
+            "metallic": 0
+          },
+          "sea": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.27,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The Qualla pin marks the ice source. This cross-section samples the fjord to its west. It shows one illustrative ice state rather than a surveyed ice front.",
+    "The broad band of DEM readings near 26 metres and negative ocean readings are treated as marine. Ice coverage, freeboard, berg positions, sizes and colours are artistic estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4150,
+      -15,
+      -6500
+    ],
+    "max": [
+      4150,
+      375.778564453125,
+      6500
+    ]
+  },
+  "size": [
+    8300,
+    390.778564453125,
+    13000
+  ],
+  "mesh": {
+    "triangles": 57420,
+    "vertices": 172260,
+    "materials": 3,
+    "bytes": 6892808,
+    "sha256": "sha256:7899019d0ff85c3d86a3d13ce5ebbcbc6e64d818bd313eee139e8f769dcf7f06"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7814.174072513355,
+        7460.389282226563,
+        12745.241604789608
+      ],
+      "lookAt": [
+        0,
+        180.3892822265625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1609.3146763468703,
+        3430.3892822265625,
+        16039.467144281774
+      ],
+      "lookAt": [
+        0,
+        180.3892822265625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2704.4324626912007,
+        18640.389282226562,
+        2626.584294238813
+      ],
+      "lookAt": [
+        0,
+        180.3892822265625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 62,
+    "focus": {
+      "center": [
+        0,
+        180.3892822265625,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

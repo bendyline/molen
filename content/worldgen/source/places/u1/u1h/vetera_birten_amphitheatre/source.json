@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vetera_birten_amphitheatre",
+  "kind": "static-structure",
+  "title": "Vetera I — Birten amphitheatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vetera_birten_amphitheatre",
+        "output": "assets/places/u1/u1h/vetera_birten_amphitheatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:faaf3986af37fe883cdbf8e99c88e98572e30d198cf9d45400536f1e45d7621b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vetera_birten_amphitheatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

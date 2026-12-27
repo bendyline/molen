@@ -1,0 +1,194 @@
+{
+  "id": "ellora_kailasa_temple",
+  "title": "Ellora Caves",
+  "assetId": "molen.worldgen.structure.ellora_kailasa_temple",
+  "quallaRank": 73,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.1793391,
+    "latitude": 20.02375695
+  },
+  "visualBrief": "Kailasa, Cave 16 at Ellora. A stepped monolithic shrine above a court, with a Nandi pavilion, stone bridges, victory columns and excavated walls.",
+  "referencePages": [
+    "https://qualla.com/a/ellora-caves-wp",
+    "https://qualla.com/a/ellora-caves-wp",
+    "https://www.openstreetmap.org/way/115566922",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11613/7261.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "wood_painted_shingle",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/te/tet/ellora_kailasa_temple/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "One representative excavation. The court, stone tiers, reliefs and entrance proportions approximate the sequence of structures cut into the basalt. Use a 30 m roof height and a 95 m long precinct."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.5,
+      -3,
+      -47.5
+    ],
+    "max": [
+      32.5,
+      29.3799991607666,
+      47.5
+    ]
+  },
+  "size": [
+    65,
+    32.3799991607666,
+    95
+  ],
+  "mesh": {
+    "triangles": 14004,
+    "vertices": 40444,
+    "materials": 2,
+    "bytes": 1625976,
+    "sha256": "sha256:696ccf47f9d5fb27013d1b736c690abfa126618e415c891b78776a2fd34f5562"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_shingle",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        42.543953897220064,
+        103.4399995803833,
+        100.62591359481517
+      ],
+      "lookAt": [
+        0,
+        13.1899995803833,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5.887546140085906,
+        36.9399995803833,
+        117.65278067452702
+      ],
+      "lookAt": [
+        0,
+        13.1899995803833,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        16.672885478027887,
+        148.0899995803833,
+        21.93210865002649
+      ],
+      "lookAt": [
+        0,
+        13.1899995803833,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        13.1899995803833,
+        0
+      ]
+    },
+    "cameraYaw": -0.04999999999999999
+  }
+}

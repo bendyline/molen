@@ -1,4 +1,5 @@
 /** Compile independent authoring records to compact, independently loadable geographic regions. */
+import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, unlink } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
@@ -41,19 +42,39 @@ export function runtimePlacement(entry) {
   return result;
 }
 
-/** What the published authoring schema, `structure-placements`, rejects in one source record. */
+// Protomaps packs way numbers into a different range from nodes and relations. A raw OSM
+// number alone cannot match the tile, leaving a second bridge beneath the authored model.
+function roadIdIssues(roads) {
+  const issues = [];
+  const decks = [roads, ...(roads.additionalDecks ?? [])];
+  for (const [index, deck] of decks.entries()) {
+    const path = index === 0 ? 'replaceRoads' : `replaceRoads.additionalDecks.${index - 1}`;
+    for (const field of ['bridgeFeatureIds', 'approachFeatureIds']) {
+      const ids = deck[field] ?? [];
+      for (const id of ids) {
+        if (typeof id !== 'number' || id >= 2 ** 44) continue;
+        const packed = id + 2 ** 45;
+        if (!ids.includes(packed))
+          issues.push(`${path}.${field}: add packed way ID ${packed} beside ${id}`);
+      }
+    }
+  }
+  return issues;
+}
+
+/** Check the published schema first, then the map tile conventions of this Earth pack. */
 export function placementSourceIssues(entry) {
   const result = getSchema('structure-placements').zod.safeParse({
     format: 'molen/structure-placements@1',
     title: String(entry.id),
     entries: [entry],
   });
-  return result.success
-    ? []
-    : result.error.issues.map((issue) => {
-        const field = issue.path.slice(2).join('.');
-        return field ? `${field}: ${issue.message}` : issue.message;
-      });
+  if (!result.success)
+    return result.error.issues.map((issue) => {
+      const field = issue.path.slice(2).join('.');
+      return field ? `${field}: ${issue.message}` : issue.message;
+    });
+  return entry.replaceRoads ? roadIdIssues(entry.replaceRoads) : [];
 }
 
 /** Rejects records an authoring tool wrote, or an author edited, that the compiler would refuse. */
@@ -236,5 +257,21 @@ export async function buildPlacementCatalogs({ check = false } = {}) {
   return directory;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
-  await buildPlacementCatalogs({ check: process.argv.includes('--check') });
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Authors often write the terrain and placement together. Check the shared files once per
+  // batch, without dumping thousands of elevation samples or rewriting another author's work.
+  const root = resolve(earthRoot, '../..');
+  const biome = resolve(root, 'node_modules/@biomejs/biome/bin/biome');
+  const terrain = spawnSync(
+    process.execPath,
+    [biome, 'check', '--reporter=summary', 'content/earth/terrain'],
+    { cwd: root, stdio: 'inherit' },
+  );
+  if (terrain.error) throw terrain.error;
+  if (terrain.status !== 0) {
+    console.error(
+      'For formatting errors, run pnpm exec biome format --write <file> on the listed files.',
+    );
+    process.exitCode = 1;
+  } else await buildPlacementCatalogs({ check: process.argv.includes('--check') });
+}

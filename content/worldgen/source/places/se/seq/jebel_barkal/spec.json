@@ -1,0 +1,166 @@
+{
+  "id": "jebel_barkal",
+  "title": "Jebel Barkal",
+  "assetId": "molen.worldgen.structure.jebel_barkal",
+  "quallaRank": 67,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.82750525,
+    "latitude": 18.53641373
+  },
+  "visualBrief": "Jebel Barkal’s flat crown, high sandstone face, talus and detached southern pinnacle above the Nile plain.",
+  "referencePages": [
+    "https://qualla.com/a/jebel-barkal-wp",
+    "https://qualla.com/a/jebel-barkal-wp",
+    "https://www.openstreetmap.org/way/241570080",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9640/7333.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9640/7333.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/se/seq/jebel_barkal/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Sharpen the summit mesa and add a projecting tower above the south face on the measured heightfield. Approximate the 98 m relative height. Temples and pyramids are outside the modeling scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -400,
+      -28,
+      -340
+    ],
+    "max": [
+      400,
+      96,
+      340
+    ]
+  },
+  "size": [
+    800,
+    124,
+    680
+  ],
+  "mesh": {
+    "triangles": 52700,
+    "vertices": 157076,
+    "materials": 1,
+    "bytes": 6288596,
+    "sha256": "sha256:3e15f2a5bef41e41edd8c36898da00af214a8db971ccb9f6a0f426c583665430"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        556.7714932771563,
+        338,
+        732.3970946651312
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        197.07997614870072,
+        234,
+        972.2260452185117
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        181.73184303357615,
+        1170,
+        144.21351263879413
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -28,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        34,
+        0
+      ]
+    },
+    "cameraYaw": 0.2
+  }
+}

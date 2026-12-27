@@ -1,0 +1,288 @@
+{
+  "id": "ljubljana_triple_bridge",
+  "title": "Triple Bridge",
+  "assetId": "molen.worldgen.structure.ljubljana_triple_bridge",
+  "quallaRank": 76,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.50620492,
+    "latitude": 46.05108212
+  },
+  "visualBrief": "Ljubljana’s three diverging spans with grey stone vaults, paired stair landings, globe lamps and rows of light spindle balusters.",
+  "referencePages": [
+    "https://qualla.com/a/triple-bridge-wp",
+    "https://qualla.com/a/triple-bridge-wp",
+    "https://en.wikipedia.org/?curid=1630810",
+    "https://www.openstreetmap.org/way/453076138",
+    "https://www.openstreetmap.org/way/583645308",
+    "https://www.visitljubljana.com/en/poi/triple-bridge",
+    "https://www.ljubljana.si/assets/Uploads/Geoloski-sprehod-po-Ljubljani-ANG.pdf#page=7",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8852/5825.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.28
+      },
+      "lamp": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.22
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u2/u24/ljubljana_triple_bridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "lamp": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "lamp": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "lamp": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Use the pedestrian centerline from the square to Stritarjeva ulica for the deck profile. The 29 m replacement corridor includes both footbridges. Each walk follows its own mapped angle in the east/south frame.",
+    "Estimate the deck 6.1 m above river datum, with a 10.2 m central width, 3.9 m flanking walks and twin shallow arches on each alignment. The landing and stair connections to the lower quays are approximate.",
+    "Rail spacing, carved profiles and lamp placement are representative. Six hundred and twenty-four spindles appear in the nearest level.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.395017623901367,
+      -2,
+      -22.313825607299805
+    ],
+    "max": [
+      20.169937133789062,
+      8.789999961853027,
+      17.725412368774414
+    ]
+  },
+  "size": [
+    39.56495475769043,
+    10.789999961853027,
+    40.03923797607422
+  ],
+  "mesh": {
+    "triangles": 59720,
+    "vertices": 115248,
+    "materials": 5,
+    "bytes": 4868948,
+    "sha256": "sha256:f0d4bd72ee83b09839ba41c0de6007246314c6560496a731736dedd14c8f842d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -19.640582056476394,
+        33.82482084274292,
+        39.166991569097384
+      ],
+      "lookAt": [
+        0.38745975494384766,
+        3.3949999809265137,
+        -2.2942066192626953
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -38.50366780412676,
+        13.404809474945068,
+        28.56789229611976
+      ],
+      "lookAt": [
+        0.38745975494384766,
+        3.3949999809265137,
+        -2.2942066192626953
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1.9193651431889034,
+        60.2507179069519,
+        9.085717874086125
+      ],
+      "lookAt": [
+        0.38745975494384766,
+        3.3949999809265137,
+        -2.2942066192626953
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.38745975494384766,
+        3.3949999809265137,
+        -2.2942066192626953
+      ]
+    },
+    "cameraYaw": -0.9
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_meares_light",
+  "kind": "static-structure",
+  "title": "Cape Meares Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_meares_light",
+        "output": "assets/places/c0/c0p/cape_meares_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10d946f19fb2ce251961fc704e66cb0139aaecb8e54b6112a07edbdc32b8e7aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_meares_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

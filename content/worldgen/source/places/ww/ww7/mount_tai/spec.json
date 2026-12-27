@@ -1,0 +1,259 @@
+{
+  "id": "mount_tai",
+  "title": "Mount Tai",
+  "assetId": "molen.worldgen.structure.mount_tai",
+  "quallaRank": 101,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.1032653,
+    "latitude": 36.2568
+  },
+  "visualBrief": "The summit precinct of Mount Tai. A stepped approach reaches the walls of the Jade Emperor complex at the crest.",
+  "referencePages": [
+    "https://qualla.com/a/mount-tai-wk",
+    "https://qualla.com/mount-tai/",
+    "https://en.wikipedia.org/wiki/Mount_Tai",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27042/12838.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27043/12838.png",
+    "https://www.openstreetmap.org/node/2338427466/history/10",
+    "https://www.openstreetmap.org/relation/19819350/history/1",
+    "https://www.openstreetmap.org/node/13417714364/history/2",
+    "https://www.openstreetmap.org/node/13417714366/history/2",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13521/6419.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "hall": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "tiles": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/ww7/mount_tai/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "hall": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "hall": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "hall": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The model is centred near Yuhuang Ding and covers the last section of the ascent. The summit grade uses the published 1,532.7 m figure.",
+    "The outline and summit are constrained by OSM. Interior building layout, finish, enclosure heights, stair tread grouping and the interpolated path between controls are interpretive."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -265,
+      -200,
+      -260
+    ],
+    "max": [
+      265,
+      19.195999145507812,
+      260
+    ]
+  },
+  "size": [
+    530,
+    219.1959991455078,
+    520
+  ],
+  "mesh": {
+    "triangles": 50752,
+    "vertices": 152256,
+    "materials": 4,
+    "bytes": 6093116,
+    "sha256": "sha256:346b12c0fc59bade26982b956081c5d767e318d7bbbf7f9b061e9df5cce09364"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        318.5778660332368,
+        206.39799957275392,
+        519.6136961952686
+      ],
+      "lookAt": [
+        0,
+        -90.4020004272461,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        65.61052142029548,
+        42.097999572753906,
+        653.9167374207185
+      ],
+      "lookAt": [
+        0,
+        -90.4020004272461,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        110.25763117125663,
+        662.1979995727538,
+        107.08382122665931
+      ],
+      "lookAt": [
+        0,
+        -90.4020004272461,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -200,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        -90.4020004272461,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

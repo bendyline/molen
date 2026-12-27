@@ -1,0 +1,224 @@
+{
+  "id": "cape_of_good_hope",
+  "title": "Cape of Good Hope",
+  "assetId": "molen.worldgen.structure.cape_of_good_hope",
+  "quallaRank": 54,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.473,
+    "latitude": -34.355
+  },
+  "visualBrief": "The lower rocky promontory at the southwestern turn of the Cape Peninsula, with a narrowing stone shelf, taller inland spine and pockets of low vegetation.",
+  "referencePages": [
+    "https://qualla.com/a/cape-of-good-hope-wp",
+    "https://qualla.com/cape-of-good-hope/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4516/4929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9032/9858.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "fynbos": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "foreshore": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k3/k3v/cape_of_good_hope/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "fynbos": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "foreshore": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "fynbos": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "foreshore": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "fynbos": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "foreshore": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The footprint includes the story headland and adjoining ridge. The taller Cape Point lighthouse headland to the east is outside this model.",
+    "Elevations below the waterline are treated as a shallow apron. Surf, sandstone beds, fynbos cover and weathered rock colour are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -925,
+      -9,
+      -725
+    ],
+    "max": [
+      925,
+      164,
+      725
+    ]
+  },
+  "size": [
+    1850,
+    173,
+    1450
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 3,
+    "bytes": 5186412,
+    "sha256": "sha256:bde92785486cd5386867ab4027f18b0b04281ec7cdcb0aabc21be9f4f7fc3978"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1112.0170795499776,
+        1113.5,
+        1813.7459206815981
+      ],
+      "lookAt": [
+        0,
+        77.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        229.01785778782386,
+        540,
+        2282.539555147791
+      ],
+      "lookAt": [
+        0,
+        77.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        384.86154276759396,
+        2704.5,
+        373.7831495647542
+      ],
+      "lookAt": [
+        0,
+        77.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -9,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        77.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

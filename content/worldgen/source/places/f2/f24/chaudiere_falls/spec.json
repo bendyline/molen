@@ -1,0 +1,194 @@
+{
+  "id": "chaudiere_falls",
+  "title": "Chaudière Falls",
+  "assetId": "molen.worldgen.structure.chaudiere_falls",
+  "quallaRank": 59,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.72222,
+    "latitude": 45.42056
+  },
+  "visualBrief": "Chaudière’s arc of falling water, ribbed spillway and pale plunge pool beneath the curved Ring Dam.",
+  "referencePages": [
+    "https://qualla.com/a/chaudi-re-falls-wp",
+    "https://qualla.com/a/chaudi-re-falls-wp",
+    "https://www.openstreetmap.org/way/39453398",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4745/5866.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f2/f24/chaudiere_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A representative flowing state of the gated falls. Upstream level, gate widths, pier spacing and foam pattern are approximations. Water heights use the local terrain control and an estimated ten metre drop."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -100.99874877929688,
+      -4.5,
+      -135.4607696533203
+    ],
+    "max": [
+      51.33428192138672,
+      14.800000190734863,
+      186.07620239257812
+    ]
+  },
+  "size": [
+    152.3330307006836,
+    19.300000190734863,
+    321.53697204589844
+  ],
+  "mesh": {
+    "triangles": 31124,
+    "vertices": 90780,
+    "materials": 2,
+    "bytes": 3643564,
+    "sha256": "sha256:d09a2472b5d842081f20bf0e6d43b910f0517d2b360ff9839b160f02b9b9fa91"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        331.4602850994922,
+        262.3795777320862,
+        124.22009425866959
+      ],
+      "lookAt": [
+        -24.832233428955078,
+        5.150000095367432,
+        25.307716369628906
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        274.7076555875646,
+        85.53424310684204,
+        288.4468544578165
+      ],
+      "lookAt": [
+        -24.832233428955078,
+        5.150000095367432,
+        25.307716369628906
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        68.39332540009286,
+        461.7325004005432,
+        27.246745099775346
+      ],
+      "lookAt": [
+        -24.832233428955078,
+        5.150000095367432,
+        25.307716369628906
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4.5,
+    "scale": 2,
+    "focus": {
+      "center": [
+        -24.832233428955078,
+        5.150000095367432,
+        25.307716369628906
+      ]
+    },
+    "cameraYaw": 0.8500000000000001
+  }
+}
